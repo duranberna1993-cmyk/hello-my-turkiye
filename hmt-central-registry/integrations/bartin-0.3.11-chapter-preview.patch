@@ -1,0 +1,167 @@
+--- a/hmt-bartin-21-pilot.php
++++ b/hmt-bartin-21-pilot.php
+@@ -566,49 +566,52 @@
+           .'<a href="#hmtbp2-section-1">'.esc_html($title).' bölümünü keşfet ↓</a>'
+           .'</div><div class="hmtbp2__intro-image">'.self::image_or_placeholder($key,0,0,(array)($first['image_ids']??array()),$title).'</div></section>';
+     }
+-    private static function story_bridge($key,$next,$index) {
++    private static function story_bridge($key,$next,$index,$lang='') {
+         // Resimli mola, asıl sonraki açıklamanın başlık ve paragrafını ikinci kez basmaz.
+         $name=(string)($next['title']??'Sıradaki bölüm');
+         $destination=(int)$index+1;
+         $sequence=(int)floor(((int)$index-1)/3);
+         $headings=array('Keşfe kaldığımız yerden devam','Hikâyenin bir başka yüzü','Son duraklara yaklaşırken');
+-        $heading=$headings[min($sequence,count($headings)-1)];
++        $heading=$lang==='en' ? 'Continue exploring' : $headings[min($sequence,count($headings)-1)];
+         $art=self::motif_url($key,$index+2);
+         $style=$art?' style="'.esc_attr('--hmtbp-bridge-art:url('.esc_url($art).')').'"':'';
+         return '<aside class="hmtbp2__story-bridge" data-bridge-sequence="'.(int)$index.'"'.$style.'>'
+-          .'<div class="hmtbp2__bridge-copy"><span>RESİMLİ BÖLÜM GEÇİŞİ · ÖRNEK</span>'
++          .'<div class="hmtbp2__bridge-copy"><span>'.esc_html($lang==='en' ? 'NEXT SECTION' : ($lang==='tr' ? 'RESİMLİ BÖLÜM GEÇİŞİ' : 'RESİMLİ BÖLÜM GEÇİŞİ · ÖRNEK')).'</span>'
+           .'<h2>'.esc_html($heading).'</h2>'
+-          .'<p class="hmtbp2__bridge-teaser">Sırada: <strong>'.esc_html($name).'</strong>. Görsele göz atıp sonraki açıklamaya geçebilirsiniz.</p>'
+-          .'<a href="#hmtbp2-section-'.$destination.'">Sonraki bölüme geç ↓</a></div>'
++          .'<p class="hmtbp2__bridge-teaser">'.($lang==='en' ? 'Up next: ' : 'Sırada: ').'<strong>'.esc_html($name).'</strong>'.($lang ? '' : '. Görsele göz atıp sonraki açıklamaya geçebilirsiniz.').'</p>'
++          .'<a href="#hmtbp2-section-'.$destination.'">'.($lang==='en' ? 'Go to the next section' : 'Sonraki bölüme geç').' ↓</a></div>'
+           .'<div class="hmtbp2__bridge-image">'.self::image_or_placeholder($key,$index,0,(array)($next['image_ids']??array()),$name).'</div>'
+           .'</aside>';
+     }
+-    private static function district_demo($key,$item) {
++    private static function district_demo($key,$item,$verified_rows=null,$lang='') {
+         // Demo labels only: actual districts are deliberately NOT entered at the design stage.
+-        $rows=array(
++        $rows=$verified_rows ?? array(
+           array('Merkez örneği','Şehir yaşamı','Merkez için kısa tanıtım, ulaşım bağlantısı ve bu konuya ait yerel örnek kartlar burada açılacak.'),
+           array('İlçe 02','Kıyı ve yürüyüş','İlçe adını ve tanıtımını daha sonra merkezî il verisinden alacağız; bu düğme şimdilik düzeni gösteriyor.'),
+           array('İlçe 03','Doğa ve keşif','İlgili ilçenin ziyaret nedeni, tanıtım fotoğrafı ve kısa bilgi bağlantısı burada gösterilecek.'),
+           array('İlçe 04','Yerel yaşam','İlçeler için ayrı sayfa oluşturulmayacak; aynı il sayfasında bilgi bölümü değişecek.'),
+         );
+-        $html='<section id="hmtbp2-districts" class="hmtbp2__district-demo" aria-label="Örnek ilçe butonları" data-hmt-demo-only="true">'
+-          .'<div class="hmtbp2__section-top"><span>İLÇELERİ KEŞFET · ÖRNEK TASARIM</span><h2>Bir ilçe seçin, kısa tanıtımını görün</h2>'
+-          .'<p>Bu düğmeler tasarım örneğidir; henüz gerçek ilçe bilgisi veya yeni ilçe sayfası eklenmedi.</p></div>'
+-          .'<div class="hmtbp2__district-tabs" role="group" aria-label="Örnek ilçeler">';
++        if (!$rows) return '';
++        $verified=$verified_rows !== null;
++        $en=$lang==='en';
++        $label=$verified ? ($en?'Districts':'İlçeler') : 'Örnek ilçe butonları';
++        $heading=$verified ? ($en?'Choose a district to learn more':'Bir ilçe seçin, kısa tanıtımını görün') : 'Bir ilçe seçin, kısa tanıtımını görün';
++        $html='<section id="hmtbp2-districts" class="hmtbp2__district-demo" aria-label="'.esc_attr($label).'" data-hmt-demo-only="'.($verified?'false':'true').'">'
++          .'<div class="hmtbp2__section-top"><span>'.esc_html($verified ? $label : 'İLÇELERİ KEŞFET · ÖRNEK TASARIM').'</span><h2>'.esc_html($heading).'</h2>'
++          .($verified ? '</div>' : '<p>Bu düğmeler tasarım örneğidir; henüz gerçek ilçe bilgisi veya yeni ilçe sayfası eklenmedi.</p></div>')
++          .'<div class="hmtbp2__district-tabs" role="group" aria-label="'.esc_attr($verified ? $label : 'Örnek ilçeler').'">';
+         foreach($rows as $i=>$row){
+            $html.='<button type="button" data-hmt-demo-tab="'.(int)$i.'" aria-controls="hmtbp2-district-panel" aria-pressed="'.($i===0?'true':'false').'"'.($i===0?' class="is-selected"':'').'>'.esc_html($row[0]).'</button>';
+         }
+         $html.='</div><div id="hmtbp2-district-panel" class="hmtbp2__district-panel" aria-live="polite">'
+              .'<div class="hmtbp2__district-mark">'.self::icon($key,1).'</div>'
+              .'<div><span data-hmt-district-tag>'.esc_html($rows[0][1]).'</span><h3 data-hmt-district-title>'.esc_html($rows[0][0]).'</h3>'
+-             .'<p data-hmt-district-copy>'.esc_html($rows[0][2]).'</p><small>'.esc_html($item['label']).' · Tasarım önizlemesi · Ayrı ilçe sayfası yok</small></div></div>';
++             .'<p data-hmt-district-copy>'.esc_html($rows[0][2]).'</p><small>'.esc_html($item['label']).($verified ? '' : ' · Tasarım önizlemesi · Ayrı ilçe sayfası yok').'</small></div></div>';
+         // Values are labels/short examples, never HTML or URLs; read through DOM textContent.
+         $html.='<script type="application/json" id="hmtbp2-district-samples">'.wp_json_encode($rows,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script></section>';
+         return $html;
+     }
+     private static function topic_page($key, $item, $data) {
+-        $motions = self::motions();
+-        $ornaments = self::ornaments();
+         $html = '';
+         $html .= '<header class="hmtbp2__hero hmtbp2__hero--topic">'.self::hero_stage($item,$key).'<span class="hmtbp2__eyebrow">HELLO MY TÜRKİYE · ÖRNEK KONU TASARIMI</span>'.self::icon($key,0,'hmtbp2__hero-mark').'<h1>'.esc_html($item['label']).'</h1><h2>'.esc_html($item['tagline']).'</h2><p>'.esc_html($item['intro']).'</p><div class="hmtbp2__hero-stats"><span>'.(int)count($item['sections'] ?? array()).' örnek açıklama</span><span>Konuya özel motif</span><span>Otomatik kart hareketleri</span></div></header>';
+         $html .= self::pilot_notice();
+@@ -619,8 +622,48 @@
+         // Both zones belong to the template, NOT to description indices 2 and 6.
+         // One or thirty sections must render the same top/bottom banner locations.
+         $html .= self::business_zone($key, $zones['top'], 'top');
++        $html .= self::chapter_markup($key,$item);
++        // Bottom placement survives any valid section count (1–30).
++        $html .= self::business_zone($key, $zones['bottom'], 'bottom');
++        // The banner has exactly 3 cards; all additional records belong to the directory.
++        $html .= self::business_directory($key, $zones);
++        $html .= self::district_demo($key,$item);
++        $html .= self::owner_portal();
++        $html .= '<nav id="hmtbp2-next-topics" class="hmtbp2__other-topics" aria-label="Diğer pilot konular"><h2>21 Konu Arasında Devam Et</h2><div>';
++        foreach (self::topics() as $other => $other_item) {
++            $html .= '<a href="'.esc_url(self::topic_url($other)).'"'.($key===$other?' aria-current="page"':'').'>'.esc_html($other_item['label']).'</a>';
++        }
++        $html .= '</div></nav>';
++        return $html;
++    }
++    /** Versioned seam used only by the registry's private, opted-in preview. */
++    public static function registry_chapters_v1($topic,$lang,$label,$sections,$districts=array()) {
++        if (!defined('HMT_REGISTRY_BARTIN_LAYOUT_PREVIEW') || HMT_REGISTRY_BARTIN_LAYOUT_PREVIEW !== true
++            || !defined('HMT_REGISTRY_TOPIC_PREVIEW_PAGE') || !is_page(HMT_REGISTRY_TOPIC_PREVIEW_PAGE)
++            || get_post_status(HMT_REGISTRY_TOPIC_PREVIEW_PAGE) !== 'private'
++            || !current_user_can('manage_options') || !in_array($lang,array('tr','en'),true)
++            || $topic === 'holiday_planner' || !isset(self::topics()[$topic]) || !$sections) {
++            return '';
++        }
++        $palette=self::ornament_palette($topic);
++        $style='--hmtbp-decor-color:'.$palette['accent'].';--hmtbp-decor-paper:'.$palette['paper'].';';
++        wp_enqueue_style('hmt-registry-pilot-chapters', self::asset('pilot.css'), array(), self::VERSION);
++        wp_enqueue_script('hmt-registry-pilot-chapters', self::asset('pilot.js'), array(), self::VERSION, true);
++        if (defined('HMT_DC_DIR')) {
++            wp_enqueue_style('hmt-registry-pilot-motions', plugins_url('assets/topic-design-library.css', HMT_DC_DIR.'hmt-design-center.php'), array(), self::VERSION);
++        }
++        return '<div class="hmtbp hmtbp2__site" data-hmt-topic="'.esc_attr($topic).'" data-hmt-bartin-chapters="v1" style="'.esc_attr($style).'">'
++            .self::chapter_markup($topic,array('label'=>$label,'sections'=>$sections),$lang)
++            .self::district_demo($topic,array('label'=>$label),$districts,$lang).'</div>';
++    }
++
++    private static function chapter_markup($key,$item,$lang='') {
++        $motions=self::motions();
++        $ornaments=self::ornaments();
++        $preview=$lang !== '';
++        $html='';
+         foreach ((array)$item['sections'] as $i => $s) {
+-            $slots = max(1,min(3,(int)($s['visual_slots'] ?? 1)));
++            $slots = max($preview ? 0 : 1,min(3,(int)($s['visual_slots'] ?? 1)));
+             $style = sanitize_html_class((string)($s['style'] ?? 'editorial'));
+             $topic_index=self::topic_index($key);
+             $motion = $motions[($i+$topic_index*3) % count($motions)];
+@@ -638,27 +681,20 @@
+             $html .= '<section class="hmtbp2__chapter hmtbp2__chapter--'.esc_attr($style).'" id="hmtbp2-section-'.(int)($i+1).'" data-section="'.(int)($i+1).'" data-hmt-tone="'.(int)$tone.'" data-hmt-ornament="'.esc_attr($ornament_id).'" data-hmt-ornament-name="'.esc_attr($ornament_name).'" style="'.esc_attr($decor_style).'">';
+             $html .= '<span class="hmtbp2__ornament-mark-wrap" aria-hidden="true">'.self::icon($key,$i+2,'hmtbp2__ornament-mark').'</span>';
+             $html .= '<div class="hmtbp2__chapter-copy"><div class="hmtbp2__chapter-kicker">'.self::icon($key,$i).'<span>'.esc_html(sprintf('%02d', $i+1)).' · '.esc_html($item['label']).'</span></div>';
+-            $html .= '<h2>'.esc_html($s['title']).'</h2><div class="hmtbp2__ornament-divider" aria-hidden="true"><span>✦</span></div><p>'.esc_html($s['text']).'</p><small>Örnek içerik · Gerçek il verisi girildiğinde bu alan değişecek</small></div>';
+-            $html .= '<div class="hmtbp2__visual hmtbp2__visual--'.(int)$slots.' hmt-ds-motion" data-hmt-ds-motion="'.esc_attr($motion).'" tabindex="0" aria-label="'.esc_attr($s['title']).' için örnek görsel deste hareketi">';
++            $html .= '<h2>'.esc_html($s['title']).'</h2><div class="hmtbp2__ornament-divider" aria-hidden="true"><span>✦</span></div><p>'.esc_html($s['text']).'</p>'.($preview ? '<a href="'.esc_url($s['source']).'">'.esc_html($lang === 'en' ? 'Source' : 'Kaynak').'</a>' : '<small>Örnek içerik · Gerçek il verisi girildiğinde bu alan değişecek</small>').'</div>';
++            if ($slots) {
++            $html .= '<div class="hmtbp2__visual hmtbp2__visual--'.(int)$slots.' hmt-ds-motion" data-hmt-ds-motion="'.esc_attr($motion).'" tabindex="0" aria-label="'.esc_attr($s['title']).($preview ? '' : ' için örnek görsel deste hareketi').'">';
+             for ($n=0;$n<$slots;$n++) { $html.='<div class="hmtbp2__visual-card" style="--slot:'.(int)$n.'">'.self::image_or_placeholder($key,$i,$n,(array)($s['image_ids']??array()),$s['title']).'</div>'; }
+-            $html .= '</div></section>';
+-            if((($i+1)%3)===0 && isset($item['sections'][$i+1])) {
+-                $html.=self::story_bridge($key,$item['sections'][$i+1],$i+1);
++            $html .= '</div>';
+             }
+-        }
+-        // Bottom placement survives any valid section count (1–30).
+-        $html .= self::business_zone($key, $zones['bottom'], 'bottom');
+-        // The banner has exactly 3 cards; all additional records belong to the directory.
+-        $html .= self::business_directory($key, $zones);
+-        $html .= self::district_demo($key,$item);
+-        $html .= self::owner_portal();
+-        $html .= '<nav id="hmtbp2-next-topics" class="hmtbp2__other-topics" aria-label="Diğer pilot konular"><h2>21 Konu Arasında Devam Et</h2><div>';
+-        foreach (self::topics() as $other => $other_item) {
+-            $html .= '<a href="'.esc_url(self::topic_url($other)).'"'.($key===$other?' aria-current="page"':'').'>'.esc_html($other_item['label']).'</a>';
++            $html .= '</section>';
++            if((($i+1)%3)===0 && isset($item['sections'][$i+1]) && (!$preview || !empty($item['sections'][$i+1]['image_ids']))) {
++                $html.=self::story_bridge($key,$item['sections'][$i+1],$i+1,$lang);
++            }
+         }
+-        $html .= '</div></nav>';
+         return $html;
+     }
++
+     /** Each topic maps to taxonomy SLUGS, never fixed business IDs. */
+     private static function business_categories($topic) {
+         $map = array(
+--- a/assets/pilot.js
++++ b/assets/pilot.js
+@@ -41,7 +41,7 @@
+ /* v0.3.8 · Accessible sample district buttons, isolated to the Bartın pilot. */
+ (function(){
+   'use strict';
+-  var root=document.querySelector('body.hmt-bartin-pilot .hmtbp2__district-demo');
++  var root=document.querySelector('body.hmt-bartin-pilot .hmtbp2__district-demo, [data-hmt-bartin-chapters] .hmtbp2__district-demo');
+   if(!root)return;
+   var dataElement=root.querySelector('#hmtbp2-district-samples');
+   var samples=[];

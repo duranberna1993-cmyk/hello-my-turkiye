@@ -99,6 +99,8 @@ final class HMT_Registry_Topic_View {
             ? self::motif_names($topic) : array();
         $banner = reset($records);
         $banner_id = is_array($banner) && is_int($banner['banner_id'] ?? null) ? $banner['banner_id'] : 0;
+        $pilot_chapters = $province === 'bartin' && class_exists('HMT_Registry_Bartin_Adapter')
+            ? HMT_Registry_Bartin_Adapter::chapters($topic, $lang, $records) : '';
 
         ob_start();
         ?>
@@ -115,6 +117,9 @@ final class HMT_Registry_Topic_View {
             <?php if (!$records) : ?>
                 <p><?php echo esc_html($en ? 'Verified editorial content is being prepared.' : 'Doğrulanmış içerik hazırlanıyor.'); ?></p>
             <?php endif; ?>
+            <?php if ($pilot_chapters !== '') : ?>
+                <?php echo $pilot_chapters; ?>
+            <?php else : ?>
             <div class="hmt-registry-topic__sections">
                 <?php $index = 0; foreach ($records as $record) : ?>
                     <section class="hmt-registry-topic__section" data-hmt-topic-section>
@@ -133,6 +138,7 @@ final class HMT_Registry_Topic_View {
                     </section>
                 <?php $index++; endforeach; ?>
             </div>
+            <?php endif; ?>
             <?php if ($listings) : ?>
                 <section class="hmt-registry-topic__directory" aria-label="<?php echo esc_attr($en ? 'Local businesses' : 'Yerel işletmeler'); ?>">
                     <h3><?php echo esc_html($en ? 'Local businesses' : 'Yerel işletmeler'); ?></h3>

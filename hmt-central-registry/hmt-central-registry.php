@@ -16,9 +16,12 @@ require_once __DIR__ . '/includes/class-hmt-zonguldak-home.php';
 require_once __DIR__ . '/includes/class-hmt-topic-view.php';
 require_once __DIR__ . '/includes/class-hmt-topic-seo.php';
 require_once __DIR__ . '/includes/class-hmt-core-content.php';
+require_once __DIR__ . '/includes/class-hmt-bartin-adapter.php';
+require_once __DIR__ . '/includes/class-hmt-registry-admin.php';
 
 HMT_Registry_Topic_View::register(__FILE__);
 HMT_Registry_Core_Content::register();
+add_action('admin_menu', array('HMT_Registry_Admin', 'register'));
 
 // Both functions are diagnostic only. The existing SEO plugins still own the output.
 add_action('wp', array('HMT_Registry_Topic_SEO', 'register_diagnostics'));
