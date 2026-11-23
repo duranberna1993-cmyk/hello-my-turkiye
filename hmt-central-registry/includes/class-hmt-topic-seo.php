@@ -41,7 +41,7 @@ final class HMT_Registry_Topic_SEO {
         }
         $urls = array();
         foreach (array('tr'=>$tr_id, 'en'=>$en_id) as $lang => $id) {
-            $root = get_permalink($id);
+            $root = self::localized_root($id, $lang);
             if (!$root) {
                 return array('status'=>'route_unverified', 'language'=>$lang);
             }
@@ -64,5 +64,20 @@ final class HMT_Registry_Topic_SEO {
             );
         }
         return array('status'=>'review', 'topic_urls'=>$urls, 'checks'=>$checks);
+    }
+
+    private static function localized_root(int $id, string $lang): string {
+        $url = get_permalink($id);
+        if (!$url) {
+            return '';
+        }
+        // Polylang's frontend filters may not run when an advisory is generated
+        // in the admin or CLI. Use the active URL model, never a guessed prefix.
+        $links = function_exists('PLL') ? (PLL()->links_model ?? null) : null;
+        if (is_object($links) && is_callable(array($links, 'remove_language_from_link'))
+            && is_callable(array($links, 'add_language_to_link'))) {
+            $url = $links->add_language_to_link($links->remove_language_from_link($url), $lang);
+        }
+        return is_string($url) ? $url : '';
     }
 }

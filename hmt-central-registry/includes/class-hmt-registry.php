@@ -36,6 +36,7 @@ final class HMT_Registry {
         }
         $post = get_post($id);
         return $post && $post->post_type === 'page' && $post->post_status === 'publish'
+            && empty($post->post_password)
             && $post->post_name === $slug && (int) $post->post_parent === $root
             && pll_get_post_language($id, 'slug') === $lang ? $id : 0;
     }
