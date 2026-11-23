@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "provinces": {
+    "adana": {
+      "tr": "Adana",
+      "en": "Adana",
+      "pages": {
+        "tr": 2782,
+        "en": 2783
+      }
+    },
+    "adiyaman": {
+      "tr": "Adıyaman",
+      "en": "Adıyaman",
+      "pages": {
+        "tr": 2826,
+        "en": 2827
+      }
+    },
+    "afyonkarahisar": {
+      "tr": "Afyonkarahisar",
+      "en": "Afyonkarahisar",
+      "pages": {
+        "tr": 2870,
+        "en": 2871
+      }
+    },
+    "agri": {
+      "tr": "Ağrı",
+      "en": "Ağrı",
+      "pages": {
+        "tr": 2914,
+        "en": 2915
+      }
+    },
+    "amasya": {
+      "tr": "Amasya",
+      "en": "Amasya",
+      "pages": {
+        "tr": 2958,
+        "en": 2959
+      }
+    },
+    "ankara": {
+      "tr": "Ankara",
+      "en": "Ankara",
+      "pages": {
+        "tr": 3002,
+        "en": 3003
+      }
+    },
+    "antalya": {
+      "tr": "Antalya",
+      "en": "Antalya",
+      "pages": {
+        "tr": 2637,
+        "en": 2662
+      }
+    },
+    "artvin": {
+      "tr": "Artvin",
+      "en": "Artvin",
+      "pages": {
+        "tr": 3088,
+        "en": 3089
+      }
+    },
+    "aydin": {
+      "tr": "Aydın",
+      "en": "Aydın",
+      "pages": {
+        "tr": 2405,
+        "en": 2730
+      }
+    },
+    "balikesir": {
+      "tr": "Balıkesir",
+      "en": "Balıkesir",
+      "pages": {
+        "tr": 2229,
+        "en": 3174
+      }
+    },
+    "bilecik": {
+      "tr": "Bilecik",
+      "en": "Bilecik",
+      "pages": {
+        "tr": 2231,
+        "en": 5113
+      }
+    },
+    "bingol": {
+      "tr": "Bingöl",
+      "en": "Bingöl",
+      "pages": {
+        "tr": 5131,
+        "en": 5132
+      }
+    },
+    "bitlis": {
+      "tr": "Bitlis",
+      "en": "Bitlis",
+      "pages": {
+        "tr": 5157,
+        "en": 5158
+      }
+    },
+    "bolu": {
+      "tr": "Bolu",
+      "en": "Bolu",
+      "pages": {
+        "tr": 211,
+        "en": 5180
+      }
+    },
+    "burdur": {
+      "tr": "Burdur",
+      "en": "Burdur",
+      "pages": {
+        "tr": 2604,
+        "en": 2633
+      }
+    },
+    "bursa": {
+      "tr": "Bursa",
+      "en": "Bursa",
+      "pages": {
+        "tr": 2168,
+        "en": 2348
+      }
+    },
+    "canakkale": {
+      "tr": "Çanakkale",
+      "en": "Çanakkale",
+      "pages": {
+        "tr": 2204,
+        "en": 5241
+      }
+    },
+    "cankiri": {
+      "tr": "Çankırı",
+      "en": "Çankırı",
+      "pages": {
+        "tr": 2250,
+        "en": 5274
+      }
+    },
+    "corum": {
+      "tr": "Çorum",
+      "en": "Çorum",
+      "pages": {
+        "tr": 5312,
+        "en": 5314
+      }
+    },
+    "denizli": {
+      "tr": "Denizli",
+      "en": "Denizli",
+      "pages": {
+        "tr": 2734,
+        "en": 2751
+      }
+    },
+    "diyarbakir": {
+      "tr": "Diyarbakır",
+      "en": "Diyarbakır",
+      "pages": {
+        "tr": 5360,
+        "en": 5363
+      }
+    },
+    "duzce": {
+      "tr": "Düzce",
+      "en": "Duzce",
+      "pages": {
+        "tr": 219,
+        "en": 1723
+      }
+    },
+    "edirne": {
+      "tr": "Edirne",
+      "en": "Edirne",
+      "pages": {
+        "tr": 2193,
+        "en": 2388
+      }
+    },
+    "elazig": {
+      "tr": "Elazığ",
+      "en": "Elazığ",
+      "pages": {
+        "tr": 5419,
+        "en": 5421
+      }
+    },
+    "erzincan": {
+      "tr": "Erzincan",
+      "en": "Erzincan",
+      "pages": {
+        "tr": 5451,
+        "en": 5452
+      }
+    },
+    "erzurum": {
+      "tr": "Erzurum",
+      "en": "Erzurum",
+      "pages": {
+        "tr": 5484,
+        "en": 5485
+      }
+    },
+    "eskisehir": {
+      "tr": "Eskişehir",
+      "en": "Eskişehir",
+      "pages": {
+        "tr": 5510,
+        "en": 5511
+      }
+    },
+    "gaziantep": {
+      "tr": "Gaziantep",
+      "en": "Gaziantep",
+      "pages": {
+        "tr": 5543,
+        "en": 5544
+      }
+    },
+    "giresun": {
+      "tr": "Giresun",
+      "en": "Giresun",
+      "pages": {
+        "tr": 5567,
+        "en": 5568
+      }
+    },
+    "gumushane": {
+      "tr": "Gümüşhane",
+      "en": "Gümüşhane",
+      "pages": {
+        "tr": 5598,
+        "en": 5599
+      }
+    },
+    "hakkari": {
+      "tr": "Hakkâri",
+      "en": "Hakkari",
+      "pages": {
+        "tr": 5630,
+        "en": 5632
+      }
+    },
+    "hatay": {
+      "tr": "Hatay",
+      "en": "Hatay",
+      "pages": {
+        "tr": 5656,
+        "en": 5658
+      }
+    },
+    "igdir": {
+      "tr": "Iğdır",
+      "en": "Igdir",
+      "pages": {
+        "tr": 7462,
+        "en": 7464
+      }
+    },
+    "isparta": {
+      "tr": "Isparta",
+      "en": "Isparta",
+      "pages": {
+        "tr": 2753,
+        "en": 2775
+      }
+    },
+    "istanbul": {
+      "tr": "İstanbul",
+      "en": "Istanbul",
+      "pages": {
+        "tr": 2162,
+        "en": 2324
+      }
+    },
+    "izmir": {
+      "tr": "İzmir",
+      "en": "Izmir",
+      "pages": {
+        "tr": 2245,
+        "en": 2332
+      }
+    },
+    "kahramanmaras": {
+      "tr": "Kahramanmaraş",
+      "en": "Kahramanmaras",
+      "pages": {
+        "tr": 6139,
+        "en": 6142
+      }
+    },
+    "karabuk": {
+      "tr": "Karabük",
+      "en": "Karabuk",
+      "pages": {
+        "tr": 2233,
+        "en": 7567
+      }
+    },
+    "karaman": {
+      "tr": "Karaman",
+      "en": "Karaman",
+      "pages": {
+        "tr": 7133,
+        "en": 7136
+      }
+    },
+    "kars": {
+      "tr": "Kars",
+      "en": "Kars",
+      "pages": {
+        "tr": 5789,
+        "en": 5790
+      }
+    },
+    "kastamonu": {
+      "tr": "Kastamonu",
+      "en": "Kastamonu",
+      "pages": {
+        "tr": 2292,
+        "en": 2358
+      }
+    },
+    "kayseri": {
+      "tr": "Kayseri",
+      "en": "Kayseri",
+      "pages": {
+        "tr": 5851,
+        "en": 5852
+      }
+    },
+    "kirikkale": {
+      "tr": "Kırıkkale",
+      "en": "Kirikkale",
+      "pages": {
+        "tr": 7179,
+        "en": 7181
+      }
+    },
+    "kirklareli": {
+      "tr": "Kırklareli",
+      "en": "Kirklareli",
+      "pages": {
+        "tr": 2190,
+        "en": 2397
+      }
+    },
+    "kirsehir": {
+      "tr": "Kırşehir",
+      "en": "Kirsehir",
+      "pages": {
+        "tr": 5926,
+        "en": 5927
+      }
+    },
+    "kocaeli": {
+      "tr": "Kocaeli",
+      "en": "Kocaeli",
+      "pages": {
+        "tr": 2170,
+        "en": 2375
+      }
+    },
+    "konya": {
+      "tr": "Konya",
+      "en": "Konya",
+      "pages": {
+        "tr": 2668,
+        "en": 2705
+      }
+    },
+    "kutahya": {
+      "tr": "Kütahya",
+      "en": "Kutahya",
+      "pages": {
+        "tr": 2237,
+        "en": 6037
+      }
+    },
+    "malatya": {
+      "tr": "Malatya",
+      "en": "Malatya",
+      "pages": {
+        "tr": 6071
+      }
+    },
+    "manisa": {
+      "tr": "Manisa",
+      "en": "Manisa",
+      "pages": {
+        "tr": 2242,
+        "en": 6102
+      }
+    },
+    "mardin": {
+      "tr": "Mardin",
+      "en": "Mardin",
+      "pages": {
+        "tr": 6183,
+        "en": 6185
+      }
+    },
+    "mersin": {
+      "tr": "Mersin",
+      "en": "Mersin",
+      "pages": {
+        "tr": 5712,
+        "en": 5714
+      }
+    },
+    "mugla": {
+      "tr": "Muğla",
+      "en": "Mugla",
+      "pages": {
+        "tr": 2571,
+        "en": 2601
+      }
+    },
+    "mus": {
+      "tr": "Muş",
+      "en": "Mus",
+      "pages": {
+        "tr": 6257,
+        "en": 6259
+      }
+    },
+    "nevsehir": {
+      "tr": "Nevşehir",
+      "en": "Nevsehir",
+      "pages": {
+        "tr": 2534,
+        "en": 2562
+      }
+    },
+    "nigde": {
+      "tr": "Niğde",
+      "en": "Nigde",
+      "pages": {
+        "tr": 6316,
+        "en": 6319
+      }
+    },
+    "ordu": {
+      "tr": "Ordu",
+      "en": "Ordu",
+      "pages": {
+        "tr": 6358,
+        "en": 6360
+      }
+    },
+    "rize": {
+      "tr": "Rize",
+      "en": "Rize",
+      "pages": {
+        "tr": 6398,
+        "en": 6399
+      }
+    },
+    "sakarya": {
+      "tr": "Sakarya",
+      "en": "Sakarya",
+      "pages": {
+        "tr": 2067,
+        "en": 6429
+      }
+    },
+    "samsun": {
+      "tr": "Samsun",
+      "en": "Samsun",
+      "pages": {
+        "tr": 6473,
+        "en": 6474
+      }
+    },
+    "siirt": {
+      "tr": "Siirt",
+      "en": "Siirt",
+      "pages": {
+        "tr": 6512,
+        "en": 6514
+      }
+    },
+    "sinop": {
+      "tr": "Sinop",
+      "en": "Sinop",
+      "pages": {
+        "tr": 2295,
+        "en": 2369
+      }
+    },
+    "sivas": {
+      "tr": "Sivas",
+      "en": "Sivas",
+      "pages": {
+        "tr": 6589,
+        "en": 6592
+      }
+    },
+    "tekirdag": {
+      "tr": "Tekirdağ",
+      "en": "Tekirdag",
+      "pages": {
+        "tr": 2187,
+        "en": 6633
+      }
+    },
+    "tokat": {
+      "tr": "Tokat",
+      "en": "Tokat",
+      "pages": {
+        "tr": 6670,
+        "en": 6673
+      }
+    },
+    "trabzon": {
+      "tr": "Trabzon",
+      "en": "Trabzon",
+      "pages": {
+        "tr": 6720,
+        "en": 6721
+      }
+    },
+    "tunceli": {
+      "tr": "Tunceli",
+      "en": "Tunceli",
+      "pages": {
+        "tr": 6758,
+        "en": 6762
+      }
+    },
+    "sanliurfa": {
+      "tr": "Şanlıurfa",
+      "en": "Sanliurfa",
+      "pages": {
+        "tr": 6803,
+        "en": 6806
+      }
+    },
+    "usak": {
+      "tr": "Uşak",
+      "en": "Usak",
+      "pages": {
+        "tr": 6839,
+        "en": 6841
+      }
+    },
+    "van": {
+      "tr": "Van",
+      "en": "Van",
+      "pages": {
+        "tr": 6897,
+        "en": 6899
+      }
+    },
+    "yalova": {
+      "tr": "Yalova",
+      "en": "Yalova",
+      "pages": {
+        "tr": 2184,
+        "en": 7511
+      }
+    },
+    "yozgat": {
+      "tr": "Yozgat",
+      "en": "Yozgat",
+      "pages": {
+        "tr": 6951,
+        "en": 6953
+      }
+    },
+    "zonguldak": {
+      "tr": "Zonguldak",
+      "en": "Zonguldak",
+      "pages": {
+        "tr": 6984,
+        "en": 6985
+      }
+    },
+    "ardahan": {
+      "tr": "Ardahan",
+      "en": "Ardahan",
+      "pages": {
+        "tr": 7404,
+        "en": 7408
+      }
+    },
+    "batman": {
+      "tr": "Batman",
+      "en": "Batman",
+      "pages": {
+        "tr": 7229,
+        "en": 7235
+      }
+    },
+    "bayburt": {
+      "tr": "Bayburt",
+      "en": "Bayburt",
+      "pages": {
+        "tr": 7085,
+        "en": 7087
+      }
+    },
+    "kilis": {
+      "tr": "Kilis",
+      "en": "Kilis",
+      "pages": {
+        "tr": 7630,
+        "en": 7633
+      }
+    },
+    "osmaniye": {
+      "tr": "Osmaniye",
+      "en": "Osmaniye",
+      "pages": {
+        "tr": 7719,
+        "en": 7725
+      }
+    },
+    "sirnak": {
+      "tr": "Şırnak",
+      "en": "Sirnak",
+      "pages": {
+        "tr": 7290,
+        "en": 7294
+      }
+    },
+    "aksaray": {
+      "tr": "Aksaray",
+      "en": "Aksaray",
+      "pages": {
+        "tr": 7028,
+        "en": 7031
+      }
+    },
+    "bartin": {
+      "tr": "Bartın",
+      "en": "Bartin",
+      "pages": {
+        "tr": 7349,
+        "en": 7351
+      }
+    }
+  },
+  "topics": {
+    "places": {
+      "tr": "Gezilecek Yerler",
+      "en": "Places to Visit",
+      "query": "places",
+      "motifs": [
+        "compass",
+        "mountain",
+        "camera",
+        "map-pin",
+        "pine",
+        "route"
+      ]
+    },
+    "holiday_planner": {
+      "tr": "Tatil Planlayıcı",
+      "en": "Holiday Planner",
+      "query": "holiday_planner",
+      "motifs": [
+        "calendar",
+        "route",
+        "suitcase",
+        "clock",
+        "compass",
+        "map-pin"
+      ]
+    },
+    "events": {
+      "tr": "Etkinlik & Deneyimler",
+      "en": "Events & Experiences",
+      "query": "events",
+      "motifs": [
+        "calendar",
+        "ticket",
+        "music",
+        "star",
+        "fireworks",
+        "stage"
+      ]
+    },
+    "restaurants": {
+      "tr": "Restoranlar",
+      "en": "Restaurants",
+      "query": "restaurants",
+      "motifs": [
+        "plate",
+        "fork",
+        "chef",
+        "cup",
+        "bread",
+        "fish"
+      ]
+    },
+    "accommodation": {
+      "tr": "Konaklama",
+      "en": "Accommodation",
+      "query": "accommodation",
+      "motifs": [
+        "bed",
+        "key",
+        "house",
+        "moon",
+        "pine",
+        "tent"
+      ]
+    },
+    "beaches": {
+      "tr": "Deniz & Plajlar",
+      "en": "Beaches",
+      "query": "beaches",
+      "motifs": [
+        "wave",
+        "shell",
+        "sun",
+        "leaf",
+        "lighthouse",
+        "boat"
+      ]
+    },
+    "transport": {
+      "tr": "Ulaşım",
+      "en": "Transport",
+      "query": "transport",
+      "motifs": [
+        "car",
+        "road",
+        "traffic",
+        "taxi",
+        "bus",
+        "train",
+        "plane",
+        "ship"
+      ]
+    },
+    "history": {
+      "tr": "Tarih & Kültür",
+      "en": "History & Culture",
+      "query": "history",
+      "motifs": [
+        "column",
+        "scroll",
+        "amphora",
+        "castle",
+        "hourglass",
+        "museum"
+      ]
+    },
+    "shopping": {
+      "tr": "Alışveriş",
+      "en": "Shopping",
+      "query": "shopping",
+      "motifs": [
+        "bag",
+        "shop",
+        "gift",
+        "cart",
+        "gem",
+        "handshake"
+      ]
+    },
+    "education": {
+      "tr": "Eğitim",
+      "en": "Education",
+      "query": "education",
+      "motifs": [
+        "book",
+        "cap",
+        "pencil",
+        "lightbulb",
+        "ruler",
+        "school"
+      ]
+    },
+    "medical": {
+      "tr": "Medikal",
+      "en": "Medical",
+      "query": "medical",
+      "motifs": [
+        "medical",
+        "heart",
+        "stethoscope",
+        "pill",
+        "handshake",
+        "leaf"
+      ]
+    },
+    "pharmacies": {
+      "tr": "Eczaneler",
+      "en": "Pharmacies",
+      "query": "pharmacies",
+      "motifs": [
+        "medical",
+        "pill",
+        "mortar",
+        "heart",
+        "cross",
+        "leaf"
+      ]
+    },
+    "private_clinics": {
+      "tr": "Özel Klinikler",
+      "en": "Private Clinics",
+      "query": "private_clinics",
+      "motifs": [
+        "medical",
+        "stethoscope",
+        "cross",
+        "heart",
+        "building",
+        "leaf"
+      ]
+    },
+    "dentistry": {
+      "tr": "Diş Sağlığı",
+      "en": "Dental Health",
+      "query": "dentistry",
+      "motifs": [
+        "tooth",
+        "smile",
+        "medical",
+        "heart",
+        "stethoscope",
+        "sparkle"
+      ]
+    },
+    "psychology": {
+      "tr": "Psikoloji",
+      "en": "Psychology",
+      "query": "psychology",
+      "motifs": [
+        "brain",
+        "heart",
+        "leaf",
+        "flower",
+        "handshake",
+        "sparkle"
+      ]
+    },
+    "opticians": {
+      "tr": "Optikler",
+      "en": "Opticians",
+      "query": "opticians",
+      "motifs": [
+        "glasses",
+        "eye",
+        "sun",
+        "sparkle",
+        "lightbulb",
+        "star"
+      ]
+    },
+    "hearing_aids": {
+      "tr": "İşitme Cihazları",
+      "en": "Hearing Aids",
+      "query": "hearing_aids",
+      "motifs": [
+        "ear",
+        "sound",
+        "waves",
+        "heart",
+        "medical",
+        "sparkle"
+      ]
+    },
+    "economy": {
+      "tr": "Ekonomi & OSB",
+      "en": "Economy & Industry",
+      "query": "economy",
+      "motifs": [
+        "factory",
+        "chart",
+        "gear",
+        "handshake",
+        "building",
+        "truck"
+      ]
+    },
+    "municipality": {
+      "tr": "Belediyecilik & Projeler",
+      "en": "Municipality & Projects",
+      "query": "municipality",
+      "motifs": [
+        "cityhall",
+        "building",
+        "construction",
+        "handshake",
+        "map-pin",
+        "route"
+      ]
+    },
+    "sports": {
+      "tr": "Spor",
+      "en": "Sports",
+      "query": "sports",
+      "motifs": [
+        "ball",
+        "trophy",
+        "running",
+        "mountain",
+        "star",
+        "sun"
+      ]
+    },
+    "about": {
+      "tr": "Hakkında",
+      "en": "About the City",
+      "query": "about",
+      "motifs": [
+        "globe",
+        "people",
+        "heart",
+        "compass",
+        "book",
+        "star"
+      ]
+    }
+  },
+  "media": {
+    "zonguldak": {
+      "places": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/places.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=places"
+      },
+      "holiday_planner": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/holiday_planner.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=holiday_planner"
+      },
+      "events": {
+        "path": "uploads/2026/11/hmt-events-pixabay-festival.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=events"
+      },
+      "restaurants": {
+        "path": "uploads/2026/11/hmt-zonguldak-restoranlar-hero-768x512.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=restaurants"
+      },
+      "accommodation": {
+        "path": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=accommodation"
+      },
+      "beaches": {
+        "path": "uploads/2026/11/hmt-plajlar-hero-zonguldak-kayalik-deniz-pexels-1024x683.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=beaches"
+      },
+      "transport": {
+        "path": "uploads/2026/11/hmt-zonguldak-kent-sahil-pexels.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=transport"
+      },
+      "history": {
+        "path": "uploads/2026/11/hmt-tarih-madenci-aniti-hero-dosseman.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=history"
+      },
+      "shopping": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/shopping.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=shopping"
+      },
+      "education": {
+        "path": "uploads/2026/11/hmt-zonguldak-egitim-hero-8617741.jpg",
+        "kind": "editorial",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=education"
+      },
+      "medical": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical"
+      },
+      "pharmacies": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/pharmacies.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=pharmacies"
+      },
+      "private_clinics": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/private_clinics.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=private_clinics"
+      },
+      "dentistry": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/dentistry.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry"
+      },
+      "psychology": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/psychology.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=psychology"
+      },
+      "opticians": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/opticians.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=opticians"
+      },
+      "hearing_aids": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/hearing_aids.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=hearing_aids"
+      },
+      "economy": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/economy.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=economy"
+      },
+      "municipality": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/municipality.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=municipality"
+      },
+      "sports": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/sports.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=sports"
+      },
+      "about": {
+        "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/about.webp",
+        "kind": "illustration",
+        "topic_url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=about"
+      }
+    }
+  }
+}
