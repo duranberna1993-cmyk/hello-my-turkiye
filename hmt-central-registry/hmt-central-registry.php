@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Merkezî Kayıt Sistemi
  * Description: Shared province, topic and media registry with an opt-in Zonguldak home adapter.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 7.4
  */
 
@@ -13,6 +13,15 @@ if (!defined('ABSPATH')) {
 require_once __DIR__ . '/includes/class-hmt-registry.php';
 require_once __DIR__ . '/includes/class-hmt-directory.php';
 require_once __DIR__ . '/includes/class-hmt-zonguldak-home.php';
+require_once __DIR__ . '/includes/class-hmt-topic-view.php';
+require_once __DIR__ . '/includes/class-hmt-topic-seo.php';
+require_once __DIR__ . '/includes/class-hmt-core-content.php';
+
+HMT_Registry_Topic_View::register(__FILE__);
+HMT_Registry_Core_Content::register();
+
+// Both functions are diagnostic only. The existing SEO plugins still own the output.
+add_action('wp', array('HMT_Registry_Topic_SEO', 'register_diagnostics'));
 
 add_action('wp', static function () {
     if (!defined('HMT_REGISTRY_ZONGULDAK_PREVIEW') || HMT_REGISTRY_ZONGULDAK_PREVIEW !== true
@@ -22,7 +31,8 @@ add_action('wp', static function () {
     }
 
     add_filter('the_content', static function ($html) {
-        if (!is_main_query() || !in_the_loop() || get_the_ID() !== get_queried_object_id()) {
+        if (!is_main_query() || !in_the_loop() || get_the_ID() !== HMT_Registry::page_id('zonguldak', 'tr')
+            || get_the_ID() !== get_queried_object_id() || array_key_exists('hmt_konu', $_GET)) {
             return $html;
         }
         return HMT_Zonguldak_Home::decorate($html, static function ($topic) {

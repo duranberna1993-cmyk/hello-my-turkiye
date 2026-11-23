@@ -56,7 +56,8 @@ final class HMT_Registry {
         if ($entry === null) {
             return '';
         }
-        if ($city === 'zonguldak' && function_exists('hmt_dc_saved_topic_images')
+        if ($city === 'zonguldak' && function_exists('hmt_dc_enabled') && hmt_dc_enabled()
+            && function_exists('hmt_dc_saved_topic_images')
             && function_exists('hmt_dc_media_is_usable')) {
             $id = (int) (hmt_dc_saved_topic_images()[$topic] ?? 0);
             if ($id > 0 && hmt_dc_media_is_usable($id)) {
@@ -84,10 +85,12 @@ final class HMT_Registry {
             }
         }
         $source = $record['source'] ?? null;
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $record['verified_on']);
+        if (!preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $record['verified_on'], $date)
+            || !checkdate((int) $date[2], (int) $date[3], (int) $date[1])) {
+            return false;
+        }
         return is_int($record['order'] ?? null) && $record['order'] >= 0
             && is_string($source) && filter_var($source, FILTER_VALIDATE_URL) !== false
-            && in_array(parse_url($source, PHP_URL_SCHEME), array('https', 'http'), true)
-            && $date && $date->format('Y-m-d') === $record['verified_on'];
+            && in_array(parse_url($source, PHP_URL_SCHEME), array('https', 'http'), true);
     }
 }

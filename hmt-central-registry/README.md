@@ -9,9 +9,10 @@
 | Core 5.3.5, `core/class-hmt-central-core.php` | `provinces()` ve `topics()` anahtarları, etiketler ve sıra |
 | Core 5.3.5, `modules/integrated-pilot/hmt-integrated-pilot.php` | `boot()` kısa kod kaydı, `shortcode()`, `routed_topic()`, canonical filtresi ve konu kartı çıktısı |
 | Tasarım Merkezi 1.6.1, `hmt-design-center.php` | `hmt_dc_saved_topic_images()` ile mevcut editör seçimi. `hmt_dc_reuse_core_topic_navigation()` arşiv Core’da bulunmayan bir metodu bekliyor. |
+| Fotoğraf Bağlayıcı 0.2.4, `hmt-directorist-photo-bridge.php` | `visual_topic_section()` ana kartları `the_content` 999 önceliğinde üretir. Modül bu çıktıyı mevcut bağlantılarla birlikte işler. |
 | Tasarım Merkezi 1.6.1, `data/shared/topic-design-registry.json` | Konu motif profilleri |
 | WordPress test sitesi | TR #1738 ve EN #1519 köklerindeki yayımlanmış il sayfaları, Zonguldak #6984 ana kart çıktısı |
-| Bartın pilotu 0.3.10 arşivi | Pilot JSON örnek içerik olarak işaretli ve işletme kaynağı Zonguldak. Site 0.3.12 gösteriyor. Bu arşivden içerik veya işletme aktarılmadı. |
+| Bartın pilotu 0.3.11 arşivi | Pilot JSON’da 21 konu ve 170 örnek bölüm var. Çalışan 0.3.12 sayfası da örnek olarak işaretli. Üretim içeriği için ayrı kayıt kaynağı kullanılır. |
 
 ## İzole deneme
 
@@ -19,11 +20,28 @@ WordPress kopyasında eklentiyi etkinleştir. Zonguldak TR ana sayfa uyarlaması
 
 PHP testlerini `php tests/run.php` ile çalıştır. İsteğe bağlı ilk argüman kaydedilmiş herkese açık konu bölümü HTML’i, ikinci argüman `../reference/hmt-central-core-5.3.5/class-hmt-central-core.php` ve üçüncü argüman dönüştürülmüş HTML dosyasıdır. Directorist ve Polylang testlerinde WordPress fonksiyonları taklit edilir.
 
-Geri alma için önizleme sabitini kapat veya eklentiyi devre dışı bırak. Paylaşılan içerik ve SEO adaptörlerinin üretime bağlanması, Bartın 0.3.12 ve Fotoğraf Bağlayıcı 0.2.4 kaynaklarının ve WordPress kopyasındaki entegrasyonun doğrulanmasına bağlıdır.
+Geri alma için önizleme sabitlerini kapat veya eklentiyi devre dışı bırak.
+
+### Ortak şablon ve Bartın
+
+İzole WordPress kurulumunda yeni bir özel sayfa oluştur. Sayfa kimliğini `HMT_REGISTRY_TOPIC_PREVIEW_PAGE` sabitiyle ayarla. Örnek kısa kod `[hmt_registry_topic_preview province="bartin" topic="history" lang="tr"]`. Bu önizleme yönetici yetkisiyle açılır ve önbelleğe alınmaz. Gerekirse Directorist ilçe terim kimliği `district_id` olarak verilebilir.
+
+Kayıt seçeneğinin anahtarı `hmt_registry_content_<il>_<konu>_<dil>`. Her bölümde `province`, `topic`, `lang`, `status=verified`, `kind=editorial`, `section`, `title`, `description`, `source`, `verified_on` ve `order` alanları kullanılır. `district` ve `banner_id` isteğe bağlıdır. Kategori eşleşmeleri `hmt_registry_directory_categories_<il>` seçeneğinde konu başına doğrulanmış Directorist kategori kimlikleri olarak tutulur.
+
+`HMT_REGISTRY_CORE_CONTENT_PILOT=true` izole kurulumda etkinleştirildiğinde ortak kayıtlar Bartın Core sağlayıcısına eksik içerik için bağlanabilir. Mevcut sağlayıcı verisi önceliklidir. Tatil Planlayıcı ve Zonguldak içerik kayıtları bu bağlantının kapsamı dışındadır.
+
+### SEO doğrulaması
+
+Rank Math 1.0.282, canonical adayını `get_permalink()` ve varsa sayfa meta değerinden üretir. Son karar `rank_math/frontend/canonical` filtresinden geçer. Polylang 3.9.2, sayfanın çevirisini `get_page_link()` ile bulur ve `pll_rel_hreflang_attributes` filtresinde alternatifleri sunar. Bu yüzden konu parametresi kendiliğinden her iki yönde taşınmaz.
+
+`HMT_REGISTRY_SEO_DIAGNOSTICS=true` etkinse gözlemci iki filtrenin değerini kaydeder ve aynen döndürür. `HMT_Registry_Topic_SEO::compare()` ancak karşılıklı Polylang ilişkisi ve iki dilde doğrulanmış aynı konu yanıtı varsa konu URL’lerini inceleme için önerir. Mevcut indeksleme, canonical ve hreflang çıktıları değişmez.
 
 ## 24 Kasım 2026 teslim notu
 
 - PHP 8.4.11 üzerinde 23 kontrol geçti. Gerçek sayfadan alınmış kart HTML’i dönüştürüldü, 21 bağlantı aynen kaldı ve Belediyecilik kartına `municipality.webp` atandı. Core’un il ve konu sırası ile karşılaştırıldı.
 - İzole tarayıcı oturumunda dönüştürülen bölüm mevcut sayfanın DOM’una eklendi. 1280 ve 390 piksel genişliklerde 21 görselin tamamı yüklendi ve kareye oturdu. Yinelenen albüm görünümü kaldırıldı, fotoğraf ızgarası ve tek H1 tarayıcıda doğrulandı.
 - Mevcut sitede 21 TR konu adresi ve seçilen 21 görsel HTTP 200 döndürdü. 7 TR konu canonical etiketi ilgili konuyu, 14’ü il kökünü gösterdi. 21 İngilizce alternatif etiketi il köküne gidiyordu. İngilizce Gezilecek Yerler ve Tatil Planlayıcı görünümünde de canonical il köküydü. İndeksleme kararı bu sürümde uygulanmadı.
-- Bartın 0.3.12 Restoranlar pilotu tarayıcıda örnek içerik ve `data-directory-province="zonguldak"` döndürdü. Yeni adaptörün il sınırı test verisinde doğrulandı. Canlı Directorist sorgusu ve pilot entegrasyonu için ilgili aktif paketlerin kaynağı ve WordPress kopyası gerekiyor.
+- Bartın 0.3.12 Restoranlar pilotu tarayıcıda örnek içerik ve `data-directory-province="zonguldak"` döndürdü. Yeni şablon örnek kaydı kabul etmiyor. Etkin 0.3.12 paketi henüz bulunmadığı için mevcut pilotun koduna değişiklik uygulanmadı.
+- WordPress 6.9.1 filtre motorunda üç HMT eklentisinin arşivleriyle 18 uyumluluk kontrolü geçti. Core 5.3.5 arşivinin şehir CSS sürümü 1.1.3 iken canlı HTML’de 1.3.3 görülüyor. Tam dağıtım kontrolünde kurulu Core dosyaları esas alınmalı.
+- Geçici WordPress 6.9.1 ve SQLite veritabanında Directorist 8.12 etkinleştirildi. Gerçek WordPress sorgularında Bartın ve Amasra yalnız beklenen kaydı döndürdü. Başka il, çift il, yanlış kategori ve taslak kayıtlar dışarıda kaldı.
+- `tests/source-compatibility.php` için sırayla WordPress, Core, Tasarım Merkezi ve Fotoğraf Bağlayıcı kaynak dizinlerini argüman olarak ver. `tests/wordpress-directory.php` geçici test veritabanı, etkin Directorist ve açık `HMT_REGISTRY_RUN_DATABASE_FIXTURES` sabiti gerektirir.
