@@ -5,12 +5,16 @@ final class HMT_Registry_Directory {
     const LOCATION = 'at_biz_dir-location';
     const CATEGORY = 'at_biz_dir-category';
 
-    public static function listing_ids(string $province, string $topic, array $category_map, int $district_id = 0): array {
+    public static function listing_ids(string $province, string $topic, array $category_map, int $district_id = 0, array $only_ids = array()): array {
         $args = self::query_args($province, $topic, $category_map, $district_id);
         if ($args === null) {
             return array();
         }
         $args['fields'] = 'ids';
+        if ($only_ids) {
+            $args['post__in'] = array_values($only_ids);
+            $args['posts_per_page'] = count($only_ids);
+        }
         $ids = array();
         foreach (get_posts($args) as $id) {
             if (self::listing_belongs_to($province, (int) $id)) {

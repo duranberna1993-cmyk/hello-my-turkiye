@@ -54,12 +54,16 @@
 
 .hmt-registry-topic__sections {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--hmt-topic-gap);
     margin-bottom: var(--hmt-topic-gap);
 }
 
 .hmt-registry-topic__section {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--hmt-topic-gap);
+    align-items: center;
     padding: var(--hmt-topic-gap);
     border-inline-start: 3px solid var(--hmt-topic-accent);
     border-radius: .7rem;
@@ -67,12 +71,100 @@
     overflow-wrap: anywhere;
 }
 
-.hmt-registry-topic__district {
-    font-size: .875em;
-    color: var(--hmt-topic-accent);
+.hmt-registry-topic__section[data-hmt-ornament]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .16;
+    background: var(--hmt-topic-ornament) center / 100% 100% no-repeat;
+    pointer-events: none;
 }
 
-.hmt-registry-topic a:focus-visible {
+.hmt-registry-topic__deck {
+    display: grid;
+    place-items: center;
+    padding: .75rem 1.5rem;
+}
+
+.hmt-registry-topic__deck > div {
+    grid-area: 1 / 1;
+    width: 100%;
+    rotate: calc(var(--hmt-topic-slot) * 3deg);
+    translate: calc(var(--hmt-topic-slot) * 5px);
+}
+
+.hmt-registry-topic__deck img,
+.hmt-registry-topic__transition img,
+.hmt-registry-topic__showcase img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: .6rem;
+}
+
+.hmt-registry-topic__transition {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: center;
+    gap: var(--hmt-topic-gap);
+    padding: var(--hmt-topic-gap);
+    border-radius: .7rem;
+    background: var(--hmt-topic-paper);
+}
+
+.hmt-registry-topic__showcase {
+    margin-block: var(--hmt-topic-gap);
+}
+
+.hmt-registry-topic__showcase ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hmt-registry-topic__showcase li {
+    padding: .75rem;
+    background: var(--hmt-topic-paper);
+    border-radius: .7rem;
+}
+
+.hmt-registry-topic__showcase span {
+    display: block;
+}
+
+.hmt-registry-topic__districts [data-hmt-district-buttons]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.hmt-registry-topic__districts button {
+    color: #fff;
+    background: var(--hmt-topic-accent);
+}
+
+.hmt-registry-topic__districts button[aria-pressed="true"] {
+    text-decoration: underline;
+}
+
+@media (min-width: 720px) {
+    .hmt-registry-topic__section:has(.hmt-registry-topic__deck) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .hmt-registry-topic__section:nth-of-type(even) .hmt-registry-topic__deck {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+.hmt-registry-topic :is(a, button, [tabindex]):focus-visible {
     outline: 2px solid var(--hmt-topic-accent);
     outline-offset: 3px;
 }

@@ -39,13 +39,15 @@ final class HMT_Registry_Topic_View {
             return '';
         }
         $records = self::stored_records($province, $topic, $lang);
-        $category_map = get_option('hmt_registry_directory_categories_' . $province, array());
-        $listings = is_array($category_map) && isset($category_map[$topic])
-            ? HMT_Registry_Directory::listing_ids($province, $topic, $category_map, (int) $district)
-            : array();
+        $layout = HMT_Registry_Topic_Showcase::resolve($province, $topic, self::directory_categories($province), (int) $district);
 
-        wp_enqueue_style('hmt-registry-topic', plugins_url('assets/topic.css', self::$plugin_file), array(), '0.2.0');
-        wp_enqueue_script('hmt-registry-topic', plugins_url('assets/topic.js', self::$plugin_file), array(), '0.2.0', true);
+        wp_enqueue_style('hmt-registry-topic', plugins_url('assets/topic.css', self::$plugin_file), array(), '0.3.0');
+        wp_enqueue_script('hmt-registry-topic', plugins_url('assets/topic.js', self::$plugin_file), array(), '0.3.0', true);
+        if (defined('HMT_DC_DIR') && function_exists('hmt_dc_enabled') && hmt_dc_enabled()
+            && is_readable(HMT_DC_DIR . 'assets/topic-design-library.css')) {
+            wp_enqueue_style('hmt-dc-topic-library', plugins_url('assets/topic-design-library.css', HMT_DC_DIR . 'hmt-design-center.php'),
+                array(), defined('HMT_DC_VERSION') ? HMT_DC_VERSION : false);
+        }
         if (function_exists('hmt_dc_enabled') && hmt_dc_enabled() && function_exists('hmt_dc_settings')) {
             $settings = hmt_dc_settings();
             $tokens = array();
@@ -59,7 +61,12 @@ final class HMT_Registry_Topic_View {
                 wp_add_inline_style('hmt-registry-topic', '.hmt-registry-topic{' . implode(';', $tokens) . '}');
             }
         }
-        return self::render($province, $topic, $lang, $records, $listings);
+        return self::render($province, $topic, $lang, $records, $layout);
+    }
+
+    public static function directory_categories(string $province): array {
+        $map = get_option('hmt_registry_directory_categories_' . $province, array());
+        return is_array($map) ? $map : array();
     }
 
     public static function verified_records(array $records, string $province, string $topic, string $lang): array {
@@ -91,20 +98,20 @@ final class HMT_Registry_Topic_View {
         return array_values(array_unique(array_intersect($settings[$topic], $registered)));
     }
 
-    private static function render(string $province, string $topic, string $lang, array $records, array $listings): string {
+    private static function render(string $province, string $topic, string $lang, array $records, array $layout): string {
         $city = HMT_Registry::province($province)[$lang];
         $label = HMT_Registry::topic($topic)[$lang];
         $en = $lang === 'en';
-        $motifs = defined('HMT_DC_DIR') && function_exists('hmt_dc_enabled') && hmt_dc_enabled()
-            ? self::motif_names($topic) : array();
         $banner = reset($records);
         $banner_id = is_array($banner) && is_int($banner['banner_id'] ?? null) ? $banner['banner_id'] : 0;
         $pilot_chapters = $province === 'bartin' && class_exists('HMT_Registry_Bartin_Adapter')
             ? HMT_Registry_Bartin_Adapter::chapters($topic, $lang, $records) : '';
+        $chapter_data = $pilot_chapters === '' ? HMT_Registry_Topic_Chapters::prepare($province, $topic, $lang, $records) : array();
+        $id_prefix = wp_unique_id('hmt-topic-');
 
         ob_start();
         ?>
-        <section class="hmt-registry-topic" lang="<?php echo esc_attr($lang); ?>" data-topic="<?php echo esc_attr($topic); ?>">
+        <section class="hmt-registry-topic" lang="<?php echo esc_attr($lang); ?>" data-topic="<?php echo esc_attr($topic); ?>" data-province="<?php echo esc_attr($province); ?>">
             <header class="hmt-registry-topic__banner">
                 <?php
                 if ($banner_id > 0 && wp_attachment_is_image($banner_id)) {
@@ -114,36 +121,24 @@ final class HMT_Registry_Topic_View {
                 <p><?php echo esc_html($city); ?></p>
                 <h2><?php echo esc_html($label); ?></h2>
             </header>
+            <?php HMT_Registry_Topic_Showcase::render($layout['top'], 'top', $lang); ?>
             <?php if (!$records) : ?>
                 <p><?php echo esc_html($en ? 'Verified editorial content is being prepared.' : 'Doğrulanmış içerik hazırlanıyor.'); ?></p>
             <?php endif; ?>
             <?php if ($pilot_chapters !== '') : ?>
                 <?php echo $pilot_chapters; ?>
             <?php else : ?>
-            <div class="hmt-registry-topic__sections">
-                <?php $index = 0; foreach ($records as $record) : ?>
-                    <section class="hmt-registry-topic__section" data-hmt-topic-section>
-                        <?php if ($motifs) :
-                            $motif = $motifs[$index % count($motifs)];
-                            $url = plugins_url('assets/topic-motifs/' . $motif . '.svg', HMT_DC_DIR . 'hmt-design-center.php');
-                            ?>
-                            <img class="hmt-registry-topic__motif" src="<?php echo esc_url($url); ?>" alt="" width="34" height="34" loading="lazy">
-                        <?php endif; ?>
-                        <h3><?php echo esc_html($record['title']); ?></h3>
-                        <?php if (!empty($record['district']) && is_string($record['district'])) : ?>
-                            <p class="hmt-registry-topic__district"><?php echo esc_html($record['district']); ?></p>
-                        <?php endif; ?>
-                        <p><?php echo nl2br(esc_html($record['description']), false); ?></p>
-                        <a href="<?php echo esc_url($record['source']); ?>"><?php echo esc_html($en ? 'Source' : 'Kaynak'); ?></a>
-                    </section>
-                <?php $index++; endforeach; ?>
-            </div>
+                <?php HMT_Registry_Topic_Chapters::render($topic, $lang, $chapter_data['sections'], $id_prefix); ?>
             <?php endif; ?>
-            <?php if ($listings) : ?>
+            <?php if ($chapter_data) {
+                HMT_Registry_Topic_Chapters::render_districts($chapter_data['districts'], $lang, $id_prefix);
+            } ?>
+            <?php HMT_Registry_Topic_Showcase::render($layout['bottom'], 'bottom', $lang); ?>
+            <?php if ($layout['directory']) : ?>
                 <section class="hmt-registry-topic__directory" aria-label="<?php echo esc_attr($en ? 'Local businesses' : 'Yerel işletmeler'); ?>">
                     <h3><?php echo esc_html($en ? 'Local businesses' : 'Yerel işletmeler'); ?></h3>
                     <ul>
-                        <?php foreach ($listings as $id) : ?>
+                        <?php foreach ($layout['directory'] as $id) : ?>
                             <li><a href="<?php echo esc_url(get_permalink($id)); ?>"><?php echo esc_html(get_the_title($id)); ?></a></li>
                         <?php endforeach; ?>
                     </ul>

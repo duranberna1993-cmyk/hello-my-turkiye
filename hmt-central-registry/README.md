@@ -4,6 +4,8 @@
 
 ## Kaynak ve kapsam
 
+81 ilde kullanılacak onaylı tasarım ve içerik referansı Zonguldak'tır. Bartın yalnızca ortak sistemin test alanıdır. Proje durumu, commit geçmişi ve sonraki çalışma sırası depo kökündeki [devir raporunda](../HMT-DEVAM-RAPORU.md) tutulur.
+
 | Kaynak | Kullanılan bölüm |
 |---|---|
 | Core 5.3.5, `core/class-hmt-central-core.php` | `provinces()` ve `topics()` anahtarları, etiketler ve sıra |
@@ -29,6 +31,10 @@ Geri alma için önizleme sabitlerini kapat veya eklentiyi devre dışı bırak.
 Kayıt seçeneğinin anahtarı `hmt_registry_content_<il>_<konu>_<dil>`. Her bölümde `province`, `topic`, `lang`, `status=verified`, `kind=editorial`, `section`, `title`, `description`, `source`, `verified_on` ve `order` alanları kullanılır. `district` ve `banner_id` isteğe bağlıdır. Kategori eşleşmeleri `hmt_registry_directory_categories_<il>` seçeneğinde konu başına doğrulanmış Directorist kategori kimlikleri olarak tutulur.
 
 `HMT_REGISTRY_CORE_CONTENT_PILOT=true` izole kurulumda etkinleştirildiğinde ortak kayıtlar Bartın Core sağlayıcısına eksik içerik için bağlanabilir. Mevcut sağlayıcı verisi önceliklidir. Tatil Planlayıcı ve Zonguldak içerik kayıtları bu bağlantının kapsamı dışındadır.
+
+0.3.0 ortak şablonu, Bartın eklentisi olmadan doğrulanmış kayıtları bölüm, görsel deste, resimli geçiş ve ilçe düğmelerine dönüştürür. Motif, 30 desen ve hareket stillerini Tasarım Merkezi'nden okur. `HMT_REGISTRY_BARTIN_LAYOUT_PREVIEW` yalnız 0.3.11 arşiv karşılaştırması içindir.
+
+Özel önizlemenin üst ve alt vitrinleri açıklama sayısından bağımsızdır. Vitrinler doğrulanmış Directorist il ve konu eşlemesiyle çalışır. Rezervasyonlar mevcut `HMTB_Planner::schedule()` arayüzünden okunur. Tarihi, görseli veya il/ilçe/kategori eşleşmesi uygun olmayan rezervasyonlar sponsor etiketi almaz. `tests/wordpress-shared-topic.php` gerçek WordPress, Directorist ve Tasarım Merkezi ile, rezervasyon arayüzü için sözleşme örneğiyle çalışır. Boş ve tek kullanımlık veritabanı ile `HMT_REGISTRY_RUN_DATABASE_FIXTURES` sabiti gerekir.
 
 ### SEO doğrulaması
 

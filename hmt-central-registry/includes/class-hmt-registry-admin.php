@@ -22,6 +22,7 @@ final class HMT_Registry_Admin {
         $card_url = HMT_Registry::card_url($province, $topic);
         $patterns = function_exists('hmt_dc_ds_ornament_patterns') ? (array) hmt_dc_ds_ornament_patterns() : array();
         $motions = function_exists('hmt_dc_ds_motions') ? (array) hmt_dc_ds_motions() : array();
+        $providers = self::providers($province, $topic, $lang);
         ?>
         <div class="wrap">
             <h1>HMT Merkezî Kayıt</h1>
@@ -54,9 +55,23 @@ final class HMT_Registry_Admin {
                             <?php if (is_string($settings[$field] ?? null)) : ?><code><?php echo esc_html($field . ' ' . $settings[$field]); ?></code><?php endif; ?>
                         <?php endforeach; ?>
                     </td></tr>
-                    <tr><th scope="row">Bartın bölüm işleyicisi</th><td><?php echo HMT_Registry_Bartin_Adapter::renderer_available() ? 'İzole önizlemeye bağlı' : 'Önizleme bağlantısı kapalı'; ?></td></tr>
-                    <tr><th scope="row">Merkezi Banner</th><td><?php echo class_exists('HMTB_Planner') ? 'Rezervasyon sağlayıcısı yüklü' : 'Rezervasyon sağlayıcısı bu istekte bulunamadı'; ?></td></tr>
-                    <tr><th scope="row">Directorist</th><td><?php echo post_type_exists(HMT_Registry_Directory::POST_TYPE) ? 'İşletme kayıt türü etkin' : 'İşletme kayıt türü bulunamadı'; ?></td></tr>
+                </tbody>
+            </table>
+            <h2>Bileşen kaynakları ve eşlemeler</h2>
+            <table class="widefat striped">
+                <thead><tr>
+                    <th scope="col">Bileşen</th><th scope="col">Eklenti / sürüm</th>
+                    <th scope="col">İl · Konu · Dil</th><th scope="col">Kayıt durumu</th>
+                </tr></thead>
+                <tbody>
+                    <?php foreach ($providers as $provider) : ?>
+                        <tr>
+                            <th scope="row"><?php echo esc_html($provider['component']); ?></th>
+                            <td><?php echo esc_html($provider['plugin']); ?><br><code><?php echo esc_html($provider['path']); ?></code></td>
+                            <td><code><?php echo esc_html($province . ' · ' . $topic . ' · ' . $lang); ?></code></td>
+                            <td><?php echo esc_html($provider['status']); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
             <h2>Doğrulanmış içerik (<?php echo esc_html((string) count($records)); ?>)</h2>
@@ -80,6 +95,70 @@ final class HMT_Registry_Admin {
             <?php endforeach; ?>
         </div>
         <?php
+    }
+
+    private static function providers(string $province, string $topic, string $lang): array {
+        $directory_map = HMT_Registry_Topic_View::directory_categories($province);
+        $query = HMT_Registry_Directory::query_args($province, $topic, $directory_map);
+        $category_ids = $query['tax_query'][1]['terms'] ?? array();
+        $protected = $topic === 'holiday_planner';
+        $reference = $province === 'zonguldak';
+        $page_id = HMT_Registry::verified_page_id($province, $lang);
+        $translation = HMT_Registry::translation_id($province, $lang);
+        $rows = array(
+            array('Bölüm şablonu ve ilçe düğmeleri', 'hmt-central-registry/hmt-central-registry.php',
+                $protected ? 'Tatil Planlayıcı korunuyor' : ($reference ? 'Zonguldak tasarım ve içerik referansı · özel önizleme' : 'Özel önizleme')),
+            array('İl sayfası ve konu yönlendirmesi', 'hmt-central-core/hmt-central-core.php',
+                $page_id ? 'İl kökü doğrulandı #' . $page_id : 'İl kökü veya dil henüz doğrulanmadı'),
+            array('Motif, desen ve kart hareketleri', 'hmt-design-center/hmt-design-center.php',
+                function_exists('hmt_dc_enabled') && hmt_dc_enabled() && function_exists('hmt_dc_ds_ornament_asset')
+                    && function_exists('hmt_dc_ds_motions') ? 'Tasarım arayüzü kullanılabilir' : 'Tasarım arayüzü bulunamadı'),
+            array('İşletme dizini', 'directorist/directorist-base.php',
+                $protected ? 'Önizleme kapsamı dışında' : ($category_ids ? 'İl kökü ve kategori eşleşti · #' . implode(', #', $category_ids)
+                    : 'Kullanılabilir il ve kategori eşlemesi yok')),
+            array('Üst / alt vitrin rezervasyonu', 'hmt-banner-planlayici/hmt-banner-planlayici.php',
+                $protected ? 'Önizleme kapsamı dışında' : (HMT_Registry_Topic_Showcase::schedule_available()
+                    ? 'Takvim arayüzü kullanılabilir · geçerli kayıtlar önizlemede okunur' : 'Takvim arayüzü bulunamadı')),
+            array('Mevcut vitrin yerleşimi', 'hmt-central-banner/hmt-central-banner.php',
+                $reference ? 'Zonguldak için kurulum envanteri · konu yerleşimi canlı çıktıda doğrulanır' : 'Bu il için mevcut vitrin yerleşimi doğrulanmadı'),
+            array('Canonical', 'seo-by-rank-math/rank-math.php', 'Son HTTP yanıtında doğrulanır'),
+            array('Dil alternatifi / hreflang', 'polylang/polylang.php',
+                $translation ? 'Karşılıklı il kökü doğrulandı #' . $translation . ' · konu etiketi HTTP yanıtında doğrulanır'
+                    : 'Karşılıklı il kökü doğrulanmadı'),
+        );
+        if ($province === 'bartin') {
+            $rows[] = array('Bartın test pilotu', 'hmt-bartin-21-pilot/hmt-bartin-21-pilot.php',
+                !$protected && HMT_Registry_Bartin_Adapter::renderer_available()
+                    ? 'Arşiv 0.3.11 bölüm işleyicisi · izole önizleme'
+                    : 'Pilot kapsamı · mevcut sürüm için kaynak doğrulaması ayrı yapılır');
+        }
+        if ($reference) {
+            $specific = array(
+                'places'=>array('hmt-zonguldak-places-data/hmt-zonguldak-places-data.php'),
+                'holiday_planner'=>array('hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge.php'),
+                'education'=>array('hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php', 'hmt-zonguldak-egitim/hmt-zonguldak-egitim.php'),
+                'events'=>array('hmt-events-editorial-only/hmt-events-editorial-only.php'),
+                'transport'=>array('hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php'),
+                'history'=>array('hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php'),
+            );
+            $rows[] = array('Konu gezinme kartları', 'hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php',
+                'Zonguldak il kökü kart kaynağı · konu sayfası bannerından bağımsız');
+            $rows[] = array('Konu işletme köprüsü', 'hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php',
+                'Zonguldak envanteri · seçili konu ve dilde çıktı doğrulaması gerekli');
+            foreach ($specific[$topic] ?? array() as $plugin) {
+                $rows[] = array('Zonguldak konu katmanı', $plugin, 'Konu envanteri · dilde etkin çıktı ayrıca doğrulanır');
+            }
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        $installed = get_plugins();
+        return array_map(static function ($row) use ($installed) {
+            list($component, $path, $status) = $row;
+            $data = $installed[$path] ?? null;
+            $plugin = $data ? $data['Name'] . ' ' . $data['Version'] . (is_plugin_active($path) ? ' · Etkin' : ' · Pasif')
+                : 'Kurulumda bulunamadı';
+            return compact('component', 'path', 'plugin', 'status');
+        }, $rows);
     }
 
     private static function selection(string $field, array $choices, string $default): string {

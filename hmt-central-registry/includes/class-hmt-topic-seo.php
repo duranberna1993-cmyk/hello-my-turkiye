@@ -61,9 +61,28 @@ final class HMT_Registry_Topic_SEO {
             $checks[$lang] = array(
                 'canonical_matches_topic' => ($row['canonical'] ?? null) === $url,
                 'alternate_matches_topic' => ($row['alternate'] ?? null) === $urls[$other],
+                'canonical_is_city_root' => ($row['canonical'] ?? null) === remove_query_arg('hmt_konu', $url),
+                'alternate_is_city_root' => ($row['alternate'] ?? null) === remove_query_arg('hmt_konu', $urls[$other]),
+                'noindex_observed' => self::noindex_observed($row),
             );
         }
         return array('status'=>'review', 'topic_urls'=>$urls, 'checks'=>$checks);
+    }
+
+    private static function noindex_observed(array $response): ?bool {
+        $sources = array_intersect_key($response, array('robots'=>true, 'x_robots_tag'=>true));
+        if (!$sources) {
+            return null;
+        }
+        foreach ($sources as $directives) {
+            foreach ((array) $directives as $value) {
+                // Bot-scoped directives are evidence of a restriction, regardless of the selected bot.
+                if (is_string($value) && preg_match('/(?:^|[\s,:])(?:noindex|none)(?:$|[\s,])/i', $value)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static function localized_root(int $id, string $lang): string {
