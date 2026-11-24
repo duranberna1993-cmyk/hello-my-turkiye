@@ -47,3 +47,10 @@ Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki
 - Metinler beyaz, işletme kartları açık krem tutuldu; aynı renge tamamen boyamak okunurluğu bozacağı için kart gövdeleri korunmuştur.
 - 1440 px masaüstü ve 390 px mobil ekranda gerçek Playwright ekran görüntüsü alındı. Resim yükleniyor, renkler doğru, yatay taşma sıfır. Mevcut 6 Directory kartı, 3+3 banner kartı, 21 konu korunur.
 - Değişiklik yalnızca Zonguldak `?hmt_konu=medical` için geçerlidir; site geneline veya diğer konu şablonlarına müdahale edilmez.
+
+
+## Medikal 1.2.6 — Sağlık menüsü, bölüm sırası ve etiketler (24.11.2026)
+- Sağlık Rehberleri: Sağlık, Eczaneler, Özel Klinikler, Diş Sağlığı, Psikoloji, Optikler, İşitme Cihazları (7 gerçek konu bağlantısı, Medikal kendine bağlanmaz).
+- SSS ile alt 3-kart banner yer değiştirdi: alt banner eski SSS alanında; SSS 21 konu alanından sonra. Sağlık Rehberleri ile İşletme Kayıt Alanı yer değiştirdi. Yeni sıra: alt banner → sağlık rehberleri → işletme kayıt alanı → 21 konu → SSS.
+- Yalnız Medikal işletme dizinindeki Sponsorlu Tanıtım / Aylık Üyelik Avantajları şeklinde yanlış görünen rozetlerin görünür metni HELLO MY ÖNERİYOR olarak düzeltildi. Reklam bannerlarının etiketleri, kayıtlar ve gerçek üyelik verileri değiştirilmedi.
+- WordPress 1.2.6 aktif; PHP/JS sözdizimi temiz, sunucu SEO/canonical HTTP 200 doğrulandı. Canlı DOM tıklama/piksel kabul testi tarayıcı kredisi nedeniyle ayrıca kontrol edilmeli. Geri alma önceki Medikal 1.2.5 ZIP sürümüdür.
