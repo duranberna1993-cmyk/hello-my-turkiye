@@ -158,33 +158,24 @@
     }
     const directoryTitle = main.querySelector('.hmtfood__section-head h2');
     if (directoryTitle) { directoryTitle.textContent = 'Zonguldak Medikal İşletmeleri'; }
-    // Medical-directory presentation labels ONLY. Preserve the underlying Directorist
-    // membership / payment fields and every Central Banner record untouched.
-    // The second badge describes the requested display category; it does not
-    // establish whether the business has actually paid for an advertisement.
-    const medicalPresentation = [
-      { name: 'hacettepe medikal', tier: 'ÜCRETLİ TANITIM' },
-      { name: 'ereğli medikal', tier: 'AYLIK TANITIM' },
-      { name: 'kardeşler tıbbi malzeme', tier: 'ÜCRETLİ TANITIM' }
+    // Respect the three explicitly requested, visible directory label types.
+    // Do not change Directorist payment / subscription records or banner labels.
+    const medicalDisplayLabels = [
+      { name: 'hacettepe medikal', label: 'ÜCRETLİ TANITIM' },
+      { name: 'ereğli medikal', label: 'AYLIK TANITIM' },
+      { name: 'kardeşler tıbbi malzeme', label: 'ÜCRETLİ TANITIM' }
     ];
     main.querySelectorAll('.hmtfood__card').forEach(function (card) {
       const heading = card.querySelector('h3, h4, .hmtfood__card-title, .hmtfood__name');
       const label = card.querySelector('.hmtfood__listing-label');
       if (!heading || !label) { return; }
-      const businessName = heading.textContent.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
-      const placement = medicalPresentation.find(function (entry) {
+      const businessName = heading.textContent.replace(/\\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+      const display = medicalDisplayLabels.find(function (entry) {
         return businessName.includes(entry.name);
       });
-      if (!placement) { return; }
-      label.textContent = 'HELLO MY ÖNERİYOR';
-      label.setAttribute('aria-label', 'Hello My Öneriyor');
-      const existing = card.querySelector('.hmt-medical-listing-tier');
-      if (existing) { existing.remove(); }
-      const tier = document.createElement('span');
-      tier.className = 'hmt-medical-listing-tier';
-      tier.textContent = placement.tier;
-      tier.setAttribute('aria-label', 'Tanıtım türü: ' + placement.tier);
-      label.insertAdjacentElement('afterend', tier);
+      if (!display) { return; }
+      label.textContent = display.label;
+      label.setAttribute('aria-label', display.label);
     });
 
     const oldGuide = main.querySelector('.hmtfood__supplement');
