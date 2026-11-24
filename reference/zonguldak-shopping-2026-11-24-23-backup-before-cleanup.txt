@@ -1,0 +1,477 @@
+<!-- wp:html -->
+<style id="hmt-shopping-first-paint-v2">
+html.hmt-shopping-active .hmtip .hmtip__hero,
+html.hmt-shopping-active .hmtip header.hmtmotion__cover{display:none!important;}
+html.hmt-shopping-active .entry-header .entry-title,
+html.hmt-shopping-active h1.entry-title{display:none!important}
+#hmt-shopping-direct-hero{display:none!important}
+html.hmt-shopping-active #hmt-shopping-direct-hero{
+ --hmt-shop-burgundy:#A3263A;--hmt-shop-cream:#FFF8F4;
+ display:grid!important;grid-template-columns:minmax(0,1fr);align-content:center;
+ position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;
+ min-height:clamp(440px,48vw,625px);width:100%;margin:0 0 34px;
+ padding:clamp(28px,5vw,70px);border-radius:10px;
+ background-image:linear-gradient(100deg,rgba(39,11,24,.91) 0%,rgba(58,17,32,.69) 45%,rgba(38,12,24,.18) 100%),url("https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg");
+ background-position:center center;background-size:cover;background-repeat:no-repeat;
+ color:var(--hmt-shop-cream);box-shadow:0 16px 34px rgba(40,9,21,.18);
+ font-family:"Tienne",Georgia,serif!important;
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero:before{
+ content:"✦";position:absolute;right:23px;top:8px;color:#FFF8F4;opacity:.34;
+ font:80px/1 Georgia,serif;transform:rotate(-15deg);z-index:-1;pointer-events:none
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero:after{
+ content:"◇  ✧  ◇";position:absolute;right:22px;bottom:15px;color:#FFF8F4;opacity:.28;
+ font:38px/1 Georgia,serif;pointer-events:none;z-index:-1
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-content{position:relative;z-index:1;max-width:840px}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-kicker{
+ display:inline-flex;align-items:center;min-height:35px;padding:8px 17px;border:1px solid rgba(255,248,244,.58);
+ background:rgba(123,30,51,.83);border-radius:5px;letter-spacing:.11em;
+ color:#FFF8F4!important;font:700 clamp(12px,1.5vw,16px)/1.35 "Tienne",Georgia,serif!important
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero h1{
+ color:#FFF8F4!important;margin:19px 0 14px!important;letter-spacing:-.025em;
+ font:700 clamp(34px,5.2vw,65px)/1.12 "Tienne",Georgia,serif!important;
+ text-shadow:0 4px 20px rgba(0,0,0,.26);text-decoration:none!important
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-desc{
+ color:#FFF8F4!important;max-width:800px;margin:0!important;
+ font:400 clamp(17px,2.2vw,24px)/1.62 "Tienne",Georgia,serif!important;
+ text-shadow:0 3px 13px rgba(0,0,0,.35)
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions{
+ display:flex;flex-wrap:wrap;gap:12px;margin-top:27px
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a{
+ display:inline-flex;align-items:center;justify-content:center;min-height:47px;
+ box-sizing:border-box;padding:13px 23px;background:#A3263A;border:1px solid #CA8F9B;
+ border-radius:5px;color:#FFF8F4!important;text-decoration:none!important;
+ font:700 15px/1.3 "Tienne",Georgia,serif!important;transition:background .2s,transform .2s
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a:last-child{
+ background:rgba(93,24,45,.9)
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a:hover{
+ background:#6A1A2D!important;transform:translateY(-2px)
+}
+html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a:focus-visible{outline:3px solid #FFF8F4;outline-offset:3px}
+html.hmt-shopping-active #hmtip-topic-shopping details,
+html.hmt-shopping-active ul[aria-label="Kaynaklar"],
+html.hmt-shopping-active #hmtip-topic-guide > details,
+html.hmt-shopping-active #hmtip-topic-shopping ul[aria-label="Kaynaklar"],
+html.hmt-shopping-active .hmt-shop-legacy-details{display:none!important}
+html.hmt-shopping-active :is(.hmt-shop-businesses,#hmtfood-list) :is(article,[class*="__card"],[class*="-card"],[class*="listing-item"]){
+ background-color:#FFF8F4!important;color:#302428!important;border-color:#E9CFCB!important;
+ box-shadow:0 8px 24px rgba(74,23,38,.08)!important
+}
+html.hmt-shopping-active :is(.hmt-shop-businesses,#hmtfood-list) :is(h2,h3,h4,p,span,a),
+html.hmt-shopping-active .hmt-shop-promo :is(h2,h3,h4,p,span,a),
+html.hmt-shopping-active #hmt-shop-premium :is(h2,h3,h4,p,span,a){
+ font-family:"Tienne",Georgia,serif!important;text-decoration:none!important
+}
+html.hmt-shopping-active .hmt-shop-promo{
+ background:linear-gradient(110deg,#552036,#A3263A)!important;color:#FFF8F4!important;
+ border:1px solid #A3263A!important;border-radius:10px!important;padding:clamp(20px,4vw,45px)!important
+}
+html.hmt-shopping-active .hmt-shop-promo :is(h2,h3,p,span,strong){color:#FFF8F4!important}
+html.hmt-shopping-active .hmt-shop-promo a[href*="/listeleme-ekle/"]{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ color:#6B2239!important;background:#FFF8F4!important;padding:12px 20px!important;
+ border-radius:5px!important;text-decoration:none!important
+}
+@media(max-width:620px){
+ html.hmt-shopping-active #hmt-shopping-direct-hero{min-height:470px;padding:28px 22px;border-radius:7px}
+ html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a{flex:1 1 145px;padding:12px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html.hmt-shopping-active #hmt-shopping-direct-hero .hmt-shopping-direct-actions a{transition:none!important;transform:none!important}
+}
+</style>
+<script id="hmt-shopping-route-bootstrap">
+(function(){"use strict";
+if(location.pathname.replace(/\/+$/,"/")==="/hmt-test/sehirler/zonguldak/"&&new URLSearchParams(location.search).get("hmt_konu")==="shopping"){
+ document.documentElement.classList.add("hmt-shopping-active");
+}
+})();
+</script>
+<section id="hmt-shopping-direct-hero" aria-labelledby="hmt-shopping-direct-title">
+  <div class="hmt-shopping-direct-content">
+    <span class="hmt-shopping-direct-kicker">HELLO MY TÜRKİYE · ZONGULDAK</span>
+    <h1 id="hmt-shopping-direct-title">Zonguldak Alışveriş Rehberi</h1>
+    <p class="hmt-shopping-direct-desc">Çarşıların renkleri, ustaların emeği, Karadeniz’in yöresel ürünleri</p>
+    <nav class="hmt-shopping-direct-actions" aria-label="Alışveriş rehberi hızlı bağlantılar">
+      <a href="#hmtfood-list">İşletmeleri keşfet</a>
+      <a href="https://hellomyturkiye.com/hmt-test/iletisim/">İşletmeni tanıt</a>
+    </nav>
+  </div>
+</section>
+<!-- /wp:html --><!-- wp:shortcode -->
+[hmt_integrated_province province="zonguldak" lang="tr" layout="motion"]
+<!-- /wp:shortcode -->
+<!-- wp:html -->
+<style id="hmt-zonguldak-hero-20261124">
+body.page-id-6984 .hmtip .hmtip__hero.hmtmotion__cover { isolation:isolate; }
+body.page-id-6984 .hmtip .hmtip__hero.hmtmotion__cover > img { object-fit:cover!important;object-position:center 46%;filter:none!important;opacity:1!important;mix-blend-mode:normal!important; }
+body.page-id-6984 .hmtip .hmtip__hero.hmtmotion__cover::after {background:linear-gradient(90deg,rgba(13,17,20,.56),rgba(13,17,20,.10))!important;}
+body.page-id-6984 .hmtip .hmtmotion__covertext {position:relative;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;}
+body.page-id-6984 .hmtip .hmtmotion__covertext .hmt-hero-slogan {display:table!important;max-width:100%;width:auto;padding:10px 18px;margin:0 0 16px;background:rgba(122,27,49,.79)!important;border:1px solid rgba(255,248,244,.48);border-radius:5px;color:#FFF8F4!important;font:700 clamp(12px,1.6vw,17px)/1.45 "Tienne",Georgia,serif!important;letter-spacing:.095em;box-shadow:0 8px 24px rgba(19,9,15,.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+body.page-id-6984 .hmtip .hmtmotion__covertext h2 {font-family:"Tienne",Georgia,serif!important;color:#FFF8F4!important;text-shadow:0 3px 16px rgba(0,0,0,.62);background:transparent!important;}
+body.page-id-6984 .hmtip .hmtmotion__covertext > p {font-family:"Tienne",Georgia,serif!important;color:#FFF8F4!important;max-width:790px;line-height:1.65;text-shadow:0 2px 12px rgba(0,0,0,.74);background:transparent!important;}
+body.page-id-6984 .hmtip .hmt-hero-actions {display:flex;gap:13px;flex-wrap:wrap;align-items:center;margin-top:24px;}
+body.page-id-6984 .hmtip .hmt-hero-actions a {font-family:"Tienne",Georgia,serif!important;color:#FFF8F4!important;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:46px;line-height:1.3;text-align:center;transition:transform .2s ease,background-color .2s ease,border-color .2s ease;}
+body.page-id-6984 .hmtip .hmt-hero-actions .hmt-hero-login {background:#A3263A!important;border:1px solid #c88794!important;padding:12px 23px;border-radius:5px;font-weight:700;box-shadow:0 5px 18px rgba(28,8,15,.24);}
+body.page-id-6984 .hmtip .hmt-hero-actions .hmt-hero-login:hover {background:#812136!important;}
+body.page-id-6984 .hmtip .hmt-hero-actions a:hover {transform:translateY(-2px);}
+body.page-id-6984 .hmtip .hmt-hero-actions a:focus-visible {outline:3px solid #FFF8F4;outline-offset:3px;}
+@media(max-width:640px) {
+ body.page-id-6984 .hmtip .hmtmotion__covertext .hmt-hero-slogan {padding:8px 12px;letter-spacing:.055em;}
+ body.page-id-6984 .hmtip .hmtmotion__covertext > p {font-size:clamp(14px,3.4vw,17px)!important;line-height:1.55;}
+ body.page-id-6984 .hmtip .hmt-hero-actions {gap:9px;}
+ body.page-id-6984 .hmtip .hmt-hero-actions a {min-height:44px;padding:10px 14px!important;}
+}
+@media(prefers-reduced-motion:reduce){body.page-id-6984 .hmtip .hmt-hero-actions a {transition:none!important;transform:none!important;}}
+</style>
+<script id="hmt-zonguldak-hero-script-20261124">
+(function(){
+"use strict";
+var PHOTO="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg";
+var LOGIN="https://hellomyturkiye.com/hmt-test/sign-in-2/";
+var DESC="Karadeniz’in kıyısında taşkömürünün mirası, antik kentler, yeşil vadiler ve sekiz ilçede yaşanan bir şehir. Zonguldak’ı doğası, kültürü ve insanıyla keşfedin.";
+function apply(){
+ if(location.pathname.replace(/\/+$/,"/")!=="/hmt-test/sehirler/zonguldak/" || new URLSearchParams(location.search).has("hmt_konu")) return;
+ if(!document.body.classList.contains("page-id-6984")) return;
+ var hero=document.querySelector(".hmtip .hmtip__hero.hmtmotion__cover");
+ if(!hero) return;
+ var content=hero.querySelector(".hmtmotion__covertext");
+ if(!content) return;
+ var img=hero.querySelector("img");
+ if(img && img.getAttribute("src")!==PHOTO){
+   img.removeAttribute("srcset");img.removeAttribute("sizes");
+   img.src=PHOTO;img.alt="Zonguldak kent merkezi, liman ve Karadeniz kıyısı";
+   img.width=2048;img.height=1365;img.setAttribute("fetchpriority","high");
+ }
+ var eyebrow=content.querySelector(".hmt-hero-slogan,.hmtip__eyebrow");
+ if(!eyebrow){eyebrow=document.createElement("span");content.insertBefore(eyebrow,content.firstChild);}
+ eyebrow.textContent="KARA ELMASIN BAŞKENTİ";
+ eyebrow.classList.add("hmt-hero-slogan");
+ var title=content.querySelector("h2,h1");if(title) title.textContent="Zonguldak";
+ var description=content.querySelector("p");
+ if(!description){description=document.createElement("p");if(title)title.insertAdjacentElement("afterend",description);else content.appendChild(description);}
+ description.textContent=DESC;
+ var explore=Array.from(content.querySelectorAll("a")).find(function(a){return a.getAttribute("href")==="#hmtip-profile" || a.textContent.toLocaleLowerCase("tr-TR").includes("şehri keşfet");});
+ if(!explore){explore=document.createElement("a");explore.className="hmtmotion__button";content.appendChild(explore);}
+ explore.href="#hmtip-profile";explore.textContent="Şehri keşfet ↓";
+ var actions=content.querySelector(".hmt-hero-actions");
+ if(!actions){actions=document.createElement("div");actions.className="hmt-hero-actions";explore.parentNode.insertBefore(actions,explore);}
+ actions.appendChild(explore);
+ var login=Array.from(actions.querySelectorAll("a")).find(function(a){return a.getAttribute("href")===LOGIN;});
+ if(!login){login=document.createElement("a");actions.appendChild(login);}
+ login.href=LOGIN;login.textContent="İşletme Girişi";login.className="hmt-hero-login";
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+window.addEventListener("load",apply,{once:true});
+})();
+</script>
+<!-- /wp:html --><!-- wp:html -->
+<style id="hmt-shop-premium-styles-20261124">
+body.hmt-shop-premium{--hsp-wine:#A3263A;--hsp-deep:#521928;--hsp-cream:#FFF8F4;--hsp-sand:#F6ECE4;--hsp-ink:#302428}
+body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover{min-height:clamp(470px,48vw,680px);position:relative;isolation:isolate}
+body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover>img{width:100%;height:100%;object-fit:cover!important;object-position:center 48%!important;filter:none!important;opacity:1!important}
+body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,9,17,.86),rgba(45,17,26,.52) 58%,rgba(30,14,19,.13))!important;z-index:0;pointer-events:none}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext{position:relative;z-index:2;max-width:850px;background:transparent!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmtip__eyebrow{display:inline-block;background:rgba(115,27,46,.78)!important;color:#FFF8F4!important;letter-spacing:.13em;border:1px solid #e9c5c0;padding:9px 16px;border-radius:4px;font-family:Tienne,Georgia,serif}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext h1,body.hmt-shop-premium .hmtip .hmtmotion__covertext h2{color:#FFF8F4!important;font-family:Tienne,Georgia,serif!important;font-weight:700;line-height:1.12;text-shadow:0 4px 22px rgba(0,0,0,.43)}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext p{color:#FFF8F4!important;font:400 clamp(16px,2vw,20px)/1.66 Tienne,Georgia,serif!important;max-width:765px;text-shadow:0 2px 12px rgba(0,0,0,.48)}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext a.hmtmotion__button{color:#FFF8F4!important;background:#A3263A!important;border-color:#A3263A!important;text-decoration:none!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext a.hmtmotion__button:hover{background:#721C30!important}
+body.hmt-shop-premium #hmtip-topic-guide{max-width:1190px;margin:0 auto;color:#302428}
+body.hmt-shop-premium #hmt-shop-premium{font:400 16px/1.78 Tienne,Georgia,serif;background:var(--hsp-cream);color:var(--hsp-ink);border-radius:10px;overflow:hidden}
+body.hmt-shop-premium #hmt-shop-premium *{box-sizing:border-box}
+body.hmt-shop-premium #hmt-shop-premium p{margin:0 0 17px;color:#4B3C3D;line-height:1.78}
+body.hmt-shop-premium #hmt-shop-premium h2{font:700 clamp(26px,3.5vw,40px)/1.25 Tienne,Georgia,serif;color:#682436;margin:0 0 19px}
+body.hmt-shop-premium #hmt-shop-premium h3{font:700 clamp(19px,2.25vw,25px)/1.3 Tienne,Georgia,serif;color:#622236;margin:0 0 10px}
+body.hmt-shop-premium #hmt-shop-premium a:not(.hmt-shop-cta){text-decoration:none;color:#89263B}
+body.hmt-shop-premium #hmt-shop-premium a:focus-visible{outline:3px solid #A3263A;outline-offset:4px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-intro{position:relative;overflow:hidden;background:radial-gradient(circle at 96% -40%,#E4CBBE 0,transparent 40%),linear-gradient(126deg,#FFF8F4,#F2E3DC);padding:clamp(24px,5vw,62px);border:1px solid #EBD3CF;border-left:6px solid #A3263A}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-intro:after{content:"◇ ✦ ◇";position:absolute;right:-12px;top:-16px;font-size:88px;color:#A3263A;opacity:.09;transform:rotate(-15deg);pointer-events:none}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-kicker{display:block;font:bold 12px/1.5 Tienne,Georgia,serif!important;text-transform:uppercase;letter-spacing:.16em;color:#A3263A!important;margin:0 0 12px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-lead{max-width:920px;font-size:clamp(16px,1.9vw,19px);line-height:1.8}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-nav a{border:1px solid #C9919F;border-radius:100px;padding:10px 15px;font:700 13px/1.3 Tienne,Georgia,serif;background:#fffdf9;transition:.23s ease}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-nav a:hover{background:#A3263A;color:#fff8f4}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter{position:relative;margin:0;padding:clamp(24px,4.2vw,56px);border-bottom:1px solid #E9D6D1;overflow:hidden}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter:before{position:absolute;right:2%;top:16px;font:700 114px/1 Georgia,serif;color:#A3263A;opacity:.063;pointer-events:none}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--mall:before{content:"▦"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--bazaar:before{content:"✥"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--cane:before{content:"❧"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--cloth:before{content:"◇"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--food:before{content:"✿"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--routes:before{content:"✧"}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--cane{background:linear-gradient(145deg,#F8EAE1,#FFF8F4)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--cloth{background:repeating-linear-gradient(135deg,#FAF2EC,#FAF2EC 14px,#F7EEE7 14px,#F7EEE7 15px)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter--food{background:linear-gradient(150deg,#FFF8F4,#F4E8DD)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-heading{max-width:880px;margin-bottom:25px;position:relative;z-index:1}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-heading:after{content:"";display:block;width:76px;height:3px;background:#A3263A;margin-top:17px;border-radius:30px;box-shadow:16px 0 0 #D8AFAD,32px 0 0 #E8D1CC}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card{position:relative;background:#FFFEFB;border:1px solid #E2C8C4;padding:24px;border-radius:9px;box-shadow:0 10px 27px rgba(80,27,38,.07);transition:transform .3s ease,box-shadow .3s ease}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card:before{content:"";height:5px;background:linear-gradient(90deg,#A3263A,#D0A0A6);position:absolute;top:0;left:0;right:0;border-radius:9px 9px 0 0}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(80,27,38,.15)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card h3{font-size:21px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card p{font-size:14px;margin-bottom:0}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-card .hmt-shop-tag{display:inline-block;padding:4px 10px;color:#8A2D42;background:#F6E9E4;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:14px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-media-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(18px,4vw,45px)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-media-split--reverse{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo{position:relative;margin:0;border-radius:10px;overflow:hidden;border:5px solid #FFF8F4;box-shadow:10px 12px 0 #EBD4CF,0 14px 30px rgba(66,20,29,.2);min-height:200px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,248,244,.64);z-index:1;pointer-events:none;border-radius:4px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo img{width:100%;height:clamp(230px,29vw,390px);object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo:hover img{transform:scale(1.075) rotate(-.6deg)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo--portrait img{object-position:center 40%}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-list{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:10px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-list li{position:relative;padding:10px 12px 10px 25px;background:rgba(255,255,255,.65);border-left:2px solid #B65C6D;border-radius:3px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-list li:before{content:"◆";position:absolute;left:8px;top:12px;color:#A3263A;font-size:9px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-route{border:1px solid #DDBDBB;border-radius:10px;padding:25px;background:linear-gradient(150deg,#fffefd,#f3e4df);position:relative}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-route .hmt-shop-number{display:block;color:#A3263A;font:bold 36px/1 Tienne,Georgia,serif;margin-bottom:17px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-faq details{margin:9px 0;background:#fffdf9;border:1px solid #E6CBC7;border-radius:8px;padding:18px 20px}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-faq summary{cursor:pointer;font-weight:700;color:#622236}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-faq details p{margin:13px 0 0}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final{background:linear-gradient(125deg,#4D1828,#A3263A);color:#FFF8F4;padding:clamp(24px,4vw,48px);position:relative;isolation:isolate;overflow:hidden}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final:before{content:"✦ ◇ ✦";position:absolute;top:-32px;right:15px;font-size:110px;opacity:.10;transform:rotate(-12deg);z-index:-1}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final h2,body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final p{color:#FFF8F4!important}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final .hmt-shop-kicker{color:#EED3CE!important}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+body.hmt-shop-premium #hmt-shop-premium a.hmt-shop-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:5px;text-align:center;font:700 15px/1.3 Tienne,Georgia,serif;color:#FFF8F4;text-decoration:none;background:#A3263A;border:1px solid #A3263A;transition:background .2s,transform .2s}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final a.hmt-shop-cta{background:#FFF8F4;color:#742239;border-color:#FFF8F4}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-final a.hmt-shop-cta--outline{background:transparent;color:#FFF8F4;border-color:#EBD0CB}
+body.hmt-shop-premium #hmt-shop-premium a.hmt-shop-cta:hover{transform:translateY(-2px)}
+body.hmt-shop-premium #hmt-shop-premium .hmt-shop-note{font-size:13px;color:#715E60;margin:18px 0 0}
+@media(max-width:850px){body.hmt-shop-premium #hmt-shop-premium .hmt-shop-grid,body.hmt-shop-premium #hmt-shop-premium .hmt-shop-routes{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmt-shop-premium #hmt-shop-premium .hmt-shop-media-split,body.hmt-shop-premium #hmt-shop-premium .hmt-shop-media-split--reverse{grid-template-columns:1fr;gap:25px}}
+@media(max-width:570px){body.hmt-shop-premium #hmt-shop-premium .hmt-shop-grid,body.hmt-shop-premium #hmt-shop-premium .hmt-shop-routes{grid-template-columns:1fr}body.hmt-shop-premium #hmt-shop-premium .hmt-shop-chapter{padding:25px 18px}body.hmt-shop-premium #hmt-shop-premium .hmt-shop-intro{padding:30px 19px}body.hmt-shop-premium #hmt-shop-premium .hmt-shop-photo img{height:250px}body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover{min-height:500px}body.hmt-shop-premium .hmtip .hmtmotion__covertext h2{font-size:clamp(30px,8vw,46px)!important}}
+@media(prefers-reduced-motion:reduce){body.hmt-shop-premium #hmt-shop-premium *,body.hmt-shop-premium #hmt-shop-premium *:before,body.hmt-shop-premium #hmt-shop-premium *:after{transition:none!important;animation:none!important;transform:none!important}}
+</style>
+<style id="hmt-shop-repair-20261124">
+body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover{background:linear-gradient(90deg,rgba(26,9,17,.73),rgba(26,9,17,.13)),url("https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg") center/cover no-repeat!important}
+body.hmt-shop-premium .hmtip .hmtip__hero.hmtmotion__cover>img{opacity:0!important;visibility:hidden!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext{z-index:5!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmtip__eyebrow{font-family:Tienne,Georgia,serif!important;background:rgba(135,32,55,.78)!important;color:#FFF8F4!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext :is(h1,h2,p){font-family:Tienne,Georgia,serif!important;color:#FFF8F4!important;text-decoration:none!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmt-shop-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:21px}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmt-shop-hero-actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border:1px solid #DDACB4!important;border-radius:5px!important;padding:12px 21px!important;background:#A3263A!important;color:#FFF8F4!important;font:700 15px/1.25 Tienne,Georgia,serif!important;text-decoration:none!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmt-shop-hero-actions a:hover{background:#751D31!important}
+body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmt-shop-hero-actions a.hmt-shop-hero-secondary{background:rgba(81,22,39,.89)!important}
+body.hmt-shop-premium :is(#hmt-shop-premium,#hmtip-topic-guide,#hmtfood-list,.hmt-shop-businesses,.hmt-shop-promo) a{text-decoration:none!important}
+body.hmt-shop-premium .hmt-shop-legacy-details,body.hmt-shop-premium #hmtip-topic-shopping details,body.hmt-shop-premium #hmtip-topic-shopping ul[aria-label="Kaynaklar"]{display:none!important}
+body.hmt-shop-premium #hmtfood-list :is(article,.card,[class*="listing-card"],[class*="business-card"],[class*="hmtfood-card"]),
+body.hmt-shop-premium .hmt-shop-businesses :is(article,.card,[class*="listing-card"],[class*="business-card"],[class*="hmtfood-card"]){background:#FFF8F4!important;background-color:#FFF8F4!important;border-color:#E1C6C1!important;color:#37252B!important}
+body.hmt-shop-premium #hmtfood-list :is(h2,h3,h4,p,span,a),body.hmt-shop-premium .hmt-shop-businesses :is(h2,h3,h4,p,span,a),body.hmt-shop-premium #hmt-shop-premium :is(h2,h3,h4,p,a,li,span,summary){font-family:Tienne,Georgia,serif!important}
+body.hmt-shop-premium .hmt-shop-promo{background:linear-gradient(120deg,#57192B,#A3263A)!important;background-color:#672035!important;color:#FFF8F4!important;border:1px solid #C58C98!important;border-radius:10px!important;padding:clamp(22px,4vw,42px)!important}
+body.hmt-shop-premium .hmt-shop-promo :is(h2,h3,h4,p,span,strong){color:#FFF8F4!important;font-family:Tienne,Georgia,serif!important}
+body.hmt-shop-premium .hmt-shop-promo a[href*="listeleme-ekle"]{display:inline-flex!important;align-items:center;justify-content:center;background:#FFF8F4!important;color:#6D2337!important;min-height:45px;padding:12px 20px!important;border:1px solid #FFF8F4!important;border-radius:5px!important;text-decoration:none!important}
+@media(max-width:600px){body.hmt-shop-premium .hmtip .hmtmotion__covertext .hmt-shop-hero-actions a{flex:1 1 145px;padding:11px 12px!important}}
+</style>
+<template id="hmt-shop-premium-template-20261124">
+<div id="hmt-shop-premium" aria-label="Zonguldak alışveriş rehberi">
+ <div class="hmt-shop-intro">
+  <span class="hmt-shop-kicker">Zonguldak / Şehir &amp; Yerel Yaşam / Alışveriş</span>
+  <h2>Çarşıdan Atölyeye: Zonguldak’ta Alışveriş Durakları</h2>
+  <p class="hmt-shop-lead">Zonguldak’ta alışveriş kültürü iki deneyimi bir araya getirir: güncel markaları bulabileceğiniz alışveriş merkezleri ve ustalığın kuşaktan kuşağa aktarıldığı ilçe çarşıları. Şehir merkezinde mağazalara göz atarken, Devrek’te baston işçiliğini, Karadeniz Ereğli’de elpek dokumasını, Çaycuma’da yöresel ürünleri keşfedebilirsiniz.</p>
+  <p>Hangi ilçede ne alınır, hangi çarşıya uğranır ve yerel bir ürünü seçerken nelere dikkat edilir? Ziyaretinizi daha iyi planlamanız için alışveriş duraklarını bir araya getirdik.</p>
+  <nav class="hmt-shop-nav" aria-label="Alışveriş rehberi içindekiler">
+   <a href="#hmt-shop-avm">◇ AVM’ler</a><a href="#hmt-shop-carsi">✧ Çarşılar</a><a href="#hmt-shop-baston">❖ El sanatları</a><a href="#hmt-shop-gida">✿ Yöresel ürünler</a><a href="#hmt-shop-rotalar">✦ Alışveriş rotaları</a>
+  </nav>
+ </div>
+ <section class="hmt-shop-chapter hmt-shop-chapter--mall" id="hmt-shop-avm">
+  <div class="hmt-shop-heading"><span class="hmt-shop-kicker">01 · Modern alışveriş</span><h2>Zonguldak Merkez ve Ereğli’deki alışveriş merkezleri</h2><p>Giyim, teknoloji, günlük ihtiyaçlar ve yeme-içme seçenekleri için AVM’ler şehrin alışveriş duraklarından. Mağaza ve sinema gibi hizmetlerin güncel durumunu ziyaret öncesinde ilgili işletmeden kontrol edin.</p></div>
+  <div class="hmt-shop-media-split" style="margin-bottom:30px">
+   <figure class="hmt-shop-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg" alt="Modern alışveriş merkezinin iç mekânından temsili fotoğraf; Zonguldak'taki belirli bir AVM değildir" width="2560" height="1441" loading="lazy" decoding="async"></figure>
+   <div><h3>İhtiyacınıza göre bir durak seçin</h3><p>Zonguldak Merkez’de AVM ziyaretiyle Gazipaşa Caddesi çevresinde yürüyüşü birleştirebilirsiniz. Karadeniz Ereğli’de ise Erdemir Caddesi ve ilçe çarşısındaki mağazaları bir arada değerlendirmek pratik bir seçenek.</p><p>Özellikle ulaşım ve otopark planı yaparken alışveriş merkezinin güncel girişini ve işletme saatini kontrol edin.</p></div>
+  </div>
+  <div class="hmt-shop-grid">
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Zonguldak Merkez</span><h3>WestaLife AVM</h3><p>Bülent Ecevit Caddesi çevresindeki alışveriş ve yaşam alanlarından biri. Mağazaların güncel açık olma durumunu ziyaretinizden önce doğrulayın.</p></article>
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Zonguldak Merkez</span><h3>Esas 67 Burda / Demirpark</h3><p>Milli Egemenlik Caddesi’ndeki alışveriş merkezi; Demirpark adıyla da biliniyor. İki ayrı AVM değil, aynı merkez için kullanılan adlardır.</p></article>
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Karadeniz Ereğli</span><h3>Özdemirpark AVM</h3><p>Erdemir Caddesi üzerinde mağaza, yeme-içme ve günlük ihtiyaçları aynı durakta değerlendirmek isteyenler için bir seçenek.</p></article>
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Karadeniz Ereğli</span><h3>Ereylin Alışveriş Merkezi</h3><p>Ereğli’nin diğer alışveriş noktalarından. İlçe merkezinde işlerinizi tamamlarken konumunu planınıza ekleyebilirsiniz.</p></article>
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Karadeniz Ereğli</span><h3>Ay City</h3><p>İlçe içindeki alternatif alışveriş merkezlerinden biri; mağaza ve hizmet bilgilerini gitmeden önce kontrol edin.</p></article>
+    <article class="hmt-shop-card"><span class="hmt-shop-tag">Alışveriş notu</span><h3>AVM mi, çarşı mı?</h3><p>Belirli markaları arıyorsanız AVM’leri, el emeği hediyeler ve yerel esnafla karşılaşmak istiyorsanız ilçe çarşılarını tercih edebilirsiniz.</p></article>
+  </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-chapter--bazaar" id="hmt-shop-carsi">
+   <div class="hmt-shop-heading"><span class="hmt-shop-kicker">02 · Sokakların ritmi</span><h2>Gazipaşa Caddesi’nden ilçe çarşılarına</h2></div>
+   <div class="hmt-shop-media-split hmt-shop-media-split--reverse">
+    <div><p>Alışverişin en canlı hâlini yalnızca AVM’lerde değil, caddelerde ve pasajlarda da görebilirsiniz. <strong>Zonguldak Merkez’de Gazipaşa Caddesi</strong> çevresi giyim, günlük ihtiyaçlar, kafe ve küçük mağazaları bir arada keşfetmek isteyenler için iyi bir başlangıçtır.</p>
+     <ul class="hmt-shop-list"><li><strong>Çaycuma:</strong> ilçe merkezi, pasajlar, cadde mağazaları ve yöresel ürün satıcıları</li><li><strong>Devrek:</strong> çarşı alışverişi ve baston ustalarının atölyeleri</li><li><strong>Alaplı, Kozlu ve Kilimli:</strong> yerel dükkânlar, küçük işletmeler ve semt pazarları</li><li><strong>Gökçebey:</strong> günlük ihtiyaçlara yönelik ilçe esnafı ve pazar alışverişi</li></ul>
+    </div>
+    <figure class="hmt-shop-photo hmt-shop-photo--portrait"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg" alt="Zonguldak şehir sokaklarında gerçek kent görünümü" loading="lazy" width="1400" height="1750" decoding="async"></figure>
+   </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-chapter--cane" id="hmt-shop-baston">
+   <div class="hmt-shop-heading"><span class="hmt-shop-kicker">03 · Ahşaba işlenen miras</span><h2>Devrek Bastoncular Çarşısı ve el emeği bastonlar</h2></div>
+   <div class="hmt-shop-media-split">
+    <figure class="hmt-shop-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-devrek-bastonu-gercek-vikicizer-scaled.jpg" alt="Devrek’e özgü geleneksel el işçiliğiyle yapılmış gerçek baston örnekleri" loading="lazy" decoding="async"></figure>
+    <div><p>Devrek’e yolunuz düşerse Bastoncular Çarşısı’na zaman ayırın. Burada yalnızca bir hediyelik eşya değil, yıllar içinde gelişmiş bir ahşap işçiliği geleneğinin izlerini görürsünüz. <strong>Coğrafi işaretli Devrek bastonu</strong>, oyma ve bezeme motifleriyle tanınır.</p><p>Atölye ziyareti mümkün olduğunda üretim sürecini ustasından dinlemek, el işçiliğini ve seri üretim ürünleri ayırt etmeyi kolaylaştırır. Desen, malzeme ve kullanım amacına göre ürün seçebilirsiniz.</p><p><strong>Alışveriş ipucu:</strong> Bastonun malzemesini, el işçiliği ayrıntılarını ve bakım önerisini satıcıya sorun; atölyelerin ziyaret saatleri değişebilir.</p></div>
+   </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-chapter--cloth" id="hmt-shop-elpek">
+  <div class="hmt-shop-heading"><span class="hmt-shop-kicker">04 · Dokumada yaşayan gelenek</span><h2>Karadeniz Ereğli’de elpek bezi</h2></div>
+  <div class="hmt-shop-media-split hmt-shop-media-split--reverse">
+   <div><p>Karadeniz Ereğli’nin geleneksel dokumacılığını tanımak için <strong>elpek bezi</strong> ürünlerine göz atın. Keten dokumadan üretilen kumaşlar, çeşitli kullanım ve hediyelik ürünlere dönüşüyor. Bu zanaat, Ereğli’nin tarih ve kültür rotasını alışverişle buluşturan duraklardan biridir.</p><p>Hazır ürünü satın alırken dokumanın özelliklerini, kullanım ve yıkama önerilerini öğrenin. Usta atölyelerine gitmeden önce ziyaret ve satış koşullarını teyit edin.</p></div>
+   <figure class="hmt-shop-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-elpek-bezi-gercek-kadi-commons.jpg" alt="Karadeniz Ereğli elpek bezinin gerçek geleneksel dokuma örneği" loading="lazy" decoding="async"></figure>
+  </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-chapter--food" id="hmt-shop-gida">
+  <div class="hmt-shop-heading"><span class="hmt-shop-kicker">05 · Eve götürülen tatlar</span><h2>Yöresel ürünler, ilçe pazarları ve şarküteriler</h2><p>Zonguldak’ın pazarlarında ve yöresel ürün dükkânlarında bölgenin zanaatı kadar mutfak kültürünü de tanıyabilirsiniz. Alışveriş yaparken ürünün üreticisini, saklama koşullarını ve güncelliğini kontrol edin.</p></div>
+  <div class="hmt-shop-media-split">
+   <figure class="hmt-shop-photo hmt-shop-photo--portrait"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zng-069-aynur-abla.jpg" alt="Zonguldak yerel yöresel ürün işletmesi gerçek fotoğrafı" loading="lazy" decoding="async"></figure>
+   <div>
+    <h3>Hangi yerel ürünlere bakılabilir?</h3>
+    <ul class="hmt-shop-list">
+     <li><strong>Çaycuma manda yoğurdu:</strong> bölgeyle özdeşleşen ve coğrafi işaretle korunan süt ürünü</li>
+     <li><strong>Zonguldak kestane balı:</strong> orman örtüsünün izlerini taşıyan yöresel bal</li>
+     <li><strong>Devrek kömeci ve simit çeşitleri:</strong> fırın ve yöresel ürün tezgâhlarında sorulabilecek yerel lezzetler</li>
+     <li><strong>Ev yapımı tarhana ve mevsimlik ürünler:</strong> ilçe pazarları ve üretici dükkânlarında karşılaşılabilecek ürünler</li>
+    </ul>
+    <p class="hmt-shop-note">Haftalık pazar günleri ve satıcılar değişebilir. Özellikle soğukta saklanması gereken ürünleri eve dönüş yolculuğunuza göre alın.</p>
+   </div>
+  </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-chapter--routes" id="hmt-shop-rotalar">
+  <div class="hmt-shop-heading"><span class="hmt-shop-kicker">06 · Gezerek alışveriş</span><h2>Zonguldak’ta üç pratik alışveriş rotası</h2><p>Ziyaretinizi çok sayıda uzak noktaya bölmek yerine aynı ilçe içindeki durakları art arda planlayın.</p></div>
+  <div class="hmt-shop-routes">
+   <article class="hmt-shop-route"><span class="hmt-shop-number">01</span><h3>Merkez: cadde &amp; AVM</h3><p>Gazipaşa çevresindeki mağazaları gezip zamanınız kalırsa alışveriş merkezlerinden birine geçin. Kıyı yürüyüşüyle tamamlayabilirsiniz.</p></article>
+   <article class="hmt-shop-route"><span class="hmt-shop-number">02</span><h3>Devrek: ustaların izi</h3><p>Bastoncular Çarşısı ve ulaşılabilir atölyeleri ziyaret edin. Ürün seçimini ustalık, malzeme ve kullanım amacına göre yapın.</p></article>
+   <article class="hmt-shop-route"><span class="hmt-shop-number">03</span><h3>Ereğli: çarşı &amp; elpek</h3><p>İlçe çarşısında yürüyün, elpek dokumalarını araştırın ve alışveriş merkezlerini ihtiyaçlarınıza göre programa ekleyin.</p></article>
+  </div>
+ </section>
+ <section class="hmt-shop-chapter hmt-shop-faq" id="hmt-shop-sss" aria-label="Alışveriş hakkında sık sorulan sorular">
+  <div class="hmt-shop-heading"><span class="hmt-shop-kicker">07 · Sık sorulan sorular</span><h2>Zonguldak alışverişi hakkında merak edilenler</h2></div>
+  <details><summary>Zonguldak Merkez’de hangi AVM’ler var?</summary><p>WestaLife AVM ve Esas 67 Burda (Demirpark adıyla da bilinir) Merkez’deki alışveriş noktalarıdır. Güncel mağaza bilgilerini işletmelerden teyit edin.</p></details>
+  <details><summary>Devrek bastonunu nereden alabilirim?</summary><p>Devrek Bastoncular Çarşısı ve baston ustalarının atölyeleri, üretimi tanımak ve ürünleri incelemek için uygun duraklardır. Açılış bilgilerini ziyaret öncesinde kontrol edin.</p></details>
+  <details><summary>Zonguldak’tan hangi yöresel ürünler alınır?</summary><p>Devrek bastonu, Ereğli elpek bezi, Çaycuma manda yoğurdu ve Zonguldak kestane balı öne çıkan örneklerdendir. Gıda ürünlerinin saklama koşullarını ve üretici bilgilerini kontrol edin.</p></details>
+ </section>
+ <section class="hmt-shop-final" aria-label="İşletmenizi rehbere ekleyin">
+  <span class="hmt-shop-kicker">İşletmeler için</span>
+  <h2>Zonguldak’ta işletmeniz mi var? Rehberde yerinizi alın.</h2>
+  <p>AVM içindeki mağazanızı, çarşı dükkânınızı, atölyenizi veya yöresel ürün işletmenizi Hello My Türkiye’nin Zonguldak rehberine ekleyebilirsiniz. Temel işletme kaydınızı ücretsiz oluşturabilir; mevcut kaydınızı yönetmek için hesabınıza giriş yapabilirsiniz.</p>
+  <div class="hmt-shop-ctas">
+   <a class="hmt-shop-cta" href="https://hellomyturkiye.com/hmt-test/listeleme-ekle/">İşletmeni Ücretsiz Ekle →</a>
+   <a class="hmt-shop-cta hmt-shop-cta--outline" href="https://hellomyturkiye.com/hmt-test/sign-in-2/">İşletme Girişi →</a>
+  </div>
+ </section>
+</div>
+</template>
+<script id="hmt-shop-repair-js-20261124">
+(function(){"use strict";
+function apply(){
+if(location.pathname.replace(/\/+$/,"/")!=="/hmt-test/sehirler/zonguldak/"||new URLSearchParams(location.search).get("hmt_konu")!=="shopping")return;
+document.body.classList.add("hmt-shop-premium");
+var hero=document.querySelector(".hmtip .hmtip__hero.hmtmotion__cover");
+if(hero){var t=hero.querySelector(".hmtmotion__covertext");if(t){
+var eye=t.querySelector(".hmtip__eyebrow");if(eye)eye.textContent="HELLO MY TÜRKİYE · ZONGULDAK";
+var h=t.querySelector("h1,h2");if(h)h.textContent="Zonguldak Alışveriş Rehberi";
+var p=t.querySelector("p");if(p)p.textContent="Çarşıların renkleri, ustaların emeği, Karadeniz’in yöresel ürünleri";
+var btn=t.querySelector(".hmtmotion__button"),row=t.querySelector(".hmt-shop-hero-actions");
+if(!row){row=document.createElement("div");row.className="hmt-shop-hero-actions";if(btn)btn.parentNode.insertBefore(row,btn);else t.appendChild(row);}
+if(btn){btn.textContent="İşletmeleri keşfet";btn.href="#hmtfood-list";row.appendChild(btn);}
+var promo=row.querySelector(".hmt-shop-hero-secondary");if(!promo){promo=document.createElement("a");promo.className="hmt-shop-hero-secondary";row.appendChild(promo);}
+promo.href="https://hellomyturkiye.com/hmt-test/iletisim/";promo.textContent="İşletmeni tanıt";
+}}
+Array.from(document.querySelectorAll(".hmtip h1,.hmtip h2,.hmtip h3,.hmtip h4,.hmtip summary")).forEach(function(h){
+if(h.closest("#hmt-shop-premium"))return;var title=(h.textContent||"").trim().toLocaleLowerCase("tr-TR");
+if(title.includes("bu konuyla ilgili ayrıntılı rehber")){var old=h.closest("details,article,section");if(old && !old.classList.contains("hmtip"))old.classList.add("hmt-shop-legacy-details");}
+if(title.includes("zonguldak’ın alışveriş işletmeleri")||title.includes("zonguldak'ın alışveriş işletmeleri")){
+var list=h.closest("section");if(list && !list.classList.contains("hmtip")){list.classList.add("hmt-shop-businesses");if(!document.getElementById("hmtfood-list"))list.id="hmtfood-list";}}
+if(title.includes("yerel esnafa destek")||title==="zonguldak’ta işletmeniz mi var?"||title==="zonguldak'ta işletmeniz mi var?"){
+var wrapper=h.closest("article,section,[class*=promo],[class*=banner]");if(wrapper && !wrapper.classList.contains("hmtip"))wrapper.classList.add("hmt-shop-promo");}
+});
+if(!document.getElementById("hmtfood-list")){var fallback=document.getElementById("hmtip-services");if(fallback){var a=document.createElement("span");a.id="hmtfood-list";a.setAttribute("aria-hidden","true");fallback.insertBefore(a,fallback.firstChild);}}
+var guide=document.getElementById("hmtip-topic-guide");if(guide)guide.querySelectorAll("details").forEach(function(el){if(!el.closest("#hmt-shop-premium"))el.classList.add("hmt-shop-legacy-details");});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+window.addEventListener("load",apply,{once:true});
+})();
+</script>
+<script id="hmt-shop-premium-script-20261124">
+(function(){
+"use strict";
+var URLBASE="https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=shopping";
+var HERO="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg";
+var TITLE="Zonguldak Alışveriş Rehberi | AVM, Çarşı ve Yöresel Ürünler";
+var DESC="Zonguldak alışveriş rehberi: WestaLife, Esas 67 Burda (Demirpark), Özdemirpark, Gazipaşa çarşısı, Devrek bastonu, elpek bezi ve yöresel ürünler.";
+function active(){
+ return location.pathname.replace(/\/+$/,"/")==="/hmt-test/sehirler/zonguldak/" && new URLSearchParams(location.search).get("hmt_konu")==="shopping" ;
+}
+function meta(key,value,mode){
+ var selector=(mode==="property"?'meta[property="'+key+'"]':'meta[name="'+key+'"]');
+ var n=document.head.querySelector(selector);
+ if(!n){n=document.createElement("meta");n.setAttribute(mode||"name",key);document.head.appendChild(n);}
+ n.content=value;
+}
+function setHero(){
+ var header=document.querySelector(".hmtip header.hmtip__hero.hmtmotion__cover");
+ if(!header)return;
+ var img=header.querySelector("img");
+ if(img){
+  if(img.getAttribute("src")!==HERO){img.removeAttribute("srcset");img.removeAttribute("sizes");img.src=HERO;}
+  img.alt="Renkli dokuma ürünlerinin sergilendiği geleneksel bir dükkân vitrini";
+  img.width=2048;img.height=1149;img.setAttribute("fetchpriority","high");
+ }
+ var text=header.querySelector(".hmtmotion__covertext");
+ if(!text)return;
+ var eyebrow=text.querySelector(".hmtip__eyebrow");
+ if(eyebrow)eyebrow.textContent="HELLO MY TÜRKİYE · ZONGULDAK";
+ var h=text.querySelector("h1,h2");if(h)h.textContent="Zonguldak Alışveriş Rehberi";
+ var p=text.querySelector("p");if(p)p.textContent="Çarşıların renkleri, ustaların emeği, Karadeniz’in yöresel ürünleri";
+ var btn=text.querySelector("a.hmtmotion__button");
+ if(btn){btn.href="#hmtfood-list";btn.textContent="İşletmeleri keşfet";}
+ var actions=text.querySelector(".hmt-shop-hero-actions");
+ if(!actions){actions=document.createElement("div");actions.className="hmt-shop-hero-actions";if(btn)btn.parentNode.insertBefore(actions,btn);else text.appendChild(actions);}
+ if(btn)actions.appendChild(btn);
+ var promo=actions.querySelector(".hmt-shop-hero-secondary");
+ if(!promo){promo=document.createElement("a");promo.className="hmt-shop-hero-secondary";actions.appendChild(promo);}
+ promo.href="https://hellomyturkiye.com/hmt-test/iletisim/";promo.textContent="İşletmeni tanıt";
+}
+function seo(){
+ document.title=TITLE;
+ meta("description",DESC);
+ meta("og:title",TITLE,"property");meta("og:description",DESC,"property");
+ meta("og:type","website","property");meta("og:url",URLBASE,"property");
+ meta("og:image",HERO,"property");meta("twitter:card","summary_large_image");
+ meta("twitter:title",TITLE);meta("twitter:description",DESC);meta("twitter:image",HERO);
+ var id="hmt-shop-collection-jsonld-20261124";
+ if(!document.getElementById(id)){
+  var el=document.createElement("script");el.type="application/ld+json";el.id=id;
+  el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","@id":URLBASE+"#webpage","name":TITLE,"description":DESC,"inLanguage":"tr-TR","url":URLBASE,"about":[{"@type":"Thing","name":"Zonguldak alışveriş merkezleri"},{"@type":"Thing","name":"Devrek bastonu"},{"@type":"Thing","name":"Elpek bezi"},{"@type":"Thing","name":"Çaycuma manda yoğurdu"}],"mainEntity":{"@type":"ItemList","name":"Zonguldak'ta alışveriş başlıkları","itemListElement":[{"@type":"ListItem","position":1,"name":"Alışveriş merkezleri"},{"@type":"ListItem","position":2,"name":"Çarşılar"},{"@type":"ListItem","position":3,"name":"El sanatları"},{"@type":"ListItem","position":4,"name":"Yöresel ürünler"}]}});
+  document.head.appendChild(el);
+ }
+}
+function render(){
+ if(!active())return;
+ document.body.classList.add("hmt-shop-premium");
+ setHero();
+ var tpl=document.getElementById("hmt-shop-premium-template-20261124");
+ if(!tpl)return;
+ var guide=document.getElementById("hmtip-topic-guide");
+ if(!guide){
+  var root=document.querySelector(".hmtip");
+  if(!root)return;
+  guide=document.createElement("section");guide.id="hmtip-topic-guide";
+  var where=root.querySelector("#hmtip-profile,#hmtip-services,#hmtip-topics");
+  if(where)root.insertBefore(guide,where);else root.appendChild(guide);
+ }
+ if(guide.querySelector("#hmt-shop-premium")){seo();return;}
+ var markup=tpl.innerHTML.trim();
+ var ad=guide.querySelector('[class*="banner"],[class*="sponsor"],[class*="ad-slot"],[id*="banner"]');
+ if(ad){
+  Array.from(guide.children).forEach(function(n){if(/^(H2|H3|P|UL)$/i.test(n.tagName)){n.hidden=true;}});
+  guide.insertAdjacentHTML("afterbegin",markup);
+ }else{
+  guide.innerHTML=markup;
+ }
+ seo();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render,{once:true});else render();
+window.addEventListener("load",render,{once:true});
+})();
+</script>
+<!-- /wp:html -->
