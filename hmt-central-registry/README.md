@@ -98,3 +98,17 @@ PHP render kaynağı, DOM etkileşimleri ve sahadan Core Web Vitals ölçümleri
 WordPress yöneticisi, kompakt çıktıyı **Araçlar → HMT Merkezî Kayıt → Teknik denetim** altında
 içe aktarabilir. Panel aynı ortamdan en fazla 100 adresin son içe aktarılan grubunu gösterir.
 Ham veri ve eski taramalar çalışma alanında tutulur.
+
+Chromium kontrolü için Node.js ve Playwright kurulu bir ortamda en fazla 12 adres
+seçin. Test 1440, 768, 390 ve 320 pikselde yatay taşma, H1, hesaplanan font,
+çerez paneli, yükleme hataları ve Zonguldak TR Tatil Planlayıcı'nın 1/30 sınırlarını kaydeder.
+
+```sh
+node hmt-central-registry/tools/browser-audit.cjs \
+  https://hellomyturkiye.com/hmt-test/ /tmp/hmt-browser-pages.txt /tmp/hmt-browser.json
+```
+
+Ortamın sağladığı CA ve HTTPS proxy üzerinden doğrulanmış GET yanıtlarını
+kullanmak için `HMT_AUDIT_VERIFIED_PROXY=1`, `HTTPS_PROXY` ve `NODE_EXTRA_CA_CERTS`
+ayarlanabilir. Sistem Chromium yolu `HMT_AUDIT_CHROMIUM` ile verilebilir.
+İstek kısıtları nedeniyle sonuçlar Lighthouse veya saha Core Web Vitals ölçümü olarak kullanılmaz.
