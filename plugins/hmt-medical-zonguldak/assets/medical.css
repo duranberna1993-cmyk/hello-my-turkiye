@@ -608,27 +608,4 @@ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-related__i
   line-height:1.4;
   box-shadow:0 4px 10px rgba(55,28,68,.12);
 }
-/* Original red HELLO MY label remains; requested display tier is a quiet secondary tag. */
-html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood__card .hmt-medical-listing-tier {
-  display:inline-flex;
-  align-items:center;
-  width:fit-content;
-  max-width:100%;
-  margin:5px 0 7px 7px;
-  padding:5px 9px;
-  border:1px solid #a3263a;
-  border-radius:6px;
-  background:#fff8f4;
-  color:#a3263a;
-  font-size:11.5px;
-  font-weight:800;
-  line-height:1.3;
-  letter-spacing:.025em;
-  vertical-align:middle;
-}
-@media (max-width:720px) {
-  html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood__card .hmt-medical-listing-tier {
-    margin-left:0;
-    margin-top:7px;
-  }
-}
+
