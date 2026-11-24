@@ -1,4 +1,4 @@
-# HMT Zonguldak Özel Klinikler 1.0.0
+# HMT Zonguldak Özel Klinikler 1.0.1
 
 Yalnızca https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=private_clinics görünümünde çalışır.
 
@@ -15,3 +15,5 @@ Kapsam:
 - Resmî butonlar: Zonguldak İl Sağlık Müdürlüğü, e-Nabız, MHRS (kamu randevusu), e-Devlet, SGK, 112, 184
 - Randevu, fiyat veya belirli branşın herhangi bir firmada bulunduğu iddia edilmez
 - Geri alma: Sadece hmt-private-clinics-zonguldak eklentisini kapatın
+
+- Hero ikinci buton: İşletmeni Tanıt → `/hmt-test/iletisim/` (kullanıcının sağladığı link). Alt işletme paneli ücretsiz kayıt ve giriş bağlantılarını korur.
