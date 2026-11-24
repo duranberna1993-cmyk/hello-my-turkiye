@@ -17,10 +17,12 @@ final class HMT_Registry_Guide_Navigation {
                 'hmt-guide-navigation', array(__CLASS__, 'settings_page'));
         });
         add_action('admin_init', static function () {
-            register_setting('hmt_guide_navigation', self::OPTION, array(
+            $switch = array(
                 'type'=>'string', 'default'=>'off',
                 'sanitize_callback'=>static function ($value) { return $value === 'on' ? 'on' : 'off'; },
-            ));
+            );
+            register_setting('hmt_guide_navigation', self::OPTION, $switch);
+            register_setting('hmt_guide_navigation', HMT_Registry_Health_Design::OPTION, $switch);
         });
         add_action('template_redirect', static function () use ($plugin_file) {
             $enabled = defined('HMT_REGISTRY_GUIDE_NAVIGATION')
@@ -70,7 +72,9 @@ final class HMT_Registry_Guide_Navigation {
                 <?php settings_fields('hmt_guide_navigation'); ?>
                 <label><input type="checkbox" name="<?php echo esc_attr(self::OPTION); ?>" value="on"
                     <?php checked('on', get_option(self::OPTION)); ?>> Zonguldak TR/EN ortak 15 ana konu gezinmesini kullan</label>
-                <p>İşaret kaldırılıp kaydedildiğinde mevcut gezinme geri gelir.</p>
+                <p><label><input type="checkbox" name="<?php echo esc_attr(HMT_Registry_Health_Design::OPTION); ?>" value="on"
+                    <?php checked('on', get_option(HMT_Registry_Health_Design::OPTION)); ?>> Zonguldak Türkçe Sağlık Rehberleri ortak kart görünümünü kullan</label></p>
+                <p>Bir seçeneğin işareti kaldırılıp kaydedildiğinde ilgili önceki görünüm geri gelir.</p>
                 <?php submit_button(); ?>
             </form>
         </div>

@@ -39,9 +39,16 @@ function is_page($id = 0) { return $id === 0 || $id === get_queried_object_id();
 function is_singular($type = '') { return $type === 'page'; }
 function get_permalink($id) { return home_url($id === 6985 ? '/en/cities/zonguldak/' : '/sehirler/zonguldak/'); }
 function add_query_arg($key, $value, $url) { return $url . '?' . rawurlencode($key) . '=' . rawurlencode($value); }
+function remove_query_arg($key, $url) {
+    [$base, $query] = array_pad(explode('?', $url, 2), 2, '');
+    parse_str($query, $args);
+    unset($args[$key]);
+    return $args ? $base . '?' . http_build_query($args) : $base;
+}
 function esc_attr($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 function esc_html($value) { return esc_attr($value); }
 function esc_url($value) { return esc_attr($value); }
+function esc_url_raw($value) { return (string) $value; }
 function get_option($key, $default = false) { return $GLOBALS['state']['options'][$key] ?? $default; }
 function wp_get_attachment_image_url($id, $size) { return $id === 501 ? content_url('uploads/approved-education.jpg') : false; }
 function wp_attachment_is_image($id) { return $id === 501; }
@@ -53,6 +60,11 @@ function wp_add_inline_style($name, $style) { $GLOBALS['state']['inline_style'] 
 function current_user_can($cap) { return $cap === 'manage_options' && $GLOBALS['state']['admin']; }
 function is_wp_error($value) { return false; }
 function post_type_exists($value) { return false; }
+function taxonomy_exists($value) { return false; }
+function wp_unique_id($prefix = '') {
+    static $id = 0;
+    return $prefix . ++$id;
+}
 function get_post($id) {
     return (object) array('post_status'=>'publish', 'post_type'=>'page', 'post_name'=>'zonguldak',
         'post_parent'=>$id === 6985 ? 1519 : 1738);
@@ -74,6 +86,16 @@ require $photos . '/hmt-directorist-photo-bridge.php';
 require dirname(__DIR__) . '/hmt-central-registry.php';
 
 hmt_check(HMT_CENTRAL_CORE_VERSION === '5.3.5' && HMT_DC_VERSION === '1.6.1', 'exact Core and Design Center versions loaded');
+foreach (array('health','medical','pharmacies','private_clinics','dentistry','psychology','opticians','hearing_aids') as $health_topic) {
+    hmt_check(HMT_Registry_Health_Design::scope('zonguldak', 'tr', 6984, $health_topic)
+        === array('province'=>'zonguldak','lang'=>'tr','topic'=>$health_topic), 'eligible health topic: ' . $health_topic);
+}
+foreach (array('places','holiday_planner','hospital','hospitals',array('health')) as $unrelated_topic) {
+    hmt_check(HMT_Registry_Health_Design::scope('zonguldak', 'tr', 6984, $unrelated_topic) === null,
+        'non-health or malformed request excluded');
+}
+hmt_check(HMT_Registry_Health_Design::scope('bartin', 'tr', 6984, 'health') === null
+    && HMT_Registry_Health_Design::scope('zonguldak', 'en', 6984, 'health') === null, 'province and locale mismatch excluded');
 hmt_check(HMT_Central_Core::modules()['integrated_pilot']['status'] === 'active'
     && shortcode_exists('hmt_integrated_province') && shortcode_exists('hmt_integrated_topic'), 'Core pilot and existing shortcodes registered');
 $photo_hook = array('HMT_Zonguldak_Directorist_Photo_Bridge_020', 'replace');
