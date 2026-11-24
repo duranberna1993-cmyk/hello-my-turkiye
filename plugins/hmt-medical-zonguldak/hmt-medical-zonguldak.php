@@ -114,7 +114,7 @@ function hmt_medical_zonguldak_clean_head( $html ) {
     $head .= '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
     $title = 'Zonguldak Medikal Firmaları, Tıbbi Cihazlar ve Rehber | HMT';
     $url = home_url( '/sehirler/zonguldak/?hmt_konu=medical' );
-    $cover = content_url( 'plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp' );
+    $cover = content_url( 'uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg' );
     $head .= '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
     $head .= '<meta property="og:type" content="website">' . "\n";
     $head .= '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
