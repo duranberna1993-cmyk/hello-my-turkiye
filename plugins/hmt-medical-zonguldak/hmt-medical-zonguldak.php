@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Medikal — İzole Tasarım Katmanı
  * Description: Yalnızca Zonguldak test sayfasının medical görünümünü zenginleştirir; il kısa koduna, reklam içeriklerine ve diğer konulara dokunmaz.
- * Version: 1.2.2
+ * Version: 1.2.5
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-medical-zonguldak
@@ -18,8 +18,8 @@ function hmt_medical_zonguldak_is_target() {
 add_action( 'wp_enqueue_scripts', function () {
     if ( ! hmt_medical_zonguldak_is_target() ) { return; }
     $base = plugin_dir_url( __FILE__ );
-    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.2' );
-    wp_enqueue_script( 'hmt-medical-zonguldak', $base . 'assets/medical.js', array(), '1.2.2', true );
+    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.5' );
+    wp_enqueue_script( 'hmt-medical-zonguldak', $base . 'assets/medical.js', array(), '1.2.5', true );
 }, 99 );
 
 add_filter( 'rank_math/frontend/title', function ( $title ) {
