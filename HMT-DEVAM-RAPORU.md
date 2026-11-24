@@ -275,3 +275,73 @@ Zonguldak'ın çalışma ortamında etkin konu katmanları arasında Gezilecek Y
 
 - Banner ekranında bu üçü **Alanı** ekiyle gösteriliyor. İncelenen rezervasyon tablosunda kayıt satırı yoktu. Yuva tipi tek başına sözleşme, ödeme veya Directorist üyeliği belirtmez. Listede ekin düşmesi, alanı doğrulanmış ticari statü gibi gösterebilir. 1.2.7 dalı işletme adına göre etiket değiştiriyor. Eşleme için işletme ID'si, il/konu/yerleşim, editoryal öneri ve doğrulanmış ücretli durum ayrı taşınmalı. Gerçek sponsor açıklaması görünür kalmalı. Etiket ve rezervasyon verisi değiştirilmedi. [Medikal 1.2.7 taslağı](https://github.com/duranberna1993-cmyk/hello-my-turkiye/tree/fix/zonguldak-medical-badges-purple-20261124/plugins/hmt-medical-zonguldak)
 - Mavi görsel ve Live Fix etkin korunuyor. 1.2.7 birleşimi dağıtılmadı. Kurulu Optikler **1.0.2** ile bulunan **1.0.1** ZIP farklı. Diş **1.0.0** ve İşitme **1.0.0** arşivleri bulundu fakat kaynak aktarımı DNS hatasıyla tamamlanamadı. Etkin dosyalarla doğrulanmış tam PHP/CSS/JS/SVG yedekleri henüz GitHub'a alınmadı. Güncel Optikler ve Live Fix kaynakları da açık.
+
+## Zonguldak ilk açılış — Sağlık ana rehberi 1.1.0 (24 Kasım 2026)
+
+### 1. Başlangıçta mevcut sistemin durumu
+
+Test ortamında Core 5.3.5, Tasarım Merkezi 1.6.1, Merkezî Kayıt 0.4.2, Merkezi Banner 0.4.4 ve Directorist 8.12 etkin. `hmt_integrated_province` ve Core konu rotası temel HTML'yi üretiyordu. Sağlık 1.0.2'nin `assets/health.js` dosyası DOMContentLoaded sonrasında mevcut bölümü değiştiriyor, görseli, ilçe kartlarını, SSS ve rehberler alanını ekliyordu. Optikler 1.0.2, İşitme 1.0.0, Diş 1.0.0 ve Medikal 1.2.6 + Live Fix 1.0.1 etkin.
+
+### 2. Değiştirilen dosyalar ve eklentiler
+
+Mevcut `plugins/hmt-health-zonguldak` eklentisi 1.1.0. Giriş PHP dosyası sürümü ve test ortamını seçer. `first-render.php` Core kabuğunda sınırlı dönüşümü, `health-sections.json` taşınan statik içerik ve bağlantıları, `tests/first-render.php` HTML regresyonlarını tutar. Mevcut CSS, SVG ve uyumluluk betiği korunur. Merkezî Kayıt 0.4.2 sürümü ve ortak sağlık CSS'i bu turda değiştirilmedi.
+
+### 3. Tamamlanan düzeltmeler
+
+Türkçe Sağlık ana rehberi `?hmt_konu=health` için hero, ana içerik, mevcut seçkiler, ilçeler, ilgili rehberler, SSS ve kayıt alanı ilk PHP yanıtına taşındı. Eski oluşturma betiği başarılı yanıttan kaldırılıyor. İlçe ve SSS'nin yerel HTML açılır kart işlevleri devam ediyor. Tanınmayan Core kabuğunda eski işleyiş korunur. İnceleme sekiz sağlık görünümünde devam etti. Eczanelerde Zonguldak Eczacı Odasına giden nöbet bağlantısı ve 9199/9200/9201 sahiplenme bağlantıları görüldü. Üç işletmenin adres ve ruhsat kayıtları harici kaynaklarla tek tek eşleştirilmedi. Mevcut ticari işaretlere yazılmadı. [Resmî nöbet listesi](https://www.zeo.org.tr/nobetci-eczaneler) · [Eczane reklamı hakkında meslek odası açıklaması](https://www.izmireczaciodasi.org.tr/duyuru/eczacilarimizin-sosyal-medya-ve-internet-kullanimi-hakkinda-7199)
+
+### 4. Her sayfanın test sonuçları
+
+| Zonguldak görünümü | İlk HTTP yanıtı | Chrome notu |
+| --- | --- | --- |
+| `İl kökü` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `places` | 200 | 390 px regresyon. İki banner, ortak gezinme ve footer var. Sağlık SSR işareti yok. |
+| `holiday_planner` | 200 | 390 px regresyon. 30 seçim var. 1 ve 30 günlük plan oluşturuldu; gezinme ve iki banner korunuyor. |
+| `events` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `restaurants` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `accommodation` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `beaches` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `transport` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `history` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `shopping` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `education` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `health` | 200 | 1440/768/390 px. 8 ilçe, 10 SSS, 7 sağlık bağlantısı + Hastaneler; ilçe ve SSS tıklamaları geçti. |
+| `economy` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `municipality` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `sports` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `about` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `medical` | 200 | 390 px. 7 bağlantı, 2 banner, 6 dizin kaydı. İlk çıktı JS dönüşümü sürüyor. |
+| `private_clinics` | 200 | 390 px. 7 bağlantı, 1 banner, 3 dizin kaydı. |
+| `pharmacies` | 200 | 390 px. 7 bağlantı, 8 ilçe, 2 banner, 3 dizin kaydı ve üç kayıt kimliğine bağlı sahiplenme bağlantısı. |
+| `dentistry` | 200 | 390 px. 7 bağlantı, 1 banner, 3 dizin kaydı. |
+| `psychology` | 200 | 390 px. 7 bağlantı, 1 banner, 3 dizin kaydı. |
+| `opticians` | 200 | 390 px. 7 bağlantı, 1 banner, 3 dizin kaydı. |
+| `hearing_aids` | 200 | 390 px. 7 bağlantı, 1 banner, 3 dizin kaydı. |
+| `hospitals` | 200 | Bu turda görsel açılış testi yapılmadı. |
+| `hospital` | 200 | Bu turda görsel açılış testi yapılmadı. |
+
+Sekiz sağlık görünümündeki 390 px örneklerinde yatay taşma yok. Yedi alt rehberin her birinde 7 sağlık bağlantısı ve kendine bağlantı olmaması doğrulandı. Alt rehberlerde test sırasında mevcut sayfa oluşturma betiği hâlâ yüklendi. PHP lint, ZIP bütünlüğü ve yerel WordPress ile dokuz ilk-çıktı testi geçti.
+
+### 5. İlk yükleme performans bulguları
+
+Sağlık ham sunucu çıktısı 27 başlıktan 85 başlığa geçti. Eski ikinci Sağlık başlığı yerine ilk yanıtta özgün hero ve konu metni geldi. Chrome 1440/768/390 px'de SSR işaretini ve eski sağlık betiğinin bulunmadığını doğruladı. Başlık, meta açıklaması, canonical ve robots aynı kaldı. Bu ölçüm CLS değildir. WordPress laboratuvar aracı self-hosted Jetpack sitesini desteklemedi. Yerel Chrome geliştirici araçları için bilgisayar yetkisi verilmediğinden Lighthouse, yavaş ağ ve ilk kare kaydı alınamadı.
+
+### 6. Korunan özellikler
+
+Tatil Planlayıcı'nın 1 ve 30 günlük sonuçları, Gezilecek Yerler ve Planlayıcı bannerları, footer, ortak navigasyon ve Sağlık ana rehberinin sekiz ilçe kartı kontrol edildi. İngilizce Sağlık ve Bartın yanıtlarında yeni PHP işareti bulunmadı. İşletme, banner yuvası, üyelik, rezervasyon veya tarih verisine yazım yapılmadı. Yayın yalnız `/hmt-test` için.
+
+### 7. Kalan teknik sorunlar
+
+Zonguldak'ın diğer konu görünümlerinin PHP'ye taşınması ve her biri için film şeridi/CLS kabulü açık. Medikal 1.2.7 taslağı ve Live Fix birleştirilmedi. 9194, 9195 ve 9197'nin önceki denetimde boş olduğu görülen doğrulama kutularına dayanarak ücretli statü ilan edilmemeli. Kimlik bazlı etiket sağlayıcısı henüz devrede değil. Optikler 1.0.2 ve Live Fix 1.0.1 tam kaynakları bulunamadı. Diş ve İşitme ZIP'leri bulundu fakat aktarım yeniden DNS hatasına takıldı. Kaynaklar doğrulanana kadar bu paketler değiştirilmedi.
+
+### 8. Geri alma yöntemi
+
+Sağlık 1.0.2 dosyalarının GitHub blob kimlikleri doğrulandı ve ZIP yeniden oluşturuldu. SHA-256: `5f2af3cfa03b7097df33cd6ea667a7736b0e600bef2838153df321f5fddd15fa`. Geri dönüşte aynı eklentiye 1.0.2 yüklenir. Alternatif olarak `HMT_HEALTH_LEGACY_RENDER` sabiti `true` yapılır. Gerektiğinde yalnız Sağlık adresi önbelleği yenilenir. [1.0.2 tam kaynak](https://github.com/duranberna1993-cmyk/hello-my-turkiye/tree/17fdf86fcbfd7b6d5f544e0613af6a33793dde9c/plugins/hmt-health-zonguldak)
+
+### 9. Sonraki çalışma için öncelikler
+
+Eczaneler, Özel Klinikler ve Psikoloji'nin eşleşen kurulu kaynaklarıyla ilk sunucu çıktısı ve mevcut DOM'ı karşılaştır. Statik parçaları PHP'ye taşırken dinamik filtreleri aynı düğümlere bağla. Medikal'i geçici katmanın tam yedeğiyle birleştir. Diğer konuları kendi motif ve dinamik davranışlarına göre ayrı doğrula. Eczaneler için sponsor katmanı eklemeden önce mevzuat ve uygulama kapsamını teyit et. 81 il geneline etkinleştirme ve canlı yayın ayrı onaya bağlı.
+
+### 10. Commit bağlantıları
+
+[Sağlık 1.1.0 PHP uygulaması ve testleri](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/519b98790a87a43dd9020a9d0c11957386281f51) · [Önceki 0.4.2 devir kaydı](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/17fdf86fcbfd7b6d5f544e0613af6a33793dde9c)
