@@ -36,3 +36,24 @@
 - **Canlıya dağıtım yapılmadı.** WordPress'teki alışveriş v0.2.0 eklentisi etkin bırakıldı; başka modüller değiştirilmedi.
 
 **Son karar:** Özgün PHP/JS/CSS dosyaları WordPress yönetim dosya düzenleyici, yetkili SFTP/cPanel veya Codex'in bağlantılı çalışma alanı üzerinden okunabildiğinde önce v0.2.0 yedeği alınmalı, ardından mevcut dosya üzerinde noktasal güncelleme yapılıp gerçek tarayıcı kabulü tamamlanmalıdır. Yeni blok yapıştırma yöntemine dönülmemelidir.
+
+## 24 Kasım 2026 — “Mor Arka Plan Düzenlemesi” yönteminin gerçek kaynak dosyası bulundu
+
+Yalnız geçmiş sohbet açıklamasına dayanılmadı: kullanıcının Library arşivindeki aşağıdaki **orijinal ZIP** kaynakları açılıp incelendi:
+- `HMT-Tasarim-Merkezi-v1.6.1-30-Desen-Merkezi.zip` (9,380,915 bayt, 212 ZIP girdisi), **WordPress'te etkin sürüm 1.6.1 ile eşleşir**.
+- `HMT-Tasarim-Merkezi-v1.1.6-GERCEK-MOTIFLER-Zonguldak-Restoranlar.zip` (62,202 bayt), gerçek restoran motiflerinin kaynak örneği.
+- `HMT-Tasarim-Merkezi-v1.2.9-Restoran-Kart-Modeli-Konaklama.zip` (86,403 bayt), ortak işletme kartı/konaklama tasarım referansı.
+
+**Gerçek restoran uygulama yöntemi:**
+1. `hmt-design-center/hmt-design-center.php` orijinal tasarım merkezi ana dosyası, `includes/restaurants-editorial.php` dosyasını require_once ile yükler.
+2. `includes/restaurants-editorial.php` yalnız `is_page(6984) && ?hmt_konu=restaurants` için `the_content` filtresine **3500** öncelikle bağlanır. Core'un sunucu tarafında ürettiği HTML'yi bir kez dönüştürür. JS ile eski HTML'yi saklayıp sonradan yeniden oluşturmaya dayanmaz.
+3. Koruma koşulları: yalnız bilinen `<header class="hmtip__hero hmtmotion__cover">`, `<section class="hmtfood" id="hmtip-topic-guide">`, `hmtfood__list#hmtfood-list` gibi **gerçek HTML sabitleri tek tek doğrulanır**; beklenen yapı değişmişse dönüşüm çalıştırılmaz. Orijinal işletme/Directorist/bannner DOM'u korunur.
+4. İçerik `data/restaurants/zonguldak.json` içinde yapılandırılmıştır: `seo`, `hero`, `editorial`, görsel WordPress attachment ID; fotoğraflar **gerçek medya kimliklerinden** okunur. Kaynaklar (sources) yayına basılmak zorunda değildir.
+5. Tasarımda `assets/restaurant-editorial.css`, `assets/restaurant-ornaments.css` ve **Tienne** fontu kullanılır. Merkez v1.6.1'de `assets/topic-motifs/{cart,shop,bag,gift}.svg` alışverişe özel motifler **zaten mevcut**.
+6. Restoran SEO'su için Rank Math title/description/OpenGraph filtreleri ve ayrıca ThinkRank description varyantları vardır. PHP ilk HTML ve SEO filtreleri kullanılır; yalnız client JS ile meta eklemeye dayanılmaz.
+
+**Kritik sonuç:** Shopping'i restoran kalitesine getirmek için önceki yanlış yol olan `#6984` altına JavaScript/HTML ekleme yöntemine dönülmemeli. Orijinal **Tasarım Merkezi 1.6.1** kaynak dosyası elde olduğundan restoran editoryal katmanının aynı sunucu tarafı mimarisi alışveriş için örnek alınabilir. Ancak kurulu **hmt-shopping-zonguldak v0.2.0** dosyalarının PHP/CSS/JS ham arşivi hem Library'deki 1148 dosyanın hem Drive aramasının hem erişilebilir GitHub dallarının içinde bulunamadı. Wordpress connector üzerinden plugin source read erişimi de bulunmuyor. Alışveriş eklentisinin birebir özgün halini geri almadan değiştirme işlemi güvenli değildir.
+
+**Görüntü doğrulama:** Bu turda browser bağlantısı açılamadı; Firecrawl kredisi kullanılabilir değil ve public URL fetch de başarısız. Hiçbir görsel kabul testi yapıldığı iddia edilmemelidir.
+
+**Bu araştırmada WordPress üzerinde başka kod değişikliği yapılmadı.** Site #6984 özgün kısa kodu ve alışveriş 0.2.0 etkinliği korunur.
