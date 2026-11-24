@@ -75,6 +75,17 @@
       if (lead) lead.textContent = 'Solunum destek cihazlarından ortopedik ürünlere, evde bakım ekipmanlarından günlük sağlık ihtiyaçlarına: Zonguldak’ta nelere dikkat etmeniz gerektiğini ve kayıtlı firmalara nasıl ulaşacağınızı keşfedin.';
       const eyebrow = cover.querySelector('.hmtip__eyebrow');
       if (eyebrow) eyebrow.textContent = 'ZONGULDAK · SAĞLIK VE MEDİKAL';
+      // User-provided blue medical cover, uploaded to WordPress media library as #9755.
+      const coverImage = cover.querySelector('img');
+      if (coverImage) {
+        const blueMedicalCover = 'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg';
+        coverImage.removeAttribute('srcset');
+        coverImage.removeAttribute('data-srcset');
+        coverImage.removeAttribute('sizes');
+        coverImage.setAttribute('data-src', blueMedicalCover);
+        coverImage.setAttribute('src', blueMedicalCover);
+        coverImage.alt = 'Mavi medikal teknoloji simgeleriyle Zonguldak Medikal Rehberi';
+      }
     }
 
     // Move the existing statistics + both real links into the photographic hero.
