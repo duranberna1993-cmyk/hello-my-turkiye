@@ -508,3 +508,85 @@ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery_
    padding:18px 0 13px!important;font-size:12.5px!important;
  }
 }
+
+/* v1.2.5 — align ONLY the Zonguldak Medikal promotional surfaces to
+   the footer CTA's measured #a3263a, and restore the real medikal hero photo. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic {
+  --hm-action-red:#a3263a;
+}
+/* The medical showroom photo was previously dimmed to 62% and overlaid twice.
+   Expose its equipment in clear color; reserve shading for the text side. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 {
+  background-color:#a3263a!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 > img {
+  opacity:1!important;
+  filter:brightness(1.1) saturate(1.18) contrast(1.09)!important;
+  object-position:54% 50%!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2::before {
+  background:linear-gradient(90deg,rgba(64,16,31,.88) 0%,rgba(122,28,46,.75) 32%,rgba(122,29,46,.28) 57%,rgba(42,19,25,.025) 80%)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 .hmtmotion__covertext {
+  text-shadow:0 2px 10px rgba(37,12,21,.32)!important;
+}
+/* A single recognizable red for banner framing and promotional surfaces. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone {
+  background-color:#a3263a!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.015)),repeating-linear-gradient(130deg,rgba(255,255,255,.045) 0 1px,transparent 1px 22px)!important;
+  border:1px solid #a3263a!important;
+  box-shadow:0 12px 27px rgba(99,31,49,.14)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone .hmtcb-zone-head,
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone .hmtcb-zone-head :is(span,h2,p) {
+  color:#fffaf6!important;
+  text-shadow:none!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone .hmtcb-zone-head > span {
+  display:inline-flex!important;align-items:center;gap:8px;
+  padding:7px 11px!important;border-radius:7px;
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone .hmtcb-zone-head > span::before {
+  content:'✚';font-size:14px;line-height:1;color:#fff;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-zone::after {
+  opacity:.22!important;filter:grayscale(1) brightness(0) invert(1)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic :is(.hmtcb-card,.hmtfood__card) {
+  background-color:#fffaf4!important;
+  border-color:#f1cbd2!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic :is(.hmtcb-card .hmtcb-badge,.hmtfood__card .hmtfood__listing-label) {
+  background-color:#a3263a!important;
+  color:#fff!important;
+  border-color:#a3263a!important;
+  box-shadow:0 5px 12px rgba(134,31,52,.21)!important;
+}
+/* Old plum-colored promotional callouts now use exactly the footer's red. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic :is(.hmt-medical-register,.hmt-medical-urgent) {
+  background-color:#a3263a!important;
+  background-image:linear-gradient(115deg,#a3263a 0%,#b72e46 68%,#a3263a 100%)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 .hmtip__eyebrow,
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-hero-discover .hmtfood__intro-actions a:first-child,
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills button:is(.is-active,[aria-pressed="true"]),
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic #hmtip-district-guide .hmtmotion__button {
+  background-color:#a3263a!important;
+  border-color:#a3263a!important;
+  color:#fff!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-portal .hmt-medical-button,
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-card .hmtcb-link {
+  background-color:#a3263a!important;border-color:#a3263a!important;color:#fff!important;
+}
+@media (max-width:720px) {
+  html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 > img {
+    object-position:58% 50%!important;
+    filter:brightness(1.08) saturate(1.16) contrast(1.07)!important;
+  }
+  html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2::before {
+    background:linear-gradient(180deg,rgba(59,14,29,.33) 0%,rgba(85,23,39,.62) 35%,rgba(89,23,40,.88) 75%,rgba(73,17,32,.92) 100%)!important;
+  }
+}
