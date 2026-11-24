@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Merkezî Kayıt Sistemi
  * Description: Shared province, topic and media registry with an opt-in Zonguldak home adapter.
- * Version: 0.4.5
+ * Version: 0.4.6
  * Requires PHP: 7.4
  */
 
@@ -22,6 +22,8 @@ require_once __DIR__ . '/includes/class-hmt-topic-seo.php';
 require_once __DIR__ . '/includes/class-hmt-core-content.php';
 require_once __DIR__ . '/includes/class-hmt-bartin-adapter.php';
 require_once __DIR__ . '/includes/class-hmt-registry-admin.php';
+require_once __DIR__ . '/includes/class-hmt-registry-audit.php';
+require_once __DIR__ . '/includes/class-hmt-registry-typography.php';
 
 require_once __DIR__ . '/includes/class-hmt-health-first-content.php';
 
@@ -29,7 +31,9 @@ HMT_Registry_Topic_View::register(__FILE__);
 HMT_Registry_Guide_Navigation::register(__FILE__);
 HMT_Registry_Health_Design::register(__FILE__);
 HMT_Registry_Core_Content::register();
+HMT_Registry_Typography::register(__FILE__);
 add_action('admin_menu', array('HMT_Registry_Admin', 'register'));
+add_action('admin_post_hmt_registry_import_audit', array('HMT_Registry_Audit', 'import'));
 
 // Both functions are diagnostic only. The existing SEO plugins still own the output.
 add_action('wp', array('HMT_Registry_Topic_SEO', 'register_diagnostics'));

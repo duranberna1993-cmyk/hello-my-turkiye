@@ -1,0 +1,36 @@
+@font-face {
+    font-family: 'HMT Tienne';
+    src: url('fonts/tienne/Tienne-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HMT Tienne';
+    src: url('fonts/tienne/Tienne-Bold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HMT Tienne';
+    src: url('fonts/tienne/Tienne-Black.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+}
+
+body.hmt-registry-typography {
+    --hmt-font-family: 'HMT Tienne', Georgia, 'Noto Serif', serif;
+    font-family: var(--hmt-font-family) !important;
+}
+
+body.hmt-registry-typography :is(h1, h2, h3, h4, h5, h6, p, li, label, legend, small, strong,
+    a, button, input, select, textarea, .ht-badge, .ht-guide-tag, .ht-info-label, .ht-info-val,
+    .ht-article-tag-label, .ht-article-tag-val, .ht-food-region, .ht-food-tag):not(
+    .fa, .fas, .far, .fab, .dashicons, [class*="directorist-icon"], [class*="eicon-"],
+    [class*="material-icons"], [class*="material-symbols"]) {
+    font-family: var(--hmt-font-family) !important;
+}
