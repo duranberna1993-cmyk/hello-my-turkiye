@@ -158,6 +158,15 @@
     }
     const directoryTitle = main.querySelector('.hmtfood__section-head h2');
     if (directoryTitle) { directoryTitle.textContent = 'Zonguldak Medikal İşletmeleri'; }
+    // Directory labels only: do not change Central Banner types or Directorist memberships.
+    main.querySelectorAll('.hmtfood__card .hmtfood__listing-label').forEach(function (label) {
+      const previous = label.textContent.replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr-TR');
+      if (previous === 'AYLIK ÜYELİK AVANTAJLARI' || previous === 'SPONSORLU TANITIM') {
+        label.textContent = 'HELLO MY ÖNERİYOR';
+        label.setAttribute('aria-label', 'Hello My Öneriyor');
+      }
+    });
+
     const oldGuide = main.querySelector('.hmtfood__supplement');
     if (oldGuide) { oldGuide.hidden = true; oldGuide.setAttribute('aria-hidden', 'true'); }
 
@@ -254,20 +263,26 @@
       '<article><h3>Yedek parça ya da servis için kiminle görüşülür?</h3><p>Satın alma belgesi üzerindeki marka-model ve varsa seri numarasını hazırlayın. Yetkili servis ağı ve garanti kapsamını satıcıdan veya üreticiden doğrulayın.</p></article>',
       '</div>'
     ].join(''));
-    more.before(faq);
+    // FAQ is moved to the former lower-banner location after the 21-topic guide.
 
     const related = makeSection('hmt-medical-related', 'hmt-medical-related-guides', [
       '<header class="hmt-medical-related__heading"><span class="hmt-medical-eyebrow">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık rehberleri</h2><p>Medikal ürün arayışınızı tamamlayan Zonguldak sağlık başlıklarına hızlıca geçin.</p></header>',
       '<nav class="hmt-medical-related__grid" aria-label="İlgili Zonguldak sağlık rehberleri">',
-      '<a class="hmt-medical-related__item" href="' + topics + 'pharmacies"><strong>Eczaneler</strong><span>Eczane seçeneklerini ve güncel nöbetçi eczane bilgisine ulaşma yollarını inceleyin.</span></a>',
-      '<a class="hmt-medical-related__item" href="' + topics + 'private_clinics"><strong>Özel Klinikler</strong><span>Muayene ve uzmanlık alanlarına göre özel klinik rehberini inceleyin.</span></a>',
-      '<a class="hmt-medical-related__item" href="' + topics + 'opticians"><strong>Optikler</strong><span>Gözlük ve optik ürünlere ilişkin işletmeleri keşfedin.</span></a>',
-      '<a class="hmt-medical-related__item" href="' + topics + 'hearing_aids"><strong>İşitme Cihazları</strong><span>İşitme cihazı satış ve uygulama merkezlerini inceleyin.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'health"><strong>Sağlık</strong><span>Hastaneler, aile hekimliği, randevu ve kamu sağlık hizmetlerine ulaşın.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'pharmacies"><strong>Eczaneler</strong><span>Eczane adreslerini inceleyin ve güncel nöbetçi bilgisi için resmî listeye geçin.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'private_clinics"><strong>Özel Klinikler</strong><span>Özel hastane ve kliniklerin iletişim bilgileriyle başvuru koşullarını keşfedin.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'dentistry"><strong>Diş Sağlığı</strong><span>Ağız ve diş muayenesi, tedavi süreçleri ve sağlık kuruluşları rehberine ulaşın.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'psychology"><strong>Psikoloji</strong><span>Psikolojik destek, görüşme türleri ve uzman seçimiyle ilgili rehberi inceleyin.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'opticians"><strong>Optikler</strong><span>Gözlük camı, çerçeve ve optik işletmelerinin konum bilgilerini karşılaştırın.</span></a>',
+      '<a class="hmt-medical-related__item" href="' + topics + 'hearing_aids"><strong>İşitme Cihazları</strong><span>İşitme cihazı merkezleri, uygulama ve satış sonrası destek rehberini açın.</span></a>',
       '</nav>'
     ].join(''));
+    // Replace original FAQ with lower banner; put FAQ after 21 topics.
+    // Exchange related health guides and business registration.
     more.before(related);
-    related.before(register);
-    more.after(bottomBanner); // Entire 3-card lower banner comes AFTER the 21-topic guide; original DOM is preserved.
+    related.after(register);
+    related.before(bottomBanner);
+    more.after(faq);
     bottomBanner.classList.add('hmt-medical-bottom-banner');
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', mount, {once:true}); }
