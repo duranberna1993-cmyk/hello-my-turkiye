@@ -1,17 +1,23 @@
 <?php
 
-final class HMT_Registry_Typography {
+final class HMT_Registry_Design {
     private const BARTIN_HOME_PAGES = array(7349, 7351);
     private const STAGING_HOME = 'https://hellomyturkiye.com/hmt-test';
 
     public static function register(string $plugin_file): void {
         add_action('wp', static function () use ($plugin_file) {
-            if (untrailingslashit(home_url()) !== self::STAGING_HOME
-                || is_preview() || !is_page(self::BARTIN_HOME_PAGES)
-                || !empty($_GET)) {
+            if (untrailingslashit(home_url()) !== self::STAGING_HOME) {
                 return;
             }
 
+            add_action('wp_enqueue_scripts', static function () use ($plugin_file) {
+                wp_enqueue_style('hmt-registry-consent-layout',
+                    plugins_url('assets/consent-layout.css', $plugin_file), array(), '0.4.7', '(max-width: 768px)');
+            }, 100);
+
+            if (is_preview() || !is_page(self::BARTIN_HOME_PAGES) || !empty($_GET)) {
+                return;
+            }
             add_filter('body_class', static function (array $classes): array {
                 $classes[] = 'hmt-registry-typography';
                 return $classes;

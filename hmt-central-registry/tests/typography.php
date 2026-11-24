@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../includes/class-hmt-registry-typography.php';
+require_once __DIR__ . '/../includes/class-hmt-registry-design.php';
 
 function add_action($hook, $callback, $priority = 10) {
     $GLOBALS['actions'][$hook][] = $callback;
@@ -47,7 +47,7 @@ $cases = array(
 foreach ($cases as [$home, $page, $preview, $query, $expected]) {
     $_GET = $query;
     $GLOBALS['actions'] = $GLOBALS['filters'] = $GLOBALS['styles'] = array();
-    HMT_Registry_Typography::register(__FILE__);
+    HMT_Registry_Design::register(__FILE__);
     $GLOBALS['actions']['wp'][0]();
     foreach ($GLOBALS['actions']['wp_enqueue_scripts'] ?? array() as $enqueue) {
         $enqueue();
@@ -57,6 +57,10 @@ foreach ($cases as [$home, $page, $preview, $query, $expected]) {
     if ($expected !== ($stylesheet === 'assets/typography.css')
         || $expected !== ($class_filter && $class_filter(array('existing')) === array('existing', 'hmt-registry-typography'))) {
         throw new RuntimeException('Unexpected typography scope on ' . $home . ' page ' . $page);
+    }
+    $consent = $GLOBALS['styles']['hmt-registry-consent-layout'] ?? null;
+    if ((rtrim($home, '/') === $staging) !== ($consent === 'assets/consent-layout.css')) {
+        throw new RuntimeException('Unexpected consent layout scope on ' . $home);
     }
 }
 
