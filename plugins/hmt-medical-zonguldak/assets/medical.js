@@ -69,6 +69,12 @@
     const cover = root.querySelector('.hmtip__hero.hmtmotion__cover');
     if (cover) {
       cover.classList.add('hmt-medical-cover-v2');
+      const image = cover.querySelector('img');
+      if (image) {
+        ['srcset', 'sizes', 'data-src', 'data-srcset', 'data-sizes', 'data-lazy-src', 'data-lazy-srcset'].forEach(name => image.removeAttribute(name));
+        image.src = site + 'wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg';
+        image.alt = 'Mavi medikal teknoloji simgeleriyle Zonguldak Medikal Rehberi';
+      }
       const title = cover.querySelector('.hmtmotion__covertext h2');
       const lead = cover.querySelector('.hmtmotion__covertext h2 + p');
       if (title) title.textContent = 'Zonguldak Medikal Rehberi';
@@ -163,7 +169,12 @@
     // No payment or subscription is asserted by this directory display label.
     main.querySelectorAll('.hmtfood__card .hmtfood__listing-label').forEach(function (label) {
       const previous = label.textContent.replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr-TR');
-      if (previous === 'AYLIK ÜYELİK AVANTAJLARI' || previous === 'SPONSORLU TANITIM') {
+      const claim = label.closest('.hmtfood__card').querySelector('a[href*="listing_id="]');
+      const id = claim ? new URL(claim.href).searchParams.get('listing_id') : null;
+      if (['9194', '9195', '9197'].includes(id)) {
+        label.textContent = 'TEMEL REHBER KAYDI';
+        label.setAttribute('aria-label', 'Temel Rehber Kaydı');
+      } else if (previous === 'AYLIK ÜYELİK AVANTAJLARI' || previous === 'SPONSORLU TANITIM') {
         label.textContent = 'HELLO MY ÖNERİYOR';
         label.setAttribute('aria-label', 'Hello My Öneriyor');
       }

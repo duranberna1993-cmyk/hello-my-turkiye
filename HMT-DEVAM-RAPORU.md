@@ -414,3 +414,20 @@ Aktif eklenti başlıkları ve 79 dosyanın ayrı SHA-256 değerleri test sunucu
 4. Geri alma için yalnız ilgili eklentiyi doğrulanmış önceki paketle değiştirin. Diş 1.0.0, Optikler 1.0.2 ve İşitme 1.0.0 yedek commit’indedir. Ortak bileşeni geri almak gerekirse daha önceki [0.4.3 kod commit’ini](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/14ec7060fb54803bc7addea93b12e7484740d2b9) kullanın. Diğer iller, Bartın, İngilizce sayfalar, Gezilecek Yerler ve Tatil Planlayıcı bu oturumda değiştirilmedi.
 
 [Aday ve test ortamı kod commit’i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/283579c9681e16d678673a43156d4708b66a73c3)
+
+## Dördüncü aşama — sağlık ilk HTML dönüşümü tamamlandı (24 Kasım 2026)
+
+Kapsam `/hmt-test`, Zonguldak Türkçe sağlık sayfaları. Merkezî Kayıt **0.4.5** etkin. Canlı WordPress ve diğer iller için dağıtım yapılmadı.
+
+| Görünüm | Etkin sürüm | Kabul |
+| --- | --- | --- |
+| Optikler | **1.0.3** | Chrome 1440/768/390 px, yatay taşma yok. İlk HTML'deki başlık ve rehber bölümleri onaylı görünümle eşleşiyor. Gözlük, rota ve mercek motifleri CSS’te doğrulandı. Üç işletme kaydı (9211–9213), üç kartlı üst banner ve footer görüldü. Merkez filtresi 2 sonuç, Tümü 3 sonuç. |
+| İşitme Cihazları | **1.0.1** | Chrome 1440/768/390 px, yatay taşma yok. İlk HTML’de özgün kapak ve giriş bölümleri mevcut. İşitme ve ses motifleri, üç işletme kaydı (9214–9216), üç kartlı üst banner ve footer doğrulandı. Merkez filtresi 1 sonuç, Tümü 3 sonuç. |
+| Medikal | **1.2.7** | Chrome 1440/768/390 px, yatay taşma yok. İlk HTML’de Medikal kapağının başlığı ve özgün rehber var. Live Fix kapatıldıktan sonra mavi kapak, iki üçer kartlı banner, sekiz ilçe, yedi sağlık geçişi ve altı işletme kaydı doğrulandı. Merkez filtresi 2, ortopedi filtresi 1 sonuç verdi. Tümü 6 kaydı geri getirdi. Altı telefon, altı harita ve altı sahiplenme bağlantısının varlığı kontrol edildi. İşletme kimlikleri 9194, 9195 ve 9197 için “Temel Rehber Kaydı” görünüyor. Ödeme ve üyelik kayıtları değiştirilmedi. |
+| Sağlık | **1.1.1** | Chrome 1440/768/390 px, yatay taşma yok. 1.1.0 ile bölüm sırası, sekiz ilçe kartı, on SSS ve ilgili bağlantılar eşleşti. İlçe kartı açıldı. İlk HTML’de doğru başlık ve içerik var. Öncesi/sonrası title, description, canonical ve robots eşleşti. |
+
+Diş Sağlığı, Eczaneler, Özel Klinikler ve Psikoloji tarayıcıda doğru konu işareti, üçer işletme, tek ortak gezinme ve footer ile açıldı. Gezilecek Yerler ile Tatil Planlayıcı açıldı. Tatil Planlayıcı gerçek tarayıcıda bir ve otuz günlük plan üretti. DOM’lu PHP örnekleri sekiz sağlık görünümünde geçti. Lighthouse/CLS, yavaş ağ ve ilk kare videosu bu turda ölçülmedi.
+
+Medikal 1.2.7, doğrulanmış Medikal 1.2.6 ve Live Fix 1.0.1 kaynaklarından hazırlandı. Ortak PHP bileşeni mevcut Core filtrelerini ve banner düğümlerini kullanır. Mavi kapak ve rehber stili ana eklentiye alındı. Live Fix **testte devre dışı**, arşivi ve kurulu kopyası geri alma için duruyor. İlgili üç işletmenin sunum etiketi, kartın mevcut sahiplenme bağlantısındaki `listing_id` üzerinden belirlenir. Sağlık 1.1.1’in olağan gövde üretimi ortak PHP bileşenine taşındı. Mevcut SEO başlık temizleme işlemi ve beklenmeyen eski yapı için geri dönüş yolu korunuyor.
+
+**Geri alma** için [doğrulanmış yedek commit’inden](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/1b0a41feb1697a6420ecba34b1f4fd3a2cd97255) ilgili konu paketini geri yükleyin. Medikal eski sunumuna dönülecekse ana 1.2.6 paketiyle Live Fix 1.0.1 birlikte geri alınır. Sağlık 1.1.0 ve önceki Merkezî Kayıt sürümü için [önceki devir durumunu](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/23d013e32ad4cf2b72189840493fa9da64c2a615) kullanın.

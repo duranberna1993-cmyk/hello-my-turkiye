@@ -55,6 +55,11 @@ final class HMT_Registry_Health_First_Content {
             return self::serialize($fragment, $shell, $topic);
         }
 
+        if ($topic === 'medical') {
+            return self::render_medical($xpath, $shell, $hero, $guide, $more, $layout)
+                ? self::serialize($fragment, $shell, $topic) : $html;
+        }
+
         $filter = self::one($xpath, './/*[' . self::has_class('hmtfood__filter') . ']', $guide);
         $list = self::one($xpath, './*[@id="hmtfood-list"]', $guide);
         $district = self::one($xpath, './*[@id="hmtip-district-guide"]', $shell);
@@ -205,6 +210,171 @@ final class HMT_Registry_Health_First_Content {
             && self::insert_fragment($shell, $layout['bottom'], $more->nextSibling);
     }
 
+    private static function render_medical(
+        DOMXPath $xpath, DOMElement $shell, DOMElement $hero, DOMElement $guide, DOMElement $more, array $layout
+    ): bool {
+        $cover = self::one($xpath, './/*[' . self::has_class('hmtmotion__covertext') . ']', $hero);
+        $image = self::one($xpath, './/img', $hero);
+        $intro = self::one($xpath, './*[' . self::has_class('hmtfood__intro') . ']', $guide);
+        $filter = self::one($xpath, './*[' . self::has_class('hmtfood__filter') . ']', $guide);
+        $intro_directory = self::one($xpath, './*[' . self::has_class('hmtfood__directory-intro') . ']', $guide);
+        $list = self::one($xpath, './*[@id="hmtfood-list"]', $guide);
+        $district = self::one($xpath, './*[@id="hmtip-district-guide"]', $shell);
+        $top = self::one($xpath, './*[@data-hmtcb-topic="medical" and @data-hmtcb-placement="top"]', $guide);
+        $bottom = self::one($xpath, './/*[@data-hmtcb-topic="medical" and @data-hmtcb-placement="bottom"]', $shell);
+        if (!$cover || !$image || !$intro || !$filter || !$intro_directory || !$list || !$district || !$top || !$bottom) {
+            return false;
+        }
+        $stats = self::one($xpath, './/*[' . self::has_class('hmtfood__stats') . ']', $intro);
+        $actions = self::one($xpath, './/*[' . self::has_class('hmtfood__intro-actions') . ']', $intro);
+        if (!$stats || !$actions) {
+            return false;
+        }
+
+        $document = $shell->ownerDocument;
+        $photo = $layout['hero'];
+        self::add_class($hero, $photo['class']);
+        self::hero_image($image, $photo);
+        self::set_text(self::one($xpath, './h2', $cover), $photo['title']);
+        self::set_text(self::one($xpath, './h2/following-sibling::*[1][self::p]', $cover), $photo['description']);
+        self::set_text(self::one($xpath, './/*[' . self::has_class('hmtip__eyebrow') . ']', $cover), $photo['eyebrow']);
+        $action = self::one($xpath, '(.//a)[last()]', $actions);
+        if ($action) {
+            $action->setAttribute('href', $layout['registration_url']);
+            self::set_text($action, 'İşletmeni Ücretsiz Ekle');
+        }
+        $obsolete = self::one($xpath, './/*[' . self::has_class('hmtmotion__button') . ']', $cover);
+        if ($obsolete) {
+            $parent = $obsolete->parentNode;
+            if ($parent->nodeName === 'p' && trim($parent->textContent) === trim($obsolete->textContent)) {
+                $parent->parentNode->removeChild($parent);
+            } else {
+                $parent->removeChild($obsolete);
+            }
+        }
+        $hero_bar = $document->createElement('div');
+        $hero_bar->setAttribute('class', 'hmt-medical-hero-discover');
+        $hero_bar->appendChild($stats);
+        $hero_bar->appendChild($actions);
+        $cover->appendChild($hero_bar);
+        $guide->removeChild($intro);
+
+        $panel = $document->createElement('section');
+        $panel->setAttribute('class', 'hmt-medical-discovery');
+        $panel->setAttribute('aria-labelledby', 'hmt-medical-discovery-title');
+        $heading = self::one($xpath, './h2', $intro_directory);
+        if (!$heading) {
+            return false;
+        }
+        $heading->setAttribute('id', 'hmt-medical-discovery-title');
+        self::set_text($heading, $layout['directory']['title']);
+        self::add_class($intro_directory, 'hmt-medical-discovery__intro');
+        $prose = $document->createElement('div');
+        $prose->setAttribute('class', 'hmt-medical-discovery__prose');
+        $paragraphs = $xpath->query('./p', $intro_directory);
+        foreach ($paragraphs as $index => $paragraph) {
+            self::set_text($paragraph, $layout['directory']['copy'][$index] ?? null);
+            if (trim($paragraph->textContent) !== '') {
+                $prose->appendChild($paragraph);
+            } else {
+                $intro_directory->removeChild($paragraph);
+            }
+        }
+        $intro_directory->appendChild($prose);
+        self::add_class($filter, 'hmt-medical-filter-board hmt-medical-discovery__filters');
+        foreach ($xpath->query('.//*[' . self::has_class('hmtfood__filter-row') . ']', $filter) as $index => $group) {
+            self::add_class($group, 'hmt-medical-filter-group hmt-medical-filter-group--' . ($index === 0 ? 'district' : 'service'));
+            self::medical_icon($document, self::one($xpath, './strong', $group), 'hmt-medical-filter-group__icon', '');
+        }
+        $hint = $document->createElement('p', 'İlçe ve hizmet türünü seçerek medikal işletmeleri keşfedin');
+        $hint->setAttribute('class', 'hmt-medical-discovery__filter-heading');
+        $guide->insertBefore($panel, $filter);
+        $panel->appendChild($intro_directory);
+        $panel->appendChild($hint);
+        $panel->appendChild($filter);
+        self::set_text(self::one($xpath, './/h2', $top), $layout['top']);
+        self::set_text(self::one($xpath, './/h2', $bottom), $layout['bottom']);
+        self::set_text(self::one($xpath, './/h2', $list), $layout['directory']['list']);
+        self::medical_labels($xpath, $list, $layout['neutral_listing_ids']);
+        $supplement = self::one($xpath, './*[' . self::has_class('hmtfood__supplement') . ']', $guide);
+        if ($supplement) {
+            $supplement->setAttribute('hidden', '');
+            $supplement->setAttribute('aria-hidden', 'true');
+        }
+
+        self::add_class($district, 'hmt-medical-districts-v2');
+        self::set_text(self::one($xpath, './/h2', $district), $layout['districts']['title']);
+        self::set_text(self::one($xpath, './h2/following-sibling::*[1][self::p]', $district), $layout['districts']['description']);
+        foreach ($xpath->query('.//details[' . self::has_class('hmtmotion__district-card') . ']', $district) as $card) {
+            $summary = self::one($xpath, './summary', $card);
+            $title = self::one($xpath, './summary/h3', $card);
+            $name = $title ? trim($title->textContent) : '';
+            $record = $layout['districts']['entries'][$name] ?? null;
+            $body = self::one($xpath, './/*[' . self::has_class('hmtmotion__district-body') . ']', $card);
+            if (!$summary || !$record || !$body) {
+                continue;
+            }
+            $preview = self::one($xpath, './p', $summary);
+            if ($preview) {
+                self::add_class($preview, 'hmt-medical-district__preview');
+                self::set_text($preview, $record['preview']);
+            }
+            self::medical_icon($document, $summary->firstChild, 'hmt-medical-district__seal', '✚', $summary);
+            self::set_text(self::one($xpath, './/p', $body), $record['text']);
+            $route = self::one($xpath, './/a[' . self::has_class('hmtmotion__button') . ']', $body);
+            if ($route) {
+                $route->setAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($record['destination']));
+                $route->setAttribute('aria-label', $name . ' ilçe merkezine yol tarifi al');
+                self::set_text($route, 'Yol Tarifi Al');
+            }
+        }
+
+        $nodes = array('top' => $top, 'bottom' => $bottom, 'more' => $more);
+        $guide_anchor = $top->nextSibling;
+        foreach ($layout['guide'] as $section) {
+            $guide->insertBefore(self::section($document, $section, $nodes), $guide_anchor);
+        }
+        self::add_class($bottom, 'hmt-medical-bottom-banner');
+        $after = $more->nextSibling;
+        foreach ($layout['after'] as $section) {
+            $shell->insertBefore(self::section($document, $section, $nodes), $after);
+        }
+        return true;
+    }
+
+    private static function medical_icon(DOMDocument $document, ?DOMNode $before, string $class, string $text, ?DOMElement $parent = null): void {
+        $parent = $parent ?? ($before ? $before->parentNode : null);
+        if ($parent) {
+            $icon = $document->createElement('span', $text);
+            $icon->setAttribute('class', $class);
+            $icon->setAttribute('aria-hidden', 'true');
+            $parent->insertBefore($icon, $before);
+        }
+    }
+
+    private static function medical_labels(DOMXPath $xpath, DOMElement $list, array $neutral_ids): void {
+        foreach ($xpath->query('.//*[' . self::has_class('hmtfood__card') . ']', $list) as $card) {
+            $claim = self::one($xpath, './/a[contains(@href,"listing_id=")]', $card);
+            $label = self::one($xpath, './/*[' . self::has_class('hmtfood__listing-label') . ']', $card);
+            if (!$label || !$claim) {
+                continue;
+            }
+            $query = parse_url($claim->getAttribute('href'), PHP_URL_QUERY);
+            parse_str((string) $query, $values);
+            $id = $values['listing_id'] ?? '';
+            $existing = trim($label->textContent);
+            if (in_array($id, $neutral_ids, true)) {
+                $caption = 'TEMEL REHBER KAYDI';
+            } elseif (in_array($existing, array('AYLIK ÜYELİK AVANTAJLARI', 'SPONSORLU TANITIM'), true)) {
+                $caption = 'HELLO MY ÖNERİYOR';
+            } else {
+                continue;
+            }
+            self::set_text($label, $caption);
+            $label->setAttribute('aria-label', $caption);
+        }
+    }
+
     private static function optician_label(DOMXPath $xpath, DOMNodeList $cards): void {
         foreach ($cards as $card) {
             if (!self::one($xpath, './/*[contains(@src,"zng-059.webp") or contains(@srcset,"zng-059.webp")
@@ -226,6 +396,11 @@ final class HMT_Registry_Health_First_Content {
             return false;
         }
         self::add_class($hero, $photo['class']);
+        self::hero_image($image, $photo);
+        return true;
+    }
+
+    private static function hero_image(DOMElement $image, array $photo): void {
         $image->setAttribute('src', $photo['src']);
         $image->setAttribute('alt', $photo['alt']);
         foreach (array('srcset', 'sizes', 'data-src', 'data-srcset', 'data-sizes', 'loading', 'data-lazy-src', 'data-lazy-srcset') as $attribute) {
@@ -235,7 +410,6 @@ final class HMT_Registry_Health_First_Content {
             $image->setAttribute('loading', 'eager');
         }
         $image->setAttribute('fetchpriority', 'high');
-        return true;
     }
 
     private static function serialize(DOMElement $fragment, DOMElement $shell, string $topic): string {

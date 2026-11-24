@@ -60,3 +60,22 @@ $assert(strpos($health, 'loading="eager"') !== false && strpos($health, '<footer
 $wrong = str_replace('Kozlu', 'Unknown', $before);
 $assert(HMT_Registry_Health_First_Content::render($wrong, 'health', $overview) === $wrong, 'overview legacy fallback');
 echo 'PASS health', PHP_EOL;
+
+$layout = json_decode(file_get_contents($repo . '/plugins/hmt-medical-zonguldak/first-render.json'), true, 512, JSON_THROW_ON_ERROR);
+$medical_before = str_replace(
+    array('Original intro', '<aside id="source-extra">', 'data-hmtcb-placement=', '/listing/hmt-zng-056/'),
+    array('<div class="hmtfood__stats">6 kayıt</div><div class="hmtfood__intro-actions"><a href="/find">Find</a><a href="/old">Old</a></div>',
+        '<div class="hmtfood__directory-intro"><h2>Existing directory</h2><p>First</p><p>Second</p></div><aside id="source-extra">',
+        'data-hmtcb-topic="medical" data-hmtcb-placement=', '/claim/?listing_id=9194'),
+    $before
+);
+$medical = HMT_Registry_Health_First_Content::render($medical_before, 'medical', $layout);
+$assert(strpos($medical, 'data-hmt-guide-first="medical"') !== false, 'medical SSR marker');
+$assert(strpos($medical, 'zonguldak-medikal-mavi-kapak.jpg') !== false && strpos($medical, 'old.jpg') === false, 'medical blue photo');
+$assert(strpos($medical, 'TEMEL REHBER KAYDI') !== false && strpos($medical, 'listing_id=9194') !== false, 'medical exact listing ID label');
+$assert(strpos($medical, 'hmt-medical-quick-guide') < strpos($medical, 'href="/top"')
+    && strpos($medical, 'href="/bottom"') < strpos($medical, 'hmt-medical-related-guides')
+    && strpos($medical, 'hmtmotion-more-guides') < strpos($medical, 'hmt-medical-faq'), 'medical order and original banners');
+$assert(substr_count($medical, 'hmt-medical-district__seal') === 8 && substr_count($medical, 'data-filter="merkez"') === 1, 'medical original filters and districts');
+$assert(HMT_Registry_Health_First_Content::render($medical, 'medical', $layout) === $medical, 'medical repeated calls');
+echo 'PASS medical', PHP_EOL;
