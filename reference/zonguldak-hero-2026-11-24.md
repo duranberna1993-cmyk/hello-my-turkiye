@@ -83,3 +83,12 @@ window.addEventListener("load",apply,{once:true});
 </script>
 <!-- /wp:html -->
 ```
+
+## WordPress staging uygulaması ve doğrulama
+
+- **Uygulama:** 2026-11-24 15:17 (Türkiye saati), WordPress sayfa #6984'te `core/shortcode` (indeks 0) korunarak `core/html` (indeks 1) eklendi. WordPress blok ekleme yanıtı `_content_warnings: []`.
+- **Geri okuma:** Sayfa `publish`; iki blok mevcut; özel CSS ve JS hem ham hem WordPress REST render içeriğinde korunmuş.
+- **Görsel kaydı:** WordPress medya #9658; 1400×933, kaynak `hmt-zonguldak-ulasim-gercek-37291183.jpg`.
+- **Hedef sayfalar:** Giriş #1934 (`/hmt-test/sign-in-2/`) yayımlanmış; ücretsiz ekleme #1917 (`/hmt-test/listeleme-ekle/`) yayımlanmış. İkinci sayfada Directorist ekleme formu mevcut. Giriş sayfasında giriş kısa kodu bulunuyor.
+- **Bağlantı:** `#hmtip-profile` hedefi orijinal kısa kod render içeriğinde mevcut.
+- **AÇIK KABUL:** Gerçek masaüstü/mobil tarayıcı görüntüsü, JS çalıştırma sonucu, fare/dokunma ve uçtan uca tıklama testleri bu oturumda yapılmadı; tamamlandı olarak işaretlenemez. Firecrawl kredi engeli, Browser yetki bağlamı engeli, doğrudan web ve container DNS erişim engeli. Yayına dağıtım ve diğer sayfalarda değişiklik yapılmadı.
