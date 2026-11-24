@@ -56,3 +56,13 @@
 - Hedef sayfalar WordPress'te yayımlanmış: `/iletisim/` #1202 form içeriyor; `/listeleme-ekle/` #1917 form içeriyor; `/sign-in-2/` #1934 giriş kısa kodu içeriyor. **Gerçek tarayıcı tıklaması doğrulanmadı.**
 - **Önemli engel:** Kullanıcının son iletisindeki yeni resim, bu oturumda dosya kataloğuna yüklenmiş/sunulmuş görünmedi. Mevcut shopping hero arşiv fotoğrafı değiştirilmedi; yeni fotoğraf uygulandı iddiasında bulunulmaz. Kullanıcının önceki iletisindeki genel Zonguldak pano resmi ayrı olarak medya #9812'de mevcuttur, fakat bu son resimle aynı olduğu doğrulanmadı.
 - Browser connector `originating browser context` hatası verdiği için gerçek görsel kabul, dinamik JavaScript davranışı ve mobil tarayıcı testi açık. **Test yapılmadan tamamlandı denmez.**
+
+## 24 Kasım 2026 22:48 — kullanıcı isteği üzerine giriş fotoğrafı düzeltmesi
+
+- Kullanıcının doğrudan gönderdiği renkli dokuma vitrini fotoğrafı WordPress test ortamına başarıyla yüklendi: **medya #9821**, 2048×1149, `hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg`.
+- Shopping bloğunun CSS arka planı ve JS HERO değişkeni, sosyal paylaşım görseli bu yeni dosyayı gösterecek şekilde değiştirildi (üç referans). Image alt metni doğru ürüne göre yenilendi.
+- Yalnız shopping görünümüne özgü koşul korundu; TR Zonguldak ana shortcode ve başka konu içerikleri değiştirilmedi.
+- WordPress kaydı başarılı ve tekrar okuma doğruladı: #6984 modified **2026-11-24T22:48:49**, yeni resim URL'si render edilmiş WP REST içeriğinde üç kez bulunuyor; tüm buton href'leri mevcut. Medya kaydı #9821 2048×1149.
+- İletişim #1202, ücretsiz ilan ekle #1917 ve giriş #1934 sayfaları yayın durumunda doğrulandı. Bu **butonların tarayıcıda gerçekten çalıştığı anlamına gelmez**.
+- **Önemli bulgu:** WordPress REST sayfa HTML'sindeki Core shortcode sunucu tarafı ilk hero hâlâ `about.webp` ve eski `ŞEHİR REHBERİ` metniyle geliyor; shopping başlığı ve fotoğrafı JS/CSS ile sonradan değişiyor. Bu nedenle önbellek, script hatası veya yükleme problemi söz konusu olursa kullanıcının eski hero görmesi mümkündür. Gerçek tarayıcıda görsel doğrulanamadı.
+- Tarayıcı konektörü orijinal bağlam hatası verdi; Firecrawl kullanılabilir kredi durumu -20, halka açık web fetch ve container DNS de başarısız. Bu yüzden gerçek ekran görüntüsü/mobil/tıklama kabulü **BEKLEMEDE**. Başarı olarak raporlanmamalı.
