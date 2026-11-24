@@ -77,14 +77,45 @@
       if (eyebrow) eyebrow.textContent = 'ZONGULDAK · SAĞLIK VE MEDİKAL';
     }
 
+    // Move the existing statistics + both real links into the photographic hero.
+    // Remove the duplicated large 'local guide' intro after moving its useful elements.
     const intro = main.querySelector('.hmtfood__intro');
-    if (intro) {
-      const title = intro.querySelector('h2');
-      if (title) { title.textContent = 'Sağlık ve bakım ihtiyaçlarınız için doğru adres'; }
-      const description = intro.querySelector('h2 + p');
-      if (description) { description.textContent = 'Bir ürünün adını bilmek her zaman yeterli değil. İlçenize yakın firmaları inceleyin, ürün grubunu ve uygulama hizmetini sorun; cihazın kurulumu, bakımı ve teslim koşullarını karşılaştırarak ilerleyin.'; }
-      const action = intro.querySelector('.hmtfood__intro-actions a:last-child');
-      if (action) { action.href = site + 'listeleme-ekle/'; action.textContent = 'İşletmeni Ücretsiz Ekle'; }
+    if (intro && cover) {
+      const coverText = cover.querySelector('.hmtmotion__covertext');
+      const stats = intro.querySelector('.hmtfood__stats');
+      const actions = intro.querySelector('.hmtfood__intro-actions');
+      if (coverText && stats && actions) {
+        const action = actions.querySelector('a:last-child');
+        if (action) { action.href = site + 'listeleme-ekle/'; action.textContent = 'İşletmeni Ücretsiz Ekle'; }
+        const previousReadLink = coverText.querySelector('.hmtmotion__button');
+        if (previousReadLink) {
+          const parent = previousReadLink.parentElement;
+          if (parent && parent.tagName === 'P' && parent.textContent.trim() === previousReadLink.textContent.trim()) parent.remove();
+          else previousReadLink.remove();
+        }
+        const bar = document.createElement('div');
+        bar.className = 'hmt-medical-hero-discover';
+        bar.append(stats, actions);
+        coverText.append(bar);
+        intro.remove();
+      }
+    }
+
+    // Separate decorated filter groups: keep the original filter buttons, data attributes
+    // and listeners intact to preserve real WordPress/Directorist filtering.
+    const filters = main.querySelector('.hmtfood__filter');
+    if (filters) {
+      filters.classList.add('hmt-medical-filter-board');
+      filters.querySelectorAll('.hmtfood__filter-row').forEach(function (group, index) {
+        group.classList.add('hmt-medical-filter-group', index === 0 ? 'hmt-medical-filter-group--district' : 'hmt-medical-filter-group--service');
+        const heading = group.querySelector('strong');
+        if (heading && !group.querySelector('.hmt-medical-filter-group__icon')) {
+          const seal = document.createElement('span');
+          seal.className = 'hmt-medical-filter-group__icon';
+          seal.setAttribute('aria-hidden', 'true');
+          heading.before(seal);
+        }
+      });
     }
     // Two existing Central Banner zones keep the same real businesses and 3 cards each,
     // but receive distinct editorial titles so headings never repeat on this topic.
@@ -100,6 +131,30 @@
       const paragraphs = directoryIntro.querySelectorAll('h2 ~ p');
       if (paragraphs[0]) { paragraphs[0].textContent = 'Önce ilçenizi ve aradığınız ürün grubunu seçerek güncel işletme kayıtlarını daraltın. Medikal malzeme ile ortopedik ürün sunan firmaların hizmet alanları farklı olabilir.'; }
       if (paragraphs[1]) { paragraphs[1].textContent = 'Aşağıdaki firma kartlarında adres, telefon ve harita bağlantılarını kullanabilirsiniz. Listede görünmek, bir işletmenin belirli ürünü sattığı veya stokta bulundurduğu anlamına gelmez.'; }
+    }
+    // The editorial explanation and both ORIGINAL functional filter groups form
+    // one accessible discovery panel. Move nodes rather than cloning buttons:
+    // the Directorist filter listeners, aria-pressed state and data attributes survive.
+    if (directoryIntro && filters) {
+      const panel = document.createElement('section');
+      panel.className = 'hmt-medical-discovery';
+      panel.setAttribute('aria-labelledby', 'hmt-medical-discovery-title');
+      const heading = directoryIntro.querySelector('h2');
+      if (heading) heading.id = 'hmt-medical-discovery-title';
+      directoryIntro.classList.add('hmt-medical-discovery__intro');
+      directoryIntro.querySelectorAll(':scope > p').forEach(function (paragraph) {
+        if (!paragraph.textContent.trim()) paragraph.remove();
+      });
+      const prose = document.createElement('div');
+      prose.className = 'hmt-medical-discovery__prose';
+      directoryIntro.querySelectorAll(':scope > p').forEach(function (paragraph) { prose.append(paragraph); });
+      directoryIntro.append(prose);
+      filters.classList.add('hmt-medical-discovery__filters');
+      const existingHint = document.createElement('p');
+      existingHint.className = 'hmt-medical-discovery__filter-heading';
+      existingHint.textContent = 'İlçe ve hizmet türünü seçerek medikal işletmeleri keşfedin';
+      filters.before(panel);
+      panel.append(directoryIntro, existingHint, filters);
     }
     const directoryTitle = main.querySelector('.hmtfood__section-head h2');
     if (directoryTitle) { directoryTitle.textContent = 'Zonguldak Medikal İşletmeleri'; }
@@ -119,7 +174,7 @@
       '<article class="hmt-medical-scene hmt-medical-scene--care"><span class="hmt-medical-scene__symbol" aria-hidden="true">06</span><div class="hmt-medical-scene__content"><span class="hmt-medical-scene__tag">GÜNLÜK BAKIM VE SARF</span><h3>Bakım ve sarf malzemelerinde hijyen ve kullanım amacı</h3><p>Yara bakım ürünleri, medikal eldiven, koruyucu örtü ve benzeri sarf malzemelerinin birbirinden farklı kullanım amaçları vardır. Ambalaj bütünlüğünü, son kullanma tarihini ve üretici talimatlarını inceleyin; klinik bakım gerektiren durumlarda sağlık personeline danışın.</p><p class="hmt-medical-scene__hint">Sorulacaklar: Ambalaj, kullanım amacı, ürün ölçüsü ve saklama koşulları.</p></div></article>',
       '</div>'
     ].join(''));
-    districtSection.before(guide);
+    topBanner.before(guide); // Device guide belongs before the upper 3-card business banner.
 
     const checklist = makeSection('hmt-medical-checklist', 'hmt-medical-checklist', [
       '<header class="hmt-medical-checklist__head"><span class="hmt-medical-eyebrow">SATIN ALMADAN ÖNCE</span><h2>Güvenli ve bilinçli bir seçim için dört kontrol</h2><p>Doğru ürün yalnızca fiyat karşılaştırmasıyla bulunmaz. İşletme yetkisi, ürün kaydı, kurulum ve sonrasındaki destek de kararın parçasıdır.</p></header>',
@@ -131,7 +186,7 @@
       '</div>',
       '<p class="hmt-medical-checklist__notice">Bu rehber işletme keşfi ve ürün kontrolü içindir; kişiye özel tıbbi değerlendirme veya ürün reçetesi yerine geçmez.</p>'
     ].join(''));
-    districtSection.before(checklist);
+    topBanner.after(checklist); // The 4 checks start directly below the upper banner.
 
     const portal = makeSection('hmt-medical-portals', 'hmt-medical-official', [
       '<header class="hmt-medical-portals__head"><span class="hmt-medical-eyebrow">RESMÎ SAĞLIK İŞLEMLERİ</span><h2>Doğru sağlık hizmetine resmî kanaldan ulaşın</h2><p>Muayene randevusu, sağlık kayıtları, tıbbi cihaz sorgulama ve geri ödeme bilgileri için güvenilir resmî sistemler burada. Bu bağlantılar bir medikal ürün satış veya rezervasyon işlemi başlatmaz.</p></header>',
@@ -144,14 +199,14 @@
       '<div class="hmt-medical-portal-footer"><div><strong>SGK ve tıbbi malzeme desteği</strong><p>Reçete, sağlık raporu, cihaz türü ve güncel Sağlık Uygulama Tebliği koşullarına göre geri ödeme değişebilir. Satın almadan önce resmî koşulları kontrol edin.</p></div><a class="hmt-medical-button" href="https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22" target="_blank" rel="noopener noreferrer">SGK Bilgilendirmesi ↗</a></div>',
       '<div class="hmt-medical-urgent"><div><span class="hmt-medical-urgent__label">ACİL DURUM</span><strong>Hayati tehlikede 112</strong><p>112 Acil Çağrı Merkezi, acil yardım içindir; medikal işletme veya randevu danışma hattı değildir.</p></div><a href="tel:112" class="hmt-medical-button hmt-medical-button--light">112’yi Ara</a><div><span class="hmt-medical-urgent__label">RANDEVU HATTI</span><strong>MHRS Alo 182</strong><p>182, MHRS randevu hattıdır; acil çağrı numarası değildir.</p></div><a href="tel:182" class="hmt-medical-button hmt-medical-button--light">182’yi Ara</a></div>'
     ].join(''));
-    districtSection.before(portal);
+    checklist.after(portal); // Official portals and SGK follow the upper banner / checks.
 
     // Registration is a concise ribbon, not a full-page two-column application manual.
     const register = makeSection('hmt-medical-register', 'hmt-medical-business-register', [
       '<div class="hmt-medical-register__text"><span class="hmt-medical-eyebrow">ZONGULDAK · İŞLETMELER İÇİN</span><h2>İşletmeniz rehberde yerini alsın</h2><p>Medikal işletmenizi ücretsiz ekleyin veya mevcut işletme kartınızı sahiplenmek için başvurun. Başvurular yönetici kontrolünden geçer.</p></div>',
       '<div class="hmt-medical-register__actions"><a class="hmt-medical-register__primary" href="' + site + 'listeleme-ekle/">İşletmeni Ücretsiz Ekle</a><a href="' + site + 'isletme-sahiplen-basvuru/">Mevcut Kaydı Sahiplen</a></div>'
     ].join(''));
-    districtSection.before(register);
+    // Registration moves lower: directly BEFORE related health guides, after the districts + FAQ.
 
     districtSection.classList.add('hmt-medical-districts-v2');
     const districtHeading = districtSection.querySelector('h2');
@@ -211,7 +266,8 @@
       '</nav>'
     ].join(''));
     more.before(related);
-    more.before(bottomBanner); // The existing advertisement DOM is moved, never replaced, so every original card survives.
+    related.before(register);
+    more.after(bottomBanner); // Entire 3-card lower banner comes AFTER the 21-topic guide; original DOM is preserved.
     bottomBanner.classList.add('hmt-medical-bottom-banner');
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', mount, {once:true}); }
