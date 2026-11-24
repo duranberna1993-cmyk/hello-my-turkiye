@@ -1,28 +1,11 @@
-# Zonguldak Diş Sağlığı — İzole Premium 1.0.0
+# HMT Zonguldak Diş Sağlığı — 1.0.0
 
-**WordPress canlı test sitesi:** https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry
+Only `/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry` is affected. Main Zonguldak page ID 6984 and its shortcode are never modified. Other 20 topics, including Tatil Planlayıcı, are unaffected.
 
-## Kapsam
+Design: approved burgundy `#a3263a`, cream backgrounds, motif SVGs, responsive cards, hover transitions, and the user's real uploaded "Smile" photo (`media ID 9741`, 2048x1365). Hero features the original two exact CTAs (business list and `/hmt-test/iletisim/`). The native working district filter is moved into a single discovery panel; it is not reimplemented. Original three Directorist businesses and their contact, maps and claim links are preserved. Original first Central Banner (three entries) is preserved; second banner is omitted from this topic only. The tourism-themed district exploration section and collapsed 'Bu konuyla ilgili ayrıntılı rehber' are removed only in this topic view. The site-wide 21 topics and footer remain intact.
 
-- Sadece Zonguldak il sayfası #6984 üzerindeki `?hmt_konu=dentistry` görünümünde çalışan `hmt-dentistry-zonguldak` eklentisi **1.0.0 WordPress'te aktif**. Ortak `[hmt_integrated_province ...]` kısa kodu ve diğer 21 görünümün kodları değiştirilmedi.
-- Kullanıcının verdiği gerçek `pexels-karola-g-6627716.jpg` "Smile" fotoğrafı WordPress medya ID **9741**, 2048×1365, URL `/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg` olarak yüklendi.
-- Onaylı HMT bordo `#a3263a`, krem kartlar, Tienne başlıkları, diş/kalp/aile/güvenlik/rota gibi 11 SVG motif ve mobil uyumlu görüntü.
-- Hero içinde **3 işletme ve 8 ilçe** göstergesi; `İşletmeleri Keşfet` ve kullanıcının belirttiği `İşletmeni Tanıt → /hmt-test/iletisim/` bağlantıları. Orijinal gerçek ilçe filtresi düğümleri yeniden üretilmeden aynı DOM elemanlarıyla tek motifli arama paneline taşınır.
-- Mevcut **3 Directorist işletmesi**, kartlardaki ayrıntı/telefon/yol tarifi/sahiplenme bağlantıları ve **tek üst Merkezi Banner (3 kayıt)** olduğu gibi korunur; ikinci banner yalnız bu görünümden kaldırılır. `Bu konuyla ilgili ayrıntılı rehber` kapalı kutusu ve `Zonguldak İlçelerini Keşfet` turizm bölümü yalnız bu görünümde kaldırılır.
-- **Özgün içerik:** 8 diş hekimliği alanı (koruyucu, diş eti, dolgu, kanal, implant/protez, ortodonti, çocuk ve ağız cerrahisi), 4 hazırlık kontrolü, 3 güvenli tedavi/hasta hakları, 4 resmî sistem, 112/184 ayrımı, 8 açık SSS ve **7 ilgili sağlık rehberi**: Medikal, Sağlık, Eczaneler, Özel Klinikler, Psikoloji, Optikler, İşitme Cihazları. Diş Sağlığı öz bağlantısı yok.
-- **Kamu diş sağlık kurumları:** Zonguldak ADSM ve Karadeniz Ereğli ADSM'nin resmî siteleri; Çaycuma DH ağız ve diş sağlığı birimi ve Gökçebey DH doğrulanmış diş hizmeti. Devrek/Alaplı DH bağlantıları yalnız kurum kontrolü için kullanılır; doğrulanmamış bağımsız diş hastanesi iddia edilmez. Kilimli/Kozlu için de bağımsız devlet diş hastanesi uydurulmaz. İlçe keşif kartları oluşturulmaz.
-- **SEO:** hedef odak ifadesi `Zonguldak diş sağlığı`; doğrulanmış HTML Title, meta description, `?hmt_konu=dentistry` canonical ve kullanıcı fotoğrafı OG image; CollectionPage + BreadcrumbList/ItemList JSON-LD. Paylaşılan il post-meta `rank_math_focus_keyword` değiştirilmedi; test sitesi `noindex,nofollow` korundu. Bu durum, Google'da dizinlenmeye hazır olduğu anlamına gelmez.
+Content: 8 distinct dentistry subtopic cards, public dental access in Zonguldak Merkez and Ereğli ADSM, confirmed Çaycuma and Gökçebey district hospital dental service, official hospital landing pages for Devrek/Alaplı without claiming a dental department, 4 preparations, 3 safe treatment/patient rights cards, 4 official system cards, 112/184 emergency separation, 8 expanded FAQs, 7 related health guides (Private Clinics replaces Dentistry) and a compact business registration/login strip. No fictitious treatment, specialist, capacity, SGK agreement, price or current availability is asserted. No citations or footnotes displayed on site; official institution URLs as functional buttons.
 
-## QA ve geri alma
+SEO: focus phrase `Zonguldak diş sağlığı`, title, description, OG/Twitter, isolated canonical, CollectionPage/BreadcrumbList/ItemList JSON-LD. Root post meta focus key is shared by all 21 views and must not be edited. Test site's noindex policy remains unchanged. For rollback, deactivate only `hmt-dentistry-zonguldak`.
 
-- PHP lint, Node JS syntax, CSS parser ve ZIP bütünlüğü yerel ortamda **başarılı**.
-- WordPress connector ile plugin **1.0.0 kurulu ve etkin**, URL **200**, SEO başlığı/meta/canonical/OG fotoğrafı doğrulandı.
-- WordPress ekran görüntüsü servisi 1440 px ve 390 px yakalama için `ready` döndü; **piksel düzeyinde resimlerin incelenmesi, filtre tıklama ve canlı JS DOM denetimi yapılamadı**. Firecrawl connected-app günlük MCP kredi kotası dolduğundan bunlar tamamlanmış test olarak raporlanmamalı.
-- Eklenti kaynaklarının kesin yedeği bu oturumda `hmt-dentistry-zonguldak-1.0.0.zip` adlı indirilebilir ZIP'tir. **GitHub üzerinde henüz PHP/JS/CSS kaynak dosyaları ayrı ayrı committed değildir.**
-- Geri alma: Sadece WordPress `hmt-dentistry-zonguldak` eklentisini **devre dışı bırak**. Ortak il sayfasının içerik/veritabanı kayıtlarına yazım yapılmadı.
-
-## Devam
-
-1. Kredi kullanılabilir olduğunda canlı DOM ve 390/1440 ekran görüntüsü kabul testlerini yap.
-2. Filtre Merkez/Ereğli/Tümü değişimini, 3 işletmeyi, tek banneri, 7 bağlantıyı ve 21 konu footerını doğrula.
-3. PHP/JS/CSS ve 11 SVG dosyasını zipten ayrı kaynak dosyaları olarak GitHub `dev/hmt-central-registry` dalına arşivle.
+QA: PHP lint, JS syntax and ZIP file integrity checked locally. Browser visual/functional live QA requires access to a fresh browser session; Firecrawl connected app was credit-exhausted at authoring time. No claims of deployment/testing may be made before an actual WordPress plugin upload and browser verification.

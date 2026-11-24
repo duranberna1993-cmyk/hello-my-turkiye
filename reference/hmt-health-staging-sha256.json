@@ -1,0 +1,111 @@
+{
+  "hmt-dentistry-zonguldak": {
+    "version": "1.0.0",
+    "archive_sha256": "45e97c8000cfbaea6d7e536dfef3ac8a28ee3872e9cf3b80a06678fcf7f1ad69",
+    "files": {
+      "README.md": "ddb91a8a67a2b9cc6ceceabb1109331aa40e4ea7c1014f2a5016803ec1687f1e",
+      "assets/dentistry.css": "90affb08abe9c91025d19d31f61974be1a0acb0003f3e67b57c81d2b1b9482d8",
+      "assets/dentistry.js": "9c83970435e199ca4063071793684201639840c3bf8ed0521e9d1f091ded072b",
+      "assets/motifs/clock.svg": "6b474ad53ad1427aa26429903f41202a60cbd8f6027743371d0c22fe33fd1959",
+      "assets/motifs/family.svg": "aec79435d378cd50d1b6e9e8ffbfed47ded965d96e0e9b777db1e73c3ae509d8",
+      "assets/motifs/file.svg": "f0035102b8ef962be81219a566ac7ac8a925732561154eeece3c5a248345bb54",
+      "assets/motifs/hearing.svg": "dd457d94132d96fe747d4d2450c826e9ba4b373026d9d00e7ad607f1971852cf",
+      "assets/motifs/heart.svg": "396f46cef05f325c13516a5333d88a926c255811d6a51de354412ca4f847b7c1",
+      "assets/motifs/help.svg": "05b8017247610ab449f663801a9a76f640d89b451b21028e54d3fdf144c4abf5",
+      "assets/motifs/monitor.svg": "c9dac9d55bcb4ea114886eec3cccd5ab05709b85691ba53649f7bf19000823d8",
+      "assets/motifs/pill.svg": "4462ade14c13aea038c1daa0622f2204c42faaa9cbfb0b8f82177c627435b263",
+      "assets/motifs/route.svg": "b53ea34e24ac594aa03f366e41eb150f191f5989d3dc02bcdf556ab62f566ab6",
+      "assets/motifs/shield.svg": "b017de674d419ce02ee4b32ec3a46f19e81e49e98b5b3ad22ffbe93a034d72ad",
+      "assets/motifs/tooth.svg": "2b9b13ba8c55c7e25ac3b9aab27142645a8c536a86803916579d4fdd0487c601",
+      "hmt-dentistry-zonguldak.php": "9f364148fce71de2354603e25b0caa79c5d3761686227225c9f9087fe0955823"
+    }
+  },
+  "hmt-opticians-zonguldak": {
+    "version": "1.0.2",
+    "archive_sha256": "289198cce5f16c25f068d6dca9b3ec56d0b549fda48b254a931b147c86cccda3",
+    "files": {
+      "README.md": "b4dc41648164e6c836a95ff9b94ab3be229f3ca91b786ce2fc81ff2564e36c05",
+      "assets/motifs/brain.svg": "eafc970ed32df2ee5b66b54bef800c857f7a646b6756c3aa90c1ed48c2fd65bd",
+      "assets/motifs/case.svg": "85aa4a1e6999849125a0d656eee8bd4b4518ae5933d48e1a618c50de19f3520b",
+      "assets/motifs/clock.svg": "6b474ad53ad1427aa26429903f41202a60cbd8f6027743371d0c22fe33fd1959",
+      "assets/motifs/conversation.svg": "832d4eeff98680751a65ae9efe6fa4b6f61b0bd97eb82dad53d65202feb183b7",
+      "assets/motifs/family.svg": "aec79435d378cd50d1b6e9e8ffbfed47ded965d96e0e9b777db1e73c3ae509d8",
+      "assets/motifs/file.svg": "f0035102b8ef962be81219a566ac7ac8a925732561154eeece3c5a248345bb54",
+      "assets/motifs/glasses.svg": "387c698b9f2b2dd9fc5b8b0d48eae1166d6eadc637f9f517fa742e75ef62fd72",
+      "assets/motifs/hearing.svg": "dd457d94132d96fe747d4d2450c826e9ba4b373026d9d00e7ad607f1971852cf",
+      "assets/motifs/heart.svg": "396f46cef05f325c13516a5333d88a926c255811d6a51de354412ca4f847b7c1",
+      "assets/motifs/help.svg": "05b8017247610ab449f663801a9a76f640d89b451b21028e54d3fdf144c4abf5",
+      "assets/motifs/lens.svg": "72dcf93de434d0ef9a9d0d7378644211f2304a68850fba72ccd4eb2155d94d5c",
+      "assets/motifs/monitor.svg": "c9dac9d55bcb4ea114886eec3cccd5ab05709b85691ba53649f7bf19000823d8",
+      "assets/motifs/pill.svg": "4462ade14c13aea038c1daa0622f2204c42faaa9cbfb0b8f82177c627435b263",
+      "assets/motifs/route.svg": "b53ea34e24ac594aa03f366e41eb150f191f5989d3dc02bcdf556ab62f566ab6",
+      "assets/motifs/ruler.svg": "eebf6c2a37cfacf5bd4486296a29b968c21092d0e1396201f119bd5cd6e53c81",
+      "assets/motifs/shield.svg": "b017de674d419ce02ee4b32ec3a46f19e81e49e98b5b3ad22ffbe93a034d72ad",
+      "assets/motifs/sun.svg": "e808b1757c8ce10231aa4889fde1809c0a767937b7e9476490cd1cf6166fed6c",
+      "assets/motifs/tooth.svg": "2b9b13ba8c55c7e25ac3b9aab27142645a8c536a86803916579d4fdd0487c601",
+      "assets/opticians.css": "4c0f007134617677929f41a799e2d86aa7537bdaf1d73bb15dc1239caeab58cb",
+      "assets/opticians.js": "ccb5a5f74fbff5965a3571ee6697a81029cec2d56d65e50913cc40c8072e69c9",
+      "hmt-opticians-zonguldak.php": "8006e27dd87dbc4516147e0ab8bdf233dce206e55fe6a4c22089daba0d3a75c3"
+    }
+  },
+  "hmt-hearing-aids-zonguldak": {
+    "version": "1.0.0",
+    "archive_sha256": "13388e8d00937c2aae3a80accdda7d0d08189b8a00b6a88e9ba0ffd65ffc13df",
+    "files": {
+      "README.md": "b31d5a25f7fbed5b5b44e0a75bedb8067cdc32ea510e62868f73c86b4d287b56",
+      "assets/hearing.css": "b85eb7ba3062dad5080e47d2aa2fbe1ffba3e57ac63b5d78dcd3387a0509b6ee",
+      "assets/hearing.js": "1e9d392403cb8ea55cdcf67be7084762ec2712230c2c5f978c89339ce2a86e72",
+      "assets/motifs/battery.svg": "8f3b3eb23606ef6537e6e9a502dc4ef7c30c0327dd8869880570064bfef5b0a4",
+      "assets/motifs/brain.svg": "eafc970ed32df2ee5b66b54bef800c857f7a646b6756c3aa90c1ed48c2fd65bd",
+      "assets/motifs/case.svg": "85aa4a1e6999849125a0d656eee8bd4b4518ae5933d48e1a618c50de19f3520b",
+      "assets/motifs/clock.svg": "6b474ad53ad1427aa26429903f41202a60cbd8f6027743371d0c22fe33fd1959",
+      "assets/motifs/conversation.svg": "832d4eeff98680751a65ae9efe6fa4b6f61b0bd97eb82dad53d65202feb183b7",
+      "assets/motifs/earcare.svg": "3dba37e3a66d442b575c08626c4d2893ee63642a0ceafd4a7e64c1bce52155ad",
+      "assets/motifs/family.svg": "aec79435d378cd50d1b6e9e8ffbfed47ded965d96e0e9b777db1e73c3ae509d8",
+      "assets/motifs/file.svg": "f0035102b8ef962be81219a566ac7ac8a925732561154eeece3c5a248345bb54",
+      "assets/motifs/glasses.svg": "387c698b9f2b2dd9fc5b8b0d48eae1166d6eadc637f9f517fa742e75ef62fd72",
+      "assets/motifs/hearing.svg": "c573154cf4833379001175ac92d34881d35ca526d5246c35f8ef568bea181be7",
+      "assets/motifs/heart.svg": "396f46cef05f325c13516a5333d88a926c255811d6a51de354412ca4f847b7c1",
+      "assets/motifs/help.svg": "05b8017247610ab449f663801a9a76f640d89b451b21028e54d3fdf144c4abf5",
+      "assets/motifs/lens.svg": "72dcf93de434d0ef9a9d0d7378644211f2304a68850fba72ccd4eb2155d94d5c",
+      "assets/motifs/monitor.svg": "c9dac9d55bcb4ea114886eec3cccd5ab05709b85691ba53649f7bf19000823d8",
+      "assets/motifs/pill.svg": "4462ade14c13aea038c1daa0622f2204c42faaa9cbfb0b8f82177c627435b263",
+      "assets/motifs/route.svg": "b53ea34e24ac594aa03f366e41eb150f191f5989d3dc02bcdf556ab62f566ab6",
+      "assets/motifs/ruler.svg": "eebf6c2a37cfacf5bd4486296a29b968c21092d0e1396201f119bd5cd6e53c81",
+      "assets/motifs/shield.svg": "b017de674d419ce02ee4b32ec3a46f19e81e49e98b5b3ad22ffbe93a034d72ad",
+      "assets/motifs/sound.svg": "e3e40ed7866e66b5919242525f761cb81bc5a34ef66919c1d9cbd29f62e4d318",
+      "assets/motifs/sun.svg": "e808b1757c8ce10231aa4889fde1809c0a767937b7e9476490cd1cf6166fed6c",
+      "assets/motifs/tooth.svg": "2b9b13ba8c55c7e25ac3b9aab27142645a8c536a86803916579d4fdd0487c601",
+      "hmt-hearing-aids-zonguldak.php": "55ba7e783a066c82721cd020d1be26a3994a33e598492d89920759a12e07b939"
+    }
+  },
+  "hmt-medical-zonguldak": {
+    "version": "1.2.6",
+    "archive_sha256": "979ed23fadc654820c5273b7a57c122697826d1cf4db21bfdf82e098d2d6d989",
+    "files": {
+      "README.md": "f582c0f3243f716df583f461aef22f2a3902c620e462ddd9e505aa265ef493d3",
+      "assets/medical.css": "c24858cd3299f217bc7212ddb127902a22ff589d5652ff042b3756723ffc2866",
+      "assets/medical.js": "126d2295d47699d83b1acde33a024c61e52d5e5453e30a06437bd2e67623b321",
+      "assets/motifs/breath.svg": "71ffc1c5b94de4fdcaa8230390d7d8b94ab45fe6dfbaf38d7b90e18a61415c2b",
+      "assets/motifs/care.svg": "f0e245940e0c07a61f415802741f4093c94cf9bd9af56dedd159589adc90d00e",
+      "assets/motifs/file.svg": "f0035102b8ef962be81219a566ac7ac8a925732561154eeece3c5a248345bb54",
+      "assets/motifs/help.svg": "05b8017247610ab449f663801a9a76f640d89b451b21028e54d3fdf144c4abf5",
+      "assets/motifs/homecare.svg": "35a05854f1c31685ed32ea31a0d3e1b4bf88d46a09ce58930e1a745a58917351",
+      "assets/motifs/medical-cross.svg": "d147668966c0706765ec188fb43acf24a66211bdc9140df1a759cb3e8b98641c",
+      "assets/motifs/mobility.svg": "733f42ff4ffcaf5d08a2794ba9df260030072c7a4c913062fd11a7ed9262b1be",
+      "assets/motifs/monitor.svg": "c9dac9d55bcb4ea114886eec3cccd5ab05709b85691ba53649f7bf19000823d8",
+      "assets/motifs/nebulizer.svg": "36555a2894538320729df1b63418d659fd3e1796814afc06fed3168a0021b69e",
+      "assets/motifs/route.svg": "b53ea34e24ac594aa03f366e41eb150f191f5989d3dc02bcdf556ab62f566ab6",
+      "assets/motifs/shield.svg": "b017de674d419ce02ee4b32ec3a46f19e81e49e98b5b3ad22ffbe93a034d72ad",
+      "hmt-medical-zonguldak.php": "0d20f2b1a7b341cc5c8aa0cb8fbfa72e7de21053a86ae0110bf9ce6ae85a3e23"
+    }
+  },
+  "hmt-medical-live-fix": {
+    "version": "1.0.1",
+    "archive_sha256": "f25cb5c4774b3ac362205d5cb9b932ca04c5ac8924067865330f5a025cccca7c",
+    "files": {
+      "README.txt": "1345d45c4b16cf9e9ccaf591a8aacbd964c3b5c4d5748124b9fa960d25a38559",
+      "hmt-medical-live-fix.php": "3ed8089e32ea562691e0839455b88c288be93f9a2f127ac1d7c852428ab7fba9"
+    }
+  }
+}

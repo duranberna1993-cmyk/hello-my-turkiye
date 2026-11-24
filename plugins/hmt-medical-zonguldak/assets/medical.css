@@ -591,7 +591,7 @@ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-card .hmtcb-link
   }
 }
 
-/* Medikal 1.2.6 — ornaments for three additional health guides */
+/* Medikal 1.2.6 — 7 complete health guides, three further themed ornaments. */
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(5):before{background-image:url('./motifs/help.svg')}
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(6):before{background-image:url('./motifs/file.svg')}
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(7):before{background-image:url('./motifs/care.svg')}

@@ -80,6 +80,7 @@ add_action( 'wp_head', function () {
     echo '<script type="application/ld+json" id="hmt-medical-webpage-schema">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 }, 50 );
 
+
 // One topic-specific canonical and description set. The staging site runs both
 // ThinkRank and Rank Math, so both emit description/canonical tags by default.
 // Remove those duplicates ONLY in the medical view, preserving all other pages.

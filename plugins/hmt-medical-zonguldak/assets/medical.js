@@ -158,7 +158,9 @@
     }
     const directoryTitle = main.querySelector('.hmtfood__section-head h2');
     if (directoryTitle) { directoryTitle.textContent = 'Zonguldak Medikal İşletmeleri'; }
-    // Directory labels only: do not change Central Banner types or Directorist memberships.
+    // Editorial labels in the six-item medical DIRECTORY only. Do not touch
+    // the original Central Banner labels or Directorist record/member metadata.
+    // No payment or subscription is asserted by this directory display label.
     main.querySelectorAll('.hmtfood__card .hmtfood__listing-label').forEach(function (label) {
       const previous = label.textContent.replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr-TR');
       if (previous === 'AYLIK ÜYELİK AVANTAJLARI' || previous === 'SPONSORLU TANITIM') {
@@ -263,7 +265,7 @@
       '<article><h3>Yedek parça ya da servis için kiminle görüşülür?</h3><p>Satın alma belgesi üzerindeki marka-model ve varsa seri numarasını hazırlayın. Yetkili servis ağı ve garanti kapsamını satıcıdan veya üreticiden doğrulayın.</p></article>',
       '</div>'
     ].join(''));
-    // FAQ is moved to the former lower-banner location after the 21-topic guide.
+    // FAQ is moved into the old lower-banner position after the 21-topic guide.
 
     const related = makeSection('hmt-medical-related', 'hmt-medical-related-guides', [
       '<header class="hmt-medical-related__heading"><span class="hmt-medical-eyebrow">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık rehberleri</h2><p>Medikal ürün arayışınızı tamamlayan Zonguldak sağlık başlıklarına hızlıca geçin.</p></header>',
@@ -277,8 +279,9 @@
       '<a class="hmt-medical-related__item" href="' + topics + 'hearing_aids"><strong>İşitme Cihazları</strong><span>İşitme cihazı merkezleri, uygulama ve satış sonrası destek rehberini açın.</span></a>',
       '</nav>'
     ].join(''));
-    // Replace original FAQ with lower banner; put FAQ after 21 topics.
-    // Exchange related health guides and business registration.
+    // Two user-requested swaps, preserving both ORIGINAL 3-card banner DOM nodes:
+    // 1) Lower banner takes the old FAQ position; FAQ goes after the 21 topics.
+    // 2) The health-guides panel goes before the business-registration ribbon.
     more.before(related);
     related.after(register);
     related.before(bottomBanner);
