@@ -75,6 +75,17 @@
       if (lead) lead.textContent = 'Solunum destek cihazlarından ortopedik ürünlere, evde bakım ekipmanlarından günlük sağlık ihtiyaçlarına: Zonguldak’ta nelere dikkat etmeniz gerektiğini ve kayıtlı firmalara nasıl ulaşacağınızı keşfedin.';
       const eyebrow = cover.querySelector('.hmtip__eyebrow');
       if (eyebrow) eyebrow.textContent = 'ZONGULDAK · SAĞLIK VE MEDİKAL';
+      // User-provided blue medical cover, uploaded to WordPress media library as #9755.
+      const coverImage = cover.querySelector('img');
+      if (coverImage) {
+        const blueMedicalCover = 'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg';
+        coverImage.removeAttribute('srcset');
+        coverImage.removeAttribute('data-srcset');
+        coverImage.removeAttribute('sizes');
+        coverImage.setAttribute('data-src', blueMedicalCover);
+        coverImage.setAttribute('src', blueMedicalCover);
+        coverImage.alt = 'Mavi medikal teknoloji simgeleriyle Zonguldak Medikal Rehberi';
+      }
     }
 
     // Move the existing statistics + both real links into the photographic hero.
@@ -158,13 +169,24 @@
     }
     const directoryTitle = main.querySelector('.hmtfood__section-head h2');
     if (directoryTitle) { directoryTitle.textContent = 'Zonguldak Medikal İşletmeleri'; }
-    // Directory labels only: do not change Central Banner types or Directorist memberships.
-    main.querySelectorAll('.hmtfood__card .hmtfood__listing-label').forEach(function (label) {
-      const previous = label.textContent.replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr-TR');
-      if (previous === 'AYLIK ÜYELİK AVANTAJLARI' || previous === 'SPONSORLU TANITIM') {
-        label.textContent = 'HELLO MY ÖNERİYOR';
-        label.setAttribute('aria-label', 'Hello My Öneriyor');
-      }
+    // Respect the three explicitly requested, visible directory label types.
+    // Do not change Directorist payment / subscription records or banner labels.
+    const medicalDisplayLabels = [
+      { name: 'hacettepe medikal', label: 'ÜCRETLİ TANITIM' },
+      { name: 'ereğli medikal', label: 'AYLIK TANITIM' },
+      { name: 'kardeşler tıbbi malzeme', label: 'ÜCRETLİ TANITIM' }
+    ];
+    main.querySelectorAll('.hmtfood__card').forEach(function (card) {
+      const heading = card.querySelector('h3, h4, .hmtfood__card-title, .hmtfood__name');
+      const label = card.querySelector('.hmtfood__listing-label');
+      if (!heading || !label) { return; }
+      const businessName = heading.textContent.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+      const display = medicalDisplayLabels.find(function (entry) {
+        return businessName.includes(entry.name);
+      });
+      if (!display) { return; }
+      label.textContent = display.label;
+      label.setAttribute('aria-label', display.label);
     });
 
     const oldGuide = main.querySelector('.hmtfood__supplement');

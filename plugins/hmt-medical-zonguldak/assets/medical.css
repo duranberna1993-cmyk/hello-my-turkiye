@@ -595,3 +595,36 @@ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-card .hmtcb-link
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(5):before{background-image:url('./motifs/help.svg')}
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(6):before{background-image:url('./motifs/file.svg')}
 body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(7):before{background-image:url('./motifs/care.svg')}
+
+/* Medikal 1.2.7: only the seven related-health CARD TITLE backgrounds turn medium purple. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-related__item > strong {
+  display:block!important;
+  background:#75518a!important;
+  color:#fff!important;
+  border:1px solid #68447e!important;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:17px;
+  line-height:1.4;
+  box-shadow:0 4px 10px rgba(55,28,68,.12);
+}
+
+/* Medikal 1.2.7: user supplied blue cover, keep photo readable and text accessible */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 {
+  background-color:#061b30!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 > img {
+  opacity:1!important;
+  object-position:center center!important;
+  object-fit:cover!important;
+  filter:none!important;
+  content:url('https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg')!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2::before {
+  background:linear-gradient(90deg,rgba(0,12,27,.76) 0%,rgba(0,22,43,.47) 38%,rgba(0,28,52,.12) 74%,rgba(0,13,30,.04) 100%)!important;
+}
+@media (max-width:720px) {
+  html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2::before {
+    background:linear-gradient(180deg,rgba(0,18,38,.22) 0%,rgba(0,16,34,.75) 74%,rgba(0,13,30,.9) 100%)!important;
+  }
+}

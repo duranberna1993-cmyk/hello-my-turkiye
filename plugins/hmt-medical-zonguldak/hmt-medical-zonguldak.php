@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Medikal — İzole Tasarım Katmanı
  * Description: Yalnızca Zonguldak test sayfasının medical görünümünü zenginleştirir; il kısa koduna, reklam içeriklerine ve diğer konulara dokunmaz.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-medical-zonguldak
@@ -18,8 +18,8 @@ function hmt_medical_zonguldak_is_target() {
 add_action( 'wp_enqueue_scripts', function () {
     if ( ! hmt_medical_zonguldak_is_target() ) { return; }
     $base = plugin_dir_url( __FILE__ );
-    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.6' );
-    wp_enqueue_script( 'hmt-medical-zonguldak', $base . 'assets/medical.js', array(), '1.2.6', true );
+    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.7' );
+    wp_enqueue_script( 'hmt-medical-zonguldak', $base . 'assets/medical.js', array(), '1.2.7', true );
 }, 99 );
 
 add_filter( 'rank_math/frontend/title', function ( $title ) {
@@ -114,7 +114,7 @@ function hmt_medical_zonguldak_clean_head( $html ) {
     $head .= '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
     $title = 'Zonguldak Medikal Firmaları, Tıbbi Cihazlar ve Rehber | HMT';
     $url = home_url( '/sehirler/zonguldak/?hmt_konu=medical' );
-    $cover = content_url( 'plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp' );
+    $cover = content_url( 'uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg' );
     $head .= '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
     $head .= '<meta property="og:type" content="website">' . "\n";
     $head .= '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";

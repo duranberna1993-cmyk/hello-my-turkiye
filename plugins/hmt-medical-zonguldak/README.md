@@ -1,4 +1,4 @@
-# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.5
+# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.7
 
 ## Kapsam
 Yalnızca `https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical` görünümü. WordPress ortak Zonguldak sayfası #6984 ve onaylı `[hmt_integrated_province province="zonguldak" lang="tr" layout="motion"]` kısa kodu korunur. `holiday_planner`, `places` ve diğer konu verileri değişmez.
@@ -54,3 +54,17 @@ Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki
 - SSS ile alt 3-kart banner yer değiştirdi: alt banner eski SSS alanında; SSS 21 konu alanından sonra. Sağlık Rehberleri ile İşletme Kayıt Alanı yer değiştirdi. Yeni sıra: alt banner → sağlık rehberleri → işletme kayıt alanı → 21 konu → SSS.
 - Yalnız Medikal işletme dizinindeki Sponsorlu Tanıtım / Aylık Üyelik Avantajları şeklinde yanlış görünen rozetlerin görünür metni HELLO MY ÖNERİYOR olarak düzeltildi. Reklam bannerlarının etiketleri, kayıtlar ve gerçek üyelik verileri değiştirilmedi.
 - WordPress 1.2.6 aktif; PHP/JS sözdizimi temiz, sunucu SEO/canonical HTTP 200 doğrulandı. Canlı DOM tıklama/piksel kabul testi tarayıcı kredisi nedeniyle ayrıca kontrol edilmeli. Geri alma önceki Medikal 1.2.5 ZIP sürümüdür.
+
+
+## Medikal 1.2.7 — Kaynak düzeltme, canlı kurulum BEKLEMEDE (24.11.2026)
+- Yalnızca medikal dizinindeki Hacettepe Medikal ve Kardeşler Tıbbi Malzeme için **Ücretli Tanıtım**, Ereğli Medikal için **Aylık Tanıtım** ikinci görsel etiketi; yalnızca bu üç işletmede mevcut **HELLO MY ÖNERİYOR** etiketi ilgili tanıtım türüyle değiştirilir. Diğer işletmelerin etiketleri olduğu gibi kalır.
+- Bu görünür etiketler muhasebe, üyelik veya ödeme doğrulaması değildir. Gerçek ücretli statüsü ayrıca onaylanmalıdır.
+- Yedi sağlık rehberi kartının yalnızca başlık zemini orta mor `#75518A` olur; krem gövde, linkler, 2 banner, 21 konu, filtreler ve diğer sayfalar değişmez.
+- GitHub geliştirici kaynağıdır; WordPress'e otomatik dağıtılmaz. Canlı WordPress yükleme, görsel/işlevsel masaüstü-mobil kabul testi yapılmadıkça *uygulandı* denmez.
+
+## Mavi medikal giriş görseli ve canlı geçici köprü (24.11.2026)
+- Kullanıcının paylaştığı özgün medikal görseli WordPress Medya #9755 olarak yüklendi: `/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg`.
+- Bu PR'nin 1.2.7 kaynağı resmin giriş fotoğrafını (img src + lazyload + CSS fallback) ve sosyal paylaşım görselini yalnız Medikal görünümünde değiştirir; eski bordo görüntü katmanı mavi tonla eşlenir.
+- WordPress'te mevcut `hmt-medical-zonguldak` 1.2.6 korunmuştur. Kullanıcı talebinin canlıya yansıması için **HMT Zonguldak Medikal — Görsel ve Etiket Düzeltmesi 1.0.1** adlı, geri alınabilir geçici köprü eklentisi ayrıca kurulup etkinleştirildi.
+- Geçici köprü 1.2.7 tam paketi yüklendiğinde kapatılmalıdır. Bu PR kaynak değişiklikleri kendiliğinden yayına geçmez.
+- Bağlantı HTTP 200, eklenti etkin, WordPress ekran görüntüsü görevleri `ready`; gerçek DOM/piksel kabul testi ayrıca gereklidir.
