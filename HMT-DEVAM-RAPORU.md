@@ -380,3 +380,37 @@ PHP sözdizimi ve DOM’lu PHP 8.3 örnekleri üç görünümde geçti. Örnekle
 
 - [Yedek alınan başlangıç revizyonu](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/c9649471f3d056d13507188d1f9c8e602863538c)
 - [İlk sunucu yanıtı kod commit’i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/14ec7060fb54803bc7addea93b12e7484740d2b9)
+
+## Üçüncü aşama — kullanıcı isteğiyle durdurulan çalışma (24 Kasım 2026)
+
+Çalışma yalnız `/hmt-test` üzerinde yürütüldü. Canlıya dağıtım onayı yoktur. Kullanıcı çalışmanın burada durmasını ve kendisi “devam” dediğinde sürdürülmesini istedi.
+
+| Görünüm | Etkin sürüm ve kabul durumu |
+| --- | --- |
+| Diş Sağlığı | **1.0.1 etkin ve test edildi.** Onaylı kapak ve rehber bölümleri ortak PHP çıktısında. Chrome 1440, 768 ve 390 px genişliklerinde yatay taşma görülmedi. Her genişlikte üç mevcut işletme, üst banner, aynı kapak, 15 kartlık mevcut ortak gezinme ve footer gözlendi. Merkez filtresi seçildi, Tümü ile geri alındı. Üç sahiplenme URL’si ve işletme etiketi önceki görünümle eşleşti. |
+| Optikler | **1.0.3 yüklemesi durdurma mesajından önce başlatıldı ve WordPress etkin olduğunu bildirdi.** PHP örnek testi geçti. Gerçek tarayıcı kabulü yapılmadı. İlk devam adımı bu sürümün tarayıcı kontrolüdür. Sorun varsa doğrulanmış **1.0.2** ZIP’ini geri yükleyin. |
+| İşitme Cihazları | **1.0.0 etkin.** `first-render.json` ve **1.0.1** aday paketi hazır. PHP örnek testi geçti. Yükleme ve gerçek tarayıcı kabulü bekliyor. |
+| Medikal | **1.2.6** ve **Live Fix 1.0.1** etkin. İki etkin kaynak yedeklendi ve karşılaştırıldı. Birleşik render tamamlanmadı. |
+| Sağlık ana rehberi | **1.1.0 etkin.** **1.1.1** adayında gövde dönüşümü Merkezî Kayıt 0.4.4'e bağlandı. PHP örnek testi geçti. Mevcut SEO tamponu ve gerektiğinde 1.1.0 gövde dönüşümü geriye uyumluluk için kodda duruyor. Aday yüklenmedi. |
+| Önceki üç görünüm | Eczaneler **1.0.7**, Özel Klinikler **1.0.2**, Psikoloji **1.0.2** için PHP regresyon örnekleri geçti. Konu eklentileri yeniden dağıtılmadı. Merkezî Kayıt **0.4.4** testte etkin. |
+
+### Etkin kaynak yedekleri
+
+| Etkin kaynak | Dosya | ZIP SHA-256 |
+| --- | ---: | --- |
+| Diş Sağlığı 1.0.0 | 15 | `45e97c8000cfbaea6d7e536dfef3ac8a28ee3872e9cf3b80a06678fcf7f1ad69` |
+| Optikler 1.0.2 | 22 | `289198cce5f16c25f068d6dca9b3ec56d0b549fda48b254a931b147c86cccda3` |
+| İşitme Cihazları 1.0.0 | 25 | `13388e8d00937c2aae3a80accdda7d0d08189b8a00b6a88e9ba0ffd65ffc13df` |
+| Medikal 1.2.6 | 15 | `979ed23fadc654820c5273b7a57c122697826d1cf4db21bfdf82e098d2d6d989` |
+| Medikal Live Fix 1.0.1 | 2 | `f25cb5c4774b3ac362205d5cb9b932ca04c5ac8924067865330f5a025cccca7c` |
+
+Aktif eklenti başlıkları ve 79 dosyanın ayrı SHA-256 değerleri test sunucusundan alınan ZIP’lerle karşılaştırıldı. ZIP’ler bilgisayarın İndirilenler klasöründe `*-staging.zip` olarak bulunur. Dosya manifesti [reference/hmt-health-staging-sha256.json](reference/hmt-health-staging-sha256.json) yolunda, değişmemiş kaynaklar [yedek commit’inde](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/1b0a41feb1697a6420ecba34b1f4fd3a2cd97255). Yöneticiye ve test adresine bağlı geçici indirme aracı, iş bittikten sonra Merkezî Kayıt paketi değiştirilerek kaldırıldı.
+
+### Devam ve geri alma
+
+1. Optikler 1.0.3’te üç ekran genişliğini, erişilebilir filtreyi, optik işletmelerin mevcut etiket ve bağlantılarını, üst banner’ı ve ilk HTML ile son DOM eşleşmesini doğrulayın. Sonra İşitme adayı 1.0.1’e geçin. Ortak motor `hmt-central-registry/includes/class-hmt-health-first-content.php`, ilk test `php hmt-central-registry/tests/health-first-content.php`.
+2. Medikal 1.2.6 onaylı ana içeriği, motifleri, dinamik filtre gruplarını, ilçe kartlarını ve banner sırasını sağlar. Live Fix 1.0.1 mavi kapağı, yedi rehber başlığının görsel stilini ve üç gösterim etiketini sonradan ekler. Tarayıcıda #9194 ve #9197 “ÜCRETLİ TANITIM”, #9195 “AYLIK TANITIM” görünüyordu. Bu metinler Live Fix’in işletme adı eşlemesinden geliyor ve ödeme kanıtı oluşturmuyor. Birleşik sürümde kalıcı ve doğrulanmış kimlik kaynağıyla çalışın. Ücret kaydı teyit edilene kadar tarafsız rehber etiketi kullanın. Eski katmanı tam işlev kabulünden sonra kapatın.
+3. Sağlık 1.1.1 için 1.1.0 ile bölüm sırasını, kapak, sekiz ilçe, yedi sağlık geçişi, SSS, footer ve SEO değerlerini karşılaştırın. Ardından yavaş ağ, ilk kare, Lighthouse/CLS, konsol, telefon ve yol tarifi bağlantılarını tamamlayın. Bu oturumda bu ayrıntılı ölçümlere kabul verilmedi.
+4. Geri alma için yalnız ilgili eklentiyi doğrulanmış önceki paketle değiştirin. Diş 1.0.0, Optikler 1.0.2 ve İşitme 1.0.0 yedek commit’indedir. Ortak bileşeni geri almak gerekirse daha önceki [0.4.3 kod commit’ini](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/14ec7060fb54803bc7addea93b12e7484740d2b9) kullanın. Diğer iller, Bartın, İngilizce sayfalar, Gezilecek Yerler ve Tatil Planlayıcı bu oturumda değiştirilmedi.
+
+[Aday ve test ortamı kod commit’i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/283579c9681e16d678673a43156d4708b66a73c3)
