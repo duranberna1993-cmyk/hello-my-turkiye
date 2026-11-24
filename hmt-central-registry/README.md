@@ -18,6 +18,16 @@
 
 ## İzole deneme
 
+### Zonguldak 15 ana konu gezinmesi (0.4.1)
+
+- Konu sırası, Sağlık alt anahtarları ve 0.1.5 Hastane demo SVG motifleri `data/guide-navigation.json` dosyasındadır. 21 konu kataloğunun URL anahtarları korunur.
+- `HMT_Registry_Guide_Navigation::replace()`, Zonguldak TR/EN ana sayfasındaki `#hmtip-topics` ya da konu altındaki `#hmtmotion-more-guides` bölümünü aynı kimlikle değiştirir. Bölümün 21 mevcut bağlantısı ve dili doğrulanamazsa mevcut çıktı kullanılır. `hospital` demo rotası kapsam dışıdır. `hospitals` rotasının ana içeriği korunur.
+- Mevcut TR Sağlık alt rehberleri ve Hastaneler bağlantısı korunur. EN Sağlık görünümünde özgün alt rehber alanı yoksa yedi alt rehber ve ayrı Hastaneler bağlantısı sunulur.
+- WordPress'te **Ayarlar → HMT Rehber Gezinmesi** seçeneği varsayılan kapalıdır. Açıldığında yalnız Zonguldak'ın doğrulanmış iki il sayfası ve mevcut konu görünümleri kapsama girer. Geri almak için seçeneği kapatıp kaydedin ve varsa yalnız etkilenen Zonguldak sayfalarının önbelleğini yenileyin.
+- `tests/wordpress-guide-navigation.php` WordPress HTML işlemcisiyle TR/EN yönlerini, 15/7 ilişkisini, görselsiz SVG kartlarını, çift gezinme ve güvenli geri dönüş denetimini sınar.
+
+### Mevcut pilot önizlemeleri
+
 WordPress kopyasında eklentiyi etkinleştir. Zonguldak TR ana sayfa uyarlamasını açmak için kopyanın yapılandırmasında `define('HMT_REGISTRY_ZONGULDAK_PREVIEW', true);` ekle. Örnek yayın verisi oluşturmayan ve veritabanına yazmayan uyarlama, bildirilen HTML yapısında 21 kartı bir bütün olarak değiştirir. Kart bağlantılarını ve mevcut Design Center medya seçimini kullanır. WordPress kopyasında değişiklik görünmezse 0.2.4 Fotoğraf Bağlayıcı’nın çıktı kancasının sırasını doğrula.
 
 PHP testlerini `php tests/run.php` ile çalıştır. İsteğe bağlı ilk argüman kaydedilmiş herkese açık konu bölümü HTML’i, ikinci argüman `../reference/hmt-central-core-5.3.5/class-hmt-central-core.php` ve üçüncü argüman dönüştürülmüş HTML dosyasıdır. Directorist ve Polylang testlerinde WordPress fonksiyonları taklit edilir.
