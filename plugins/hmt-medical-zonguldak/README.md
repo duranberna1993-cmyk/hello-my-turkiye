@@ -1,4 +1,4 @@
-# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.5
+# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.7
 
 ## Kapsam
 Yalnızca `https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical` görünümü. WordPress ortak Zonguldak sayfası #6984 ve onaylı `[hmt_integrated_province province="zonguldak" lang="tr" layout="motion"]` kısa kodu korunur. `holiday_planner`, `places` ve diğer konu verileri değişmez.
@@ -54,3 +54,10 @@ Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki
 - SSS ile alt 3-kart banner yer değiştirdi: alt banner eski SSS alanında; SSS 21 konu alanından sonra. Sağlık Rehberleri ile İşletme Kayıt Alanı yer değiştirdi. Yeni sıra: alt banner → sağlık rehberleri → işletme kayıt alanı → 21 konu → SSS.
 - Yalnız Medikal işletme dizinindeki Sponsorlu Tanıtım / Aylık Üyelik Avantajları şeklinde yanlış görünen rozetlerin görünür metni HELLO MY ÖNERİYOR olarak düzeltildi. Reklam bannerlarının etiketleri, kayıtlar ve gerçek üyelik verileri değiştirilmedi.
 - WordPress 1.2.6 aktif; PHP/JS sözdizimi temiz, sunucu SEO/canonical HTTP 200 doğrulandı. Canlı DOM tıklama/piksel kabul testi tarayıcı kredisi nedeniyle ayrıca kontrol edilmeli. Geri alma önceki Medikal 1.2.5 ZIP sürümüdür.
+
+
+## Medikal 1.2.7 — Kaynak düzeltme, canlı kurulum BEKLEMEDE (24.11.2026)
+- Yalnızca medikal dizinindeki Hacettepe Medikal ve Kardeşler Tıbbi Malzeme için **Ücretli Tanıtım**, Ereğli Medikal için **Aylık Tanıtım** ikinci görsel etiketi; mevcut **HELLO MY ÖNERİYOR** etiketi korunur.
+- Bu görünür etiketler muhasebe, üyelik veya ödeme doğrulaması değildir. Gerçek ücretli statüsü ayrıca onaylanmalıdır.
+- Yedi sağlık rehberi kartının yalnızca başlık zemini orta mor `#75518A` olur; krem gövde, linkler, 2 banner, 21 konu, filtreler ve diğer sayfalar değişmez.
+- GitHub geliştirici kaynağıdır; WordPress'e otomatik dağıtılmaz. Canlı WordPress yükleme, görsel/işlevsel masaüstü-mobil kabul testi yapılmadıkça *uygulandı* denmez.
