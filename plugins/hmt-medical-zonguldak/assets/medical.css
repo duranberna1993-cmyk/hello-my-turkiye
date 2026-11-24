@@ -1,4 +1,4 @@
-/* HMT Zonguldak Medical v1.2.0 — isolated to page 6984 and ?hmt_konu=medical. */
+/* HMT Zonguldak Medical v1.2.3 — isolated to page 6984 and ?hmt_konu=medical. */
 body.hmt-zng-medical-v2 {
   --hm-bordo:#842b45; --hm-dark:#4c2031; --hm-ink:#30242b; --hm-muted:#624b56;
   --hm-cream:#fff9f4; --hm-soft:#f7ebe7; --hm-border:#e7cccf;
@@ -204,4 +204,307 @@ html body.hmt-dc-active.page-id-6984.hmt-zng-medical-v2 .hmtip--topic .hmtfood .
   html body.hmt-zng-medical-v2 .hmt-medical-register p{font-size:13px;line-height:1.45}
   html body.hmt-zng-medical-v2 .hmt-medical-register__actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:3px}
   html body.hmt-zng-medical-v2 .hmt-medical-register__actions a{white-space:normal;font-size:12.5px;line-height:1.25;min-height:48px;padding:8px}
+}
+
+/* v1.2.3 — medical-only placement and visual polish. All original filter buttons,
+   listing records and both central-banner sets remain untouched. */
+html body.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-cover-v2 .hmtmotion__covertext{
+  width:min(100%,940px)!important;max-width:940px!important;margin:0!important;
+  padding:clamp(26px,4.3vw,62px)!important;box-sizing:border-box;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmtip__eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:9px;
+  width:fit-content!important;margin-bottom:17px!important;padding:9px 15px!important;
+  background:#842b45!important;border:1px solid rgba(255,233,237,.6)!important;
+  border-radius:7px!important;box-shadow:0 7px 20px rgba(19,3,12,.24);
+  color:#fff!important;font-size:12px!important;line-height:1.3!important;
+  font-weight:800!important;letter-spacing:.11em!important;text-shadow:none!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmtip__eyebrow::before{
+  content:"";width:22px;height:22px;display:inline-block;flex:none;
+  background:url('./motifs/medical-cross.svg') center/contain no-repeat;
+  filter:brightness(0) invert(1);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmtmotion__covertext h2{
+  max-width:920px!important;margin-bottom:15px!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmt-medical-hero-discover{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:15px;
+  margin-top:20px;max-width:100%;z-index:3;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__stats{
+  display:inline-flex!important;align-items:center;gap:8px;flex-wrap:wrap;
+  width:max-content;max-width:100%;padding:9px 15px!important;
+  border:1px solid rgba(255,235,240,.65);border-radius:9px;
+  background:rgba(77,24,42,.78)!important;
+  color:#fff!important;font-size:15px;font-weight:650;line-height:1.5;
+  backdrop-filter:blur(4px);box-shadow:0 7px 20px rgba(20,8,12,.18);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__stats :is(b,span){color:#fff!important;}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions{
+  display:flex!important;flex-wrap:wrap;gap:11px;margin:0!important;padding:0!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions a{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:45px;padding:11px 19px!important;text-decoration:none!important;
+  border-radius:8px!important;border:1px solid rgba(255,243,242,.8)!important;
+  background:#842b45!important;color:#fff!important;font-size:14px!important;
+  font-weight:800!important;line-height:1.35!important;white-space:normal;
+  box-shadow:0 6px 18px rgba(23,5,13,.2);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions a:last-child{
+  color:#62273c!important;background:#fff8f4!important;border-color:#fff8f4!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions a:hover{
+  transform:translateY(-3px);box-shadow:0 10px 23px rgba(23,5,13,.28);
+}
+/* Premium two-part filter palette; distinctive route/medical motifs, not plain pills. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood nav.hmt-medical-filter-board{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:15px!important;padding:17px!important;margin:15px auto 28px!important;
+  border:1px solid #e4c6cd!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fffaf7 0%,#f6e9e8 100%)!important;
+  box-shadow:0 9px 27px rgba(81,26,46,.09)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-filter-group{
+  position:relative;display:block!important;isolation:isolate;overflow:hidden;
+  min-width:0;margin:0!important;padding:18px 21px 19px!important;
+  border-radius:14px!important;border:1px solid #e7cdd2!important;
+  background:linear-gradient(128deg,rgba(255,255,255,.98),rgba(250,238,237,.9))!important;
+  box-shadow:inset 5px 0 #842b45,0 4px 13px rgba(85,29,49,.055);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group::after{
+  content:"";position:absolute;right:16px;top:13px;width:90px;height:90px;
+  background:url('./motifs/route.svg') center/contain no-repeat;
+  opacity:.12;pointer-events:none;z-index:-1;transform:rotate(-14deg);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group--service::after{
+  background-image:url('./motifs/medical-cross.svg');transform:rotate(7deg);
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-filter-group > strong{
+  display:inline-flex!important;align-items:center!important;min-height:33px;
+  margin:0 0 12px 3px!important;padding:0!important;
+  font-family:Tienne,Georgia,serif!important;font-size:clamp(17px,2.2vw,21px)!important;
+  letter-spacing:-.01em!important;color:#64263c!important;line-height:1.4!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group__icon{
+  display:inline-flex!important;width:38px;height:38px;margin-right:12px;vertical-align:middle;
+  align-items:center;justify-content:center;border:1px solid #dbaeb8;border-radius:11px;
+  background:#f3dde1 url('./motifs/route.svg') center/24px 24px no-repeat;
+  box-shadow:0 3px 12px rgba(101,36,58,.07);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group--service .hmt-medical-filter-group__icon{
+  background-image:url('./motifs/medical-cross.svg');
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills{
+  display:flex!important;flex-wrap:wrap!important;gap:9px!important;
+  align-items:center!important;position:relative;z-index:1;padding:0!important;
+  margin:2px 0 0!important;width:100%;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group .hmtfood__pills br{display:none!important;}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto;min-height:39px!important;padding:8px 15px!important;
+  margin:0!important;border-radius:9px!important;
+  border:1px solid #dfbcc5!important;background:#fff!important;
+  color:#71324a!important;font-size:13.5px!important;font-weight:750!important;
+  box-shadow:0 3px 9px rgba(83,32,49,.045);
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills button:is(.is-active,[aria-pressed="true"]){
+  background:#842b45!important;color:#fff!important;border-color:#842b45!important;
+  box-shadow:0 6px 14px rgba(111,29,57,.22)!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills button:not(.is-active):hover{
+  background:#f8e7e9!important;color:#58243a!important;transform:translateY(-2px);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-filter-group .hmtfood__pills button:focus-visible{
+  outline:3px solid #d8a0b0;outline-offset:3px;
+}
+/* Business card decorative badges — keep underlying labels and real listing URLs. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood__card .hmtfood__listing-label,
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-card .hmtcb-badge{
+  display:inline-flex!important;align-items:center!important;gap:7px;
+  width:fit-content!important;max-width:100%;padding:7px 10px!important;
+  border-radius:6px!important;border:1px solid #7e2d48!important;
+  background:#842b45!important;color:#fff!important;font-size:11px!important;
+  font-weight:800!important;letter-spacing:.045em!important;text-transform:uppercase;
+  box-shadow:0 5px 12px rgba(91,28,52,.18)!important;
+}
+html body.hmt-zng-medical-v2 .hmtfood__listing-label::before,
+html body.hmt-zng-medical-v2 .hmtcb-badge::before{
+  content:"✚";font-size:11px;color:#ffedf1;line-height:1;
+}
+html body.hmt-zng-medical-v2 .hmtcb-card .hmtcb-body,
+html body.hmt-zng-medical-v2 .hmtfood__card .hmtfood__card-body{position:relative;z-index:1;}
+html body.hmt-zng-medical-v2 .hmtcb-card .hmtcb-body::after,
+html body.hmt-zng-medical-v2 .hmtfood__card .hmtfood__card-body::after{
+  content:"";position:absolute;right:13px;bottom:11px;width:59px;height:59px;
+  background:url('./motifs/medical-cross.svg') center/contain no-repeat;
+  opacity:.27;pointer-events:none;z-index:-1;
+}
+html body.hmt-zng-medical-v2 .hmtcb-card:nth-child(3n+2) .hmtcb-body::after,
+html body.hmt-zng-medical-v2 .hmtfood__card:nth-child(3n+2) .hmtfood__card-body::after{background-image:url('./motifs/shield.svg');}
+html body.hmt-zng-medical-v2 .hmtcb-card:nth-child(3n) .hmtcb-body::after,
+html body.hmt-zng-medical-v2 .hmtfood__card:nth-child(3n) .hmtfood__card-body::after{background-image:url('./motifs/monitor.svg');}
+html body.hmt-zng-medical-v2 .hmtcb-zone{
+  position:relative;overflow:hidden;border:1px solid #e1c2c9!important;
+  background-image:linear-gradient(132deg,rgba(255,249,247,.85),rgba(246,229,232,.6)),
+    repeating-linear-gradient(130deg,rgba(118,37,67,.08) 0 1px,transparent 1px 22px)!important;
+}
+html body.hmt-zng-medical-v2 .hmtcb-zone::after{
+  content:"";position:absolute;bottom:11px;right:12px;width:96px;height:96px;
+  background:url('./motifs/medical-cross.svg') center/contain no-repeat;
+  opacity:.1;pointer-events:none;
+}
+html body.hmt-zng-medical-v2 .hmtcb-zone .hmtcb-grid{position:relative;z-index:1;}
+/* Keep headings and paragraphs visible in the urgent 112/182 block. */
+html body.hmt-zng-medical-v2 .hmt-medical-portals .hmt-medical-urgent :is(p,strong,.hmt-medical-urgent__label){
+  color:#fff9f6!important;text-shadow:none!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-portals .hmt-medical-urgent .hmt-medical-urgent__label{
+  color:#f6d7dd!important;font-size:12px!important;font-weight:850!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-portals .hmt-medical-urgent>div{
+  border:1px solid rgba(255,231,239,.2);border-radius:12px;
+  padding:11px 12px;background:rgba(36,9,23,.2);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-portals .hmt-medical-button--light{
+  display:inline-flex!important;background:#fff7f3!important;color:#5b2438!important;
+  border:1px solid #fff7f3!important;font-weight:850!important;
+}
+/* Ensure bottom banner follows the complete 21-topic collection. */
+html body.hmt-zng-medical-v2 #hmtmotion-more-guides + .hmt-medical-bottom-banner{
+  margin-top:32px!important;margin-bottom:28px!important;
+}
+@media(max-width:720px){
+ html body.hmt-zng-medical-v2 .hmt-medical-cover-v2{min-height:0!important;}
+ html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmtmotion__covertext{padding:29px 19px!important;}
+ html body.hmt-zng-medical-v2 .hmt-medical-cover-v2 .hmtmotion__covertext h2{font-size:clamp(29px,8vw,38px)!important;}
+ html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions{width:100%;}
+ html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions a{flex:1 1 145px;font-size:12.5px!important;padding:10px 12px!important;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood nav.hmt-medical-filter-board{padding:10px!important;gap:10px!important;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-filter-group{padding:14px 13px 17px!important;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills{gap:7px!important;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-filter-group .hmtfood__pills button{padding:8px 11px!important;font-size:12px!important;min-height:36px!important;}
+ html body.hmt-zng-medical-v2 .hmt-medical-filter-group__icon{width:34px;height:34px;background-size:21px;}
+ html body.hmt-zng-medical-v2 .hmt-medical-urgent>div{padding:12px 14px;}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.hmt-zng-medical-v2 .hmt-medical-hero-discover .hmtfood__intro-actions a,
+ html body.hmt-zng-medical-v2 .hmt-medical-filter-group button{transition:none!important;transform:none!important;}
+}
+
+
+/* 1.2.4: One cohesive discovery panel: guidance + two REAL business filter groups. */
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-discovery {
+  position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;
+  width:min(100%,1260px);max-width:1260px;margin:30px auto 38px!important;
+  padding:clamp(23px,2.8vw,36px)!important;
+  border:1px solid #e3bdc7!important;border-radius:22px!important;
+  background:linear-gradient(117deg,#fffdf9 0%,#fbf3ef 60%,#f4e2e3 100%)!important;
+  box-shadow:0 13px 37px rgba(70,23,43,.105)!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery:before {
+  content:"";position:absolute;right:-35px;top:-55px;width:210px;height:210px;
+  background:url('./motifs/medical-cross.svg') center/contain no-repeat;
+  opacity:.09;pointer-events:none;z-index:-1;transform:rotate(11deg);
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery:after{
+  content:"";position:absolute;left:0;top:27px;bottom:27px;width:5px;
+  border-radius:0 7px 7px 0;background:linear-gradient(#842b45,#be889a,#842b45);
+  pointer-events:none;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-discovery .hmt-medical-discovery__intro {
+  position:relative;overflow:visible;z-index:1;box-sizing:border-box;
+  background:none!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+  margin:0!important;padding:0 0 23px!important;
+  width:100%!important;max-width:none!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery__intro:after{display:none!important;content:none!important}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__intro > span:first-child{
+  position:relative;display:inline-flex;align-items:center;gap:9px;
+  padding:7px 11px;margin:0 0 13px!important;
+  background:#f1dce1!important;border:1px solid #ddb7c2;border-radius:7px;
+  color:#722d46!important;font-weight:850!important;letter-spacing:.11em!important;
+  font-size:11px!important;line-height:1.3!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery__intro > span:first-child:before {
+  content:"";display:inline-block;width:20px;height:20px;flex:none;
+  background:url('./motifs/route.svg') center/contain no-repeat;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__intro h2{
+  max-width:900px;margin:0 0 18px!important;color:#552236!important;
+  font-family:Tienne,Georgia,serif!important;
+  font-size:clamp(23px,2.65vw,35px)!important;
+  font-weight:700!important;line-height:1.24!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery__prose{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;padding:0;margin:0;max-width:1150px;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__prose p {
+  position:relative;margin:0!important;padding:0 22px 0 17px!important;
+  max-width:none!important;border-left:3px solid #c98a9d;
+  background:none!important;color:#594550!important;
+  font-size:clamp(14px,1.15vw,16px)!important;line-height:1.78!important;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery__prose p + p{
+  margin-left:14px!important;border-left-color:#e3bdc7!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__filter-heading{
+  position:relative;z-index:1;margin:0!important;padding:18px 0 15px!important;
+  border-top:1px solid #e0c0c8;color:#77344d!important;
+  font-size:13px!important;line-height:1.5!important;font-weight:750!important;
+  letter-spacing:.01em!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood nav.hmt-medical-filter-board.hmt-medical-discovery__filters{
+  position:relative;display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;
+  align-items:start;gap:15px!important;width:100%!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:none!important;
+  background-image:none!important;box-shadow:none!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-discovery__filters .hmt-medical-filter-group{
+  position:relative;isolation:isolate;min-height:151px;padding:16px 16px 18px!important;
+  border:1px solid #e6cad2!important;border-radius:13px!important;
+  box-shadow:none!important;background:rgba(255,255,255,.64)!important;
+  background-image:none!important;overflow:hidden;
+}
+html body.hmt-zng-medical-v2 .hmt-medical-discovery__filters .hmt-medical-filter-group:after {
+  width:78px;height:78px;right:8px;top:9px;opacity:.12;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__filters .hmt-medical-filter-group > strong{
+  font-size:clamp(16px,1.4vw,19px)!important;color:#5b273c!important;
+}
+html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__filters .hmtfood__pills {
+  position:relative;z-index:1;display:flex!important;flex-wrap:wrap!important;
+  justify-content:flex-start;align-items:center;gap:8px!important;
+}
+@media(max-width:900px){
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood nav.hmt-medical-filter-board.hmt-medical-discovery__filters{
+   grid-template-columns:minmax(0,1fr)!important;gap:11px!important;
+ }
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-discovery__filters .hmt-medical-filter-group{
+   min-height:0;padding:14px 15px 17px!important;
+ }
+}
+@media(max-width:640px){
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtfood .hmt-medical-discovery{
+   width:calc(100% - 20px);padding:21px 15px 18px!important;
+   margin:20px auto 29px!important;border-radius:17px!important;
+ }
+ html body.hmt-zng-medical-v2 .hmt-medical-discovery__prose{grid-template-columns:minmax(0,1fr);gap:13px;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__prose p {
+   padding:0 3px 0 13px!important;font-size:14px!important;line-height:1.7!important;
+ }
+ html body.hmt-zng-medical-v2 .hmt-medical-discovery__prose p + p {margin-left:0!important;}
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__intro h2{
+   font-size:clamp(23px,6vw,29px)!important;margin-bottom:15px!important;
+ }
+ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmt-medical-discovery__filter-heading{
+   padding:18px 0 13px!important;font-size:12.5px!important;
+ }
 }
