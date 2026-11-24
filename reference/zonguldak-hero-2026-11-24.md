@@ -92,3 +92,12 @@ window.addEventListener("load",apply,{once:true});
 - **Hedef sayfalar:** Giriş #1934 (`/hmt-test/sign-in-2/`) yayımlanmış; ücretsiz ekleme #1917 (`/hmt-test/listeleme-ekle/`) yayımlanmış. İkinci sayfada Directorist ekleme formu mevcut. Giriş sayfasında giriş kısa kodu bulunuyor.
 - **Bağlantı:** `#hmtip-profile` hedefi orijinal kısa kod render içeriğinde mevcut.
 - **AÇIK KABUL:** Gerçek masaüstü/mobil tarayıcı görüntüsü, JS çalıştırma sonucu, fare/dokunma ve uçtan uca tıklama testleri bu oturumda yapılmadı; tamamlandı olarak işaretlenemez. Firecrawl kredi engeli, Browser yetki bağlamı engeli, doğrudan web ve container DNS erişim engeli. Yayına dağıtım ve diğer sayfalarda değişiklik yapılmadı.
+
+## Kullanıcının seçtiği görsel – 24 Kasım 2026, 15:25 TRT
+
+- Kullanıcının konuşmada yüklediği Zonguldak kıyı panoraması WordPress test kütüphanesine aktarıldı. Medya **#9812**, **2048 × 1365**, dosya: `hmt-zonguldak-ana-kapak-neslihan.jpg`.
+- 6984 sayfasındaki ikinci **core/html** bloğunda yalnızca önceki `hmt-zonguldak-ulasim-gercek-37291183.jpg` referansı yeni görselle değiştirildi. Görsel genişlik/yükseklik değerleri 2048/1365 oldu.
+- Sayfa değişiklik zamanı `2026-11-24T15:25:11`. WordPress `_content_warnings: []` döndürdü.
+- **Geri okuma başarılı:** Düzenlenebilir blokta yeni resim URL'si var; eski URL yok. Render edilmiş içerikte yeni URL var. Orijinal kısa kod, bordo şeffaf slogan, krem yazılar, #hmtip-profile ve işletme girişi bağlantıları korunuyor.
+- **Önemli:** Görsel Core'un ilk çıktısındaki eski img üzerine sayfa HTML bloğu içindeki JavaScript ile DOMContentLoaded'da uygulanır. Tarayıcıda görsel sonuç ve mobil kabul testi ayrı hâlâ açık; bunlar yapılmadan tam görsel kabul denmez.
+- Geri almak için ikinci HTML bloktaki resim URL'sini bir önceki kaynağa döndürmek yeterli; ilk shortcode bloğuna dokunmayın. Canlı ortama dağıtım yapılmadı.
