@@ -345,3 +345,38 @@ Eczaneler, Özel Klinikler ve Psikoloji'nin eşleşen kurulu kaynaklarıyla ilk 
 ### 10. Commit bağlantıları
 
 [Sağlık 1.1.0 PHP uygulaması ve testleri](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/519b98790a87a43dd9020a9d0c11957386281f51) · [Önceki 0.4.2 devir kaydı](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/17fdf86fcbfd7b6d5f544e0613af6a33793dde9c)
+
+## Zonguldak sağlık alt rehberleri — ilk HTML, ikinci aşama (24 Kasım 2026)
+
+### Çalışma durumu
+
+Merkezî Kayıt **0.4.3**, Eczaneler **1.0.7**, Özel Klinikler **1.0.2** ve Psikoloji **1.0.2** sürümleri `/hmt-test` üzerinde etkin. Sağlık ana rehberi **1.1.0** önceki sürümüyle etkin. Canlıya dağıtım onayı yoktur.
+
+| Görünüm | İlk HTML ve son DOM karşılaştırması | Chrome 1440 / 768 / 390 px |
+| --- | --- | --- |
+| Eczaneler | Önce genel “Eczaneler” kapağı ve temel Core dizini geliyordu. Yeni yanıtta onaylı kapak, nöbetçi eczane, resmî bağlantılar, SSS ve ilçe metinleri sunucuda hazırlanıyor. Üst ve alt vitrin ile sekiz ilçe kartı mevcut. | Üç genişlikte yatay taşma yok. Üç kayıt göründü. Merkez filtresi iki kayıt gösterdi, Tümü üç kaydı geri getirdi. İlçe özeti açıldı. Eczacı Odası ve sahiplenme URL’leri doğrulandı. |
+| Özel Klinikler | Onaylı fotoğraf ve kapak, kuruluş türleri, SGK, hasta hakları ve SSS ilk yanıtta. Üç mevcut hastane ve üst vitrin korunuyor. Alt vitrin ile ayrı Core ilçe bölümü önceki son DOM’da görünmüyordu. | Üç genişlikte yatay taşma yok. Merkez filtresi bir, Tümü üç kayıt gösterdi. Yedi sağlık geçişi ve footer görüldü. |
+| Psikoloji | Onaylı yeşil kapak, kayıt sayısı, kamu bağlantıları, mahremiyet, SSS ve işletme bölümleri ilk yanıtta. Üst vitrin ve üç kayıt korunuyor. | Üç genişlikte yatay taşma yok. Merkez filtresi iki, Tümü üç kayıt gösterdi. Yedi sağlık geçişi ve footer görüldü. Üç kartın görünen mevcut etiketleri aynı kaldı. |
+| Diş Sağlığı | İlk yanıtta genel kapak ve Core başlıkları geliyor. Son tarayıcı görünümünde `dentistry.css/js?ver=1.0.0` çalışıyor. | Şu aşamada yalnız mevcut görünüm gözlemi. SSR kabulü bekliyor. |
+| Optikler | İlk yanıtta genel kapak ve Core başlıkları geliyor. Son tarayıcı görünümünde `opticians.css/js?ver=1.0.2` çalışıyor. | Şu aşamada yalnız mevcut görünüm gözlemi. SSR kabulü bekliyor. |
+| İşitme Cihazları | İlk yanıtta genel kapak ve Core başlıkları geliyor. Mevcut tarayıcı görünümü açıldı. | SSR kabulü bekliyor. |
+| Medikal | İlk yanıtta genel kapak ve Core başlıkları geliyor. Tarayıcıda ana eklentinin `medical.css/js?ver=1.2.6` kaynakları görülüyor. WordPress listesinde Live Fix 1.0.1 ayrıca etkin. | SSR ve iki katmanın birlikte kabulü bekliyor. |
+
+İlk üç sayfada oturumsuz WordPress yanıtındaki başlıklar ve tarayıcıdaki rehber işareti ayrı ayrı kontrol edildi. Chrome, üçünde de eski konu oluşturma betiği yerine Core’un `zonguldak-food.js` etkileşim betiğini yükledi. Her sayfada tek ortak gezinme ve footer görüldü. Kurulumun bu üç alt sayfada daha önceden gösterdiği 15 ana kart ve sağlık alanlarındaki yedi geçiş yerinde kaldı. 21 konu kataloğu bu çalışmada değiştirilmedi. Sağlık 1.1.0’ın sunucu işareti, Gezilecek Yerler’in kapağı, Gezilecek Yerler ve Tatil Planlayıcı’nın gezinti ve footer alanları doğrulandı. Tatil Planlayıcı gerçek tarayıcıda hem 1 hem 30 günlük plan üretti.
+
+PHP sözdizimi ve DOM’lu PHP 8.3 örnekleri üç görünümde geçti. Örnekler Core kartının, filtre düğmesinin, banner URL’sinin, ortak gezinmenin ve footer’ın tek kopya kalmasını; eczane sekiz ilçe detayını; psikoloji kayıt sayısını; farklı Core yapısında mevcut çıktının geri dönmesini ve işlemin tekrarlanabilirliğini kapsıyor. Yavaş ağ, ilk kare videosu, Lighthouse/CLS ve tam konsol taraması bu turda ölçülmedi. İlk HTML kontrolü, ölçülmüş sıfır CLS anlamına gelmez.
+
+### Uygulama ve devam noktaları
+
+- [Ortak PHP bileşeni](hmt-central-registry/includes/class-hmt-health-first-content.php) içindeki `register()` ve `render()` ile başlayın. Geç `the_content` filtresi yalnız `/hmt-test` ve Zonguldak TR konu eklentileri eşleştiğinde Core rehber parçasını HTML DOM olarak işler. Statik bloklar konu eklentilerindeki `first-render.json` dosyalarından gelir. Mevcut Core işletme kartları, filtre düğmeleri ve banner düğümleri yeniden üretilmeden kullanılır. Başarılı çıktıdan sonra yalnız konuya ait eski oluşturma betiği kuyruktan çıkarılır. Beklenen yapı veya DOM desteği yoksa eski çıktı ve betik devrede kalır.
+- [Eczaneler](plugins/hmt-pharmacies-zonguldak/first-render.json), [Özel Klinikler](plugins/hmt-private-clinics-zonguldak/first-render.json) ve [Psikoloji](plugins/hmt-psychology-zonguldak/first-render.json) dizinlerinde veri, eklenti girişi ve mevcut CSS seçicilerinin sunucu işaretine de uygulanması değişti. Motif dosyaları ve eski çalışma betikleri yerinde duruyor. `php hmt-central-registry/tests/health-first-content.php` ile başlayın.
+- [Sağlık 1.1.0](plugins/hmt-health-zonguldak/first-render.php) teknik denetimi. `apply()` ve `span()` son yanıt tamponunda bilinen etiket sınırlarını buluyor. Niteliklerde WordPress HTML Tag Processor kullanılsa da bölüm seçimi, tema ve eklentilerin son HTML yapısına bağlı. Yeni alt rehber bileşeni tam yanıt tamponunu kullanmıyor. Sağlık 1.1.0, bu üç görünümün dönüşümü sırasında değiştirilmedi. Sağlık ana rehberini taşımadan önce `plugins/hmt-health-zonguldak/tests/first-render.php` sonuçlarını ve mevcut bölüm sırasını yeni bileşenle karşılaştırın.
+- Diş ve İşitme **1.0.0** ZIP kayıtları bulundu. Arşiv baytlarının önceki aktarımı DNS erişimi nedeniyle tamamlanmadı. Bu turda WordPress kaynak düzenleyicisi erişimi reddetti. Optikler arşivindeki **1.0.1**, etkin **1.0.2** yerine kullanılamaz. Medikal **1.2.6** PHP/CSS/JS/SVG kaynakları başlangıç GitHub sürümünden doğrulandı. Live Fix **1.0.1** tam kaynak arşivi ve iki katmanın davranış karşılaştırması açık. Etkin paketlerin dosya listelerini ve SHA-256 değerlerini alıp ardından Diş, Optikler, İşitme ve Medikal sırasıyla `render()` uyum testini genişletin. Medikal eklentilerini yedek ve tarayıcı kabulünden önce birleştirmeyin veya kapatmayın.
+- Soğuk 390/768/1440 px açılışları ağ kısıtlaması ve ilk kare kaydıyla tekrarlayın. Lighthouse/CLS raporunu ekleyin. Diğer illeri, İngilizce görünümleri ve canlı WordPress’i kapsama almayın.
+
+### Geri alma ve GitHub
+
+`/hmt-test` üzerinde yalnız sorunlu konu eklentisini aşağıdaki başlangıç revizyonundaki aynı dizinden ZIP olarak paketleyip üzerine kurun. Eczaneler **1.0.6**, Özel Klinikler **1.0.1**, Psikoloji **1.0.1**. Ortak katmanı topluca geri almak gerekirse Merkezî Kayıt **0.4.2** paketini geri yükleyin. Konu eklentileri ortak PHP sınıfı bulunmadığında eski betiklerini kullanır. GitHub için değişikliği yeni bir `git revert` commit’iyle geri alın.
+
+- [Yedek alınan başlangıç revizyonu](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/c9649471f3d056d13507188d1f9c8e602863538c)
+- [İlk sunucu yanıtı kod commit’i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/14ec7060fb54803bc7addea93b12e7484740d2b9)
