@@ -1,0 +1,42 @@
+# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.2
+
+## Kapsam
+Yalnızca `https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical` görünümü. WordPress ortak Zonguldak sayfası #6984 ve onaylı `[hmt_integrated_province province="zonguldak" lang="tr" layout="motion"]` kısa kodu korunur. `holiday_planner`, `places` ve diğer konu verileri değişmez.
+
+## İçerik ve Tasarım
+- Referans incelenen sekiz konu: places, holiday_planner, events, restaurants, accommodation, beaches, transport, history
+- Konuya özgü hero, bordo-krem tipografi, çok katmanlı gerçek SVG tıbbi motifleri ve responsive kart animasyonları
+- 6 cihaz ve malzeme grubu: solunum, ortopedi, evde bakım, evde ölçüm, nebulizatör, medikal sarf
+- 4 satın alma / belge kontrolü; ÜTS ve SGK için doğru sınırlamalar
+- MHRS, e-Nabız, ÜTS, e-Devlet ve SGK bağlantıları; 112 acil / 182 randevu hatları (birbirinden ayrıdır)
+- Kompakt işletme kayıt şeridi; mevcut kullanıcı giriş / sahiplenme sistemlerine bağlıdır
+- 8 ilçenin medikal bağlamlı ön açıklamaları ve harita butonları. Harita hedefleri *ilçe merkezleridir*, var olmayan dükkân adresleri değildir
+- 8 farklı SSS yanıtı, 4 ilgili sağlık rehberi
+- Mevcut 6 Directorist işletmesi ve iki ayrı 3 kartlı Merkezi Banner alanı korunur; alt banner 21 konu bölümünün hemen üzerindedir
+
+## SEO
+- Medikal sayfasına özgü meta title ve description, canonical, OG/Twitter ve CollectionPage/BreadcrumbList/ItemList JSON-LD
+- ThinkRank ile Rank Math'ın ürettiği mükerrer açıklama ve sosyal etiketleri **yalnızca bu görünümde** tekilleştirir
+- Odak anahtar kelime: **Zonguldak medikal firmaları**. İkincil: Zonguldak medikal, Zonguldak tıbbi malzeme, Zonguldak medikal ürünler
+- Odak kelime ortak WordPress sayfasının kalıcı post meta alanına yazılmaz; aksi hâlde 21 konuya birden uygulanır
+- Test sitesinin mevcut `noindex,nofollow` robots tercihi değiştirilmez; gerçek yayında SEO kabulü ayrı yapılmalıdır
+- Konuya özel içerik istemci tarafında hazırlanır. Google'ın JS render süreci ayrıca doğrulanmalıdır
+
+## Test özeti — 24 Kasım 2026
+- PHP lint ve JavaScript syntax başarılı; WordPress 1.2.2 eklentisi yüklenmiş / aktif
+- Gerçek tarayıcı: 6 içerik kartı, 4 kontrol, 4 resmî portal, 8 ilçe, 6 mevcut firma, üst-alt 3'er banner kartı, 21 konu, 0 yatay taşma
+- 390px mobil görünüm: tek sütun kart düzeni, 0 yatay taşma
+- Birden çok SEO eklentisi kaynaklı meta açıklaması / OG title tekrarı temizlendi, canonical medikal görünümüne özgü
+- Places ve Holiday Planner görünümleri Medikal CSS/JS dosyalarını yüklemiyor
+- Görsellerin lazy load sonrasında kırık olmadığı denetlendi; özgün 11 SVG motif yükleniyor
+
+## Geri alma
+WordPress Eklentiler panelinde `hmt-medical-zonguldak` eklentisini devre dışı bırakın. Veritabanı değişikliği yoktur; kısa kod ve reklam kayıtları hiç değişmemiştir.
+
+## Sürüm kaynakları
+- `hmt-medical-zonguldak.php`
+- `assets/medical.js`
+- `assets/medical.css`
+- `assets/motifs/*.svg`
+
+Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki dosya değişikliği WordPress'e otomatik dağıtım değildir.
