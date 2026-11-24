@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Psikoloji — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=psychology görünümüne özel psikoloji rehberi, gönderilen kapak fotoğrafı ve SEO katmanı; diğer konulara dokunmaz.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-psychology-zonguldak
@@ -15,8 +15,8 @@ function hmt_psychology_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_psychology_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-psychology-zonguldak',$asset.'psychology.css',array(),'1.0.0');
-  wp_enqueue_script('hmt-psychology-zonguldak',$asset.'psychology.js',array(),'1.0.0',true);
+  wp_enqueue_style('hmt-psychology-zonguldak',$asset.'psychology.css',array(),'1.0.1');
+  wp_enqueue_script('hmt-psychology-zonguldak',$asset.'psychology.js',array(),'1.0.1',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_psychology_zonguldak_target()?'Zonguldak Psikoloji Rehberi | Psikolog ve Ruh Sağlığı Hizmetleri':$title;},99);
 add_filter('rank_math/frontend/description',function($value){return hmt_psychology_zonguldak_target()?'Zonguldak psikoloji rehberi: psikolog ve psikolojik danışmanlık seçenekleri, kamu psikiyatri hizmetleri, randevu, 8 ilçe filtresi ve resmî bağlantılar.':$value;},99);
