@@ -33,3 +33,14 @@
 ## Kaynak dosyaları
 
 `hmt-pharmacies-zonguldak.php`, `assets/pharmacies.js`, `assets/pharmacies.css`, `assets/motifs/*.svg`. GitHub geliştirme dalı dosyaları WordPress'e otomatik dağıtılmaz.
+
+## 1.0.3 — Acil telefonlar, hastane bağlantıları ve daha net fotoğraf (24.11.2026)
+
+- Daha önce üç yerde yinelenen nöbetçi eczane rehberinin büyük `#hmt-ph-duty` adımlı alanı kaldırıldı; `#hmt-ph-emergency` alanında **112 Acil Çağrı Merkezi** (acil tıbbi durumlar) ve **184 SABİM** (sağlık hizmetleri bilgi, başvuru, görüş/şikâyet) ayrı 7/24 kartlarla ve `tel:112` / `tel:184` düğmeleriyle gösteriliyor. **184 nöbetçi eczane danışma hattı olarak iddia edilmez.**
+- Nöbetçi eczane bağlantısı eczane hero/İl Sağlık sistemleri kısmında tutuldu. Keşif panelindeki tekrarlı nöbet butonu, acil iletişim bölümüne yönlendirildi. İlçe kartlarındaki 8 ayrı nöbet butonu kaldırıldı.
+- `#hmt-ph-hospitals` il geneli için sekiz kamu hastanesinin adını, ayrı açıklamasını ve Zonguldak İl Sağlık Müdürlüğünün hastane sayfalarına bağlantılarını gösteriyor (Merkez 3, Ereğli, Çaycuma, Devrek, Alaplı, Gökçebey).
+- **8 ilçe kartına** hastane/kurum bağlantıları yerleştirildi. Kilimli'de Atatürk Devlet Hastanesi Kilimli Semt Polikliniği; Kozlu'da Bülent Ecevit Üniversitesi Hastanesi ve Atatürk Devlet Hastanesi Kozlu Semt Polikliniği kullanıldı. Bu ilçelerde var olmayan bağımsız devlet hastaneleri uydurulmadı. İlçe merkezine yol tarifi butonları korundu.
+- Eczane ana fotoğrafı için sol bordo koyuluk azaltıldı, fotoğrafa parlaklık, kontrast ve renk canlılığı eklendi. Gerçek 1440 px masaüstü ve 390 px mobil ekran görüntüleriyle değerlendirildi.
+- Kısa hastane açıklamaları 1.0.3'te hastane türü ve ilçeye göre farklılaştırıldı. Eklenti PHP/JS syntax kontrolünden geçti.
+- **Canlı test:** 2 acil hat, 8 ayrı hastane tanıtımı, 8 ilçe / 12 kurum bağlantısı, 3 kayıtlı eczane, iki bannerda 3'er işletme, 9 filtre butonu ve 21 ortak konu. Mobilde tek sütun, yatay taşma yok. Kırık fotoğraf yok.
+- WordPress 1.0.3 aktif. Yalnızca `?hmt_konu=pharmacies` görünümüne uygulanır; sağlık/tatil planlayıcı gibi konular Pharmacies CSS/JS dosyalarını yüklemez. Test `noindex,nofollow` ayarı değişmedi.
