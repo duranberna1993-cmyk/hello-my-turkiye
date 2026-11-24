@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Eczaneler — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=pharmacies sayfasında premium tasarım, eczane rehberi ve konuya özel SEO çalıştırır. Ortak şablonu ve kayıtları değiştirmez.
- * Version: 1.0.1
+ * Version: 1.0.3
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-pharmacies-zonguldak
@@ -15,8 +15,8 @@ function hmt_pharmacies_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_pharmacies_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.1');
-  wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.1',true);
+  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.3');
+  wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.3',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_pharmacies_zonguldak_target()?'Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi | HMT':$title;},99);
 add_filter('rank_math/frontend/description',function($value){return hmt_pharmacies_zonguldak_target()?'Zonguldak eczaneleri: 8 ilçede adres, telefon, yol tarifi, nöbetçi eczane sorgulama, e-Reçete, e-Nabız ve ilaç temini rehberini keşfedin.':$value;},99);
@@ -24,7 +24,7 @@ add_filter('rank_math/frontend/canonical',function($value){return hmt_pharmacies
 add_action('wp_head',function(){
   if(!hmt_pharmacies_zonguldak_target()) return;
   $url=home_url('/sehirler/zonguldak/?hmt_konu=pharmacies');
-  $sections=array(array('Eczane Bul', '#hmt-ph-find'),array('Nöbetçi Eczane Sorgulama','#hmt-ph-duty'),array('Reçete ve İlaç Bilgileri','#hmt-ph-receipt'),array('Resmî Sağlık İşlemleri','#hmt-ph-official'),array('Eczane Kayıtları','#hmtfood-list'),array('İlçelerde Eczane Rehberi','#hmtip-district-guide'),array('Sık Sorulan Sorular','#hmt-ph-faq'));
+  $sections=array(array('Eczane Bul', '#hmt-ph-find'),array('Acil Sağlık ve SABİM','#hmt-ph-emergency'),array('İl Genelindeki Devlet Hastaneleri','#hmt-ph-hospitals'),array('Reçete ve İlaç Bilgileri','#hmt-ph-receipt'),array('Resmî Sağlık İşlemleri','#hmt-ph-official'),array('Eczane Kayıtları','#hmtfood-list'),array('İlçelerde Eczane Rehberi','#hmtip-district-guide'),array('Sık Sorulan Sorular','#hmt-ph-faq'));
   $items=array();foreach($sections as $i=>$s)$items[]=array('@type'=>'ListItem','position'=>$i+1,'name'=>$s[0],'url'=>$url.$s[1]);
   $schema=array(
     '@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$url.'#webpage','url'=>$url,
