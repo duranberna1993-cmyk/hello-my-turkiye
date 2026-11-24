@@ -246,3 +246,37 @@ body.hmt-pharm-premium .hmt-ph-district-links .hmt-ph-btn{white-space:normal;fon
  body.hmt-pharm-premium .hmt-ph-hospitals-foot .hmt-ph-btn{width:100%}
  body.hmt-pharm-premium .hmt-ph-district-links .hmt-ph-btn{width:100%}
 }
+
+/* v1.0.4 — Only Zonguldak Pharmacies; replace blurred stock hero with licensed 1920px real pharmacy image. */
+body.hmt-pharm-premium .hmt-ph-hero{max-width:100%;width:100%;min-width:0;overflow:hidden!important}
+body.hmt-pharm-premium .hmt-ph-hero>img{object-position:55% 46%!important;filter:brightness(1.08) contrast(1.09) saturate(1.10)!important}
+body.hmt-pharm-premium .hmt-ph-hero::before{background:linear-gradient(90deg,rgba(79,19,39,.95) 0%,rgba(115,26,47,.81) 31%,rgba(118,28,50,.38) 58%,rgba(60,24,33,.02) 88%)!important}
+body.hmt-pharm-premium .hmt-ph-hero .hmtmotion__covertext{max-width:min(900px,calc(100% - 30px))!important}
+/* Only three Zonguldak Merkez institutions in the main grid; districts stay inside their own cards. */
+body.hmt-pharm-premium .hmt-ph-hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.hmt-pharm-premium .hmt-ph-hospitals-foot{padding:14px 19px!important;gap:11px!important}
+body.hmt-pharm-premium .hmt-ph-hospitals-foot a{color:#86273e!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* Seven noticeably darker but legible medical link cards. */
+body.hmt-pharm-premium .hmt-ph-related-card{background:linear-gradient(142deg,#f0d2d8 0%,#dcafbc 58%,#d2a0af 100%)!important;border-color:#c28b9b!important;box-shadow:0 5px 18px rgba(111,34,57,.14)!important;min-height:232px}
+body.hmt-pharm-premium .hmt-ph-related-card::after{content:'';position:absolute;pointer-events:none;right:-10px;bottom:-15px;width:120px;height:120px;background:url('motifs/heart.svg') center/contain no-repeat;opacity:.085}
+body.hmt-pharm-premium .hmt-ph-related-card:nth-child(3n)::after{background-image:url('motifs/shield.svg')}
+body.hmt-pharm-premium .hmt-ph-related-card:nth-child(4n)::after{background-image:url('motifs/pill.svg')}
+body.hmt-pharm-premium .hmt-ph-related-card h3{color:#572538!important}
+body.hmt-pharm-premium .hmt-ph-related-card p{color:#593b48!important}
+body.hmt-pharm-premium .hmt-ph-related-card strong{color:#72233c!important;margin-top:auto}
+body.hmt-pharm-premium .hmt-ph-related-card:hover{background:linear-gradient(138deg,#e8c2ce,#cf94a7)!important;transform:translateY(-6px)}
+body.hmt-pharm-premium .hmt-ph-related-card .hmt-ph-art--hearing{background-image:url('motifs/hearing.svg')!important}
+/* On mobile a third-party cookie dialog may exceed 100vw; limit only this topic. */
+@media(max-width:800px){
+ body.hmt-pharm-premium .cmplz-cookiebanner,body.hmt-pharm-premium .cmplz-cookiebanner *{max-width:100vw!important;box-sizing:border-box!important}
+ body.hmt-pharm-premium .cmplz-cookiebanner{width:min(100vw - 24px,420px)!important;left:12px!important;right:auto!important}
+ body.hmt-pharm-premium .hmt-ph-hospital-grid{grid-template-columns:1fr!important}
+ body.hmt-pharm-premium .hmt-ph-hero>img{filter:brightness(1.08) contrast(1.08) saturate(1.09)!important;object-position:52% 38%!important}
+ body.hmt-pharm-premium .hmt-ph-hero::before{background:linear-gradient(180deg,rgba(163,38,58,0) 0px,rgba(163,38,58,.09) 165px,#a3263a 270px,#a3263a 100%)!important}
+}
+
+/* v1.0.5 polish: on wide screens put the licensed sharp photo to the right of body copy. */
+@media(min-width:721px){
+ body.hmt-pharm-premium .hmt-ph-hero>img{left:auto!important;right:0!important;width:73%!important;object-position:50% 46%!important}
+ body.hmt-pharm-premium .hmt-ph-hero::before{background:linear-gradient(90deg,rgba(82,20,43,1) 0%,rgba(115,25,48,.91) 29%,rgba(117,28,51,.62) 53%,rgba(77,29,41,.05) 100%)!important}
+}
