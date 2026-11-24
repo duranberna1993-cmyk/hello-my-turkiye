@@ -1,367 +1,367 @@
 /* Hello My Türkiye · Zonguldak Eczaneler 1.0.1 - only ?hmt_konu=pharmacies */
-body.hmt-psy-premium{--psy-red:#a3263a;--psy-deep:#68283d;--psy-pink:#f6e9eb;--psy-cream:#fffaf5;--psy-ink:#3a2930;--psy-muted:#685961;--psy-line:#e3c4cb;--psy-serif:Tienne,Georgia,serif}
-body.hmt-psy-premium :is(.hmt-psy-section,.hmt-psy-discovery,.hmt-psy-register){font-family:var(--psy-serif);box-sizing:border-box}
-body.hmt-psy-premium .hmt-psy-section *,body.hmt-psy-premium .hmt-psy-discovery *,body.hmt-psy-premium .hmt-psy-register *{box-sizing:border-box}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))){--psy-red:#a3263a;--psy-deep:#68283d;--psy-pink:#f6e9eb;--psy-cream:#fffaf5;--psy-ink:#3a2930;--psy-muted:#685961;--psy-line:#e3c4cb;--psy-serif:Tienne,Georgia,serif}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) :is(.hmt-psy-section,.hmt-psy-discovery,.hmt-psy-register){font-family:var(--psy-serif);box-sizing:border-box}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-section *,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery *,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register *{box-sizing:border-box}
 /* Psychology hero; readable typography without washing out the approved photo */
-body.hmt-psy-premium .hmt-psy-hero{position:relative;min-height:610px;isolation:isolate;overflow:hidden;border-radius:0 0 28px 28px;background:#69293d;color:#fff}
-body.hmt-psy-premium .hmt-psy-hero>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:56% 45%;filter:brightness(1.14) contrast(1.07) saturate(1.14)!important;opacity:1!important;z-index:0!important}
-body.hmt-psy-premium .hmt-psy-hero::before{content:""!important;position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(90,20,42,.93) 0%,rgba(138,32,56,.78) 35%,rgba(115,29,49,.28) 64%,rgba(65,32,45,.03) 100%)!important;opacity:1!important;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-hero::after{content:"";position:absolute;z-index:2;right:5%;top:17%;width:190px;height:190px;opacity:.17;background:url('motifs/pill.svg') center/contain no-repeat;filter:brightness(0) invert(1);pointer-events:none}
-body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext{position:relative;z-index:3;width:min(1020px,100%)!important;max-width:1020px!important;margin-left:clamp(30px,8%,150px)!important;padding:86px 20px 80px 0!important;text-align:left!important;color:#fff!important}
-body.hmt-psy-premium .hmt-psy-hero .hmtip__eyebrow{display:inline-flex!important;max-width:100%;align-items:center;gap:10px;background:var(--psy-red)!important;padding:10px 16px!important;border:1px solid rgba(255,255,255,.46)!important;border-radius:9px!important;box-shadow:0 7px 17px #3a172b40;color:white!important;font:900 12px/1.4 var(--psy-serif)!important;letter-spacing:.13em}
-body.hmt-psy-premium .hmt-psy-hero h2{margin:20px 0!important;font:800 clamp(34px,4.1vw,61px)/1.19 var(--psy-serif)!important;color:white!important;text-shadow:0 3px 16px #2e122650;max-width:850px}
-body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext>p{color:#fff9f5!important;max-width:760px!important;font-size:clamp(15px,1.35vw,19px)!important;line-height:1.85!important;margin:0 0 22px!important;text-wrap:pretty}
-body.hmt-psy-premium .hmt-psy-hero-stats{display:inline-flex;gap:15px;align-items:center;color:#fff;padding:12px 17px;border-radius:10px;border:1px solid #ffffff7a;background:#7c233d7a;font:800 15px var(--psy-serif)}
-body.hmt-psy-premium .hmt-psy-hero-stats span{opacity:.73}
-body.hmt-psy-premium .hmt-psy-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
-body.hmt-psy-premium .hmt-psy-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;text-align:center;min-height:42px;border:1px solid #9d273d!important;background:var(--psy-red)!important;color:#fff!important;padding:11px 15px;border-radius:10px!important;box-shadow:0 4px 11px #76243a1f;font:800 12px/1.4 var(--psy-serif)!important;text-decoration:none!important;transition:transform .23s ease,box-shadow .23s ease,background .23s ease!important}
-body.hmt-psy-premium .hmt-psy-btn span{font-size:14px}
-body.hmt-psy-premium .hmt-psy-btn:hover{transform:translateY(-3px);background:#8d1f34!important;box-shadow:0 8px 18px #76243a2f}
-body.hmt-psy-premium .hmt-psy-btn--light{background:#fffaf7!important;color:#6b2940!important;border-color:#eccbd2!important}
-body.hmt-psy-premium .hmt-psy-btn--light:hover{background:#ffe9ec!important;color:#6b2940!important}
-body.hmt-psy-premium .hmt-psy-hero .hmt-psy-btn{font-size:13px!important;min-height:47px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{position:relative;min-height:610px;isolation:isolate;overflow:hidden;border-radius:0 0 28px 28px;background:#69293d;color:#fff}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:56% 45%;filter:brightness(1.14) contrast(1.07) saturate(1.14)!important;opacity:1!important;z-index:0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{content:""!important;position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(90,20,42,.93) 0%,rgba(138,32,56,.78) 35%,rgba(115,29,49,.28) 64%,rgba(65,32,45,.03) 100%)!important;opacity:1!important;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::after{content:"";position:absolute;z-index:2;right:5%;top:17%;width:190px;height:190px;opacity:.17;background:url('motifs/pill.svg') center/contain no-repeat;filter:brightness(0) invert(1);pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext{position:relative;z-index:3;width:min(1020px,100%)!important;max-width:1020px!important;margin-left:clamp(30px,8%,150px)!important;padding:86px 20px 80px 0!important;text-align:left!important;color:#fff!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtip__eyebrow{display:inline-flex!important;max-width:100%;align-items:center;gap:10px;background:var(--psy-red)!important;padding:10px 16px!important;border:1px solid rgba(255,255,255,.46)!important;border-radius:9px!important;box-shadow:0 7px 17px #3a172b40;color:white!important;font:900 12px/1.4 var(--psy-serif)!important;letter-spacing:.13em}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero h2{margin:20px 0!important;font:800 clamp(34px,4.1vw,61px)/1.19 var(--psy-serif)!important;color:white!important;text-shadow:0 3px 16px #2e122650;max-width:850px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext>p{color:#fff9f5!important;max-width:760px!important;font-size:clamp(15px,1.35vw,19px)!important;line-height:1.85!important;margin:0 0 22px!important;text-wrap:pretty}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-stats{display:inline-flex;gap:15px;align-items:center;color:#fff;padding:12px 17px;border-radius:10px;border:1px solid #ffffff7a;background:#7c233d7a;font:800 15px var(--psy-serif)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-stats span{opacity:.73}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;text-align:center;min-height:42px;border:1px solid #9d273d!important;background:var(--psy-red)!important;color:#fff!important;padding:11px 15px;border-radius:10px!important;box-shadow:0 4px 11px #76243a1f;font:800 12px/1.4 var(--psy-serif)!important;text-decoration:none!important;transition:transform .23s ease,box-shadow .23s ease,background .23s ease!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn span{font-size:14px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn:hover{transform:translateY(-3px);background:#8d1f34!important;box-shadow:0 8px 18px #76243a2f}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn--light{background:#fffaf7!important;color:#6b2940!important;border-color:#eccbd2!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn--light:hover{background:#ffe9ec!important;color:#6b2940!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmt-psy-btn{font-size:13px!important;min-height:47px}
 /* Shared section motif typography */
-body.hmt-psy-premium .hmt-psy-section{width:min(100% - 40px,1260px);margin:58px auto 0;position:relative}
-body.hmt-psy-premium .hmt-psy-heading{position:relative;overflow:hidden;border-left:5px solid var(--psy-red);border-top:1px solid #eac9cf;border-bottom:1px solid #eac9cf;border-right:1px solid #eac9cf;border-radius:18px;padding:26px 170px 24px 27px;background:linear-gradient(110deg,#fffaf6,#f7e9eb)!important;box-shadow:0 5px 14px rgba(85,27,48,.055);margin-bottom:19px;text-align:left}
-body.hmt-psy-premium .hmt-psy-heading::before{content:"";width:130px;height:130px;position:absolute;right:37px;top:50%;transform:translateY(-50%);background:var(--psy-motif) center/contain no-repeat;opacity:.16;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-heading::after{content:"";position:absolute;right:26px;bottom:12px;width:86px;height:9px;border-bottom:3px double #a3263a35;border-radius:70%}
-body.hmt-psy-premium .hmt-psy-heading--pill{--psy-motif:url('motifs/pill.svg')}
-body.hmt-psy-premium .hmt-psy-heading--clock{--psy-motif:url('motifs/clock.svg')}
-body.hmt-psy-premium .hmt-psy-heading--file{--psy-motif:url('motifs/file.svg')}
-body.hmt-psy-premium .hmt-psy-heading--shield{--psy-motif:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-heading--heart{--psy-motif:url('motifs/heart.svg')}
-body.hmt-psy-premium .hmt-psy-heading--help{--psy-motif:url('motifs/help.svg')}
-body.hmt-psy-premium .hmt-psy-heading__tag,body.hmt-psy-premium .hmt-psy-eyebrow{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-bottom:9px;font:900 11px/1.4 var(--psy-serif)!important;letter-spacing:.12em;color:var(--psy-red)!important;text-transform:uppercase}
-body.hmt-psy-premium .hmt-psy-heading__tag::before,body.hmt-psy-premium .hmt-psy-eyebrow::before{content:"✚";color:var(--psy-red);font-size:14px}
-body.hmt-psy-premium .hmt-psy-heading h2{color:#632b42!important;font:800 clamp(23px,2.6vw,33px)/1.3 var(--psy-serif)!important;margin:0 0 11px!important;max-width:850px;letter-spacing:-.015em}
-body.hmt-psy-premium .hmt-psy-heading p{font:400 14px/1.85 var(--psy-serif)!important;max-width:900px;color:#69545f!important;margin:0!important;text-wrap:pretty}
-body.hmt-psy-premium .hmt-psy-art{display:block;flex:none;width:63px;height:63px;background:#f9e7eb var(--psy-icon) center/34px no-repeat;border:1px solid #ebcbd2;border-radius:15px;box-shadow:0 4px 11px #86334c12}
-body.hmt-psy-premium .hmt-psy-art--pill{--psy-icon:url('motifs/pill.svg')}
-body.hmt-psy-premium .hmt-psy-art--clock{--psy-icon:url('motifs/clock.svg')}
-body.hmt-psy-premium .hmt-psy-art--file{--psy-icon:url('motifs/file.svg')}
-body.hmt-psy-premium .hmt-psy-art--shield{--psy-icon:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-art--route{--psy-icon:url('motifs/route.svg')}
-body.hmt-psy-premium .hmt-psy-art--heart{--psy-icon:url('motifs/heart.svg')}
-body.hmt-psy-premium .hmt-psy-art--family{--psy-icon:url('motifs/family.svg')}
-body.hmt-psy-premium .hmt-psy-art--monitor{--psy-icon:url('motifs/monitor.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-section{width:min(100% - 40px,1260px);margin:58px auto 0;position:relative}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading{position:relative;overflow:hidden;border-left:5px solid var(--psy-red);border-top:1px solid #eac9cf;border-bottom:1px solid #eac9cf;border-right:1px solid #eac9cf;border-radius:18px;padding:26px 170px 24px 27px;background:linear-gradient(110deg,#fffaf6,#f7e9eb)!important;box-shadow:0 5px 14px rgba(85,27,48,.055);margin-bottom:19px;text-align:left}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading::before{content:"";width:130px;height:130px;position:absolute;right:37px;top:50%;transform:translateY(-50%);background:var(--psy-motif) center/contain no-repeat;opacity:.16;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading::after{content:"";position:absolute;right:26px;bottom:12px;width:86px;height:9px;border-bottom:3px double #a3263a35;border-radius:70%}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--pill{--psy-motif:url('motifs/pill.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--clock{--psy-motif:url('motifs/clock.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--file{--psy-motif:url('motifs/file.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--shield{--psy-motif:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--heart{--psy-motif:url('motifs/heart.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--help{--psy-motif:url('motifs/help.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading__tag,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-eyebrow{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-bottom:9px;font:900 11px/1.4 var(--psy-serif)!important;letter-spacing:.12em;color:var(--psy-red)!important;text-transform:uppercase}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading__tag::before,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-eyebrow::before{content:"✚";color:var(--psy-red);font-size:14px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading h2{color:#632b42!important;font:800 clamp(23px,2.6vw,33px)/1.3 var(--psy-serif)!important;margin:0 0 11px!important;max-width:850px;letter-spacing:-.015em}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading p{font:400 14px/1.85 var(--psy-serif)!important;max-width:900px;color:#69545f!important;margin:0!important;text-wrap:pretty}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art{display:block;flex:none;width:63px;height:63px;background:#f9e7eb var(--psy-icon) center/34px no-repeat;border:1px solid #ebcbd2;border-radius:15px;box-shadow:0 4px 11px #86334c12}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--pill{--psy-icon:url('motifs/pill.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--clock{--psy-icon:url('motifs/clock.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--file{--psy-icon:url('motifs/file.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--shield{--psy-icon:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--route{--psy-icon:url('motifs/route.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--heart{--psy-icon:url('motifs/heart.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--family{--psy-icon:url('motifs/family.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--monitor{--psy-icon:url('motifs/monitor.svg')}
 /* Premium discovery / filter is one single cohesive panel */
-body.hmt-psy-premium .hmt-psy-discovery{width:min(100% - 40px,1260px);margin:36px auto 0;padding:23px;background:linear-gradient(135deg,#fffaf6,#f6e8ec)!important;border:1px solid #e4bfc7;border-left:5px solid var(--psy-red);border-radius:20px;box-shadow:0 12px 29px rgba(91,28,46,.065);display:grid;grid-template-columns:1.1fr .9fr;gap:23px;position:relative;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-discovery::after{content:"";position:absolute;right:-25px;top:-18px;width:170px;height:170px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.045;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-discovery__intro{padding:15px 17px 16px 10px;position:relative;z-index:1}
-body.hmt-psy-premium .hmt-psy-discovery__intro>.hmt-psy-art{margin:0 0 13px}
-body.hmt-psy-premium .hmt-psy-discovery h2{font:800 clamp(23px,2.35vw,30px)/1.35 var(--psy-serif)!important;color:#68283d!important;max-width:560px;margin:0 0 15px!important}
-body.hmt-psy-premium .hmt-psy-discovery p{font:400 14px/1.78 var(--psy-serif)!important;color:#64515b!important;margin:0 0 13px!important}
-body.hmt-psy-premium .hmt-psy-discovery p strong{color:#76293e}
-body.hmt-psy-premium .hmt-psy-discovery__quick{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
-body.hmt-psy-premium .hmt-psy-discovery__filter{position:relative;z-index:1;min-width:0;padding:19px;border:1px solid #e9c4cb;border-radius:17px;background:linear-gradient(140deg,#fffdfb,#f9eef0);box-shadow:inset 5px 0 0 var(--psy-red),0 7px 16px #91465a13}
-body.hmt-psy-premium .hmt-psy-discovery__filter::after{content:"";position:absolute;right:15px;top:17px;width:92px;height:92px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-discovery__filter h3{font:800 24px/1.3 var(--psy-serif)!important;color:#68283d!important;margin:0 0 11px!important;position:relative}
-body.hmt-psy-premium .hmt-psy-discovery__filter>p{position:relative;font-size:12px!important;max-width:350px}
-body.hmt-psy-premium .hmt-psy-filter{position:relative!important;display:block!important;margin:13px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;width:100%!important}
-body.hmt-psy-premium .hmt-psy-filter .hmt-psy-filter-row{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-body.hmt-psy-premium .hmt-psy-filter .hmt-psy-filter-row>strong,body.hmt-psy-premium .hmt-psy-filter .hmt-psy-filter-row>p{display:none!important}
-body.hmt-psy-premium .hmt-psy-filter .hmtfood__pills{display:flex!important;flex-wrap:wrap!important;gap:8px!important;position:relative;z-index:2;align-items:flex-start}
-body.hmt-psy-premium .hmt-psy-filter .hmtfood__pills br{display:none!important}
-body.hmt-psy-premium .hmt-psy-filter .hmtfood__pills button{display:inline-flex;align-items:center;justify-content:center;white-space:normal;background:white!important;color:#79263f!important;border:1px solid #e9b6c1!important;border-radius:9px!important;padding:10px 11px!important;font:700 12px/1.35 var(--psy-serif)!important;min-height:40px;box-shadow:0 2px 5px #6c294111;transition:transform .25s ease,background .25s ease!important}
-body.hmt-psy-premium .hmt-psy-filter .hmtfood__pills button:hover{transform:translateY(-2px);background:#f7dce3!important}
-body.hmt-psy-premium .hmt-psy-filter .hmtfood__pills button.is-active{background:var(--psy-red)!important;border-color:var(--psy-red)!important;color:#fff!important;box-shadow:0 5px 12px #9b234042}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery{width:min(100% - 40px,1260px);margin:36px auto 0;padding:23px;background:linear-gradient(135deg,#fffaf6,#f6e8ec)!important;border:1px solid #e4bfc7;border-left:5px solid var(--psy-red);border-radius:20px;box-shadow:0 12px 29px rgba(91,28,46,.065);display:grid;grid-template-columns:1.1fr .9fr;gap:23px;position:relative;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery::after{content:"";position:absolute;right:-25px;top:-18px;width:170px;height:170px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.045;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__intro{padding:15px 17px 16px 10px;position:relative;z-index:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__intro>.hmt-psy-art{margin:0 0 13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery h2{font:800 clamp(23px,2.35vw,30px)/1.35 var(--psy-serif)!important;color:#68283d!important;max-width:560px;margin:0 0 15px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery p{font:400 14px/1.78 var(--psy-serif)!important;color:#64515b!important;margin:0 0 13px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery p strong{color:#76293e}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__quick{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter{position:relative;z-index:1;min-width:0;padding:19px;border:1px solid #e9c4cb;border-radius:17px;background:linear-gradient(140deg,#fffdfb,#f9eef0);box-shadow:inset 5px 0 0 var(--psy-red),0 7px 16px #91465a13}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter::after{content:"";position:absolute;right:15px;top:17px;width:92px;height:92px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter h3{font:800 24px/1.3 var(--psy-serif)!important;color:#68283d!important;margin:0 0 11px!important;position:relative}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter>p{position:relative;font-size:12px!important;max-width:350px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter{position:relative!important;display:block!important;margin:13px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;width:100%!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmt-psy-filter-row{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmt-psy-filter-row>strong,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmt-psy-filter-row>p{display:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmtfood__pills{display:flex!important;flex-wrap:wrap!important;gap:8px!important;position:relative;z-index:2;align-items:flex-start}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmtfood__pills br{display:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmtfood__pills button{display:inline-flex;align-items:center;justify-content:center;white-space:normal;background:white!important;color:#79263f!important;border:1px solid #e9b6c1!important;border-radius:9px!important;padding:10px 11px!important;font:700 12px/1.35 var(--psy-serif)!important;min-height:40px;box-shadow:0 2px 5px #6c294111;transition:transform .25s ease,background .25s ease!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmtfood__pills button:hover{transform:translateY(-2px);background:#f7dce3!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-filter .hmtfood__pills button.is-active{background:var(--psy-red)!important;border-color:var(--psy-red)!important;color:#fff!important;box-shadow:0 5px 12px #9b234042}
 /* Emergency duty focal module */
-body.hmt-psy-premium .hmt-psy-duty__layout{display:grid;grid-template-columns:1.22fr .78fr;gap:15px}
-body.hmt-psy-premium .hmt-psy-duty__main{position:relative;overflow:hidden;background:linear-gradient(118deg,#a3263a,#bd3953)!important;color:#fff;border:1px solid #e8afbb;border-radius:18px;padding:28px;min-height:290px}
-body.hmt-psy-premium .hmt-psy-duty__main::after{content:"";position:absolute;right:12px;top:22px;width:160px;height:160px;opacity:.105;filter:brightness(0) invert(1);background:url('motifs/pill.svg') center/contain no-repeat}
-body.hmt-psy-premium .hmt-psy-duty__main .hmt-psy-art{background-color:#ffffff16;border-color:#ffffff77;filter:brightness(0) invert(1);width:52px;height:52px;margin-bottom:14px}
-body.hmt-psy-premium .hmt-psy-duty__main h3{color:#fff!important;font:800 clamp(22px,2.2vw,29px)/1.32 var(--psy-serif)!important;margin:6px 0 13px!important;max-width:570px}
-body.hmt-psy-premium .hmt-psy-duty__main p{font:400 14px/1.8 var(--psy-serif)!important;color:#fff9f6!important;max-width:670px;margin:0 0 16px!important}
-body.hmt-psy-premium .hmt-psy-duty__main .hmt-psy-btn{background:#fffaf6!important;color:#6b2940!important;border-color:#fff4f0!important}
-body.hmt-psy-premium .hmt-psy-duty__steps{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
-body.hmt-psy-premium .hmt-psy-duty__steps>div{display:flex;gap:15px;align-items:center;padding:17px 18px;border:1px solid var(--psy-line);border-radius:15px;background:#fffaf7;min-height:83px}
-body.hmt-psy-premium .hmt-psy-duty__steps span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:12px;background:#f7e1e7;color:var(--psy-red);font:900 17px var(--psy-serif)}
-body.hmt-psy-premium .hmt-psy-duty__steps p{margin:0!important;font:700 15px/1.5 var(--psy-serif)!important;color:#5e2d40!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__layout{display:grid;grid-template-columns:1.22fr .78fr;gap:15px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main{position:relative;overflow:hidden;background:linear-gradient(118deg,#a3263a,#bd3953)!important;color:#fff;border:1px solid #e8afbb;border-radius:18px;padding:28px;min-height:290px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main::after{content:"";position:absolute;right:12px;top:22px;width:160px;height:160px;opacity:.105;filter:brightness(0) invert(1);background:url('motifs/pill.svg') center/contain no-repeat}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main .hmt-psy-art{background-color:#ffffff16;border-color:#ffffff77;filter:brightness(0) invert(1);width:52px;height:52px;margin-bottom:14px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main h3{color:#fff!important;font:800 clamp(22px,2.2vw,29px)/1.32 var(--psy-serif)!important;margin:6px 0 13px!important;max-width:570px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main p{font:400 14px/1.8 var(--psy-serif)!important;color:#fff9f6!important;max-width:670px;margin:0 0 16px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main .hmt-psy-btn{background:#fffaf6!important;color:#6b2940!important;border-color:#fff4f0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__steps{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__steps>div{display:flex;gap:15px;align-items:center;padding:17px 18px;border:1px solid var(--psy-line);border-radius:15px;background:#fffaf7;min-height:83px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__steps span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:12px;background:#f7e1e7;color:var(--psy-red);font:900 17px var(--psy-serif)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__steps p{margin:0!important;font:700 15px/1.5 var(--psy-serif)!important;color:#5e2d40!important}
 /* Premium existing banner placements - original provider data never changed */
-body.hmt-psy-premium .hmt-psy-native-banner{display:block!important;margin:47px auto!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone{position:relative;overflow:hidden;background-color:var(--psy-red)!important;background-image:linear-gradient(135deg,#ffffff12,#ffffff03),repeating-linear-gradient(130deg,#ffffff09 0,#ffffff09 1px,transparent 1px,transparent 24px)!important;border-color:#b3455d!important;border-radius:20px!important;color:#fff!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone::after{content:"";position:absolute;right:-32px;top:-30px;width:180px;height:180px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.09;filter:brightness(0) invert(1);pointer-events:none}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head{position:relative;z-index:1}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head>*{color:#fffaf7!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head>span{display:inline-flex;background:#ffffff1a!important;border:1px solid #ffffff71;border-radius:8px;padding:8px 12px;font:900 11px var(--psy-serif)!important;letter-spacing:.09em}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head>span::before{content:'✚ ';margin-right:4px}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head h2{font:800 clamp(25px,2.75vw,34px)/1.3 var(--psy-serif)!important;color:white!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone-head p{font:400 13px/1.65 var(--psy-serif)!important;color:#fff8f5!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card{position:relative;overflow:hidden;border:1px solid #e4c0c7!important;border-radius:17px!important;background:#fffaf5!important;transition:transform .3s ease,box-shadow .3s ease!important;box-shadow:0 7px 14px #6d20381b!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card:hover{transform:translateY(-6px);box-shadow:0 15px 20px #60233d3f!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card::after{content:"";position:absolute;right:13px;bottom:18px;width:52px;height:52px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.11;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card:nth-child(2)::after{background-image:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card:nth-child(3)::after{background-image:url('motifs/heart.svg')}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card :is(.hmtcb-badge,.hmtcb-link){background:var(--psy-red)!important;color:#fff!important;border-color:var(--psy-red)!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card .hmtcb-badge{box-shadow:0 3px 9px #4d132956}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card .hmtcb-claim{color:#752d47!important;border-color:#bd6e83!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card .hmtcb-body{color:#382b31!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner{display:block!important;margin:47px auto!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone{position:relative;overflow:hidden;background-color:var(--psy-red)!important;background-image:linear-gradient(135deg,#ffffff12,#ffffff03),repeating-linear-gradient(130deg,#ffffff09 0,#ffffff09 1px,transparent 1px,transparent 24px)!important;border-color:#b3455d!important;border-radius:20px!important;color:#fff!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone::after{content:"";position:absolute;right:-32px;top:-30px;width:180px;height:180px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.09;filter:brightness(0) invert(1);pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head{position:relative;z-index:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head>*{color:#fffaf7!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head>span{display:inline-flex;background:#ffffff1a!important;border:1px solid #ffffff71;border-radius:8px;padding:8px 12px;font:900 11px var(--psy-serif)!important;letter-spacing:.09em}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head>span::before{content:'✚ ';margin-right:4px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head h2{font:800 clamp(25px,2.75vw,34px)/1.3 var(--psy-serif)!important;color:white!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone-head p{font:400 13px/1.65 var(--psy-serif)!important;color:#fff8f5!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card{position:relative;overflow:hidden;border:1px solid #e4c0c7!important;border-radius:17px!important;background:#fffaf5!important;transition:transform .3s ease,box-shadow .3s ease!important;box-shadow:0 7px 14px #6d20381b!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card:hover{transform:translateY(-6px);box-shadow:0 15px 20px #60233d3f!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card::after{content:"";position:absolute;right:13px;bottom:18px;width:52px;height:52px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.11;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card:nth-child(2)::after{background-image:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card:nth-child(3)::after{background-image:url('motifs/heart.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card :is(.hmtcb-badge,.hmtcb-link){background:var(--psy-red)!important;color:#fff!important;border-color:var(--psy-red)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card .hmtcb-badge{box-shadow:0 3px 9px #4d132956}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card .hmtcb-claim{color:#752d47!important;border-color:#bd6e83!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card .hmtcb-body{color:#382b31!important}
 /* Article guides with varied pharmacy motifs */
-body.hmt-psy-premium .hmt-psy-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-body.hmt-psy-premium .hmt-psy-feature-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:315px;padding:22px 23px 19px;border-radius:17px;border:1px solid #e8c8ce;background:linear-gradient(145deg,#fffaf5,#f8eff0);color:#402b35;overflow:hidden;transition:transform .35s ease,box-shadow .3s ease}
-body.hmt-psy-premium .hmt-psy-feature-card::after{content:"";position:absolute;bottom:-30px;right:-29px;width:150px;height:150px;background:var(--psy-icon) center/contain no-repeat;opacity:.065;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-feature-card--file{--psy-icon:url('motifs/file.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--shield{--psy-icon:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--heart{--psy-icon:url('motifs/heart.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--family{--psy-icon:url('motifs/family.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--clock{--psy-icon:url('motifs/clock.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--monitor{--psy-icon:url('motifs/monitor.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card:hover{transform:translateY(-7px);box-shadow:0 15px 28px #76294726}
-body.hmt-psy-premium .hmt-psy-feature-card>.hmt-psy-art{margin-bottom:19px}
-body.hmt-psy-premium .hmt-psy-feature-card__index{position:absolute;right:22px;top:19px;color:#a3263a;font:900 15px var(--psy-serif)}
-body.hmt-psy-premium .hmt-psy-feature-card h3{color:#63293e!important;font:800 19px/1.44 var(--psy-serif)!important;margin:0 0 10px!important;max-width:300px}
-body.hmt-psy-premium .hmt-psy-feature-card p{font:400 13px/1.78 var(--psy-serif)!important;color:#65525b!important;margin:0 0 16px!important;flex:1}
-body.hmt-psy-premium .hmt-psy-feature-card__tip{display:block;width:100%;border-top:1px solid #e8c9d0;padding-top:12px;font:800 11px/1.6 var(--psy-serif)!important;color:#8e2d47}
-body.hmt-psy-premium .hmt-psy-checklist__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-body.hmt-psy-premium .hmt-psy-checklist__grid>article{padding:20px;border:1px solid #ebcdd3;border-radius:14px;background:linear-gradient(145deg,#fffaf8,#f9eef0);box-shadow:0 5px 13px #913a5111}
-body.hmt-psy-premium .hmt-psy-checklist__grid span{display:grid;place-items:center;width:37px;height:37px;border-radius:10px;background:#a3263a;color:white;font:900 15px var(--psy-serif);margin-bottom:10px}
-body.hmt-psy-premium .hmt-psy-checklist__grid h3{font:800 17px/1.5 var(--psy-serif)!important;color:#63293e!important;margin:0 0 9px!important}
-body.hmt-psy-premium .hmt-psy-checklist__grid p{font:400 12px/1.75 var(--psy-serif)!important;color:#6b555f!important;margin:0!important}
-body.hmt-psy-premium .hmt-psy-portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-body.hmt-psy-premium .hmt-psy-portal{position:relative;display:flex;align-items:flex-start;flex-direction:column;min-height:290px;padding:20px;border:1px solid #eccdd3;border-radius:16px;background:#fffaf7;box-shadow:0 6px 13px #89284615;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-portal::after{content:"";position:absolute;right:-27px;bottom:-22px;width:117px;height:117px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.05}
-body.hmt-psy-premium .hmt-psy-portal .hmt-psy-art{margin-bottom:18px}
-body.hmt-psy-premium .hmt-psy-portal h3{font:800 18px/1.3 var(--psy-serif)!important;color:#642c43!important;margin:0 0 9px!important}
-body.hmt-psy-premium .hmt-psy-portal p{font:400 12px/1.8 var(--psy-serif)!important;color:#685561!important;margin:0 0 15px!important;flex:1}
-body.hmt-psy-premium .hmt-psy-portal .hmt-psy-btn{position:relative;z-index:2;width:100%;font-size:11px!important;padding:9px 8px}
-body.hmt-psy-premium .hmt-psy-sgk{display:flex;gap:17px;align-items:center;margin-top:15px;padding:18px 21px;border:1px solid #b95167;background:linear-gradient(110deg,#a3263a,#b23e55);color:white;border-radius:16px;position:relative}
-body.hmt-psy-premium .hmt-psy-sgk .hmt-psy-art{filter:brightness(0) invert(1);border-color:#ffffff6c;background-color:#ffffff15;width:50px;height:50px}
-body.hmt-psy-premium .hmt-psy-sgk>div{flex:1}
-body.hmt-psy-premium .hmt-psy-sgk strong{color:white!important;font:800 16px var(--psy-serif)}
-body.hmt-psy-premium .hmt-psy-sgk p{font:400 12px/1.7 var(--psy-serif)!important;color:#fff9f5!important;margin:5px 0 0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:315px;padding:22px 23px 19px;border-radius:17px;border:1px solid #e8c8ce;background:linear-gradient(145deg,#fffaf5,#f8eff0);color:#402b35;overflow:hidden;transition:transform .35s ease,box-shadow .3s ease}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card::after{content:"";position:absolute;bottom:-30px;right:-29px;width:150px;height:150px;background:var(--psy-icon) center/contain no-repeat;opacity:.065;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--file{--psy-icon:url('motifs/file.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--shield{--psy-icon:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--heart{--psy-icon:url('motifs/heart.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--family{--psy-icon:url('motifs/family.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--clock{--psy-icon:url('motifs/clock.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--monitor{--psy-icon:url('motifs/monitor.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card:hover{transform:translateY(-7px);box-shadow:0 15px 28px #76294726}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card>.hmt-psy-art{margin-bottom:19px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card__index{position:absolute;right:22px;top:19px;color:#a3263a;font:900 15px var(--psy-serif)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card h3{color:#63293e!important;font:800 19px/1.44 var(--psy-serif)!important;margin:0 0 10px!important;max-width:300px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card p{font:400 13px/1.78 var(--psy-serif)!important;color:#65525b!important;margin:0 0 16px!important;flex:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card__tip{display:block;width:100%;border-top:1px solid #e8c9d0;padding-top:12px;font:800 11px/1.6 var(--psy-serif)!important;color:#8e2d47}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid>article{padding:20px;border:1px solid #ebcdd3;border-radius:14px;background:linear-gradient(145deg,#fffaf8,#f9eef0);box-shadow:0 5px 13px #913a5111}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid span{display:grid;place-items:center;width:37px;height:37px;border-radius:10px;background:#a3263a;color:white;font:900 15px var(--psy-serif);margin-bottom:10px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid h3{font:800 17px/1.5 var(--psy-serif)!important;color:#63293e!important;margin:0 0 9px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid p{font:400 12px/1.75 var(--psy-serif)!important;color:#6b555f!important;margin:0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal{position:relative;display:flex;align-items:flex-start;flex-direction:column;min-height:290px;padding:20px;border:1px solid #eccdd3;border-radius:16px;background:#fffaf7;box-shadow:0 6px 13px #89284615;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal::after{content:"";position:absolute;right:-27px;bottom:-22px;width:117px;height:117px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.05}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal .hmt-psy-art{margin-bottom:18px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal h3{font:800 18px/1.3 var(--psy-serif)!important;color:#642c43!important;margin:0 0 9px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal p{font:400 12px/1.8 var(--psy-serif)!important;color:#685561!important;margin:0 0 15px!important;flex:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal .hmt-psy-btn{position:relative;z-index:2;width:100%;font-size:11px!important;padding:9px 8px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk{display:flex;gap:17px;align-items:center;margin-top:15px;padding:18px 21px;border:1px solid #b95167;background:linear-gradient(110deg,#a3263a,#b23e55);color:white;border-radius:16px;position:relative}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk .hmt-psy-art{filter:brightness(0) invert(1);border-color:#ffffff6c;background-color:#ffffff15;width:50px;height:50px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk>div{flex:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk strong{color:white!important;font:800 16px var(--psy-serif)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk p{font:400 12px/1.7 var(--psy-serif)!important;color:#fff9f5!important;margin:5px 0 0!important}
 /* Existing three pharmacy directory cards enhanced without changing data */
-body.hmt-psy-premium .hmt-psy-directory{width:min(100% - 40px,1260px);margin:55px auto!important;position:relative}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__section-head{padding:17px 20px;border-left:5px solid #a3263a;border-radius:14px;background:linear-gradient(100deg,#fffaf6,#f5e5e9)!important;margin-bottom:20px;position:relative;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__section-head::after{content:"";position:absolute;right:20px;top:-16px;width:80px;height:80px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.1}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__section-head h2{font:800 clamp(24px,2.5vw,33px)/1.3 var(--psy-serif)!important;color:#612a40!important}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card{position:relative;overflow:hidden;background:#fffaf6!important;border:1px solid #e8c8cf!important;border-radius:17px!important;transition:transform .32s ease,box-shadow .32s ease!important;box-shadow:0 5px 15px #6e29411a}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card:hover{transform:translateY(-6px);box-shadow:0 13px 25px #752e4640!important}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card::after{content:"";position:absolute;bottom:8px;right:10px;width:53px;height:53px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.13;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card:nth-child(2)::after{background-image:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card:nth-child(3)::after{background-image:url('motifs/heart.svg')}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card-media{background:#f3e6e6!important}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__listing-label{background:var(--psy-red)!important;color:#fff!important;border:1px solid var(--psy-red)!important;border-radius:7px;box-shadow:0 4px 9px #76243b33}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__listing-label::before{content:'✚ ';color:white}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card h3{color:#482e3a!important;font:800 20px var(--psy-serif)!important}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__card :is(.hmtfood__action--primary){background:var(--psy-red)!important;border-color:var(--psy-red)!important;color:white!important}
-body.hmt-psy-premium .hmt-psy-directory .hmtfood__claim{color:#832f4a!important;border-color:#dfb5c1!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory{width:min(100% - 40px,1260px);margin:55px auto!important;position:relative}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__section-head{padding:17px 20px;border-left:5px solid #a3263a;border-radius:14px;background:linear-gradient(100deg,#fffaf6,#f5e5e9)!important;margin-bottom:20px;position:relative;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__section-head::after{content:"";position:absolute;right:20px;top:-16px;width:80px;height:80px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__section-head h2{font:800 clamp(24px,2.5vw,33px)/1.3 var(--psy-serif)!important;color:#612a40!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card{position:relative;overflow:hidden;background:#fffaf6!important;border:1px solid #e8c8cf!important;border-radius:17px!important;transition:transform .32s ease,box-shadow .32s ease!important;box-shadow:0 5px 15px #6e29411a}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card:hover{transform:translateY(-6px);box-shadow:0 13px 25px #752e4640!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card::after{content:"";position:absolute;bottom:8px;right:10px;width:53px;height:53px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.13;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card:nth-child(2)::after{background-image:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card:nth-child(3)::after{background-image:url('motifs/heart.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card-media{background:#f3e6e6!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__listing-label{background:var(--psy-red)!important;color:#fff!important;border:1px solid var(--psy-red)!important;border-radius:7px;box-shadow:0 4px 9px #76243b33}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__listing-label::before{content:'✚ ';color:white}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card h3{color:#482e3a!important;font:800 20px var(--psy-serif)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__card :is(.hmtfood__action--primary){background:var(--psy-red)!important;border-color:var(--psy-red)!important;color:white!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__claim{color:#832f4a!important;border-color:#dfb5c1!important}
 /* Eight accessible, current-scope district accordion cards */
-body.hmt-psy-premium .hmt-psy-districts{width:min(100% - 40px,1260px)!important;margin:60px auto 0!important;padding:23px!important;border:1px solid #e9c9ce!important;border-left:5px solid var(--psy-red)!important;border-radius:19px!important;background:linear-gradient(140deg,#fffaf7,#f6e7eb)!important;position:relative;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-districts::after{content:"";position:absolute;right:19px;top:13px;width:90px;height:90px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-districts #hmt-district-title{padding-left:47px!important;font:800 clamp(23px,2.7vw,33px)/1.3 var(--psy-serif)!important;color:#662d42!important;margin:0 0 14px!important;background:none!important;position:relative}
-body.hmt-psy-premium .hmt-psy-districts #hmt-district-title::before{background:url('motifs/route.svg') center/contain no-repeat!important;width:35px!important;height:35px!important;position:absolute!important;left:0!important;top:0!important;margin:0!important}
-body.hmt-psy-premium .hmt-psy-districts>p{color:#6c5861!important;font:400 13px/1.8 var(--psy-serif)!important;max-width:830px;margin:0 0 20px!important}
-body.hmt-psy-premium .hmt-psy-districts .hmtmotion__district-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-body.hmt-psy-premium .hmt-psy-districts details{position:relative;border-radius:16px!important;border:1px solid #e7c4cb!important;border-left:5px solid var(--psy-red)!important;background:#fffaf6!important;box-shadow:0 6px 16px #89374b11;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-districts details::after{content:"";position:absolute;right:-12px;bottom:-20px;width:100px;height:100px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.06;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-districts details summary{min-height:112px!important;display:grid!important;grid-template-columns:50px 1fr!important;grid-template-rows:auto auto!important;align-content:center!important;gap:2px 13px!important;padding:16px!important;cursor:pointer;text-align:left!important;list-style:none}
-body.hmt-psy-premium .hmt-psy-districts details summary::-webkit-details-marker{display:none}
-body.hmt-psy-premium .hmt-psy-districts details summary::before{content:"";grid-row:1/3;grid-column:1;width:49px;height:49px;border-radius:12px;border:1px solid #efced5;background:#f7e6e9 url('motifs/pill.svg') center/33px no-repeat}
-body.hmt-psy-premium .hmt-psy-districts details:nth-child(2n) summary::before{background-image:url('motifs/route.svg')}
-body.hmt-psy-premium .hmt-psy-districts details summary h3{grid-column:2;grid-row:1;font:800 19px/1.35 var(--psy-serif)!important;color:#612a41!important;margin:0!important}
-body.hmt-psy-premium .hmt-psy-districts details summary p{grid-column:2;grid-row:2;margin:2px 0 0!important;font:400 12px/1.6 var(--psy-serif)!important;color:#6e5960!important;text-align:left!important}
-body.hmt-psy-premium .hmt-psy-district-preview{display:block;max-width:none!important}
-body.hmt-psy-premium .hmt-psy-district-preview::before{display:none!important;content:none!important}
-body.hmt-psy-premium .hmt-psy-districts .hmtmotion__district-body{padding:17px 19px!important;background:#fffdfb!important;border-top:1px solid #e8cbd1!important;position:relative;z-index:2}
-body.hmt-psy-premium .hmt-psy-district-badge{font:900 11px var(--psy-serif)!important;color:var(--psy-red);letter-spacing:.08em}
-body.hmt-psy-premium .hmt-psy-districts .hmtmotion__district-body p{color:#685560!important;margin:10px 0 15px!important;font:400 13px/1.8 var(--psy-serif)!important}
-body.hmt-psy-premium .hmt-psy-district-links{display:flex;flex-wrap:wrap;gap:8px}
-body.hmt-psy-premium .hmt-psy-district-links .hmt-psy-btn{font-size:11px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts{width:min(100% - 40px,1260px)!important;margin:60px auto 0!important;padding:23px!important;border:1px solid #e9c9ce!important;border-left:5px solid var(--psy-red)!important;border-radius:19px!important;background:linear-gradient(140deg,#fffaf7,#f6e7eb)!important;position:relative;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts::after{content:"";position:absolute;right:19px;top:13px;width:90px;height:90px;background:url('motifs/route.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts #hmt-district-title{padding-left:47px!important;font:800 clamp(23px,2.7vw,33px)/1.3 var(--psy-serif)!important;color:#662d42!important;margin:0 0 14px!important;background:none!important;position:relative}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts #hmt-district-title::before{background:url('motifs/route.svg') center/contain no-repeat!important;width:35px!important;height:35px!important;position:absolute!important;left:0!important;top:0!important;margin:0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts>p{color:#6c5861!important;font:400 13px/1.8 var(--psy-serif)!important;max-width:830px;margin:0 0 20px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts .hmtmotion__district-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details{position:relative;border-radius:16px!important;border:1px solid #e7c4cb!important;border-left:5px solid var(--psy-red)!important;background:#fffaf6!important;box-shadow:0 6px 16px #89374b11;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details::after{content:"";position:absolute;right:-12px;bottom:-20px;width:100px;height:100px;background:url('motifs/pill.svg') center/contain no-repeat;opacity:.06;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary{min-height:112px!important;display:grid!important;grid-template-columns:50px 1fr!important;grid-template-rows:auto auto!important;align-content:center!important;gap:2px 13px!important;padding:16px!important;cursor:pointer;text-align:left!important;list-style:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary::-webkit-details-marker{display:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary::before{content:"";grid-row:1/3;grid-column:1;width:49px;height:49px;border-radius:12px;border:1px solid #efced5;background:#f7e6e9 url('motifs/pill.svg') center/33px no-repeat}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details:nth-child(2n) summary::before{background-image:url('motifs/route.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary h3{grid-column:2;grid-row:1;font:800 19px/1.35 var(--psy-serif)!important;color:#612a41!important;margin:0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary p{grid-column:2;grid-row:2;margin:2px 0 0!important;font:400 12px/1.6 var(--psy-serif)!important;color:#6e5960!important;text-align:left!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-preview{display:block;max-width:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-preview::before{display:none!important;content:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts .hmtmotion__district-body{padding:17px 19px!important;background:#fffdfb!important;border-top:1px solid #e8cbd1!important;position:relative;z-index:2}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-badge{font:900 11px var(--psy-serif)!important;color:var(--psy-red);letter-spacing:.08em}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts .hmtmotion__district-body p{color:#685560!important;margin:10px 0 15px!important;font:400 13px/1.8 var(--psy-serif)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-links{display:flex;flex-wrap:wrap;gap:8px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-links .hmt-psy-btn{font-size:11px!important}
 /* Visible non-accordion FAQs and companion links */
-body.hmt-psy-premium .hmt-psy-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-body.hmt-psy-premium .hmt-psy-faq-grid article{position:relative;min-height:135px;padding:20px 22px;border:1px solid #eacbd1;border-radius:15px;background:#fffaf6;box-shadow:0 5px 12px #913a5112;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-faq-grid article::after{content:"";position:absolute;right:-14px;bottom:-17px;width:95px;height:95px;background:url('motifs/help.svg') center/contain no-repeat;opacity:.045}
-body.hmt-psy-premium .hmt-psy-faq-grid article>span{display:inline-block;color:var(--psy-red);font:900 11px var(--psy-serif);letter-spacing:.08em;margin:0 0 8px}
-body.hmt-psy-premium .hmt-psy-faq-grid h3{font:800 16px/1.43 var(--psy-serif)!important;color:#642e41!important;margin:0 0 10px!important}
-body.hmt-psy-premium .hmt-psy-faq-grid p{font:400 12px/1.8 var(--psy-serif)!important;color:#6a5860!important;margin:0!important}
-body.hmt-psy-premium .hmt-psy-register{display:flex;position:relative;overflow:hidden;gap:17px;align-items:center;justify-content:space-between;width:min(100% - 40px,1260px);margin:58px auto 0;padding:23px 27px;border-radius:19px;border:1px solid #c65e74;background:var(--psy-red);color:white}
-body.hmt-psy-premium .hmt-psy-register::after{content:"";position:absolute;right:9%;bottom:-66px;width:210px;height:210px;opacity:.08;filter:brightness(0) invert(1);background:url('motifs/pill.svg') center/contain no-repeat}
-body.hmt-psy-premium .hmt-psy-register>.hmt-psy-art{width:54px;height:54px;background-color:#ffffff21;border-color:#ffffff82;filter:brightness(0) invert(1)}
-body.hmt-psy-premium .hmt-psy-register>div{position:relative;flex:1;z-index:1}
-body.hmt-psy-premium .hmt-psy-register>div>span{font:900 10px var(--psy-serif);letter-spacing:.13em;color:#fff2ed}
-body.hmt-psy-premium .hmt-psy-register h2{font:800 21px/1.35 var(--psy-serif)!important;color:white!important;margin:6px 0!important}
-body.hmt-psy-premium .hmt-psy-register p{font:400 12px/1.7 var(--psy-serif)!important;color:#fff8f4!important;margin:0!important;max-width:560px}
-body.hmt-psy-premium .hmt-psy-register nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-body.hmt-psy-premium .hmt-psy-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-body.hmt-psy-premium .hmt-psy-related-card{position:relative;display:flex;flex-direction:column;min-height:221px;align-items:flex-start;padding:19px;border-radius:16px;border:1px solid #dcb4bd;background:linear-gradient(148deg,#fffaf7,#ebd6dc)!important;color:#612d40!important;text-decoration:none!important;transition:transform .3s ease,box-shadow .3s ease;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-related-card:hover{transform:translateY(-6px);box-shadow:0 13px 24px #72314b2d}
-body.hmt-psy-premium .hmt-psy-related-card .hmt-psy-art{width:49px;height:49px;background-size:28px;margin-bottom:13px}
-body.hmt-psy-premium .hmt-psy-related-card>span:not(.hmt-psy-art){position:absolute;right:21px;top:20px;color:var(--psy-red);font:900 12px var(--psy-serif)}
-body.hmt-psy-premium .hmt-psy-related-card h3{font:800 19px/1.4 var(--psy-serif)!important;color:#642a41!important;margin:0 0 7px!important}
-body.hmt-psy-premium .hmt-psy-related-card p{font:400 12px/1.7 var(--psy-serif)!important;color:#664d58!important;margin:0 0 12px!important;flex:1}
-body.hmt-psy-premium .hmt-psy-related-card strong{font:800 12px var(--psy-serif);color:var(--psy-red)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid article{position:relative;min-height:135px;padding:20px 22px;border:1px solid #eacbd1;border-radius:15px;background:#fffaf6;box-shadow:0 5px 12px #913a5112;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid article::after{content:"";position:absolute;right:-14px;bottom:-17px;width:95px;height:95px;background:url('motifs/help.svg') center/contain no-repeat;opacity:.045}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid article>span{display:inline-block;color:var(--psy-red);font:900 11px var(--psy-serif);letter-spacing:.08em;margin:0 0 8px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid h3{font:800 16px/1.43 var(--psy-serif)!important;color:#642e41!important;margin:0 0 10px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid p{font:400 12px/1.8 var(--psy-serif)!important;color:#6a5860!important;margin:0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register{display:flex;position:relative;overflow:hidden;gap:17px;align-items:center;justify-content:space-between;width:min(100% - 40px,1260px);margin:58px auto 0;padding:23px 27px;border-radius:19px;border:1px solid #c65e74;background:var(--psy-red);color:white}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register::after{content:"";position:absolute;right:9%;bottom:-66px;width:210px;height:210px;opacity:.08;filter:brightness(0) invert(1);background:url('motifs/pill.svg') center/contain no-repeat}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register>.hmt-psy-art{width:54px;height:54px;background-color:#ffffff21;border-color:#ffffff82;filter:brightness(0) invert(1)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register>div{position:relative;flex:1;z-index:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register>div>span{font:900 10px var(--psy-serif);letter-spacing:.13em;color:#fff2ed}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register h2{font:800 21px/1.35 var(--psy-serif)!important;color:white!important;margin:6px 0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register p{font:400 12px/1.7 var(--psy-serif)!important;color:#fff8f4!important;margin:0!important;max-width:560px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card{position:relative;display:flex;flex-direction:column;min-height:221px;align-items:flex-start;padding:19px;border-radius:16px;border:1px solid #dcb4bd;background:linear-gradient(148deg,#fffaf7,#ebd6dc)!important;color:#612d40!important;text-decoration:none!important;transition:transform .3s ease,box-shadow .3s ease;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card:hover{transform:translateY(-6px);box-shadow:0 13px 24px #72314b2d}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card .hmt-psy-art{width:49px;height:49px;background-size:28px;margin-bottom:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card>span:not(.hmt-psy-art){position:absolute;right:21px;top:20px;color:var(--psy-red);font:900 12px var(--psy-serif)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card h3{font:800 19px/1.4 var(--psy-serif)!important;color:#642a41!important;margin:0 0 7px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card p{font:400 12px/1.7 var(--psy-serif)!important;color:#664d58!important;margin:0 0 12px!important;flex:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card strong{font:800 12px var(--psy-serif);color:var(--psy-red)}
 /* Keep the native 21-topic grid and global footer unchanged */
-@media(max-width:1100px){body.hmt-psy-premium .hmt-psy-discovery{grid-template-columns:1fr}body.hmt-psy-premium .hmt-psy-guides{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmt-psy-premium .hmt-psy-checklist__grid,body.hmt-psy-premium .hmt-psy-portal-grid,body.hmt-psy-premium .hmt-psy-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmt-psy-premium .hmt-psy-register{flex-wrap:wrap}body.hmt-psy-premium .hmt-psy-register nav{justify-content:flex-start}}
-@media(max-width:720px){body.hmt-psy-premium .hmt-psy-hero{min-height:680px;background:#a3263a!important}body.hmt-psy-premium .hmt-psy-hero>img{top:0!important;height:255px!important;bottom:auto!important;object-position:50% 38%!important}body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.06) 0,rgba(163,38,58,.18) 180px,#a3263a 270px,#a3263a 100%)!important}body.hmt-psy-premium .hmt-psy-hero::after{right:16px;top:15px;width:90px;height:90px}body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext{margin:0!important;width:100%!important;max-width:100%!important;padding:280px 33px 32px!important}body.hmt-psy-premium .hmt-psy-hero h2{font-size:clamp(26px,7vw,33px)!important;margin:11px 0 13px!important}body.hmt-psy-premium .hmt-psy-hero .hmtip__eyebrow{font-size:10px!important;letter-spacing:.08em}body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext>p{font-size:13px!important;line-height:1.72!important;margin-bottom:15px!important}body.hmt-psy-premium .hmt-psy-hero-stats{font-size:12px;padding:10px 12px}body.hmt-psy-premium .hmt-psy-hero-actions{flex-direction:column;align-items:stretch}body.hmt-psy-premium .hmt-psy-hero-actions .hmt-psy-btn{width:100%;min-height:42px;font-size:12px!important}body.hmt-psy-premium .hmt-psy-discovery,body.hmt-psy-premium .hmt-psy-section,body.hmt-psy-premium .hmt-psy-register,body.hmt-psy-premium .hmt-psy-directory,body.hmt-psy-premium .hmt-psy-districts{width:calc(100% - 25px);margin-left:auto;margin-right:auto}body.hmt-psy-premium .hmt-psy-discovery{padding:15px;gap:10px}body.hmt-psy-premium .hmt-psy-discovery__intro{padding:10px 5px}body.hmt-psy-premium .hmt-psy-discovery__filter{padding:16px}body.hmt-psy-premium .hmt-psy-discovery h2{font-size:22px!important}body.hmt-psy-premium .hmt-psy-section{margin-top:35px}body.hmt-psy-premium .hmt-psy-heading{padding:19px 18px 20px}body.hmt-psy-premium .hmt-psy-heading::before{right:4px;top:5px;transform:none;width:55px;height:55px;opacity:.085}body.hmt-psy-premium .hmt-psy-heading h2{font-size:23px!important}body.hmt-psy-premium .hmt-psy-heading p{font-size:12px!important}body.hmt-psy-premium .hmt-psy-duty__layout,body.hmt-psy-premium .hmt-psy-guides,body.hmt-psy-premium .hmt-psy-faq-grid,body.hmt-psy-premium .hmt-psy-districts .hmtmotion__district-grid{grid-template-columns:1fr!important}body.hmt-psy-premium .hmt-psy-duty__main{min-height:0;padding:19px}body.hmt-psy-premium .hmt-psy-duty__steps{gap:9px}body.hmt-psy-premium .hmt-psy-feature-card{min-height:0;padding:18px}body.hmt-psy-premium .hmt-psy-checklist__grid,body.hmt-psy-premium .hmt-psy-portal-grid,body.hmt-psy-premium .hmt-psy-related-grid{grid-template-columns:1fr}body.hmt-psy-premium .hmt-psy-portal{min-height:0}body.hmt-psy-premium .hmt-psy-sgk{flex-wrap:wrap}body.hmt-psy-premium .hmt-psy-directory .hmtfood__grid{grid-template-columns:1fr}body.hmt-psy-premium .hmt-psy-districts{padding:16px!important}body.hmt-psy-premium .hmt-psy-districts details summary{padding:15px!important}body.hmt-psy-premium .hmt-psy-register{padding:19px;gap:12px}body.hmt-psy-premium .hmt-psy-register>.hmt-psy-art{display:none}body.hmt-psy-premium .hmt-psy-register nav{width:100%;flex-direction:column}body.hmt-psy-premium .hmt-psy-register nav a{width:100%}body.hmt-psy-premium .hmt-psy-related-card{min-height:0}body.hmt-psy-premium .hmt-psy-native-banner{margin:30px auto!important}}
-@media (prefers-reduced-motion:reduce){body.hmt-psy-premium .hmt-psy-btn,body.hmt-psy-premium .hmt-psy-feature-card,body.hmt-psy-premium .hmt-psy-related-card,body.hmt-psy-premium .hmtfood__card,body.hmt-psy-premium .hmtcb-card{transition:none!important}body.hmt-psy-premium .hmt-psy-btn:hover,body.hmt-psy-premium .hmt-psy-feature-card:hover,body.hmt-psy-premium .hmt-psy-related-card:hover,body.hmt-psy-premium .hmtfood__card:hover,body.hmt-psy-premium .hmtcb-card:hover{transform:none!important}}
+@media(max-width:1100px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery{grid-template-columns:1fr}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-guides{grid-template-columns:repeat(2,minmax(0,1fr))}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal-grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register{flex-wrap:wrap}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register nav{justify-content:flex-start}}
+@media(max-width:720px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{min-height:680px;background:#a3263a!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{top:0!important;height:255px!important;bottom:auto!important;object-position:50% 38%!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.06) 0,rgba(163,38,58,.18) 180px,#a3263a 270px,#a3263a 100%)!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::after{right:16px;top:15px;width:90px;height:90px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext{margin:0!important;width:100%!important;max-width:100%!important;padding:280px 33px 32px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero h2{font-size:clamp(26px,7vw,33px)!important;margin:11px 0 13px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtip__eyebrow{font-size:10px!important;letter-spacing:.08em}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext>p{font-size:13px!important;line-height:1.72!important;margin-bottom:15px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-stats{font-size:12px;padding:10px 12px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-actions{flex-direction:column;align-items:stretch}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero-actions .hmt-psy-btn{width:100%;min-height:42px;font-size:12px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-section,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts{width:calc(100% - 25px);margin-left:auto;margin-right:auto}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery{padding:15px;gap:10px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__intro{padding:10px 5px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter{padding:16px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery h2{font-size:22px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-section{margin-top:35px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading{padding:19px 18px 20px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading::before{right:4px;top:5px;transform:none;width:55px;height:55px;opacity:.085}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading h2{font-size:23px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading p{font-size:12px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__layout,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-guides,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts .hmtmotion__district-grid{grid-template-columns:1fr!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__main{min-height:0;padding:19px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-duty__steps{gap:9px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{min-height:0;padding:18px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-checklist__grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal-grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-grid{grid-template-columns:1fr}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal{min-height:0}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-sgk{flex-wrap:wrap}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-directory .hmtfood__grid{grid-template-columns:1fr}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts{padding:16px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-districts details summary{padding:15px!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register{padding:19px;gap:12px}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register>.hmt-psy-art{display:none}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register nav{width:100%;flex-direction:column}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register nav a{width:100%}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card{min-height:0}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner{margin:30px auto!important}}
+@media (prefers-reduced-motion:reduce){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtfood__card,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtcb-card{transition:none!important}body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-btn:hover,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card:hover,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card:hover,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtfood__card:hover,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtcb-card:hover{transform:none!important}}
 /* 1.0.1: hero primary CTA stays visibly distinct from the red mobile cover. */
-body.hmt-psy-premium .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child{background:#792039!important;border-color:#ffffffb8!important;color:#fff!important;box-shadow:0 5px 14px #58152c77!important}
-body.hmt-psy-premium .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child:hover{background:#612036!important}
-@media(max-width:720px){body.hmt-psy-premium .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child{background:#722038!important;outline:1px solid #ffffff4f!important;outline-offset:0}}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child{background:#792039!important;border-color:#ffffffb8!important;color:#fff!important;box-shadow:0 5px 14px #58152c77!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child:hover{background:#612036!important}
+@media(max-width:720px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmt-psy-hero-actions .hmt-psy-btn:first-child{background:#722038!important;outline:1px solid #ffffff4f!important;outline-offset:0}}
 
 /* v1.0.2: Softer burgundy overlay to reveal the existing genuine pharmacy-counter cover */
-body.hmt-psy-premium .hmt-psy-hero>img{filter:brightness(1.24) contrast(1.12) saturate(1.25)!important;object-position:57% 48%!important}
-body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(87,20,41,.83) 0%,rgba(119,28,48,.61) 35%,rgba(112,27,49,.14) 67%,rgba(39,22,33,0) 100%)!important}
-body.hmt-psy-premium .hmt-psy-hero h2,body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext>p{text-shadow:0 2px 14px rgba(27,8,18,.58)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{filter:brightness(1.24) contrast(1.12) saturate(1.25)!important;object-position:57% 48%!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(87,20,41,.83) 0%,rgba(119,28,48,.61) 35%,rgba(112,27,49,.14) 67%,rgba(39,22,33,0) 100%)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero h2,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext>p{text-shadow:0 2px 14px rgba(27,8,18,.58)!important}
 /* 112 and 184 are intentionally differentiated; 184 is NOT an emergency line. */
-body.hmt-psy-premium .hmt-psy-emergency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-body.hmt-psy-premium .hmt-psy-emergency-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:340px;border-radius:19px;padding:27px 30px 26px;border:1px solid #e9b3bf;box-shadow:0 8px 20px #7c203425;background:linear-gradient(125deg,#a3263a,#bb364c);color:#fff}
-body.hmt-psy-premium .hmt-psy-emergency-card::after{content:'';position:absolute;right:-13px;top:-6px;width:180px;height:180px;opacity:.12;background:url('motifs/heart.svg') center/contain no-repeat;filter:brightness(0) invert(1);pointer-events:none}
-body.hmt-psy-premium .hmt-psy-emergency-card--184{background:linear-gradient(135deg,#86223b,#a3263a)}
-body.hmt-psy-premium .hmt-psy-emergency-card>.hmt-psy-art{width:52px;height:52px;background-color:#ffffff20;border-color:#ffffff66;filter:brightness(0) invert(1)}
-body.hmt-psy-premium .hmt-psy-emergency-card__eyebrow{display:block;margin:13px 0 0;font:900 11px/1.4 var(--psy-serif)!important;letter-spacing:.11em;color:#ffeced!important}
-body.hmt-psy-premium .hmt-psy-emergency-card h3{color:#fff!important;font:900 clamp(42px,5vw,64px)/1.1 var(--psy-serif)!important;margin:8px 0!important}
-body.hmt-psy-premium .hmt-psy-emergency-card h3 small{font-size:.42em;letter-spacing:.04em;vertical-align:middle}
-body.hmt-psy-premium .hmt-psy-emergency-card strong{color:#fff!important;font:800 17px/1.5 var(--psy-serif)!important}
-body.hmt-psy-premium .hmt-psy-emergency-card p{color:#fff5f4!important;font:400 14px/1.85 var(--psy-serif)!important;margin:13px 0 23px!important;max-width:540px}
-body.hmt-psy-premium .hmt-psy-emergency-card .hmt-psy-btn{margin-top:auto;background:#fffaf6!important;color:#6a243b!important;border:1px solid #fff9f5!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:340px;border-radius:19px;padding:27px 30px 26px;border:1px solid #e9b3bf;box-shadow:0 8px 20px #7c203425;background:linear-gradient(125deg,#a3263a,#bb364c);color:#fff}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card::after{content:'';position:absolute;right:-13px;top:-6px;width:180px;height:180px;opacity:.12;background:url('motifs/heart.svg') center/contain no-repeat;filter:brightness(0) invert(1);pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card--184{background:linear-gradient(135deg,#86223b,#a3263a)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card>.hmt-psy-art{width:52px;height:52px;background-color:#ffffff20;border-color:#ffffff66;filter:brightness(0) invert(1)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card__eyebrow{display:block;margin:13px 0 0;font:900 11px/1.4 var(--psy-serif)!important;letter-spacing:.11em;color:#ffeced!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card h3{color:#fff!important;font:900 clamp(42px,5vw,64px)/1.1 var(--psy-serif)!important;margin:8px 0!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card h3 small{font-size:.42em;letter-spacing:.04em;vertical-align:middle}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card strong{color:#fff!important;font:800 17px/1.5 var(--psy-serif)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card p{color:#fff5f4!important;font:400 14px/1.85 var(--psy-serif)!important;margin:13px 0 23px!important;max-width:540px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card .hmt-psy-btn{margin-top:auto;background:#fffaf6!important;color:#6a243b!important;border:1px solid #fff9f5!important}
 /* Official hospital shortcuts for the province, not fictional business cards. */
-body.hmt-psy-premium .hmt-psy-hospital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-body.hmt-psy-premium .hmt-psy-hospital-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;min-width:0;min-height:268px;padding:22px 19px;border:1px solid #e9c5cc;border-left:4px solid #a3263a;border-radius:16px;background:linear-gradient(145deg,#fffaf8,#fbf0f0);box-shadow:0 5px 15px #66344310}
-body.hmt-psy-premium .hmt-psy-hospital-card::after{content:'';width:87px;height:87px;position:absolute;right:-15px;top:-9px;background:url('motifs/shield.svg') center/contain no-repeat;opacity:.065;pointer-events:none}
-body.hmt-psy-premium .hmt-psy-hospital-card>.hmt-psy-art{width:46px;height:46px;background-size:28px;border-radius:11px;margin-bottom:11px}
-body.hmt-psy-premium .hmt-psy-hospital-card>span:not(.hmt-psy-art){font:900 10px/1.3 var(--psy-serif)!important;letter-spacing:.08em;color:#a3263a}
-body.hmt-psy-premium .hmt-psy-hospital-card h3{font:800 16px/1.4 var(--psy-serif)!important;margin:8px 0!important;color:#5e2b41!important}
-body.hmt-psy-premium .hmt-psy-hospital-card p{font:400 12px/1.6 var(--psy-serif)!important;color:#706068!important;margin:4px 0 16px!important}
-body.hmt-psy-premium .hmt-psy-hospital-card .hmt-psy-btn{margin-top:auto;width:100%;font-size:11px!important;padding:10px!important}
-body.hmt-psy-premium .hmt-psy-hospitals-foot{display:flex;align-items:center;gap:15px;padding:15px 20px;margin-top:14px;border-radius:14px;border:1px solid #eed0d5;background:#fbf1f2}
-body.hmt-psy-premium .hmt-psy-hospitals-foot>.hmt-psy-art{width:44px;height:44px;background-size:27px}
-body.hmt-psy-premium .hmt-psy-hospitals-foot p{flex:1;font:400 12px/1.7 var(--psy-serif)!important;margin:0!important;color:#6f5261!important}
-body.hmt-psy-premium .hmt-psy-hospitals-foot strong{color:#662c42}
-body.hmt-psy-premium .hmt-psy-district-hospital{padding:12px 15px;border:1px solid #eed5db;border-radius:12px;background:#faf0f1;margin:11px 0}
-body.hmt-psy-premium .hmt-psy-district-hospital strong{font:800 13px/1.6 var(--psy-serif)!important;color:#7e2940!important}
-body.hmt-psy-premium .hmt-psy-district-hospital ul{padding-left:19px;margin:8px 0 0;display:grid;gap:5px}
-body.hmt-psy-premium .hmt-psy-district-hospital li{font:400 12px/1.6 var(--psy-serif)!important;color:#5e4454!important}
-body.hmt-psy-premium .hmt-psy-district-links .hmt-psy-btn{white-space:normal;font-size:11px!important}
-@media(max-width:1060px){body.hmt-psy-premium .hmt-psy-hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;min-width:0;min-height:268px;padding:22px 19px;border:1px solid #e9c5cc;border-left:4px solid #a3263a;border-radius:16px;background:linear-gradient(145deg,#fffaf8,#fbf0f0);box-shadow:0 5px 15px #66344310}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card::after{content:'';width:87px;height:87px;position:absolute;right:-15px;top:-9px;background:url('motifs/shield.svg') center/contain no-repeat;opacity:.065;pointer-events:none}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card>.hmt-psy-art{width:46px;height:46px;background-size:28px;border-radius:11px;margin-bottom:11px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card>span:not(.hmt-psy-art){font:900 10px/1.3 var(--psy-serif)!important;letter-spacing:.08em;color:#a3263a}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card h3{font:800 16px/1.4 var(--psy-serif)!important;margin:8px 0!important;color:#5e2b41!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card p{font:400 12px/1.6 var(--psy-serif)!important;color:#706068!important;margin:4px 0 16px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card .hmt-psy-btn{margin-top:auto;width:100%;font-size:11px!important;padding:10px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot{display:flex;align-items:center;gap:15px;padding:15px 20px;margin-top:14px;border-radius:14px;border:1px solid #eed0d5;background:#fbf1f2}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot>.hmt-psy-art{width:44px;height:44px;background-size:27px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot p{flex:1;font:400 12px/1.7 var(--psy-serif)!important;margin:0!important;color:#6f5261!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot strong{color:#662c42}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-hospital{padding:12px 15px;border:1px solid #eed5db;border-radius:12px;background:#faf0f1;margin:11px 0}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-hospital strong{font:800 13px/1.6 var(--psy-serif)!important;color:#7e2940!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-hospital ul{padding-left:19px;margin:8px 0 0;display:grid;gap:5px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-hospital li{font:400 12px/1.6 var(--psy-serif)!important;color:#5e4454!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-links .hmt-psy-btn{white-space:normal;font-size:11px!important}
+@media(max-width:1060px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
- body.hmt-psy-premium .hmt-psy-hero>img{filter:brightness(1.20) contrast(1.1) saturate(1.22)!important;object-position:50% 35%!important}
- body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.02) 0px,rgba(163,38,58,.10) 175px,#a3263a 268px,#a3263a 100%)!important}
- body.hmt-psy-premium .hmt-psy-emergency-grid,body.hmt-psy-premium .hmt-psy-hospital-grid{grid-template-columns:1fr!important}
- body.hmt-psy-premium .hmt-psy-emergency-card{min-height:0;padding:22px}
- body.hmt-psy-premium .hmt-psy-emergency-card p{font-size:13px!important}
- body.hmt-psy-premium .hmt-psy-hospital-card{min-height:0}
- body.hmt-psy-premium .hmt-psy-hospitals-foot{flex-wrap:wrap}
- body.hmt-psy-premium .hmt-psy-hospitals-foot .hmt-psy-btn{width:100%}
- body.hmt-psy-premium .hmt-psy-district-links .hmt-psy-btn{width:100%}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{filter:brightness(1.20) contrast(1.1) saturate(1.22)!important;object-position:50% 35%!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.02) 0px,rgba(163,38,58,.10) 175px,#a3263a 268px,#a3263a 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-grid{grid-template-columns:1fr!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card{min-height:0;padding:22px}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card p{font-size:13px!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-card{min-height:0}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot{flex-wrap:wrap}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot .hmt-psy-btn{width:100%}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-district-links .hmt-psy-btn{width:100%}
 }
 
 /* v1.0.4 — Only Zonguldak Pharmacies; replace blurred stock hero with licensed 1920px real pharmacy image. */
-body.hmt-psy-premium .hmt-psy-hero{max-width:100%;width:100%;min-width:0;overflow:hidden!important}
-body.hmt-psy-premium .hmt-psy-hero>img{object-position:55% 46%!important;filter:brightness(1.08) contrast(1.09) saturate(1.10)!important}
-body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(79,19,39,.95) 0%,rgba(115,26,47,.81) 31%,rgba(118,28,50,.38) 58%,rgba(60,24,33,.02) 88%)!important}
-body.hmt-psy-premium .hmt-psy-hero .hmtmotion__covertext{max-width:min(900px,calc(100% - 30px))!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{max-width:100%;width:100%;min-width:0;overflow:hidden!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{object-position:55% 46%!important;filter:brightness(1.08) contrast(1.09) saturate(1.10)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(79,19,39,.95) 0%,rgba(115,26,47,.81) 31%,rgba(118,28,50,.38) 58%,rgba(60,24,33,.02) 88%)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmtmotion__covertext{max-width:min(900px,calc(100% - 30px))!important}
 /* Only three Zonguldak Merkez institutions in the main grid; districts stay inside their own cards. */
-body.hmt-psy-premium .hmt-psy-hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-body.hmt-psy-premium .hmt-psy-hospitals-foot{padding:14px 19px!important;gap:11px!important}
-body.hmt-psy-premium .hmt-psy-hospitals-foot a{color:#86273e!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot{padding:14px 19px!important;gap:11px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospitals-foot a{color:#86273e!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 /* Seven noticeably darker but legible medical link cards. */
-body.hmt-psy-premium .hmt-psy-related-card{background:linear-gradient(142deg,#f0d2d8 0%,#dcafbc 58%,#d2a0af 100%)!important;border-color:#c28b9b!important;box-shadow:0 5px 18px rgba(111,34,57,.14)!important;min-height:232px}
-body.hmt-psy-premium .hmt-psy-related-card::after{content:'';position:absolute;pointer-events:none;right:-10px;bottom:-15px;width:120px;height:120px;background:url('motifs/heart.svg') center/contain no-repeat;opacity:.085}
-body.hmt-psy-premium .hmt-psy-related-card:nth-child(3n)::after{background-image:url('motifs/shield.svg')}
-body.hmt-psy-premium .hmt-psy-related-card:nth-child(4n)::after{background-image:url('motifs/pill.svg')}
-body.hmt-psy-premium .hmt-psy-related-card h3{color:#572538!important}
-body.hmt-psy-premium .hmt-psy-related-card p{color:#593b48!important}
-body.hmt-psy-premium .hmt-psy-related-card strong{color:#72233c!important;margin-top:auto}
-body.hmt-psy-premium .hmt-psy-related-card:hover{background:linear-gradient(138deg,#e8c2ce,#cf94a7)!important;transform:translateY(-6px)}
-body.hmt-psy-premium .hmt-psy-related-card .hmt-psy-art--hearing{background-image:url('motifs/hearing.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card{background:linear-gradient(142deg,#f0d2d8 0%,#dcafbc 58%,#d2a0af 100%)!important;border-color:#c28b9b!important;box-shadow:0 5px 18px rgba(111,34,57,.14)!important;min-height:232px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card::after{content:'';position:absolute;pointer-events:none;right:-10px;bottom:-15px;width:120px;height:120px;background:url('motifs/heart.svg') center/contain no-repeat;opacity:.085}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card:nth-child(3n)::after{background-image:url('motifs/shield.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card:nth-child(4n)::after{background-image:url('motifs/pill.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card h3{color:#572538!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card p{color:#593b48!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card strong{color:#72233c!important;margin-top:auto}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card:hover{background:linear-gradient(138deg,#e8c2ce,#cf94a7)!important;transform:translateY(-6px)}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-related-card .hmt-psy-art--hearing{background-image:url('motifs/hearing.svg')!important}
 /* On mobile a third-party cookie dialog may exceed 100vw; limit only this topic. */
 @media(max-width:800px){
- body.hmt-psy-premium .cmplz-cookiebanner,body.hmt-psy-premium .cmplz-cookiebanner *{max-width:100vw!important;box-sizing:border-box!important}
- body.hmt-psy-premium .cmplz-cookiebanner{width:min(100vw - 24px,420px)!important;left:12px!important;right:auto!important}
- body.hmt-psy-premium .hmt-psy-hospital-grid{grid-template-columns:1fr!important}
- body.hmt-psy-premium .hmt-psy-hero>img{filter:brightness(1.08) contrast(1.08) saturate(1.09)!important;object-position:52% 38%!important}
- body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,0) 0px,rgba(163,38,58,.09) 165px,#a3263a 270px,#a3263a 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .cmplz-cookiebanner,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .cmplz-cookiebanner *{max-width:100vw!important;box-sizing:border-box!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .cmplz-cookiebanner{width:min(100vw - 24px,420px)!important;left:12px!important;right:auto!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hospital-grid{grid-template-columns:1fr!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{filter:brightness(1.08) contrast(1.08) saturate(1.09)!important;object-position:52% 38%!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,0) 0px,rgba(163,38,58,.09) 165px,#a3263a 270px,#a3263a 100%)!important}
 }
 
 /* v1.0.5 polish: on wide screens put the licensed sharp photo to the right of body copy. */
 @media(min-width:721px){
- body.hmt-psy-premium .hmt-psy-hero>img{left:auto!important;right:0!important;width:73%!important;object-position:50% 46%!important}
- body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(82,20,43,1) 0%,rgba(115,25,48,.91) 29%,rgba(117,28,51,.62) 53%,rgba(77,29,41,.05) 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{left:auto!important;right:0!important;width:73%!important;object-position:50% 46%!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(82,20,43,1) 0%,rgba(115,25,48,.91) 29%,rgba(117,28,51,.62) 53%,rgba(77,29,41,.05) 100%)!important}
 }
 
 /* v1.0.6 — Kullanıcının gönderdiği mor zeminli gerçek fotoğraf, yalnız Eczaneler hero. */
 @media(min-width:721px){
- body.hmt-psy-premium .hmt-psy-hero>img{left:auto!important;right:0!important;width:77%!important;object-position:56% 50%!important;filter:brightness(1.06) contrast(1.05) saturate(1.03)!important}
- body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(89,22,44,1) 0%,rgba(101,26,47,.96) 25%,rgba(101,26,47,.78) 42%,rgba(99,28,47,.34) 62%,rgba(74,25,43,.05) 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{left:auto!important;right:0!important;width:77%!important;object-position:56% 50%!important;filter:brightness(1.06) contrast(1.05) saturate(1.03)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(90deg,rgba(89,22,44,1) 0%,rgba(101,26,47,.96) 25%,rgba(101,26,47,.78) 42%,rgba(99,28,47,.34) 62%,rgba(74,25,43,.05) 100%)!important}
 }
 @media(max-width:720px){
- body.hmt-psy-premium .hmt-psy-hero>img{width:100%!important;object-position:50% 45%!important;filter:brightness(1.06) contrast(1.05) saturate(1.03)!important}
- body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,0) 0,rgba(163,38,58,.10) 160px,#a3263a 269px,#a3263a 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{width:100%!important;object-position:50% 45%!important;filter:brightness(1.06) contrast(1.05) saturate(1.03)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(180deg,rgba(163,38,58,0) 0,rgba(163,38,58,.10) 160px,#a3263a 269px,#a3263a 100%)!important}
 }
 
 /* Only Zonguldak dentistry: approved burgundy/cream layout and original uploaded Smile cover. */
-body.hmt-psy-premium .hmt-psy-hero{min-height:620px;background:#64263a;overflow:hidden!important}
-body.hmt-psy-premium .hmt-psy-hero>img{object-position:65% 48%!important;filter:brightness(1.10) contrast(1.07) saturate(1.08)!important}
-body.hmt-psy-premium .hmt-psy-hero:before{background:linear-gradient(90deg,rgba(75,21,38,.99) 0%,rgba(100,27,46,.93) 28%,rgba(127,41,59,.60) 53%,rgba(67,29,45,.10) 100%)!important}
-body.hmt-psy-premium #hmtip-district-guide{display:none!important}
-body.hmt-psy-premium .hmtcb-zone--bottom{display:none!important}
-body.hmt-psy-premium #hmt-psy-related .hmt-psy-related-card{background:linear-gradient(140deg,#efd5db 0%,#dfb5c1 58%,#d8a9b9 100%)!important;border-color:#c98f9f!important}
-body.hmt-psy-premium #hmt-psy-related .hmt-psy-related-card :is(h3,p,strong){color:#4e283a!important}
-body.hmt-psy-premium .hmt-psy-guides{align-items:stretch}
-body.hmt-psy-premium .hmt-psy-feature-card{min-height:340px;display:flex;flex-direction:column}
-body.hmt-psy-premium .hmt-psy-feature-card p{font-size:14px!important;line-height:1.7!important;flex:1}
-body.hmt-psy-premium .hmt-psy-feature-card__tip{margin-top:auto!important}
-body.hmt-psy-premium .hmt-psy-heading--tooth:after{background-image:url('motifs/tooth.svg')!important}
-body.hmt-psy-premium .hmt-psy-art--tooth{background-image:url('motifs/tooth.svg')!important}
-body.hmt-psy-premium .hmt-psy-feature-card--tooth{--psy-icon:url('motifs/tooth.svg')}
-body.hmt-psy-premium .hmt-psy-portal{min-height:250px}
-body.hmt-psy-premium .hmt-psy-portal p{font-size:13px!important;line-height:1.7!important}
-body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body.hmt-psy-premium .hmt-psy-portal .hmt-psy-btn{margin-top:auto!important}
-body.hmt-psy-premium .hmt-psy-portal{display:flex;flex-direction:column}
-body.hmt-psy-premium .hmt-psy-portal h3{font-size:17px!important}
-body.hmt-psy-premium .hmt-psy-emergency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-body.hmt-psy-premium .hmt-psy-emergency-card{min-height:295px}
-body.hmt-psy-premium .hmt-psy-discovery__intro p{font-size:15px!important;line-height:1.78!important}
-body.hmt-psy-premium .hmt-psy-discovery__filter h3{font-size:22px!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone--top{background:#a3263a!important;border-radius:18px;overflow:hidden}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone--top :is(h2,p){color:#fff!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-card{background:#fffaf6!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-badge,body.hmt-psy-premium #hmtfood-list .hmtfood__listing-label{background:#a3263a!important;color:#fff!important}
-body.hmt-psy-premium .hmt-psy-register{max-width:1260px;margin-inline:auto}
-body.hmt-psy-premium .hmt-psy-section{scroll-margin-top:36px}
-body.hmt-psy-premium .hmt-psy-faq-grid article{min-height:190px}
-@media(max-width:1100px){body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{min-height:620px;background:#64263a;overflow:hidden!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{object-position:65% 48%!important;filter:brightness(1.10) contrast(1.07) saturate(1.08)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero:before{background:linear-gradient(90deg,rgba(75,21,38,.99) 0%,rgba(100,27,46,.93) 28%,rgba(127,41,59,.60) 53%,rgba(67,29,45,.10) 100%)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmtip-district-guide{display:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtcb-zone--bottom{display:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-related .hmt-psy-related-card{background:linear-gradient(140deg,#efd5db 0%,#dfb5c1 58%,#d8a9b9 100%)!important;border-color:#c98f9f!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-related .hmt-psy-related-card :is(h3,p,strong){color:#4e283a!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-guides{align-items:stretch}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{min-height:340px;display:flex;flex-direction:column}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card p{font-size:14px!important;line-height:1.7!important;flex:1}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card__tip{margin-top:auto!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--tooth:after{background-image:url('motifs/tooth.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--tooth{background-image:url('motifs/tooth.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--tooth{--psy-icon:url('motifs/tooth.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal{min-height:250px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal p{font-size:13px!important;line-height:1.7!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal .hmt-psy-btn{margin-top:auto!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal{display:flex;flex-direction:column}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-portal h3{font-size:17px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-card{min-height:295px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__intro p{font-size:15px!important;line-height:1.78!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__filter h3{font-size:22px!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone--top{background:#a3263a!important;border-radius:18px;overflow:hidden}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone--top :is(h2,p){color:#fff!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-card{background:#fffaf6!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-badge,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmtfood-list .hmtfood__listing-label{background:#a3263a!important;color:#fff!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-register{max-width:1260px;margin-inline:auto}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-section{scroll-margin-top:36px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-faq-grid article{min-height:190px}
+@media(max-width:1100px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
- body.hmt-psy-premium .hmt-psy-hero{min-height:760px!important}
- body.hmt-psy-premium .hmt-psy-hero>img{top:0!important;bottom:auto!important;width:100%!important;height:270px!important;object-position:60% 51%!important}
- body.hmt-psy-premium .hmt-psy-hero:before{background:linear-gradient(180deg,rgba(163,38,58,.01) 0%,rgba(163,38,58,.06) 177px,#a3263a 290px,#a3263a 100%)!important}
- body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid,body.hmt-psy-premium .hmt-psy-emergency-grid{grid-template-columns:1fr}
- body.hmt-psy-premium .hmt-psy-feature-card{min-height:0}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{min-height:760px!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{top:0!important;bottom:auto!important;width:100%!important;height:270px!important;object-position:60% 51%!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero:before{background:linear-gradient(180deg,rgba(163,38,58,.01) 0%,rgba(163,38,58,.06) 177px,#a3263a 290px,#a3263a 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-emergency-grid{grid-template-columns:1fr}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{min-height:0}
 }
 
 /* Hello My Türkiye · only Zonguldak ?hmt_konu=psychology · hero and psychology motifs */
-body.hmt-psy-premium .hmt-psy-hero{background:#55243b!important;min-height:615px!important;overflow:hidden!important}
-body.hmt-psy-premium .hmt-psy-hero>img{object-position:64% center!important;filter:contrast(1.03) saturate(1.08)!important;width:78%!important;right:0!important;left:auto!important;height:100%!important;max-width:none!important;object-fit:cover!important}
-body.hmt-psy-premium .hmt-psy-hero::before{background:linear-gradient(90deg,#4c1830 0%,rgba(92,25,46,.96) 26%,rgba(124,33,55,.79) 43%,rgba(91,34,50,.35) 62%,rgba(34,80,69,.01) 100%)!important}
-body.hmt-psy-premium .hmt-psy-heading--brain:after{background-image:url('motifs/brain.svg')!important}
-body.hmt-psy-premium .hmt-psy-heading--conversation:after{background-image:url('motifs/conversation.svg')!important}
-body.hmt-psy-premium .hmt-psy-art--brain{background-image:url('motifs/brain.svg')!important}
-body.hmt-psy-premium .hmt-psy-art--conversation{background-image:url('motifs/conversation.svg')!important}
-body.hmt-psy-premium .hmt-psy-feature-card--brain{--psy-icon:url('motifs/brain.svg')}
-body.hmt-psy-premium .hmt-psy-feature-card--conversation{--psy-icon:url('motifs/conversation.svg')}
-body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal{min-height:275px;display:flex;flex-direction:column}
-body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal .hmt-psy-btn{margin-top:auto}
-body.hmt-psy-premium #hmt-psy-related .hmt-psy-related-card{background:linear-gradient(135deg,#e6c0cb 0%,#d9a4b4 58%,#c986a1 100%)!important;border-color:#ba7b8f!important}
-body.hmt-psy-premium #hmt-psy-related .hmt-psy-related-card :is(h3,p,strong){color:#40212e!important}
-body.hmt-psy-premium .hmt-psy-feature-card{min-height:335px;display:flex;flex-direction:column}
-body.hmt-psy-premium .hmt-psy-feature-card__tip{margin-top:auto}
-body.hmt-psy-premium .hmt-psy-discovery__intro p{line-height:1.8!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone--top{background:#a3263a!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-zone--top .hmtcb-card{background:#fffaf5!important}
-body.hmt-psy-premium .hmt-psy-native-banner .hmtcb-badge,body.hmt-psy-premium .hmtfood__listing-label{background:#a3263a!important;color:#fff!important}
-body.hmt-psy-premium #hmtip-district-guide,body.hmt-psy-premium .hmtcb-zone--bottom{display:none!important}
-body.hmt-psy-premium .hmt-psy-hero .hmt-psy-hero-stats{font-weight:650}
-body.hmt-psy-premium .hmt-psy-notice{padding:14px 19px;margin:18px 0;background:#fff7f3;color:#623249;border:1px solid #e4bfc9;border-radius:13px;line-height:1.65}
-body.hmt-psy-premium .hmt-psy-notice p{margin:0}
-@media(max-width:1100px){body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{background:#55243b!important;min-height:615px!important;overflow:hidden!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{object-position:64% center!important;filter:contrast(1.03) saturate(1.08)!important;width:78%!important;right:0!important;left:auto!important;height:100%!important;max-width:none!important;object-fit:cover!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero::before{background:linear-gradient(90deg,#4c1830 0%,rgba(92,25,46,.96) 26%,rgba(124,33,55,.79) 43%,rgba(91,34,50,.35) 62%,rgba(34,80,69,.01) 100%)!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--brain:after{background-image:url('motifs/brain.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-heading--conversation:after{background-image:url('motifs/conversation.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--brain{background-image:url('motifs/brain.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-art--conversation{background-image:url('motifs/conversation.svg')!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--brain{--psy-icon:url('motifs/brain.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card--conversation{--psy-icon:url('motifs/conversation.svg')}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal{min-height:275px;display:flex;flex-direction:column}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal .hmt-psy-btn{margin-top:auto}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-related .hmt-psy-related-card{background:linear-gradient(135deg,#e6c0cb 0%,#d9a4b4 58%,#c986a1 100%)!important;border-color:#ba7b8f!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-related .hmt-psy-related-card :is(h3,p,strong){color:#40212e!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{min-height:335px;display:flex;flex-direction:column}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card__tip{margin-top:auto}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-discovery__intro p{line-height:1.8!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone--top{background:#a3263a!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-zone--top .hmtcb-card{background:#fffaf5!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-native-banner .hmtcb-badge,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtfood__listing-label{background:#a3263a!important;color:#fff!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmtip-district-guide,body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmtcb-zone--bottom{display:none!important}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero .hmt-psy-hero-stats{font-weight:650}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-notice{padding:14px 19px;margin:18px 0;background:#fff7f3;color:#623249;border:1px solid #e4bfc9;border-radius:13px;line-height:1.65}
+body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-notice p{margin:0}
+@media(max-width:1100px){body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
- body.hmt-psy-premium .hmt-psy-hero{min-height:775px!important}
- body.hmt-psy-premium .hmt-psy-hero>img{left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:100%!important;height:276px!important;object-position:69% 36%!important;object-fit:cover!important}
- body.hmt-psy-premium .hmt-psy-hero:before{background:linear-gradient(180deg,rgba(131,35,56,.02) 0,rgba(124,30,52,.05) 175px,#a3263a 290px,#a3263a 100%)!important}
- body.hmt-psy-premium #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:1fr}
- body.hmt-psy-premium .hmt-psy-feature-card{min-height:0}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero{min-height:775px!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero>img{left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:100%!important;height:276px!important;object-position:69% 36%!important;object-fit:cover!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-hero:before{background:linear-gradient(180deg,rgba(131,35,56,.02) 0,rgba(124,30,52,.05) 175px,#a3263a 290px,#a3263a 100%)!important}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) #hmt-psy-public .hmt-psy-portal-grid{grid-template-columns:1fr}
+ body:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) .hmt-psy-feature-card{min-height:0}
 }

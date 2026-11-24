@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Psikoloji — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=psychology görünümüne özel psikoloji rehberi, gönderilen kapak fotoğrafı ve SEO katmanı; diğer konulara dokunmaz.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-psychology-zonguldak
@@ -15,7 +15,7 @@ function hmt_psychology_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_psychology_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-psychology-zonguldak',$asset.'psychology.css',array(),'1.0.1');
+  wp_enqueue_style('hmt-psychology-zonguldak',$asset.'psychology.css',array(),'1.0.2');
   wp_enqueue_script('hmt-psychology-zonguldak',$asset.'psychology.js',array(),'1.0.1',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_psychology_zonguldak_target()?'Zonguldak Psikoloji Rehberi | Psikolog ve Ruh Sağlığı Hizmetleri':$title;},99);
@@ -65,3 +65,10 @@ function hmt_psychology_zonguldak_clean_head($html){
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
  return $head.$tail;
 }
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'psychology', 'hmt_psychology_zonguldak_target', __DIR__ . '/first-render.json', 'hmt-psychology-zonguldak'
+        );
+    }
+});

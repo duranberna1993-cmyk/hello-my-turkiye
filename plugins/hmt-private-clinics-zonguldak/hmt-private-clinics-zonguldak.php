@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Özel Klinikler — Premium Rehber
  * Description: Sadece Zonguldak ?hmt_konu=private_clinics için izole, bordo-krem sağlık rehberi.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-private-clinics-zonguldak
@@ -16,7 +16,7 @@ function hmt_zng_private_clinics_target() {
 add_action('wp_enqueue_scripts', function () {
     if (!hmt_zng_private_clinics_target()) return;
     $assets = plugin_dir_url(__FILE__) . 'assets/';
-    wp_enqueue_style('hmt-zng-private-clinics', $assets.'clinics.css', array(), '1.0.1');
+    wp_enqueue_style('hmt-zng-private-clinics', $assets.'clinics.css', array(), '1.0.2');
     wp_enqueue_script('hmt-zng-private-clinics', $assets.'clinics.js', array(), '1.0.1', true);
 }, 99);
 
@@ -94,3 +94,11 @@ function hmt_zng_private_clinics_clean_head($html) {
     $head.='<link rel="canonical" href="'.esc_url($url).'">'."\n";
     return $head.$rest;
 }
+
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'private_clinics', 'hmt_zng_private_clinics_target', __DIR__ . '/first-render.json', 'hmt-zng-private-clinics'
+        );
+    }
+});

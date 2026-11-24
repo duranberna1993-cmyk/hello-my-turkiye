@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Eczaneler — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=pharmacies sayfasında premium tasarım, eczane rehberi ve konuya özel SEO çalıştırır. Ortak şablonu ve kayıtları değiştirmez.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-pharmacies-zonguldak
@@ -15,7 +15,7 @@ function hmt_pharmacies_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_pharmacies_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.6');
+  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.7');
   wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.6',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_pharmacies_zonguldak_target()?'Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi | HMT':$title;},99);
@@ -65,3 +65,10 @@ function hmt_pharmacies_zonguldak_clean_head($html){
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
  return $head.$tail;
 }
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'pharmacies', 'hmt_pharmacies_zonguldak_target', __DIR__ . '/first-render.json', 'hmt-pharmacies-zonguldak'
+        );
+    }
+});
