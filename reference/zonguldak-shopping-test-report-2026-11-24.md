@@ -66,3 +66,14 @@
 - İletişim #1202, ücretsiz ilan ekle #1917 ve giriş #1934 sayfaları yayın durumunda doğrulandı. Bu **butonların tarayıcıda gerçekten çalıştığı anlamına gelmez**.
 - **Önemli bulgu:** WordPress REST sayfa HTML'sindeki Core shortcode sunucu tarafı ilk hero hâlâ `about.webp` ve eski `ŞEHİR REHBERİ` metniyle geliyor; shopping başlığı ve fotoğrafı JS/CSS ile sonradan değişiyor. Bu nedenle önbellek, script hatası veya yükleme problemi söz konusu olursa kullanıcının eski hero görmesi mümkündür. Gerçek tarayıcıda görsel doğrulanamadı.
 - Tarayıcı konektörü orijinal bağlam hatası verdi; Firecrawl kullanılabilir kredi durumu -20, halka açık web fetch ve container DNS de başarısız. Bu yüzden gerçek ekran görüntüsü/mobil/tıklama kabulü **BEKLEMEDE**. Başarı olarak raporlanmamalı.
+
+## 24 Kasım 2026 22:57 — kalıcı ilk giriş düzenleme denemesi (WordPress test)
+
+- Kullanıcı mevcut sayfada eski şehrin hero bölümünün kaldığını bildirdi. WordPress REST çıktısında eski `about.webp` / `ŞEHİR REHBERİ` gerçekten Core kısa kodunda kalıyordu; shopping değişikliği önceki üçüncü HTML bloktaki sayfa sonu JavaScript'e bağımlıydı.
+- Değişiklikten hemen önce tam sayfa yedeği: `reference/zonguldak-shopping-wordpress-backup-2026-11-24-2247.txt`.
+- Çözüm: shopping'e özel ilk ekran HTML+CSS+erken JavaScript bloğu en başa eklendi; kaynak `reference/zonguldak-shopping-first-paint-v2-2026-11-24.html`. Doğrudan görünecek kapakta kullanıcı tarafından seçilmiş medya #9821 resim, istenen başlık, açıklama ve iki giriş CTA'sı var. Yalnız `/hmt-test/sehirler/zonguldak/?hmt_konu=shopping` için `html.hmt-shopping-active` sınıfı eklenir; eski Core hero gizlenir, diğer sayfalarda yeni blok görünmez.
+- Shopping görünümündeki eski kaynak listeleri, ilave ayrıntı bloğu, kırmızı işletme kartları ve yerel esnaf promosyonu için sınırlı CSS düzeltmeleri eklendi.
+- WP #6984 kayıt sonrası doğrulama: 4 blok sırası `core/html`, `core/shortcode`, `core/html`, `core/html`; orijinal shortcode hash'i **e8336ac3c6114d3d5390fbb6279fb536e03173cd** değişmedi. Düzenleme zamanı `2026-11-24T22:57:10`.
+- İlk görünümde WordPress'e kayıtlı sabit HTML mevcut (eski şehir hero yalnız shopping URL'de erken CSS/JS ile gizlenir). Diğer konular, il ana sayfası, Tatil Planlayıcı ve canlı dağıtım değiştirilmedi.
+- Gerçek tarayıcı görüntüsü/JS çalışma/görsel kabul testini bu oturumda yapamadık: bağlı Browser yalnız kaynak tarayıcı bağlamını açabiliyor, o bağlam erişilebilir değil; harici kontrol kotası da yok. WordPress kaynak ve REST doğrulaması **başarılı**, gerçek tarayıcı kabulü **bekliyor**.
+- **Geri alma:** WordPress Zonguldak #6984'te yalnızca en üst `core/html` (indeks 0, `hmt-shopping-first-paint-v2`) bloğunu kaldırmak, önceki duruma döndürür. Canlıya dağıtım yok.
