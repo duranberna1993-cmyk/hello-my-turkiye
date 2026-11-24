@@ -224,7 +224,7 @@ function render(){
   var root=document.querySelector(".hmtip");
   if(!root)return;
   guide=document.createElement("section");guide.id="hmtip-topic-guide";
-  var where=root.querySelector("#hmtip-services,#hmtip-topics");
+  var where=root.querySelector("#hmtip-profile,#hmtip-services,#hmtip-topics");
   if(where)root.insertBefore(guide,where);else root.appendChild(guide);
  }
  if(guide.querySelector("#hmt-shop-premium")){seo();return;}
