@@ -18,6 +18,10 @@ final class HMT_Registry_Design {
             if (is_preview() || !is_page(self::BARTIN_HOME_PAGES) || !empty($_GET)) {
                 return;
             }
+            if (shortcode_exists('hmt_sehir_sayfasi')
+                && trim((string) get_post_field('post_content', get_queried_object_id(), 'raw')) === '[hmt_sehir_sayfasi]') {
+                add_filter('astra_the_title_enabled', '__return_false', 1000);
+            }
             add_filter('body_class', static function (array $classes): array {
                 $classes[] = 'hmt-registry-typography';
                 return $classes;
