@@ -61,7 +61,7 @@
     if (!root||!hero||!district||!more||root.dataset.hmtPharmacyReady==='1') return;
     root.dataset.hmtPharmacyReady='1'; document.body.classList.add('hmt-pharm-premium');
     hero.classList.add('hmt-ph-hero');
-    const photo=hero.querySelector('img');if(photo){photo.src='https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-eczaneler-kapak-gercek-13119975.jpg';photo.alt='Gerçek bir eczane iç mekânı ve eczane görevlisini gösteren temsili fotoğraf; Zonguldak içinden bir işletme değildir';}
+    const photo=hero.querySelector('img');if(photo){photo.src='https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-eczaneler-kapak-pexels-shvets-9742765.jpg';photo.alt='Mor zeminde renkli tablet, kapsül ve blister ambalajları gösteren temsili eczane görseli';}
     const txt=hero.querySelector('.hmtmotion__covertext');if(txt)txt.innerHTML=`<span class="hmtip__eyebrow">✚ ZONGULDAK · ECZANELER VE İLAÇ HİZMETLERİ</span><h2>Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi</h2><p>İlçenizdeki eczane bilgilerine ulaşın, reçete işlemlerinde nelere dikkat edeceğinizi öğrenin ve mesai dışındaki ilaç ihtiyaçlarınız için güncel nöbetçi eczane listesine güvenilir yoldan geçin.</p><div class="hmt-ph-hero-stats"><strong>3 eczane kaydı</strong><span>·</span><strong>8 ilçe</strong></div><nav class="hmt-ph-hero-actions" aria-label="Eczane rehberi hızlı işlemler">${button('#hmtfood-list','Eczaneleri Keşfet')}${button(official.duty,'Nöbetçi Eczaneler',true)}${button(official.signup,'İşletmeni Ücretsiz Ekle',true)}</nav>`;
     const oldIntro=root.querySelector('.hmtfood__intro');if(oldIntro)oldIntro.remove();
     const oldGuide=root.querySelector('.hmtfood__directory-intro');if(oldGuide)oldGuide.remove();
