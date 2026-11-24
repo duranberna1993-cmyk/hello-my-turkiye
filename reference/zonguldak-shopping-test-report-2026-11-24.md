@@ -44,3 +44,15 @@
 6. SEO'nun sunucu tarafındaki topic canonical/hreflang, Rank Math focus ve arama sonuçlarını ayrı pilotta ele al.
 
 **ÖNEMLİ:** Canlı dağıtım yapılmadı. Tasarımın tarayıcı kabulü henüz başarılı olarak işaretlenmemeli.
+
+## 24 Kasım 2026 16:02 — kullanıcı geri bildirimi doğrultusunda onarım
+
+- Yalnızca Zonguldak TR `?hmt_konu=shopping` görünümü için giriş üst yazısı `HELLO MY TÜRKİYE · ZONGULDAK`, başlık `Zonguldak Alışveriş Rehberi`, açıklama `Çarşıların renkleri, ustaların emeği, Karadeniz’in yöresel ürünleri` olarak değiştirildi.
+- Girişte iki CTA eklendi: `İşletmeleri keşfet` → `#hmtfood-list`; `İşletmeni tanıt` → `/hmt-test/iletisim/`. Hedef tespit edilemezse anchor `#hmtip-services` başlangıcında oluşturulur.
+- Tienne ve alt çizgisiz linkler için ilave sıkı CSS; `Zonguldak’ın Alışveriş İşletmeleri` listesindeki kartların kırmızı arka planını krem renge döndüren sınırlı stil; `YEREL ESNAFA DESTEK` promosyonu bordo-krem olarak stillendi.
+- Eski `Bu konuyla ilgili ayrıntılı rehber` ve shopping kaynak ayrıntılarının ziyaretçi görünümünde gizlenmesine özel kod eklendi; asıl Core içerik silinmedi.
+- Genel butik fotoğrafı Zonguldak kent sokaklarının gerçek fotoğrafı (#9657), Türkiye pazar fotoğrafı Zonguldak'taki yöresel ürün işletmesi fotoğrafı (#9274) ile değiştirildi.
+- WordPress kayıt sonrası okuma: #6984 üç blok; orijinal shortcode hash'i değişmedi. WordPress değişiklik zamanı 2026-11-24 16:02:52. Eklenen JS kodları sözdizimi testini geçti.
+- Hedef sayfalar WordPress'te yayımlanmış: `/iletisim/` #1202 form içeriyor; `/listeleme-ekle/` #1917 form içeriyor; `/sign-in-2/` #1934 giriş kısa kodu içeriyor. **Gerçek tarayıcı tıklaması doğrulanmadı.**
+- **Önemli engel:** Kullanıcının son iletisindeki yeni resim, bu oturumda dosya kataloğuna yüklenmiş/sunulmuş görünmedi. Mevcut shopping hero arşiv fotoğrafı değiştirilmedi; yeni fotoğraf uygulandı iddiasında bulunulmaz. Kullanıcının önceki iletisindeki genel Zonguldak pano resmi ayrı olarak medya #9812'de mevcuttur, fakat bu son resimle aynı olduğu doğrulanmadı.
+- Browser connector `originating browser context` hatası verdiği için gerçek görsel kabul, dinamik JavaScript davranışı ve mobil tarayıcı testi açık. **Test yapılmadan tamamlandı denmez.**
