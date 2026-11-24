@@ -1,4 +1,4 @@
-# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.2
+# HMT Zonguldak Medikal — İzole Tasarım Katmanı 1.2.5
 
 ## Kapsam
 Yalnızca `https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical` görünümü. WordPress ortak Zonguldak sayfası #6984 ve onaylı `[hmt_integrated_province province="zonguldak" lang="tr" layout="motion"]` kısa kodu korunur. `holiday_planner`, `places` ve diğer konu verileri değişmez.
@@ -23,7 +23,7 @@ Yalnızca `https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medi
 - Konuya özel içerik istemci tarafında hazırlanır. Google'ın JS render süreci ayrıca doğrulanmalıdır
 
 ## Test özeti — 24 Kasım 2026
-- PHP lint ve JavaScript syntax başarılı; WordPress 1.2.2 eklentisi yüklenmiş / aktif
+- PHP lint ve JavaScript syntax başarılı; WordPress 1.2.5 eklentisi yüklenmiş / aktif
 - Gerçek tarayıcı: 6 içerik kartı, 4 kontrol, 4 resmî portal, 8 ilçe, 6 mevcut firma, üst-alt 3'er banner kartı, 21 konu, 0 yatay taşma
 - 390px mobil görünüm: tek sütun kart düzeni, 0 yatay taşma
 - Birden çok SEO eklentisi kaynaklı meta açıklaması / OG title tekrarı temizlendi, canonical medikal görünümüne özgü
@@ -40,3 +40,10 @@ WordPress Eklentiler panelinde `hmt-medical-zonguldak` eklentisini devre dışı
 - `assets/motifs/*.svg`
 
 Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki dosya değişikliği WordPress'e otomatik dağıtım değildir.
+
+## Görsel ve marka rengi düzeltmesi — 1.2.5
+- Medikal kapak görseli değişmedi: mevcut medikal ürün showroom fotoğrafı korunur. Görselin daha önce `brightness(.62)` ile karartılması ve çok yoğun overlay'i kaldırıldı; sağda cihazlar net görünür, solda okunabilir bordo geçiş kalır.
+- Footer işletme giriş/ekleme düğmelerindeki gerçek WordPress arayüz rengi tarayıcıda `#a3263a` olarak ölçüldü. İki banner zemini, banner işletme tanıtım etiketleri, Directorist ücretli üyelik etiketleri, işletme kayıt şeridi ve acil numara şeridi bu renkle eşlendi.
+- Metinler beyaz, işletme kartları açık krem tutuldu; aynı renge tamamen boyamak okunurluğu bozacağı için kart gövdeleri korunmuştur.
+- 1440 px masaüstü ve 390 px mobil ekranda gerçek Playwright ekran görüntüsü alındı. Resim yükleniyor, renkler doğru, yatay taşma sıfır. Mevcut 6 Directory kartı, 3+3 banner kartı, 21 konu korunur.
+- Değişiklik yalnızca Zonguldak `?hmt_konu=medical` için geçerlidir; site geneline veya diğer konu şablonlarına müdahale edilmez.
