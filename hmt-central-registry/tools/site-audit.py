@@ -10,7 +10,7 @@ import re
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urldefrag, urljoin, urlsplit
+from urllib.parse import urlencode, urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
@@ -175,10 +175,41 @@ def read(opener, url, parse_html):
         return {'url': url, 'error': str(error)}
 
 
+def inventory(opener, base, offset, limit, delay):
+    result = {'base': base, 'offset': offset, 'pages': [], 'batches': []}
+    for number in range(offset + 1, offset + limit + 1):
+        query = urlencode({'per_page': 100, 'page': number, 'orderby': 'id', 'order': 'asc',
+                           '_fields': 'id,slug,link,parent,template'})
+        endpoint = urljoin(base, 'wp-json/wp/v2/pages?' + query)
+        req = Request(endpoint, headers={'User-Agent': 'HMT-ReadOnly-Audit/1.0', 'Accept': 'application/json'})
+        try:
+            with opener.open(req, timeout=18) as response:
+                rows = json.load(response)
+                result['wp_total'] = int(response.headers['X-WP-Total'])
+                result['wp_batches'] = int(response.headers['X-WP-TotalPages'])
+                if not isinstance(rows, list):
+                    raise ValueError('WordPress did not return a page list')
+                result['pages'].extend(rows)
+                result['batches'].append({'batch': number, 'http': response.status, 'rows': len(rows)})
+        except HTTPError as error:
+            with error:
+                result['batches'].append({'batch': number, 'http': error.code})
+            break
+        except (URLError, TimeoutError, OSError, TypeError, ValueError) as error:
+            result['batches'].append({'batch': number, 'error': str(error)})
+            break
+        if number >= result['wp_batches']:
+            break
+        time.sleep(delay)
+    return result
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--base', required=True, choices=['https://hellomyturkiye.com/', 'https://hellomyturkiye.com/hmt-test/'])
-    cli.add_argument('--seeds', required=True, type=argparse.FileType())
+    source = cli.add_mutually_exclusive_group(required=True)
+    source.add_argument('--seeds', type=argparse.FileType())
+    source.add_argument('--wp-inventory', action='store_true', help='List published pages via WordPress REST')
     cli.add_argument('--output', required=True, type=argparse.FileType('w', encoding='utf-8'))
     cli.add_argument('--offset', type=int, default=0)
     cli.add_argument('--limit', type=int, choices=range(1, 101), metavar='1-100', default=40)
@@ -189,12 +220,19 @@ def main():
     args = cli.parse_args()
     if args.offset < 0 or not 0.5 <= args.delay <= 60:
         cli.error('offset must be non-negative and delay must be within 0.5–60 seconds')
+    opener = build_opener(RequestScope(args.base))
+    started = datetime.now(timezone.utc).isoformat()
+    if args.wp_inventory:
+        if args.dashboard_output or args.link_limit:
+            cli.error('dashboard output and link checks require a URL seed list')
+        result = inventory(opener, args.base, args.offset, args.limit, args.delay)
+        json.dump({'schema': 1, 'started_utc': started, **result}, args.output, ensure_ascii=False, indent=2)
+        args.output.write('\n')
+        return
     seeds = list(dict.fromkeys(urljoin(args.base, line.strip()) for line in args.seeds if line.strip() and not line.startswith('#')))
     batch = seeds[args.offset:args.offset + args.limit]
     if not batch or any(not in_scope(url, args.base) for url in batch):
         cli.error('batch must contain only URLs inside the selected environment')
-    opener = build_opener(RequestScope(args.base))
-    started = datetime.now(timezone.utc).isoformat()
     pages = []
     for url in batch:
         row = read(opener, url, True)

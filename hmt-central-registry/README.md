@@ -73,11 +73,16 @@ Rank Math 1.0.282, canonical adayını `get_permalink()` ve varsa sayfa meta de�
 ## Teknik denetim
 
 `tools/site-audit.py` yayımlanmış adreslerden oluşan bir listeyi salt okunur GET istekleriyle tarar.
-Önce WordPress REST `wp/v2/pages` sonucunu `id`, `link`, `parent` ve `template` alanlarıyla
-sayfalayın. Konu görünümlerinin adreslerini doğrulanmış bağlantılardan listeye ekleyin.
-Her satırda bir URL olacak şekilde hazırlanan dosya için örnek:
+Önce `--wp-inventory` ile WordPress REST `wp/v2/pages` envanterini alın. Bu kipte
+`--offset` ve `--limit`, her biri en fazla 100 kayıt döndüren REST gruplarını belirtir.
+Envanterden taranacak `link` alanlarını bir metin dosyasına alın ve doğrulanmış konu
+görünümlerini ekleyin. Her satırda bir URL olacak şekilde hazırlanan dosya için örnek:
 
 ```sh
+python3 hmt-central-registry/tools/site-audit.py \
+  --base https://hellomyturkiye.com/hmt-test/ --wp-inventory \
+  --limit 48 --output /tmp/hmt-inventory.json
+
 python3 hmt-central-registry/tools/site-audit.py \
   --base https://hellomyturkiye.com/hmt-test/ \
   --seeds /tmp/hmt-pages.txt --offset 0 --limit 40 --delay 1 \
