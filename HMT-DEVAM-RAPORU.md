@@ -172,3 +172,12 @@ Zonguldak'ın çalışma ortamında etkin konu katmanları arasında Gezilecek Y
 
 ### Özel Klinikler 1.0.1 düğme doğrulaması
 - WordPress **1.0.1 aktif**. Kullanıcının belirttiği hero bağlantıları bire bir korundu: `İşletmeleri Keşfet → #hmtfood-list`, `İşletmeni Tanıt → /hmt-test/iletisim/`. Sayfa altındaki `İşletmeni Ücretsiz Ekle` ve `İşletme Girişi` bağlantıları ayrıca kaldı. Gerçek tarayıcıda ilk banner 3, ikinci banner 0, ilgili rehber 7, işletme 3, ilçe keşif 0, gömülü rehber 0 ve 21 konu 21 olarak doğrulandı. PHP/JS ve README GitHub ile eşlendi.
+
+### Zonguldak Diş Sağlığı — izole tasarım 1.0.0 (24.11.2026)
+- `?hmt_konu=dentistry` için `hmt-dentistry-zonguldak` WordPress eklentisi **aktif**. Ortak Zonguldak sayfa #6984 kısa kodu, diğer konu görünümleri ve Directorist işletme kayıtlarına yazım yapılmadı.
+- Kullanıcı tarafından gönderilen `pexels-karola-g-6627716.jpg` (Smile + diş araçları) WordPress medya **#9741** olarak yüklendi ve hero/OG kapağa bağlandı. Onaylı bordo-krem renk, 11 motif, ayrı ilçe filtresiyle tek arama paneli.
+- **Tek üst banner** ve asıl 3 işletme kayıt kartı korunur; ikinci banner, gömülü ayrıntılı rehber ve `Zonguldak İlçelerini Keşfet` bu görünümden kaldırılır. Footer ve 21 konuya kod müdahalesi yok.
+- 8 diş hekimliği alanı, 4 hazırlık kontrolü, kamu ADSM ve doğrulanmış ilçe hastanesi diş birimleri, 3 hasta hakkı/güvenlik kartı, 4 resmî portal, 112/184, 8 SSS ve 7 ilgili sağlık rehberi (self-link yerine Özel Klinikler). Diğer ilçelerde kurum adı veya hizmeti uydurulmaz.
+- **SEO doğrulama:** WordPress 200; başlık `Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri`, meta açıklama, URL'ye özgü canonical, kullanıcı görselini işaret eden OG image. Test `noindex,nofollow` korundu; ortak focus keyword post meta değiştirilmedi.
+- **Test durumu:** Lokal PHP lint, JS syntax, CSS parser, ZIP integrity başarılı. WordPress ekran görüntüsü servisi 1440 ve 390 px için hazır döndü, ancak canlı tarayıcıda piksel/filtre tıklama testleri Firecrawl MCP günlük kredi engeli nedeniyle **yapılamadı**; doğrulanmış gibi raporlanmayacak. Canlı QA açık iş.
+- **GitHub:** `plugins/hmt-dentistry-zonguldak/README.md` kapsamı/geri alma/QA ayrıntılarını içerir. **Kaynak PHP/CSS/JS GitHub'a henüz kopyalanmadı**; tam kaynak ve yükleme yedeği bu ChatGPT oturumunda `hmt-dentistry-zonguldak-1.0.0.zip` olarak hazır. WordPress eklentisini kapatmak sadece bu görünüme geri alım sağlar.
