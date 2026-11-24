@@ -590,3 +590,8 @@ html body.hmt-dc-active.hmt-zng-medical-v2 .hmtip--topic .hmtcb-card .hmtcb-link
     background:linear-gradient(180deg,rgba(59,14,29,.33) 0%,rgba(85,23,39,.62) 35%,rgba(89,23,40,.88) 75%,rgba(73,17,32,.92) 100%)!important;
   }
 }
+
+/* Medikal 1.2.6 — ornaments for three additional health guides */
+body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(5):before{background-image:url('./motifs/help.svg')}
+body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(6):before{background-image:url('./motifs/file.svg')}
+body.hmt-zng-medical-v2 .hmt-medical-related__item:nth-child(7):before{background-image:url('./motifs/care.svg')}
