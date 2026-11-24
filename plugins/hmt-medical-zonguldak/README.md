@@ -57,7 +57,7 @@ Bu dizin `dev/hmt-central-registry` geliştirici dalında arşivdir. GitHub'daki
 
 
 ## Medikal 1.2.7 — Kaynak düzeltme, canlı kurulum BEKLEMEDE (24.11.2026)
-- Yalnızca medikal dizinindeki Hacettepe Medikal ve Kardeşler Tıbbi Malzeme için **Ücretli Tanıtım**, Ereğli Medikal için **Aylık Tanıtım** ikinci görsel etiketi; mevcut **HELLO MY ÖNERİYOR** etiketi korunur.
+- Yalnızca medikal dizinindeki Hacettepe Medikal ve Kardeşler Tıbbi Malzeme için **Ücretli Tanıtım**, Ereğli Medikal için **Aylık Tanıtım** ikinci görsel etiketi; yalnızca bu üç işletmede mevcut **HELLO MY ÖNERİYOR** etiketi ilgili tanıtım türüyle değiştirilir. Diğer işletmelerin etiketleri olduğu gibi kalır.
 - Bu görünür etiketler muhasebe, üyelik veya ödeme doğrulaması değildir. Gerçek ücretli statüsü ayrıca onaylanmalıdır.
 - Yedi sağlık rehberi kartının yalnızca başlık zemini orta mor `#75518A` olur; krem gövde, linkler, 2 banner, 21 konu, filtreler ve diğer sayfalar değişmez.
 - GitHub geliştirici kaynağıdır; WordPress'e otomatik dağıtılmaz. Canlı WordPress yükleme, görsel/işlevsel masaüstü-mobil kabul testi yapılmadıkça *uygulandı* denmez.
