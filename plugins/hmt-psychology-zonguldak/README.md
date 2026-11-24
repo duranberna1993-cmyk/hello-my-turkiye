@@ -36,3 +36,6 @@ Geri almak için sadece `hmt-psychology-zonguldak` eklentisini devre dışı bı
 ## Kaynak
 
 `hmt-psychology-zonguldak.php`, `assets/psychology.js`, `assets/psychology.css`, `assets/motifs/*.svg`. Geliştirme dalındaki kaynaklar **WordPress'e otomatik dağıtım değildir**; yüklü test sürümü bağımsızdır.
+
+## 1.0.1 — Tek etiket düzeltmesi
+Yalnızca `zng-056.webp` görseline sahip psikoloji işletme kartının `AYLIK ÜYELİK AVANTAJLARI` etiketi `HELLO MY ÖNERİYOR` olarak değiştirilir. Diğer kartlar, bannerlar ve üyelik verileri korunur.
