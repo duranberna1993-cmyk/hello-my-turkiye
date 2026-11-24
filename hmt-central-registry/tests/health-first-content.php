@@ -24,7 +24,7 @@ $before = '<section class="hmtip hmtip--motion hmtip--topic"><header class="hmti
     . '<section id="hmtip-district-guide"><h2 id="hmt-district-title">Original districts</h2><p>Original text</p>'
     . $districts . '</section><section id="hmtmotion-more-guides"><a href="/topic">Navigation</a></section>'
     . '<footer>Footer</footer></section>';
-foreach (array('pharmacies', 'private_clinics', 'psychology') as $topic) {
+foreach (array('pharmacies', 'private_clinics', 'psychology', 'dentistry', 'opticians', 'hearing_aids') as $topic) {
     $dir = $repo . '/plugins/hmt-' . str_replace('_', '-', $topic) . '-zonguldak';
     $layout = json_decode(file_get_contents($dir . '/first-render.json'), true, 512, JSON_THROW_ON_ERROR);
     $after = HMT_Registry_Health_First_Content::render($before, $topic, $layout);
@@ -46,3 +46,17 @@ foreach (array('pharmacies', 'private_clinics', 'psychology') as $topic) {
     }
     echo 'PASS ', $topic, PHP_EOL;
 }
+
+$overview = json_decode(str_replace('{{site}}', 'https://fixture.test/', file_get_contents(
+    $repo . '/plugins/hmt-health-zonguldak/health-sections.json'
+)), true, 512, JSON_THROW_ON_ERROR);
+$health = HMT_Registry_Health_First_Content::render($before, 'health', $overview);
+$assert(strpos($health, 'data-hmt-guide-first="health"') !== false, 'overview fragment marker');
+$assert(substr_count($health, 'hmt-health-district__emblem') === 8, 'overview districts kept');
+$assert(substr_count($health, 'hmt-health-faq-card') === 10, 'overview FAQ');
+$assert(strpos($health, 'hmt-health-related') < strpos($health, 'hmtmotion-more-guides')
+    && strpos($health, 'hmtmotion-more-guides') < strpos($health, 'hmt-health-feature--bottom'), 'overview section order');
+$assert(strpos($health, 'loading="eager"') !== false && strpos($health, '<footer>Footer</footer>') !== false, 'overview hero and footer');
+$wrong = str_replace('Kozlu', 'Unknown', $before);
+$assert(HMT_Registry_Health_First_Content::render($wrong, 'health', $overview) === $wrong, 'overview legacy fallback');
+echo 'PASS health', PHP_EOL;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak İşitme Cihazları — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=hearing_aids görünümüne özel işitme cihazları içeriği ve SEO; ortak şablonu değiştirmez.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-hearing-aids-zonguldak
@@ -14,7 +14,7 @@ function hmt_hearing_aids_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
     if (!hmt_hearing_aids_zonguldak_target()) return;
     $asset=plugin_dir_url(__FILE__).'assets/';
-    wp_enqueue_style('hmt-hearing-aids-zonguldak', $asset.'hearing.css', array(), '1.0.0');
+    wp_enqueue_style('hmt-hearing-aids-zonguldak', $asset.'hearing.css', array(), '1.0.1');
     wp_enqueue_script('hmt-hearing-aids-zonguldak', $asset.'hearing.js', array(), '1.0.0', true);
 },99);
 add_filter('rank_math/frontend/title', function($v){return hmt_hearing_aids_zonguldak_target()?'Zonguldak İşitme Cihazı Merkezleri | SGK ve Uygulama Rehberi':$v;},99);
@@ -79,3 +79,11 @@ function hmt_hearing_aids_zonguldak_clean_head($html){
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
  return $head.$tail;
 }
+
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'hearing_aids', 'hmt_hearing_aids_zonguldak_target', __DIR__ . '/first-render.json', 'hmt-hearing-aids-zonguldak'
+        );
+    }
+});

@@ -38,5 +38,11 @@
       "summary": "<span class=\"hmt-health-district-preview\">Üniversite hastanesine ve çevre sağlık kuruluşlarına ulaşım.</span>",
       "body": "<span class=\"hmt-health-district__badge\">ÜNİVERSİTE HASTANESİ</span><p>Kozlu, Zonguldak Bülent Ecevit Üniversitesi Hastanesine ulaşım açısından önemli bir ilçedir. Üniversite hastanesine başvuru ve gerekli belgeler için kurumun resmî sayfasını, diğer sağlık ihtiyaçları için aile sağlığı ve ilgili hastane seçeneklerini kontrol edin.</p><div class=\"hmt-health-district__links\"><a class=\"hmt-health-btn \" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=Kozlu%20Merkez%2C%20Zonguldak%2C%20T%C3%BCrkiye\" target=\"_blank\" rel=\"noopener noreferrer\">İlçe Merkezine Yol Tarifi<span aria-hidden=\"true\"> ↗</span></a><a class=\"hmt-health-btn hmt-health-btn--secondary\" href=\"https://zonguldakism.saglik.gov.tr/TR-42469/aile-sagligi-merkezleri.html\" target=\"_blank\" rel=\"noopener noreferrer\">Aile Sağlığı Merkezleri<span aria-hidden=\"true\"> ↗</span></a><a class=\"hmt-health-btn hmt-health-btn--secondary\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">MHRS Randevu<span aria-hidden=\"true\"> ↗</span></a></div>"
     }
+  },
+  "photo": {
+    "class": "hmt-health-hero",
+    "src": "{{site}}wp-content/uploads/2026/11/hmt-zonguldak-medikal-hero.jpg",
+    "alt": "Hastane ortamında kullanılan tıbbi cihazlar ve sağlık ekipmanları",
+    "eager": true
   }
 }

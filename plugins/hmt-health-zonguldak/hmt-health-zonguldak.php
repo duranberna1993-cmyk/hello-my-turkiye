@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Sağlık — İzole Premium Rehber
  * Description: Zonguldak hmt_konu=health görünümü için özel sağlık rehberi; ortak kısa kodu ve diğer konuları değiştirmez.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-health-zonguldak
@@ -13,10 +13,18 @@ function hmt_health_zonguldak_target() {
   if ( is_admin() || ! is_page( 6984 ) || ! isset( $_GET['hmt_konu'] ) || ! is_scalar( $_GET['hmt_konu'] ) ) { return false; }
   return sanitize_key( wp_unslash( $_GET['hmt_konu'] ) ) === 'health';
 }
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register('health', static function () {
+            return hmt_health_zonguldak_target()
+                && (!defined('HMT_HEALTH_LEGACY_RENDER') || HMT_HEALTH_LEGACY_RENDER !== true);
+        }, __DIR__ . '/health-sections.json', 'hmt-health-zonguldak');
+    }
+});
 add_action( 'wp_enqueue_scripts', function () {
   if ( ! hmt_health_zonguldak_target() ) { return; }
   $asset = plugin_dir_url( __FILE__ ) . 'assets/';
-  wp_enqueue_style( 'hmt-health-zonguldak', $asset . 'health.css', array(), '1.1.0' );
+  wp_enqueue_style( 'hmt-health-zonguldak', $asset . 'health.css', array(), '1.1.1' );
   wp_enqueue_script( 'hmt-health-zonguldak', $asset . 'health.js', array(), '1.0.2', true );
 }, 99 );
 add_filter( 'rank_math/frontend/title', function ( $value ) {
@@ -85,7 +93,8 @@ function hmt_health_zonguldak_head_cleanup($html) {
   $head.='<meta name="twitter:image" content="'.esc_url($photo).'">' . "\n";
   $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
   $html = $head.$rest;
-  if ( untrailingslashit( home_url('/') ) === 'https://hellomyturkiye.com/hmt-test'
+  if ( strpos($rest, 'data-hmt-guide-first="health"') === false
+    && untrailingslashit( home_url('/') ) === 'https://hellomyturkiye.com/hmt-test'
     && ! is_preview() && ! is_feed() && ! is_embed()
     && (!defined('HMT_HEALTH_LEGACY_RENDER') || HMT_HEALTH_LEGACY_RENDER !== true) ) {
     return HMT_Zonguldak_Health_First_Render::apply($html);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Optikler — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=opticians görünümüne özel optik rehberi, kullanıcının kapak fotoğrafı ve konuya özgü SEO; diğer şehir ve konulara dokunmaz.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-opticians-zonguldak
@@ -15,7 +15,7 @@ function hmt_opticians_zonguldak_target() {
 add_action('wp_enqueue_scripts',function(){
  if(!hmt_opticians_zonguldak_target())return;
  $asset=plugin_dir_url(__FILE__).'assets/';
- wp_enqueue_style('hmt-opticians-zonguldak',$asset.'opticians.css',array(),'1.0.2');
+ wp_enqueue_style('hmt-opticians-zonguldak',$asset.'opticians.css',array(),'1.0.3');
  wp_enqueue_script('hmt-opticians-zonguldak',$asset.'opticians.js',array(),'1.0.2',true);
 },99);
 add_filter('rank_math/frontend/title',function($v){return hmt_opticians_zonguldak_target()?'Zonguldak Optikler ve Gözlükçüler | Cam, Çerçeve ve SGK Rehberi':$v;},99);
@@ -74,3 +74,11 @@ function hmt_opticians_zonguldak_clean_head($html){
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
  return $head.$tail;
 }
+
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'opticians', 'hmt_opticians_zonguldak_target', __DIR__ . '/first-render.json', 'hmt-opticians-zonguldak'
+        );
+    }
+});

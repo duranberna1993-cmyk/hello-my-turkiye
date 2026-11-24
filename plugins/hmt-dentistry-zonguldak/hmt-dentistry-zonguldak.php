@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Diş Sağlığı — İzole Premium Rehber
  * Description: Yalnız Zonguldak ?hmt_konu=dentistry görünümünde kullanıcı kapak fotoğrafı, diş sağlığı rehberi ve izole SEO; diğer konulara dokunmaz.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-dentistry-zonguldak
@@ -15,7 +15,7 @@ function hmt_dentistry_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_dentistry_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-dentistry-zonguldak',$asset.'dentistry.css',array(),'1.0.0');
+  wp_enqueue_style('hmt-dentistry-zonguldak',$asset.'dentistry.css',array(),'1.0.1');
   wp_enqueue_script('hmt-dentistry-zonguldak',$asset.'dentistry.js',array(),'1.0.0',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_dentistry_zonguldak_target()?'Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri':$title;},99);
@@ -65,3 +65,11 @@ function hmt_dentistry_zonguldak_clean_head($html){
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
  return $head.$tail;
 }
+
+add_action('plugins_loaded', static function () {
+    if (class_exists('HMT_Registry_Health_First_Content')) {
+        HMT_Registry_Health_First_Content::register(
+            'dentistry', 'hmt_dentistry_zonguldak_target', __DIR__ . '/first-render.json', 'hmt-dentistry-zonguldak'
+        );
+    }
+});
