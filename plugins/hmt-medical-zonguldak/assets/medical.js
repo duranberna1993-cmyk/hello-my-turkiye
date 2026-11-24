@@ -169,7 +169,7 @@
       const heading = card.querySelector('h3, h4, .hmtfood__card-title, .hmtfood__name');
       const label = card.querySelector('.hmtfood__listing-label');
       if (!heading || !label) { return; }
-      const businessName = heading.textContent.replace(/\\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+      const businessName = heading.textContent.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
       const display = medicalDisplayLabels.find(function (entry) {
         return businessName.includes(entry.name);
       });
