@@ -93,6 +93,7 @@ final class HMT_Registry_Admin {
                     <?php endforeach; ?>
                 </details>
             <?php endforeach; ?>
+            <?php HMT_Registry_Audit::render(); ?>
         </div>
         <?php
     }

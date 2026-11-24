@@ -70,3 +70,26 @@ Rank Math 1.0.282, canonical adayını `get_permalink()` ve varsa sayfa meta de�
 - WordPress bağlantısı etkin sürümü 0.3.12 olarak gösteriyor. Tam PHP/veri arşivi bulunamadı. Genel sayfadan alınan 0.3.12 `pilot.css` dosyasının ilk 54.603 baytı 0.3.11 arşiviyle aynı. Kalan 1.789 bayt Ulaşım paragrafları ve ilgili bağlantı kartlarının görünümünü ekliyor. `shared-layout.css` ve `pilot.js` dosyalarının SHA-256 değerleri aynı. Bu yama 0.3.12 kaynağına uygulanmış sayılmaz.
 - **Araçlar → HMT Merkezî Kayıt** ekranı il, konu, dil, içerik, medya, desen, animasyon ve tasarım bilgilerini görüntüler. Yayın işlemi sunmaz. Üst ve alt vitrinleri atayan Merkezi Banner ile işletme verisini sağlayan Directorist ayrı kalır.
 - 24 Kasım 2026 salt okunur SEO kontrolü. Zonguldak’ta 42 URL 200 döndürdü. Canonical 7 TR konuda konu adresini gösterdi. Kalan 14 TR ve 21 EN canonical şehir kökünü gösterdi. Her iki dilde de hreflang şehir kökünü gösterdi. Bartın’da 21 pilot konusu pilot canonical’ı ve noindex döndürdü. İl köklerindeki 42 TR/EN sorgusu şehir canonical’ı ve noindex döndürdü. Canlı başlık, yönlendirme ve indeksleme ayarlarına yazılmadı.
+## Teknik denetim
+
+`tools/site-audit.py` yayımlanmış adreslerden oluşan bir listeyi salt okunur GET istekleriyle tarar.
+Önce WordPress REST `wp/v2/pages` sonucunu `id`, `link`, `parent` ve `template` alanlarıyla
+sayfalayın. Konu görünümlerinin adreslerini doğrulanmış bağlantılardan listeye ekleyin.
+Her satırda bir URL olacak şekilde hazırlanan dosya için örnek:
+
+```sh
+python3 hmt-central-registry/tools/site-audit.py \
+  --base https://hellomyturkiye.com/hmt-test/ \
+  --seeds /tmp/hmt-pages.txt --offset 0 --limit 40 --delay 1 \
+  --output /tmp/hmt-audit-raw.json --dashboard-output /tmp/hmt-audit-admin.json
+```
+
+Tarayıcı HTTP 429 veya 503 aldığında toplu taramayı durdurur. Son denenen adresi kontrol
+ettikten sonra yeni bir `--offset` ile devam edilebilir. Aynı ortamdaki sınırlı sayıdaki
+bağlantıyı HTTP düzeyinde kontrol etmek için `--link-limit` kullanılır. Ham çıktı başlıkları,
+meta etiketlerini, varlık adreslerini, resim niteliklerini ve gözlemleri içerir.
+PHP render kaynağı, DOM etkileşimleri ve sahadan Core Web Vitals ölçümleri için ayrı kanıt gerekir.
+
+WordPress yöneticisi, kompakt çıktıyı **Araçlar → HMT Merkezî Kayıt → Teknik denetim** altında
+içe aktarabilir. Panel aynı ortamdan en fazla 100 adresin son içe aktarılan grubunu gösterir.
+Ham veri ve eski taramalar çalışma alanında tutulur.
