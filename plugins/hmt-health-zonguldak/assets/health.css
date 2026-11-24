@@ -1,0 +1,241 @@
+/* HMT Zonguldak Health 1.0.0 — ONLY ?hmt_konu=health on page #6984 */
+body.hmt-health-premium{--hh-red:#a3263a;--hh-red2:#bb334c;--hh-burgundy:#742c43;--hh-ink:#422c34;--hh-text:#5b4550;--hh-cream:#fffaf5;--hh-cream2:#f8eeeb;--hh-stroke:#e8cbd2;--hh-shadow:0 16px 34px rgba(87,26,44,.09);--hh-serif:'Tienne',Georgia,serif;color:var(--hh-ink)}
+body.hmt-health-premium #hmtip-topic-guide{padding:0!important;margin:0!important;background:transparent!important;max-width:none!important}
+body.hmt-health-premium .hmt-health-section{position:relative;box-sizing:border-box;width:min(100% - 44px,1260px);margin:54px auto 0;padding:0;isolation:isolate}
+body.hmt-health-premium .hmt-health-section *,body.hmt-health-premium .hmt-health-feature *,body.hmt-health-premium .hmt-health-hero *,body.hmt-health-premium .hmt-health-districts *{box-sizing:border-box}
+body.hmt-health-premium .hmt-health-section h2,body.hmt-health-premium .hmt-health-feature h2,body.hmt-health-premium .hmt-health-section h3,body.hmt-health-premium .hmt-health-feature h3,body.hmt-health-premium .hmt-health-districts h2,body.hmt-health-premium .hmt-health-districts h3{font-family:var(--hh-serif);line-height:1.24;letter-spacing:-.02em}
+body.hmt-health-premium :is(.hmt-health-section,.hmt-health-feature,.hmt-health-districts) p{line-height:1.77}
+body.hmt-health-premium .hmt-health-art{display:inline-flex;flex:0 0 auto;width:68px;height:68px;border-radius:18px;background:rgba(163,38,58,.08) url('motifs/medical-cross.svg') center / 62% no-repeat;border:1px solid rgba(163,38,58,.13);box-shadow:0 7px 16px rgba(98,36,55,.06)}
+body.hmt-health-premium .hmt-health-art--hospital{background-image:url('motifs/hospital.svg')}
+body.hmt-health-premium .hmt-health-art--family{background-image:url('motifs/family.svg')}
+body.hmt-health-premium .hmt-health-art--heart{background-image:url('motifs/heart.svg')}
+body.hmt-health-premium .hmt-health-art--pulse{background-image:url('motifs/pulse.svg')}
+body.hmt-health-premium .hmt-health-art--file{background-image:url('motifs/file.svg')}
+body.hmt-health-premium .hmt-health-art--shield{background-image:url('motifs/shield.svg')}
+body.hmt-health-premium .hmt-health-art--homecare{background-image:url('motifs/homecare.svg')}
+body.hmt-health-premium .hmt-health-art--monitor{background-image:url('motifs/monitor.svg')}
+body.hmt-health-premium .hmt-health-art--pill{background-image:url('motifs/pill.svg')}
+body.hmt-health-premium .hmt-health-art--care{background-image:url('motifs/care.svg')}
+body.hmt-health-premium .hmt-health-art--hearing{background-image:url('motifs/hearing.svg')}
+/* Restored bright REAL photographic hero, no unrelated port panorama */
+body.hmt-health-premium .hmt-health-hero{position:relative;min-height:590px;height:auto!important;border-radius:0 0 28px 28px!important;overflow:hidden;background:var(--hh-red)!important;display:flex!important;align-items:center;isolation:isolate;border:0!important}
+body.hmt-health-premium .hmt-health-hero>img{position:absolute!important;display:block!important;right:0!important;left:auto!important;top:0!important;width:56%!important;height:100%!important;object-fit:cover!important;object-position:48% 31%!important;filter:brightness(1.08) saturate(1.08) contrast(1.08)!important;opacity:1!important;z-index:0!important}
+body.hmt-health-premium .hmt-health-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8d2035 1%,rgba(163,38,58,.98) 42%,rgba(163,38,58,.63) 62%,rgba(163,38,58,.04) 90%)!important;z-index:1;pointer-events:none}
+body.hmt-health-premium .hmt-health-hero::after{content:"";position:absolute;right:5%;top:9%;width:190px;height:190px;opacity:.4;background:url('motifs/heart.svg') center/contain no-repeat;filter:brightness(0) invert(1);z-index:2;pointer-events:none}
+body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext{position:relative!important;inset:auto!important;transform:none!important;max-width:890px!important;width:70%!important;text-align:left!important;padding:68px max(46px,calc((100vw - 1300px)/2 + 40px)) 68px max(46px,calc((100vw - 1300px)/2 + 40px))!important;z-index:4!important;margin:0!important;background:none!important;min-height:0!important}
+body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext h2{font-family:var(--hh-serif)!important;color:white!important;font-size:clamp(2.25rem,4.2vw,4.35rem)!important;line-height:1.12!important;max-width:760px!important;margin:20px 0 18px!important;letter-spacing:-.037em!important;text-shadow:0 3px 14px rgba(40,10,28,.2)}
+body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext>p{color:#fff7f3!important;max-width:730px!important;font-family:var(--hh-serif);font-size:clamp(1rem,1.16vw,1.18rem)!important;line-height:1.86!important;margin:0 0 21px!important;text-shadow:0 2px 12px rgba(35,8,22,.18)}
+body.hmt-health-premium .hmt-health-hero__eyebrow{display:inline-flex;gap:10px;align-items:center;max-width:100%;padding:10px 16px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:#a3263a;color:white;font-size:12px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;box-shadow:0 7px 16px rgba(45,8,20,.18)}
+body.hmt-health-premium .hmt-health-hero__eyebrow:before{content:"";width:19px;height:19px;background:url('motifs/medical-cross.svg') center/contain no-repeat;filter:brightness(0) invert(1)}
+body.hmt-health-premium .hmt-health-hero__stats{display:inline-flex;align-items:center;gap:12px;font-family:var(--hh-serif);font-weight:700;color:#fff;line-height:1.6;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:9px 13px;background:rgba(86,17,37,.2)}
+body.hmt-health-premium .hmt-health-hero__stats b{color:#f6c8d0;font-size:14px}
+body.hmt-health-premium .hmt-health-hero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+body.hmt-health-premium .hmt-health-hero__actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;background:#a3263a!important;color:white!important;padding:10px 15px;border-radius:10px;text-decoration:none!important;border:1px solid rgba(255,255,255,.72);font-weight:800;font-family:var(--hh-serif);box-shadow:0 6px 14px rgba(37,3,14,.13);transition:transform .25s ease,background .25s ease}
+body.hmt-health-premium .hmt-health-hero__actions a:nth-child(2){background:#fffaf5!important;color:#66283d!important}
+body.hmt-health-premium .hmt-health-hero__actions a:hover{transform:translateY(-3px);background:#be354f!important;color:#fff!important}
+/* Editorial headings with meaningful separate med motifs */
+body.hmt-health-premium .hmt-health-heading{position:relative;overflow:hidden;border-radius:22px;padding:27px 30px 29px 34px;background:linear-gradient(135deg,#fffdfa,#f8ede9 83%);border:1px solid #e4c5cd;border-left:7px solid var(--hh-red);box-shadow:var(--hh-shadow);margin-bottom:22px;text-align:left}
+body.hmt-health-premium .hmt-health-heading::before{content:"";position:absolute;right:-25px;top:-30px;width:205px;height:205px;background:url('motifs/medical-cross.svg') center/contain no-repeat;opacity:.08;pointer-events:none;transform:rotate(-12deg)}
+body.hmt-health-premium .hmt-health-heading--hospital::before{background-image:url('motifs/hospital.svg')}
+body.hmt-health-premium .hmt-health-heading--heart::before{background-image:url('motifs/heart.svg')}
+body.hmt-health-premium .hmt-health-heading--family::before{background-image:url('motifs/family.svg')}
+body.hmt-health-premium .hmt-health-heading--pulse::before{background-image:url('motifs/pulse.svg')}
+body.hmt-health-premium .hmt-health-heading--homecare::before{background-image:url('motifs/homecare.svg')}
+body.hmt-health-premium .hmt-health-heading--file::before{background-image:url('motifs/file.svg')}
+body.hmt-health-premium .hmt-health-heading--monitor::before{background-image:url('motifs/monitor.svg')}
+body.hmt-health-premium .hmt-health-heading--shield::before{background-image:url('motifs/shield.svg')}
+body.hmt-health-premium .hmt-health-heading__tag{display:inline-flex;position:relative;z-index:1;padding:6px 12px;border-radius:7px;color:#fff;background:var(--hh-red);font-size:11px;letter-spacing:.105em;font-weight:800;line-height:1.2;margin-bottom:11px}
+body.hmt-health-premium .hmt-health-heading h2{position:relative;z-index:1;color:#692840!important;font-size:clamp(1.55rem,2.25vw,2.2rem)!important;max-width:880px;margin:0 0 10px!important}
+body.hmt-health-premium .hmt-health-heading p{position:relative;z-index:1;color:#634c55;font-size:15px!important;max-width:950px;margin:0!important}
+body.hmt-health-premium .hmt-health-heading__ornament{display:block;margin-top:15px;width:96px;height:4px;border-radius:8px;background:linear-gradient(90deg,#a3263a,#f0b7c1,transparent)}
+/* One link system, burgundy official buttons */
+body.hmt-health-premium .hmt-health-btn{display:inline-flex;gap:5px;align-items:center;justify-content:center;max-width:100%;min-height:42px;border-radius:9px;padding:9px 16px;color:white!important;background:var(--hh-red)!important;border:1px solid var(--hh-red);font:800 13px/1.35 var(--hh-serif);text-decoration:none!important;text-align:center;box-shadow:0 5px 11px rgba(83,27,44,.12);transition:transform .24s ease,background .24s ease,box-shadow .24s ease}
+body.hmt-health-premium .hmt-health-btn:hover{transform:translateY(-3px);background:#842438!important;box-shadow:0 12px 21px rgba(83,27,44,.18)}
+body.hmt-health-premium .hmt-health-btn--secondary,body.hmt-health-premium .hmt-health-btn--outline{color:var(--hh-red)!important;background:#fffaf7!important;border-color:#d5a2ad!important}
+body.hmt-health-premium .hmt-health-btn--secondary:hover,body.hmt-health-premium .hmt-health-btn--outline:hover{color:white!important}
+/* Four discovery cards with different formats, med-themed ornaments and hover effects */
+body.hmt-health-premium .hmt-health-routing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.hmt-health-premium .hmt-health-route{position:relative;overflow:hidden;min-height:300px;padding:23px 22px 21px;border:1px solid #e6bdc8;border-radius:19px;background:linear-gradient(148deg,#fffcf8,#f8e7e9);color:#562d3d!important;text-decoration:none!important;display:flex;flex-direction:column;box-shadow:var(--hh-shadow);transition:transform .34s cubic-bezier(.21,.75,.22,1),box-shadow .3s ease}
+body.hmt-health-premium .hmt-health-route:nth-child(2){background:linear-gradient(148deg,#fffaf5,#f3e6dd)}
+body.hmt-health-premium .hmt-health-route:nth-child(3){background:linear-gradient(148deg,#fffafa,#f7e5ed)}
+body.hmt-health-premium .hmt-health-route:nth-child(4){background:linear-gradient(148deg,#fffaf5,#f2e7ef)}
+body.hmt-health-premium .hmt-health-route:before{content:"";position:absolute;right:-32px;bottom:-28px;width:158px;height:158px;opacity:.07;background:url('motifs/medical-cross.svg') center/contain no-repeat}
+body.hmt-health-premium .hmt-health-route:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 22px 36px rgba(87,26,44,.17)}
+body.hmt-health-premium .hmt-health-route .hmt-health-art{margin-bottom:17px}
+body.hmt-health-premium .hmt-health-route>span:not(.hmt-health-art){font-size:10px;font-weight:800;letter-spacing:.105em;color:#a3263a}
+body.hmt-health-premium .hmt-health-route h3{font-size:21px!important;color:#5b2e3d;margin:7px 0 8px}
+body.hmt-health-premium .hmt-health-route p{color:#66505a;margin:0 0 15px;font-size:13px!important}
+body.hmt-health-premium .hmt-health-route strong{margin-top:auto;color:var(--hh-red);font-size:13px;font-family:var(--hh-serif)}
+/* Three different hospital info cards */
+body.hmt-health-premium .hmt-health-hospital-grid,body.hmt-health-premium .hmt-health-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.hmt-health-premium .hmt-health-hospital,body.hmt-health-premium .hmt-health-mini-grid>article{position:relative;overflow:hidden;border-radius:19px;padding:28px 25px 25px;border:1px solid #e7c9cd;background:#fffaf5;box-shadow:var(--hh-shadow);transition:transform .3s ease,border-color .3s ease}
+body.hmt-health-premium .hmt-health-hospital:hover,body.hmt-health-premium .hmt-health-mini-grid>article:hover{transform:translateY(-6px);border-color:#c76f80}
+body.hmt-health-premium .hmt-health-hospital::after{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:180px;background:url('motifs/hospital.svg') center/contain no-repeat;opacity:.065}
+body.hmt-health-premium .hmt-health-hospital--university:after{background-image:url('motifs/pulse.svg')}
+body.hmt-health-premium .hmt-health-hospital--private:after{background-image:url('motifs/shield.svg')}
+body.hmt-health-premium .hmt-health-hospital .hmt-health-art{width:80px;height:80px;margin-bottom:17px}
+body.hmt-health-premium .hmt-health-hospital__tag{display:block;font-weight:800;color:var(--hh-red);font-size:10px;letter-spacing:.09em;margin-bottom:9px}
+body.hmt-health-premium .hmt-health-hospital h3{color:#592d3e;font-size:22px!important;margin:0 0 11px;min-height:56px}
+body.hmt-health-premium .hmt-health-hospital p{color:#67525b;font-size:14px!important;min-height:122px}
+body.hmt-health-premium .hmt-health-hospital .hmt-health-btn{margin-top:5px}
+/* Top and bottom banners: same approved Medikal #a3263a with airy cream cards */
+body.hmt-health-premium .hmt-health-feature{position:relative;overflow:hidden;margin:55px auto 0;width:min(100% - 32px,1440px);border-radius:26px;padding:24px;background:#a3263a!important;background-image:linear-gradient(125deg,rgba(255,255,255,.11),transparent 55%),repeating-linear-gradient(137deg,rgba(255,255,255,.037) 0 1px,transparent 1px 22px)!important;border:1px solid #b35365;box-shadow:0 22px 42px rgba(87,26,44,.17);isolation:isolate}
+body.hmt-health-premium .hmt-health-feature::before{content:"";position:absolute;right:-30px;top:-45px;width:260px;height:260px;background:url('motifs/medical-cross.svg') center/contain no-repeat;filter:brightness(0) invert(1);opacity:.07;pointer-events:none}
+body.hmt-health-premium .hmt-health-feature__head{position:relative;z-index:1;color:white;margin:0 0 20px}
+body.hmt-health-premium .hmt-health-feature__head span{display:inline-block;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.095em;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.11);border-radius:7px}
+body.hmt-health-premium .hmt-health-feature__head h2{font-size:clamp(1.55rem,2.3vw,2.4rem)!important;color:white!important;margin:8px 0 5px!important}
+body.hmt-health-premium .hmt-health-feature__head p{font-size:14px!important;max-width:820px;color:#fff7f5!important;margin:0!important}
+body.hmt-health-premium .hmt-health-feature__grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+body.hmt-health-premium .hmt-health-business{border:1px solid rgba(246,203,213,.8);border-radius:17px;overflow:hidden;background:#fffbf5;box-shadow:0 9px 20px rgba(62,20,34,.11);transition:transform .36s ease,box-shadow .36s ease}
+body.hmt-health-premium .hmt-health-business:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 20px 32px rgba(59,17,29,.22)}
+body.hmt-health-premium .hmt-health-business__media{height:192px;position:relative;background:#eee1df;overflow:hidden}
+body.hmt-health-premium .hmt-health-business__media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.13) contrast(1.06);transition:transform .4s ease}
+body.hmt-health-premium .hmt-health-business:hover img{transform:scale(1.06)}
+body.hmt-health-premium .hmt-health-business__badge{position:absolute;top:11px;left:12px;max-width:calc(100% - 24px);padding:8px 12px;color:white;background:#a3263a;border-radius:8px;border:1px solid rgba(255,255,255,.75);font-size:10px;font-weight:900;letter-spacing:.07em;box-shadow:0 3px 9px rgba(62,20,34,.16)}
+body.hmt-health-premium .hmt-health-business__media--symbol{display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#f6dfe2,#fef8ee)}
+body.hmt-health-premium .hmt-health-business__media--symbol .hmt-health-art{width:118px;height:118px;border-radius:29px;background-size:67%;opacity:.83}
+body.hmt-health-premium .hmt-health-business__media--family{background:linear-gradient(135deg,#f1e5ed,#fef6ec)}
+body.hmt-health-premium .hmt-health-business__media--digital{background:linear-gradient(135deg,#e9ecf1,#f9eaee)}
+body.hmt-health-premium .hmt-health-business__body{position:relative;min-height:215px;padding:18px 19px 21px;display:flex;flex-direction:column;align-items:flex-start}
+body.hmt-health-premium .hmt-health-business__body::after{content:"";position:absolute;right:13px;bottom:15px;width:56px;height:56px;background:url('motifs/medical-cross.svg') center/contain no-repeat;opacity:.11;pointer-events:none}
+body.hmt-health-premium .hmt-health-business__body>.hmt-health-art{position:absolute;top:17px;right:16px;width:40px;height:40px;border-radius:12px;opacity:.6}
+body.hmt-health-premium .hmt-health-business__body h3{max-width:calc(100% - 43px);color:#582c3e;font-size:21px!important;margin:3px 0 8px!important}
+body.hmt-health-premium .hmt-health-business__body p{color:#695760;font-size:13px!important;margin:0 0 16px!important}
+body.hmt-health-premium .hmt-health-business__body .hmt-health-btn{margin-top:auto;position:relative;z-index:1}
+/* Family/registration split for reading flow */
+body.hmt-health-premium .hmt-health-split,body.hmt-health-premium .hmt-health-home-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:18px}
+body.hmt-health-premium .hmt-health-split__main,body.hmt-health-premium .hmt-health-split__aside,body.hmt-health-premium .hmt-health-home-layout>div,body.hmt-health-premium .hmt-health-home-layout>aside{position:relative;border:1px solid var(--hh-stroke);border-radius:20px;padding:29px 27px;background:#fffbf7;overflow:hidden;box-shadow:var(--hh-shadow)}
+body.hmt-health-premium .hmt-health-split__main:after,body.hmt-health-premium .hmt-health-home-layout>div:after{content:"";position:absolute;right:-35px;top:-35px;width:185px;height:185px;background:url('motifs/family.svg') center/contain no-repeat;opacity:.07}
+body.hmt-health-premium .hmt-health-split__main>.hmt-health-art{margin-bottom:12px}
+body.hmt-health-premium .hmt-health-split h3,body.hmt-health-premium .hmt-health-home-layout h3{color:#5d2b3d;font-size:21px!important;margin:7px 0 12px!important}
+body.hmt-health-premium .hmt-health-split p,body.hmt-health-premium .hmt-health-home-layout p{font-size:14px!important;color:#67505c}
+body.hmt-health-premium .hmt-health-split__aside,body.hmt-health-premium .hmt-health-home-layout>aside{background:linear-gradient(150deg,#f7e8e8,#fffaf5)}
+body.hmt-health-premium .hmt-health-split__aside>span{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--hh-red)}
+body.hmt-health-premium .hmt-health-split__aside ul{padding-left:20px;margin:15px 0 22px;color:#654851}
+body.hmt-health-premium .hmt-health-split__aside li{margin:0 0 11px;line-height:1.6}
+body.hmt-health-premium .hmt-health-specialty-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body.hmt-health-premium .hmt-health-specialty{position:relative;overflow:hidden;border:1px solid var(--hh-stroke);border-radius:15px;background:linear-gradient(150deg,#fffcfa,#f9eaea);padding:19px 18px;transition:transform .3s ease,box-shadow .3s ease}
+body.hmt-health-premium .hmt-health-specialty:nth-child(4n + 2){background:linear-gradient(150deg,#fffcf6,#f5e8ec)}
+body.hmt-health-premium .hmt-health-specialty:hover{transform:translateY(-5px);box-shadow:var(--hh-shadow)}
+body.hmt-health-premium .hmt-health-specialty>span{font:900 13px var(--hh-serif);display:inline-flex;justify-content:center;align-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #e9bcc5;color:var(--hh-red);background:#fff9f8}
+body.hmt-health-premium .hmt-health-specialty h3{font-size:17px!important;color:#612f40;margin:12px 0 7px}
+body.hmt-health-premium .hmt-health-specialty p{font-size:12px!important;color:#68565d;margin:0}
+body.hmt-health-premium .hmt-health-inline-cta{display:flex;align-items:center;gap:15px;border:1px solid var(--hh-stroke);background:#f7e9e8;border-radius:17px;padding:14px 18px;margin-top:17px}
+body.hmt-health-premium .hmt-health-inline-cta>.hmt-health-art{width:44px;height:44px;border-radius:12px}
+body.hmt-health-premium .hmt-health-inline-cta p{font-size:13px!important;margin:0;flex:1}
+body.hmt-health-premium .hmt-health-paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+body.hmt-health-premium .hmt-health-paired__card{position:relative;overflow:hidden;background:linear-gradient(140deg,#fffaf8,#f9e7e6);border-radius:21px;padding:27px;border:1px solid var(--hh-stroke);box-shadow:var(--hh-shadow)}
+body.hmt-health-premium .hmt-health-paired__card--child{background:linear-gradient(140deg,#fffaf9,#f2e7ed)}
+body.hmt-health-premium .hmt-health-paired__card::after{content:"";position:absolute;right:-20px;top:-22px;width:160px;height:160px;background:url('motifs/heart.svg') center/contain no-repeat;opacity:.085}
+body.hmt-health-premium .hmt-health-paired__card--child:after{background-image:url('motifs/family.svg')}
+body.hmt-health-premium .hmt-health-paired__card>.hmt-health-art{margin-bottom:13px}
+body.hmt-health-premium .hmt-health-paired__card>span:not(.hmt-health-art){font-weight:900;font-size:11px;letter-spacing:.08em;color:var(--hh-red)}
+body.hmt-health-premium .hmt-health-paired__card h3{font-size:24px!important;color:#5e2e42;margin:9px 0}
+body.hmt-health-premium .hmt-health-paired__card p{font-size:14px!important;color:#66535b}
+body.hmt-health-premium .hmt-health-mini-grid>article>.hmt-health-art{margin-bottom:13px}
+body.hmt-health-premium .hmt-health-mini-grid>article h3{color:#5d3040;font-size:20px!important;margin:0 0 7px}
+body.hmt-health-premium .hmt-health-mini-grid>article p{color:#66535b;font-size:13px!important;margin:0!important}
+body.hmt-health-premium .hmt-health-center-link{margin-top:19px;display:flex;justify-content:center}
+body.hmt-health-premium .hmt-health-home__phone{display:flex;align-items:flex-start;flex-direction:column;border-left:5px solid var(--hh-red);background:#fae9ea;padding:14px 18px;margin:15px 0;border-radius:0 12px 12px 0}
+body.hmt-health-premium .hmt-health-home__phone strong{font:900 32px var(--hh-serif);color:var(--hh-red)}
+body.hmt-health-premium .hmt-health-home__phone span{font-weight:700;color:#5b3a47;font-size:12px}
+body.hmt-health-premium .hmt-health-home__actions{display:flex;flex-wrap:wrap;gap:11px}
+body.hmt-health-premium .hmt-health-home-layout aside>.hmt-health-art{width:85px;height:85px}
+/* Official digital portals */
+body.hmt-health-premium .hmt-health-digital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.hmt-health-premium .hmt-health-digital-grid>article{position:relative;min-height:328px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:21px 19px;border:1px solid var(--hh-stroke);border-radius:18px;background:linear-gradient(147deg,#fffdf8,#f6e9eb);transition:transform .3s ease,box-shadow .3s ease}
+body.hmt-health-premium .hmt-health-digital-grid>article:after{content:"";position:absolute;right:-30px;bottom:-31px;width:130px;height:130px;background:url('motifs/medical-cross.svg') center/contain no-repeat;opacity:.08}
+body.hmt-health-premium .hmt-health-digital-grid>article:hover{transform:translateY(-7px);box-shadow:var(--hh-shadow)}
+body.hmt-health-premium .hmt-health-digital-grid>article>.hmt-health-art{margin-bottom:14px}
+body.hmt-health-premium .hmt-health-digital-grid>article>span:not(.hmt-health-art){color:var(--hh-red);font-size:11px;font-weight:900;letter-spacing:.08em}
+body.hmt-health-premium .hmt-health-digital-grid h3{font-size:22px!important;color:#582f40;margin:7px 0 10px}
+body.hmt-health-premium .hmt-health-digital-grid p{font-size:13px!important;color:#68535a;margin:0 0 16px!important}
+body.hmt-health-premium .hmt-health-digital-grid .hmt-health-btn{margin-top:auto;z-index:1}
+/* Emergency: visible text on brand-red, distinct from MHRS */
+body.hmt-health-premium .hmt-health-hotline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.hmt-health-premium .hmt-health-hotline{position:relative;overflow:hidden;padding:24px 27px;border-radius:21px;border:1px solid #c45467;background:#a3263a!important;color:#fff!important;box-shadow:0 17px 26px rgba(113,34,52,.17)}
+body.hmt-health-premium .hmt-health-hotline:nth-child(2){background:#b52e49!important}
+body.hmt-health-premium .hmt-health-hotline:after{content:"";position:absolute;right:-11px;bottom:-32px;width:175px;height:175px;background:url('motifs/pulse.svg') center/contain no-repeat;opacity:.12;filter:brightness(0) invert(1)}
+body.hmt-health-premium .hmt-health-hotline:nth-child(2):after{background-image:url('motifs/file.svg')}
+body.hmt-health-premium .hmt-health-hotline>.hmt-health-art{width:57px;height:57px;border:1px solid rgba(255,255,255,.65);background-color:rgba(255,255,255,.12);filter:brightness(0) invert(1);margin-bottom:10px}
+body.hmt-health-premium .hmt-health-hotline>span:not(.hmt-health-art){display:block;font-size:11px;font-weight:900;letter-spacing:.11em;color:#fff5f5!important}
+body.hmt-health-premium .hmt-health-hotline h3{font-size:46px!important;margin:4px 0!important;color:#fff!important}
+body.hmt-health-premium .hmt-health-hotline p{font-size:14px!important;color:#fff8f4!important;max-width:530px}
+body.hmt-health-premium .hmt-health-hotline .hmt-health-btn{background:#fff9f3!important;color:#82263d!important;border-color:rgba(255,255,255,.8);position:relative;z-index:1}
+/* Public health / SGK panels */
+body.hmt-health-premium .hmt-health-prevent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.hmt-health-premium .hmt-health-prevent-grid>article{padding:20px 19px;border:1px solid var(--hh-stroke);border-radius:19px;background:#fffaf6;box-shadow:0 7px 14px rgba(83,36,53,.05)}
+body.hmt-health-premium .hmt-health-prevent-grid .hmt-health-art{margin-bottom:13px;width:58px;height:58px}
+body.hmt-health-premium .hmt-health-prevent-grid h3{font-size:19px!important;color:#6a2f43;margin:0 0 7px}
+body.hmt-health-premium .hmt-health-prevent-grid p{font-size:13px!important;color:#68515b;margin:0}
+body.hmt-health-premium .hmt-health-rights__layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+body.hmt-health-premium .hmt-health-rights__layout>article{position:relative;overflow:hidden;padding:23px 25px;background:linear-gradient(142deg,#fffaf5,#f5e6e6);border:1px solid var(--hh-stroke);border-radius:19px}
+body.hmt-health-premium .hmt-health-rights__layout>article::after{content:"";position:absolute;right:-22px;top:-20px;width:140px;height:140px;background:url('motifs/shield.svg') center/contain no-repeat;opacity:.065}
+body.hmt-health-premium .hmt-health-rights__layout h3{color:#633044;font-size:22px!important;margin:0 0 10px}
+body.hmt-health-premium .hmt-health-rights__layout p{color:#68535c;font-size:14px!important}
+/* Existing shared district cards: replace tour content, preserve interactions */
+body.hmt-health-premium .hmt-health-districts{position:relative;margin:55px auto 0!important;width:min(100% - 44px,1260px)!important;padding:28px!important;border:1px solid #e5bfca!important;border-radius:24px!important;background:linear-gradient(150deg,#fff9f5,#f5e5e7)!important;box-shadow:var(--hh-shadow)}
+body.hmt-health-premium .hmt-health-districts #hmt-district-title{display:block!important;color:#662e43!important;background:transparent!important;padding:0 90px 0 0!important;margin:0 0 10px!important;text-align:left!important;font:700 clamp(1.6rem,2.3vw,2.25rem)/1.23 var(--hh-serif)!important}
+body.hmt-health-premium .hmt-health-districts::before{content:"";position:absolute;right:31px;top:16px;width:115px;height:115px;opacity:.1;background:url('motifs/hospital.svg') center/contain no-repeat;pointer-events:none}
+body.hmt-health-premium .hmt-health-districts>p{color:#68515b!important;font-size:14px!important;line-height:1.75!important;text-align:left!important;max-width:870px;margin:0 0 21px!important}
+body.hmt-health-premium .hmt-health-districts .hmtmotion__district-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body.hmt-health-premium .hmt-health-districts details.hmt-health-district{position:relative;min-width:0!important;background:#fffaf6!important;border:1px solid #e5c6cd!important;border-left:5px solid var(--hh-red)!important;border-radius:16px!important;box-shadow:0 6px 13px rgba(83,36,53,.05);overflow:hidden!important;margin:0!important}
+body.hmt-health-premium .hmt-health-districts details.hmt-health-district:hover{border-color:#c46d81!important;box-shadow:0 10px 22px rgba(83,36,53,.1)}
+body.hmt-health-premium .hmt-health-districts details summary{display:grid!important;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:90px;padding:13px 16px!important;background:transparent!important;cursor:pointer;list-style:none!important}
+body.hmt-health-premium .hmt-health-districts details summary::-webkit-details-marker{display:none}
+body.hmt-health-premium .hmt-health-district__emblem{grid-column:1;grid-row:1/span 2;width:42px;height:42px;border-radius:11px;border:1px solid #edbfc8;background:rgba(163,38,58,.08) url('motifs/hospital.svg') center/70% no-repeat}
+body.hmt-health-premium .hmt-health-districts details:nth-child(3n+2) .hmt-health-district__emblem{background-image:url('motifs/heart.svg')}
+body.hmt-health-premium .hmt-health-districts details:nth-child(3n) .hmt-health-district__emblem{background-image:url('motifs/family.svg')}
+body.hmt-health-premium .hmt-health-districts details summary h3{grid-column:2;grid-row:1;color:#6c2841!important;margin:0 0 2px!important;font-size:19px!important}
+body.hmt-health-premium .hmt-health-districts details summary p{grid-column:2;grid-row:2;margin:0!important;color:#705a62!important;font-size:12px!important;text-align:left!important;line-height:1.5!important}
+body.hmt-health-premium .hmt-health-district-preview{display:block!important;max-width:none!important}
+body.hmt-health-premium .hmt-health-districts .hmtmotion__district-body{background:#fffaf6!important;padding:15px 20px 21px!important;border-top:1px solid #eed5db!important}
+body.hmt-health-premium .hmt-health-district__badge{font-weight:900;color:var(--hh-red);font-size:10px;letter-spacing:.09em}
+body.hmt-health-premium .hmt-health-districts .hmtmotion__district-body p{margin:10px 0 16px!important;color:#66515c!important;font-size:13px!important}
+body.hmt-health-premium .hmt-health-district__links{display:flex;flex-wrap:wrap;gap:9px}
+body.hmt-health-premium .hmt-health-district__links .hmt-health-btn{min-height:40px;padding:9px 12px;font-size:12px}
+/* 8 related health guides differentiated from 21-topic footer */
+body.hmt-health-premium .hmt-health-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body.hmt-health-premium .hmt-health-related-card{display:flex;align-items:flex-start;flex-direction:column;position:relative;min-height:242px;padding:21px;border:1px solid #dfbbc4;border-radius:17px;background:linear-gradient(146deg,#fffaf6,#ead7dc)!important;color:#612f40!important;text-decoration:none!important;overflow:hidden;transition:transform .35s ease,box-shadow .3s ease}
+body.hmt-health-premium .hmt-health-related-card:hover{transform:translateY(-7px);box-shadow:0 15px 28px rgba(87,26,44,.13)}
+body.hmt-health-premium .hmt-health-related-card::after{content:"";position:absolute;right:-20px;bottom:-35px;width:135px;height:135px;background:url('motifs/medical-cross.svg') center/contain no-repeat;opacity:.075}
+body.hmt-health-premium .hmt-health-related-card .hmt-health-art{width:57px;height:57px;border-radius:15px;margin-bottom:10px}
+body.hmt-health-premium .hmt-health-related-card__index{position:absolute;top:20px;right:20px;color:#a3263a;font-weight:900;font-size:13px}
+body.hmt-health-premium .hmt-health-related-card h3{font-size:20px!important;color:#612f40!important;margin:2px 0 7px}
+body.hmt-health-premium .hmt-health-related-card p{font-size:13px!important;color:#6e5260!important;margin:0 0 11px!important}
+body.hmt-health-premium .hmt-health-related-card__action{margin-top:auto;font:800 12px var(--hh-serif);color:var(--hh-red);position:relative;z-index:2}
+/* 10 FAQs, visible, accessible */
+body.hmt-health-premium .hmt-health-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start}
+body.hmt-health-premium details.hmt-health-faq-card{border:1px solid #e9c9d0;border-radius:15px;background:#fffaf7;overflow:hidden;box-shadow:0 5px 15px rgba(89,31,48,.05)}
+body.hmt-health-premium details.hmt-health-faq-card summary{display:flex;gap:11px;align-items:center;cursor:pointer;min-height:65px;padding:13px 15px;list-style:none}
+body.hmt-health-premium details.hmt-health-faq-card summary::-webkit-details-marker{display:none}
+body.hmt-health-premium details.hmt-health-faq-card summary>span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;background:#f6e3e8;border:1px solid #e9bfc9;color:#a3263a;border-radius:10px;font:900 11px var(--hh-serif)}
+body.hmt-health-premium details.hmt-health-faq-card summary>strong{flex:1;font:700 15px/1.5 var(--hh-serif);color:#5d2c40}
+body.hmt-health-premium details.hmt-health-faq-card summary i{font:900 20px var(--hh-serif);font-style:normal;color:#a3263a}
+body.hmt-health-premium details.hmt-health-faq-card[open] summary i{transform:rotate(45deg)}
+body.hmt-health-premium details.hmt-health-faq-card>p{padding:0 17px 17px 58px;margin:0;font-size:13px!important;color:#695660}
+/* Compact registration before preserved 21 topics, same red as approved Medikal banner */
+body.hmt-health-premium .hmt-health-register{position:relative;display:flex;gap:20px;align-items:center;justify-content:space-between;width:min(100% - 44px,1260px);margin:52px auto 0;padding:22px 27px;border-radius:19px;background:#a3263a;color:#fff;border:1px solid #bd5269;overflow:hidden}
+body.hmt-health-premium .hmt-health-register::after{content:"";position:absolute;right:10%;bottom:-70px;width:220px;height:220px;opacity:.085;filter:brightness(0) invert(1);background:url('motifs/medical-cross.svg') center/contain no-repeat;pointer-events:none}
+body.hmt-health-premium .hmt-health-register>div:first-child{position:relative;flex:1;z-index:1}
+body.hmt-health-premium .hmt-health-register>div:first-child>.hmt-health-art{position:absolute;right:0;top:0;width:65px;height:65px;opacity:.26;filter:brightness(0) invert(1)}
+body.hmt-health-premium .hmt-health-register>div:first-child>span:not(.hmt-health-art){font-size:10px;letter-spacing:.1em;color:#fff;font-weight:900}
+body.hmt-health-premium .hmt-health-register h2{font:700 25px/1.28 var(--hh-serif);color:white!important;margin:5px 0 6px!important}
+body.hmt-health-premium .hmt-health-register p{color:#fffaf7!important;font-size:13px!important;max-width:650px;margin:0!important}
+body.hmt-health-premium .hmt-health-register__buttons{display:flex;flex:0 0 auto;flex-wrap:wrap;gap:9px;z-index:2}
+body.hmt-health-premium .hmt-health-register__buttons .hmt-health-btn{color:#8b2941!important;background:#fff9f5!important;border-color:#fff5f3}
+body.hmt-health-premium .hmt-health-register__buttons .hmt-health-btn--outline{color:white!important;background:transparent!important;border:1px solid #fff5f3!important}
+body.hmt-health-premium .hmt-health-register__buttons .hmt-health-btn:hover{background:#8a273d!important;color:white!important}
+/* 21 original topic links + footer retained verbatim; only gentle themed spacing */
+body.hmt-health-premium #hmtmotion-more-guides{margin-top:45px!important}
+body.hmt-health-premium .hmt-health-feature--bottom{margin-top:32px;margin-bottom:44px}
+body.hmt-health-premium #hmtmotion-more-guides .hmtmotion__discover-intro p{max-width:780px}
+@media (max-width:1120px){body.hmt-health-premium .hmt-health-routing,body.hmt-health-premium .hmt-health-digital-grid,body.hmt-health-premium .hmt-health-prevent-grid,body.hmt-health-premium .hmt-health-specialty-grid,body.hmt-health-premium .hmt-health-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext{width:78%!important;max-width:820px!important;padding:60px 54px!important}body.hmt-health-premium .hmt-health-hero>img{width:61%!important}body.hmt-health-premium .hmt-health-hospital h3{min-height:76px}body.hmt-health-premium .hmt-health-hospital p{min-height:160px}}
+@media (max-width:800px){body.hmt-health-premium .hmt-health-hero{display:block!important;min-height:0!important;border-radius:0 0 25px 25px!important;background:var(--hh-red)!important}body.hmt-health-premium .hmt-health-hero>img{position:absolute!important;top:0!important;left:0!important;right:auto!important;width:100%!important;height:295px!important;object-position:center 37%!important;opacity:1!important;filter:brightness(1.1) contrast(1.06)!important}body.hmt-health-premium .hmt-health-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.03) 0,rgba(163,38,58,.17) 205px,#a3263a 300px,#a3263a)!important}body.hmt-health-premium .hmt-health-hero::after{width:112px;height:112px;right:7%;top:22px;opacity:.21}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext{width:100%!important;max-width:none!important;padding:300px 28px 31px!important;margin:0!important;position:relative!important}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext h2{font-size:clamp(1.9rem,5.5vw,2.85rem)!important}body.hmt-health-premium .hmt-health-section{width:min(100% - 30px,1260px)!important;margin-top:38px}body.hmt-health-premium .hmt-health-feature{width:min(100% - 20px,1440px);padding:16px;margin-top:37px}body.hmt-health-premium .hmt-health-feature__grid,body.hmt-health-premium .hmt-health-hospital-grid,body.hmt-health-premium .hmt-health-mini-grid{grid-template-columns:1fr}body.hmt-health-premium .hmt-health-hospital{padding:21px}body.hmt-health-premium .hmt-health-hospital h3,body.hmt-health-premium .hmt-health-hospital p{min-height:0}body.hmt-health-premium .hmt-health-split,body.hmt-health-premium .hmt-health-home-layout{grid-template-columns:1fr}body.hmt-health-premium .hmt-health-register{width:min(100% - 30px,1260px);flex-direction:column;align-items:stretch}body.hmt-health-premium .hmt-health-districts{width:min(100% - 30px,1260px)!important;padding:18px!important}body.hmt-health-premium .hmt-health-districts .hmtmotion__district-grid{grid-template-columns:1fr!important}}
+@media (max-width:570px){body.hmt-health-premium .hmt-health-hero>img{height:210px!important;object-position:center 33%!important}body.hmt-health-premium .hmt-health-hero::before{background:linear-gradient(180deg,rgba(163,38,58,.1) 0,rgba(163,38,58,.18) 137px,#a3263a 216px,#a3263a)!important}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext{padding:215px 19px 28px!important}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext h2{font-size:1.85rem!important;margin:12px 0 12px!important}body.hmt-health-premium .hmt-health-hero .hmtmotion__covertext>p{font-size:14px!important;line-height:1.75!important}body.hmt-health-premium .hmt-health-hero__eyebrow{font-size:10px;padding:8px 10px}body.hmt-health-premium .hmt-health-hero__stats{gap:7px;flex-wrap:wrap;font-size:12px;padding:8px 11px}body.hmt-health-premium .hmt-health-hero__actions{display:grid;grid-template-columns:1fr;gap:9px}body.hmt-health-premium .hmt-health-hero__actions a{width:100%}body.hmt-health-premium .hmt-health-heading{padding:20px 18px 19px 20px;border-radius:17px}body.hmt-health-premium .hmt-health-heading::before{width:130px;height:130px;opacity:.06}body.hmt-health-premium .hmt-health-heading h2{font-size:1.5rem!important}body.hmt-health-premium .hmt-health-heading p{font-size:13px!important}body.hmt-health-premium .hmt-health-routing,body.hmt-health-premium .hmt-health-digital-grid,body.hmt-health-premium .hmt-health-prevent-grid,body.hmt-health-premium .hmt-health-specialty-grid,body.hmt-health-premium .hmt-health-related-grid,body.hmt-health-premium .hmt-health-faq-grid,body.hmt-health-premium .hmt-health-hotline-grid,body.hmt-health-premium .hmt-health-paired,body.hmt-health-premium .hmt-health-rights__layout{grid-template-columns:1fr}body.hmt-health-premium .hmt-health-route{min-height:0;padding:18px}body.hmt-health-premium .hmt-health-route .hmt-health-art{width:52px;height:52px;margin-bottom:10px}body.hmt-health-premium .hmt-health-route h3{font-size:19px!important}body.hmt-health-premium .hmt-health-feature{border-radius:18px}body.hmt-health-premium .hmt-health-feature__head h2{font-size:1.65rem!important}body.hmt-health-premium .hmt-health-business__media{height:190px}body.hmt-health-premium .hmt-health-business__body{min-height:185px}body.hmt-health-premium .hmt-health-split__main,body.hmt-health-premium .hmt-health-split__aside,body.hmt-health-premium .hmt-health-home-layout>div,body.hmt-health-premium .hmt-health-home-layout>aside{padding:20px}body.hmt-health-premium .hmt-health-inline-cta{align-items:flex-start;flex-wrap:wrap}body.hmt-health-premium .hmt-health-inline-cta p{flex-basis:calc(100% - 65px)}body.hmt-health-premium .hmt-health-inline-cta .hmt-health-btn{margin-left:auto}body.hmt-health-premium .hmt-health-districts #hmt-district-title{padding-right:40px!important;font-size:1.5rem!important}body.hmt-health-premium .hmt-health-districts::before{width:69px;height:69px;right:8px;top:8px}body.hmt-health-premium .hmt-health-district__links .hmt-health-btn{width:100%}body.hmt-health-premium .hmt-health-register{padding:20px}body.hmt-health-premium .hmt-health-register h2{font-size:22px!important}body.hmt-health-premium .hmt-health-register__buttons{flex-direction:column}body.hmt-health-premium .hmt-health-register__buttons .hmt-health-btn{width:100%}body.hmt-health-premium .hmt-health-home__actions .hmt-health-btn{width:100%}}
+@media (prefers-reduced-motion:reduce){body.hmt-health-premium .hmt-health-section *,body.hmt-health-premium .hmt-health-feature *{transition:none!important;animation:none!important}}
+
+/* v1.0.1: design-center may reapply generic compass classes after DOMContentLoaded; enforce medical-only artwork */
+body.hmt-health-premium .hmt-health-districts #hmt-district-title.hmt-ds-motif::before{background-image:url("motifs/hospital.svg")!important;content:""!important;width:38px;height:38px;background-position:center;background-size:contain;background-repeat:no-repeat}
+body.hmt-health-premium .hmt-health-districts .hmt-health-district-preview::before{display:none!important;content:none!important}
+body.hmt-health-premium .hmt-health-districts .hmt-health-district-preview::after{display:none!important;content:none!important}
