@@ -69,6 +69,17 @@ function init(){
  ].join('')+'</div>');
  list.before(choice);
  list.classList.add('hmt-psy-directory');const title=list.querySelector('h2');if(title)title.textContent='Zonguldak’ta Kayıtlı Psikoloji İşletmeleri';
+ // Edit only the displayed category label on psychology listing with zng-056 image.
+ const recommendedCard=Array.from(list.querySelectorAll('.hmtfood__card')).find(card =>
+   card.querySelector('img[src*="zng-056"],source[srcset*="zng-056"],a[href*="hmt-zng-056"]') ||
+   card.innerHTML.includes('zng-056.webp')
+ );
+ if (recommendedCard) {
+   const label=recommendedCard.querySelector('.hmtfood__listing-label');
+   if(label && /aylık\s+üyelik\s+avantajları/i.test(label.textContent.trim())) {
+     label.textContent='HELLO MY ÖNERİYOR';
+   }
+ }
  const rights=section('hmt-psy-rights',head('MAHREMİYET VE GÜVENLİ DESTEK','Görüşme sürecinde bilmeniz gerekenler','Görüşmenin güvenli, saygılı ve açık sınırlarla yürütülmesi önemlidir. Kişisel sağlık ve danışmanlık bilgilerinin korunması, hizmet kapsamının şeffaf anlatılması ve gerektiğinde uygun kuruma yönlendirme yapılması sürecin temel parçalarıdır.','shield')+'<div class="hmt-psy-guides">'+[
  feature('Gizlilik ve kişisel verilerin korunması','Görüşme notlarının ve paylaşılan bilgilerin nasıl tutulduğunu, kimin erişebileceğini ve gizliliğin hangi durumlarda yasal olarak sınırlandırılabileceğini öğrenin.','Hatırlatma: Mahremiyet sorularını ilk görüşmede açıkça sorun.','shield',1),
  feature('Şeffaf çalışma ve mesleki sınırlar','Görüşmenin amacı, sunulan hizmetin kapsamı, kullanılan yöntem ve görüşme dışında nasıl iletişim kurulacağı önceden anlaşılmalıdır. Belirsiz tedavi garantilerine güvenmeyin.','Hatırlatma: Kesin iyileşme vaadi profesyonel yaklaşımın ölçütü değildir.','conversation',2),
