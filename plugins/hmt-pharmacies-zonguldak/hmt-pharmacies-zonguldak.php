@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Eczaneler — İzole Premium Rehber
  * Description: Yalnızca Zonguldak ?hmt_konu=pharmacies sayfasında premium tasarım, eczane rehberi ve konuya özel SEO çalıştırır. Ortak şablonu ve kayıtları değiştirmez.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  * Text Domain: hmt-pharmacies-zonguldak
@@ -15,8 +15,8 @@ function hmt_pharmacies_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_pharmacies_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.5');
-  wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.5',true);
+  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.6');
+  wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.6',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_pharmacies_zonguldak_target()?'Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi | HMT':$title;},99);
 add_filter('rank_math/frontend/description',function($value){return hmt_pharmacies_zonguldak_target()?'Zonguldak eczaneleri: 8 ilçede adres, telefon, yol tarifi, nöbetçi eczane sorgulama, e-Reçete, e-Nabız ve ilaç temini rehberini keşfedin.':$value;},99);
@@ -52,14 +52,14 @@ function hmt_pharmacies_zonguldak_clean_head($html){
  $url=home_url('/sehirler/zonguldak/?hmt_konu=pharmacies');
  $title='Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi | HMT';
  $desc='Zonguldak eczaneleri: 8 ilçede adres, telefon, yol tarifi, nöbetçi eczane sorgulama, e-Reçete, e-Nabız ve ilaç temini rehberini keşfedin.';
- $img=content_url('uploads/2026/11/hmt-zonguldak-eczaneler-kapak-gercek-13119975.jpg');
+ $img=content_url('uploads/2026/11/zonguldak-eczaneler-kapak-pexels-shvets-9742765.jpg');
  $head.='<meta name="description" content="'.esc_attr($desc).'">' . "\n";
  $head.='<meta property="og:title" content="'.esc_attr($title).'">' . "\n";
  $head.='<meta property="og:description" content="'.esc_attr($desc).'">' . "\n";
  $head.='<meta property="og:type" content="website">' . "\n";
  $head.='<meta property="og:url" content="'.esc_url($url).'">' . "\n";
  $head.='<meta property="og:image" content="'.esc_url($img).'">' . "\n";
- $head.='<meta property="og:image:alt" content="Eczane ortamını gösteren gerçek temsili fotoğraf">' . "\n";
+ $head.='<meta property="og:image:alt" content="Mor zeminde çeşitli tablet, kapsül ve blisterleri gösteren eczane fotoğrafı">' . "\n";
  $head.='<meta name="twitter:description" content="'.esc_attr($desc).'">' . "\n";
  $head.='<meta name="twitter:image" content="'.esc_url($img).'">' . "\n";
  $head.='<link rel="canonical" href="'.esc_url($url).'">' . "\n";
