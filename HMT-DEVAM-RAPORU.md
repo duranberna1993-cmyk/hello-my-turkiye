@@ -236,3 +236,42 @@ Zonguldak'ın çalışma ortamında etkin konu katmanları arasında Gezilecek Y
 - **Medikal işletme listesi rozeti:** Yalnızca `.hmtfood__card .hmtfood__listing-label` alanında `AYLIK ÜYELİK AVANTAJLARI` veya `SPONSORLU TANITIM` görünen etiketler, yanlış ücretli/sponsor tanıtım izlenimi vermemek için `HELLO MY ÖNERİYOR` olarak kullanıcı talebiyle görünür metinde düzeltilir. Merkezi Banner üzerindeki kategori etiketleri ve WordPress ödeme/abonelik metaverileri aynen korunur. Diğer konu görünümlerine yayılmaz.
 - **Test sonucu:** WordPress eklenti listesinde 1.2.6 aktif; sayfa HTTP 200, özgün title/meta description/canonical korunmuş; test sitesi `noindex,nofollow` aynı. PHP lint, JS syntax, 7 link ve bölüm sıra kodu statik kontrolleri geçti. 1440px masaüstü ve 390px mobil ekran görüntüsü hizmeti `ready` yanıtı verdi. **Canlı JavaScript DOM etkileşimi ve piksel düzeyi görsel kabul Firecrawl kredi limiti nedeniyle doğrulanmadı**; mutlaka ayrı kontrol edilecek.
 - **Geri alma:** WordPress `hmt-medical-zonguldak` eklentisine `hmt-medical-zonguldak-1.2.5.zip` sürümünü geri yükle veya eklentiyi kapat. GitHub dev dalı otomatik dağıtım değildir.
+
+### İlk yükleme ve Sağlık Rehberleri — 24.11.2026
+
+**Yayın durumu:** `/hmt-test` üzerinde Merkezî Kayıt **0.4.2**. Sekiz Türkçe Zonguldak sağlık görünümünde ortak Sağlık Rehberleri kart stili etkin. PHP'ye tam taşıma ve genel ilk yükleme kabulü açık. [Kod ve testler](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/d5a3f88f8107a402e9e4392846ff2adb3c23449f)
+
+#### Kapsam ve kaynaklar
+
+| Alan | Kaynak ve durum |
+| --- | --- |
+| 15 ana konu | `places`, `holiday_planner`, `events`, `restaurants`, `accommodation`, `beaches`, `transport`, `history`, `shopping`, `education`, `health`, `economy`, `municipality`, `sports`, `about`. `hmt-central-registry/data/guide-navigation.json` gezinme sırasını ve sağlık ilişkisini tutar. |
+| Sağlık alt rehberleri | `medical`, `private_clinics`, `pharmacies`, `dentistry`, `psychology`, `opticians`, `hearing_aids`. Ana liste ile toplam 22 konu görünümü. `hospitals` gerçek ek görünüm, `hospital` etkin 0.1.5 demo. İl kökü ayrı. |
+| İlk HTML | Central Core **5.3.5**, `hmt-integrated-pilot.php` içindeki `hmt_integrated_province` ve `topic_route_content()`. `hmt-design-center` **1.6.1** ortak motif ve tasarım katmanı. Fotoğraf Bağlayıcı **0.2.4** ve Konu Rehberi Köprüsü **1.3.2**. Gezinti çıktısı Merkezî Kayıt'ta sunucuda değiştirilir. |
+| Sağlık tasarım katmanları | Sağlık **1.0.2**, Medikal **1.2.6** + Live Fix **1.0.1**, Eczaneler **1.0.6**, Özel Klinikler **1.0.1**, Diş **1.0.0**, Psikoloji **1.0.1**, Optikler **1.0.2**, İşitme **1.0.0** aktif. Yeni CSS bu üreticilerin mevcut bölüm kimliklerine bağlanır. |
+| Vitrin ve kayıt | Merkezi Banner **0.4.4** vitrin yuvası, tipi ve ücretli doğrulaması. Rezervasyon Motoru **0.1.1** ayrı takvim. Directorist **8.12** işletme verisi. Polylang **3.9.2**, Rank Math **1.0.282**, LiteSpeed Cache **7.9.3**. |
+
+#### İlk yükleme kanıtı ve kalan iş
+
+- Sağlık, Medikal, Eczaneler, Özel Klinikler ve Psikoloji'nin eşleşen GitHub kaynaklarında CSS başta, yerel betikler footer'da yükleniyor. Betikler `DOMContentLoaded` sonrasında `body.classList.add` ile premium stilleri etkinleştiriyor, kart/SSS oluşturuyor ve ilgili sayfalarda banner konumlandırıyor. Sağlık, Medikal ve Diş sunucu yanıtı ile tarayıcı DOM karşılaştırmasında ortak rehber başlıkları tarayıcıda sonradan görünüyor. Medikal'de bir ara örnekte altı bağlantı görüldü, son DOM'da Psikoloji dahil yedi bağlantı doğrulandı.
+- Astra özgüllüğü, tarayıcı önbelleği, LiteSpeed, lazy-loading veya yazı tipi ağ zamanlamasının tüm konulara etkisi ölçülmüş değildir. Tasarımın bütün 24 varyantında soğuk/yavaş film şeridi, Lighthouse ve CLS kabulü açık. Genel FOUC çözümü yayınlanmadı.
+- Sonraki değişiklik, sürüm bazında mevcut JS'nin ürettiği statik HTML'yi ilgili PHP render kancasına taşımalı ve JS'yi aynı DOM üzerinde etkileşime indirmeli. Önce ham HTML ve tamamen oturmuş DOM farkları kaydedilmeli. Görsel, banner ve kayıt düğümlerini değiştirmeden tam kapsam denetimi yapılmalı. Sayfa gizleme kullanılmadı.
+
+#### Uygulanan ortak görünüm
+
+- `includes/class-hmt-health-design.php` merkezî kayıttan doğrulanmış il/dil ve sağlık konu kimliğiyle kapsamı seçer. WordPress başlangıç noktası yalnız Zonguldak TR ile sınırlı. `assets/health-guides.css` renk, çerçeve, tipografi, kart ve responsive kurallarını yönetir. `class-hmt-guide-navigation.php` mevcut ayarlar ekranına bağımsız geri alma anahtarını ekler.
+- Referans Diş kartı ölçümleri: 142° `#f0d2d8 → #dcafbc → #d2a0af`, 16 px köşe, `#c28b9b` kenar, `#572538` başlık, `#593b48` açıklama, Tienne ve 0 5px 18px gölge. Bölümlerin mevcut özgün SVG ve içerikleri korunur.
+- Chrome: Diş Sağlığı 1440/768/390 px, sırasıyla 4/2/1 sütun ve 0 yatay taşma. Sekiz TR sağlık görünümünde 390 px ortak renk/çerçeve ve kendine bağlantı olmaması doğrulandı. Sağlık ana sayfası yedi rehber ve ek Hastaneler bağlantısını koruyor. Önce Gezilecek Yerler, sonra Tatil Planlayıcı ve Bartın kontrolünde yeni CSS yüklenmedi. Planlayıcı 30 gün seçeneği ve üç günlük rota verdi. Gezilecek Yerler ve Planlayıcı'da iki banner alanı görüldü.
+- `tests/source-compatibility.php` sekiz sağlık kapsamını, demo/Hastaneler ve Planlayıcı istisnalarını, başka il veya dil uyuşmazlığını doğrular. PHP lint, ZIP kontrolü, katalog testi ve Core/Design Center/Fotoğraf Bağlayıcı uyumluluk paketi geçti.
+- Geri alma: WordPress **Ayarlar → HMT Rehber Gezinmesi** altında yalnız **Zonguldak Türkçe Sağlık Rehberleri ortak kart görünümünü kullan** işaretini kaldır. 15 ana konu ayarı ayrı kayıt olarak kalır. Paket düzeyinde önceki 0.4.1 kaynak referansı [önceki commit](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/1a8e0da85bb92173f3628b64267e467704b925d1).
+
+#### Medikal etiketleri ve kaynak yedeği
+
+| Directorist ID | Banner alanı | Panel ücretli doğrulaması | Mevcut listede görünen |
+| --- | --- | --- | --- |
+| 9194 Hacettepe | Üst 2. kart, sponsor alanı | İşaretsiz | Ücretli Tanıtım |
+| 9195 Ereğli Medikal | Üst 3. kart, aylık alan | İşaretsiz | Aylık Tanıtım |
+| 9197 Kardeşler | Alt 2. kart, sponsor alanı | İşaretsiz | Ücretli Tanıtım |
+
+- Banner ekranında bu üçü **Alanı** ekiyle gösteriliyor. İncelenen rezervasyon tablosunda kayıt satırı yoktu. Yuva tipi tek başına sözleşme, ödeme veya Directorist üyeliği belirtmez. Listede ekin düşmesi, alanı doğrulanmış ticari statü gibi gösterebilir. 1.2.7 dalı işletme adına göre etiket değiştiriyor. Eşleme için işletme ID'si, il/konu/yerleşim, editoryal öneri ve doğrulanmış ücretli durum ayrı taşınmalı. Gerçek sponsor açıklaması görünür kalmalı. Etiket ve rezervasyon verisi değiştirilmedi. [Medikal 1.2.7 taslağı](https://github.com/duranberna1993-cmyk/hello-my-turkiye/tree/fix/zonguldak-medical-badges-purple-20261124/plugins/hmt-medical-zonguldak)
+- Mavi görsel ve Live Fix etkin korunuyor. 1.2.7 birleşimi dağıtılmadı. Kurulu Optikler **1.0.2** ile bulunan **1.0.1** ZIP farklı. Diş **1.0.0** ve İşitme **1.0.0** arşivleri bulundu fakat kaynak aktarımı DNS hatasıyla tamamlanamadı. Etkin dosyalarla doğrulanmış tam PHP/CSS/JS/SVG yedekleri henüz GitHub'a alınmadı. Güncel Optikler ve Live Fix kaynakları da açık.
