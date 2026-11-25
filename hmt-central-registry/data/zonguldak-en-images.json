@@ -3,9 +3,9 @@
     "images": [
       {
         "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/about.webp",
-        "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
-        "id": 9658,
-        "alt": "Zonguldak city centre and harbour on the Black Sea",
+        "to": "uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg",
+        "id": 9812,
+        "alt": "Zonguldak’s waterfront, coastal road and hills on the Black Sea",
         "role": "hero",
         "priority": true
       },
@@ -55,6 +55,14 @@
   },
   "events": {
     "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/events.webp",
+        "to": "uploads/2026/11/hmt-events-pixabay-festival.jpg",
+        "id": 9439,
+        "alt": "Festival scene for the Zonguldak events guide",
+        "role": "hero",
+        "priority": true
+      },
       {
         "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-022.webp",
         "to": "uploads/2026/11/zng-022-buyuk-anadolu-eregli-otel-768x432.jpg",
@@ -371,9 +379,9 @@
     "images": [
       {
         "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/education.webp",
-        "to": "uploads/2026/11/hmt-zonguldak-egitim-hero-8617741.jpg",
-        "id": 9676,
-        "alt": "Students learning in a classroom",
+        "to": "uploads/2026/11/hmt-zonguldak-education-banner-beun.jpeg",
+        "id": 9702,
+        "alt": "The university campus overlooking the Black Sea in Zonguldak",
         "role": "hero",
         "priority": true
       },
