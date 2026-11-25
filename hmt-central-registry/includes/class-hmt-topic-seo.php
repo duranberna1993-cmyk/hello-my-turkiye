@@ -6,17 +6,25 @@ final class HMT_Registry_Topic_SEO {
     public static function register_staging_topic_output(): void {
         if (untrailingslashit(home_url()) !== 'https://hellomyturkiye.com/hmt-test'
             || !is_singular('page') || is_preview() || is_feed() || is_paged()
-            || array_keys($_GET) !== array('hmt_konu')) {
+            || ($_GET && array_keys($_GET) !== array('hmt_konu'))) {
             return;
         }
-        $topic = $_GET['hmt_konu'];
-        if (!is_string($topic) || ($topic !== 'health' && !HMT_Registry::topic($topic))) {
+        $topic = $_GET['hmt_konu'] ?? '';
+        if (!is_string($topic) || ($topic !== '' && $topic !== 'health' && !HMT_Registry::topic($topic))) {
             return;
         }
         $id = get_queried_object_id();
         $lang = function_exists('pll_get_post_language') ? pll_get_post_language($id, 'slug') : '';
         if (!in_array($lang, array('tr', 'en'), true) || $id !== HMT_Registry::verified_page_id('zonguldak', $lang)
             || !has_shortcode((string) get_post_field('post_content', $id, 'raw'), 'hmt_integrated_province')) {
+            return;
+        }
+        if ($topic === '') {
+            if ($lang === 'en') {
+                add_action('wp_head', static function () use ($id) {
+                    self::remove_duplicate_description($id, false);
+                }, 0);
+            }
             return;
         }
 

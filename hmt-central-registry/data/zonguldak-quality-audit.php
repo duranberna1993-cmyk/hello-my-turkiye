@@ -85,8 +85,8 @@ return json_decode(<<<'HMT_ZONGULDAK_QA'
         "repeated_heading",
         "repeated_body_description",
         "repeated_card",
-        "filter_unconfirmed",
-        "fixed:duplicate_description"
+        "fixed:duplicate_description",
+        "tested:district_filters"
       ]
     },
     {
@@ -364,14 +364,14 @@ return json_decode(<<<'HMT_ZONGULDAK_QA'
       "observations": [
         "tested:chromium_1440_768_390_320",
         "hidden_h1",
-        "multiple:description",
         "multiple:og:title",
         "multiple:og:description",
         "multiple:twitter:title",
         "glyph_fallback",
         "consent_language",
         "unverified:topic_focus_keywords",
-        "fixed:broken_anchors"
+        "fixed:broken_anchors",
+        "fixed:duplicate_description"
       ]
     },
     {
