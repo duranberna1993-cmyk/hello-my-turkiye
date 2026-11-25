@@ -51,14 +51,51 @@ final class HMT_Registry_Guide_Navigation {
             // Keep every byte outside the recognised navigation section unchanged.
             $base = get_permalink($page_id);
             if ($base) {
-                ob_start(static function ($html, $phase) use ($topic, $lang, $base) {
+                $staging = untrailingslashit(home_url()) === 'https://hellomyturkiye.com/hmt-test';
+                ob_start(static function ($html, $phase) use ($topic, $lang, $base, $staging) {
                     if (!($phase & PHP_OUTPUT_HANDLER_FINAL) || http_response_code() >= 300) {
                         return $html;
                     }
-                    return self::replace($html, 'zonguldak', $lang, $topic, $base);
+                    $html = self::replace($html, 'zonguldak', $lang, $topic, $base);
+                    return $staging ? self::repair_missing_links($html, $lang, $topic, $base) : $html;
                 });
             }
         }, -100);
+    }
+
+    public static function repair_missing_links(string $html, string $lang, string $topic, string $base): string {
+        $guide = $lang === 'tr' ? (array('sports' => 'hmts-branslar', 'about' => 'hmta-kisaca')[$topic] ?? '') : '';
+        $home = $lang === 'en' && $topic === '';
+        if (!$guide && !$home) {
+            return $html;
+        }
+
+        $ids = array();
+        $tags = new WP_HTML_Tag_Processor($html);
+        while ($tags->next_tag()) {
+            $id = $tags->get_attribute('id');
+            if (is_string($id)) {
+                $ids[$id] = true;
+            }
+        }
+
+        $topics = array('accommodation', 'places', 'restaurants', 'transport', 'economy');
+        $tags = new WP_HTML_Tag_Processor($html);
+        while ($tags->next_tag('A')) {
+            $href = $tags->get_attribute('href');
+            if (!is_string($href) || $href === '' || $href[0] !== '#' || isset($ids[substr($href, 1)])) {
+                continue;
+            }
+            if ($guide && $href === '#hmtip-topic-guide' && isset($ids[$guide])) {
+                $tags->set_attribute('href', '#' . $guide);
+            } elseif ($home && $tags->has_class('hmtmotion__need') && strpos($href, '#hmtip-topic-') === 0) {
+                $key = substr($href, strlen('#hmtip-topic-'));
+                if (in_array($key, $topics, true)) {
+                    $tags->set_attribute('href', add_query_arg('hmt_konu', $key, $base));
+                }
+            }
+        }
+        return $tags->get_updated_html();
     }
 
     public static function settings_page(): void {
