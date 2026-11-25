@@ -29,3 +29,7 @@ Her iki dil bir canonical, iki karşılıklı hreflang, bir WebPage türü olan 
 - Chromium 158’de yerel HTML replay, izinli staging CSS/JS ile [390/768/1440 px](tests/browser-evidence.json) her iki dilde ölçüldü. Aday için ilk HTML ve render SEO imzaları eşleşti. Görünen başlığın ölçülen kutu ve 12 tipografi/stil değeri eşleşti. Giriş başlığı kapsayıcısı her ölçümde 0 px kaldı. Görseller ve harici font istekleri bu düzen testinde engellendi. Staging’e kurulmuş adayın tam görsel veya hook kabulü değildir.
 - Yerel PHP testi: `php tests/regression.php`. Ham staging HTML’leri paylaşılmadı.
 - Etkinleştirme ayrı onay gerektirir. Önce erişilemeyen **kurulu 1.0.1 PHP’yi** kullanıcıya ait yetkili yedekten doğrula ve callback’lerin tampon/öncelik sırasını incele. Ardından yalnız iki staging URL’de HTTP 200, robots, kanonik, karşılıklı dil, şema, H1 ve görsel regresyonu kontrol et. Gerilemede yalnız bu aday eklentiyi devre dışı bırak. Eski SEO sahipleri, mevcut konu eklentisi, SVG koruması ve harita yerinde kalır. Tema/eklenti dosyalarını üzerine kopyalama.
+
+## Görev 9B güncellemesi
+
+GitHub 1.0.1 kopyası bulundu ve adayla birlikte yerel tampon sırası regresyonu geçti. Sunucu PHP dosyasının birebir kopyası henüz alınmadı. [Kurulum öncesi doğrulama ve cPanel dosya yolu](../../reference/zonguldak-audit-validation/seo-preinstall/GOREV-9B-DOGRULAMA.md).

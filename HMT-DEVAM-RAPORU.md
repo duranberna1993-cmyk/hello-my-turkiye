@@ -778,3 +778,7 @@ Yalnız staging Türkiye ana sayfasında kalan kontroller otomatik tamamlandı. 
 ## 25 Kasım 2026 — Görev 9 merkezî SEO adayı
 
 Sadece Zonguldak Diş Sağlığı TR/EN için merkezî profil ile tek çıktı sahibi hazırlandı. PHP sentetik testleri ve iki staging HTML kaydının 390/768/1440 px Chromium tekrarları geçti. Dört mükerrer sosyal alan teke indi, doğru konu URL/görsel ve görünür H1 doğrulandı. Staging noindex/nofollow korundu. TR'nin bölüm ItemList’i ve üç görünür işletme kaydı saklandı. EN’de işletme görünmediğinden liste eklenmedi. Kurulu 1.0.1 PHP kaynak görüntüleme isteği erişim reddi aldı. Hook sırası henüz sahada doğrulanmadı. Aday yüklenmedi/etkinleştirilmedi. [Kaynak, kök neden, test ve geri alma](plugins/hmt-topic-seo-center/README.md).
+
+## 25 Kasım 2026 — Görev 9B kurulum öncesi doğrulama
+
+Diş Sağlığı 1.0.1 PHP’si GitHub’da bulundu ve yerelde adayla birlikte çalıştırıldı. TR’de iç legacy tamponu ve dış merkezî tampon, EN’de yalnız merkezî tampon beklendiği gibi çalıştı. TR legacy JSON-LD’si kayıtlı staging çıktısıyla eşleşti. Yayındaki CSS repo dosyasıyla bayt düzeyinde aynı. İşletme ItemList’i render edilen kart verisine bağlı, beş kapsam dışı yanıt değişmedi. Sunucu PHP kopyası ve gerçek hook izi halen açık. [Kanıtlar, cPanel yolu ve regresyon testi](reference/zonguldak-audit-validation/seo-preinstall/GOREV-9B-DOGRULAMA.md). WordPress’e yükleme/etkinleştirme yapılmadı.
