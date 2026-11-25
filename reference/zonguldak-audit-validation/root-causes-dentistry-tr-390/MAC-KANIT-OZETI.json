@@ -1,0 +1,265 @@
+{
+  "runId": "2026-11-25T12-54-19.623Z-b5af78e1-cb08-490d-a2e3-2c9a27b547ae",
+  "build": {
+    "toolVersion": "1.0.0-rc.2",
+    "codeSha256": "089682a1b489162e959cefee0821cb171678f6c38dff4d5a251adf589315c6c1",
+    "releaseCommit": "87e6322f4b5ed5ea98c81ce3f65eda5b22ac1fd0",
+    "browserVersions": [
+      "159.0.8154.6"
+    ]
+  },
+  "summary": {
+    "pageCount": 1,
+    "completedCount": 1,
+    "failedCount": 0,
+    "pendingCount": 0,
+    "findingCount": 5,
+    "blockedRequestCount": 6,
+    "realNetworkErrorCount": 0,
+    "httpErrorCount": 0,
+    "toolErrorCount": 0,
+    "contextClosedCount": 0,
+    "cancelledCount": 0,
+    "screenshotIssueCount": 0,
+    "measurements": {
+      "planned": 1,
+      "pending": 0,
+      "completed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "Diş Sağlığı TR / 390 px",
+  "measurements": [
+    {
+      "width": 390,
+      "status": "completed",
+      "stage": "complete",
+      "browserVersion": "159.0.8154.6",
+      "httpStatus": 200,
+      "finalUrl": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+      "seoDifferences": []
+    }
+  ],
+  "svgErrors": [
+    {
+      "width": 390,
+      "kind": "undefined",
+      "text": "Error: <svg> attribute width: Expected length, \"undefined\".",
+      "url": "https://hellomyturkiye.com/hmt-test/wp-content/plugins/interactive-svg-map/assets/js/jquery.vmap.js?ver=1.0.0",
+      "line": 1260
+    },
+    {
+      "width": 390,
+      "kind": "undefined",
+      "text": "Error: <svg> attribute height: Expected length, \"undefined\".",
+      "url": "https://hellomyturkiye.com/hmt-test/wp-content/plugins/interactive-svg-map/assets/js/jquery.vmap.js?ver=1.0.0",
+      "line": 1261
+    },
+    {
+      "width": 390,
+      "kind": "NaN",
+      "text": "Error: <g> attribute transform: Expected number, \"scale(NaN) translate(N…\".",
+      "url": "https://hellomyturkiye.com/hmt-test/wp-content/plugins/interactive-svg-map/assets/js/jquery.vmap.js?ver=1.0.0",
+      "line": 1051
+    }
+  ],
+  "viewport": [
+    {
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "tienne": {
+        "cssUsesTienne": true,
+        "loadedFaces": 4,
+        "renderedSamples": [
+          {
+            "selector": "h1",
+            "fonts": []
+          },
+          {
+            "selector": "main p",
+            "fonts": [
+              {
+                "familyName": "Tienne",
+                "postScriptName": "Tienne-Regular",
+                "isCustomFont": true,
+                "glyphCount": 226
+              },
+              {
+                "familyName": "Georgia",
+                "postScriptName": "Georgia",
+                "isCustomFont": false,
+                "glyphCount": 13
+              }
+            ]
+          },
+          {
+            "selector": "footer a",
+            "fonts": [
+              {
+                "familyName": "Tienne",
+                "postScriptName": "Tienne-Bold",
+                "isCustomFont": true,
+                "glyphCount": 14
+              },
+              {
+                "familyName": "Georgia",
+                "postScriptName": "Georgia-Bold",
+                "isCustomFont": false,
+                "glyphCount": 1
+              }
+            ]
+          }
+        ],
+        "renderedTienne": true
+      }
+    }
+  ],
+  "openingFrames": [
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-01.png",
+      "elapsedMs": 1527.87890625,
+      "phase": "before-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-02.png",
+      "elapsedMs": 1682.43994140625,
+      "phase": "before-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-03.png",
+      "elapsedMs": 1749.10888671875,
+      "phase": "before-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-04.png",
+      "elapsedMs": 2032.453857421875,
+      "phase": "before-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-05.png",
+      "elapsedMs": 2282.46484375,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-06.png",
+      "elapsedMs": 3932.52880859375,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-07.png",
+      "elapsedMs": 3965.86376953125,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-08.png",
+      "elapsedMs": 3949.197021484375,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-09.png",
+      "elapsedMs": 3999.197998046875,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-10.png",
+      "elapsedMs": 4032.531005859375,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-11.png",
+      "elapsedMs": 4049.198974609375,
+      "phase": "after-domcontentloaded"
+    },
+    {
+      "path": "zonguldak-dentistry-tr/390px/opening-12.png",
+      "elapsedMs": 4065.865966796875,
+      "phase": "after-domcontentloaded"
+    }
+  ],
+  "seoFields": {
+    "title": [
+      "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+    ],
+    "h1": [
+      "Zonguldak"
+    ],
+    "robots": [
+      "nofollow, noindex"
+    ],
+    "canonical": [
+      "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry"
+    ],
+    "hreflang": [
+      {
+        "language": "tr",
+        "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry"
+      },
+      {
+        "language": "en",
+        "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry"
+      }
+    ],
+    "openGraph": {
+      "og:locale": [
+        "tr_TR",
+        "tr_TR"
+      ],
+      "og:locale:alternate": [
+        "en_US",
+        "en_US"
+      ],
+      "og:site_name": [
+        "Hello My Türkiye",
+        "Hello My Türkiye"
+      ],
+      "og:updated_time": [
+        "2026-11-24T23:03:28+03:00"
+      ],
+      "og:image:type": [
+        "image/jpeg"
+      ],
+      "og:title": [
+        "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+      ],
+      "og:description": [
+        "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:url": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry"
+      ],
+      "og:image": [
+        "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+      ],
+      "og:image:alt": [
+        "Smile yazısı ve diş bakım araçları bulunan gerçek klinik ortamı fotoğrafı"
+      ]
+    },
+    "twitter": {
+      "twitter:card": [
+        "summary_large_image",
+        "summary"
+      ],
+      "twitter:title": [
+        "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+        "Zonguldak | Hello My Türkiye"
+      ],
+      "twitter:label1": [
+        "Okuma süresi"
+      ],
+      "twitter:data1": [
+        "Bir dakikadan az"
+      ],
+      "twitter:description": [
+        "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+      ],
+      "twitter:image": [
+        "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+      ]
+    }
+  },
+  "schemaBlocks": 3
+}
