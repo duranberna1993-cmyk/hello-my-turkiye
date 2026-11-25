@@ -10,7 +10,7 @@ final class HMT_Registry_Topic_SEO {
             return;
         }
         $topic = $_GET['hmt_konu'];
-        if (!is_string($topic) || !HMT_Registry::topic($topic)) {
+        if (!is_string($topic) || ($topic !== 'health' && !HMT_Registry::topic($topic))) {
             return;
         }
         $id = get_queried_object_id();
