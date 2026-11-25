@@ -21,14 +21,19 @@ final class HMT_Registry_Design {
             if (shortcode_exists('hmt_sehir_sayfasi')
                 && trim((string) get_post_field('post_content', get_queried_object_id(), 'raw')) === '[hmt_sehir_sayfasi]') {
                 add_filter('astra_the_title_enabled', '__return_false', 1000);
+                $language = get_queried_object_id() === 7351 ? 'en' : 'tr';
+                add_filter('do_shortcode_tag', static function ($html, $tag) use ($language) {
+                    return $tag === 'hmt_sehir_sayfasi' ? HMT_Bartin_Editorial::render($html, $language) : $html;
+                }, 20, 2);
             }
             add_filter('body_class', static function (array $classes): array {
                 $classes[] = 'hmt-registry-typography';
                 return $classes;
             });
             add_action('wp_enqueue_scripts', static function () use ($plugin_file) {
+                wp_dequeue_style('astra-google-fonts');
                 wp_enqueue_style('hmt-registry-typography',
-                    plugins_url('assets/typography.css', $plugin_file), array(), '0.4.6');
+                    plugins_url('assets/typography.css', $plugin_file), array(), '0.4.9');
             }, 100);
         });
     }

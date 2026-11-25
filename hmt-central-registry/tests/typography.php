@@ -46,6 +46,9 @@ function wp_enqueue_style($handle, $url, $dependencies, $version) {
     $GLOBALS['styles'][$handle] = $url;
 }
 
+function wp_dequeue_style($handle) {
+}
+
 $staging = 'https://hellomyturkiye.com/hmt-test';
 $cases = array(
     array($staging, 7349, false, array(), true, true, '[hmt_sehir_sayfasi]', true),
