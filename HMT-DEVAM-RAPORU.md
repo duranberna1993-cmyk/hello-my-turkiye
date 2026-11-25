@@ -766,3 +766,7 @@ Aday HMT Interactive SVG Map Başlatma Koruması **0.1.0**, kaynak [7fe1afd](htt
 ## 25 Kasım 2026 — Görev 8 staging ön kontrolü
 
 Kullanıcı staging yükleme/etkinleştirme ve iki hedefin saha kabulünü onayladı. Paket SHA-256, site `258759328` ve Interactive SVG Map 3.0.0 doğrulandı. Ana sayfadaki gerçek Türkiye haritası Fla-shop ve 81 il yolu bulundu. WordPress bağlantısı yerel ZIP aktarımını başlatamadı. Tarayıcıdaki staging formu hazır, paket yüklenmedi ve etkinleştirilmedi. Saha kabulü bekliyor. [Ön kontrol kanıtı ve Mac kabul komutları](reference/zonguldak-audit-validation/GOREV-8-MAC-SAHA-KABULU.md).
+
+## 25 Kasım 2026 — Görev 8 staging etkinleştirmesi
+
+Kullanıcı 0.1.0 adayını yükledi. Site `258759328` üzerinde yalnız aday etkinleştirildi. Diş Sağlığı TR ve ana sayfa ön kontrollerinde doğru başlatıcı HTML'de görüldü ve ilgili SVG konsol hatası gözlenmedi. Fla-shop 81 il yolunu ve renk paletini korudu, üç genişliğe uyum sağladı. [Kanıtlar ve bağımsız Mac kabulü](reference/zonguldak-audit-validation/GOREV-8-MAC-SAHA-KABULU.md). Şehir hedefleri, tıklama, zoom ve ağ teyidi bekliyor.

@@ -40,3 +40,14 @@ Dizin taşındıysa yalnız yerel yolu değiştir. Kurulu Chromium kullanılacak
 4. Gerileme varsa yalnız yeni korumayı staging’de devre dışı bırakıp özgün başlatıcı ve Fla-shop haritasının dönmesini doğrula. Diğer eklentiyi kapatma. [Geri alma prosedürü](GOREV-8-STAGING-KURULUM-VE-GERI-ALMA.md).
 
 Tam tarama çalıştırılmaz. Gerçek saha kabulü yapılmadan durum başarılıya çevrilmez.
+
+## Sonraki kayıt — staging etkinleştirildi, bağımsız Mac kabulü bekliyor
+
+Kullanıcı ZIP'i staging yönetiminden kurdu. WordPress bağlantısı, etkinleştirme öncesi site `258759328` üzerinde aday **0.1.0**'ı kurulu/pasif ve özgün Interactive SVG Map **3.0.0**'ı etkin olarak doğruladı. Yalnız `hmt-svg-map-init-guard/hmt-svg-map-init-guard` etkinleştirildi. WordPress sonucu `activated`, `active=true`.
+
+- Diş Sağlığı TR 390 px ön kontrolünde `#vmap` sayısı 0, aday `assets/interactive-map.js?ver=0.1.0` HTML'de tek. Özgün başlatıcı HTML'de yok, JQVMap motoru ve Türkiye veri kaynakları korunuyor. Bağlı tarayıcının konsolunda ilgili SVG undefined/NaN mesajı saptanmadı.
+- Staging ana sayfasında aday başlatıcı HTML'de tek ve özgün motor/veri kaynakları korunuyor. Fla-shop haritası 81 bölge yolu oluşturdu. Başlangıçla aynı 34 il dolgu rengi ve örnek ilk beş yol rengi gözlendi. İlgili SVG konsol hatası görülmedi.
+- Aktif ana sayfa sekmesinde 1440 / 768 / 390 px ölçüldü. Harita SVG genişlikleri sırasıyla 706 / 687 / 309 px. Her ölçümde 81 yol bulundu ve geçici viewport ayarı sıfırlandı.
+- Bu kontrol DOM script URL’lerini ve konsol kaydını doğruladı. Aday JS'nin ağ yanıtı, şehir bağlantılarının hedefleri, tıklama ve zoom işlevleri bağımsız Mac kabulünde ayrıca kontrol edilecek. Etkinleştirme sonrası gerileme gözlenmediği için geri alma uygulanmadı. Görev 8 henüz kabul edilmiş sayılmaz.
+
+Bağımsız Mac kabulünde yukarıdaki doğrulama komutları ve iki hedefle sınırlı saha adımları uygulanır. Bir gerilemede yalnız yeni koruma eklentisi staging’de devre dışı bırakılır.
