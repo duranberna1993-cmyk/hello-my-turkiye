@@ -770,3 +770,7 @@ Kullanıcı staging yükleme/etkinleştirme ve iki hedefin saha kabulünü onayl
 ## 25 Kasım 2026 — Görev 8 staging etkinleştirmesi
 
 Kullanıcı 0.1.0 adayını yükledi. Site `258759328` üzerinde yalnız aday etkinleştirildi. Diş Sağlığı TR ve ana sayfa ön kontrollerinde doğru başlatıcı HTML'de görüldü ve ilgili SVG konsol hatası gözlenmedi. Fla-shop 81 il yolunu ve renk paletini korudu, üç genişliğe uyum sağladı. [Kanıtlar ve bağımsız Mac kabulü](reference/zonguldak-audit-validation/GOREV-8-MAC-SAHA-KABULU.md). Şehir hedefleri, tıklama, zoom ve ağ teyidi bekliyor.
+
+## 25 Kasım 2026 — Görev 8 otomatik ana sayfa saha kabulü
+
+Yalnız staging Türkiye ana sayfasında kalan kontroller otomatik tamamlandı. 1440/768/390 px’de 81/81 il rengi eşleşti. Bağlantı atanan 28 ilin tıklama hedefleri 28/28 eşleşti, navigasyonlar ağa çıkmadan engellendi. Adana hover üç boyutta geçti. Zoom kontrolleri DOM’da mevcut, kullanıcıya görünür değil. Koruma başlatıcısı HTTP 200, ilgili SVG hatası 0. Diş Sağlığı Mac testinin tamamlandığı kullanıcı tarafından bildirildi. Harita, imza ve WordPress üzerinde değişiklik yapılmadı. [Rapor, otomatik test ve kanıtlar](reference/zonguldak-audit-validation/home-map-acceptance/ANA-SAYFA-SAHA-KABULU.md).

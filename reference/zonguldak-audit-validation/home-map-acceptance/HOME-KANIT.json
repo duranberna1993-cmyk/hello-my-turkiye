@@ -1,0 +1,709 @@
+{
+  "scope": "https://hellomyturkiye.com/hmt-test/",
+  "browser": "158.0.8127.0",
+  "result": "passed",
+  "failure": null,
+  "requestTransport": "Node GET, manual redirects, Chromium fulfillment",
+  "networkDocuments": [
+    {
+      "url": "https://hellomyturkiye.com/hmt-test/",
+      "kind": "document",
+      "status": 200
+    }
+  ],
+  "guardResponses": [
+    {
+      "url": "https://hellomyturkiye.com/hmt-test/wp-content/plugins/hmt-svg-map-init-guard/assets/interactive-map.js?ver=0.1.0",
+      "kind": "script",
+      "status": 200
+    }
+  ],
+  "mapConfigResponse": [
+    {
+      "url": "https://hellomyturkiye.com/hmt-test/index.php?freemap_js_data=true&map_id=0&r=85681",
+      "kind": "script",
+      "status": 200
+    }
+  ],
+  "svgErrors": [],
+  "viewportChecks": [
+    {
+      "width": 1440,
+      "mapWidth": 706,
+      "paths": 81,
+      "uniqueColors": 34,
+      "colorMatches": 81,
+      "guardScripts": 1,
+      "originalScripts": 0,
+      "orderedFillsSha256": "3d029b734cf8ccf42874e315206302f9142cb303d513f5e3308b36bd808c7676"
+    },
+    {
+      "width": 768,
+      "mapWidth": 702,
+      "paths": 81,
+      "uniqueColors": 34,
+      "colorMatches": 81,
+      "guardScripts": 1,
+      "originalScripts": 0,
+      "orderedFillsSha256": "3d029b734cf8ccf42874e315206302f9142cb303d513f5e3308b36bd808c7676"
+    },
+    {
+      "width": 390,
+      "mapWidth": 324,
+      "paths": 81,
+      "uniqueColors": 34,
+      "colorMatches": 81,
+      "guardScripts": 1,
+      "originalScripts": 0,
+      "orderedFillsSha256": "3d029b734cf8ccf42874e315206302f9142cb303d513f5e3308b36bd808c7676"
+    }
+  ],
+  "interactions": [
+    {
+      "width": 1440,
+      "hover": "#2e3f50",
+      "zoom": {
+        "status": "controls-not-visible",
+        "plus": 1,
+        "minus": 1
+      }
+    },
+    {
+      "width": 768,
+      "hover": "#2e3f50",
+      "zoom": {
+        "status": "controls-not-visible",
+        "plus": 1,
+        "minus": 1
+      }
+    },
+    {
+      "width": 390,
+      "hover": "#2e3f50",
+      "zoom": {
+        "status": "controls-not-visible",
+        "plus": 1,
+        "minus": 1
+      }
+    }
+  ],
+  "hoverSample": {
+    "key": "st1",
+    "name": "Adana",
+    "link": "https://hellomyturkiye.com/hmt-test/category/adana/",
+    "color": "#f01818",
+    "hover": "#2e3f50"
+  },
+  "provinceCount": 81,
+  "provinceColors": [
+    {
+      "key": "st1",
+      "name": "Adana",
+      "color": "#f01818"
+    },
+    {
+      "key": "st2",
+      "name": "Adıyaman",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st3",
+      "name": "Afyonkarahisar",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st4",
+      "name": "Ağrı",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st5",
+      "name": "Aksaray",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st6",
+      "name": "Amasya",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st7",
+      "name": "Ankara",
+      "color": "#ec903e"
+    },
+    {
+      "key": "st8",
+      "name": "Antalya",
+      "color": "#00c01a"
+    },
+    {
+      "key": "st9",
+      "name": "Artvin",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st10",
+      "name": "Aydın",
+      "color": "#000000"
+    },
+    {
+      "key": "st11",
+      "name": "Balıkesir",
+      "color": "#af77bb"
+    },
+    {
+      "key": "st12",
+      "name": "Batman",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st13",
+      "name": "Bayburt",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st14",
+      "name": "Bilecik",
+      "color": "#c227ef"
+    },
+    {
+      "key": "st15",
+      "name": "Bingöl",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st16",
+      "name": "Bitlis",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st17",
+      "name": "Bolu",
+      "color": "#ecef0f"
+    },
+    {
+      "key": "st18",
+      "name": "Burdur",
+      "color": "#ff0c22"
+    },
+    {
+      "key": "st19",
+      "name": "Bursa",
+      "color": "#24b53c"
+    },
+    {
+      "key": "st20",
+      "name": "Denizli",
+      "color": "#5e402a"
+    },
+    {
+      "key": "st21",
+      "name": "Diyarbakır",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st22",
+      "name": "Edirne",
+      "color": "#baea21"
+    },
+    {
+      "key": "st23",
+      "name": "Elazığ",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st24",
+      "name": "Erzincan",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st25",
+      "name": "Erzurum",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st26",
+      "name": "Eskişehir",
+      "color": "#102c48"
+    },
+    {
+      "key": "st27",
+      "name": "Gaziantep",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st28",
+      "name": "Giresun",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st29",
+      "name": "Gümüşhane",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st30",
+      "name": "Hakkâri",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st31",
+      "name": "Hatay",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st32",
+      "name": "Isparta",
+      "color": "#feb200"
+    },
+    {
+      "key": "st33",
+      "name": "Istanbul",
+      "color": "#281a82"
+    },
+    {
+      "key": "st34",
+      "name": "İzmir",
+      "color": "#e13f97"
+    },
+    {
+      "key": "st35",
+      "name": "Kahramanmaraş",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st36",
+      "name": "Karaman",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st37",
+      "name": "Kars",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st38",
+      "name": "Kastamonu",
+      "color": "#e80ef0"
+    },
+    {
+      "key": "st39",
+      "name": "Kayseri",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st40",
+      "name": "Kırıkkale",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st41",
+      "name": "Kırklareli",
+      "color": "#9a77bb"
+    },
+    {
+      "key": "st42",
+      "name": "Kırşehir",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st43",
+      "name": "Kocaeli",
+      "color": "#0d601f"
+    },
+    {
+      "key": "st44",
+      "name": "Konya",
+      "color": "#3b21a9"
+    },
+    {
+      "key": "st45",
+      "name": "Kütahya",
+      "color": "#1e32cf"
+    },
+    {
+      "key": "st46",
+      "name": "Malatya",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st47",
+      "name": "Manisa",
+      "color": "#e9e73c"
+    },
+    {
+      "key": "st48",
+      "name": "Mardin",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st49",
+      "name": "Mersin",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st50",
+      "name": "Muğla",
+      "color": "#20eeff"
+    },
+    {
+      "key": "st51",
+      "name": "Muş",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st52",
+      "name": "Nevşehir",
+      "color": "#eeff13"
+    },
+    {
+      "key": "st53",
+      "name": "Niğde",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st54",
+      "name": "Ordu",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st55",
+      "name": "Rize",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st56",
+      "name": "Sakarya",
+      "color": "#97bb77"
+    },
+    {
+      "key": "st57",
+      "name": "Samsun",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st58",
+      "name": "Şanlıurfa",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st59",
+      "name": "Siirt",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st60",
+      "name": "Sinop",
+      "color": "#1dd017"
+    },
+    {
+      "key": "st61",
+      "name": "Şırnak",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st62",
+      "name": "Sivas",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st63",
+      "name": "Tekirdağ",
+      "color": "#ffffff"
+    },
+    {
+      "key": "st64",
+      "name": "Tokat",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st65",
+      "name": "Trabzon",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st66",
+      "name": "Tunceli",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st67",
+      "name": "Uşak",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st68",
+      "name": "Van",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st69",
+      "name": "Yozgat",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st70",
+      "name": "Zonguldak",
+      "color": "#4a4d3a"
+    },
+    {
+      "key": "st71",
+      "name": "Çanakkale",
+      "color": "#76a336"
+    },
+    {
+      "key": "st72",
+      "name": "Çankırı",
+      "color": "#9110e7"
+    },
+    {
+      "key": "st73",
+      "name": "Çorum",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st74",
+      "name": "Osmaniye",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st75",
+      "name": "Kilis",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st76",
+      "name": "Iğdır",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st77",
+      "name": "Ardahan",
+      "color": "#7798bb"
+    },
+    {
+      "key": "st78",
+      "name": "Karabük",
+      "color": "#bb77a5"
+    },
+    {
+      "key": "st79",
+      "name": "Bartın",
+      "color": "#7e472c"
+    },
+    {
+      "key": "st80",
+      "name": "Yalova",
+      "color": "#20bad7"
+    },
+    {
+      "key": "st81",
+      "name": "Düzce",
+      "color": "#ef0f12"
+    }
+  ],
+  "linkChecks": [
+    {
+      "province": "Adana",
+      "target": "https://hellomyturkiye.com/hmt-test/category/adana/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/category/adana/"
+      ]
+    },
+    {
+      "province": "Antalya",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/antalya/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/antalya/"
+      ]
+    },
+    {
+      "province": "Aydın",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/aydin",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/aydin"
+      ]
+    },
+    {
+      "province": "Balıkesir",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/balikesir/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/balikesir/"
+      ]
+    },
+    {
+      "province": "Bilecik",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/bilecik/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/bilecik/"
+      ]
+    },
+    {
+      "province": "Bolu",
+      "target": "https://hellomyturkiye.com/hmt-test/bolu",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/bolu"
+      ]
+    },
+    {
+      "province": "Burdur",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/burdur/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/burdur/"
+      ]
+    },
+    {
+      "province": "Bursa",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/bursa/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/bursa/"
+      ]
+    },
+    {
+      "province": "Denizli",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/denizli/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/denizli/"
+      ]
+    },
+    {
+      "province": "Edirne",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/edirne/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/edirne/"
+      ]
+    },
+    {
+      "province": "Isparta",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/isparta/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/isparta/"
+      ]
+    },
+    {
+      "province": "Istanbul",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/istanbul/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/istanbul/"
+      ]
+    },
+    {
+      "province": "İzmir",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/izmir/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/izmir/"
+      ]
+    },
+    {
+      "province": "Kastamonu",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/kastamonu/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/kastamonu/"
+      ]
+    },
+    {
+      "province": "Kırklareli",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/kirklareli/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/kirklareli/"
+      ]
+    },
+    {
+      "province": "Kocaeli",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/kocaeli/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/kocaeli/"
+      ]
+    },
+    {
+      "province": "Konya",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/konya/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/konya/"
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/kutahya/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/kutahya/"
+      ]
+    },
+    {
+      "province": "Manisa",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/manisa/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/manisa/"
+      ]
+    },
+    {
+      "province": "Muğla",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/mugla/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/mugla/"
+      ]
+    },
+    {
+      "province": "Nevşehir",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/nevsehir/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/nevsehir/"
+      ]
+    },
+    {
+      "province": "Sakarya",
+      "target": "https://hellomyturkiye.com/hmt-test/sakarya",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sakarya"
+      ]
+    },
+    {
+      "province": "Sinop",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/sinop/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/sinop/"
+      ]
+    },
+    {
+      "province": "Çanakkale",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/canakkale/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/canakkale/"
+      ]
+    },
+    {
+      "province": "Çankırı",
+      "target": "https://hellomyturkiye.com/hmt-test/cankiri/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/cankiri/"
+      ]
+    },
+    {
+      "province": "Karabük",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/karabuk/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/karabuk/"
+      ]
+    },
+    {
+      "province": "Yalova",
+      "target": "https://hellomyturkiye.com/hmt-test/sehirler/yalova/",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/sehirler/yalova/"
+      ]
+    },
+    {
+      "province": "Düzce",
+      "target": "https://hellomyturkiye.com/hmt-test/duzce",
+      "actual": [
+        "https://hellomyturkiye.com/hmt-test/duzce"
+      ]
+    }
+  ],
+  "unlinkedProvinceCount": 53,
+  "unlinkedClickSample": {
+    "province": "Adıyaman",
+    "blocked": []
+  },
+  "blockedNavigationCount": 28
+}
