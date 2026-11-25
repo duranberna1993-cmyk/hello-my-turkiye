@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Merkezî Kayıt Sistemi
  * Description: Shared province, topic and media registry with an opt-in Zonguldak home adapter.
- * Version: 0.4.15
+ * Version: 0.4.16
  * Requires PHP: 7.4
  */
 
