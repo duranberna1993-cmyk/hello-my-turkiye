@@ -4,6 +4,18 @@ final class HMT_Registry_Audit {
     private const OPTION = 'hmt_registry_audit_snapshot';
     private const ACTION = 'hmt_registry_import_audit';
 
+    public static function seed_staging(): void {
+        $base = trailingslashit(home_url());
+        if ($base !== 'https://hellomyturkiye.com/hmt-test/' || get_option(self::OPTION, false) !== false) {
+            return;
+        }
+        $snapshot = require __DIR__ . '/../data/staging-audit.php';
+        $result = self::validate($snapshot, $base);
+        if ($result !== null) {
+            add_option(self::OPTION, $result, '', false);
+        }
+    }
+
     public static function import(): void {
         if (!current_user_can('manage_options')) {
             wp_die('Bu işlem için yönetici yetkisi gerekiyor.', '', array('response' => 403));
@@ -50,12 +62,12 @@ final class HMT_Registry_Audit {
             $flags = array();
             foreach (array_slice($row['observations'], 0, 30) as $flag) {
                 if (is_string($flag) && preg_match('/^[a-z0-9:_-]{1,55}$/D', $flag)) {
-                    $flags[] = $flag;
+                    $flags[$flag] = $flag;
                 }
             }
             $pages[$row['url']] = array(
                 'url' => $row['url'], 'http' => $row['http'], 'noindex' => $row['noindex'],
-                'central_typography' => $row['central_typography'], 'observations' => $flags,
+                'central_typography' => $row['central_typography'], 'observations' => array_values($flags),
             );
         }
         return array('started_utc' => $snapshot['started_utc'], 'pages' => $pages);
@@ -76,7 +88,7 @@ final class HMT_Registry_Audit {
         <?php if (empty($snapshot['pages'])) { return; } ?>
         <p><?php echo esc_html($snapshot['started_utc'] . ' · ' . count($snapshot['pages']) . ' adres'); ?></p>
         <table class="widefat striped">
-            <thead><tr><th>Adres</th><th>HTTP</th><th>Noindex</th><th>Merkezî tipografi</th><th>HTML bulguları</th></tr></thead>
+            <thead><tr><th>Adres</th><th>HTTP</th><th>Noindex</th><th>Merkezî tipografi</th><th>Bulgu · önem · durum</th></tr></thead>
             <tbody>
             <?php foreach ($snapshot['pages'] as $row) : ?>
                 <tr>
@@ -84,11 +96,23 @@ final class HMT_Registry_Audit {
                     <td><?php echo esc_html($row['http'] ? (string) $row['http'] : 'Ölçülemedi'); ?></td>
                     <td><?php echo esc_html($row['noindex'] === null ? 'Ölçülemedi' : ($row['noindex'] ? 'Var' : 'Bulunamadı')); ?></td>
                     <td><?php echo esc_html($row['central_typography'] ? 'Yüklendi' : 'Ölçülen yanıtta yok'); ?></td>
-                    <td><?php echo esc_html(implode(', ', $row['observations'])); ?></td>
+                    <td>
+                        <?php if (!$row['observations']) : ?>Bu taramada HTML bulgusu yok.<?php endif; ?>
+                        <?php foreach ($row['observations'] as $flag) : ?>
+                            <div><?php echo esc_html($flag . ' · ' . self::severity($flag) . ' · Açık (tarama anında)'); ?></div>
+                        <?php endforeach; ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
         <?php
+    }
+
+    private static function severity(string $flag): string {
+        if (in_array($flag, array('multiple:robots', 'multiple:canonical', 'missing:canonical', 'h1_count'), true)) {
+            return 'Yüksek';
+        }
+        return 'Orta';
     }
 }
