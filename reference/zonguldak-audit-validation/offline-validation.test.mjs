@@ -143,7 +143,13 @@ test("production Playwright scanner captures SVG, SEO and true versus clipped ov
           if (browserScenario === "disposed" && contextOptions.viewport.width === 390) {
             const disposed = await request.newContext();
             await disposed.dispose();
-            return disposed.get(local + url.pathname);
+            try {
+              return await disposed.get(local + url.pathname);
+            } catch (error) {
+              assert.match(String(error), /closed|disposed/i);
+              // Playwright versions use different wording for this lifecycle error.
+              throw new Error("route.fetch: Request context disposed.", { cause: error });
+            }
           }
           return localApi.get(local + url.pathname + url.search, {
             ...fetchOptions,
@@ -185,6 +191,7 @@ test("production Playwright scanner captures SVG, SEO and true versus clipped ov
     assert.ok(good.errors.console.some(entry => /svg.*width.*undefined/.test(entry.text)));
     assert.ok(good.errors.console.some(entry => /svg.*height.*undefined/.test(entry.text)));
     assert.ok(good.errors.console.some(entry => /transform.*NaN/.test(entry.text)));
+    console.log("SVG: 3 console signatures; SEO: title changed; 390px clipped / 320px document 430px.");
     assert.equal(good.findings.filter(finding => /svg|NaN/.test(finding.title)).length, 0);
     assert.deepEqual((await readFile(join(outputDir, at(390).firstScreen))).subarray(0, 8),
       Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
@@ -197,6 +204,8 @@ test("production Playwright scanner captures SVG, SEO and true versus clipped ov
     assert.ok(!hits.includes(asset + "target.js"));
     assert.ok(reset.errors.failedRequests.some(entry => /ECONNRESET|socket hang up/i.test(entry.error)));
     assert.equal(reset.status, "failed", "unsettled blocking script times out with the current catch");
+    assert.ok(reset.findings.some(entry => /goto: Timeout/.test(entry.detail)));
+    console.log("Redirects blocked before target request; reset leaves a navigation timeout.");
 
     browserScenario = "aborted";
     const aborted = await scan();
@@ -211,6 +220,8 @@ test("production Playwright scanner captures SVG, SEO and true versus clipped ov
     assert.ok(disposed.errors.failedRequests.some(entry => /disposed/i.test(entry.error)));
     assert.ok(disposed.findings.some(entry => entry.title.includes("390px") && /Timeout/.test(entry.detail)));
 
+    console.log("ERR_ABORTED captured; disposed context leaves only the 390px viewport incomplete.");
+
     // Load the actual CLI report builder without executing its live entry point.
     const source = await readFile(new URL("./cli.js", import.meta.url), "utf8");
     const entry = source.lastIndexOf("\nrun().catch(");
@@ -224,6 +235,7 @@ test("production Playwright scanner captures SVG, SEO and true versus clipped ov
       assert.equal(createReport("fixture", "pilot", [good], 2).passed, false);
       assert.equal(createReport("fixture", "pilot", [good], 2).summary.failedCount, 1);
       assert.equal(createReport("fixture", "pilot", [{ ...good, viewports: [at(390), at(390), at(390), at(390)] }], 1).passed, false);
+      console.log("CLI acceptance rejects a failed, a missing, and a duplicate viewport case.");
     } finally {
       await rm(moduleFile);
     }
