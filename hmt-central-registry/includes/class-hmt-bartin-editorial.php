@@ -32,6 +32,8 @@ final class HMT_Bartin_Editorial {
         }
         $legacy = 'https://hellomyturkiye.com/wp-content/uploads/2026/11/';
         $html = strtr($html, array(
+            '<div class="ht-feature" style="background-image:url(\'' . $legacy . 'denizli-pamukkale.jpg' =>
+                '<div class="ht-feature" style="background-image:url(\'' . esc_url($forest),
             $legacy . 'denizli-pamukkale.jpg' => esc_url($image),
             $legacy . 'Denizli-gezilecek-yerler.jpg' => esc_url($image),
             $legacy . 'Denizli-Gastronomi.jpg' => esc_url($forest),
@@ -50,8 +52,31 @@ final class HMT_Bartin_Editorial {
                 $copy('Tarihî limanı, akarsu kıyısını ve ormanları keşfedin.',
                     'Explore the historic harbour, riverfront and forest landscapes.'),
         ));
+        $contact = esc_url(home_url($en ? '/en/contact-us/' : '/iletisim/'));
+        $directory = esc_url(home_url($en ? '/en/add-listing/' : '/listeleme-ekle/'));
+        $html = preg_replace(
+            '~<a\b[^>]*href="#"[^>]*class="ht-(?:nav-link|mobile-link|mobile-account-btn|account-btn|footer-link)"[^>]*>[^<]*</a>~u',
+            '',
+            $html
+        ) ?? $html;
+        $html = preg_replace_callback('~<a\b[^>]*class="(ht-btn-add-biz|ht-btn-outline)"[^>]*>[^<]*</a>~u',
+            static function ($match) use ($copy, $contact, $directory) {
+                $class = $match[1];
+                if (strpos($match[0], 'Tanıtım ve Reklam') !== false) {
+                    return '<a class="' . $class . '" href="' . $contact . '">'
+                        . $copy('Tanıtım ve reklam bilgisi', 'Advertising information') . ' →</a>';
+                }
+                if ($class === 'ht-btn-outline' && strpos($match[0], 'İşletme Girişi') !== false) {
+                    return '';
+                }
+                if ($class === 'ht-btn-add-biz' && strpos($match[0], 'İşletmeni Ekle') !== false) {
+                    return '<a class="' . $class . '" href="' . $directory . '">'
+                        . $copy('İşletmeni Ekle', 'List your business') . ' →</a>';
+                }
+                return $match[0];
+            }, $html) ?? $html;
         if ($en) {
-            $html = str_replace(esc_url(home_url('/listeleme-ekle/')), esc_url(home_url('/en/add-listing/')), $html);
+            $html = str_replace(esc_url(home_url('/listeleme-ekle/')), $directory, $html);
         }
         $labels = array(
             'Gezilecek Yerler' => 'Places to visit', 'Ulaşım Rehberi' => 'Getting around',
@@ -80,6 +105,9 @@ final class HMT_Bartin_Editorial {
             'Şehirler' => 'Cities', 'Keşfet' => 'Explore', 'KEŞFET' => 'EXPLORE', 'Ara' => 'Search', 'Menü' => 'Menu',
             'İletişim' => 'Contact', 'Gizlilik Politikası' => 'Privacy policy', 'Kullanım Koşulları' => 'Terms of use',
             'Tüm hakları saklıdır.' => 'All rights reserved.',
+            'İşletmeler İçin' => 'For businesses',
+            "İşletmenizi Hello My Türkiye'ye ekleyin ve Türkiye'yi keşfeden ziyaretçilere ulaşın." =>
+                'List your business and reach visitors exploring Türkiye.',
         );
         if ($en) {
             $html = preg_replace_callback('~>([^<>]+)<|\b(aria-label|placeholder)="([^"]*)"~u', static function ($m) use ($labels) {

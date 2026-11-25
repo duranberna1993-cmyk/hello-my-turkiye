@@ -22,6 +22,15 @@ final class HMT_Registry_Design {
                 && trim((string) get_post_field('post_content', get_queried_object_id(), 'raw')) === '[hmt_sehir_sayfasi]') {
                 add_filter('astra_the_title_enabled', '__return_false', 1000);
                 $language = get_queried_object_id() === 7351 ? 'en' : 'tr';
+                add_filter('thinkrank_served_description', static function ($value, $id) use ($language) {
+                    if ($value || $id !== get_queried_object_id()
+                        || get_post_meta($id, '_thinkrank_meta_description', true)) {
+                        return $value;
+                    }
+                    return $language === 'en'
+                        ? 'Explore Bartın’s four districts, from the Bartın River and the harbours of Amasra to the coast of Kurucaşile and the forests of Ulus.'
+                        : 'Bartın Çayı kıyısından Amasra limanlarına, Kurucaşile kıyılarına ve Ulus ormanlarına uzanan dört ilçeyi keşfedin.';
+                }, 20, 2);
                 add_filter('do_shortcode_tag', static function ($html, $tag) use ($language) {
                     return $tag === 'hmt_sehir_sayfasi' ? HMT_Bartin_Editorial::render($html, $language) : $html;
                 }, 20, 2);
