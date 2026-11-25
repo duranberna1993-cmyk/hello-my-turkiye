@@ -1,0 +1,313 @@
+{
+  "name": "Zonguldak 44 TR/EN aday görünüm — hastaneler ve tatil planlayıcı hariç",
+  "pages": [
+    {
+      "id": "zonguldak-main-tr",
+      "name": "Zonguldak ana sayfa",
+      "language": "tr",
+      "topic": "main",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/"
+    },
+    {
+      "id": "zonguldak-places-tr",
+      "name": "Gezilecek Yerler",
+      "language": "tr",
+      "topic": "places",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=places"
+    },
+    {
+      "id": "zonguldak-events-tr",
+      "name": "Etkinlik ve Deneyimler",
+      "language": "tr",
+      "topic": "events",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=events"
+    },
+    {
+      "id": "zonguldak-restaurants-tr",
+      "name": "Restoranlar",
+      "language": "tr",
+      "topic": "restaurants",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=restaurants"
+    },
+    {
+      "id": "zonguldak-accommodation-tr",
+      "name": "Konaklama",
+      "language": "tr",
+      "topic": "accommodation",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=accommodation"
+    },
+    {
+      "id": "zonguldak-beaches-tr",
+      "name": "Deniz ve Plajlar",
+      "language": "tr",
+      "topic": "beaches",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=beaches"
+    },
+    {
+      "id": "zonguldak-transport-tr",
+      "name": "Ulaşım",
+      "language": "tr",
+      "topic": "transport",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=transport"
+    },
+    {
+      "id": "zonguldak-history-tr",
+      "name": "Tarih ve Kültür",
+      "language": "tr",
+      "topic": "history",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=history"
+    },
+    {
+      "id": "zonguldak-shopping-tr",
+      "name": "Alışveriş",
+      "language": "tr",
+      "topic": "shopping",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=shopping"
+    },
+    {
+      "id": "zonguldak-education-tr",
+      "name": "Eğitim",
+      "language": "tr",
+      "topic": "education",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=education"
+    },
+    {
+      "id": "zonguldak-economy-tr",
+      "name": "Ekonomi ve OSB",
+      "language": "tr",
+      "topic": "economy",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=economy"
+    },
+    {
+      "id": "zonguldak-municipality-tr",
+      "name": "Belediyecilik ve Projeler",
+      "language": "tr",
+      "topic": "municipality",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=municipality"
+    },
+    {
+      "id": "zonguldak-sports-tr",
+      "name": "Spor",
+      "language": "tr",
+      "topic": "sports",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=sports"
+    },
+    {
+      "id": "zonguldak-about-tr",
+      "name": "Hakkında",
+      "language": "tr",
+      "topic": "about",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=about"
+    },
+    {
+      "id": "zonguldak-health-tr",
+      "name": "Sağlık",
+      "language": "tr",
+      "topic": "health",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=health"
+    },
+    {
+      "id": "zonguldak-medical-tr",
+      "name": "Medikal",
+      "language": "tr",
+      "topic": "medical",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical"
+    },
+    {
+      "id": "zonguldak-pharmacies-tr",
+      "name": "Eczaneler",
+      "language": "tr",
+      "topic": "pharmacies",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=pharmacies"
+    },
+    {
+      "id": "zonguldak-private_clinics-tr",
+      "name": "Özel Klinikler",
+      "language": "tr",
+      "topic": "private_clinics",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=private_clinics"
+    },
+    {
+      "id": "zonguldak-dentistry-tr",
+      "name": "Diş Sağlığı",
+      "language": "tr",
+      "topic": "dentistry",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry"
+    },
+    {
+      "id": "zonguldak-psychology-tr",
+      "name": "Psikoloji",
+      "language": "tr",
+      "topic": "psychology",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=psychology"
+    },
+    {
+      "id": "zonguldak-opticians-tr",
+      "name": "Optikler",
+      "language": "tr",
+      "topic": "opticians",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=opticians"
+    },
+    {
+      "id": "zonguldak-hearing_aids-tr",
+      "name": "İşitme Cihazları",
+      "language": "tr",
+      "topic": "hearing_aids",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=hearing_aids"
+    },
+    {
+      "id": "zonguldak-main-en",
+      "name": "Zonguldak ana sayfa",
+      "language": "en",
+      "topic": "main",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/"
+    },
+    {
+      "id": "zonguldak-places-en",
+      "name": "Gezilecek Yerler",
+      "language": "en",
+      "topic": "places",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=places"
+    },
+    {
+      "id": "zonguldak-events-en",
+      "name": "Etkinlik ve Deneyimler",
+      "language": "en",
+      "topic": "events",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=events"
+    },
+    {
+      "id": "zonguldak-restaurants-en",
+      "name": "Restoranlar",
+      "language": "en",
+      "topic": "restaurants",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=restaurants"
+    },
+    {
+      "id": "zonguldak-accommodation-en",
+      "name": "Konaklama",
+      "language": "en",
+      "topic": "accommodation",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=accommodation"
+    },
+    {
+      "id": "zonguldak-beaches-en",
+      "name": "Deniz ve Plajlar",
+      "language": "en",
+      "topic": "beaches",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=beaches"
+    },
+    {
+      "id": "zonguldak-transport-en",
+      "name": "Ulaşım",
+      "language": "en",
+      "topic": "transport",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=transport"
+    },
+    {
+      "id": "zonguldak-history-en",
+      "name": "Tarih ve Kültür",
+      "language": "en",
+      "topic": "history",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=history"
+    },
+    {
+      "id": "zonguldak-shopping-en",
+      "name": "Alışveriş",
+      "language": "en",
+      "topic": "shopping",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=shopping"
+    },
+    {
+      "id": "zonguldak-education-en",
+      "name": "Eğitim",
+      "language": "en",
+      "topic": "education",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=education"
+    },
+    {
+      "id": "zonguldak-economy-en",
+      "name": "Ekonomi ve OSB",
+      "language": "en",
+      "topic": "economy",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=economy"
+    },
+    {
+      "id": "zonguldak-municipality-en",
+      "name": "Belediyecilik ve Projeler",
+      "language": "en",
+      "topic": "municipality",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=municipality"
+    },
+    {
+      "id": "zonguldak-sports-en",
+      "name": "Spor",
+      "language": "en",
+      "topic": "sports",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=sports"
+    },
+    {
+      "id": "zonguldak-about-en",
+      "name": "Hakkında",
+      "language": "en",
+      "topic": "about",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=about"
+    },
+    {
+      "id": "zonguldak-health-en",
+      "name": "Sağlık",
+      "language": "en",
+      "topic": "health",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=health"
+    },
+    {
+      "id": "zonguldak-medical-en",
+      "name": "Medikal",
+      "language": "en",
+      "topic": "medical",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=medical"
+    },
+    {
+      "id": "zonguldak-pharmacies-en",
+      "name": "Eczaneler",
+      "language": "en",
+      "topic": "pharmacies",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=pharmacies"
+    },
+    {
+      "id": "zonguldak-private_clinics-en",
+      "name": "Özel Klinikler",
+      "language": "en",
+      "topic": "private_clinics",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=private_clinics"
+    },
+    {
+      "id": "zonguldak-dentistry-en",
+      "name": "Diş Sağlığı",
+      "language": "en",
+      "topic": "dentistry",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry"
+    },
+    {
+      "id": "zonguldak-psychology-en",
+      "name": "Psikoloji",
+      "language": "en",
+      "topic": "psychology",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=psychology"
+    },
+    {
+      "id": "zonguldak-opticians-en",
+      "name": "Optikler",
+      "language": "en",
+      "topic": "opticians",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=opticians"
+    },
+    {
+      "id": "zonguldak-hearing_aids-en",
+      "name": "İşitme Cihazları",
+      "language": "en",
+      "topic": "hearing_aids",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=hearing_aids"
+    }
+  ]
+}

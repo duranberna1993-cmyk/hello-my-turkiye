@@ -1,0 +1,19 @@
+{
+  "name": "Zonguldak TR/EN pilot",
+  "pages": [
+    {
+      "id": "zonguldak-main-tr",
+      "name": "Zonguldak ana sayfa",
+      "language": "tr",
+      "topic": "main",
+      "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/"
+    },
+    {
+      "id": "zonguldak-main-en",
+      "name": "Zonguldak ana sayfa",
+      "language": "en",
+      "topic": "main",
+      "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/"
+    }
+  ]
+}

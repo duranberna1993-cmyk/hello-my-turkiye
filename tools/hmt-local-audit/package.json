@@ -1,0 +1,31 @@
+{
+  "name": "hmt-local-audit",
+  "version": "1.0.0-rc.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pilot": "tsc --noEmit false --outDir dist && node dist/cli.js pilot",
+    "full": "npm run typecheck && npm test && tsc --noEmit false --outDir dist && node dist/cli.js full",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/*.test.ts",
+    "build": "tsc --noEmit false --outDir dist",
+    "test:offline": "npm run build && node --test dist/offline-validation.test.mjs",
+    "verify-evidence": "npm run build && node dist/verify-evidence.js",
+    "target": "npm run build && node dist/cli.js target"
+  },
+  "dependencies": {
+    "jsdom": "^26.1.0",
+    "playwright": "^1.55.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.0.0",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}
