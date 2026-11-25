@@ -44,17 +44,24 @@ final class HMT_Registry_Topic_SEO {
                 return $links;
             }, PHP_INT_MAX);
         }
-        add_action('wp_head', static function () use ($id) {
-            self::remove_duplicate_description($id);
+        $check_exact_match = $lang === 'tr' && in_array($topic, array('restaurants', 'accommodation', 'beaches'), true);
+        add_action('wp_head', static function () use ($id, $check_exact_match) {
+            self::remove_duplicate_description($id, $check_exact_match);
         }, 0);
     }
 
-    private static function remove_duplicate_description(int $id): void {
+    private static function remove_duplicate_description(int $id, bool $check_exact_match): void {
         global $wp_filter;
-        if (!class_exists('RankMath\\Paper\\Paper') || empty($wp_filter['rank_math/head']->callbacks[6])
-            || trim((string) get_post_meta($id, '_thinkrank_meta_description', true)) !== ''
-            || trim((string) apply_filters('thinkrank_served_description', null, $id)) !== ''
-            || trim((string) \RankMath\Paper\Paper::get()->get_description()) === '') {
+        if (!class_exists('RankMath\\Paper\\Paper') || empty($wp_filter['rank_math/head']->callbacks[6])) {
+            return;
+        }
+        $rank_description = (string) \RankMath\Paper\Paper::get()->get_description();
+        if (trim($rank_description) === '') {
+            return;
+        }
+        $thinkrank_has_authored_description = trim((string) get_post_meta($id, '_thinkrank_meta_description', true)) !== ''
+            || trim((string) apply_filters('thinkrank_served_description', null, $id)) !== '';
+        if ($thinkrank_has_authored_description && (!$check_exact_match || !class_exists('WP_HTML_Tag_Processor'))) {
             return;
         }
         foreach ($wp_filter['wp_head']->callbacks[1] ?? array() as $entry) {
@@ -62,6 +69,21 @@ final class HMT_Registry_Topic_SEO {
             if (is_array($callback) && $callback[0] instanceof \ThinkRank\Frontend\SEO_Manager
                 && $callback[1] === 'output_meta_description') {
                 remove_action('wp_head', $callback, 1);
+                if ($thinkrank_has_authored_description) {
+                    add_action('wp_head', static function () use ($callback, $rank_description) {
+                        ob_start();
+                        try {
+                            call_user_func($callback);
+                        } finally {
+                            $markup = ob_get_clean();
+                        }
+                        $tags = new WP_HTML_Tag_Processor($markup);
+                        if (!$tags->next_tag('META') || strtolower((string) $tags->get_attribute('name')) !== 'description'
+                            || $tags->get_attribute('content') !== $rank_description || $tags->next_tag('META')) {
+                            echo $markup;
+                        }
+                    }, 1);
+                }
             }
         }
     }
