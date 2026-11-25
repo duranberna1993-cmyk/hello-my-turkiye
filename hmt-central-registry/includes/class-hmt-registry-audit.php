@@ -85,7 +85,23 @@ final class HMT_Registry_Audit {
             <textarea id="hmt-audit-json" name="hmt_audit_json" class="large-text code" rows="3" maxlength="120000" required></textarea>
             <?php submit_button('Son taramayı içe aktar', 'secondary'); ?>
         </form>
-        <?php if (empty($snapshot['pages'])) { return; } ?>
+        <?php
+        self::render_snapshot($snapshot);
+        $base = trailingslashit(home_url());
+        if ($base === 'https://hellomyturkiye.com/hmt-test/') {
+            $zonguldak = self::validate(require __DIR__ . '/../data/zonguldak-quality-audit.php', $base);
+            if ($zonguldak !== null) {
+                echo '<h3>Zonguldak TR/EN kalite kontrolü</h3>';
+                self::render_snapshot($zonguldak);
+            }
+        }
+    }
+
+    private static function render_snapshot(array $snapshot): void {
+        if (empty($snapshot['pages'])) {
+            return;
+        }
+        ?>
         <p><?php echo esc_html($snapshot['started_utc'] . ' · ' . count($snapshot['pages']) . ' adres'); ?></p>
         <table class="widefat striped">
             <thead><tr><th>Adres</th><th>HTTP</th><th>Noindex</th><th>Merkezî tipografi</th><th>Bulgu · önem · durum</th></tr></thead>
@@ -99,7 +115,11 @@ final class HMT_Registry_Audit {
                     <td>
                         <?php if (!$row['observations']) : ?>Bu taramada HTML bulgusu yok.<?php endif; ?>
                         <?php foreach ($row['observations'] as $flag) : ?>
-                            <div><?php echo esc_html($flag . ' · ' . self::severity($flag) . ' · Açık (tarama anında)'); ?></div>
+                            <?php
+                            $status = array('fixed' => 'Düzeltildi', 'unverified' => 'Doğrulanamadı', 'tested' => 'Test edildi');
+                            $state = $status[explode(':', $flag, 2)[0]] ?? 'Açık (tarama anında)';
+                            ?>
+                            <div><?php echo esc_html($flag . ' · ' . self::severity($flag) . ' · ' . $state); ?></div>
                         <?php endforeach; ?>
                     </td>
                 </tr>
