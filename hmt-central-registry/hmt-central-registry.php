@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Merkezî Kayıt Sistemi
  * Description: Shared province, topic and media registry with an opt-in Zonguldak home adapter.
- * Version: 0.4.13
+ * Version: 0.4.15
  * Requires PHP: 7.4
  */
 
@@ -17,6 +17,7 @@ require_once __DIR__ . '/includes/class-hmt-directory.php';
 require_once __DIR__ . '/includes/class-hmt-topic-showcase.php';
 require_once __DIR__ . '/includes/class-hmt-topic-chapters.php';
 require_once __DIR__ . '/includes/class-hmt-zonguldak-home.php';
+require_once __DIR__ . '/includes/class-hmt-zonguldak-en-images.php';
 require_once __DIR__ . '/includes/class-hmt-topic-view.php';
 require_once __DIR__ . '/includes/class-hmt-topic-seo.php';
 require_once __DIR__ . '/includes/class-hmt-core-content.php';
@@ -30,6 +31,7 @@ require_once __DIR__ . '/includes/class-hmt-health-first-content.php';
 
 HMT_Registry_Topic_View::register(__FILE__);
 HMT_Registry_Guide_Navigation::register(__FILE__);
+HMT_Registry_Zonguldak_En_Images::register();
 HMT_Registry_Health_Design::register(__FILE__);
 HMT_Registry_Core_Content::register();
 HMT_Registry_Design::register(__FILE__);

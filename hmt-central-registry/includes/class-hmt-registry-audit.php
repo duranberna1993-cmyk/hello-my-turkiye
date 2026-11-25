@@ -94,7 +94,39 @@ final class HMT_Registry_Audit {
                 echo '<h3>Zonguldak TR/EN kalite kontrolü</h3>';
                 self::render_snapshot($zonguldak);
             }
+            self::render_zonguldak_images($base);
         }
+    }
+
+    private static function render_zonguldak_images(string $base): void {
+        $labels = array('hero' => 'Kapak', 'section' => 'Bölüm', 'card' => 'Kart', 'share' => 'Sosyal paylaşım');
+        $home = $base . 'en/cities/zonguldak/';
+        ?>
+        <details>
+            <summary><strong>Zonguldak İngilizce görsel eşleştirmeleri</strong></summary>
+            <p>Türkçe referansla doğrulanan ve test ortamında uygulanan medya eşleştirmeleri.</p>
+            <table class="widefat striped">
+                <thead><tr><th>Sayfa</th><th>Görsel</th><th>Önceki kaynak</th><th>Yeni ortam kimliği</th></tr></thead>
+                <tbody>
+                <?php foreach (HMT_Registry_Zonguldak_En_Images::pages() as $topic => $page) :
+                    $url = $topic === '' ? $home : add_query_arg('hmt_konu', $topic, $home);
+                    $images = $page['images'];
+                    if (isset($page['share'])) {
+                        $images[] = $page['share'];
+                    }
+                    foreach ($images as $rule) : ?>
+                        <tr>
+                            <td><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($topic === '' ? 'Ana sayfa' : $topic); ?></a></td>
+                            <td><?php echo esc_html($labels[$rule['role']]); ?></td>
+                            <td><?php echo esc_html(basename($rule['from']) . (isset($rule['old_id']) ? ' · #' . $rule['old_id'] : ' · eklenti dosyası')); ?></td>
+                            <td><?php echo esc_html('#' . $rule['id'] . ' · ' . basename($rule['to'])); ?></td>
+                        </tr>
+                    <?php endforeach;
+                endforeach; ?>
+                </tbody>
+            </table>
+        </details>
+        <?php
     }
 
     private static function render_snapshot(array $snapshot): void {
