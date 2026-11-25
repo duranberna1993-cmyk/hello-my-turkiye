@@ -782,3 +782,7 @@ Sadece Zonguldak Diş Sağlığı TR/EN için merkezî profil ile tek çıktı s
 ## 25 Kasım 2026 — Görev 9B kurulum öncesi doğrulama
 
 Diş Sağlığı 1.0.1 PHP’si GitHub’da bulundu ve yerelde adayla birlikte çalıştırıldı. TR’de iç legacy tamponu ve dış merkezî tampon, EN’de yalnız merkezî tampon beklendiği gibi çalıştı. TR legacy JSON-LD’si kayıtlı staging çıktısıyla eşleşti. Yayındaki CSS repo dosyasıyla bayt düzeyinde aynı. İşletme ItemList’i render edilen kart verisine bağlı, beş kapsam dışı yanıt değişmedi. Sunucu PHP kopyası ve gerçek hook izi halen açık. [Kanıtlar, cPanel yolu ve regresyon testi](reference/zonguldak-audit-validation/seo-preinstall/GOREV-9B-DOGRULAMA.md). WordPress’e yükleme/etkinleştirme yapılmadı.
+
+## 25 Kasım 2026 — Görev 9C ön kontrolü
+
+Aday bütünlüğü ve 1.0.1 PHP kopyasının Git eşitliği doğrulandı. Güncel Diş Sağlığı TR/EN ön ölçümü HTTP 200 ve noindex/nofollow verdi. Yerel regresyon geçti. Tam staging dosya/DB yedeğine erişilemediği için WordPress'e yükleme ya da etkinleştirme yapılmadı. [Sonuç ve başlangıç kanıtı](reference/zonguldak-audit-validation/seo-staging-pilot/GOREV-9C-ON-KONTROL.md).
