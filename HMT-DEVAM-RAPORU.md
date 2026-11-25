@@ -748,3 +748,17 @@ Dosya adlarının PHP yolları `hmt-central-registry/includes/` altında. Sonrak
 | `wp-ultimate-csv-importer/wp-ultimate-csv-importer` | `9.3.1` | Site |
 
 </details>
+
+## 25 Kasım 2026 — Görev 7 Mac bağımsız regresyonu
+
+Aday HMT Interactive SVG Map Başlatma Koruması **0.1.0**, kaynak [7fe1afd](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/7fe1afd5c7b0844203d6a1c6478e3a79b2d886ae). Kayıt kullanıcının bildirdiği bağımsız Mac koşusuna dayanır.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| SHA-256 | 3/3 başarılı |
+| JavaScript sözdizimi | Başarılı |
+| Chromium regresyonu | 5/5 başarılı. Başarısız 0, atlanan 0, iptal edilen 0. Toplam 17024.824386 ms. |
+| Mac PHP | PHP kurulu olmadığı için çalıştırılmadı. |
+| Ayrı Codex PHP kanıtı | Görev 6’da PHP 7.4 ile 11/11 sentetik filtre kontrolü ve iki PHP dosyasının sözdizimi kontrolü geçti. [Görev 6 test raporu](plugins/hmt-svg-map-init-guard/README.md) |
+
+**Görev 8 bekliyor.** WordPress’e yükleme veya etkinleştirme yapılmadı. [Staging kurulum, saha kabulü ve geri alma prosedürü](reference/zonguldak-audit-validation/GOREV-8-STAGING-KURULUM-VE-GERI-ALMA.md).
