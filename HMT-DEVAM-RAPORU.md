@@ -618,3 +618,133 @@ Her satır 4 ekran ölçümü, ilk/son DOM, font, fotoğraf, motif, kart, bağla
 TR Ana sayfa kaynakta #9658’i sunuyor, tarayıcıda JavaScript ile onaylı #9812’ye geçiyor. TR Eğitim tarayıcıda #9702’yi gösteriyor. TR Etkinlikler’in tarayıcıda görünen kapağı #9439. EN bu üç kapağı ilk HTML’den alıyor. TR sayfaların davranışı bu görsel çalışmada korundu. Gezilecek Yerler’de aynı iki kapak korundu. Tatil Planlayıcı kapsamı işlev testiyle sınırlı kaldı. TR 1 ve 30 gün kabul testleri 1440, 768, 390 ve 320 px’de tekrar geçti.
 
 Mevcut Teknik Denetim’e önceki içe aktarmayı değiştirmeyen medya tablosu eklendi. WordPress konektörü 0.4.17’nin etkin olduğunu doğruladı. PHP testinde mevcut 62 satır, Zonguldak’ın 46 sayfa kaydı ve görsel tablosu birlikte görüntülendi. Yetkili yönetim ekranının gerçek tarayıcı doğrulaması oturum açma ekranında kaldı. [Teknik Denetim](https://hellomyturkiye.com/hmt-test/wp-admin/tools.php?page=hmt-central-registry#hmt-audit)
+
+## Devam noktası ve geri alma kaydı — 25 Kasım 2026
+
+Çalışma dalı `dev/hmt-site-audit-bartin`. Son işlevsel kod **23286f5** ve önceki doğrulanmış sayfa raporu **dbe7d1a**. Bu devir güncellemesi uygulama kodunu ve WordPress kurulumunu değiştirmez. Ortam, yalnızca `https://hellomyturkiye.com/hmt-test/` (WordPress bağlantı kimliği `258759328`). Canlı, Bartın, Zonguldak’ın onaylı tasarımı ve Tatil Planlayıcı sonraki işin dışında kalır.
+
+### Tamamlananlar
+
+| Öncelik | Kapanan bulgu ve doğrulama | Commit |
+| --- | --- | --- |
+| P1 | 46 ayrı TR/EN adresinde 1440, 768, 390 ve 320 px olmak üzere 184 Chromium yerleşim kaydı. 108 örnek iç bağlantı yeniden denemeler dâhil başarılı. Sağlık ana rehberinin TR/EN canonical ve hreflang çıktısı doğrulandı. | `76c2698`, `dbe7d1a` |
+| P1 | Yedi bağlantı onarıldı. TR Spor ve Hakkında içerik hedefleri ile EN ana sayfadaki beş hizmet kartı için son durum ve örnek tıklamalar doğrulandı. | `b9138cc` |
+| P1 | 23 dil çiftinde 21 kapak, 4 bölüm, 37 işletme kartı ve 21 paylaşım görseli eşleştirildi. 92 son EN Chromium ölçümü ve 21 kaynak paylaşım etiketi doğrulandı. Özel Klinikler ilk masaüstü isteği 503 verdi, 1440 px tekrarı geçti. | `e8aec37`, `d1122e2`, `23286f5` |
+| P2 | TR Restoranlar, Konaklama ve Plajlar, EN Sağlık ve EN ana sayfada yinelenen/varsayılan meta açıklamaları giderildi. TR Restoranlar filtresinin dokuz ilçesi tekrar testte geçti. | `135ce8a`, `76c2698`, `f4efe45` |
+| P2 | Mevcut Teknik Denetim’e 46 sayfalık tablo ve medya eşleştirmeleri eklendi. PHP testinde mevcut 62 kayıtla birlikte görünüm ve verinin korunması doğrulandı. `/hmt-test` eklenti listesi Merkezî Kayıt **0.4.17** sürümünü etkin gösterdi. | `cdd64f6`, `e8aec37`, `23286f5` |
+| Regresyon | TR Tatil Planlayıcı dört genişlikte 1 ve 30 günlük sonuçları üretti. Planlayıcı kodu, verisi ve tasarımı önceki hâlinde. | `dbe7d1a` |
+
+### Açık sorunlar ve doğrulama sınırları
+
+| Öncelik | Durum | Devam noktası |
+| --- | --- | --- |
+| P1 | Yetkili Teknik Denetim ekranının gerçek WordPress oturumunda görünümü ve mevcut 62 kaydı doğrudan okuma bekliyor. PHP testi uygulandı. Elle içe aktarma yapılmadı. | `class-hmt-registry-audit.php` → `HMT_Registry_Audit::render()` ve `render_zonguldak_images()`, `cdd64f6` / `e8aec37` |
+| P1 | Directorist’in sürüm sorgulu bir CSS isteği önceki tekrarda 503 döndürdü. İlk turdaki 34 varlık hatasının 33’ü yeniden istekte toparlandı. CDN ve sunucu günlükleriyle kök neden doğrulanmadı. | Rapordaki varlık kayıtları ve yerel `sayfa-kanitlari.json`, `dbe7d1a` |
+| P2 | Tienne’in özgün dosyalarında `ğ`, `Ğ`, `İ` yedek fontla görüntüleniyor. TR Ekonomi, Belediyecilik ve Spor’da bazı metinlere başka CSS font ailesi uygulanıyor. TR ana sayfada kapak ilk HTML’den sonra değişiyor. Gezilecek Yerler ve Etkinlikler’de DOM sırası değişti, kullanıcıya eski tasarımın boyandığı doğrulanmadı. | `class-hmt-registry-design.php` → `HMT_Registry_Design::register()`, `9249ea4`. Kapak ve başlık için `dbe7d1a` tarayıcı kayıtları. |
+| P2 | Görünür H1 ve başlık hiyerarşisi, 30 görünümde çift Open Graph başlığı, geriye kalan yinelenen açıklamalar ve Twitter/Schema sahipliği açık. İki il kökünde ThinkRank focus keyword boş. Konu ve Rank Math kayıtları yetkili panelde doğrulanmadı. | `class-hmt-topic-seo.php` → `HMT_Registry_Topic_SEO::register_staging_topic_output()`, `76c2698` / `f4efe45` |
+| P2 | EN çerez bildirimi Türkçe görünüyor. EN Tatil Planlayıcı’da 1–30 formu görülmedi. Korunan planlayıcı için değişiklik yapılmadı. Harici telefon, harita, sahiplenme, form gönderimi ve dış paylaşım önizleme akışları uçtan uca test edilmedi. Lighthouse ve saha Core Web Vitals açık. | `class-hmt-registry-design.php` → `register()`. Planlayıcı ve dış akışlar için `dbe7d1a` bulguları. |
+| P3 | Bazı Türkçe fotoğraf bölümlerinin ayrı EN yuvası eksik. Doğrulanmış işletme fotoğrafı olmayan kartlar ve iki dilde genel paylaşım görseli kullanan Gezilecek Yerler ile Tatil Planlayıcı kaldı. | `class-hmt-zonguldak-en-images.php` → `HMT_Registry_Zonguldak_En_Images::apply()` ve `replace_social_image()`. Veriler `hmt-central-registry/data/zonguldak-en-images.json`, `23286f5`. [Sayfa bazlı açık kalemler](reference/zonguldak-tr-en-gorsel-denetimi.md) |
+
+Dosya adlarının PHP yolları `hmt-central-registry/includes/` altında. Sonraki oturumun ilk işi yetkili staging ekranında **Araçlar → HMT Merkezî Kayıt → Teknik Denetim** bölümünü açıp mevcut 62 satırı, ayrı 46 adresi ve medya tablosunu salt okunur karşılaştırmak. Ekran doğrulanırsa önce Directorist CSS 503 bulgusunu aynı istekle yeniden ölç. Ölçüm kaydını bu rapora ekle. [Teknik Denetim](https://hellomyturkiye.com/hmt-test/wp-admin/tools.php?page=hmt-central-registry#hmt-audit)
+
+### Kanıtların yeri
+
+46 adreslik sonuç tablosu bu dosyada, panel verisi `hmt-central-registry/data/zonguldak-quality-audit.php` içinde, görsel medya kimlikleri aşağıdaki raporda sürüm kontrolünde. Ham ekran görüntüsü ve test kanıtları `/workspace/hmt-calisma/zonguldak-qa/` altında saklandı. İki JSON dosyasında 46 ayrı adres ve iki ZIP’te CRC kontrolü doğrulandı. [TR/EN görsel raporu](reference/zonguldak-tr-en-gorsel-denetimi.md)
+
+| Kanıt | SHA-256 |
+| --- | --- |
+| `teknik-denetim.json` | `7919c13d198103da4d992f1984daf2ba0ebade9d45540c371886f7aa0ba80a38` |
+| `sayfa-kanitlari.json` | `43ea9d54a14aa3abd4372e21fb443828ad9c762fca6b6ed4514678f4b1d69493` |
+| `ekran-kaniti.zip` (322 dosya) | `411e5aa878c0c62219e8bead922c2f85e27601e819b9a3a69112b04ef78073dd` |
+| `tr-en-gorsel-kaniti.zip` (114 dosya) | `aa0186e2640a08bc2721093df53d0bf5b59c88b6686ff6c6f26b4bdf146ee4cd` |
+
+### Yalnız test ortamı için geri alma
+
+1. Geri alma gerekirse hedefin bağlantı kimliği `258759328` olduğunu teyit et. Paketleri `/workspace/hmt-calisma/geri-alma/` altında saklanan kopyalardan ve aşağıdaki SHA-256 ile doğrula.
+2. Yalnız son üç kapağın değişikliğini geri almak için **0.4.16** ZIP’ini mevcut Merkezî Kayıt eklentisinin üzerine kur. Tüm İngilizce görsel eşleştirmelerinin öncesine dönmek gerekirse alternatif paket **0.4.13**. Eklentinin aynı dizinine yaz ve etkin sürümü doğrula. Teknik Denetim içe aktarma düğmesini kullanmak bu geri dönüşün parçası değil.
+3. Geri dönüşten sonra EN Ana sayfa, Eğitim, Etkinlikler, TR/EN Sağlık, TR Planlayıcı 1/30 gün ve Teknik Denetim için ilk HTML ve tarayıcı kontrollerini yeniden çalıştır. Geri yükleme bu devirde uygulanmadı.
+
+| Paket | Kaynak commit | SHA-256 |
+| --- | --- | --- |
+| `hmt-central-registry-0.4.17.zip` | `23286f5` | `b19589dce14a87d6edf43e6dac9b9deb44945aa33b12a0d6215e99d76bb734c3` |
+| `hmt-central-registry-0.4.16.zip` | `d1122e2` | `7c6defcfd37e51d2e3110cd1046427c975b59b5cbafc32e60b60c6e990a7d81f` |
+| `hmt-central-registry-0.4.13.zip` | `f4efe45` | `ad12e642612d0635b691e26adf91c332c81d554f36eee94d8a5278cac78064e1` |
+
+### Etkin WordPress eklentileri
+
+`/hmt-test` WordPress konektöründen salt okunur olarak doğrulanan 67 etkin eklenti. Canlı kurulumun sürümleri bu kayıtta yer almaz.
+
+<details>
+<summary>Etkin eklenti listesi</summary>
+
+| Dizin ve giriş dosyası | Sürüm | Etki alanı |
+| --- | --- | --- |
+| `ads-txt/ads-txt` | `1.4.6` | Site |
+| `angie/angie` | `1.1.19` | Site |
+| `code-snippets/code-snippets` | `4.1.0` | Site |
+| `complianz-terms-conditions/complianz-terms-conditions` | `1.4.1` | Site |
+| `complianz-gdpr/complianz-gpdr` | `7.5.7` | Site |
+| `contact-form-7/wp-contact-form-7` | `6.2.6` | Site |
+| `webp-converter-for-media/webp-converter-for-media` | `6.7.2` | Ağ |
+| `directorist/directorist-base` | `8.12` | Site |
+| `duplicate-page/duplicatepage` | `4.5.9` | Site |
+| `elementor/elementor` | `4.3.6` | Site |
+| `essential-addons-for-elementor-lite/essential_adons_elementor` | `6.8.9` | Site |
+| `hello-my-turkiye/hello-my-turkiye` | `1.0.0` | Site |
+| `hmt-banner-planlayici/hmt-banner-planlayici` | `0.1.1` | Site |
+| `hmt-bartin-21-pilot/hmt-bartin-21-pilot` | `0.3.12` | Site |
+| `hmt-central-core/hmt-central-core` | `5.3.5` | Site |
+| `hmt-directorist-photo-bridge/hmt-directorist-photo-bridge` | `0.2.4` | Site |
+| `hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu` | `1.3.2` | Site |
+| `hmt-events-editorial-only/hmt-events-editorial-only` | `0.6.6` | Site |
+| `hmt-footer-bridge/hmt-footer-bridge` | `0.1.4` | Site |
+| `hmt-about-editorial/hmt-about-editorial` | `1.0.3` | Site |
+| `hmt-central-banner/hmt-central-banner` | `0.4.4` | Site |
+| `hmt-sistem/hmt-sistem` | `9.1` | Site |
+| `hmt-central-registry/hmt-central-registry` | `0.4.17` | Site |
+| `hmt-shared-design-shell/hmt-shared-design-shell` | `1.3.0` | Site |
+| `hmt-design-center/hmt-design-center` | `1.6.1` | Site |
+| `hmt-travelpayouts-drive/hmt-travelpayouts-drive` | `1.0.0` | Site |
+| `hmt-shopping-native-bridge/hmt-shopping-native-bridge` | `0.1.29` | Site |
+| `hmt-shopping-zonguldak/hmt-shopping-zonguldak` | `0.2.0` | Site |
+| `hmt-zonguldak-home-refine/hmt-zonguldak-home-refine` | `1.0.2` | Site |
+| `hmt-municipality-zonguldak/hmt-municipality-zonguldak` | `1.0.3` | Site |
+| `hmt-dentistry-zonguldak/hmt-dentistry-zonguldak` | `1.0.1` | Site |
+| `hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak` | `1.0.7` | Site |
+| `hmt-economy-zonguldak/hmt-economy-zonguldak` | `1.1.6` | Site |
+| `hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial` | `1.2.2` | Site |
+| `hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel` | `1.0.4` | Site |
+| `hmt-zonguldak-egitim/hmt-zonguldak-egitim` | `1.2.0` | Site |
+| `hmt-zonguldak-places-data/hmt-zonguldak-places-data` | `1.4.0` | Site |
+| `hmt-zonguldak-about-guide/hmt-zonguldak-about-guide` | `1.0.1` | Site |
+| `hmt-medical-zonguldak/hmt-medical-zonguldak` | `1.2.7` | Site |
+| `hmt-opticians-zonguldak/hmt-opticians-zonguldak` | `1.0.3` | Site |
+| `hmt-psychology-zonguldak/hmt-psychology-zonguldak` | `1.0.2` | Site |
+| `hmt-health-zonguldak/hmt-health-zonguldak` | `1.1.1` | Site |
+| `hmt-sports-zonguldak/hmt-sports-zonguldak` | `1.0.3` | Site |
+| `hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri` | `1.1.1` | Site |
+| `hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge` | `1.0.0` | Site |
+| `hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi` | `2.2.2` | Site |
+| `hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak` | `1.0.2` | Site |
+| `hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak` | `1.0.1` | Site |
+| `hmt-hospital-15-demo/hmt-hospital-15-demo` | `0.1.5` | Site |
+| `hmt-contact-editorial/hmt-contact-editorial` | `1.0.2` | Site |
+| `hmt-isletme-sahiplenme/hmt-isletme-sahiplenme` | `1.1.0` | Site |
+| `html5-maps/freehtmlmap` | `1.7.1.8` | Site |
+| `imunify-security/imunify-security` | `4.1.4` | Site |
+| `interactive-svg-map/interactive-svg-map` | `3.0.0` | Site |
+| `jetpack/jetpack` | `16.4` | Site |
+| `litespeed-cache/litespeed-cache` | `7.9.4` | Site |
+| `polylang/polylang` | `3.9.2` | Site |
+| `seo-by-rank-math/rank-math` | `1.0.282` | Site |
+| `really-simple-ssl/rlrsssl-really-simple-ssl` | `9.8.4` | Ağ |
+| `secure-custom-fields/secure-custom-fields` | `6.9.10` | Site |
+| `google-site-kit/google-site-kit` | `1.192.0` | Site |
+| `thinkrank/thinkrank` | `2.23.0` | Site |
+| `insert-headers-and-footers/ihaf` | `2.4.1` | Site |
+| `wp-consent-api/wp-consent-api` | `2.1.0` | Site |
+| `wpforms-lite/wpforms` | `2.0.5.2` | Site |
+| `wp-mail-smtp/wp_mail_smtp` | `4.10.5` | Site |
+| `wp-ultimate-csv-importer/wp-ultimate-csv-importer` | `9.3.1` | Site |
+
+</details>
