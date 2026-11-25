@@ -762,3 +762,7 @@ Aday HMT Interactive SVG Map Başlatma Koruması **0.1.0**, kaynak [7fe1afd](htt
 | Ayrı Codex PHP kanıtı | Görev 6’da PHP 7.4 ile 11/11 sentetik filtre kontrolü ve iki PHP dosyasının sözdizimi kontrolü geçti. [Görev 6 test raporu](plugins/hmt-svg-map-init-guard/README.md) |
 
 **Görev 8 bekliyor.** WordPress’e yükleme veya etkinleştirme yapılmadı. [Staging kurulum, saha kabulü ve geri alma prosedürü](reference/zonguldak-audit-validation/GOREV-8-STAGING-KURULUM-VE-GERI-ALMA.md).
+
+## 25 Kasım 2026 — Görev 8 staging ön kontrolü
+
+Kullanıcı staging yükleme/etkinleştirme ve iki hedefin saha kabulünü onayladı. Paket SHA-256, site `258759328` ve Interactive SVG Map 3.0.0 doğrulandı. Ana sayfadaki gerçek Türkiye haritası Fla-shop ve 81 il yolu bulundu. WordPress bağlantısı yerel ZIP aktarımını başlatamadı. Tarayıcıdaki staging formu hazır, paket yüklenmedi ve etkinleştirilmedi. Saha kabulü bekliyor. [Ön kontrol kanıtı ve Mac kabul komutları](reference/zonguldak-audit-validation/GOREV-8-MAC-SAHA-KABULU.md).
