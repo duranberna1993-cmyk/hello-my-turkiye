@@ -774,3 +774,7 @@ Kullanıcı 0.1.0 adayını yükledi. Site `258759328` üzerinde yalnız aday et
 ## 25 Kasım 2026 — Görev 8 otomatik ana sayfa saha kabulü
 
 Yalnız staging Türkiye ana sayfasında kalan kontroller otomatik tamamlandı. 1440/768/390 px’de 81/81 il rengi eşleşti. Bağlantı atanan 28 ilin tıklama hedefleri 28/28 eşleşti, navigasyonlar ağa çıkmadan engellendi. Adana hover üç boyutta geçti. Zoom kontrolleri DOM’da mevcut, kullanıcıya görünür değil. Koruma başlatıcısı HTTP 200, ilgili SVG hatası 0. Diş Sağlığı Mac testinin tamamlandığı kullanıcı tarafından bildirildi. Harita, imza ve WordPress üzerinde değişiklik yapılmadı. [Rapor, otomatik test ve kanıtlar](reference/zonguldak-audit-validation/home-map-acceptance/ANA-SAYFA-SAHA-KABULU.md).
+
+## 25 Kasım 2026 — Görev 9 merkezî SEO adayı
+
+Sadece Zonguldak Diş Sağlığı TR/EN için merkezî profil ile tek çıktı sahibi hazırlandı. PHP sentetik testleri ve iki staging HTML kaydının 390/768/1440 px Chromium tekrarları geçti. Dört mükerrer sosyal alan teke indi, doğru konu URL/görsel ve görünür H1 doğrulandı. Staging noindex/nofollow korundu. TR'nin bölüm ItemList’i ve üç görünür işletme kaydı saklandı. EN’de işletme görünmediğinden liste eklenmedi. Kurulu 1.0.1 PHP kaynak görüntüleme isteği erişim reddi aldı. Hook sırası henüz sahada doğrulanmadı. Aday yüklenmedi/etkinleştirilmedi. [Kaynak, kök neden, test ve geri alma](plugins/hmt-topic-seo-center/README.md).

@@ -1,0 +1,126 @@
+{
+  "tr": {
+    "measurements": [
+      {
+        "width": 1440,
+        "before": [
+          850,
+          70.265625,
+          "H2"
+        ],
+        "after": [
+          850,
+          70.265625,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      },
+      {
+        "width": 768,
+        "before": [
+          625.84375,
+          40.453125,
+          "H2"
+        ],
+        "after": [
+          625.84375,
+          40.453125,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      },
+      {
+        "width": 390,
+        "before": [
+          262,
+          64.9375,
+          "H2"
+        ],
+        "after": [
+          262,
+          64.9375,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      }
+    ],
+    "initialRenderedSeoEqual": true
+  },
+  "en": {
+    "measurements": [
+      {
+        "width": 1440,
+        "before": [
+          1280,
+          86.234375,
+          "H2"
+        ],
+        "after": [
+          1280,
+          86.234375,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      },
+      {
+        "width": 768,
+        "before": [
+          675.84375,
+          52.6875,
+          "H2"
+        ],
+        "after": [
+          675.84375,
+          52.6875,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      },
+      {
+        "width": 390,
+        "before": [
+          358,
+          30.734375,
+          "H2"
+        ],
+        "after": [
+          358,
+          30.734375,
+          "H1"
+        ],
+        "h1": 1,
+        "entryHeight": [
+          0,
+          0
+        ],
+        "changes": []
+      }
+    ],
+    "initialRenderedSeoEqual": true
+  }
+}

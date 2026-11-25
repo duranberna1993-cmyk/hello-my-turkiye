@@ -1,0 +1,64 @@
+{
+  "tr": {
+    "counts": {
+      "meta[name=\"twitter:title\"]": [
+        2,
+        1
+      ],
+      "meta[name=\"twitter:card\"]": [
+        2,
+        1
+      ],
+      "meta[property=\"og:locale\"]": [
+        2,
+        1
+      ],
+      "meta[property=\"og:site_name\"]": [
+        2,
+        1
+      ]
+    },
+    "schemaBlocks": [
+      3,
+      1
+    ],
+    "headline": "Zonguldak Diş Sağlığı ve Diş Klinikleri",
+    "title": "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+    "canonical": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+    "robots": "nofollow, noindex",
+    "cover": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg",
+    "listingItems": 3,
+    "bodyIdenticalExceptHeadingTags": true
+  },
+  "en": {
+    "counts": {
+      "meta[name=\"twitter:title\"]": [
+        2,
+        1
+      ],
+      "meta[name=\"twitter:card\"]": [
+        2,
+        1
+      ],
+      "meta[property=\"og:locale\"]": [
+        2,
+        1
+      ],
+      "meta[property=\"og:site_name\"]": [
+        2,
+        1
+      ]
+    },
+    "schemaBlocks": [
+      2,
+      1
+    ],
+    "headline": "Dental Health",
+    "title": "Dental Health · Zonguldak | Hello My Türkiye",
+    "canonical": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+    "robots": "nofollow, noindex",
+    "cover": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg",
+    "listingItems": 0,
+    "bodyIdenticalExceptHeadingTags": true
+  }
+}
