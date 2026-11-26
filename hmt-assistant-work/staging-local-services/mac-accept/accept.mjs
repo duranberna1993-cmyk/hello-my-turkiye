@@ -64,15 +64,26 @@ async function open(page){
 }
 async function ask(page,message){
   const input=panel(page).locator('textarea, input[type=text]').first();
+  const replies=panel(page).locator('.hmt-msg:not(.hmt-user)');
+  const countBefore=await replies.count();
   await input.fill(message);
-  const wait=page.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='POST');
+  const wait=page.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='POST'&&
+    r.request().postDataJSON()?.message===message);
   await input.press('Enter');
   const res=await wait;
   assert.equal(res.status(),200);
   const data=await res.json();
   assert.equal(typeof data.answer,'string');
-  const answer=page.locator('.hmt-msg:not(.hmt-user)').filter({hasText:data.answer.split('\n').find(Boolean).replace(/^\s*(?:[-*]|\d+\.)\s+/,'')}).last();
+  const firstLine=data.answer.split('\n').find(line=>line.trim())?.trim()
+    .replace(/^\s*(?:[-*]|\d+\.)\s+/,'');
+  assert.ok(firstLine,'response has no assistant text');
+  const normalize=text=>text.replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+  const answer=replies.nth(countBefore);
+  await panel(page).locator('#hmt-chat-send:not([disabled])').waitFor();
   await answer.waitFor();
+  assert.equal(await replies.count(),countBefore+1,'expected exactly one new assistant response');
+  assert.ok(normalize(await answer.innerText()).includes(normalize(firstLine)),
+    'new assistant response does not match the submitted message response');
   return {data,answer};
 }
 async function checkAffiliate(page,prompt,host){
@@ -112,6 +123,15 @@ async function checkState(page){
   assert.ok(data.verified&&data.url?.startsWith(stage+'/sehirler/zonguldak/'));
   const rows=data.answer.split('\n').filter(l=>/^\s*-\s+/.test(l));
   assert.ok(rows.length>=1&&rows.length<=5,'directory response missing or above five');
+  const plan=await ask(page,'Düzce’den Zonguldak’a çocuklarla iki günlük gezi planı hazırlar mısın?');
+  assert.equal(plan.data.city,'zonguldak');
+  assert.ok(plan.data.verified&&/1\s*\.\s*Gün/i.test(plan.data.answer)&&/2\s*\.\s*Gün/i.test(plan.data.answer),'verified two-day destination plan missing');
+  await lang.selectOption('en');
+  const unknown=await ask(page,'What is the exact current price and availability of a time machine?');
+  assert.equal(unknown.data.verified,false);
+  assert.equal(unknown.data.lang,'en');
+  assert.match(unknown.data.answer,/verified information/i);
+  assert.doesNotMatch(unknown.data.answer,/(?:₺|€|\$)\s*\d|\b\d+\s*(?:TRY|USD|EUR)\b/i);
   // These are presentation checks. Campaign precedence requires WordPress evidence.
   await page.locator('#hmt-chat-clear').click();
   assert.equal(await panel(page).locator('.hmt-msg.hmt-user').count(),0);
@@ -135,7 +155,7 @@ async function main(){
     '--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE hellomyturkiye.com',
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
   ]});
-  const report={target,version:'1.0.0',rows:[],browser:browser.version()};
+  const report={target,version:'1.0.1',rows:[],browser:browser.version()};
   try{
     for(const width of widths){
       const row={width,status:'failed',network:[]};report.rows.push(row);
@@ -151,6 +171,11 @@ async function main(){
         assert.ok(box&&box.x>=-1&&box.x+box.width<=width+1&&box.y>=-1&&box.y+box.height<=901,'chat panel clipped');
         row.documentOverflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
         assert.ok(row.documentOverflow<=1,'document overflow');
+        await panel(page).locator('textarea').focus();
+        assert.ok(await panel(page).locator('textarea').isEditable(),'message field is not editable');
+        await panel(page).locator('#hmt-chat-close').click();
+        await panel(page).waitFor({state:'hidden'});
+        await open(page);
         await page.screenshot({path:join(directory,`chat-${width}.png`),animations:'disabled',timeout:12000});
         if(width===390)row.behavior=await checkState(page);
         const critical=row.network.filter(x=>['document','stylesheet','font'].includes(x.type));
