@@ -9,7 +9,6 @@ if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/local-services.php';
 final class HMT_Assistant_Chat_010 {
  const OPT='hmt_asistan_sohbet_010';
- const API='https://hmt-asistan.duranberna1993.workers.dev/chat';
  const ORIGIN='https://hellomyturkiye.com';
  static function scoped(){return untrailingslashit((string)get_option('home'))===self::ORIGIN.'/hmt-test';}
  static function settings(){return array_merge(['enabled'=>0,'free_confirmed'=>0,'token'=>'','minute'=>5,'day'=>50,'total'=>200],(array)get_option(self::OPT,[]));}
@@ -67,7 +66,7 @@ final class HMT_Assistant_Chat_010 {
  }
  // Model output can add a short introduction. WordPress retains every fact and link.
  static function with_ai_intro(array $fallback, string $guide, string $message, array $history, int $days): array {
-  if(!self::scoped()||!defined('HMT_ASISTAN_COMPOSE_TOKEN'))return $fallback;
+  if(!self::scoped()||!defined('HMT_ASISTAN_COMPOSE_TOKEN')||!defined('HMT_ASISTAN_AI_ENABLED')||HMT_ASISTAN_AI_ENABLED!==true)return $fallback;
   $token=HMT_ASISTAN_COMPOSE_TOKEN;
   if(!is_string($token)||!preg_match('/\A[a-f0-9]{64}\z/D',$token))return $fallback;
   $payload=wp_json_encode([
@@ -77,14 +76,14 @@ final class HMT_Assistant_Chat_010 {
    'plan_days'=>$days,'verified_text'=>$guide,'mode'=>'intro',
   ]);
   if(!is_string($payload)||strlen($payload)>10000)return $fallback;
-  $response=wp_safe_remote_post('https://hmt-asistan.duranberna1993.workers.dev/compose',[
+  $response=wp_safe_remote_post('https://hmt-asistan-staging.duranberna1993.workers.dev/compose',[
    'timeout'=>22,'redirection'=>0,'limit_response_size'=>7500,
    'headers'=>['Content-Type'=>'application/json','X-HMT-Compose-Token'=>$token],
    'body'=>$payload,
   ]);
   if(is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200)return $fallback;
   $data=json_decode(wp_remote_retrieve_body($response),true);
-  if(($data['surum']??null)!=='0.2.2-quota'||($data['durum']??null)!=='BASARILI'||
+  if(($data['surum']??null)!=='0.2.3-quota'||($data['durum']??null)!=='BASARILI'||
      ($data['dil']??null)!==$fallback['lang']||!is_string($data['cevap']??null))return $fallback;
   $intro=trim($data['cevap']);
   if($intro===''||mb_strlen($intro,'UTF-8')>300||preg_match('~[<>\r\n]|https?://|www\.|\]\(|\d~iu',$intro)||
