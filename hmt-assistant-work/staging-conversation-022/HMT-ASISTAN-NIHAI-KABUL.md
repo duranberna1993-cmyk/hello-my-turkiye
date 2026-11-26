@@ -1,5 +1,20 @@
 # HMT Asistan nihai kabul durumu
 
+## 26 Kasım 2026 gerçek staging dağıtımı ve PHP kabulü
+
+**Canlı yayın: NO-GO.** MacBook kanıtı, ayrı staging Worker 0.2.3-quota ve gerçek SQLite Durable Object dağıtımını doğruluyor. Son güvenli Worker sürümü `c7162e04-9e33-431e-8dcc-b22b3070f104`, Wrangler 4.168.0. 30 eşzamanlı gerçek testte 10 HTTP 200 ve 20 HTTP 429. Yeni Worker'da Cloudflare modeli HTTP 200 Türkçe yanıt döndürdü. Test sonu HTTP 503 `YAPAY_ZEKA_KAPALI` ve ziyaretçi sohbeti kapalı. Önceki WordPress REST 11/11, Cloudflare 2/2 ve kota 13/13 korundu.
+
+Staging WordPress bağlantısı aktif Sohbet 0.2.2 ve Veri Köprüsü 0.1.8 gösterdi. 0.2.3 adayında izole PHP 8.2.33 sözdizimi ve güvenlik kabulü 13/13; aday kurulu değil. Aday kaynak ve test değişiklikleri `34c4b35`, `59ecc51`, `768dc38`, `d54c7ec`. Yeni bakım dağıtımı veya WordPress değişikliği yapılmadı.
+
+Gemini model GET başarılı. İki üretim çağrısı zaman aşımında, sağlayıcı üretim HTTP cevabı yok. Hedef modelin proje kotası doğrulanmadı. Gerçek anahtar-profil eşlemesi ve sağlayıcı geçişi açık. Yeni AI adaptörü 15 saniye sınırını koruyor, zaman aşımı ve kesilmiş metni doğru ayırıyor. Etkilenen yerel regresyonlar geçti. Canlı WordPress, eski Worker, harita, Tatil Planlayıcı ve SEO etkilenmedi.
+
+Staging WordPress kurulumundan önce mevcut 0.2.2 dosyaları ve yapılandırmasının doğrulanmış geri dönüş yedeği gerekiyor. Güncel Cloudflare planının bağımsız teyidi, merkezi kayıt/Polylang kontrolleri ve gerçek tarayıcı kabulü tamamlanmadı.
+
+- [MacBook saha kanıtı, aday hash'i ve geri alma](../provider-quota/STAGING-PILOT-KANIT.md)
+- [Gemini teşhisi ve 24 saatlik ücretsiz profil yönetimi](../provider-quota/DEEP-AI-VE-KOTA-GUNCELLEMESI.md)
+
+## Önceki kayıt
+
 ## Ayrı staging pilotu ve Google projesi
 
 26 Kasım 2026 TSİ. **Nihai kabul açık.** Google AI Studio'da yalnız asistan için `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje ekranı Ücretsiz seviye ve Faturalandırmayı ayarlayın gösterdi. Google Cloud proje kartında numara `1032622541590`. Kullanıcının Google Cloud oturum işlemi sonrasında Bağlı Hesap ekranı, bu projeye bir faturalandırma hesabı bağlanmadığını doğruladı. Kimlik bilgisi oluşturma ve Cloudflare Secret'a güvenli teslim açık.
