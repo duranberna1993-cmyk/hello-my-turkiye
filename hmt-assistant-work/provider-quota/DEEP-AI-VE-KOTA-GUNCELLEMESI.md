@@ -1,5 +1,12 @@
 # HMT Asistan ücretsiz kota ve WordPress bağlantısı güncellemesi
 
+## 27 Kasım 2026 TSİ — sağlayıcı durumunun yeniden kontrolü
+
+Cloudflare kontrol panelinde hedef staging Worker'ı barındıran hesaba ait Workers Free etkin plan olarak doğrulandı. Ayrı staging Worker'da `c7162e04` %100 etkin ve compose değişkeni 0. Kota testi veya üretim isteği tekrarlanmadı.
+
+AI Studio staging projesi seçiliyken hedef `gemini-3.1-flash-lite` modelinin proje RPM/TPM/RPD kaydı hâlâ görünmüyor. Tabloda yalnız Genie 4 için 0/0 görüldü. Gemini profili doldurulmadı. Model çağrısı yapılmadı. WordPress 0.2.3 yalnız yerel cevap modunda dağıtıldı. [Staging kurulum ve geri alma kanıtı](STAGING-PILOT-KANIT.md).
+
+
 ## 26 Kasım 2026 Gemini teşhisi ve profil yönetimi
 
 MacBook'ta model bilgisi GET isteği HTTP 200 ve 0,39 saniye. Sağlayıcının bildirdiği sürüm `3.1-flash-lite-05-2026`, yetenek `generateContent`. İlk iki üretim çağrısı sırasıyla yaklaşık 30 saniye ve 60,17 saniyede istemci `socket.timeout` ile sonlandı. Bir üretim HTTP yanıtı alınmadı. Bu kanıt, anahtarın model bilgisini okuyabildiğini gösterir. Üretim kotası, yetkisi veya sağlayıcıdaki zaman aşımı nedeni belirlenemedi. AI Studio'da seçilen projede hedef modelin RPM/TPM/RPD değerleri görünmüyor. Başka modelin 0/0 değeri hedef modele uygulanamaz. Önceki başka proje ekranından görülen değerler bu proje için kullanılmadı.
