@@ -1,0 +1,20 @@
+--- a/hmt-sistem/hmt-sistem.php
++++ b/hmt-sistem/hmt-sistem.php
+@@ -178,0 +179,5 @@
++    if ($post && in_array((int) $post->ID, array(7349, 7351, 5180), true)
++        && untrailingslashit(home_url()) === 'https://hellomyturkiye.com/hmt-test'
++        && untrailingslashit(site_url()) === 'https://hellomyturkiye.com/hmt-test') {
++        $hero_img = '';
++    }
+@@ -240 +245 @@
+-            <div class="ht-hero-overlay" style="background-image:url('<?php echo esc_url($hero_img); ?>');background-size:cover;background-position:center;"></div>
++            <div class="ht-hero-overlay" style="<?php if ($hero_img) { ?>background-image:url('<?php echo esc_url($hero_img); ?>')<?php } else { ?>background-image:linear-gradient(145deg,#A3263A,#58182A)<?php } ?>;background-size:cover;background-position:center;"></div>
+@@ -417 +422 @@
+-                    <div class="ht-article-hero" style="background-image:url('<?php echo esc_url($hero_img); ?>')"><span class="ht-article-hero-label"><?php echo esc_html($city_name); ?> · Tarihçe</span></div>
++                    <div class="ht-article-hero" style="<?php if ($hero_img) { ?>background-image:url('<?php echo esc_url($hero_img); ?>')<?php } else { ?>background-image:linear-gradient(145deg,#A3263A,#58182A)<?php } ?>"><span class="ht-article-hero-label"><?php echo esc_html($city_name); ?> · Tarihçe</span></div>
+@@ -580 +585 @@
+-                <div class="ht-feature" style="background-image:url('<?php echo esc_url($hero_img); ?>')">
++                <div class="ht-feature" style="<?php if ($hero_img) { ?>background-image:url('<?php echo esc_url($hero_img); ?>')<?php } else { ?>background-image:linear-gradient(145deg,#A3263A,#58182A)<?php } ?>">
+@@ -650 +655 @@
+-                <div class="ht-plan-feature" style="background-image:url('<?php echo esc_url($hero_img); ?>')">
++                <div class="ht-plan-feature" style="<?php if ($hero_img) { ?>background-image:url('<?php echo esc_url($hero_img); ?>')<?php } else { ?>background-image:linear-gradient(145deg,#A3263A,#58182A)<?php } ?>">
