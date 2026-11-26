@@ -23,13 +23,31 @@ async function gemini(env,system,message){
  const size=measureInput(system,message);
  if(!env.GEMINI_API_KEY) throw failure('GEMINI_BAGLANTISI_EKSIK',503);
  await requireInferenceQuota(env,'gemini',size);
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent',{
- method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:message}]}],generationConfig:{temperature:0.2,maxOutputTokens:OUTPUT_TOKENS.gemini}})});
- if(!r.ok) throw failure('GEMINI_HATASI',r.status);
- const d=await r.json();
- const answer=(d.candidates||[]).flatMap(c=>c.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('\n').trim();
+ const signal=AbortSignal.timeout(15000);
+ let data;
+ try{
+  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent',{
+   method:'POST',redirect:'error',signal,
+   headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},
+   body:JSON.stringify({
+    systemInstruction:{parts:[{text:system}]},
+    contents:[{role:'user',parts:[{text:message}]}],
+    generationConfig:{temperature:0.2,maxOutputTokens:OUTPUT_TOKENS.gemini,thinkingConfig:{thinkingLevel:'minimal'}},
+   }),
+  });
+  if(!response.ok) throw failure('GEMINI_HATASI',response.status);
+  data=await response.json();
+ }catch(error){
+  if(signal.aborted||error?.name==='TimeoutError')throw failure('GEMINI_ZAMAN_ASIMI',504);
+  throw error;
+ }
+ const answer=(data.candidates||[])
+  .filter(candidate=>!candidate.finishReason||candidate.finishReason==='STOP')
+  .flatMap(candidate=>candidate.content?.parts||[])
+  .filter(part=>!part.thought)
+  .map(part=>part.text||'').join('\n').trim();
  if(!answer) throw failure('GEMINI_BOS_CEVAP');
- return {saglayici:'Google Gemini',model:GEMINI_MODEL,cevap:answer,kullanim:d.usageMetadata||null};
+ return {saglayici:'Google Gemini',model:GEMINI_MODEL,cevap:answer,kullanim:data.usageMetadata||null};
 }
 async function cloudflare(env,system,message){
  const size=measureInput(system,message);
