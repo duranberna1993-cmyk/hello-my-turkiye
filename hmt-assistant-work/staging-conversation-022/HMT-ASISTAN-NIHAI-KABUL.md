@@ -1,5 +1,17 @@
 # HMT Asistan nihai kabul durumu
 
+## Ayrı staging pilotu ve Google projesi
+
+26 Kasım 2026 TSİ. **Nihai kabul açık.** Google AI Studio'da yalnız asistan için `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje ekranı Ücretsiz seviye ve Faturalandırmayı ayarlayın gösterdi. Kimlik bilgisi oluşturma ve Cloudflare Secret'a güvenli teslim açık.
+
+Mevcut `hmt-asistan` Worker'ın Cloudflare panelindeki yüzde 100 dağıtımı `9e386adf`. `workers.dev` adresi açık ve özel rota yok. İstemci kapsamı bilinmediğinden mevcut Worker korundu. Ayrı `hmt-asistan-staging` adayında hem Worker hem Durable Object üzerinde acil kapatma, ziyaretçi bağlantısından önce özel rezervasyon testi ve iki motorun ayrı rezervasyonu uygulandı. Yerel testler **13/13**. Önceki gerçek WordPress REST **11/11** ve Cloudflare **2/2** kanıtları korunuyor.
+
+- [Staging pilot kanıtı ve geri alma](../provider-quota/STAGING-PILOT-KANIT.md)
+- [Staging 81 il ve Malatya Polylang denetim betiği](../provider-quota/staging-registry-audit.php)
+- [WordPress PHP bağlantı regresyonu](../provider-quota/connector.test.php)
+
+Dağıtılmış SQLite, Gemini kullanımı ve gerçek WordPress ziyaretçi akışı bu turda doğrulanmadı. Staging PHP ve MacBook tarayıcı kabulü koşulmadı.
+
 ## Ücretsiz kota ve yapay zekâ bağlantısı güncellemesi
 
 26 Kasım 2026 TSİ. Dış hak servisi ve sağlayıcıdan atomik rezervasyon gereksinimi kaldırıldı. Atomik SQLite Durable Object, yerel kullanım bütçeleri ve sağlayıcıların ücretsiz hesap sınırı model akışını keser. Kota ve WordPress bağlantı regresyonları yerel Worker testinde 9/9 geçti. WordPress 0.2.3 bağlayıcısı ve kota Worker'ı aday olarak kaydedildi. Adayların gerçek staging dağıtımı, PHP bağlayıcı kabulü ve Gemini anahtarının ücretsiz projeye bağı açık.
