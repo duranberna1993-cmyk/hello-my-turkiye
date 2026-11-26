@@ -1,0 +1,30 @@
+{
+  "date_tsi": "2026-11-26",
+  "staging_home": "https://hellomyturkiye.com/hmt-test/",
+  "worker_build": "0.2.1-conversation",
+  "worker_reported_version": "0.1.6",
+  "worker_status_http": 200,
+  "transport": "Verified staging WordPress CLI and server-side test credential",
+  "result": [
+    {
+      "route": "/test-cloudflare",
+      "http": 200,
+      "ok": true,
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fast",
+      "answer_chars": 86,
+      "fallback_simulated": false
+    },
+    {
+      "route": "/test-fallback",
+      "http": 200,
+      "ok": true,
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fast",
+      "answer_chars": 102,
+      "fallback_simulated": true
+    }
+  ],
+  "gemini_generation": "not attempted, existing key project unverified",
+  "provider_quota_measured": false
+}
