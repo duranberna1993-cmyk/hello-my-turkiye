@@ -1,5 +1,19 @@
 # HMT Asistan ücretsiz kota ve WordPress bağlantısı güncellemesi
 
+## 26 Kasım 2026 Gemini teşhisi ve profil yönetimi
+
+MacBook'ta model bilgisi GET isteği HTTP 200 ve 0,39 saniye. Sağlayıcının bildirdiği sürüm `3.1-flash-lite-05-2026`, yetenek `generateContent`. İlk iki üretim çağrısı sırasıyla yaklaşık 30 saniye ve 60,17 saniyede istemci `socket.timeout` ile sonlandı. Bir üretim HTTP yanıtı alınmadı. Bu kanıt, anahtarın model bilgisini okuyabildiğini gösterir. Üretim kotası, yetkisi veya sağlayıcıdaki zaman aşımı nedeni belirlenemedi. AI Studio'da seçilen projede hedef modelin RPM/TPM/RPD değerleri görünmüyor. Başka modelin 0/0 değeri hedef modele uygulanamaz. Önceki başka proje ekranından görülen değerler bu proje için kullanılmadı.
+
+Resmî Google belgesi 3.1 Flash-Lite için varsayılan thinking seviyesinin zaten `minimal` olduğunu ve kota sınırlarının proje/model bazında değiştiğini belirtiyor. Aday adaptör `generationConfig.thinkingConfig.thinkingLevel=minimal` değerini açıkça gönderiyor, 15 saniyelik isteği koruyor ve zaman aşımını 504 olarak sınıflandırıyor. Başarısız veya kesilmiş cevap bir kez Cloudflare'a düşebilir. Ayrı atomik rezervasyon ve zaman aşımında iade yapılmaması değişmedi. Bu tur 8 ayrı etkilenen Node testi geçti. GitHub kodu yeni adaydır. Deployed Worker bu kaynak değişikliğini henüz içermiyor.
+
+Mevcut Google proje ve anahtar korunuyor. Cloud Billing'in proje için bağlı hesap olmadığı önceki doğrulamadan biliniyor. Gerçek Worker içinde anahtar SHA-256 hesaplanır ve özel profildeki değerle eşleşmeden çağrı ayrılmaz. Testte eşleşme ve yanlış parmak izi reddi doğrulandı. Gerçek gizli anahtar ile profil eşlemesi bu oturumda yapılmadı. Hedef proje kotası doğrulanmadığı için Gemini profili oluşturulmadı ve yeni üretim çağrısı gönderilmedi.
+
+**24 saatlik yenileme.** Mevcut fail-closed süre korunur. Her sağlayıcı ayrı yenilenebilir. Yetkili operatör planı ve hesabı güncel kanıttan doğrular. Gemini için ayrıca aynı proje numarası, gerçek model limitleri ve kayıtlı Secret eşleşmesi kontrol edilir. Cloudflare için doğru hesap, güncel Workers Free aboneliği ve Workers AI kullanımı doğrulanır. Ancak sonra `checkedAt` yenilenir. Süreyi ilerleten bir cron, manuel bayrak veya eski ekran görüntüsü doğrulama yerine geçmemeli. Otomasyon ancak yetkili, resmî hesap sorguları aynı bilgileri gerçekten sağlayabiliyorsa düşünülebilir. Kanıt yoksa profil zamanında sona erer ve uygulama yerel cevaba döner.
+
+Resmî kaynaklar [Google thinking](https://ai.google.dev/gemini-api/docs/thinking) · [Google proje/model limitleri](https://ai.google.dev/gemini-api/docs/rate-limits) · [Cloudflare Workers AI Free sınırları](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+## Önceki kayıt
+
 26 Kasım 2026 TSİ. **Nihai kabul açık.**
 
 Atomik dış kota rezervasyonu, harici hak servisi ve hesabın tek tüketiciye ayrılması ön koşulları kaldırıldı. Kullanım, sağlayıcının ücretsiz hesabındaki gerçek durdurma noktası ve uygulamanın tek bir SQLite Durable Object içindeki daha düşük tavanları ile sınırlandırılır. Sağlayıcı planı ve Google anahtarının bağlı olduğu proje ayrı doğrulanmalıdır.
