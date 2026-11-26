@@ -16,6 +16,8 @@ function fixture(changeProof = proof => proof) {
   const calls = [];
   const env = {
     HMT_TEST_TOKEN: token,
+    HMT_AI_ENABLED: '1',
+    HMT_STAGE_COMPOSE_ENABLED: '1',
     GEMINI_API_KEY: 'offline-fixture-key',
     AI: {run: async model => {
       calls.push(model);
@@ -178,4 +180,69 @@ test('composition uses a single fallback and fails closed when neither provider 
   assert.equal(response.status, 502);
   assert.deepEqual(blocked.calls, []);
   assert.equal(outbound.mock.callCount(), 1);
+});
+
+test('pilot and emergency switches prevent any model or reservation', async t => {
+  const {env, calls, data} = fixture();
+  const gemini = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('unexpected outbound request');
+  });
+  env.HMT_COMPOSE_TOKEN = 'fixture-exclusive-compose-token';
+  env.HMT_STAGE_COMPOSE_ENABLED = '0';
+  const compose = await worker.fetch(new Request('https://worker.example/compose', {
+    method: 'POST',
+    headers: {'X-HMT-Compose-Token': env.HMT_COMPOSE_TOKEN},
+  }), env);
+  assert.equal(compose.status, 503);
+  env.HMT_AI_ENABLED = '0';
+  assert.equal((await supply(env, '/test-fallback')).status, 503);
+  const stub = env.HMT_INFERENCE_QUOTA.get(staging);
+  assert.equal((await stub.fetch('https://quota.example/reserve', {method: 'POST'})).status, 503);
+  assert.equal(gemini.mock.callCount(), 0);
+  assert.deepEqual(calls, []);
+  assert.equal(data.size, 0);
+});
+
+test('paid or failed attempt is not refunded and credential data never persists', async t => {
+  const {env, calls, data} = fixture();
+  t.mock.method(globalThis, 'fetch', async () => {
+    throw new DOMException('timed out', 'TimeoutError');
+  });
+  const response = await supply(env, '/test');
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls, [MODELS.cloudflare]);
+  const attempts = data.get('attempts');
+  assert.deepEqual(attempts.map(entry => entry.engine), ['gemini', 'cloudflare']);
+  assert.deepEqual(Object.keys(attempts[0]).sort(), ['engine','time','units']);
+  assert.equal(JSON.stringify(attempts).includes(env.GEMINI_API_KEY), false);
+});
+
+test('controlled fallback makes and counts both adapter calls before simulating failure', async t => {
+  const {env, calls, data} = fixture();
+  const primary = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({candidates: [{content: {parts: [{text: 'Hello from Gemini.'}]}}]}));
+  const response = await supply(env, '/test-fallback');
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.simulasyon, true);
+  assert.equal(body.yedek_motor, true);
+  assert.equal(primary.mock.callCount(),1);
+  assert.deepEqual(calls, [MODELS.cloudflare]);
+  assert.deepEqual(data.get('attempts').map(entry => entry.engine), ['gemini','cloudflare']);
+});
+
+test('private pilot exercises durable reservations without hitting a model', async t => {
+  const {env, calls, data} = fixture();
+  const primary = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('unexpected outbound request');
+  });
+  env.HMT_STAGE_COMPOSE_ENABLED = '0';
+  const results = await Promise.all(Array.from({length:30}, () => supply(env,'/test-quota')));
+  assert.equal(results.filter(r => r.status===200).length,10);
+  assert.equal(results.filter(r => r.status===429).length,20);
+  assert.equal(primary.mock.callCount(),0);
+  assert.deepEqual(calls,[]);
+  assert.equal(data.get('attempts').length,10);
+  env.HMT_STAGE_COMPOSE_ENABLED='1';
+  assert.equal((await supply(env,'/test-quota')).status,409);
 });
