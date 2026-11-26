@@ -1,6 +1,15 @@
 # HMT Asistan nihai kabul durumu
 
-## Model ve kota kabulü güncellemesi
+## Ücretsiz kota ve yapay zekâ bağlantısı güncellemesi
+
+26 Kasım 2026 TSİ. Dış hak servisi ve sağlayıcıdan atomik rezervasyon gereksinimi kaldırıldı. Atomik SQLite Durable Object, yerel kullanım bütçeleri ve sağlayıcıların ücretsiz hesap sınırı model akışını keser. Kota ve WordPress bağlantı regresyonları yerel Worker testinde 9/9 geçti. WordPress 0.2.3 bağlayıcısı ve kota Worker'ı aday olarak kaydedildi. Adayların gerçek staging dağıtımı, PHP bağlayıcı kabulü ve Gemini anahtarının ücretsiz projeye bağı açık.
+
+Gerçek Cloudflare 2/2 ve kurulu WordPress REST 11/11 kanıtı geçerli. 320, 390, 768 ve 1440 px Chromium kabulü ve gerçek Gemini → Cloudflare geçişi tamamlanmadı. Ortak staging/canlı origin için otomatik tarayıcı erişim engeli devam etti. Mevcut MacBook paketinin kabul koşusu gerekiyor. Yerel WordPress yanıtları etkin; ücretli hesaba geçiş veya kurulu sürüm değişikliği yapılmadı.
+
+- [Güncel kota, bağlantı ve geri alma raporu](../provider-quota/DEEP-AI-VE-KOTA-GUNCELLEMESI.md)
+- [Gerçek Cloudflare model yanıtı kanıtı](../provider-quota/worker-probe-2026-11-26.json)
+
+## Önceki model ve kota kabulü kaydı
 
 26 Kasım 2026 TSİ. **Nihai kabul açık.** Mevcut Worker'da Cloudflare doğrudan model denemesi ve simüle edilmiş Gemini arızası sonrası gerçek Cloudflare yanıtı HTTP 200 ile geçti. Kota adayının 7/7 yerel regresyonu geçti. Gizli Gemini anahtarının ücretsiz projeyle ilişkisi, ziyaretçi sohbetinde gerçek model geçişi ve dört genişlikte tarayıcı kabulü açık. Önceki kurulu WordPress REST 11/11 kanıtı korunuyor.
 
