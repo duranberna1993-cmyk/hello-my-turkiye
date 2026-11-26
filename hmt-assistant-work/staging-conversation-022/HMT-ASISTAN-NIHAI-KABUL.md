@@ -2,7 +2,7 @@
 
 ## Ayrı staging pilotu ve Google projesi
 
-26 Kasım 2026 TSİ. **Nihai kabul açık.** Google AI Studio'da yalnız asistan için `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje ekranı Ücretsiz seviye ve Faturalandırmayı ayarlayın gösterdi. Google Cloud proje kartında numara `1032622541590`. Ayrıntılı Cloud Billing doğrulaması Google Cloud Hizmet Şartları ekranında kaldı. Kimlik bilgisi oluşturma ve Cloudflare Secret'a güvenli teslim açık.
+26 Kasım 2026 TSİ. **Nihai kabul açık.** Google AI Studio'da yalnız asistan için `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje ekranı Ücretsiz seviye ve Faturalandırmayı ayarlayın gösterdi. Google Cloud proje kartında numara `1032622541590`. Kullanıcının Google Cloud oturum işlemi sonrasında Bağlı Hesap ekranı, bu projeye bir faturalandırma hesabı bağlanmadığını doğruladı. Kimlik bilgisi oluşturma ve Cloudflare Secret'a güvenli teslim açık.
 
 Mevcut `hmt-asistan` Worker'ın Cloudflare panelindeki yüzde 100 dağıtımı `9e386adf`. `workers.dev` adresi açık ve özel rota yok. İstemci kapsamı bilinmediğinden mevcut Worker korundu. Ayrı `hmt-asistan-staging` adayında hem Worker hem Durable Object üzerinde acil kapatma, ziyaretçi bağlantısından önce özel rezervasyon testi ve iki motorun ayrı rezervasyonu uygulandı. Yerel testler **13/13**. Önceki gerçek WordPress REST **11/11** ve Cloudflare **2/2** kanıtları korunuyor.
 
