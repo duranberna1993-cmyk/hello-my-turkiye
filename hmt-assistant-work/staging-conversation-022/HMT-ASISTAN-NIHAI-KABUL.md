@@ -1,5 +1,14 @@
 # HMT Asistan nihai kabul durumu
 
+## Model ve kota kabulü güncellemesi
+
+26 Kasım 2026 TSİ. **Nihai kabul açık.** Mevcut Worker'da Cloudflare doğrudan model denemesi ve simüle edilmiş Gemini arızası sonrası gerçek Cloudflare yanıtı HTTP 200 ile geçti. Kota adayının 7/7 yerel regresyonu geçti. Gizli Gemini anahtarının ücretsiz projeyle ilişkisi, ziyaretçi sohbetinde gerçek model geçişi ve dört genişlikte tarayıcı kabulü açık. Önceki kurulu WordPress REST 11/11 kanıtı korunuyor.
+
+- [Güncel model ve kota raporu](../provider-quota/HMT-ASISTAN-MODEL-VE-KOTA-KABUL.md)
+- [Gerçek Worker kanıtı](../provider-quota/worker-probe-2026-11-26.json)
+
+## Önceki staging kabul kaydı
+
 26 Kasım 2026 TSİ · **Kısmi kabul. Kurulu WordPress REST 11/11, gerçek AI ve tarayıcı kabulü açık.**
 
 - Önce: staging Sohbet 0.2.0, Veri Köprüsü 0.1.8. Hazırlanan 0.2.1 kaynak kopyası kurulu değildi. Sonra: Sohbet 0.2.2 ve Veri Köprüsü 0.1.8 aktif, Rank Math ve ThinkRank etkin. 0.2.2 dağıtım hash'i `b71974b0e5583d1e6b6b716ccabedcafebefb466ffa20ae7bb0f403cfd720dd3`.
