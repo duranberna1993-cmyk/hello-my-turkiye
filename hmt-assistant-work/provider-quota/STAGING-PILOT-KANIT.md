@@ -1,5 +1,18 @@
 # HMT Asistan kontrollü staging pilotu
 
+## 27 Kasım 2026 TSİ — staging WordPress 0.2.3, yerel cevap modu
+
+Cloudflare kontrol paneli ilgili hesabın Workers Free planını ve ayrı `hmt-asistan-staging` Worker'ında `c7162e04` sürümüne %100 trafik gösterdi. Cloudflare ayarlarında `HMT_STAGE_COMPOSE_ENABLED=0` görüldü. Bu oturumda Cloudflare'da değişiklik veya model çağrısı yapılmadı.
+
+cPanel PHP 8.3.37 ortamında staging home, siteurl, gerçek dizin ve staging tablo öneki doğrulandı. Kurulu 0.2.2 eklenti ağacı, staging yapılandırması ve ilgili seçenekler web kökü dışındaki özel `hmt-asistan-022-rollback.dnt6FmHo` dizinine alındı. Üç dosya SHA-256 manifestine göre geçti. Eklenti arşivi izole dizine açıldı ve tam ağaç kurulu sürümle aynı bulundu. Yapılandırma kopyası kaynakla aynı. Eklenti arşivi SHA-256 `c73608dbfd16df3f6bf92fc9fbf4ac33bef5886eb9410a37456e0de741e629c0`. Ham kopyalar GitHub'a yüklenmedi.
+
+PHP 8.3.37'de sözdizimi ve bağlayıcı testleri geçti. Yalnız staging asistan eklentisinin giriş PHP dosyası atomik olarak 0.2.3'e yükseltildi. Kurulu aday SHA-256 `d4dbf1d11b82a76d6c4c817e816eb4d1c8100c324b58a635bef6e4fdf506759c`. PHP bootstrap, etkin eklenti sürümü, AI kapalıyken yerel dönüş ve yabancı origin REST 403 geçti. Gerçek yerel backend kontrolü Türkçe ve İngilizce rehber, Düzce kalkış/Zonguldak varış, Bilet.com otobüs ve normal `Book a tour` akışıyla GetYourGuide için 5/5. İlk GetYourGuide yardımcı işlev denemesinde geçersiz `activity` anahtarı kullanıldığı için sonuç FAIL idi. Gerçek sohbet girişinden çözülen `tour` sözleşmesi PASS. Canlı site, SEO, harita, Tatil Planlayıcı ve Worker dağıtımı değiştirilmedi.
+
+Gerilemede özel arşiv manifestini doğrula. Arşivden yalnız eski `hmt-asistan-sohbet.php` giriş dosyasını çıkarıp staging yoluna atomik olarak geri koy ve `staging-chat-smoke.php` ile 0.2.2 AI_OFF kontrolünü çalıştır. Eklenti seçenekleri ve WordPress yapılandırması dağıtımda değiştirilmedi. Tam SQL geri yüklemesi gerekmez.
+
+Gerçek staging katalog denetimi 81 TR / 80 EN, 20 konu anahtarı, her dilde toplam 20 doğrulanmış il-konu eşleşmesi ve sıfır denetim hatası döndürdü. Malatya TR 6071, EN 6072. İngilizce sayfa yayımlanmış, `/hmt-test/en/cities/malatya/` yolunda ve karşılıklı Polylang eşleşmesi var. Merkezî registry EN ID sonuç değeri 0. Malatya verisi değiştirilmedi. Katalog çıktısı yeni kayıt yansıma testi yerine geçmez. 320/390/768/1440 px Chromium kabulü açık.
+
+
 ## 26 Kasım 2026 saha kabulü ve aday kontrolleri
 
 **Yayın kararı: NO-GO.** Aşağıdaki MacBook saha kanıtları, daha eski dağıtım bekliyor ifadelerinin yerini alır.
