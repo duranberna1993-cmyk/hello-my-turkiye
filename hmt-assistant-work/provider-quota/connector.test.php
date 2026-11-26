@@ -3,7 +3,26 @@
 define('ABSPATH', __DIR__.'/');
 define('HMT_ASISTAN_AI_ENABLED', true);
 define('HMT_ASISTAN_COMPOSE_TOKEN', str_repeat('a', 64));
-function get_option($name) { return $GLOBALS['fixture_home']; }
+$fixture_home = 'https://hellomyturkiye.com';
+$calls = [];
+function get_option($name) {
+    return $name==='home' ? $GLOBALS['fixture_home'] : ['enabled'=>1];
+}
+function wp_salt($scheme) { return 'offline-fixture-salt'; }
+class WP_REST_Response {
+    public $data;
+    public $status;
+    public function __construct($data,$status) { $this->data=$data; $this->status=$status; }
+    public function header($name,$value) {}
+}
+final class TestMessage {
+    public $origin = 'https://hellomyturkiye.com';
+    public $type = 'application/json';
+    public $body = '{}';
+    public function get_header($key) { return $key==='origin' ? $this->origin : $this->type; }
+    public function get_body() { return $this->body; }
+    public function get_json_params() { return json_decode($this->body,true); }
+}
 function untrailingslashit($value) { return rtrim($value, '/'); }
 function add_action(...$args) {}
 function register_activation_hook(...$args) {}
@@ -27,11 +46,11 @@ register_shutdown_function(static function() use ($fixture) {
     unlink($fixture.'/chat.php');
     rmdir($fixture);
 });
-file_put_contents($fixture.'/local-services.php','<?php');
+file_put_contents($fixture.'/local-services.php', '<?php class HMT_Assistant_Local_Services {
+    static function scoped(){return HMT_Assistant_Chat_010::scoped();}
+}');
 copy(__DIR__.'/wordpress-chat-023.php',$fixture.'/chat.php');
 require $fixture.'/chat.php';
-$fixture_home = 'https://hellomyturkiye.com';
-$calls = [];
 $base = ['answer'=>'Bunlar doğrulanmış bilgiler.','lang'=>'tr','city'=>'zonguldak','topic'=>'places',
     'url'=>'https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/'];
 $invoke = static function() use ($base) {
@@ -57,3 +76,38 @@ verify($invoke() === $base,'unfinished response is rejected');
 $fixture_response['body']['surum'] = '0.2.2-quota';
 $fixture_response['body']['cevap'] = 'Geziniz için bir başlangıç.';
 verify($invoke() === $base,'old Worker is rejected');
+$fixture_response['body']['surum'] = '0.2.3-quota';
+$fixture_response['body']['cevap'] = 'Bilgi için example.com adresine bakın.';
+verify($invoke() === $base,'bare model domain is rejected');
+$fixture_response['body']['cevap'] = HMT_ASISTAN_COMPOSE_TOKEN.'.';
+verify($invoke() === $base && strpos(HMT_Assistant_Chat_010::client_script(),HMT_ASISTAN_COMPOSE_TOKEN)===false,
+    'compose credential is never returned or embedded in client script');
+$request = new TestMessage();
+$request->origin = 'https://example.com';
+verify(HMT_Assistant_Chat_010::message($request)->status===403,'visitor request rejects a foreign origin');
+$request->origin = 'https://hellomyturkiye.com';
+$request->type = 'text/plain';
+verify(HMT_Assistant_Chat_010::message($request)->status===415,'visitor request rejects non-JSON');
+$request->type = 'application/json';
+$request->body = str_repeat(' ',16001);
+verify(HMT_Assistant_Chat_010::message($request)->status===413,'visitor request rejects oversized body');
+$request->body = '{"message":"Test","lang":"tr"}';
+$_SERVER['REMOTE_ADDR'] = '192.0.2.1';
+$wpdb = new class {
+    public $prefix = 'fixture_';
+    public $commands = [];
+    public $limits = [];
+    public function prepare($sql,...$values) {
+        if (strpos($sql,'SET n=n+1')!==false) $this->limits[]=$values[1];
+        return $sql;
+    }
+    public function get_var($sql) { return 'InnoDB'; }
+    public function query($sql) {
+        $this->commands[]=$sql;
+        return strpos($sql,'SET n=n+1')!==false && end($this->limits)===200 ? 0 : 1;
+    }
+};
+$requests_before = count($calls);
+verify(HMT_Assistant_Chat_010::message($request)->status===429 &&
+    $wpdb->limits===[5,50,200] && end($wpdb->commands)==='ROLLBACK' && count($calls)===$requests_before,
+    'quota exhaustion rolls back all buckets without a downstream call');
