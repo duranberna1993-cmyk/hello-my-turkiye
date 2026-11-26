@@ -26,6 +26,7 @@ export class InferenceQuota {
     if (request.method !== 'POST' || new URL(request.url).pathname !== '/reserve') {
       return new Response(null, {status: 404});
     }
+    if (this.env.HMT_AI_ENABLED !== '1') return new Response(null, {status: 503});
     try {
       const {engine, model, keyFingerprint, inputBytes} = await request.json();
       if (!Object.hasOwn(MODELS, engine) || model !== MODELS[engine] ||
@@ -59,7 +60,7 @@ export class InferenceQuota {
         const attempts = storedAttempts ?? [];
         if (!Array.isArray(attempts) ||
             attempts.some(attempt => !attempt || !Number.isSafeInteger(attempt.time) || attempt.time > time ||
-              !Object.hasOwn(MODELS, attempt.engine) || !Number.isSafeInteger(attempt.units))) return false;
+              !Object.hasOwn(MODELS, attempt.engine) || !Number.isSafeInteger(attempt.units) || attempt.units < 1)) return false;
         const recent = attempts.filter(attempt => time - attempt.time < minuteMs);
         if (recent.length >= 10) return false;
         if (engine === 'gemini' && recent.filter(attempt => attempt.engine === engine)
@@ -93,6 +94,7 @@ export class InferenceQuota {
 }
 
 export async function requireInferenceQuota(env, engine, inputBytes) {
+  if (env.HMT_AI_ENABLED !== '1') throw Object.assign(new Error('INFERENCE_DISABLED'), {status: 503});
   let status;
   try {
     let keyFingerprint = null;
