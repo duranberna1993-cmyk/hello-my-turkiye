@@ -1,0 +1,12 @@
+--- a/hmt-central-registry/data/registry.json
++++ b/hmt-central-registry/data/registry.json
+@@ -389,7 +389,8 @@
+       "tr": "Malatya",
+       "en": "Malatya",
+       "pages": {
+-        "tr": 6071
++        "tr": 6071,
++        "en": 6072
+       }
+     },
+     "manisa": {
