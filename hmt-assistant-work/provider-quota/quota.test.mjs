@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import worker from './worker.mjs';
 import {InferenceQuota, MODELS} from './quota.mjs';
 
@@ -20,14 +21,12 @@ function fixture(changeProof = proof => proof) {
       calls.push(model);
       return {response: 'Verified test response.'};
     }},
-    HMT_FREE_ENTITLEMENT: {fetch: async (_url, options) => {
-      const input = JSON.parse(options.body);
-      assert.equal(input.staging, staging);
-      assert.equal(input.keyFingerprint === null, input.engine === 'cloudflare');
-      assert.equal(JSON.stringify(input).includes(env.GEMINI_API_KEY), false);
-      return Response.json(changeProof({...input, checkedAt: Date.now(),
-        freePlan: true, paidCallsBlocked: true, exclusive: true}));
-    }},
+    get HMT_FREE_PROFILE() {
+      const make = engine => changeProof({staging, model: MODELS[engine], checkedAt: Date.now(),
+        freePlan: true, billingDisabled: true, projectNumber: '1234', accountId: 'f'.repeat(32),
+        keyFingerprint: createHash('sha256').update(this.GEMINI_API_KEY).digest('hex')});
+      return JSON.stringify({gemini: make('gemini'), cloudflare: make('cloudflare')});
+    },
   };
   const guard = new InferenceQuota({storage: {
     transaction(callback) {
@@ -100,10 +99,10 @@ test('local daily cap cannot reset when fresh entitlement arrives', async t => {
 test('missing, stale, wrong and chargeable entitlement never calls an uncertified adapter', async t => {
   const fetchSpy = t.mock.method(globalThis, 'fetch', async () => { throw new Error('network'); });
   const falsify = [
-    proof => ({...proof, checkedAt: Date.now() - 60_000}),
+    proof => ({...proof, checkedAt: Date.now() - 86_400_000}),
     proof => ({...proof, staging: 'https://hellomyturkiye.com/'}),
-    proof => ({...proof, paidCallsBlocked: false}),
-    proof => ({...proof, exclusive: false}),
+    proof => ({...proof, billingDisabled: false}),
+    proof => ({...proof, projectNumber: null}),
     proof => ({...proof, keyFingerprint: 'f'.repeat(64)}),
   ];
   for (const change of falsify) {
@@ -112,7 +111,7 @@ test('missing, stale, wrong and chargeable entitlement never calls an uncertifie
     assert.deepEqual(calls, []);
   }
   const {env, calls} = fixture();
-  delete env.HMT_FREE_ENTITLEMENT;
+  delete env.HMT_FREE_PROFILE;
   assert.equal((await supply(env, '/test')).status, 502);
   assert.equal((await supply(env, '/test-cloudflare', 'invalid')).status, 401);
   assert.equal(fetchSpy.mock.callCount(), 0);
@@ -140,4 +139,43 @@ test('composition requires a separate server credential', async () => {
   assert.equal((await compose(token)).status, 401);
   assert.equal((await compose(env.HMT_COMPOSE_TOKEN)).status, 400);
   assert.deepEqual(calls, []);
+});
+
+test('estimated Neuron budget rejects high-input calls before any account debit', async t => {
+  const {env, data} = fixture();
+  let time = 360_000;
+  t.mock.method(Date, 'now', () => time);
+  const stub = env.HMT_INFERENCE_QUOTA.get(staging);
+  for (let i = 0; i < 5; i++) {
+    time += 60_000;
+    const reservation = await stub.fetch('https://quota.example/reserve', {method: 'POST',
+      body: JSON.stringify({engine: 'cloudflare', model: MODELS.cloudflare, inputBytes: 16000})});
+    assert.equal(reservation.status, i < 4 ? 204 : 429);
+  }
+  const balance = data.get('cloudflare:day:0');
+  assert.equal(balance.count, 4);
+  assert.ok(balance.units <= 6_000);
+});
+
+test('composition uses a single fallback and fails closed when neither provider is eligible', async t => {
+  const compose = env => worker.fetch(new Request('https://worker.example/compose', {
+    method: 'POST',
+    headers: {'X-HMT-Compose-Token': env.HMT_COMPOSE_TOKEN, 'Content-Type': 'application/json'},
+    body: JSON.stringify({message: 'Plan a family trip', language: 'en', city: 'zonguldak',
+      topic: 'places', plan_days: 2, mode: 'intro', verified_text: 'Verified guide entry.'}),
+  }), env);
+  const {env, calls} = fixture();
+  env.HMT_COMPOSE_TOKEN = 'fixture-exclusive-compose-token';
+  const outbound = t.mock.method(globalThis, 'fetch', async () => new Response(null, {status: 503}));
+  let response = await compose(env);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).yedek_motor, true);
+  assert.equal(outbound.mock.callCount(), 1);
+  assert.deepEqual(calls, [MODELS.cloudflare]);
+  const blocked = fixture(proof => ({...proof, billingDisabled: false}));
+  blocked.env.HMT_COMPOSE_TOKEN = env.HMT_COMPOSE_TOKEN;
+  response = await compose(blocked.env);
+  assert.equal(response.status, 502);
+  assert.deepEqual(blocked.calls, []);
+  assert.equal(outbound.mock.callCount(), 1);
 });
