@@ -1,8 +1,12 @@
 name = "hmt-asistan-staging"
 main = "worker.mjs"
 compatibility_date = "2026-11-26"
-workers_dev = false
+workers_dev = true
 preview_urls = false
+
+[vars]
+HMT_AI_ENABLED = "0"
+HMT_STAGE_COMPOSE_ENABLED = "0"
 
 [ai]
 binding = "AI"
