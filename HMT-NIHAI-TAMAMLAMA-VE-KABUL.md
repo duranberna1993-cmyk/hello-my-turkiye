@@ -1,0 +1,100 @@
+# HMT nihai tamamlama ve kabul
+
+27 Kasım 2026 TSİ · **Canlı yayın NO-GO** · Yalnız ayrı `/hmt-test` ortamı.
+
+Bu envanter, projenin önceki kabulünü, bu koşudaki gerçek uygulamaları ve açık testleri bir arada tutar. Yeni WordPress eklenti envanteri, merkezî devir raporu, Asistan nihai kabulü, 9H görsel yardımcı aracının koşulları ve SEO kurtarma arşivi kullanıldı. Dallar birleştirilmedi.
+
+## Gerçek uygulamalar
+
+| İş | Durum | Neden, çözüm, test ve geri alma |
+| --- | --- | --- |
+| SEO 0.2.7 kaynak kurtarma | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | WordPress `WP_PLUGIN_DIR`, staging home/siteurl ve etkin 0.2.7 doğrulandı. Tam sekiz dosya web kökü dışına arşivlendi, izole klasörde açıldı, dosya ağacı ve SHA-256 manifesti doğrulandı. Arşiv SHA-256 `f40ff30c44e4104d46244f0d7f2c33a3702582aa60fabc812ae346999d3bb519`. Özel yedek `hmt-seo-027-recovery.XuztJKrd`. Sadece sekiz kaynak dosyası SEO dalına kaydedildi. [Kaynak commit'i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/d193375d7d261e0d6fd085e1adfde8d79ce50300). |
+| SEO 0.2.8 kaynak çözümleyici | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | Merkezî kayıt yokluğunda kurulu resolver onaylı Core içeriğini hiç kabul etmiyordu. Kayıt önceliği korundu. Core için onaylı, hash'i doğrulanmış kaynak ve iki ayrı kanıt gerekiyor: sayfa gözlemi ve staging medya kütüphanesindeki tam eşleşen kapak URL'si. Gerçek staging verisi + geçmiş HTML gözlemiyle iki dil aday üretimi ve dört ret senaryosu 5/5. PHP 8.3 lint, kurulum sonrası 0.2.8 bootstrap ve `NOINDEX_PUBLISH_OFF` geçti. Giriş dosyası ve resolver dışında dosya değiştirilmedi. Yeni dosya SHA-256 değerleri sırasıyla `0ca2b78aee2bfbf31430929054cf0e7343c2c999a4c96e37b278c47f8c41c5ba` ve `10c1214f143757478b268782239ad31ee76165b10d6e108c6b4353a40e5ad70b`. Geri almada özel yedeğin manifestini doğrula ve yalnız bu iki dosyanın 0.2.7 kopyasını atomik olarak geri koy. [Giriş commit'i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/e05e32d1a1b3150c071b974317f6cf6331435f02) · [Resolver commit'i](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/dde1452c7ff7d31933c9510e4bd792dd09074bbf). |
+| Bolu TR başlığı | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | Sayfa 211'in Rank Math başlığı şehir adı yerine kuruluş URL'si değişkenlerini kullanıyordu. Sadece `rank_math_title` → `Bolu Gezi Rehberi | Hello My Türkiye`. Staging WordPress bağlayıcısında yeni başlık HTTP 200 görüldü, canonical ve noindex/nofollow korundu. EN 5180 HTTP 200 ve başlığı `Bolu - Hello My Türkiye`. Eski değerin özel `bolu-tr-title-211.json` yedek SHA-256 değeri `1900fa8165d0d36f57918bdfa4444eafeba43e4852b54195e1bd7009319762dc`. Geri alma JSON'daki tek meta alanını WordPress API ile geri yüklemektir. |
+| İlgili kurulu eklentiler | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | Staging WordPress bağlantısı, 54 HMT eklentisi gösterdi. 44 etkin, 10 pasif. Aşağıdaki liste 0.2.8 kurulumundan önce alındı, SEO sürümü kurulum sonrası kanıtla güncellendi. Pasif olmak kaldırılabilirliğin kanıtı değildir. |
+| Directorist kayıt sayısı | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | Staging `wp_count_posts('at_biz_dir')` 73 yayımlanmış kayıt ve 1 taslak gösterdi. 73 yayımlanmış referans değişmedi. Hiçbir işletme silinmedi, oluşturulmadı veya statüsü değiştirilmedi. |
+| İlk HTML dar örneklem | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | WordPress rendered-page bağlayıcısı ile Zonguldak kök TR/EN, Diş Sağlığı TR/EN, Bartın Ulaşım TR/EN, Düzce TR ve Bolu TR/EN HTTP 200. Tüm örneklerde noindex/nofollow. Bu, görsel kabul veya metadata tekilliği kanıtı değildir. |
+
+## Açık kabul ve regresyon envanteri
+
+| Alan | Son durum | Kanıt ve kalan işlem |
+| --- | --- | --- |
+| Diş Sağlığı metadata yayın akışı | **BAŞARISIZ** | Gerçek EN canonical konu yerine şehir kökü. TR konu canonical doğru, sosyal metadata tekrarı var. 0.2.8 kaynak aşamasını kapattı; canlı staging görünümünde yayın anahtarı ve çift onay kapalı. Taze iki dilli ham HTML ve kapak hash'i, mevcut onay akışı ve yalnız pilot karşılaştırması gerekiyor. Arşiv 6/6 iki dil sonucu gerçek HTTP kabulü değildir. |
+| Merkezi H1 ve Schema | **BAŞARISIZ** | Diş Sağlığı EN gerçek ilk H1 Zonguldak, konu başlığı H2. Kurulu Astra `inc/core/common-functions.php:1177` uygulaması `astra_the_title` üzerinden başlık metnini alıyor; bu genel bir H1 kaldırma filtresi değildir. Tarihî TR/EN arşivinde Rank Math konu WebPage'i, ThinkRank şehir WebPage'i ve TR'de ayrı CollectionPage saptandı. Organization, WebSite, BreadcrumbList, BlogPosting ve CollectionPage sahipliği ve referansları için ayrı hedefli entegrasyon gerekir. Bu koşuda genel title filtresi ve Schema ameliyatı uygulanmadı. |
+| Temiz konu URL'leri, karşılıklı hreflang ve görsel meta | **KULLANICI ONAYI BEKLİYOR** | Staging konu rotalarının yerleşik sorgu adresleri korunuyor. Yeni rewrite/redirect ve canonical geçişi, mevcut URL'ler ve diller için doğrulanmış eşleme ve aşamalı kabul gerektiriyor. Diş EN canonical ve Eğitim sosyal görsel farkı açık. |
+| 9H ve responsive görsel kabul | **DIŞ ENGEL NEDENİYLE TAMAMLANAMADI** | 9H mevcut yardımcı yalnız Diş Sağlığı TR/EN 390/768/1440 koşusunu kapsar; 320 ve genişletilmiş bütün proje matrisi açık. MacBook Chromium çalıştırma erişimi yok, önceki ortak origin tarayıcı güvenlik sınırı korunuyor. Eski PNG'ler yeni kabul değildir. |
+| Asistan, katalog ve güvenli temel | **TAMAMLANDI VE GERÇEK TESTİ BAŞARILI** | Kurulu 0.2.3/0.1.8, önceki 81/81, Malatya 6072, 13/13 PHP, 11/11 REST, 5/5 yerel/affiliate, 7/7 süreç içi kayıt yenileme, 24 saat sınırı, gerçek Cloudflare ve gerçek 10/20 kota kabulü korunuyor. [Asistan raporu](https://github.com/duranberna1993-cmyk/hello-my-turkiye/blob/dev/hmt-asistan-work-integration/hmt-assistant-work/staging-conversation-022/HMT-ASISTAN-NIHAI-KABUL.md). |
+| Asistan kalıcı kayıt ve gerçek ziyaretçi | **DIŞ ENGEL NEDENİYLE TAMAMLANAMADI** | Süreç içi 7/7 test kalıcı Redis/DB → ziyaretçi zinciri yerine geçmez. Mac aracındaki güvenlik testleri gerçek 320/390/768/1440, mobil klavye, kaydırma, dil ve bağlantı UX kabulü yerine geçmez. Gemini ücretsiz üretim kotası doğrulanmadı. Yeni model çağrısı yapılmadı, ziyaretçi AI kapalı. |
+| Merkezî kayıt, Page Mapping ve eski renderer | **BAŞARISIZ** | Etkin Core 5.3.5, Kayıt 0.4.17, Tasarım Merkezi 1.6.1 ve fotoğraf köprüsü 0.2.4 envanterde. 81 il eşleşmesi önceki kabulde doğrulandı. Kalıcı güncellemelerin template/renderer'lara yansıması, 15 ana konu ile eski 21 katmanının geçişi ve eklenti çift sahipliği tüm rotalarda kabul edilmedi. Kaynak eşleme doğrulanmadan pasif eklenti kaldırılmadı. |
+| Zonguldak ana sayfa ve rehberler | **BAŞARISIZ** | Ana sayfa iki dilde 200; TR ilk HTML'de çift OG site/locale/type doğrulandı. 42 yer doğrulaması; tüm 15 rehber ile sağlık alt ailesinde Tienne, iki banner konumu, motif, 320/390 taşma, ilk kare/FOUC, CSS/JS ve bağlantı matrisi açık. Tatil Planlayıcı ve Hastaneler hariç. |
+| Bartın aktarımı ve Ulaşım | **BAŞARISIZ** | Gerçek TR 7349/EN 7351 karşılıklı Polylang. Ulaşım iki dilde 200; canonical şehir kökü, çift H1 ve çift OG title. EN ilk HTML'de Türkçe ulaşım ve tarih başlıkları var. Başka şehir verisi bu başlık incelemesinden kanıtlanamadı. Nedenin renderer/sağlayıcı zinciri henüz izlenmedi. Gerçek Bartın medya, işletme, ilçe, ortak tasarım, arama ve mobil kabulü açık. |
+| Düzce/Bolu geçişi | **KULLANICI ONAYI BEKLİYOR** | Düzce 219/1723, Bolu 211/5180 çiftleri karşılıklı doğrulandı. Düzce TR ve Bolu iki dil kök erişimi kanıtlandı. Eski alt güncel içerik aktarımı ve ortak sistem geçişi, Zonguldak/Bartın kabulüne bağlı. |
+| Harita | **DIŞ ENGEL NEDENİYLE TAMAMLANAMADI** | 0.1.0 başlatıcı korumasının önceki saha kanıtı ve etkin sürümü korunuyor. 81 hedef/görsel/kaynak ile mobil ve masaüstü güncel matris bu koşuda alınmadı. |
+| Görseller, banner, işletme, affiliate | **KULLANICI ONAYI BEKLİYOR** | 73 sayı ve önceki Asistan affiliate kanıtı var. Şehir/ilçe/konu özel görsel lisans eşleşmesi, kampanya önceliği, gerçek ödeme işaretleri, sahiplenme/ücretsiz kayıt akışı, dashboard, sağlayıcı paneli ve sayfa bağlamlı tıklama matrisi tamamlanmadı. Planlayıcı, harita ve firma kayıtlarına dokunulmadı. |
+| Menü, footer, site araması ve teknik kalite | **DIŞ ENGEL NEDENİYLE TAMAMLANAMADI** | Örnek HTTP 200 ve başlıklar etkileşim kanıtı değil. Gerçek arama, dil hedefleri, 404 taraması, klavye odağı, kontrast, ekran matrisi, soğuk açılış ve ağ/console kabulü açık. |
+| 81 il kontrollü yayılımı ve canlı dağıtım | **KULLANICI ONAYI BEKLİYOR** | 81/81 eşleme mevcut. Her il için doğrulanmış içerik, tasarım, işletme ve lisans kabulü yok. Zonguldak/Bartın tamamlanmadan yayılım yapılmadı. Canlı kuruluma ayrı onay gerekir. |
+
+## Staging HMT eklenti envanteri
+
+| Eklenti | Dosya anahtarı | Sürüm | Durum |
+| --- | --- | --- | --- |
+| HMT Asistan Sohbet | hmt-asistan-sohbet/hmt-asistan-sohbet | 0.2.3 | Etkin |
+| HMT Asistan Veri Köprüsü | hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu | 0.1.8 | Etkin |
+| HMT Banner Rezervasyon ve Esleme Motoru | hmt-banner-planlayici/hmt-banner-planlayici | 0.1.1 | Etkin |
+| HMT Bartın — 21 Konu Kaynak Sistemi Pilotu | hmt-bartin-21-pilot/hmt-bartin-21-pilot | 0.3.12 | Etkin |
+| HMT Central Core | hmt-central-core/hmt-central-core | 5.3.5 | Etkin |
+| HMT Directorist Fotoğraf Bağlayıcı - Zonguldak Pilot | hmt-directorist-photo-bridge/hmt-directorist-photo-bridge | 0.2.4 | Etkin |
+| HMT Directorist Konu Rehberi Köprüsü | hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu | 1.3.2 | Etkin |
+| HMT Events Giriş Düzeni — Zonguldak Test | hmt-events-editorial-only/hmt-events-editorial-only | 0.6.6 | Etkin |
+| HMT Footer Bridge — Staging Test | hmt-footer-bridge/hmt-footer-bridge | 0.1.4 | Etkin |
+| HMT Gallery Audit - Zonguldak (Read Only) | hmt-gallery-audit/hmt-gallery-audit | 0.1.0 | Pasif |
+| HMT Hakkımızda — Motifli Editoryal Tasarım ve SEO | hmt-about-editorial/hmt-about-editorial | 1.0.3 | Etkin |
+| HMT Interactive SVG Map Başlatma Koruması | hmt-svg-map-init-guard/hmt-svg-map-init-guard | 0.1.0 | Etkin |
+| HMT Merkezi Banner - Zonguldak Pilot | hmt-central-banner/hmt-central-banner | 0.4.4 | Etkin |
+| HMT Merkezi Harita | hmt-central-map/hmt-central-map | 0.1.6 | Etkin |
+| HMT Merkezi Sistem Motoru (Enterprise 81 İl Denizli Standart Master Engine) | hmt-sistem/hmt-sistem | 9.1 | Etkin |
+| HMT Merkezî Kayıt Sistemi | hmt-central-registry/hmt-central-registry | 0.4.17 | Etkin |
+| HMT Merkezî Konu SEO — Staging Adayı | hmt-topic-seo-center/hmt-topic-seo-center | 0.1.0 | Pasif |
+| HMT Ortak Tasarım Kabuğu — 5 Kurumsal Sayfa | hmt-shared-design-shell/hmt-shared-design-shell | 1.3.0 | Etkin |
+| HMT SEO Kaynak Denetimi — Kontrollü Staging Adayı | hmt-seo-source-audit/hmt-seo-source-audit | 0.2.8 | Etkin |
+| HMT Tasarım Merkezi — Zonguldak Pilot | hmt-design-center/hmt-design-center | 1.6.1 | Etkin |
+| HMT Transport Visual Probe (Read-only) | hmt-transport-probe/hmt-transport-probe | 0.0.3 | Pasif |
+| HMT Travelpayouts Drive — Tek Merkez | hmt-travelpayouts-drive/hmt-travelpayouts-drive | 1.0.0 | Etkin |
+| HMT Zonguldak Alışveriş — Native Editorial Bridge | hmt-shopping-native-bridge/hmt-shopping-native-bridge | 0.1.29 | Etkin |
+| HMT Zonguldak Alışveriş — Restoran Düzeni — İzole Aday | hmt-shopping-zonguldak/hmt-shopping-zonguldak | 0.2.0 | Etkin |
+| HMT Zonguldak Ana Sayfa — Premium Düzen ve Vitrin | hmt-zonguldak-home-refine/hmt-zonguldak-home-refine | 1.0.2 | Etkin |
+| HMT Zonguldak Banner Audit (Read Only) | hmt-banner-audit/hmt-banner-audit | 0.1.2 | Pasif |
+| HMT Zonguldak Belediyecilik & Projeler — İzole Rehber | hmt-municipality-zonguldak/hmt-municipality-zonguldak | 1.0.3 | Etkin |
+| HMT Zonguldak Diş Sağlığı — İzole Premium Rehber | hmt-dentistry-zonguldak/hmt-dentistry-zonguldak | 1.0.1 | Etkin |
+| HMT Zonguldak Eczaneler — İzole Premium Rehber | hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak | 1.0.7 | Etkin |
+| HMT Zonguldak Ekonomi & OSB — Resmî Verili Premium Rehber | hmt-economy-zonguldak/hmt-economy-zonguldak | 1.1.6 | Etkin |
+| HMT Zonguldak Eğitim — Editoryal İçerik Katmanı | hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial | 1.2.2 | Etkin |
+| HMT Zonguldak Eğitim — Üç Fotoğraf Eşleştirme | hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel | 1.0.4 | Etkin |
+| HMT Zonguldak Eğitim — İzole Tasarım ve SEO | hmt-zonguldak-egitim/hmt-zonguldak-egitim | 1.2.0 | Etkin |
+| HMT Zonguldak Geneli — Tienne Font Kontrolü | hmt-tienne-preview/hmt-tienne-preview | 2.0.0 | Pasif |
+| HMT Zonguldak Gezi Bütün Sayfa Dekoru ve Sıralama (Geri Alınabilir) | hmt-places-ornament/hmt-places-ornament | 2.1.0 | Pasif |
+| HMT Zonguldak Gezilecek Yerler Veri Köprüsü | hmt-zonguldak-places-data/hmt-zonguldak-places-data | 1.4.0 | Etkin |
+| HMT Zonguldak Gezi İki Açıklama Düzeni | hmt-places-two-notes/hmt-places-two-notes | 1.4.0 | Pasif |
+| HMT Zonguldak Hakkında — Premium Şehir Rehberi | hmt-zonguldak-about-guide/hmt-zonguldak-about-guide | 1.0.1 | Etkin |
+| HMT Zonguldak Medikal — Görsel ve Etiket Düzeltmesi | hmt-medical-live-fix/hmt-medical-live-fix | 1.0.1 | Pasif |
+| HMT Zonguldak Medikal — İzole Tasarım Katmanı | hmt-medical-zonguldak/hmt-medical-zonguldak | 1.2.7 | Etkin |
+| HMT Zonguldak Mobile Test Probe - Temporary | hmt-mobile-audit/hmt-mobile-audit | 0.1.3 | Pasif |
+| HMT Zonguldak Optikler — İzole Premium Rehber | hmt-opticians-zonguldak/hmt-opticians-zonguldak | 1.0.3 | Etkin |
+| HMT Zonguldak Psikoloji — İzole Premium Rehber | hmt-psychology-zonguldak/hmt-psychology-zonguldak | 1.0.2 | Etkin |
+| HMT Zonguldak Sağlık — İzole Premium Rehber | hmt-health-zonguldak/hmt-health-zonguldak | 1.1.1 | Etkin |
+| HMT Zonguldak Spor — Premium Rehber | hmt-sports-zonguldak/hmt-sports-zonguldak | 1.0.3 | Etkin |
+| HMT Zonguldak Tarih - Yalnız İçerik Verisi | hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri | 1.1.1 | Etkin |
+| HMT Zonguldak Tatil Planlayıcı Köprüsü | hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge | 1.0.0 | Etkin |
+| HMT Zonguldak Ulaşım — Deniz & Plajlar Tasarım Eşlemesi | hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi | 2.2.2 | Etkin |
+| HMT Zonguldak Özel Klinikler — Premium Rehber | hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak | 1.0.2 | Etkin |
+| HMT Zonguldak İşitme Cihazları — İzole Premium Rehber | hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak | 1.0.1 | Etkin |
+| HMT Zonguldak — 15 Ana Konu Hastane Demo | hmt-hospital-15-demo/hmt-hospital-15-demo | 0.1.5 | Etkin |
+| HMT Zonguldak — Responsive Tam Genişlik ve Bordo Dekor | hmt-places-fullwidth/hmt-places-fullwidth | 1.1.0 | Pasif |
+| HMT İletişim — Merkezi Tasarım ve SEO | hmt-contact-editorial/hmt-contact-editorial | 1.0.2 | Etkin |
+| HMT İşletme Sahiplenme – Yönetici Onaylı | hmt-isletme-sahiplenme/hmt-isletme-sahiplenme | 1.1.0 | Etkin |
+
+## Çalışma ve doğrulama
+
+- Staging PHP 8.3 `php -l`, özel kapsam-giriş betiği, `sha256sum -c SHA256SUMS`, izole `tar -xzf` ve kaynak ağacı karşılaştırması kullanıldı.
+- WordPress rendered-page bağlayıcısı staging site ID `258759328` üzerinden yalnız `/hmt-test` yollarını okudu. İlk path-URL site seçimi hata verdi; staging numeric site ID ile sorgular doğrulandı.
+- Önceki kabul ve devir kaynakları: [Merkezî proje devir raporu](HMT-DEVAM-RAPORU.md), [SEO arşiv kabulü](https://github.com/duranberna1993-cmyk/hello-my-turkiye/blob/audit/hmt-seo-026-replay-20261126/reference/zonguldak-audit-validation/HMT-SEO-KURTARMA-REPLAY.md).
