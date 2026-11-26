@@ -6,7 +6,7 @@
 
 | Alan | Sonuç |
 | --- | --- |
-| Google AI Studio | Asistana ayrılmış `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje listesi `Ücretsiz seviye` ve `Faturalandırmayı ayarlayın` gösteriyor. Bir ödeme hesabı bağlanmadı. Bu kanıt AI Studio proje kimliği ve plan ekranına aittir. Google Cloud proje numarası ve yeni anahtar bağlantısı henüz doğrulanmadı. |
+| Google AI Studio | Asistana ayrılmış `HMT Asistan Staging` projesi oluşturuldu. Proje kimliği `gen-lang-client-0823186900`. Proje listesi `Ücretsiz seviye` ve `Faturalandırmayı ayarlayın` gösteriyor. Bir ödeme hesabı bağlanmadı. Bu kanıt AI Studio proje kimliği ve plan ekranına aittir. Google Cloud proje kartındaki proje numarası `1032622541590`. Ayrıntılı Cloud Billing ekranı, Google Cloud Hizmet Şartları kabulü beklediği için bu turda açılamadı. Yeni anahtar bağlantısı açık. |
 | Mevcut Worker | Cloudflare panelinde mevcut `hmt-asistan` dağıtımı `9e386adf`, %100 trafik, `workers.dev` adresi açık. Özel alan adı ve rota listeleri boş. Mevcut adresin hangi istemcilerde kullanıldığını panel kanıtlamaz. Yeni aday bu nedenle ayrı `hmt-asistan-staging` ve SQLite Durable Object adıyla hazırlandı. |
 | WordPress geri dönüş | Önceki dağıtım raporundaki web kökü dışı manifest ve 0.2.0 yedek kanıtı korunuyor. Yeni dağıtım öncesinde kurulu 0.2.2 ana dosyası ve mevcut bağların yeni hash'li geri dönüş kopyası alınmalı. Bu turda sunucu yedeği yeniden okunmadı ve kurulu dosya değiştirilmedi. |
 | Kontrollü sağlayıcı testleri | Önceki gerçek Cloudflare 2/2 ve kurulu WordPress REST 11/11 korunuyor. Bu turda yeni sağlayıcı çağrısı yapılmadı. |
