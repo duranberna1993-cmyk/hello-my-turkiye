@@ -1,5 +1,17 @@
 # HMT Asistan nihai kabul durumu
 
+## 27 Kasım 2026 TSİ — staging WordPress 0.2.3 kabulü
+
+**Canlı yayın NO-GO.** Cloudflare Workers Free panelden yeniden doğrulandı. Ayrı staging Worker `c7162e04` etkin ve compose kapalı. AI Studio hedef Gemini modeline ait proje kotasını hâlâ göstermiyor. Gerçek Gemini ve iki motorlu ziyaretçi kabulü açık.
+
+Staging 0.2.2 dosyaları ile ilgili yapılandırma için web kökü dışında hash doğrulamalı ve izole açma denetiminden geçen geri dönüş noktası alındı. PHP 8.3.37 sözdizimi ve bağlayıcı kabulünden sonra yalnız `/hmt-test` Sohbet 0.2.3 giriş dosyası kuruldu. AI kapalı, giriş dosyasının sürümü ve canlıya kapalı staging kapsamı doğrulandı. Gerçek PHP backend'de beş hedefli yerel/affiliate kontrolü geçti. Önceki 11/11 REST, kota 13/13, Cloudflare 2/2 ve MacBook gerçek kota 10/20 kanıtları korunuyor.
+
+Staging katalog denetiminde 81 TR, 80 EN, 20 konu anahtarı ve her dilde toplam 20 doğrulanmış il-konu eşleşmesi görüldü. Malatya EN 6072 yayımlanmış ve TR 6071 ile karşılıklı Polylang eşleşmesi var. Merkezî registry Malatya EN için 0 döndü. Yeni kayıt yansıması ve dört genişlikte tarayıcı kabulü açık.
+
+- [Staging yedeği, kurulum, geri alma ve katalog kanıtı](../provider-quota/STAGING-PILOT-KANIT.md)
+- [Ücretsiz plan ve Gemini kota kanıtı](../provider-quota/DEEP-AI-VE-KOTA-GUNCELLEMESI.md)
+
+
 ## 26 Kasım 2026 gerçek staging dağıtımı ve PHP kabulü
 
 **Canlı yayın: NO-GO.** MacBook kanıtı, ayrı staging Worker 0.2.3-quota ve gerçek SQLite Durable Object dağıtımını doğruluyor. Son güvenli Worker sürümü `c7162e04-9e33-431e-8dcc-b22b3070f104`, Wrangler 4.168.0. 30 eşzamanlı gerçek testte 10 HTTP 200 ve 20 HTTP 429. Yeni Worker'da Cloudflare modeli HTTP 200 Türkçe yanıt döndürdü. Test sonu HTTP 503 `YAPAY_ZEKA_KAPALI` ve ziyaretçi sohbeti kapalı. Önceki WordPress REST 11/11, Cloudflare 2/2 ve kota 13/13 korundu.
