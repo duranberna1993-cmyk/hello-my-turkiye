@@ -1,5 +1,27 @@
 # HMT Asistan kontrollü staging pilotu
 
+## 26 Kasım 2026 saha kabulü ve aday kontrolleri
+
+**Yayın kararı: NO-GO.** Aşağıdaki MacBook saha kanıtları, daha eski dağıtım bekliyor ifadelerinin yerini alır.
+
+| Kontrol | Sonuç ve kanıt kaynağı |
+| --- | --- |
+| Ayrı Worker ve gerçek SQLite Durable Object | MacBook dağıtım kaydı. Wrangler 4.168.0, derleme 0.2.3-quota. Son güvenli dağıtım `c7162e04-9e33-431e-8dcc-b22b3070f104`. |
+| Staging sırları | MacBook kaydına göre Gemini anahtarı ve test belirteci Cloudflare Secret alanında. Cloudflare Free profil verisi tanımlandı. Değerler alınmadı ve rapora yazılmadı. Compose kimliği tanımlanmadı. |
+| Gerçek kota | 30 eşzamanlı rezervasyon, 10 HTTP 200 ve 20 HTTP 429. İlk koşuda 30 HTTP 403. MacBook kaydında Error 1010 tanısı ve uygulama kimliğini bildiren User-Agent ile sonraki başarılı koşu var. |
+| Gerçek Cloudflare | Yeni staging Worker üzerinde bir HTTP 200 ve Türkçe model cevabı. Önceki Worker'ın gerçek 2/2 kanıtı ayrıca korunuyor. |
+| Güvenli kapatma | Test sonrası HTTP 503 `YAPAY_ZEKA_KAPALI`. Ziyaretçi sohbeti kapalı. Son durum MacBook saha kanıtı. |
+| WordPress | Bu tur staging WordPress bağlantısı, Sohbet 0.2.2 ve Veri Köprüsü 0.1.8 sürümlerini aktif gösterdi. Önceki REST 11/11 korundu. |
+| PHP 0.2.3 adayı | Mevcut izole PHP 8.2.33 CLI. Üç dosyada sözdizimi başarılı. 13/13 bağlayıcı, güvenlik ve ziyaretçi kotası testi. Özgün yedi test korundu. Yeni kontroller çıplak alan adı, sır sızıntısı, yabancı origin, JSON içerik türü, büyük gövde ve 5/50/200 işlem rollback. Gerçek WordPress veritabanı kabulü değildir. |
+
+Değişiklikler `worker.mjs` ve `quota.test.mjs` için `34c4b35` / `59ecc51`, `wordpress-chat-023.php` ve `connector.test.php` için `768dc38` / `d54c7ec`. PHP aday ana dosyası SHA-256 `d4dbf1d11b82a76d6c4c817e816eb4d1c8100c324b58a635bef6e4fdf506759c`. Bu yerel aday hash'idir. Kurulu 0.2.2 yedeği değildir.
+
+Bu tur yeni dağıtım yapılmadı. WordPress'i değiştirmeden önce gerçek 0.2.2 eklenti dizininin ve mevcut yapılandırmanın web kökü dışında geri yüklenebilir yedeği, SHA-256 manifesti ve izinleri doğrulanmalı. Geri almada bu yedek, WordPress AI anahtarı kapalı durumda geri konur. Worker için mevcut güvenli sürüme dön, ayrı Worker'da AI ve compose anahtarlarını kapalı tut. Cloudflare hesabının güncel abonelik ekranı bu oturumda oturum açma gerektirdi. Kullanıcının Free ekranı ayrı kanıt, bağımsız güncel abonelik teyidi açık.
+
+81 il canlı katalog koşusu, Malatya EN Polylang eşleşmesi, yeni kayıt yansıması, 320/390/768/1440 px ziyaretçi kabulü ve gerçek Gemini → Cloudflare senaryosu açık. Eski kapsam kanıtı ve mevcut MacBook tarayıcı aracı korunuyor.
+
+## Önceki kayıt
+
 26 Kasım 2026 TSİ. **Nihai kabul açık.**
 
 ## Gerçek ön kontroller
