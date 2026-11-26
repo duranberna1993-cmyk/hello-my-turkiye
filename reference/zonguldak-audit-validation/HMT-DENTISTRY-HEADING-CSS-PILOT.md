@@ -39,7 +39,7 @@ Yerel Chromium, JavaScript kapalı, dış ağ istekleri engelli, iki Core CSS do
 | EN | 768 | 7 | 0 | Evet | Yok |
 | EN | 1440 | 7 | 0 | Evet | Yok |
 
-23 hesaplanmış stil özelliği karşılaştırıldı. Aynı metinle başlık konum/ebat eşitliği 8/8. Yamasız farklar font-size, line-height, letter-spacing, color, margin-top, margin-bottom, overflow-wrap.
+24 hesaplanmış stil özelliği karşılaştırıldı. Aynı metinle başlık konum/ebat eşitliği 8/8. Yamasız farklar font-size, line-height, letter-spacing, color, margin-top, margin-bottom, overflow-wrap.
 
 ## Kalan engel
 
