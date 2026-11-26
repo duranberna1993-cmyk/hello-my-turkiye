@@ -210,6 +210,7 @@ test('paid or failed attempt is not refunded and credential data never persists'
   });
   const response = await supply(env, '/test');
   assert.equal(response.status, 200);
+  assert.equal((await response.json()).gemini_hata_kodu, 504);
   assert.deepEqual(calls, [MODELS.cloudflare]);
   const attempts = data.get('attempts');
   assert.deepEqual(attempts.map(entry => entry.engine), ['gemini', 'cloudflare']);
@@ -245,4 +246,25 @@ test('private pilot exercises durable reservations without hitting a model', asy
   assert.equal(data.get('attempts').length,10);
   env.HMT_STAGE_COMPOSE_ENABLED='1';
   assert.equal((await supply(env,'/test-quota')).status,409);
+});
+
+test('Gemini request uses minimal thinking and rejects a truncated completion', async t => {
+  const {env, calls, data} = fixture();
+  const primary = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.headers['x-goog-api-key'], env.GEMINI_API_KEY);
+    const payload = JSON.parse(options.body);
+    assert.deepEqual(payload.generationConfig.thinkingConfig, {thinkingLevel:'minimal'});
+    assert.equal(Object.hasOwn(payload,'tools'),false);
+    return Response.json({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[{text:'Truncated'}]}}]});
+  });
+  const response = await supply(env, '/test');
+  const answer = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(answer.cevap,'Verified test response.');
+  assert.equal(answer.yedek_motor,true);
+  assert.equal(primary.mock.callCount(),1);
+  assert.deepEqual(calls,[MODELS.cloudflare]);
+  assert.deepEqual(data.get('attempts').map(entry=>entry.engine),['gemini','cloudflare']);
 });
