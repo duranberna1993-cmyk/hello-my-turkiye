@@ -1,7 +1,7 @@
 import {MODELS, OUTPUT_TOKENS, requireInferenceQuota} from './quota.mjs';
 export {InferenceQuota} from './quota.mjs';
 
-const VERSION = '0.2.2-quota';
+const VERSION = '0.2.3-quota';
 const GEMINI_MODEL = MODELS.gemini;
 const CF_MODEL = MODELS.cloudflare;
 const TEST_PROMPT = 'Sen Hello My Türkiye Asistanısın. Türkçe olarak kendini iki kısa cümleyle tanıt. Doğrulanmamış bilgi verme.';
@@ -41,10 +41,14 @@ async function cloudflare(env,system,message){
  return {saglayici:'Cloudflare Workers AI',model:CF_MODEL,cevap:answer};
 }
 async function automatic(env,system,message,simulate=false){
- let reason;
- try{if(simulate)throw failure('SIMULE_EDILEN_HATA',503);return {...await gemini(env,system,message),yedek_motor:false};}
+ let reason, injectedFailure=false;
+ try{
+  const primary=await gemini(env,system,message);
+  if(simulate){injectedFailure=true;throw failure('SIMULE_EDILEN_HATA',503);}
+  return {...primary,yedek_motor:false};
+ }
  catch(e){reason=e.status||502;if(![429,500,502,503,504].includes(reason))throw e;}
- return {...await cloudflare(env,system,message),yedek_motor:true,gemini_hata_kodu:reason,simulasyon:simulate};
+ return {...await cloudflare(env,system,message),yedek_motor:true,gemini_hata_kodu:reason,simulasyon:injectedFailure};
 }
 async function bodyJSON(request){
  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))throw failure('JSON_GEREKLI',415);
@@ -161,13 +165,21 @@ async function compose(request,env,base){
 export default {async fetch(request,env){
  const path=new URL(request.url).pathname;const base={uygulama:'Hello My Türkiye Asistanı',surum:path==='/compose'?VERSION:'0.1.6',wordpress:'Pilot veri koprusu 0.1.5 (anahtar gerekli)'};
  if(path==='/'&&request.method==='GET')return json({...base,durum:'TEST_MODU',derleme:VERSION,birincil_model:GEMINI_MODEL,yedek_model:CF_MODEL,ziyaretci_sohbeti:'Kapali',ozel_sohbet:'/chat'});
- if(!['/test','/test-gemini','/test-cloudflare','/test-fallback','/chat','/context-test','/compose'].includes(path))return json({hata:'Bulunamadi'},404);
+ if(!['/test','/test-gemini','/test-cloudflare','/test-fallback','/test-quota','/chat','/context-test','/compose'].includes(path))return json({hata:'Bulunamadi'},404);
  if(request.method!=='POST')return json({hata:'Yalnizca POST kabul edilir'},405);
  const composeRoute=path==='/compose';
  const token=request.headers.get(composeRoute?'X-HMT-Compose-Token':'X-HMT-Test-Token');
  const expected=composeRoute?env.HMT_COMPOSE_TOKEN:env.HMT_TEST_TOKEN;
  if(!expected||!token||token!==expected||(composeRoute&&expected===env.HMT_TEST_TOKEN))return json({hata:'Yetkisiz istek'},401);
+ if(env.HMT_AI_ENABLED!=='1'&&path!=='/context-test')return json({...base,durum:'YAPAY_ZEKA_KAPALI'},503);
+ if(composeRoute&&env.HMT_STAGE_COMPOSE_ENABLED!=='1')return json({...base,durum:'PILOT_MODU'},503);
  try{
+ if(path==='/test-quota'){
+  if(env.HMT_STAGE_COMPOSE_ENABLED!=='0')return json({durum:'PILOT_GEREKLI'},409);
+  try{await requireInferenceQuota(env,'cloudflare',1);}
+  catch(error){const status=error.status===429?429:503;return json({reserved:false},status);}
+  return json({reserved:true});
+ }
  if(path==='/compose')return await compose(request,env,base);
  if(path==='/chat')return await chat(request,env,base);
  if(path==='/context-test'){const d=await bodyJSON(request);try{return json({...base,durum:'BASARILI',hmt:await readBridge(env,d?.city,d?.topic,d?.lang)});}catch(e){return json({...base,durum:'VERI_KOPRUSU_HATASI',hata:e.message==='BRIDGE_SCOPE'?'GECERSIZ_KAPSAM':'VERI_ALINAMADI',teshis:['BRIDGE_KEY_MISSING','BRIDGE_SCOPE','BRIDGE_TIMEOUT','BRIDGE_NETWORK','BRIDGE_REDIRECT','BRIDGE_HTTP','BRIDGE_SIZE','BRIDGE_JSON','BRIDGE_RESPONSE','BRIDGE_RECORD','BRIDGE_LISTING'].includes(e.message)?e.message:'BRIDGE_UNKNOWN',wordpress_http:Number.isInteger(e.upstreamStatus)?e.upstreamStatus:null},e.status===400?400:502);}}
