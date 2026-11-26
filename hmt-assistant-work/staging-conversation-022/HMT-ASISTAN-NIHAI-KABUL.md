@@ -1,5 +1,23 @@
 # HMT Asistan nihai kabul durumu
 
+## 27 Kasım 2026 TSİ — DeepAI sonrası staging kabulü
+
+**Canlı yayın NO-GO.** Sohbet 0.2.3 ve Veri Köprüsü 0.1.8 staging'de. Ziyaretçi AI ve compose kapalı bırakıldı. Görev başında dalın `27ca90651480d18f5dd341bedd568b4226eb5c27` ile aynı olduğu GitHub karşılaştırmasıyla doğrulandı.
+
+| Görev | Durum | Kanıt |
+| --- | --- | --- |
+| Malatya EN | **BAŞARILI** | Canlı staging kaynak zinciri `HMT_Registry::catalog()` → eklentinin `data/registry.json` → `verified_page_id()`. Malatya satırında yalnız TR 6071 vardı. EN 6072 yayında, slug malatya, üst sayfa 1519, dil EN ve Polylang bağlantısı karşılıklı. Tek `pages.en=6072` girdisi eklendi. Yeni PHP süreci **81 TR / 81 EN ve Malatya EN 6072** doğruladı. |
+| Merkezî güncellik | **BAŞARILI** | Kurulu staging resolver ve sohbet zinciri 7/7. Onaylı kayıt eklendiğinde görünür, güncellemede eski metin düşer, kaldırma ve taslak kayıt görünmez, şehir/dil/konu ayrımı korunur. İlk testte büyük harfli fixture bölüm anahtarının doğrulamayı geçmediği saptandı; gerçek şema şartına uygun küçük harfli fixture ile geçti. Harici nesne önbelleği etkin olduğu için fixture yalnız PHP sürecindeki mevcut WordPress `pre_option` filtresinden beslendi. Filtre `finally` ile kaldırıldı, kalıcı seçenek yokluğu doğrulandı. Gerçek kalıcı kayıt yazma işlemi yapılmadı. |
+| Ücretsiz profil süresi | **BAŞARILI** | Mevcut kota kodu 24 saat sınırında rezervasyonu reddeder ve transaction içinde tekrar denetler. Hedefli mevcut test 1/1, sıfır sağlayıcı isteği. Ziyaretçi sohbet hafızasından bağımsız. |
+| Gemini ve gerçek iki motorlu ziyaretçi zinciri | **ENGEL NEDENİYLE YAPILAMADI** | `gen-lang-client-0823186900` için hedef modelin ücretsiz RPM/TPM/RPD değerleri önceki yetkili AI Studio görünümünde yok. Worker Secret ile proje bağı bağımsız doğrulanmadı. Metadata HTTP 200 korunuyor, zaman aşımı veya üretim denemesi tekrarlanmadı. Önceki gerçek Cloudflare ve gerçek 10/20 kota kanıtları geçerli. |
+| 320/390/768/1440 Chromium | **ENGEL NEDENİYLE YAPILAMADI** | Bu oturumdan MacBook Playwright çalıştırılamadı ve önceki ortak origin otomasyon erişim sınırı aşılmadı. Mevcut araç artık gönderilen POST'a karşılık gelen yeni asistan düğümü ve tekrar etkinleşen gönder düğmesini bekliyor. Affiliate tam takip adresi ve tıklama kontrolleri korunuyor. Dört genişlikte aç/kapa ve giriş odağı ile 390 px'de iki günlük rota ve bilinmeyen soru kontrolleri eklendi. Yerel sözdizimi ve araç güvenlik testleri 2/2. Gerçek cihaz klavyesi ölçülmedi. |
+
+- [Uygulanan katalog yaması](../provider-quota/malatya-en-registry.patch) `bb43fef`. Önce SHA-256 `1bec3ab15901145cf413ecfcf6b2ba7bf5f1b88b460c8e11d0d2076227ce2799`. Sonra `3a06d859d1eae39f80efad145bf5faf25def1f37b6d6576d0e62a86455688607`. Web kökü dışındaki `hmt-registry-malatya.6BTy7XG4` yedeğinin eski ve yeni JSON manifesti doğrulandı. Geri alma yalnız eski JSON'u staging registry yoluna atomik geri koyup 81 TR / 80 EN ve Malatya EN 0 değerlerini doğrulamaktır.
+- [Staging veri yenileme testi](../provider-quota/staging-content-refresh.test.php) `a8197d9`.
+- [MacBook kabul aracı](../staging-local-services/mac-accept/accept.mjs) `4ca1966`.
+
+Canlı dağıtım, Worker değişikliği, ücretli hizmet ve şehir sayfası içeriği değişikliği yapılmadı.
+
 ## 27 Kasım 2026 TSİ — staging WordPress 0.2.3 kabulü
 
 **Canlı yayın NO-GO.** Cloudflare Workers Free panelden yeniden doğrulandı. Ayrı staging Worker `c7162e04` etkin ve compose kapalı. AI Studio hedef Gemini modeline ait proje kotasını hâlâ göstermiyor. Gerçek Gemini ve iki motorlu ziyaretçi kabulü açık.
