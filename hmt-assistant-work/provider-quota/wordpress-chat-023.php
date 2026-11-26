@@ -86,7 +86,7 @@ final class HMT_Assistant_Chat_010 {
   if(($data['surum']??null)!=='0.2.3-quota'||($data['durum']??null)!=='BASARILI'||
      ($data['dil']??null)!==$fallback['lang']||!is_string($data['cevap']??null))return $fallback;
   $intro=trim($data['cevap']);
-  if($intro===''||mb_strlen($intro,'UTF-8')>300||preg_match('~[<>\r\n]|https?://|www\.|\]\(|\d~iu',$intro)||
+  if($intro===''||stripos($intro,$token)!==false||mb_strlen($intro,'UTF-8')>300||preg_match('~[<>\r\n]|https?://|www\.|\]\(|[\p{L}\p{N}-]+\.[\p{L}]{2,}|(?:mailto|tel):|\d~iu',$intro)||
      !preg_match('/[.!?…]$/u',$intro))return $fallback;
   $fallback['answer']=$intro."\n\n".$fallback['answer'];
   return $fallback;
