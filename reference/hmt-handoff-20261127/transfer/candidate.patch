@@ -1,0 +1,1195 @@
+--- a/hmt-central-registry.php
++++ b/hmt-central-registry.php
+@@ -2,7 +2,7 @@
+ /**
+  * Plugin Name: HMT Merkezî Kayıt Sistemi
+  * Description: Shared province, topic and media registry with an opt-in Zonguldak home adapter.
+- * Version: 0.4.17
++ * Version: 0.4.18
+  * Requires PHP: 7.4
+  */
+ 
+@@ -28,6 +28,12 @@
+ require_once __DIR__ . '/includes/class-hmt-bartin-editorial.php';
+ 
+ require_once __DIR__ . '/includes/class-hmt-health-first-content.php';
++
++if (defined('HMT_REGISTRY_TRANSFER_PREVIEW') && HMT_REGISTRY_TRANSFER_PREVIEW === true
++    && rtrim((string) get_option('home'), '/') === 'https://hellomyturkiye.com/hmt-test') {
++    require_once __DIR__ . '/includes/class-hmt-registry-transfer.php';
++    HMT_Registry_Transfer::register(__FILE__);
++}
+ 
+ HMT_Registry_Topic_View::register(__FILE__);
+ HMT_Registry_Guide_Navigation::register(__FILE__);
+--- /dev/null
++++ b/includes/class-hmt-registry-transfer.php
+@@ -0,0 +1,1168 @@
++<?php
++
++if (!defined('ABSPATH')) { exit; }
++
++/**
++ * OpenCode 0.5.1 transfer layer, integrated as a read-only 0.4.18 preview.
++ * All write paths stay disabled pending isolated WordPress database acceptance.
++ */
++final class HMT_Registry_Transfer {
++    const OPTION_ENABLED = 'hmt_registry_transfer_enabled';
++    const OPTION_BACKUP = 'hmt_registry_transfer_backup';
++    const OPTION_BACKUPS = 'hmt_registry_transfer_backups';
++    const OPTION_INSTALLED_VERSION = 'hmt_registry_installed_version';
++    const OPTION_SOURCE_SYNCED = 'hmt_registry_transfer_source_synced';
++    const ACTION_PREFIX = 'hmt_registry_transfer_';
++    const NONCE_PREVIEW = 'hmt_transfer_preview_nonce';
++    const LOCAL_BASE_VERSION = '0.4.9';
++    const MAX_BYTES = 2097152;
++    const MAX_RECORDS = 500;
++    const MAX_PACKAGES = 50;
++    const MAX_BACKUPS = 10;
++
++
++    public static function deployment_ready(): bool {
++        // The 0.4.18 preview release has no database write authorization.
++        return false;
++    }
++
++    /** Independent, non-package verification source registered by the installed system. */
++    private static function authority(string $kind, string $province): array {
++        if (!function_exists('apply_filters')) { return array(); }
++        $source = apply_filters('hmt_registry_transfer_authority', array(), $kind, $province);
++        return is_array($source) ? $source : array();
++    }
++
++    public static function register(string $plugin_file): void {
++        $headers = get_file_data($plugin_file, array('version' => 'Version'));
++        if (($headers['version'] ?? '') !== '0.4.18'
++            || rtrim((string) get_option('home'), '/') !== 'https://hellomyturkiye.com/hmt-test'
++            || !defined('HMT_REGISTRY_TRANSFER_PREVIEW') || HMT_REGISTRY_TRANSFER_PREVIEW !== true) {
++            return;
++        }
++        add_action('admin_menu', array(__CLASS__, 'menu'));
++    }
++
++    public static function enabled(): bool {
++        return self::deployment_ready();
++    }
++
++    /** Parse one JSON or CSV package into a raw, still-untrusted structure. */
++    public static function parse(string $raw, string $format = 'json'): array {
++        $out = array(
++            'province' => '', 'lang' => '', 'records' => array(),
++            'media' => array(), 'districts' => array(), 'errors' => array(),
++        );
++        if (!is_string($raw) || trim($raw) === '') {
++            self::error($out['errors'], 'empty_package');
++            return $out;
++        }
++        if (strlen($raw) > self::MAX_BYTES) {
++            self::error($out['errors'], 'package_too_large');
++            return $out;
++        }
++        $raw = preg_replace('/^\xEF\xBB\xBF/', '', $raw);
++
++        if ($format === 'json') {
++            $data = json_decode($raw, true);
++            if (json_last_error() !== JSON_ERROR_NONE || !is_array($data)) {
++                self::error($out['errors'], 'invalid_json');
++                return $out;
++            }
++            if (isset($data['meta']) && is_array($data['meta'])
++                && (isset($data['options']) || isset($data['districts']))) {
++                return self::parse_meta_package($data, $out);
++            }
++            $out['province'] = is_scalar($data['province'] ?? null) ? (string) $data['province'] : '';
++            $out['lang'] = is_scalar($data['lang'] ?? null) ? (string) $data['lang'] : '';
++            $out['media'] = self::normalize_media($data['media'] ?? array(), $out['errors']);
++            $out['districts'] = self::normalize_districts($data['districts'] ?? array(), $out['errors']);
++            $records = $data['records'] ?? array();
++            if (!is_array($records)) {
++                self::error($out['errors'], 'records_shape');
++                return $out;
++            }
++            if (count($records) > self::MAX_RECORDS) {
++                self::error($out['errors'], 'too_many_records');
++            }
++            foreach (array_slice($records, 0, self::MAX_RECORDS) as $index => $row) {
++                $out['records'][] = self::normalize_record($row, $index, $out['errors']);
++            }
++            return $out;
++        }
++
++        if ($format === 'csv') {
++            $lines = preg_split('/\r\n|\n|\r/', $raw);
++            $header = str_getcsv((string) array_shift($lines));
++            $header = array_values(array_map(static function ($value) { return trim((string) $value); }, $header));
++            $required = array('province', 'topic', 'lang', 'section', 'title', 'description', 'verified_on', 'source', 'status', 'kind', 'order');
++            foreach ($required as $field) {
++                if (!in_array($field, $header, true)) {
++                    self::error($out['errors'], 'csv_missing_column:' . $field);
++                }
++            }
++            if ($out['errors']) {
++                return $out;
++            }
++            foreach ($lines as $index => $line) {
++                if (trim((string) $line) === '') {
++                    continue;
++                }
++                $cells = str_getcsv((string) $line);
++                if (count($cells) !== count($header)) {
++                    self::error($out['errors'], 'csv_row_length:' . ($index + 2));
++                    continue;
++                }
++                $row = array_combine($header, $cells);
++                foreach (array('media_json', 'districts_json') as $json_column) {
++                    if (!isset($row[$json_column]) || trim((string) $row[$json_column]) === '') {
++                        continue;
++                    }
++                    $extra = json_decode((string) $row[$json_column], true);
++                    if (!is_array($extra)) {
++                        self::error($out['errors'], 'csv_invalid_' . $json_column);
++                        continue;
++                    }
++                    if ($json_column === 'media_json') {
++                        $out['media'] = array_replace($out['media'], self::normalize_media($extra, $out['errors']));
++                    } else {
++                        $out['districts'] = array_replace($out['districts'], self::normalize_districts($extra, $out['errors']));
++                    }
++                }
++                $out['records'][] = self::normalize_record($row, $index + 2, $out['errors']);
++            }
++            return $out;
++        }
++
++        self::error($out['errors'], 'unsupported_format');
++        return $out;
++    }
++
++    /**
++     * Claude's Bartın V2 files use {meta, options} and {meta, districts}.
++     * Only verified records from whitelisted content option keys are accepted;
++     * drafts remain in the package but are never published.
++     */
++    private static function parse_meta_package(array $data, array &$out): array {
++        $meta = is_array($data['meta'] ?? null) ? $data['meta'] : array();
++        $out['province'] = is_scalar($meta['province'] ?? null) ? (string) $meta['province'] : '';
++        $out['lang'] = is_scalar($meta['lang'] ?? null) ? (string) $meta['lang'] : '';
++        $count = 0;
++
++        if (isset($data['districts']) && is_array($data['districts'])) {
++            $rows = array();
++            $provinces = array();
++            foreach ($data['districts'] as $row) {
++                if (!is_array($row)) { self::error($out['errors'], 'district_entry'); continue; }
++                $id = is_scalar($row['id'] ?? null) ? strtolower((string) $row['id']) : '';
++                if (!preg_match('/\A[a-z0-9_-]{1,60}\z/', $id)) {
++                    self::error($out['errors'], 'district_id');
++                    continue;
++                }
++                $province = is_scalar($row['province'] ?? null) ? (string) $row['province'] : '';
++                if (!HMT_Registry::province($province) || isset($rows[$id])) {
++                    self::error($out['errors'], 'district_scope_or_duplicate');
++                    continue;
++                }
++                $provinces[$province] = true;
++                $rows[$id] = array(
++                    'province' => $province,
++                    'topic' => '',
++                    'tr' => is_scalar($row['name'] ?? null) ? (string) $row['name'] : '',
++                    'en' => is_scalar($row['name_en'] ?? $row['name'] ?? null) ? (string) ($row['name_en'] ?? $row['name']) : '',
++                );
++            }
++            if (count($provinces) !== 1 || ($out['province'] !== '' && !isset($provinces[$out['province']]))) {
++                self::error($out['errors'], 'district_package_province_mismatch');
++            } elseif ($out['province'] === '') {
++                $out['province'] = array_key_first($provinces);
++            }
++            $out['districts'] = $rows;
++        }
++
++        if (isset($data['options']) && is_array($data['options'])) {
++            foreach ($data['options'] as $key => $rows) {
++                if (!is_string($key) || !is_array($rows)) {
++                    self::error($out['errors'], 'options_entry');
++                    continue;
++                }
++                if (count($rows) > self::MAX_RECORDS) {
++                    self::error($out['errors'], 'too_many_records');
++                    continue;
++                }
++                foreach ($rows as $row) {
++                    if ($count >= self::MAX_RECORDS) {
++                        self::error($out['errors'], 'too_many_records');
++                        break 2;
++                    }
++                    $record = self::normalize_record($row, $count + 1, $out['errors']);
++                    $record['_option'] = $key;
++                    $out['records'][] = $record;
++                    $count++;
++                }
++            }
++        }
++        return $out;
++    }
++
++    /** Validate every record against the existing registry contract and the target province. */
++    public static function validate(array $parsed, string $expected_province): array {
++        return self::validate_scope($parsed, $expected_province, true);
++    }
++
++    private static function validate_scope(array $parsed, string $expected_province, bool $check_references): array {
++        $errors = is_array($parsed['errors'] ?? null) ? $parsed['errors'] : array();
++        $records = array();
++        $seen = array();
++        $skipped = 0;
++        $media = is_array($parsed['media'] ?? null) ? $parsed['media'] : array();
++        $districts = is_array($parsed['districts'] ?? null) ? $parsed['districts'] : array();
++        $source_province = (string) ($parsed['province'] ?? '');
++        $source_lang = (string) ($parsed['lang'] ?? '');
++        $raw_records = is_array($parsed['records'] ?? null) ? $parsed['records'] : array();
++        $authority_districts = self::authority('districts', $expected_province);
++        $authority_media = self::authority('media', $expected_province);
++
++        if (!HMT_Registry::province($expected_province)) {
++            self::error($errors, 'unknown_province');
++        }
++        if ($source_province !== '' && $source_province !== $expected_province) {
++            self::error($errors, 'package_province_mismatch');
++        }
++
++        foreach ($raw_records as $index => $record) {
++            if (!is_array($record)) {
++                self::error($errors, 'record_shape:' . $index);
++                continue;
++            }
++            $option_key = (string) ($record['_option'] ?? '');
++            unset($record['_option']);
++            if (($record['status'] ?? '') !== 'verified') {
++                $skipped++;
++                continue;
++            }
++            $province = (string) ($record['province'] ?? '');
++            $topic = (string) ($record['topic'] ?? '');
++            $lang = (string) ($record['lang'] ?? '');
++            $section = (string) ($record['section'] ?? '');
++
++            if ($option_key !== '') {
++                if ($option_key !== 'hmt_registry_content_' . $province . '_' . $topic . '_' . $lang) {
++                    self::error($errors, 'option_key_mismatch:' . $index);
++                    continue;
++                }
++            }
++            if ($province !== $expected_province) {
++                self::error($errors, 'wrong_city:' . $index);
++                continue;
++            }
++            if ($source_lang !== '' && $lang !== $source_lang) {
++                self::error($errors, 'package_lang_mismatch:' . $index);
++                continue;
++            }
++            if (in_array($topic, array('holiday_planner', 'hospital', 'hospitals'), true) || !HMT_Registry::topic($topic)) {
++                self::error($errors, 'unsupported_topic:' . $index);
++                continue;
++            }
++            if (!in_array($lang, array('tr', 'en'), true)) {
++                self::error($errors, 'unsupported_lang:' . $index);
++                continue;
++            }
++            if (!HMT_Registry::is_publishable($record, $expected_province, $topic, $lang)) {
++                self::error($errors, 'required_fields:' . $index);
++                continue;
++            }
++            if (!preg_match('/\A[a-z][a-z0-9_-]{0,59}\z/', $section)) {
++                self::error($errors, 'section_slug:' . $index);
++                continue;
++            }
++
++            $key = $expected_province . '|' . $topic . '|' . $lang . '|' . $section;
++            if (isset($seen[$key])) {
++                self::error($errors, 'duplicate_record:' . $key);
++                continue;
++            }
++            $seen[$key] = true;
++
++            if ($check_references) {
++                $district_error = self::district_error($record['district'] ?? '', $expected_province, $topic,
++                    $districts, $authority_districts);
++                if ($district_error !== '') {
++                    self::error($errors, $district_error . ':' . $index);
++                }
++                $foreign = self::foreign_city_hits((string) $record['title'], (string) $record['description'], $expected_province);
++                if ($foreign) {
++                    self::error($errors, 'foreign_city:' . implode(',', $foreign));
++                }
++                foreach (self::media_errors($record, $expected_province, $topic, $media, $authority_media) as $media_error) {
++                    self::error($errors, $media_error . ':' . $index);
++                }
++
++            }
++            $records[] = $record;
++        }
++
++        return array(
++            'province' => $expected_province,
++            'lang' => $source_lang,
++            'records' => $records,
++            'media' => $media,
++            'districts' => $districts,
++            'errors' => $errors,
++            'skipped' => $skipped,
++        );
++    }
++
++    /** Classify incoming records against the currently stored verified records. */
++    public static function compare(string $province, array $records): array {
++        $groups = array();
++        foreach ($records as $record) {
++            $topic = (string) $record['topic'];
++            $lang = (string) $record['lang'];
++            $groups[$topic . '|' . $lang]['topic'] = $topic;
++            $groups[$topic . '|' . $lang]['lang'] = $lang;
++            $groups[$topic . '|' . $lang]['incoming'][] = $record;
++        }
++        ksort($groups);
++
++        $counts = array('new' => 0, 'changed' => 0, 'keep' => 0, 'missing' => 0);
++        $report = array();
++        foreach ($groups as $key => $group) {
++            $topic = $group['topic'];
++            $lang = $group['lang'];
++            $existing = HMT_Registry_Topic_View::stored_records($province, $topic, $lang);
++            $incoming_sections = array();
++            $row = array(
++                'key' => $key, 'topic' => $topic, 'lang' => $lang,
++                'option' => 'hmt_registry_content_' . $province . '_' . $topic . '_' . $lang,
++                'new' => array(), 'changed' => array(), 'keep' => array(), 'missing' => array(),
++                'previous' => array(),
++            );
++            foreach ($group['incoming'] as $record) {
++                $section = (string) $record['section'];
++                $incoming_sections[$section] = true;
++                if (!isset($existing[$section])) {
++                    $class = 'new';
++                } elseif (self::signature($existing[$section]) === self::signature($record)) {
++                    $class = 'keep';
++                    $row['previous'][$section] = $existing[$section];
++                } else {
++                    $class = 'changed';
++                    $row['previous'][$section] = $existing[$section];
++                }
++                $row[$class][] = $record;
++                $counts[$class]++;
++            }
++            foreach ($existing as $section => $record) {
++                if (!isset($incoming_sections[$section])) {
++                    $row['missing'][] = $record;
++                    $counts['missing']++;
++                }
++            }
++            $report[$key] = $row;
++        }
++        return array('groups' => $report, 'counts' => $counts);
++    }
++
++    /** TR/EN records must be reciprocal and the root pages must form a verified Polylang pair. */
++    public static function pairing(string $province, array $records): array {
++        $root = HMT_Registry::translation_id($province, 'tr') > 0
++            && HMT_Registry::translation_id($province, 'en') > 0;
++        $sections = array();
++        foreach ($records as $record) {
++            $key = $record['topic'] . '|' . $record['section'];
++            $sections[$key][$record['lang']] = true;
++        }
++        $paired = array();
++        $tr_only = array();
++        $en_only = array();
++        foreach ($sections as $key => $languages) {
++            $has_tr = isset($languages['tr']);
++            $has_en = isset($languages['en']);
++            if ($has_tr && $has_en) {
++                $paired[] = $key;
++            } elseif ($has_tr) {
++                $tr_only[] = $key;
++            } else {
++                $en_only[] = $key;
++            }
++        }
++        sort($paired);
++        sort($tr_only);
++        sort($en_only);
++        return array(
++            'root_verified' => $root,
++            'paired' => $paired,
++            'tr_only' => $tr_only,
++            'en_only' => $en_only,
++            'ok' => $root && !$tr_only && !$en_only,
++        );
++    }
++
++    /** Read-only preview. It never calls update_option() or delete_option(). */
++    public static function preview(string $province, string $raw, string $format = 'json'): array {
++        if (strlen($raw) <= self::MAX_BYTES && $format === 'json') {
++            $probe = json_decode(preg_replace('/^\xEF\xBB\xBF/', '', $raw), true);
++            if (json_last_error() === JSON_ERROR_NONE && is_array($probe) && self::is_list($probe)) {
++                return self::bulk_preview($province, $probe);
++            }
++        }
++        $parsed = self::parse($raw, $format);
++        $validated = self::validate($parsed, $province);
++        return self::build_report($province, $validated, array());
++    }
++
++    /** One province, several packages, with a per-package progress report. */
++    public static function bulk_preview(string $province, array $packages): array {
++        $progress = array();
++        $merged = array(
++            'province' => $province, 'lang' => '', 'records' => array(),
++            'media' => array(), 'districts' => array(), 'errors' => array(), 'skipped' => 0,
++        );
++        if (count($packages) > self::MAX_PACKAGES) {
++            self::error($merged['errors'], 'too_many_packages');
++            return self::build_report($province, self::validate($merged, $province), $progress);
++        }
++        $parsed_packages = array();
++        foreach ($packages as $index => $package) {
++            $label = is_array($package) && isset($package['label']) ? (string) $package['label'] : 'paket-' . ($index + 1);
++            $raw = is_array($package) ? (string) ($package['raw'] ?? '') : (string) $package;
++            $format = is_array($package) && isset($package['format']) ? (string) $package['format'] : 'json';
++            $parsed = self::parse($raw, $format);
++            $parsed_packages[] = array($label, $parsed);
++            if ($parsed['errors'] || !in_array($parsed['province'], array('', $province), true)) {
++                continue;
++            }
++            foreach (array('media', 'districts') as $kind) {
++                foreach ($parsed[$kind] as $id => $entry) {
++                    if (isset($merged[$kind][$id]) && $merged[$kind][$id] !== $entry) {
++                        self::error($merged['errors'], 'conflicting_' . $kind . '_entries');
++                        continue;
++                    }
++                    $merged[$kind][$id] = $entry;
++                }
++            }
++        }
++        foreach ($parsed_packages as list($label, $parsed)) {
++            $parsed['media'] = $merged['media'];
++            $parsed['districts'] = $merged['districts'];
++            $validated = self::validate_scope($parsed, $province, false);
++            $merged['records'] = array_merge($merged['records'], $validated['records']);
++            $merged['errors'] = array_merge($merged['errors'], $validated['errors']);
++            $merged['skipped'] += (int) ($validated['skipped'] ?? 0);
++            $progress[] = array(
++                'label' => $label,
++                'input' => count($validated['records']),
++                'errors' => count($validated['errors']),
++            );
++        }
++        // Re-validate the union so duplicates across packages are caught.
++        $validated = self::validate($merged, $province);
++        $validated['skipped'] = $merged['skipped'];
++        return self::build_report($province, $validated, $progress);
++    }
++
++    private static function base_state(array $diff): array {
++        $state = array();
++        foreach ($diff['groups'] as $group) {
++            $option = (string) $group['option'];
++            $state[$option] = get_option($option, array());
++        }
++        ksort($state);
++        return $state;
++    }
++
++    private static function base_hash(array $diff): string {
++        return hash('sha256', self::encode(self::base_state($diff)));
++    }
++
++    private static function backups(): array {
++        $list = get_option(self::OPTION_BACKUPS, array());
++        if (!is_array($list)) { $list = array(); }
++        $single = get_option(self::OPTION_BACKUP, array());
++        if (is_array($single) && !empty($single['snapshots'])) {
++            $known = false;
++            foreach ($list as $item) {
++                if (is_array($item) && (string) ($item['hash'] ?? '') === (string) ($single['hash'] ?? '')) {
++                    $known = true;
++                    break;
++                }
++            }
++            if (!$known) { $list[] = $single; }
++        }
++        $clean = array();
++        foreach ($list as $item) {
++            if (is_array($item) && !empty($item['snapshots'])) { $clean[] = $item; }
++        }
++        return array_values($clean);
++    }
++
++    private static function restore_snapshots(array $snapshots): array {
++        $restored = 0;
++        $errors = array();
++        foreach ($snapshots as $option => $records) {
++            if (!is_string($option) || strpos($option, 'hmt_registry_content_') !== 0 || !is_array($records)) {
++                continue;
++            }
++            if (update_option($option, $records, false)) {
++                $restored++;
++            } else {
++                self::error($errors, 'restore_failed:' . $option);
++            }
++        }
++        return array('restored' => $restored, 'errors' => $errors);
++    }
++
++    /** Write content options only after an explicit, enabled, hash-matched confirmation. */
++    public static function commit(string $province, string $payload, string $confirmation): array {
++        if (!self::enabled()) {
++            return array('errors' => array(array('code' => 'transfer_disabled')), 'written' => 0);
++        }
++        if (!self::deployment_ready()) {
++            return array('errors' => array(array('code' => 'installed_version_newer')), 'written' => 0);
++        }
++        $data = json_decode($payload, true);
++        if (json_last_error() !== JSON_ERROR_NONE || !is_array($data) || ($data['version'] ?? null) !== 1
++            || ($data['province'] ?? '') !== $province
++            || !is_string($data['base_hash'] ?? null) || strlen((string) $data['base_hash']) !== 64) {
++            return array('errors' => array(array('code' => 'invalid_payload')), 'written' => 0);
++        }
++        if (!hash_equals(hash('sha256', $payload . '|' . $province), (string) $confirmation)) {
++            return array('errors' => array(array('code' => 'confirmation_mismatch')), 'written' => 0);
++        }
++        $validated = self::validate(array(
++            'province' => $province,
++            'lang' => '',
++            'records' => is_array($data['records'] ?? null) ? $data['records'] : array(),
++            'media' => is_array($data['media'] ?? null) ? $data['media'] : array(),
++            'districts' => is_array($data['districts'] ?? null) ? $data['districts'] : array(),
++            'errors' => array(),
++        ), $province);
++        if ($validated['errors']) {
++            return array('errors' => $validated['errors'], 'written' => 0);
++        }
++        $pairing = self::pairing($province, $validated['records']);
++        if (!$pairing['ok']) {
++            return array('errors' => array(array('code' => 'pairing_incomplete')), 'written' => 0);
++        }
++        $diff = self::compare($province, $validated['records']);
++        if (!hash_equals((string) $data['base_hash'], self::base_hash($diff))) {
++            return array('errors' => array(array('code' => 'content_changed_since_preview')), 'written' => 0);
++        }
++        $changes = array();
++        $written = 0;
++        foreach ($diff['groups'] as $key => $group) {
++            if ($group['new'] || $group['changed']) {
++                $changes[$key] = $group;
++                $written += count($group['new']) + count($group['changed']);
++            }
++        }
++        if (!$changes) {
++            return array('errors' => array(), 'written' => 0, 'backup_hash' => '', 'groups' => array());
++        }
++
++        $snapshots = array();
++        foreach ($changes as $group) {
++            $option = $group['option'];
++            $stored = get_option($option, array());
++            $snapshots[$option] = is_array($stored) ? $stored : array();
++        }
++        $backup = array(
++            'version' => 2,
++            'province' => $province,
++            'created_at' => time(),
++            'snapshots' => $snapshots,
++        );
++        $backup['hash'] = hash('sha256', self::encode($backup));
++        $list = self::backups();
++        $list[] = $backup;
++        if (count($list) > self::MAX_BACKUPS) {
++            $list = array_slice($list, -self::MAX_BACKUPS);
++        }
++        if (!update_option(self::OPTION_BACKUPS, $list, false)
++            || !update_option(self::OPTION_BACKUP, $backup, false)) {
++            return array('errors' => array(array('code' => 'backup_write_failed')), 'written' => 0);
++        }
++        $stored = get_option(self::OPTION_BACKUP, array());
++        if (!is_array($stored) || ($stored['hash'] ?? '') !== $backup['hash']) {
++            return array('errors' => array(array('code' => 'backup_write_failed')), 'written' => 0);
++        }
++
++        foreach ($changes as $group) {
++            $option = $group['option'];
++            $output = $snapshots[$option];
++            $indexes = array();
++            foreach ($output as $position => $stored_record) {
++                if (is_array($stored_record) && isset($stored_record['section'])) {
++                    $indexes[(string) $stored_record['section']] = $position;
++                }
++            }
++            foreach ($group['new'] as $record) {
++                $output[] = $record;
++            }
++            foreach ($group['changed'] as $record) {
++                $section = (string) $record['section'];
++                if (isset($indexes[$section])) {
++                    $output[$indexes[$section]] = $record;
++                } else {
++                    $output[] = $record;
++                }
++            }
++            if (!update_option($option, $output, false)) {
++                $recovery = self::restore_snapshots($snapshots);
++                return array(
++                    'errors' => array_merge(array(array('code' => 'content_write_failed')), $recovery['errors']),
++                    'written' => 0,
++                    'rolled_back' => $recovery['restored'],
++                );
++            }
++        }
++        return array(
++            'errors' => array(),
++            'written' => $written,
++            'backup_hash' => $backup['hash'],
++            'groups' => array_keys($changes),
++        );
++    }
++
++    public static function rollback_confirmation(array $backup): string {
++        return hash('sha256', self::encode(array(
++            'province' => $backup['province'] ?? '',
++            'snapshots' => $backup['snapshots'] ?? array(),
++            'hash' => (string) ($backup['hash'] ?? ''),
++        )) . '|rollback');
++    }
++
++    /** Restore a confirmed, intact snapshot; keep the backup if any restore fails. */
++    public static function rollback(string $confirmation): array {
++        if (!self::enabled()) {
++            return array('errors' => array(array('code' => 'transfer_disabled')), 'restored' => 0);
++        }
++        $list = self::backups();
++        $backup = null;
++        foreach ($list as $candidate) {
++            if (hash_equals(self::rollback_confirmation($candidate), $confirmation)) {
++                $backup = $candidate;
++                break;
++            }
++        }
++        if ($backup === null) {
++            $single = get_option(self::OPTION_BACKUP, array());
++            if (is_array($single) && !empty($single['snapshots'])
++                && hash_equals(self::rollback_confirmation($single), $confirmation)) {
++                $backup = $single;
++            }
++        }
++        if ($backup === null) {
++            return array('errors' => array(array('code' => 'corrupt_or_unconfirmed_backup')), 'restored' => 0);
++        }
++        $stored_hash = (string) ($backup['hash'] ?? '');
++        $check = $backup;
++        unset($check['hash']);
++        if (!hash_equals(hash('sha256', self::encode($check)), $stored_hash)) {
++            return array('errors' => array(array('code' => 'corrupt_or_unconfirmed_backup')), 'restored' => 0);
++        }
++        $result = self::restore_snapshots($backup['snapshots']);
++        if ($result['errors']) {
++            return array('errors' => $result['errors'], 'restored' => $result['restored']);
++        }
++        $remaining = array();
++        foreach ($list as $item) {
++            if ((string) ($item['hash'] ?? '') !== $stored_hash) { $remaining[] = $item; }
++        }
++        update_option(self::OPTION_BACKUPS, $remaining, false);
++        if ($remaining) {
++            update_option(self::OPTION_BACKUP, end($remaining), false);
++        } else {
++            delete_option(self::OPTION_BACKUP);
++        }
++        return array(
++            'errors' => array(),
++            'restored' => $result['restored'],
++            'backups_remaining' => count($remaining),
++        );
++    }
++
++    public static function menu(): void {
++        add_submenu_page('hmt-central-registry', 'Merkezi Veri Aktarımı', 'Merkezi Veri Aktarımı',
++            'manage_options', 'hmt-central-registry-transfer', array(__CLASS__, 'render'));
++    }
++
++    public static function handle_enable(): void {
++        wp_die('Bu sürümde yalnız salt okunur önizleme kullanılabilir.');
++    }
++
++    public static function handle_commit(): void {
++        if (!current_user_can('manage_options')) { wp_die('Yetki yok.'); }
++        check_admin_referer(self::ACTION_PREFIX . 'commit');
++        $province = function_exists('sanitize_key') ? sanitize_key((string) ($_POST['hmt_transfer_province'] ?? '')) : (string) ($_POST['hmt_transfer_province'] ?? '');
++        $payload = (string) (wp_unslash($_POST['hmt_transfer_payload'] ?? ''));
++        $confirmation = (string) ($_POST['hmt_transfer_confirmation'] ?? '');
++        $result = self::commit($province, $payload, $confirmation);
++        $notice = $result['errors'] ? 'error' : 'committed';
++        wp_safe_redirect(add_query_arg(array('page' => 'hmt-central-registry-transfer', 'hmt_transfer_notice' => $notice),
++            admin_url('tools.php')));
++        exit;
++    }
++
++    public static function handle_rollback(): void {
++        if (!current_user_can('manage_options')) { wp_die('Yetki yok.'); }
++        check_admin_referer(self::ACTION_PREFIX . 'rollback');
++        $result = self::rollback((string) ($_POST['hmt_transfer_confirmation'] ?? ''));
++        $notice = $result['errors'] ? 'error' : 'rolled_back';
++        wp_safe_redirect(add_query_arg(array('page' => 'hmt-central-registry-transfer', 'hmt_transfer_notice' => $notice),
++            admin_url('tools.php')));
++        exit;
++    }
++
++    public static function preview_request(): ?array {
++        if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($_POST[self::NONCE_PREVIEW])) {
++            return null;
++        }
++        check_admin_referer(self::ACTION_PREFIX . 'preview', self::NONCE_PREVIEW);
++        $province = function_exists('sanitize_key')
++            ? sanitize_key((string) ($_POST['hmt_transfer_province'] ?? ''))
++            : (string) ($_POST['hmt_transfer_province'] ?? '');
++        $raw = (string) (wp_unslash($_POST['hmt_transfer_raw'] ?? ''));
++        $format = (string) ($_POST['hmt_transfer_format'] ?? 'json');
++        return self::preview($province, $raw, $format);
++    }
++
++    public static function render(): void {
++        if (!current_user_can('manage_options')) { wp_die('Yetki yok.'); }
++        $report = self::preview_request();
++        $province = isset($_POST['hmt_transfer_province']) ? (string) $_POST['hmt_transfer_province'] : 'bartin';
++        echo '<div class="wrap"><h1>HMT Merkezi Veri Aktarımı</h1>';
++        self::render_notice();
++        echo '<p>Salt okunur önizleme. İçe aktarma ve geri yükleme bu sürümde kapalıdır.</p>';
++        self::render_preview_form($province);
++        if (is_array($report)) { self::render_report($report); }
++        echo '</div>';
++    }
++
++    private static function build_report(string $province, array $validated, array $progress): array {
++        $diff = self::compare($province, $validated['records']);
++        $pairing = self::pairing($province, $validated['records']);
++        $base_hash = self::base_hash($diff);
++        $payload = self::encode(array(
++            'version' => 1,
++            'province' => $province,
++            'records' => $validated['records'],
++            'media' => $validated['media'],
++            'districts' => $validated['districts'],
++            'base_hash' => $base_hash,
++        ));
++        $ready = !$validated['errors'] && $pairing['ok'] && self::enabled()
++            && ($diff['counts']['new'] || $diff['counts']['changed']) && self::deployment_ready();
++        return array(
++            'province' => $province,
++            'errors' => $validated['errors'],
++            'skipped' => (int) ($validated['skipped'] ?? 0),
++            'records' => $validated['records'],
++            'diff' => $diff,
++            'pairing' => $pairing,
++            'progress' => $progress,
++            'payload' => $payload,
++            'base_hash' => $base_hash,
++            'confirmation' => hash('sha256', $payload . '|' . $province),
++            'ready' => $ready,
++        );
++    }
++
++    private static function normalize_record($row, int $index, array &$errors): array {
++        if (!is_array($row)) {
++            self::error($errors, 'record_shape:' . $index);
++            return array();
++        }
++        $out = array();
++        foreach (array('province', 'topic', 'lang', 'section', 'title', 'description', 'verified_on', 'source', 'status', 'kind', 'district') as $field) {
++            if (array_key_exists($field, $row) && is_scalar($row[$field])) {
++                $out[$field] = trim((string) $row[$field]);
++            }
++        }
++        if (array_key_exists('order', $row)) {
++            $value = $row['order'];
++            if (is_int($value)) {
++                $out['order'] = $value;
++            } elseif (is_string($value) && preg_match('/\A[0-9]{1,4}\z/', $value)) {
++                $out['order'] = (int) $value;
++            } else {
++                self::error($errors, 'bad_order:' . $index);
++            }
++        }
++        if (array_key_exists('banner_id', $row) && $row['banner_id'] !== '') {
++            $value = $row['banner_id'];
++            if (is_scalar($value) && preg_match('/\A[1-9][0-9]{0,9}\z/', (string) $value)) {
++                $out['banner_id'] = (int) $value;
++            } else {
++                self::error($errors, 'bad_banner_id:' . $index);
++            }
++        }
++        if (array_key_exists('image_ids', $row) && $row['image_ids'] !== '') {
++            $ids = $row['image_ids'];
++            if (is_string($ids)) { $ids = explode(',', $ids); }
++            if (!is_array($ids)) {
++                self::error($errors, 'bad_image_ids:' . $index);
++            } else {
++                $clean = array();
++                foreach ($ids as $id) {
++                    if (is_scalar($id) && preg_match('/\A[1-9][0-9]{0,9}\z/', (string) $id)) {
++                        $clean[] = (int) $id;
++                    } else {
++                        self::error($errors, 'bad_image_ids:' . $index);
++                    }
++                }
++                $out['image_ids'] = array_values(array_unique($clean));
++            }
++        }
++        return $out;
++    }
++
++    private static function normalize_media($map, array &$errors): array {
++        if (!is_array($map)) { self::error($errors, 'media_shape'); return array(); }
++        $clean = array();
++        foreach ($map as $id => $entry) {
++            $key = (string) $id;
++            if (!preg_match('/\A[1-9][0-9]{0,9}\z/', $key) || !is_array($entry)) {
++                self::error($errors, 'media_entry');
++                continue;
++            }
++            $province = is_scalar($entry['province'] ?? null) ? (string) $entry['province'] : '';
++            $topic = is_scalar($entry['topic'] ?? null) ? (string) $entry['topic'] : '';
++            if ($province === '' || $topic === '') {
++                self::error($errors, 'media_scope_missing');
++                continue;
++            }
++            $clean[$key] = array(
++                'province' => $province,
++                'topic' => $topic,
++                'url' => is_scalar($entry['url'] ?? null) ? (string) $entry['url'] : '',
++            );
++        }
++        return $clean;
++    }
++
++    private static function normalize_districts($map, array &$errors): array {
++        if (!is_array($map)) { self::error($errors, 'districts_shape'); return array(); }
++        $clean = array();
++        foreach ($map as $id => $entry) {
++            $key = (string) $id;
++            if (!preg_match('/\A[1-9][0-9]{0,9}\z/', $key) || !is_array($entry)) {
++                self::error($errors, 'district_entry');
++                continue;
++            }
++            $clean[$key] = array(
++                'province' => is_scalar($entry['province'] ?? null) ? (string) $entry['province'] : '',
++                'topic' => is_scalar($entry['topic'] ?? null) ? (string) $entry['topic'] : '',
++                'tr' => is_scalar($entry['tr'] ?? null) ? (string) $entry['tr'] : '',
++                'en' => is_scalar($entry['en'] ?? null) ? (string) $entry['en'] : '',
++            );
++        }
++        return $clean;
++    }
++
++    private static function district_error($value, string $province, string $topic, array $districts, array $authority = array()): string {
++        if ($value === null || trim((string) $value) === '') { return ''; }
++        $needle = trim((string) $value);
++        $id = '';
++        if (preg_match('/\A[1-9][0-9]{0,9}\z/', $needle)) {
++            $id = $needle;
++        } else {
++            foreach ($districts as $key => $entry) {
++                if (is_array($entry) && (($entry['tr'] ?? '') === $needle || ($entry['en'] ?? '') === $needle)) {
++                    $id = (string) $key;
++                    break;
++                }
++            }
++        }
++        if ($id === '') { return 'district_unverified'; }
++        $entry = $districts[$id] ?? null;
++        if (!is_array($entry)) { return 'district_unverified'; }
++        $declared_province = (string) ($entry['province'] ?? '');
++        $declared_topic = (string) ($entry['topic'] ?? '');
++        if ($declared_province !== $province) { return 'district_wrong_province'; }
++        if ($declared_topic !== '' && $declared_topic !== $topic) { return 'district_wrong_topic'; }
++        if (!HMT_Registry::province($declared_province)) { return 'district_scope_invalid'; }
++        if ($declared_topic !== '' && !HMT_Registry::topic($declared_topic)) { return 'district_scope_invalid'; }
++        // Independent catalogue check: a district name must not be another province's name.
++        foreach (array('tr', 'en') as $lang) {
++            $name = (string) ($entry[$lang] ?? '');
++            if ($name === '') { continue; }
++            foreach (HMT_Registry::catalog()['provinces'] ?? array() as $slug => $province_entry) {
++                if ($slug === $province || !is_array($province_entry)) { continue; }
++                if ((string) ($province_entry[$lang] ?? '') === $name) { return 'district_name_is_province'; }
++            }
++        }
++        if (!$authority) { return 'district_authority_unavailable'; }
++        $trusted = $authority[$id] ?? null;
++        if (!is_array($trusted)) { return 'district_authority_mismatch'; }
++        $trusted_province = (string) ($trusted['province'] ?? '');
++        $trusted_topic = (string) ($trusted['topic'] ?? '');
++        $trusted_names = array($trusted['tr'] ?? $trusted['name'] ?? '', $trusted['en'] ?? '');
++        if ($trusted_province !== $province || ($trusted_topic !== '' && $trusted_topic !== $topic)
++            || ($needle !== $id && !in_array($needle, $trusted_names, true))) {
++            return 'district_authority_mismatch';
++        }
++        return '';
++    }
++
++    private static function media_errors(array $record, string $province, string $topic, array $media, array $authority = array()): array {
++        $ids = array();
++        if (!empty($record['banner_id'])) { $ids[] = (int) $record['banner_id']; }
++        foreach ($record['image_ids'] ?? array() as $id) { $ids[] = (int) $id; }
++        $ids = array_values(array_unique($ids));
++        if (count($ids) > 4) { return array('media_limit'); }
++        $errors = array();
++        foreach ($ids as $id) {
++            $entry = $media[(string) $id] ?? null;
++            if (!is_array($entry)) {
++                $errors[] = 'media_unmatched';
++                continue;
++            }
++            $declared_province = (string) ($entry['province'] ?? '');
++            $declared_topic = (string) ($entry['topic'] ?? '');
++            if (!HMT_Registry::province($declared_province) || !HMT_Registry::topic($declared_topic)) {
++                $errors[] = 'media_scope_invalid';
++            }
++            $url = (string) ($entry['url'] ?? '');
++            if ($url !== '' && !filter_var($url, FILTER_VALIDATE_URL)) {
++                $errors[] = 'media_url_invalid';
++            }
++            if ($url !== '' && preg_match('#^https?://#i', $url)) {
++                $catalog_media = HMT_Registry::catalog()['media'][$province][$topic] ?? null;
++                if (is_array($catalog_media) && !empty($catalog_media['path'])) {
++                    $expected = basename((string) $catalog_media['path']);
++                    $actual = basename((string) parse_url($url, PHP_URL_PATH));
++                    if ($expected !== '' && $expected !== $actual) { $errors[] = 'media_catalog_mismatch'; }
++                }
++            }
++            if ($authority) {
++                $trusted = $authority[(string) $id] ?? null;
++                if (!is_array($trusted) || (string) ($trusted['province'] ?? '') !== $province
++                    || (string) ($trusted['topic'] ?? '') !== $topic) {
++                    $errors[] = 'media_authority_mismatch';
++                }
++            }
++            if (($entry['province'] ?? '') !== $province || ($entry['topic'] ?? '') !== $topic) {
++                $errors[] = 'media_wrong_scope';
++            }
++            if (function_exists('wp_attachment_is_image') && !wp_attachment_is_image($id)) {
++                $errors[] = 'media_not_image';
++            }
++        }
++        return array_values(array_unique($errors));
++    }
++
++    private static function foreign_city_hits(string $title, string $description, string $province): array {
++        $text = trim($title . '. ' . $description);
++        if ($text === '') { return array(); }
++        $entry = HMT_Registry::province($province);
++        $allowed = array($province);
++        if (is_array($entry)) {
++            foreach (array('tr', 'en') as $lang) {
++                if (isset($entry[$lang])) { $allowed[] = (string) $entry[$lang]; }
++            }
++        }
++        $sentences = preg_split('/[.!?;\n]+/u', $text) ?: array();
++        $hits = array();
++        foreach (HMT_Registry::catalog()['provinces'] ?? array() as $key => $province_entry) {
++            if ($key === $province || !is_array($province_entry)) { continue; }
++            foreach (array('tr', 'en') as $lang) {
++                $label = (string) ($province_entry[$lang] ?? '');
++                if (strlen($label) < 4 || in_array($label, $allowed, true)) { continue; }
++                if (preg_match('/(?<!\p{L})' . preg_quote($label, '/') . '(?!\p{L})/iu', $title)) {
++                    $hits[] = $label;
++                    continue;
++                }
++                foreach ($sentences as $sentence) {
++                    if (!preg_match('/(?<!\p{L})' . preg_quote($label, '/') . '(?!\p{L})/iu', $sentence)) { continue; }
++                    if (self::context_allows($sentence)) { continue; }
++                    $quoted = preg_quote($label, '/');
++                    $attribution = '/(?<!\p{L})' . $quoted . '\s*(ili|şehri|kenti|il|city|province)(?!\p{L})'
++                        . '|(?<!\p{L})' . $quoted . '[\'’](da|de|daki|deki)(?!\p{L})'
++                        . '|referans\s+alındı|kaynak\s+alındı|kopyalandı|copied\s+from|based\s+on/iu';
++                    if (preg_match($attribution, $sentence)) { $hits[] = $label; }
++                }
++            }
++        }
++        return array_values(array_unique($hits));
++    }
++
++    /** Transport, neighbouring-province and historical context is not a wrong-city signal. */
++    private static function context_allows(string $sentence): bool {
++        $keywords = array(
++            'otobüs', 'tren', 'uçak', 'karayolu', 'demiryolu', 'sefer', 'durak', 'mesafe',
++            'km', 'ulaşım', 'yol', 'gidiş', 'komşu', 'sınır', 'çevre', 'civar', 'yakın',
++            'osmanlı', 'bizans', 'roma', 'tarih', 'yüzyıl', 'imparatorluk', 'hanedan',
++            'savaş', 'cumhuriyet', 'road', 'bus', 'train', 'flight', 'route', 'highway',
++            'distance', 'neighbour', 'neighbor', 'border', 'nearby', 'histor', 'empire',
++            'century', 'dynasty', 'war',
++        );
++        foreach ($keywords as $keyword) {
++            if (preg_match('/(?<!\p{L})' . preg_quote($keyword, '/') . '/iu', $sentence)) { return true; }
++        }
++        return false;
++    }
++
++    private static function canonical(array $record): array {
++        $images = array();
++        foreach ($record['image_ids'] ?? array() as $id) {
++            if (is_scalar($id) && (int) $id > 0) { $images[] = (int) $id; }
++        }
++        sort($images, SORT_NUMERIC);
++        return array(
++            'section' => (string) ($record['section'] ?? ''),
++            'title' => (string) ($record['title'] ?? ''),
++            'description' => (string) ($record['description'] ?? ''),
++            'order' => isset($record['order']) && is_numeric($record['order']) ? (int) $record['order'] : -1,
++            'source' => (string) ($record['source'] ?? ''),
++            'verified_on' => (string) ($record['verified_on'] ?? ''),
++            'district' => (string) ($record['district'] ?? ''),
++            'banner_id' => isset($record['banner_id']) ? (int) $record['banner_id'] : 0,
++            'image_ids' => $images,
++        );
++    }
++
++    private static function signature(array $record): string {
++        return hash('sha256', self::encode(self::canonical($record)));
++    }
++
++    private static function encode($value): string {
++        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
++        $json = function_exists('wp_json_encode') ? wp_json_encode($value, $flags) : json_encode($value, $flags);
++        return is_string($json) ? $json : '';
++    }
++
++    private static function is_list(array $value): bool {
++        if (!$value) { return false; }
++        return array_keys($value) === range(0, count($value) - 1);
++    }
++
++    private static function error(array &$errors, string $code): void {
++        if (count($errors) < 100) { $errors[] = array('code' => $code); }
++    }
++
++    private static function render_notice(): void {
++        $notice = (string) ($_GET['hmt_transfer_notice'] ?? '');
++        $messages = array(
++            'enabled' => 'Aktarım mekanizması açıldı.',
++            'committed' => 'Onaylanan kayıtlar aktarıldı ve yedek oluşturuldu.',
++            'rolled_back' => 'Son yedek geri yüklendi.',
++            'error' => 'İşlem reddedildi; veritabanı değiştirilmedi.',
++        );
++        if (isset($messages[$notice])) {
++            echo '<div class="notice notice-' . ($notice === 'error' ? 'error' : 'success') . '"><p>'
++                . esc_html($messages[$notice]) . '</p></div>';
++        }
++    }
++
++    private static function render_enable_form(): void {
++        echo '<h2>Aktarım durumu: ' . (self::enabled() ? 'açık' : 'kapalı') . '</h2>';
++        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
++        wp_nonce_field(self::ACTION_PREFIX . 'enable');
++        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_PREFIX . 'enable') . '">';
++        echo '<label><input type="checkbox" name="hmt_transfer_enabled" value="1" '
++            . (self::enabled() ? 'checked' : '') . '> Aktarımı etkinleştir</label> ';
++        submit_button('Kaydet', 'secondary', 'submit', false);
++        echo '</form>';
++    }
++
++    private static function render_preview_form(string $province): void {
++        echo '<h2>Veri paketi önizlemesi</h2>';
++        echo '<form method="post">';
++        wp_nonce_field(self::ACTION_PREFIX . 'preview', self::NONCE_PREVIEW);
++        echo '<p><label>İl <select name="hmt_transfer_province">';
++        foreach (HMT_Registry::catalog()['provinces'] ?? array() as $slug => $entry) {
++            echo '<option value="' . esc_attr($slug) . '"' . selected($slug, $province, false) . '>'
++                . esc_html((string) ($entry['tr'] ?? $slug)) . '</option>';
++        }
++        echo '</select></label> <label>Biçim <select name="hmt_transfer_format">'
++            . '<option value="json">JSON</option><option value="csv">CSV</option></select></label></p>';
++        echo '<p><textarea name="hmt_transfer_raw" rows="12" cols="100" placeholder="JSON nesnesi, JSON paket dizisi veya CSV"></textarea></p>';
++        submit_button('Önizle', 'secondary', 'submit', false);
++        echo '</form>';
++    }
++
++    private static function render_report(array $report): void {
++        echo '<h2>Önizleme raporu — ' . esc_html($report['province']) . '</h2>';
++        $counts = $report['diff']['counts'];
++        echo '<p>Yeni: ' . (int) $counts['new'] . ' · Değişecek: ' . (int) $counts['changed']
++            . ' · Korunacak: ' . (int) $counts['keep'] . ' · Pakette eksik: ' . (int) $counts['missing'] . '</p>';
++        echo '<p>TR/EN eşleşmesi: ' . ($report['pairing']['ok'] ? 'geçerli' : 'eksik')
++            . ' · Yayınlanmayan taslak: ' . (int) ($report['skipped'] ?? 0) . '</p>';
++        if ($report['errors']) {
++            echo '<ul class="notice notice-error">';
++            foreach ($report['errors'] as $error) {
++                echo '<li>' . esc_html($error['code']) . '</li>';
++            }
++            echo '</ul>';
++        }
++        foreach ($report['progress'] as $step) {
++            echo '<p>' . esc_html($step['label']) . ': ' . (int) $step['input'] . ' kayıt, '
++                . (int) $step['errors'] . ' hata</p>';
++        }
++        echo self::preview_table($report);
++        if (self::enabled() && $report['ready']) {
++            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
++            wp_nonce_field(self::ACTION_PREFIX . 'commit');
++            echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_PREFIX . 'commit') . '">';
++            echo '<input type="hidden" name="hmt_transfer_province" value="' . esc_attr($report['province']) . '">';
++            echo '<input type="hidden" name="hmt_transfer_payload" value="' . esc_attr($report['payload']) . '">';
++            echo '<input type="hidden" name="hmt_transfer_confirmation" value="' . esc_attr($report['confirmation']) . '">';
++            submit_button('Onayla ve aktar', 'primary', 'submit', false);
++            echo '</form>';
++        }
++    }
++
++    /** Old and new values side by side so an administrator can actually compare them. */
++    public static function preview_table(array $report): string {
++        $classes = array();
++        $previous = array();
++        foreach ($report['diff']['groups'] as $group) {
++            foreach (array('new', 'changed', 'keep', 'missing') as $class) {
++                foreach ($group[$class] as $record) {
++                    $key = $group['topic'] . '|' . $group['lang'] . '|' . ($record['section'] ?? '');
++                    $classes[$key] = $class;
++                    $previous[$key] = $group['previous'][$record['section'] ?? ''] ?? null;
++                }
++            }
++        }
++        $html = '<table class="widefat striped"><thead><tr><th>Konu</th><th>Dil</th><th>Bölüm</th><th>Durum</th>'
++            . '<th>Eski başlık</th><th>Yeni başlık</th><th>Eski açıklama</th><th>Yeni açıklama</th></tr></thead><tbody>';
++        foreach ($report['records'] as $record) {
++            $key = $record['topic'] . '|' . $record['lang'] . '|' . $record['section'];
++            $old = $previous[$key] ?? null;
++            $class = $classes[$key] ?? 'new';
++            $html .= '<tr><td>' . esc_html((string) $record['topic']) . '</td><td>' . esc_html((string) $record['lang'])
++                . '</td><td>' . esc_html((string) $record['section']) . '</td><td>' . esc_html($class) . '</td>'
++                . '<td>' . esc_html(is_array($old) ? (string) ($old['title'] ?? '') : '—') . '</td>'
++                . '<td>' . esc_html((string) ($record['title'] ?? '')) . '</td>'
++                . '<td>' . esc_html(is_array($old) ? (string) ($old['description'] ?? '') : '—') . '</td>'
++                . '<td>' . esc_html((string) ($record['description'] ?? '')) . '</td></tr>';
++        }
++        foreach ($report['diff']['groups'] as $group) {
++            foreach ($group['missing'] as $record) {
++                $html .= '<tr><td>' . esc_html((string) $group['topic']) . '</td><td>' . esc_html((string) $group['lang'])
++                    . '</td><td>' . esc_html((string) ($record['section'] ?? ''))
++                    . '</td><td>missing</td><td>' . esc_html((string) ($record['title'] ?? ''))
++                    . '</td><td>—</td><td>' . esc_html((string) ($record['description'] ?? '')) . '</td><td>—</td></tr>';
++            }
++        }
++        return $html . '</tbody></table>';
++    }
++
++    private static function render_backup(): void {
++        $backups = self::backups();
++        if (!$backups) { return; }
++        $backup = end($backups);
++        echo '<h2>Yedekler (' . count($backups) . ')</h2><p>İl: ' . esc_html((string) ($backup['province'] ?? ''))
++            . ' · Hash: ' . esc_html((string) ($backup['hash'] ?? '')) . '</p>';
++        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
++        wp_nonce_field(self::ACTION_PREFIX . 'rollback');
++        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_PREFIX . 'rollback') . '">';
++        echo '<input type="hidden" name="hmt_transfer_confirmation" value="'
++            . esc_attr(self::rollback_confirmation($backup)) . '">';
++        submit_button('Geri al', 'secondary', 'submit', false);
++        echo '</form>';
++    }
++}

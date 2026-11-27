@@ -1,0 +1,25 @@
+PASS PHP 8.3 syntax: 2 files
+PASS tr first HTML cover
+PASS tr first HTML slogan and business login
+PASS tr central banners placed once
+PASS tr existing listing IDs and order
+PASS tr preserves district/guide/footer/robots fixtures
+PASS tr localized FAQ renders in first HTML
+PASS tr no double insertion
+PASS tr unknown renderer shape leaves original output
+PASS en first HTML cover
+PASS en first HTML slogan and business login
+PASS en central banners placed once
+PASS en existing listing IDs and order
+PASS en preserves district/guide/footer/robots fixtures
+PASS en localized FAQ renders in first HTML
+PASS en no double insertion
+PASS en unknown renderer shape leaves original output
+PASS en preserves existing copy and affiliate content
+PASS missing English translation uses the existing published login
+PASS preview excluded
+PASS live origin excluded
+PASS topic excluded
+PASS unverified English Polylang pair excluded
+PASS disabled central banner fails closed
+

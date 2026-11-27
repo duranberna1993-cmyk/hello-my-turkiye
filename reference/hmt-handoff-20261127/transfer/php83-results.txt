@@ -1,0 +1,18 @@
+PASS PHP 8.3 syntax: 2 files
+PASS unknown installed version registers no hooks
+PASS live origin registers no hooks
+PASS exact staging release registers preview menu only
+PASS installed 0.4.17 registry catalogue resolves all 81 provinces
+PASS BARTIN-ICERIK-TR V2 container parses
+PASS BARTIN-ICERIK-EN V2 container parses
+PASS BARTIN-ILCELER V2 container parses
+PASS Bartın V2 previews all three inputs with write disabled
+{"records":4,"skipped":76,"errors":{"district_authority_unavailable":4}}
+PASS verified records previewed, drafts skipped
+PASS valid-looking import request cannot write
+PASS rollback cannot write or consume snapshots
+PASS non-admin cannot submit preview
+PASS invalid preview nonce rejected
+PASS over-limit package count fails closed
+PASS over-limit input rejected before decoding
+

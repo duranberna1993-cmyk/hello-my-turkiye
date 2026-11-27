@@ -6,7 +6,7 @@ require $candidate . '/class-atomic-preview.php';
 
 function check($condition, $label) {
     if (!$condition) {
-        fwrite(STDERR, "FAIL $label\n");
+        echo "FAIL $label\n";
         exit(1);
     }
     echo "PASS $label\n";
