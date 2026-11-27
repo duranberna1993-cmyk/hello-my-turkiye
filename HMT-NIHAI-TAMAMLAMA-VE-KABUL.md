@@ -161,3 +161,11 @@ Dört DOM'da kapak başlığının hesaplanan font listesi Tienne ile başlıyor
 Başlangıç ZIP SHA-256 `09348b24b9b806497654c9babef5edb4ce5632d4765d1eaa84b40df23647fce8`. Güncel ana sayfa yaması SHA-256 `ceb7c9035b4da7fcdb9b1a1f06c06560703136965eacd671e10f29d125e6638b`. Önceki 56 yerel kontrol tekrar çalıştırılmadı. Geri alma manifestine özgün `includes/profile.php` eklendi.
 
 **Devam sırası.** Mevcut onay zinciriyle Diş Sağlığı ve ana sayfa adaylarının gerçek ölçümleri, ardından yalnız staging uygulaması. Ana sayfa görünür H1/Schema ve EN Diş Sağlığı tasarım eşliği ayrı açık bulgular. Restoranlar SEO pilotu, diğer rehberler, temiz URL ve Bartın bundan sonra gelir. OpenCode veri aktarımı çalışması bu aşamaya dahil edilmedi.
+
+## 27 Kasım 2026 — Pilot onayı ve aday ölçümü kapısı
+
+`084f222` üzerinden devam edildi. Yetkili staging WordPress yönetiminde `/hmt-test/wp-admin/tools.php?page=hmt-seo-pilot-approval` ekranı doğrulandı. **Sunucu çalışma izni kapalı (varsayılan), son onay yok.** Mevcut Diş Sağlığı inceleme kodu iki dilde dört genişlikte **aday** görsel kanıtı ile eşleşen HTML, hero, Schema, CSS ve aday imzalarını, süreli ikili onayı ve sunucu bayraklarını birlikte gerektirir. 16/16 başlangıç kaydı bu koşulu karşılamaz. Bu oturumda staging yönetim erişimi doğrulandı, ayrı onaylı aday önizleme bağlantısı veya yetkili hosting oturumu görülmedi.
+
+Aday ölçüm aracında TR/EN ana sayfa kapak ve beş içerik fotoğrafı, dört yerelleştirilmiş SSS, orta/alt vitrinlerde aynı altı işletme ve sıra, ilk HTML–DOM kapak farkı zorunlu kontrol oldu. Diş Sağlığı sosyal etiket tekilliği ve gerçek kapak ilişkisi kontrol edilir. Belge dili ve Tienne 400/700 yükü ölçülür. Üç yeni odaklı karşılaştırma testi ve JS sözdizimi kontrolü başarılı. Önceki başlangıç ölçümleri ve çevrimdışı dönüşüm testleri tekrarlanmadı.
+
+**Aday saha kabulü 0/16.** Mevcut sunucu ve yönetici kapıları korundu. Aday yüklemesi, onay kaydı veya staging uygulaması yapılmadı. Canlı site değişmedi. Sıradaki bağımlılık, yalnız izinli staging yolları için mevcut onay akışına bağlı korumalı aday önizlemesinin açılması. Sonrasında mevcut ölçüm aracının `candidate` koşusu, görsel kabul ve onay işlemleri yapılabilir. Restoranlar ve diğer rehberler ilk pilot kabulünden sonra gelir.

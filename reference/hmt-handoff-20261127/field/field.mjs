@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { measure, visualTargets } from './session.mjs';
 import { pinJakartaEvidence } from './cdn.mjs';
+import { homeParityIssues } from './home-parity.mjs';
 
 const widths = [320,390,768,1440];
 const [phase, root] = process.argv.slice(2);
@@ -51,6 +52,10 @@ const capture = async (page, folder, initialHTML) => {
           heading:hero?.querySelector('h1,h2')?.textContent.trim() ?? null,
           login:hero?.querySelector('.hmt-hero-login')?.getAttribute('href') ?? null},
         homeFAQ:doc.querySelectorAll('#hmth-home-faq').length,
+        homeQuestions:Array.from(doc.querySelectorAll('#hmth-home-faq summary'), node=>node.textContent.trim()),
+        homePhotos:Array.from(doc.querySelectorAll('#hmtip-profile .hmth-story-photo img'), node=>node.getAttribute('src')),
+        social:Object.fromEntries(['description','og:title','og:locale','og:site_name','og:image','twitter:title','twitter:card','twitter:image']
+          .map(key=>[key,Array.from(doc.querySelectorAll(`meta[name="${key}"], meta[property="${key}"]`), node=>node.content)])),
         banners, guides:Array.from(doc.querySelectorAll('#hmtip-topics a[href], .hmt-guide15__grid a[href]'),
           a=>a.getAttribute('href')),
       };
@@ -93,6 +98,7 @@ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PAT
   args:['--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE hellomyturkiye.com',
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp']});
 const results=[];
+const homeCandidate=new Map();
 try {
   for (const [target,url] of Object.entries(visualTargets)) for (const width of widths) {
     const folder=resolve(out,target+'-'+width);
@@ -102,9 +108,10 @@ try {
       const failures=[];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
-      if (!e.font.settled || !/Tienne/i.test(e.font.family ?? '') || !e.font.faces.some(f=>f.status==='loaded')) failures.push('font');
+      if (!e.font.settled || !/Tienne/i.test(e.font.family ?? '') || ![400,700].every(weight=>e.font.faces.some(f=>f.status==='loaded' && Number(f.weight)===weight))) failures.push('font');
       if (!e.initial.robots.some(value=>/\bnoindex\b/i.test(value))) failures.push('robots');
       for (const layer of [e.initial,e.rendered]) {
+        if (layer.lang.toLowerCase().split('-')[0]!==target.split('-').at(-1)) failures.push('document-language');
         if (layer.canonical.length!==1 || layer.canonical[0].url!==url) failures.push('canonical');
         const family=target.split('-')[0];
         for (const lang of ['tr','en']) {
@@ -116,6 +123,11 @@ try {
           const pages=layer.schema.flatMap(block=>block.entities ?? []).filter(entity=>
             [entity.type].flat().some(type=>['WebPage','CollectionPage'].includes(type)));
           if (pages.length!==1 || pages[0].url!==url) failures.push('dentistry-schema-page-owner');
+          for (const [key,values] of Object.entries(layer.social)) {
+            if (values.length!==1 || !values[0].trim()) failures.push('dentistry-social-'+key);
+          }
+          if (['og:image','twitter:image'].some(key=>layer.social[key][0]!==layer.hero.image))
+            failures.push('dentistry-social-cover');
         }
       }
       if (phase==='candidate' && target.startsWith('dentistry-')) {
@@ -123,6 +135,7 @@ try {
           failures.push('candidate-dentistry-h1');
       }
       if (phase==='candidate' && target.startsWith('home-')) {
+        homeCandidate.set(target+'-'+width,e);
         if (e.initial.homeFAQ!==1 || !e.initial.hero.login || !e.initial.hero.image?.includes('hmt-zonguldak-ana-kapak-neslihan.jpg') ||
             !['middle','bottom'].every(position=>e.initial.banners.filter(b=>b.placement===position).length===1))
           failures.push('candidate-home-first-html');
@@ -135,6 +148,17 @@ try {
   }
 } finally {
   await browser.close();
+  if (phase==='candidate') {
+    for (const width of widths) {
+      const issues=homeParityIssues(homeCandidate.get('home-tr-'+width),homeCandidate.get('home-en-'+width));
+      if (!issues.length) continue;
+      for (const row of results.filter(r=>r.width===width&&r.target.startsWith('home-')&&r.status!=='failed')) {
+        row.status='needs-review';
+        row.failures=[...new Set([...row.failures,...issues])];
+      }
+      console.log('home-pair',width,'needs-review',issues.join(', '));
+    }
+  }
   await writeFile(resolve(out,'result.json'),JSON.stringify({phase,browser:browser.version(),widths,results,
     acceptance:'manual-visual-and-schema-review-required'},null,2));
 }
