@@ -132,3 +132,18 @@ Bu envanter, projenin önceki kabulünü, bu koşudaki gerçek uygulamaları ve 
 `a585002` üzerinden devam edildi. Önceki 56 yerel kontrol yeniden çalıştırılmadı. Bağlı Chrome oturumunda yetkili `/hmt-test/` sekmesi ve staging yönetim sekmesi görünmedi. Önceki staging gezinme engeli sürdüğü için alternatif ağ rotası kullanılmadı. Diş Sağlığı atomik adayında gerçek aday görsel kanıtı ve mevcut onay zinciri hâlâ gerekli. Ana Sayfa/Banner için de dört genişlikte gerçek aday ve geri alma kanıtı oluşmadı. Her iki alanın uygulama kararı **NO-GO**. Staging ve canlı ortamda dosya, ayar ve içerik değişikliği yapılmadı.
 
 [MacBook saha kanıtı aracı](reference/hmt-handoff-20261127/field/README.md) dört kesin belgeyi dört genişlikte ölçer. İlk HTML, çalışmış DOM ve tarayıcı kanıtı ayrıdır. Yeni iki ağ kapsam testi ve JavaScript sözdizimi kontrolü başarılı. Gerçek saha kabulü **0/16**. Merkezî veri aktarımı yazma güvenliği ve izole WordPress testleri OpenCode'a bırakıldı. Diğer Zonguldak rehberlerinin saha kabulü, önce bu iki aşamanın tamamlanmasına bağlı olarak bekliyor.
+
+## 27 Kasım 2026 — Açık Chrome oturumunda staging gözlemi
+
+`4e03a00` üzerinden kullanıcının açtığı staging yönetim ve Zonguldak sekmeleri doğrulandı. Yalnız dört hedef belge okundu. İki Diş Sağlığı gezinme çağrısı zaman aşımına rağmen sekmeler sonradan tam hedef URL'de açıldı ve DOM okundu. Aşağıdaki dört ölçüm, **giriş yapılmış Chrome oturumunda 1265 px belge genişliğindeki başlangıç gözlemleridir**.
+
+| Hedef | Başlık ve vitrin | Staging SEO |
+| --- | --- | --- |
+| Ana Sayfa TR | Görünür konu başlığı H2. Orta ve alt vitrinlerin her birinde üç kayıt var. SSS görünüyor. | Tek doğru canonical, TR/EN alternatifleri, `nofollow, noindex`. |
+| Ana Sayfa EN | Görünür başlık H2. İki vitrin ve SSS eksik. | Tek doğru canonical, TR/EN alternatifleri, `nofollow, noindex`. Chrome çevirisi aktifti. |
+| Diş Sağlığı TR | Görünür başlık H2; görünür H1 bulunmadı. Üst vitrinde üç kayıt var. | Tek doğru canonical, TR/EN alternatifleri ve `nofollow, noindex`. Üç WebPage/CollectionPage tanımı, biri şehir kökünü gösteriyor. |
+| Diş Sağlığı EN | Görünür başlık H2; görünür H1 ve merkezî vitrin bulunmadı. | Tek doğru canonical, TR/EN alternatifleri ve `nofollow, noindex`. İki WebPage tanımı, biri şehir kökünü gösteriyor. |
+
+Dört DOM'da kapak başlığının hesaplanan font listesi Tienne ile başlıyor. Gerçek font dosyası yüklenmesi, ilk HTML ve ilk yükleme zaman çizelgesi bu oturumda doğrulanmadı. Dört belgeye uygulanan genişlik talepleri DOM'da 1265 px olarak kaldı. Bu nedenle gözlemler 320/390/768/1440 px matrisine eklenmedi. EN kökünde `translated-ltr`, çeviri düğümü, EN rehber işareti ve `en_US` OG locale birlikte görüldü. Chrome'un çeviriyle oluşturduğu `lang=tr`, sunucu dil hatası olarak değerlendirilmedi.
+
+**Sonuç:** Dört gerçek başlangıç DOM gözlemi. Aday kabulü **0/16, NO-GO**. Bu Chrome oturumu oturumsuz ve ağ kapsamı denetimli MacBook ölçüm çalıştırmasını sağlamadı. SEO pilot menüsü yönetimde görünüyordu, onay sayfasına ayrı açılış zaman aşımına uğradı. Yeni onay, pilot veya dağıtım yapılmadı. Mevcut geri alma kopyaları korunuyor. Sonraki kanıt, `reference/hmt-handoff-20261127/field/field.mjs` aracının MacBook üzerinde üreteceği başlangıç koşusu. Başlangıç başarılı olsa dahi aday koşusu ve mevcut onay kapısı ayrı uygulanır. Diğer rehberler bekliyor.
