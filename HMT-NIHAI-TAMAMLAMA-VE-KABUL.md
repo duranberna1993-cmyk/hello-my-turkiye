@@ -203,3 +203,11 @@ Staging PHP lint ve yeni MU hash doğrulaması başarılı. Staging'deki yeni MU
 - Korumalı aday PHP SHA-256 `7ac58c4501444cedb6e92b76c7a554ef4822cf03fe70084c0807e31a1f90997f`, CSS SHA-256 `ff75fae67cf862fa95848c55e1de3ded1d8cf9b1b24014033e4014024aff4a50`. [Yama ve hash manifestleri](reference/hmt-handoff-20261127/home/README.md).
 - cPanel Terminal oturumu sonlandı, bağlantı yenilemesinde HTTP 401 alındı. Staging'e dosya yazılmadı, kalıcı uygulama bayrağı açılmadı. 320/390/768/1440 px TR/EN aday ölçümleri henüz yapılmadı.
 - Devam noktası, yetkili cPanel Terminal oturumunda iki mevcut önizleme dosyasını hash ile karşılaştırıp web kökü dışında yedeklemek, yalnız bu iki dosyayı güncellemek ve [sekiz ana sayfa ölçümünü](reference/hmt-handoff-20261127/field/README.md#yalnız-ana-sayfa-adayı) almak. Geri alma iki önceki dosyanın hash doğrulamalı kopyasına dönmektir. OpenCode'un Diş Sağlığı ve 0.4.22 dosyaları bu değişiklikte yoktur. Restoranlar ikinci pilotu ve diğer rehberler ana sayfa kabulünden sonra gelir.
+
+#### Korumalı ana sayfa adayı staging'e alındı
+
+cPanel oturumu yeniden açıldı. WordPress `home`, `siteurl`, tablo öneki, dosya kökü ve eklenti yolu staging ile eşleşti. Ana Sayfa 1.0.4'ün yalnız korumalı `hmt-candidate.php` ve `assets/hmth-home-preview.css` dosyaları güncellendi. Önceki iki dosyanın SHA-256 değerleri eşleşti, web kökü dışındaki özel geri alma kopyaları doğrulandı. Sunucu PHP sözdizimi kontrolü ve iki yeni dosyanın SHA-256 doğrulaması başarılı. Merkezi Banner 0.4.5'e, WordPress veritabanına, onay bayraklarına ve OpenCode dosyalarına yazılmadı.
+
+Geri alma kopyası `hmt-home-preview.5Nxauvtc`. Önceki dosyaların SHA-256 değerleri sırasıyla `60a81d4ac0267af0b991039c0ef522d21ce2e7d19d83d14d9cb28421809d0daa` ve `18c08382102b53da98a8adc31adfb9e1b58b1bd48a64c8c3c6810c672b787f7d`. Geri alma iki dosyayı hash kontrolüyle yerlerine koymaktır.
+
+**Gerçek aday kabulü bekliyor.** GitHub kaynak commit'i `7bf5d3c`. [Ana sayfa kapsamlı MacBook komutu](reference/hmt-handoff-20261127/field/README.md#yalnız-ana-sayfa-adayı) yalnız TR/EN ana sayfalarını 320, 390, 768 ve 1440 px'de ölçer. 27 Kasım başlangıç ve navigasyon belgeleri bu adayın kabulü sayılmaz. Geçici WordPress önizleme anahtarı yönetim ekranında oluşturulur. Sürekli uygulama ve Restoranlar pilotu için ana sayfa kabulü henüz alınmadı.
