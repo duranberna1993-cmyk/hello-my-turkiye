@@ -1,0 +1,5 @@
+No syntax errors detected in /tmp/hmt-actual-check/result/review-overlay/hmt-seo-source-audit/includes/class-atomic-preview.php
+No syntax errors detected in /tmp/hmt-actual-check/result/review-overlay/hmt-seo-source-audit/includes/class-dentistry-schema.php
+No syntax errors detected in /tmp/hmt-actual-check/result/review-overlay/hmt-seo-source-audit/includes/staging-runtime.php
+No syntax errors detected in /tmp/hmt-actual-check/result/review-overlay/hmt-seo-source-audit/includes/class-dentistry-runtime.php
+No syntax errors detected in /tmp/hmt-actual-check/result/review-overlay/hmt-seo-source-audit/includes/class-visible-heading.php

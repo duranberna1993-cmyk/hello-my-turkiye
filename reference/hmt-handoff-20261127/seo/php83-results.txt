@@ -1,0 +1,20 @@
+PASS PHP 8.3 syntax: 6 files
+PASS tr archive HTML passes head, schema and heading: ok
+PASS tr one topic H1
+PASS tr canonical and reciprocal hreflang
+PASS tr single social tags, cover and preserved robots
+PASS tr wrong schema returns original
+PASS tr altered HTML returns original
+PASS tr unrelated route returns original
+PASS tr wrong candidate hash returns original
+PASS tr approved candidate hash reproduces exact output offline
+PASS en archive HTML passes head, schema and heading: ok
+PASS en one topic H1
+PASS en canonical and reciprocal hreflang
+PASS en single social tags, cover and preserved robots
+PASS en wrong schema returns original
+PASS en altered HTML returns original
+PASS en unrelated route returns original
+PASS en wrong candidate hash returns original
+PASS en approved candidate hash reproduces exact output offline
+

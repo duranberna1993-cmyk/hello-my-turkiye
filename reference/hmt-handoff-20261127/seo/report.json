@@ -1,0 +1,38 @@
+{
+  "status": "SOURCE_MATCH_REVIEW_ONLY",
+  "deployment": "NO-GO",
+  "issues": [],
+  "input_hashes": {
+    "hmt-seo-source-audit/includes/staging-runtime.php": "caf6ff2f8301d5396de0d8259b263cd5456eaed24e11669308dba10a855a9228",
+    "hmt-seo-source-audit/includes/class-safe-head.php": "f8d3b22e572b0e728c4d5399c0a169843cfe13d20789d4c41734cef0f575d934",
+    "hmt-seo-source-audit/hmt-seo-source-audit.php": "0ca2b78aee2bfbf31430929054cf0e7343c2c999a4c96e37b278c47f8c41c5ba",
+    "hmt-central-core/modules/integrated-pilot/assets/motion-city.css": "2c9a7bc7bcb7d00f29927b7f6a35f630b00cc16c7666addd5a94185e6ffbf051",
+    "hmt-central-core/modules/integrated-pilot/assets/province.css": "37a493108af2c96be3bb371e0aabff8350bcf423efa750d589b9226f59f40573",
+    "hmt-dentistry-zonguldak/assets/dentistry.css": "07bbad58df16cbb7373e93295c745fdc41f2d1e605a36eeabbf550699b9c6d00",
+    "hmt-seo-source-audit/includes/class-source-audit.php": "3c370539eef0f63529b42dc330a27183842e514825280d1059b2e715ec43becd",
+    "hmt-seo-source-audit/includes/class-metadata-audit.php": "9a70f74ec3d222e4f73d4adf6175469e04532cb6daad528eea586db61e56418d",
+    "hmt-seo-source-audit/includes/class-hmt-seo-profile-resolver.php": "10c1214f143757478b268782239ad31ee76165b10d6e108c6b4353a40e5ad70b",
+    "hmt-seo-source-audit/includes/class-approval.php": "308e4d48eb20acb5f7e1999b99f1dedf365cb8b96d9ceff396fc9e60c5d59095",
+    "hmt-seo-source-audit/includes/staging-approval-ui.php": "c544267575b3d10aba685df021d7804383f766a59cccf62d36a52310b1b816d6"
+  },
+  "candidate_hashes": {
+    "hmt-central-core/modules/integrated-pilot/assets/motion-city.css": "415105ca36c36916884c78301a1cb2f3d593b2c138fb4c8d74276f375c5df2fc",
+    "hmt-central-core/modules/integrated-pilot/assets/province.css": "4189d1e2cb35639401b8e13dcb7287b8bc6e71b618cb40a0e76569921fdd9219",
+    "hmt-dentistry-zonguldak/assets/dentistry.css": "40ce0f4837037ff6842db6277a086d0953966ef1e6107919f9a1792a8aac15f0",
+    "hmt-seo-source-audit/includes/class-atomic-preview.php": "f9e0c4ab502b36031ad371ed0c7e5c3cfaad83a596976409b03a715ff7c13c7e",
+    "hmt-seo-source-audit/includes/class-dentistry-runtime.php": "5de0b640c17323f7942b75aa61b5a624cadab5ebb58ca6a648a9c5f79601b26e",
+    "hmt-seo-source-audit/includes/class-dentistry-schema.php": "d741c33cdec32beeb2d331ae97153d963a4a8d7f3ccdab7207c89eb81375de25",
+    "hmt-seo-source-audit/includes/class-visible-heading.php": "4fa111d83463e80f039daec1356f546683c4df6b8a338a1c3c83492c43ec4405",
+    "hmt-seo-source-audit/includes/staging-runtime.php": "c8f6124381888570fb28baf84761ebf4eb20416476956b9ab57634b16115c2fe"
+  },
+  "notes": [
+    "Input authenticity and other installed dependencies require independent verification.",
+    "Exact page HTML approval remains closed. No options, flags, or database changes."
+  ],
+  "new_files_for_rollback": [
+    "hmt-seo-source-audit/includes/class-atomic-preview.php",
+    "hmt-seo-source-audit/includes/class-dentistry-runtime.php",
+    "hmt-seo-source-audit/includes/class-dentistry-schema.php",
+    "hmt-seo-source-audit/includes/class-visible-heading.php"
+  ]
+}
