@@ -1,0 +1,36 @@
+diff --git a/hmt-directorist-konu-senkronu.php b/hmt-directorist-konu-senkronu.php
+index 9f8d99e..5df5eb2 100644
+--- a/hmt-directorist-konu-senkronu.php
++++ b/hmt-directorist-konu-senkronu.php
+@@ -106,6 +106,22 @@ final class HMT_Directorist_Topic_Bridge_100 {
+     private static function is_private_preview() {
+         return isset($_GET['hmt_dir_preview']) && (string)$_GET['hmt_dir_preview'] === '1' && current_user_can('manage_options');
+     }
++    private static function restaurant_catalog_language($city,$topic,$preview) {
++        if ($city !== 'zonguldak' || $topic !== 'restaurants' || $preview || !self::test_installation()
++            || rtrim((string)get_option('home'), '/') !== 'https://hellomyturkiye.com/hmt-test'
++            || rtrim((string)get_option('siteurl'), '/') !== 'https://hellomyturkiye.com/hmt-test'
++            || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')
++            || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
++            || wp_unslash($_GET['hmt_konu']) !== 'restaurants') { return ''; }
++        $path = wp_parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
++        $id = (int)get_queried_object_id();
++        if ($path !== '/hmt-test/en/cities/zonguldak/' || $id !== 6985
++            || pll_get_post_language($id, 'slug') !== 'en' || (int)pll_get_post($id, 'tr') !== 6984
++            || (int)pll_get_post(6984, 'en') !== $id) { return ''; }
++        // Both guides refer to the same physical businesses in the published source catalogue.
++        // The renderer still receives EN for labels and links. Only this query uses the source language.
++        return 'tr';
++    }
+     private static function directorist_posts($city,$topic,$preview=false) {
+         if (!isset(self::TOPICS[$topic])) { return array(); }
+         $root = get_term_by('slug', $city, 'at_biz_dir-location');
+@@ -123,6 +139,8 @@ final class HMT_Directorist_Topic_Bridge_100 {
+                 array('taxonomy'=>'at_biz_dir-category','field'=>'term_id','terms'=>array((int)$cat->term_id),'include_children'=>false),
+             )
+         );
++        $source_language = self::restaurant_catalog_language($city,$topic,$preview);
++        if ($source_language !== '') { $query['lang'] = $source_language; }
+         $posts = get_posts($query);
+         return is_array($posts) ? $posts : array();
+     }

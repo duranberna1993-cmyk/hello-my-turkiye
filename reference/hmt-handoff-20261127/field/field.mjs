@@ -15,6 +15,9 @@ const homeOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='home';
 const dentistryEnOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='dentistry-en';
 const sharedLanguage=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='shared-language';
 const restaurantPilot=phase==='baseline' && process.env.HMT_BASELINE_SCOPE==='restaurants';
+const restaurantTarget=process.env.HMT_RESTAURANT_TARGET;
+if (restaurantTarget!==undefined && (!restaurantPilot || !['tr','en'].includes(restaurantTarget)))
+  throw Error('HMT_RESTAURANT_TARGET yalnız Restoranlar başlangıç kipinde tr veya en olabilir.');
 if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly && !sharedLanguage)
   throw Error('HMT_CANDIDATE_SCOPE yalnız home, dentistry-en veya shared-language olabilir.');
 if (process.env.HMT_BASELINE_SCOPE && !restaurantPilot)
@@ -77,9 +80,9 @@ const capture = async (page, folder, initialHTML) => {
         footerLinks:Array.from(doc.querySelectorAll('.hmtmotion__footer a[href]'),node=>node.getAttribute('href')),
         sharedLanguage:doc.querySelectorAll('#hmt-preview-language-css').length,
         restaurant:doc.querySelector('#hmtfood-list') ? {
-          cardIds:Array.from(doc.querySelectorAll('#hmtfood-list article[id]'),node=>node.id),
+          cardIds:Array.from(doc.querySelectorAll('#hmtfood-list article.hmtfood__card[id]'),node=>node.id),
           filters:doc.querySelectorAll('.hmtfood__filter button[data-filter]').length,
-          showcase:doc.querySelectorAll('.hmtfood__featured-card').length,
+          showcase:doc.querySelectorAll('#hmtip-topic-guide :is(.hmtfood__featured-card,.hmtcb-card)').length,
         } : null,
         hero:{image:hero?.querySelector('img')?.getAttribute('src') ?? null,
           heading:hero?.querySelector('h1,h2')?.textContent.trim() ?? null,
@@ -213,7 +216,8 @@ const results=[];
 const homeCandidate=new Map();
 try {
   for (const [target,url] of Object.entries(restaurantPilot ? restaurantTargets : visualTargets).filter(([key])=>
-    restaurantPilot ? true : sharedLanguage ? ['home-en','dentistry-en','dentistry-tr'].includes(key) :
+    restaurantPilot ? !restaurantTarget || key==='restaurants-'+restaurantTarget :
+    sharedLanguage ? ['home-en','dentistry-en','dentistry-tr'].includes(key) :
     dentistryEnOnly ? key==='dentistry-en' : homeRemaining ? key==='home-en' : homeOnly ? key.startsWith('home-') :
     (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))))
     for (const width of diagnose?[390]:widths) {
@@ -250,7 +254,14 @@ try {
         }
       }
       if (restaurantPilot) {
-        if (!e.initial.restaurant?.filters || !e.rendered.restaurant?.showcase) failures.push('restaurants-renderer');
+        for (const layer of [e.initial,e.rendered]) {
+          const restaurant=layer.restaurant;
+          if (!restaurant?.filters || !restaurant.showcase) failures.push('restaurants-renderer');
+          if (!restaurant?.cardIds.length) failures.push('restaurants-directory-empty');
+          else if (new Set(restaurant.cardIds).size!==restaurant.cardIds.length) failures.push('restaurants-directory-duplicate');
+        }
+        if (JSON.stringify(e.initial.restaurant?.cardIds)!==JSON.stringify(e.rendered.restaurant?.cardIds))
+          failures.push('restaurants-directory-first-html');
         results.push({target,width,status:failures.length?'needs-review':'captured',failures,htmlSha256:e.htmlSha256});
         console.log(target,width,results.at(-1).status);
         continue;

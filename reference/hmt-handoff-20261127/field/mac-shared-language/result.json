@@ -1,0 +1,68 @@
+{
+  "phase": "candidate",
+  "browser": "159.0.8154.6",
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "results": [
+    {
+      "target": "home-en",
+      "width": 320,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "6f1de499c077d3198ad324c1806728eab6136d1bb62bc078bc53d71fe6253db1"
+    },
+    {
+      "target": "home-en",
+      "width": 768,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "2a2b232809ee3ab64067fd77be3a6a93a206afab701d75b102a6c3b7b55bcdcb"
+    },
+    {
+      "target": "home-en",
+      "width": 1440,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "dc30df50a1569b8d42b5afe5b97b46786a7eb57df8224f3ef35a9b6cb5e2a7e0"
+    },
+    {
+      "target": "dentistry-tr",
+      "width": 390,
+      "status": "failed",
+      "error": "Protected candidate not rendered"
+    },
+    {
+      "target": "dentistry-en",
+      "width": 320,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "d966d69ab20d4634f3965b875505b5478bcec0417a4161d85c9e1ca58804f1f9"
+    },
+    {
+      "target": "dentistry-en",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "fdd9892d0554ba15be769d2a014e4e3bfc9a056e9b78a2254dd5f018cce2829e"
+    },
+    {
+      "target": "dentistry-en",
+      "width": 768,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "4d8b5d27f4a5ff712ea8f8ed011be15ee98d24e967883b11300d60907c6f2030"
+    },
+    {
+      "target": "dentistry-en",
+      "width": 1440,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "30ceac02d114d7dceb49fd46d037b4188ab3157a45d02b7951cf162ee3e1d452"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}

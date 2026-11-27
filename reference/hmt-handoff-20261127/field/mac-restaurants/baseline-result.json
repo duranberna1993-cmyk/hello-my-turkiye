@@ -1,0 +1,26 @@
+{
+  "phase": "baseline",
+  "browser": "159.0.8154.6",
+  "widths": [
+    390
+  ],
+  "results": [
+    {
+      "target": "restaurants-tr",
+      "width": 390,
+      "status": "needs-review",
+      "failures": [
+        "restaurants-renderer"
+      ],
+      "htmlSha256": "eb9ceebc572a77c4ef389e89e43de9ca5333b634b194ff07353a02a7e0967914"
+    },
+    {
+      "target": "restaurants-en",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "1798bad1b6392694b591dac770de28eb6ce4e3ef92a5d8ca569b2131c074bda2"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}
