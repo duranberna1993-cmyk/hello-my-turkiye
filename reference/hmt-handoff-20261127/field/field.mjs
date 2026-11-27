@@ -11,6 +11,9 @@ if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || 
   throw Error('node field.mjs baseline|candidate|rollback|diagnose KANIT_DIZINI');
 
 const diagnose=phase==='diagnose';
+const homeOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='home';
+if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly)
+  throw Error('HMT_CANDIDATE_SCOPE yalnız home olabilir.');
 const diagnosticTarget=diagnose ? process.env.HMT_DIAG_TARGET : undefined;
 if (diagnosticTarget && !['home-tr','dentistry-tr'].includes(diagnosticTarget))
   throw Error('HMT_DIAG_TARGET yalnız home-tr veya dentistry-tr olabilir.');
@@ -109,7 +112,7 @@ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PAT
 const results=[];
 const homeCandidate=new Map();
 try {
-  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))) for (const width of diagnose?[390]:widths) {
+  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>homeOnly ? key.startsWith('home-') : (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key))))) for (const width of diagnose?[390]:widths) {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
@@ -150,6 +153,19 @@ try {
       }
       if (phase==='candidate' && target.startsWith('home-')) {
         homeCandidate.set(target+'-'+width,e);
+        if (e.initial.H1.length!==1 || e.rendered.H1.filter(h=>h.visible).length!==1)
+          failures.push('candidate-home-h1');
+        for (const layer of [e.initial,e.rendered]) {
+          const pages=layer.schema.flatMap(block=>block.entities??[]).filter(entity=>
+            [entity.type].flat().some(type=>['WebPage','CollectionPage'].includes(type)));
+          if (pages.length!==1 || pages[0].url!==url ||
+              pages[0].image!==layer.hero.image) failures.push('candidate-home-schema');
+          for (const [key,values] of Object.entries(layer.social)) {
+            if (values.length!==1 || !values[0].trim()) failures.push('home-social-'+key);
+          }
+          if (['og:image','twitter:image'].some(key=>layer.social[key][0]!==layer.hero.image))
+            failures.push('home-social-cover');
+        }
         if (e.initial.homeFAQ!==1 || !e.initial.hero.login || !e.initial.hero.image?.includes('hmt-zonguldak-ana-kapak-neslihan.jpg') ||
             !['middle','bottom'].every(position=>e.initial.banners.filter(b=>b.placement===position).length===1))
           failures.push('candidate-home-first-html');

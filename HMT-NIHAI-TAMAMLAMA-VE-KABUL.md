@@ -193,3 +193,13 @@ Staging'e, yalnız dört kesin Zonguldak yolu + GET + korumalı başlık + rastg
 Staging PHP lint ve yeni MU hash doğrulaması başarılı. Staging'deki yeni MU SHA-256 `c31c514effb012b9f94b40216b7a111229a8afe7e3d1980c1f18d6662d5c5f7d`. Özgün MU ve staging .htaccess, web kökü dışındaki özel `hmt-preview-cache.hlKWrXSE` dizinine yedeklendi. [Cache kuralı](reference/hmt-handoff-20261127/preview/staging-cache-rule.conf).
 
 **İki gerçek doğrulama isteği bekliyor.** Bağlı tarayıcı önceki erişim reddi kapsamındaki ortak alan adına kullanılmadı. İki isteğin yeni başlıkları ve aday işaretleri sağlanmadan 16 ölçüm, kalıcı uygulama veya sonraki rehber genişlemesi başlatılmadı.
+
+### 27 Kasım 2026 — Zonguldak ana sayfa TR/EN adayı 1.0.4
+
+**Yerel doğrulama tamamlandı. Staging kabulü bekliyor.** Başlangıç yanıtı TR'de ulaşım kapağını ve bunu tarayıcıda değiştiren `hmt-zonguldak-hero-script-20261124` betiğini gösterdi. EN'de iki vitrin, altı işletme kartı, SSS ve giriş bağlantısı eksikti. Ana Sayfa 1.0.3 ve Merkezi Banner 0.4.5'in mevcut EN düzeni, paylaşılan medya ve işletme sırası korundu. 1.0.4 görünür H1'i ve doğru şehir kapağını ilk HTML'e aldı, TR'deki bilinen betiği yalnız yeni başlık üretilebildiğinde kaldırdı, kök sayfa sosyal etiketlerini ve tanınan çakışan şemayı düzeltti. Staging robots ve hreflang korunuyor.
+
+- Arşiv HTML'i ile PHP 8.3: **8/8**, gerçek tarayıcı kabulü sayılmaz. EN görünür H1, sosyal etiketler ve canonical, tekil sayfa şeması ve robots, vitrin/SSS/profil/giriş; TR doğru kapak ve görünür H1, bilinen inline betiğin kaldırılması, kök sayfa şeması ve kapsam dışı konu kontrolü.
+- Dört özgün kaynak SHA-256 doğrulandı, yama kuru uygulaması ve `node --check field.mjs` başarılı.
+- Korumalı aday PHP SHA-256 `7ac58c4501444cedb6e92b76c7a554ef4822cf03fe70084c0807e31a1f90997f`, CSS SHA-256 `ff75fae67cf862fa95848c55e1de3ded1d8cf9b1b24014033e4014024aff4a50`. [Yama ve hash manifestleri](reference/hmt-handoff-20261127/home/README.md).
+- cPanel Terminal oturumu sonlandı, bağlantı yenilemesinde HTTP 401 alındı. Staging'e dosya yazılmadı, kalıcı uygulama bayrağı açılmadı. 320/390/768/1440 px TR/EN aday ölçümleri henüz yapılmadı.
+- Devam noktası, yetkili cPanel Terminal oturumunda iki mevcut önizleme dosyasını hash ile karşılaştırıp web kökü dışında yedeklemek, yalnız bu iki dosyayı güncellemek ve [sekiz ana sayfa ölçümünü](reference/hmt-handoff-20261127/field/README.md#yalnız-ana-sayfa-adayı) almak. Geri alma iki önceki dosyanın hash doğrulamalı kopyasına dönmektir. OpenCode'un Diş Sağlığı ve 0.4.22 dosyaları bu değişiklikte yoktur. Restoranlar ikinci pilotu ve diğer rehberler ana sayfa kabulünden sonra gelir.

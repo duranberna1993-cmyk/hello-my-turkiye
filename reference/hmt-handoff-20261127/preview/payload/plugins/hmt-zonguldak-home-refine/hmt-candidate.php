@@ -1,7 +1,7 @@
 <?php
 /**
  * Description: Yalnızca test ortamında TR/EN Zonguldak il ana sayfaları #6984/#6985 için görsel, vitrin, CTA, SSS, banner motifleri ve SEO düzeni. Core, alt konular, işletme verileri ve Tatil Planlayıcı değişmez.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Requires PHP: 7.4
  * Author: Hello My Türkiye
  */
@@ -33,7 +33,7 @@ function hmth_config() {
         'title' => $en ? 'Zonguldak Travel Guide | Places to Visit and Districts' : 'Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler',
         'desc'  => $en ? 'Discover Zonguldak on Türkiye’s Black Sea coast. Explore its eight districts, mining heritage, museums, nature trails and local businesses.' : 'Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin.',
         'url'   => get_permalink($en ? 6985 : 6984),
-        'image' => home_url('/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg'),
+        'image' => rtrim((string)get_option('home'),'/').'/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg',
         'alt'   => $en ? 'Zonguldak city centre, harbour and Black Sea coast' : 'Zonguldak kent merkezi, liman ve Karadeniz kıyısı',
     );
 }
@@ -54,18 +54,8 @@ function hmth_login_url($lang) {
     return is_string($url) && strpos($url, 'https://hellomyturkiye.com/hmt-test/') === 0 ? $url : '';
 }
 add_action('wp_enqueue_scripts', function(){
-    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.3');
+    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.4');
 }, 999);
-add_filter('rank_math/frontend/title', function($v){ return hmth_language() === 'tr' ? hmth_config()['title'] : $v; }, 999);
-add_filter('rank_math/frontend/description', function($v){ return hmth_language() === 'tr' ? hmth_config()['desc'] : $v; }, 999);
-add_filter('rank_math/frontend/canonical', function($v){ return hmth_language() === 'tr' ? hmth_config()['url'] : $v; }, 999);
-add_filter('pre_get_document_title', function($v){ return hmth_language() === 'tr' ? hmth_config()['title'] : $v; }, 999);
-add_action('wp_head',function(){
-    if (hmth_language() !== 'tr') return;
-    $c=hmth_config();
-    $schema = array('@context'=>'https://schema.org', '@type'=>'CollectionPage', '@id'=>$c['url'].'#city-guide', 'name'=>$c['title'], 'url'=>$c['url'], 'description'=>$c['desc'], 'inLanguage'=>'tr-TR', 'image'=>$c['image'], 'about'=>array('@type'=>'City','name'=>'Zonguldak','containedInPlace'=>array('@type'=>'Country','name'=>'Türkiye')));
-    echo '<script id="hmth-home-jsonld" type="application/ld+json">'.wp_json_encode($schema,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>' . "\n";
-}, 70);
 /** Find one complete HTML element. DOM is not rewritten, so shortcodes, custom scripts and attributes remain intact. */
 function hmth_find($html, $tag, $attribute_re) {
     $start_re='~<'.preg_quote($tag,'~').'\b[^>]*'. $attribute_re .'[^>]*>~is';
@@ -120,7 +110,7 @@ function hmth_hero($hero, $config, $lang) {
         '~<span class="hmtip__eyebrow">[^<]*</span>\s*<h2>Zonguldak</h2>\s*<p>[^<]*</p>\s*(<a class="hmtmotion__button" href="#hmtip-profile">[^<]*</a>)~u',
         static function($match) use ($en, $description, $login) {
             return '<span class="hmtip__eyebrow hmt-hero-slogan">'.esc_html($en ? 'CAPITAL OF BLACK DIAMONDS' : 'KARA ELMASIN BAŞKENTİ')
-                .'</span><h2>Zonguldak</h2><p>'.esc_html($description).'</p><div class="hmt-hero-actions">'.$match[1]
+                .'</span><h1 class="hmth-hero-title">Zonguldak</h1><p>'.esc_html($description).'</p><div class="hmt-hero-actions">'.$match[1]
                 .($login ? '<a class="hmt-hero-login" href="'.esc_url($login).'">'.esc_html($en ? 'Business Login' : 'İşletme Girişi').'</a>' : '').'</div>';
         },
         $hero, 1, $count
@@ -175,6 +165,13 @@ function hmth_home_transform($html) {
     $hero_html=hmth_hero($hero['text'],$c,$lang);
     if ($hero_html===false) return $original;
     $html=str_replace($hero['text'],$hero_html,$html);
+    // Retire the Astra placeholder only after the real visible heading was rendered.
+    $placeholder = '~<header class="entry-header ast-no-thumbnail">\s*<h1 class="entry-title" itemprop="headline">Zonguldak</h1>\s*</header>~';
+    $html=preg_replace($placeholder, '', $html, 1);
+    if (!is_string($html) || preg_match_all('~<h1\b~i',$html)!==1) return $original;
+    if (!$en && strpos($hero_html, 'class="hmt-hero-login"') !== false) {
+        $html=hmth_remove_legacy_script($html,$c['image']);
+    }
     // Keep 15 topic cards, routes and eight native districts intact; move the existing bottom banner to last position.
     $html=str_replace($bottom['text'],'',$html);
     if (!preg_match('~<footer\s+class=["\'][^"\']*\bhmtmotion__footer\b[^"\']*["\']~i',$html,$footerMatch,PREG_OFFSET_CAPTURE)) return $original;
@@ -185,14 +182,82 @@ function hmth_home_transform($html) {
     // Apply the home design scope only after all required source blocks matched.
     $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmth-home-live"',$html,1,$count);
     if (!$count) return $original;
-    if ($en) return $html;
-    // Ensure server-rendered SEO metadata is coherent with the actual province root URL.
+    return hmth_home_head($html,$c,$lang);
+}
+
+/** Retire the known TR fallback once its markup is present in the response. */
+function hmth_remove_legacy_script($html, $image) {
+    return preg_replace_callback('~<script id="hmt-zonguldak-hero-script-20261124">.*?</script>~s',
+        static function ($match) use ($image) {
+            return strpos($match[0], 'var PHOTO="'.$image.'"') !== false
+                && strpos($match[0], 'function apply()') !== false ? '' : $match[0];
+        }, $html, 1);
+}
+
+function hmth_home_head($html, $c, $lang) {
+    if (!is_string($c['url']) || $c['url'] !== rtrim((string)get_option('home'),'/').($lang==='en' ? '/en/cities/zonguldak/' : '/sehirler/zonguldak/'))
+        return $html;
     $split=stripos($html,'</head>');
-    $head=substr($html,0,$split);$tail=substr($html,$split);
-    $names=array('description','og:description','twitter:description','og:title','og:url','og:image','og:image:secure_url','og:image:width','og:image:height','og:image:alt','og:image:type','twitter:title','twitter:image','twitter:card');
-    $head=preg_replace_callback('~<meta\s+[^>]*>~i',function($m)use($names){return preg_match('~\b(?:name|property)\s*=\s*["\']([^"\']+)["\']~i',$m[0],$a)&&in_array(strtolower($a[1]),$names,true)?'':$m[0];},$head);
-    $head=preg_replace_callback('~<link\s+[^>]*>~i',function($m){return preg_match('~\brel\s*=\s*["\']canonical["\']~i',$m[0])?'':$m[0];},$head);
-    $meta=array('<meta name="description" content="'.esc_attr($c['desc']).'">','<meta property="og:title" content="'.esc_attr($c['title']).'">','<meta property="og:description" content="'.esc_attr($c['desc']).'">','<meta property="og:url" content="'.esc_url($c['url']).'">','<meta property="og:image" content="'.esc_url($c['image']).'">','<meta property="og:image:alt" content="'.esc_attr($c['alt']).'">','<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:title" content="'.esc_attr($c['title']).'">','<meta name="twitter:description" content="'.esc_attr($c['desc']).'">','<meta name="twitter:image" content="'.esc_url($c['image']).'">','<link rel="canonical" href="'.esc_url($c['url']).'">');
-    return $head."\n".implode("\n",$meta)."\n".$tail;
+    $head=substr($html,0,$split);
+    $head=preg_replace('~<title\b[^>]*>.*?</title\s*>~is','',$head);
+    $meta=[
+        'description'=>$c['desc'], 'og:title'=>$c['title'], 'og:description'=>$c['desc'],
+        'og:url'=>$c['url'], 'og:type'=>'website', 'og:site_name'=>'Hello My Türkiye',
+        'og:locale'=>$lang==='en'?'en_US':'tr_TR', 'og:locale:alternate'=>$lang==='en'?'tr_TR':'en_US',
+        'og:image'=>$c['image'], 'og:image:alt'=>$c['alt'],
+        'twitter:card'=>'summary_large_image', 'twitter:title'=>$c['title'],
+        'twitter:description'=>$c['desc'], 'twitter:image'=>$c['image'],
+    ];
+    $head=preg_replace_callback('~<(script|style)\b[^>]*>.*?</\1\s*>|<!--.*?-->|<meta\s+[^>]*>|<link\s+[^>]*>~is',
+        static function ($m) use ($meta) {
+            if (stripos($m[0],'<meta ')===0 && preg_match('~\b(?:name|property)\s*=\s*["\']([^"\']+)["\']~i',$m[0],$a)) {
+                $name=strtolower($a[1]);
+                if (isset($meta[$name]) || preg_match('~^(og|twitter):image:~',$name)) return '';
+            }
+            if (stripos($m[0],'<link ')===0 && preg_match('~\brel\s*=\s*["\']canonical["\']~i',$m[0])) return '';
+            return $m[0];
+        },$head);
+    $head .= "\n<title>".esc_html($c['title']).'</title><link rel="canonical" href="'.esc_url($c['url']).'">';
+    foreach ($meta as $key=>$value) {
+        $attribute=strpos($key,'og:')===0?'property':'name';
+        $head .= "\n<meta ".$attribute.'="'.esc_attr($key).'" content="'.esc_attr($value).'">';
+    }
+    return hmth_home_schema($head,$c,$lang).substr($html,$split);
+}
+
+function hmth_home_schema($head, $c, $lang) {
+    $url=$c['url'];
+    $found=[];
+    $clean=preg_replace_callback('~<script (type="application/ld\+json" (?:class="rank-math-schema"|data-thinkrank="schema-graph"))>(.*?)</script>~s',
+        static function ($m) use ($url, &$found) {
+            $rank=strpos($m[1],'rank-math-schema')!==false;
+            $key=$rank?'rank':'think';
+            if (isset($found[$key])) { $found[$key]=false; return $m[0]; }
+            $graph=json_decode($m[2],true);
+            if (!is_array($graph['@graph']??null)) { $found[$key]=false; return $m[0]; }
+            $pageId=$url.($rank?'#webpage':'#thinkrank-webpage');
+            $removed=0;
+            $known=[];
+            foreach ($graph['@graph'] as $node) {
+                $id=$node['@id']??'';
+                $type=$node['@type']??'';
+                if ($type==='WebPage' && $id===$pageId && ($node['url']??null)===$url) { ++$removed; continue; }
+                if (!$rank && $type==='BreadcrumbList' && $id===$url.'#thinkrank-breadcrumb') continue;
+                if ($rank && $type==='BlogPosting' && $id===$url.'#richSnippet' && ($node['mainEntityOfPage']['@id']??null)===$pageId) continue;
+                $known[]=$node;
+            }
+            $found[$key]=$removed===1;
+            $graph['@graph']=$known;
+            $json=wp_json_encode($graph,JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+            return $found[$key] && is_string($json)?'<script '.$m[1].'>'.$json.'</script>':$m[0];
+        },$head);
+    // On an unfamiliar owner shape retain the complete existing schema.
+    if ($found!==['rank'=>true,'think'=>true] && $found!==['think'=>true,'rank'=>true]) return $head;
+    $clean=preg_replace('~<script id="hmth-home-jsonld" type="application/ld\+json">.*?</script>~s','',$clean,1);
+    $schema=['@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$url.'#webpage',
+        'url'=>$url,'name'=>$c['title'],'description'=>$c['desc'],'inLanguage'=>$lang==='en'?'en-US':'tr-TR',
+        'image'=>$c['image'],'breadcrumb'=>['@id'=>$url.'#breadcrumb'],'about'=>['@type'=>'City','name'=>'Zonguldak']];
+    return $clean."\n".'<script id="hmth-home-jsonld" type="application/ld+json">'
+        .wp_json_encode($schema,JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).'</script>'."\n";
 }
 add_action('template_redirect',function(){if (hmth_target()) ob_start('hmth_home_transform');},0);

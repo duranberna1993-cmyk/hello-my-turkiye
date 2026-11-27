@@ -37,3 +37,11 @@ unset HMT_PREVIEW_TICKET
 `upstream`, Playwright yönlendirmesinin aldığı gerçek HTTP yanıtıdır. `browser`, Chromium'a iletilen yanıttır. `x-litespeed-cache: hit` ve eksik MU işareti cache katmanını düşündürür. `mu-ticket-header-missing` işareti, teşhis başlığının PHP'ye geçtiğini ama anahtar başlığının gelmediğini gösterir. `authorized-template` ile bir `*-hold` değeri, sorunun aday üretiminde olduğunu gösterir. İki belge de beklenen aday durumunu kanıtlayana kadar 16 ölçümü tekrarlamayın.
 
 Cache istisnası staging'de etkinleştirildiğinde, korumalı ana istek her seferinde kamuya açık belge URL'sinden ayrı bir cache anahtarı kullanır. Bu anahtarda önizleme sırrı bulunmaz. Sunucu, mevcut başlık ve süre doğrulamasından sonra WordPress'e özgün sayfa yolunu verir. `diagnose` çıktısında iki upstream yanıtında da cache HIT görülmemeli ve sırasıyla `home` / `dentistry` önizleme durumu görünmelidir. Bunun ardından `candidate` koşusuna geçilir.
+
+## Yalnız ana sayfa adayı
+
+TR/EN ana sayfa adayını 320, 390, 768 ve 1440 px genişliklerde ölçmek için, geçici önizleme anahtarı ve yukarıdaki yerel ayarlar hazırken şu komutu çalıştırın. Korumalı aday dosyaları önce staging'de güncellenmelidir.
+
+```bash
+HMT_CANDIDATE_SCOPE=home HMT_PREVIEW_TICKET="$HMT_PREVIEW_TICKET" node "$HMT_FIELD/field.mjs" candidate "$(mktemp -d "$HOME/HMT-Home.XXXXXXXX")"
+```
