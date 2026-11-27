@@ -1,0 +1,8 @@
+PASS MacBook EN source accepts banner and home adapters
+PASS five exact TR reference image URLs and order
+PASS existing EN paragraphs and headings preserved
+PASS EN first-response FAQ and hero login on archived layout
+PASS simulated central records keep observed six-business order
+PASS EN archive replay is idempotent
+PASS unknown profile structure fails closed
+PASS archived TR hero accepts first HTML cover and login patch

@@ -143,7 +143,7 @@
      if (!is_string($html) || strpos($html,'hmtip--motion')===false || strpos($html,'</head>')===false) return $html;
      if (strpos($html,'id="hmth-home-faq"')!==false) return $html;
      $original=$html;
-@@ -81,50 +145,53 @@
+@@ -81,50 +145,55 @@
      $cta=hmth_find($html,'div',hmth_css_class('hmtmotion__businessbanner'));
      $footer=hmth_find($html,'footer',hmth_css_class('hmtmotion__footer'));
      $profile=hmth_find($html,'section','id=["\']hmtip-profile["\']');
@@ -152,7 +152,9 @@
      $c=hmth_config();
      // Use the visitor-provided complete 5-topic city descriptions rather than old shortened copy.
 -    $html=str_replace($profile['text'],hmth_profile_html(),$html);
-+    if (!$en) $html=str_replace($profile['text'],hmth_profile_html(),$html);
++    $editorial = $en ? hmth_profile_en($profile['text']) : hmth_profile_html();
++    if ($editorial === false) return $original;
++    $html=str_replace($profile['text'],$editorial,$html);
      // Keep the actual native middle-business banner/cards; relocate, never duplicate or fabricate records.
      $middle_html=$middle['text'];
      $middle_html=preg_replace('~<section\b~','<section id="hmtip-home-showcase"', $middle_html,1);
@@ -377,3 +379,38 @@
              wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
              // Server-side insertion supplies exact placement; no browser moving script.
          }
+--- a/hmt-zonguldak-home-refine/includes/profile.php
++++ b/hmt-zonguldak-home-refine/includes/profile.php
+@@ -21,3 +21,32 @@
+    <p>Zonguldak'ta yaşam, <strong>eğimli kıyı yerleşiminin</strong> ritmine göre akar. Evler yamaçlara tırmanır, merdivenli sokaklar denize iner ve şehrin bir köşesinden diğerine bakmak çoğu zaman yukarıdan aşağıya bakmak demektir. Bu yapı, şehre hem fotoğraflık bir silüet hem de kendine özgü bir gündelik tempo kazandırır.</p><p>Madencilik geçmişi, toplumsal dokuyu da şekillendirmiştir. <strong>Madenci dayanışma kültürü</strong>, komşuluk bağlarında, esnafla ilişkilerde ve zor zamanlarda birbirine destek olma alışkanlığında hissedilir. Ocakların tehlikesiyle büyüyen bu dayanışma, şehrin en güçlü ortak değerlerinden biridir.</p><p><strong>Bülent Ecevit Üniversitesi</strong>, genç nüfusuyla şehre canlılık katar; kafeler, kitabevleri ve kültürel etkinlikler bu dinamizmden beslenir. Ulaşım ağırlıklı olarak karayoluna dayanır; şehir kıyı boyunca dar bir koridora yayıldığından konaklama tercihi de ziyaretin amacına ve kalınmak istenen bölgenin doğasına göre şekillenir. Kısacası Zonguldak, hızlı geçilecek değil, biraz zaman ayırıp tanınacak bir şehirdir.</p></div></article></div></section>
+ HMT_PROFILE_HTML;
+ }
++
++/** Preserve the Core's English copy and attach the existing Turkish profile's media and layout. */
++function hmth_profile_en($profile) {
++    $media = array(
++        'wave' => array('Geography and nature', 'Wooded hills on Zonguldak’s Black Sea coast'),
++        'mining' => array('History', 'Illustrative photograph of hard coal'),
++        'food' => array('Gastronomy', 'Illustrative photograph of a fish stall in Türkiye'),
++        'factory' => array('Economy and industry', 'Zonguldak harbour and hillside neighbourhoods'),
++        'city' => array('Life in the city', 'Streets and daily life in central Zonguldak'),
++    );
++    $tr = hmth_profile_html();
++    $stories = '';
++    foreach ($media as $key => $labels) {
++        $story = hmth_find($tr, 'article', 'id="hmth-story-'.preg_quote($key,'~').'"');
++        if (!$story || !preg_match('~<figure class="hmth-story-photo">.*?</figure>~s', $story['text'], $figure)) return false;
++        $article = '~<article class="hmtip__profilecard hmtmotion__story">\s*<span class="hmtmotion__story-label">'
++            .preg_quote($labels[0],'~').'</span>(.*?)</article>~s';
++        if (preg_match_all($article, $profile, $copy) !== 1) return false;
++        $photo = preg_replace('~\balt="[^"]*"~', 'alt="'.esc_attr($labels[1]).'"', $figure[0], 1);
++        $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--'.$key.'" id="hmth-story-'.$key.'">'
++            .$photo.'<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">'.esc_html($labels[0]).'</span>'
++            .$copy[1][0].'</div></article>';
++    }
++    if (!preg_match('~<h2 class="hmtip__sectiontitle">([^<]+)</h2>\s*<p class="hmtmotion__lead">([^<]+)</p>~s', $profile, $intro)) return false;
++    return '<section id="hmtip-profile" class="hmtip__profile hmth-home-profile" aria-labelledby="hmth-profile-title">'
++        .'<div class="hmth-profile-intro"><span class="hmth-profile-decor" aria-hidden="true"></span>'
++        .'<h2 id="hmth-profile-title" class="hmtip__sectiontitle hmth-profile-title">'.$intro[1].'</h2>'
++        .'<p class="hmtmotion__lead">'.$intro[2].'</p></div><div class="hmth-stories">'.$stories.'</div></section>';
++}

@@ -1,0 +1,2553 @@
+{
+  "zip_sha256": "09348b24b9b806497654c9babef5edb4ce5632d4765d1eaa84b40df23647fce8",
+  "chromium": "159.0.8154.6",
+  "kind": "macbook-staging-baseline",
+  "rows": [
+    {
+      "target": "home-tr",
+      "width": 320,
+      "htmlSha256": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "home-tr",
+      "width": 390,
+      "htmlSha256": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "home-tr",
+      "width": 768,
+      "htmlSha256": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "home-tr",
+      "width": 1440,
+      "htmlSha256": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 1,
+        "faq": 1,
+        "images": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-liman-pexels-37291535.jpg",
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg"
+        ],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Gezi Rehberi | Gezilecek Yerler, Tarih ve İlçeler"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Zonguldak gezi rehberi: Karadeniz kıyıları, madencilik mirası, sekiz ilçe, müzeler, doğa rotaları ve yerel işletmelerle şehri keşfedin."
+          ]
+        },
+        "zones": [
+          [
+            "middle",
+            [
+              "Özel Zonguldak Level Hastanesi",
+              "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+              "Gökmen Eczanesi"
+            ]
+          ],
+          [
+            "bottom",
+            [
+              "Topuz Oto Kiralama Rent A Car",
+              "Dedeman Zonguldak",
+              "Çatı Cafe"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "home-en",
+      "width": 320,
+      "htmlSha256": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "home-en",
+      "width": 390,
+      "htmlSha256": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "home-en",
+      "width": 768,
+      "htmlSha256": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "home-en",
+      "width": 1440,
+      "htmlSha256": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Travel Guide: Places to Visit & Districts | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "dentistry-tr",
+      "width": 320,
+      "htmlSha256": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "dentistry-tr",
+      "width": 390,
+      "htmlSha256": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "dentistry-tr",
+      "width": 768,
+      "htmlSha256": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "dentistry-tr",
+      "width": 1440,
+      "htmlSha256": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      },
+      "rendered": {
+        "lang": "tr-TR",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "tr_TR",
+            "tr_TR"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Zonguldak diş sağlığı rehberi: özel diş klinikleri, kamu ağız ve diş sağlığı merkezleri, çocuk diş hekimliği, tedavi seçenekleri, MHRS ve iletişim bilgileri."
+          ]
+        },
+        "zones": [
+          [
+            "top",
+            [
+              "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+              "Armident Ağız ve Diş Sağlığı Polikliniği",
+              "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "target": "dentistry-en",
+      "width": 320,
+      "htmlSha256": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "dentistry-en",
+      "width": 390,
+      "htmlSha256": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "dentistry-en",
+      "width": 768,
+      "htmlSha256": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    },
+    {
+      "target": "dentistry-en",
+      "width": 1440,
+      "htmlSha256": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "overflow": 0,
+      "faces": [
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "status": "loaded",
+          "unicodeRange": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ],
+      "family": "Tienne, Georgia, serif",
+      "critical": [],
+      "canonical": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": null
+        }
+      ],
+      "hreflang": [
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry",
+          "lang": "tr"
+        },
+        {
+          "url": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=dentistry",
+          "lang": "en"
+        }
+      ],
+      "H1_visible": [
+        {
+          "text": "Zonguldak",
+          "visible": false,
+          "topic": false
+        }
+      ],
+      "initial": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      },
+      "rendered": {
+        "lang": "en-US",
+        "admin": 0,
+        "legacy": 0,
+        "faq": 0,
+        "images": [],
+        "heroImages": [
+          "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+        ],
+        "social": {
+          "og:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "og:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "og:locale": [
+            "en_US",
+            "en_US"
+          ],
+          "og:site_name": [
+            "Hello My Türkiye",
+            "Hello My Türkiye"
+          ],
+          "twitter:title": [
+            "Dental Health · Zonguldak | Hello My Türkiye",
+            "Zonguldak | Hello My Türkiye"
+          ],
+          "twitter:card": [
+            "summary_large_image",
+            "summary"
+          ],
+          "twitter:image": [
+            "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg"
+          ],
+          "description": [
+            "Plan a trip to Zonguldak. Explore its eight districts, the mining museum, Gökgöl Cave, Filyos, local food and transport options."
+          ]
+        },
+        "zones": []
+      }
+    }
+  ],
+  "sha256": {
+    "home-tr-320": {
+      "initial.html": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "rendered.html": "e88419d1432aadff22087f52565e7cdc53d4eb9f4c4de2433b88b48dc1f4435d",
+      "evidence.json": "3a1141fe5ec82567b02ab98a7e52c56480bdbace18d9838fa66187eb4cdc5444",
+      "viewport.png": "81c632e3ec0c1242dc6d8fd17664fab71c0ad13872fb9851cb65fa15c4b3697e",
+      "full-page.png": "6c7a4ca5f66fec32188973ccefefc3bdd50d2ed023d0967713d4a47c90f32d90",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "home-tr-390": {
+      "initial.html": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "rendered.html": "e88419d1432aadff22087f52565e7cdc53d4eb9f4c4de2433b88b48dc1f4435d",
+      "evidence.json": "9f9b85f88c85b58f19dcfacd9bae592673c845ebdd0e0525e86fb08097a374f2",
+      "viewport.png": "9ea32f53ff5587c110398162f410319fd73b920bf852e33a11ed4617743532c7",
+      "full-page.png": "9a725d0aec682aab767281f1ce4b7edbb4d9ea4cffc16e15bd33199bc3e4672b",
+      "requests.json": "524413d825f21bac651882088dba540e42d5ad1d267e1e03ccfd04eb4991118a"
+    },
+    "home-tr-768": {
+      "initial.html": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "rendered.html": "e88419d1432aadff22087f52565e7cdc53d4eb9f4c4de2433b88b48dc1f4435d",
+      "evidence.json": "45a4827470ff2a2f3c0734ac0fa347500c7e2f99f2a172ec412aeee42ea02715",
+      "viewport.png": "bdc64f6566fdca8df54c57392b9ba00f61989c574542f5e560d31336301bbeb9",
+      "full-page.png": "76383a19c955fedf0bfb46368e3150cb24da099c2ecdf8f5125b739258ce997e",
+      "requests.json": "c21d913c5771a3136ea2a1f28863d4dbe2770ee444a6ec8e07fb5ca97b25426f"
+    },
+    "home-tr-1440": {
+      "initial.html": "c61a5d9acdbf79b4d0f4da986f4a35696cc596e8adea2dc245f9d53759488439",
+      "rendered.html": "de3ce85bb6b1af5682c1690fb36ffe6c6c17748df3d9d530e672cbf858fabfb9",
+      "evidence.json": "ba83d9515488bef4543cce2fdbebd1e92a9f66946d48de70aa2314a709b1cfad",
+      "viewport.png": "55c7746aeb7bdbe35bb943750de702263280e3aebbb2f9be15752a0fdac22fef",
+      "full-page.png": "ed5cbbbf8aba71e7b55fb9483ac6993e92a0f5b2783efac4df82823a9a186a10",
+      "requests.json": "524413d825f21bac651882088dba540e42d5ad1d267e1e03ccfd04eb4991118a"
+    },
+    "home-en-320": {
+      "initial.html": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "rendered.html": "cd297179e5e5dc3a0acbe083c8ed9c8e275451a350dbb122434905325c73ae67",
+      "evidence.json": "527754d27b8b4fd546c9730a6757853e691b76bb09b96a75b6d229e3f3d0ad79",
+      "viewport.png": "f4bfad25eb5877746cb957cf7786cb71b813b80ca8e4a024cca675c977301dd7",
+      "full-page.png": "8d1e3148e3d48d8ae2db486bd6ba610eb6e5c72a73a6970f11df1fab29af7d5c",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "home-en-390": {
+      "initial.html": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "rendered.html": "cd297179e5e5dc3a0acbe083c8ed9c8e275451a350dbb122434905325c73ae67",
+      "evidence.json": "cef34ec1224b6fc5f294dd6b7ce08c7cfb2f7590150582185f2e042e301aa813",
+      "viewport.png": "c83ebb4f766b9de717c6f7f073342a2492e09939557a3e358fe2bc6f72a2508e",
+      "full-page.png": "b2f7a45eedeac13b0c47acd0e09332adf9900b962267bd0964c387b362bace3c",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "home-en-768": {
+      "initial.html": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "rendered.html": "cd297179e5e5dc3a0acbe083c8ed9c8e275451a350dbb122434905325c73ae67",
+      "evidence.json": "2b0f17c4c97aaac706afb0328d3a1d6c7219b4f2e92d95ba68a9a98e2a8a16c3",
+      "viewport.png": "0115fae403b1ac0a745dad0aa838cc040012361720238b6c1e0b45525288a359",
+      "full-page.png": "cf80aa8237b4ec44e3858c997c8cc8909c971bc6adf52e12adba2445635ccf5a",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "home-en-1440": {
+      "initial.html": "6277209aa0d14a16f31db9fdb02ad886cffc01a2437e851cb1acbfcb0ad01195",
+      "rendered.html": "5e3bb74e0238f965d3c91ba82711d2cc041f9ccf6c9eaee9a4b073dd08625b61",
+      "evidence.json": "cf7a043e5674bcd9601108f995bbaf46ae91c9958f6ed1fda4c0ce7af910b271",
+      "viewport.png": "4f2adefa85eac2b776f180e764348cc213b2d5ba725fba094a53f6ba37437898",
+      "full-page.png": "ce8a0c7faea106a84d36156e796fc009ea467bd8c6880d7baf5e5fd965790cb0",
+      "requests.json": "36fca7d70b86b0f9fce977a45d3becbe3cfcf4e073b54636f59e15e4580ff216"
+    },
+    "dentistry-tr-320": {
+      "initial.html": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "rendered.html": "d95b87bf9d2f74f6ff152eebaf547b83f73083591b1b6f7f06c1f8d6934c2951",
+      "evidence.json": "7ceddbc5daad6060ccc2dd119b03ef0eca500df2aaa9bee5f3f0977179661eed",
+      "viewport.png": "4e258b16fd8eee21aa389c4ae51712c1348eeaeebc44442038479316ef9e5d5e",
+      "full-page.png": "44c412ab661b84b7062071431f084861d40bb06442c3b7e831e371f15b745b60",
+      "requests.json": "524413d825f21bac651882088dba540e42d5ad1d267e1e03ccfd04eb4991118a"
+    },
+    "dentistry-tr-390": {
+      "initial.html": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "rendered.html": "d95b87bf9d2f74f6ff152eebaf547b83f73083591b1b6f7f06c1f8d6934c2951",
+      "evidence.json": "bd8c38c24dec7ba2ca86a41c5f7d7e79f8c910d626b8c8415722648e0876334e",
+      "viewport.png": "7718d3566444ccd485713b011c27b52df3ff80143d31856474f0b19de4ca4a27",
+      "full-page.png": "9a65a92af512e0ca805880df264771087071b68d1fe1a1685efc943f58522dbc",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "dentistry-tr-768": {
+      "initial.html": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "rendered.html": "d95b87bf9d2f74f6ff152eebaf547b83f73083591b1b6f7f06c1f8d6934c2951",
+      "evidence.json": "515ff3f0a5078d6f290aaa4ffecf7d29600600436dab65631fe603d0177561e0",
+      "viewport.png": "0a0f5d11c84de02ceb9f1de8825572cf7818a19dfc9cbc918e23eb9e87c38cde",
+      "full-page.png": "f60a6411954f8d2760293ddacf22b7a4d581f32c54267f67cfed00864d4e0d15",
+      "requests.json": "524413d825f21bac651882088dba540e42d5ad1d267e1e03ccfd04eb4991118a"
+    },
+    "dentistry-tr-1440": {
+      "initial.html": "c31ee0847856a88870d4bba5e88b41588fbf999aa67d26c7104b5bb1b483d636",
+      "rendered.html": "1f6398bd1a079f6a218ac573f98fbbf0b93b1dc016513ff41fd6b02a380b8d0b",
+      "evidence.json": "3445729ab2903ecb083a55973a3103f7358b4cf8916eaab98697eecf47a836d7",
+      "viewport.png": "b29ab30c79e4edcb55b1161184a920f8c5e6807def6bd9da0d5afc354bc78b3a",
+      "full-page.png": "62f4e16f089f57e018889caae29f09b1f6eddcf4810fc2bce17a5beebdba304d",
+      "requests.json": "c9e12056bb8e7dacfec7e45de0eab5ad2d1d69535f25ac2ac6e8d6468c697d92"
+    },
+    "dentistry-en-320": {
+      "initial.html": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "rendered.html": "15d6873849bed23a4b00e2bb76633fee4d895d0617aa6647cb66047bbe8c42c4",
+      "evidence.json": "b95f7c8434ab632d792f35333b09abc0f8ca27e28a68f8fa67934980858179f5",
+      "viewport.png": "d04f474784d5ed55475d66cb94df8824ca283271f6898a90dccf1f4c09a6f08a",
+      "full-page.png": "fe0538483f2624bc3fbc29230da346a42e30bf1bb9ff233efaa503980b098b7c",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "dentistry-en-390": {
+      "initial.html": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "rendered.html": "15d6873849bed23a4b00e2bb76633fee4d895d0617aa6647cb66047bbe8c42c4",
+      "evidence.json": "316e187ebee4e840215a8c087f0685bf61f8e590baf57c05e81cf05765745b29",
+      "viewport.png": "b702c010c22bd6e9eda4e79b1aa268a52f198c88fe3a4bb7849e30c8bea033d4",
+      "full-page.png": "e2b44f28d37f7963831bddb5f2aa87a624768d6c5d621141a41308cdabe9ecdb",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "dentistry-en-768": {
+      "initial.html": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "rendered.html": "15d6873849bed23a4b00e2bb76633fee4d895d0617aa6647cb66047bbe8c42c4",
+      "evidence.json": "5360aa64a12f9a00e84a6173a1ec15a1e2879c610c1e71f0699945ccd7f8ccd5",
+      "viewport.png": "16de5cccad686efbaf51de887f7d26d8ff4f273ef1fcf680d44126018a39aaaa",
+      "full-page.png": "f21ec7f624dfac0b5a42daa31556b87b91c4a01de1693f1b695ddc69787222b0",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    },
+    "dentistry-en-1440": {
+      "initial.html": "43721f361228150235040779d9e37bcb01bdb3fb8379ba89c8a0a8816f38416a",
+      "rendered.html": "a9e85ed44bfcb30df6cf95cbb369e6d4f5b1c936d349295ef92daeeb42851113",
+      "evidence.json": "e9c7c47ffff4810f7722c8fa04e3729ac0297330cb40e692f57b15531bd96533",
+      "viewport.png": "353a2e158e318e31b26b4e4e09aca8fa0bf3861f30ac9738515248a8723557ec",
+      "full-page.png": "4464d7b4d52669bd9a405b33ed7d1991acaf5c950f732c7db080b7614bd769df",
+      "requests.json": "e2d04992c19ec82a7f069f0e011831e8c8e483069f5bc8ee3853a7aa7605180d"
+    }
+  }
+}

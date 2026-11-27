@@ -147,3 +147,17 @@ Bu envanter, projenin önceki kabulünü, bu koşudaki gerçek uygulamaları ve 
 Dört DOM'da kapak başlığının hesaplanan font listesi Tienne ile başlıyor. Gerçek font dosyası yüklenmesi, ilk HTML ve ilk yükleme zaman çizelgesi bu oturumda doğrulanmadı. Dört belgeye uygulanan genişlik talepleri DOM'da 1265 px olarak kaldı. Bu nedenle gözlemler 320/390/768/1440 px matrisine eklenmedi. EN kökünde `translated-ltr`, çeviri düğümü, EN rehber işareti ve `en_US` OG locale birlikte görüldü. Chrome'un çeviriyle oluşturduğu `lang=tr`, sunucu dil hatası olarak değerlendirilmedi.
 
 **Sonuç:** Dört gerçek başlangıç DOM gözlemi. Aday kabulü **0/16, NO-GO**. Bu Chrome oturumu oturumsuz ve ağ kapsamı denetimli MacBook ölçüm çalıştırmasını sağlamadı. SEO pilot menüsü yönetimde görünüyordu, onay sayfasına ayrı açılış zaman aşımına uğradı. Yeni onay, pilot veya dağıtım yapılmadı. Mevcut geri alma kopyaları korunuyor. Sonraki kanıt, `reference/hmt-handoff-20261127/field/field.mjs` aracının MacBook üzerinde üreteceği başlangıç koşusu. Başlangıç başarılı olsa dahi aday koşusu ve mevcut onay kapısı ayrı uygulanır. Diğer rehberler bekliyor.
+
+## 27 Kasım 2026 — MacBook başlangıç arşivi ve dar kapsamlı EN profil adayı
+
+| Aşama | Sonuç |
+| --- | --- |
+| Gerçek başlangıç | **16/16** oturumsuz Chromium ölçümü. 16 HTML hash ve 32 PNG doğrulandı. Dört genişlikte taşma 0 px, kritik ağ sorunu 0. TR/EN belge dilleri ve Tienne 400/700 doğrulandı. [Kanıt manifesti](reference/hmt-handoff-20261127/field/mac-baseline/manifest.json). |
+| İlk HTML ve içerik | TR ana sayfa ilk HTML'deki eski kapak URL'sini DOM'da değiştiriyor. EN ana sayfa ilk HTML'de hedef kapağı taşıyor, beş içerik görseli, iki vitrin ve SSS yok. EN Diş Sağlığı vitrini yok ve ekran görüntülerinde TR ile farklı kaplama düzeni var. |
+| Diş Sağlığı SEO | Yeni arşivdeki gerçek HTML ile mevcut birleşim adayı **2/2 çevrimdışı çıktı** üretti. İki dilde tek konu H1 ve uyumlu Schema için dönüşüm mevcut. Eski yönetici onayı, kaynak/HTML hash ve aday görsel kapıları korunuyor. [Replay](reference/hmt-handoff-20261127/field/mac-baseline/seo-replay.jsonl). |
+| Ana Sayfa 1.0.3 / Banner 0.4.5 | 1.0.3 inceleme farkı mevcut EN beş kart metnini koruyarak TR referans fotoğraflarını ve kart sınıflarını bağlıyor. Arşiv HTML'i ve yerel WordPress stand-in'leriyle **8/8 yeni çevrimdışı kontrol**. 0.4.5 değişmedi. [Kaynak farkı ve geri alma](reference/hmt-handoff-20261127/home/README.md). |
+| Aday gerçek staging kabulü | **0/16, NO-GO**. ZIP başlangıç kanıtıdır. Adayın sürüm ve koşul doğrulaması, dört genişlikte ayrı aday çekimleri ve onay zinciri gerekir. Staging ve canlı siteye değişiklik uygulanmadı. |
+
+Başlangıç ZIP SHA-256 `09348b24b9b806497654c9babef5edb4ce5632d4765d1eaa84b40df23647fce8`. Güncel ana sayfa yaması SHA-256 `ceb7c9035b4da7fcdb9b1a1f06c06560703136965eacd671e10f29d125e6638b`. Önceki 56 yerel kontrol tekrar çalıştırılmadı. Geri alma manifestine özgün `includes/profile.php` eklendi.
+
+**Devam sırası.** Mevcut onay zinciriyle Diş Sağlığı ve ana sayfa adaylarının gerçek ölçümleri, ardından yalnız staging uygulaması. Ana sayfa görünür H1/Schema ve EN Diş Sağlığı tasarım eşliği ayrı açık bulgular. Restoranlar SEO pilotu, diğer rehberler, temiz URL ve Bartın bundan sonra gelir. OpenCode veri aktarımı çalışması bu aşamaya dahil edilmedi.

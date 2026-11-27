@@ -10,3 +10,7 @@ Kaynak `plugins (1).zip` içindeki Ana Sayfa 1.0.2 ve Merkezi Banner 0.4.4. Üç
 - Geri alma, üç dosyanın arşivdeki hash doğrulanmış kopyalarına dönmektir. WordPress kayıtları değişmediği için içerik geri yüklemesi gerekmez.
 
 **Staging kabulü eksik.** İlk HTML ve etkileşimler, gerçek Chromium ile dört genişlikte aday üstünde ölçülmedi. Inline TR geçiş kodu ancak bu karşılaştırma geçerse kaldırılabilir.
+
+### MacBook başlangıç arşivi sonrası profil eşliği
+
+1.0.3 adayına `includes/profile.php` dosyası eklendi. Mevcut beş İngilizce metin kartı, aynı sıra ve paragraf içeriğiyle, TR kaynakta bulunan beş görsel ve mevcut sınıflarla sunuluyor. İngilizce görsel açıklamaları eklendi. Beklenen İngilizce kategori ve HTML yapısı uyuşmazsa aday bu profili değiştirmez. Mevcut TR profil biçimi ve metni korunur. Yama ve hash manifestleri dört dosyayı kapsar. Geri alma için önceki üç dosyaya ek olarak özgün `includes/profile.php` dosyasını geri koymak gerekir. 0.4.5 Banner adayına bu aşamada ek kod değişikliği yapılmadı. [Gerçek HTML üzerinde çevrimdışı test](../field/mac-baseline/home-replay.txt).
