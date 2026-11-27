@@ -1,0 +1,141 @@
+import { createRequire } from 'node:module';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { measure, visualTargets } from './session.mjs';
+import { pinJakartaEvidence } from './cdn.mjs';
+
+const widths = [320,390,768,1440];
+const [phase, root] = process.argv.slice(2);
+if (!['baseline','candidate','rollback'].includes(phase) || !root || process.argv.length !== 4)
+  throw Error('node field.mjs baseline|candidate|rollback KANIT_DIZINI');
+
+const capture = async (page, folder, initialHTML) => {
+  const observations = await page.evaluate(async source => {
+    const settled = await Promise.race([
+      document.fonts.ready.then(() => true),
+      new Promise(resolve => setTimeout(() => resolve(false),6000)),
+    ]);
+    const heroSelector = 'header.hmtmotion__cover';
+    const headings = doc => Array.from(doc.querySelectorAll('h1'), h => ({
+      text:h.textContent.trim(),
+      visible:doc === document ? h.getBoundingClientRect().height > 0 && getComputedStyle(h).visibility === 'visible' : null,
+      topic:h.classList.contains('hmt-seo-topic-heading'),
+    }));
+    function read(doc) {
+      const hero = doc.querySelector(heroSelector);
+      const documentLink = selector => Array.from(doc.querySelectorAll(selector), a => ({
+        url:a.getAttribute('href'), lang:a.getAttribute('hreflang'),
+      }));
+      const banners = Array.from(doc.querySelectorAll('[data-hmtcb-position]'), zone => ({
+        placement:zone.getAttribute('data-hmtcb-position'),
+        title:zone.querySelector('h2')?.textContent.trim(),
+        businesses:Array.from(zone.querySelectorAll('.hmtcb-card'), card => ({
+          title:card.querySelector('h3')?.textContent.trim() ?? '',
+          href:card.querySelector('.hmtcb-link')?.getAttribute('href') ?? '',
+          badge:card.querySelector('.hmtcb-badge')?.textContent.trim() ?? '',
+        })),
+      }));
+      const schema = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'), script => {
+        try {
+          const datum = JSON.parse(script.textContent);
+          const entities = datum['@graph'] ?? (Array.isArray(datum) ? datum : [datum]);
+          if (!Array.isArray(entities)) return {invalid:true};
+          return {entities:entities.map(n=>({type:n['@type'] ?? null,id:n['@id'] ?? null,url:n.url ?? null,
+            image:n.primaryImageOfPage ?? n.image ?? null}))};
+        } catch { return {invalid:true}; }
+      });
+      return {lang:doc.documentElement.lang, H1:headings(doc), schema,
+        canonical:documentLink('link[rel="canonical"]'), hreflang:documentLink('link[hreflang]'),
+        robots:Array.from(doc.querySelectorAll('meta[name="robots" i]'), node => node.content),
+        hero:{image:hero?.querySelector('img')?.getAttribute('src') ?? null,
+          heading:hero?.querySelector('h1,h2')?.textContent.trim() ?? null,
+          login:hero?.querySelector('.hmt-hero-login')?.getAttribute('href') ?? null},
+        homeFAQ:doc.querySelectorAll('#hmth-home-faq').length,
+        banners, guides:Array.from(doc.querySelectorAll('#hmtip-topics a[href], .hmt-guide15__grid a[href]'),
+          a=>a.getAttribute('href')),
+      };
+    }
+    const hero = document.querySelector(heroSelector);
+    const heading = hero?.querySelector('h1,h2');
+    const motifNodes = Array.from(document.querySelectorAll('header.hmtmotion__cover, .hmt-dental-heading, [data-hmtcb-position], .hmtmotion__footer'));
+    const motifs = motifNodes.slice(0,50).map(node=>({
+      className:node.className,
+      layers:[...['::before','::after'].map(pseudo=>{
+        const style=getComputedStyle(node,pseudo);
+        return {pseudo,content:style.content, background:style.backgroundImage,mask:style.maskImage};
+      })],
+    }));
+    return {initial:read(new DOMParser().parseFromString(source,'text/html')), rendered:read(document),
+      font:{settled, family:heading ? getComputedStyle(heading).fontFamily : null,
+        samples:[400,700].map(weight=>({weight,coversTR:document.fonts.check(weight+' 16px Tienne','ÇĞİÖŞÜçğıöşü')})),
+        faces:Array.from(document.fonts).filter(face=>face.family.replace(/['"]/g,'').toLowerCase()==='tienne')
+          .map(face=>({weight:face.weight,status:face.status,unicodeRange:face.unicodeRange})),
+      },
+      motifs, width:innerWidth, overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+      timeline:window.hmtAcceptanceTimeline ?? [],
+    };
+  }, initialHTML);
+  const screenshot = await page.screenshot({path:resolve(folder,'viewport.png'), timeout:12000});
+  if (!screenshot.length) throw Error('Viewport PNG missing');
+  const full = await page.screenshot({path:resolve(folder,'full-page.png'),fullPage:true,timeout:16000});
+  if (!full.length) throw Error('Full-page PNG missing');
+  return observations;
+};
+
+process.umask(0o077);
+await mkdir(resolve(root),{recursive:true});
+const out=resolve(root,phase);
+await mkdir(out);
+const getLibrary=createRequire(resolve(process.cwd(),'package.json'));
+const {chromium}=getLibrary('playwright');
+const jakartaPins=process.env.HMT_JAKARTA_CSS ? pinJakartaEvidence(await readFile(process.env.HMT_JAKARTA_CSS,'utf8')) : undefined;
+const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PATH||undefined,
+  args:['--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE hellomyturkiye.com',
+    '--force-webrtc-ip-handling-policy=disable_non_proxied_udp']});
+const results=[];
+try {
+  for (const [target,url] of Object.entries(visualTargets)) for (const width of widths) {
+    const folder=resolve(out,target+'-'+width);
+    await mkdir(folder);
+    try {
+      const e=await measure(browser,width,url,folder,{jakartaPins,capture});
+      const failures=[];
+      if (e.criticalIssues.length) failures.push('critical-resource');
+      if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
+      if (!e.font.settled || !/Tienne/i.test(e.font.family ?? '') || !e.font.faces.some(f=>f.status==='loaded')) failures.push('font');
+      if (!e.initial.robots.some(value=>/\bnoindex\b/i.test(value))) failures.push('robots');
+      for (const layer of [e.initial,e.rendered]) {
+        if (layer.canonical.length!==1 || layer.canonical[0].url!==url) failures.push('canonical');
+        const family=target.split('-')[0];
+        for (const lang of ['tr','en']) {
+          const entries=layer.hreflang.filter(link=>link.lang?.toLowerCase().split('-')[0]===lang);
+          if (entries.length!==1 || entries[0].url!==visualTargets[family+'-'+lang]) failures.push('hreflang-'+lang);
+        }
+        if (layer.schema.some(block=>block.invalid)) failures.push('schema-json');
+        if (phase==='candidate' && family==='dentistry') {
+          const pages=layer.schema.flatMap(block=>block.entities ?? []).filter(entity=>
+            [entity.type].flat().some(type=>['WebPage','CollectionPage'].includes(type)));
+          if (pages.length!==1 || pages[0].url!==url) failures.push('dentistry-schema-page-owner');
+        }
+      }
+      if (phase==='candidate' && target.startsWith('dentistry-')) {
+        if (e.initial.H1.length!==1 || !e.initial.H1[0].topic || e.rendered.H1.filter(h=>h.visible && h.topic).length!==1)
+          failures.push('candidate-dentistry-h1');
+      }
+      if (phase==='candidate' && target.startsWith('home-')) {
+        if (e.initial.homeFAQ!==1 || !e.initial.hero.login || !e.initial.hero.image?.includes('hmt-zonguldak-ana-kapak-neslihan.jpg') ||
+            !['middle','bottom'].every(position=>e.initial.banners.filter(b=>b.placement===position).length===1))
+          failures.push('candidate-home-first-html');
+      }
+      results.push({target,width,status:failures.length?'needs-review':'captured',failures:[...new Set(failures)],htmlSha256:e.htmlSha256});
+    } catch(error) {
+      results.push({target,width,status:'failed',error:String(error.message).split('\n')[0]});
+    }
+    console.log(target,width,results.at(-1).status);
+  }
+} finally {
+  await browser.close();
+  await writeFile(resolve(out,'result.json'),JSON.stringify({phase,browser:browser.version(),widths,results,
+    acceptance:'manual-visual-and-schema-review-required'},null,2));
+}
+if (results.some(r=>r.status!=='captured')) process.exitCode=1;

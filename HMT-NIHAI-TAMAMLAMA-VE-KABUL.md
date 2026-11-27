@@ -126,3 +126,9 @@ Bu envanter, projenin önceki kabulünü, bu koşudaki gerçek uygulamaları ve 
 | Malatya ve Bartın gerçek sayfa eşleşmeleri | **BAŞARILI, salt okunur** | Kurulu Registry ve Polylang Malatya 6071↔6072 ve Bartın 7349↔7351 çiftlerini doğruladı. 6073 yayımlanmış EN içerik olup hiçbir TR karşılığı yok. Hiçbir sayfa değişmedi. Bartın renderer geçişi ve diğer rehberlerin Chromium kabulü açık. |
 
 **Sıradaki adım.** Zonguldak Diş Sağlığı ve ana sayfa TR/EN için izinli dört genişlikli Chromium kabulünde önce uygulamasız temel çekimleri aday görsellerinden ayır. Diş Sağlığı için mevcut çift onay kapısına yalnız adayın güncel görüntü ve tam içerik hash kanıtlarını taşı. Ana sayfa ilk HTML eşdeğerliği doğrulanınca TR inline bloğunun kaldırılması ayrı bir kaynak değişikliği olarak sınanabilir. Aktarım için önce Bartın bağımsız ilçe otoritesini doğrula, ardından izole WordPress/veritabanı yazma testini işlet.
+
+## 27 Kasım 2026 — Gerçek staging kabulü bekleniyor
+
+`a585002` üzerinden devam edildi. Önceki 56 yerel kontrol yeniden çalıştırılmadı. Bağlı Chrome oturumunda yetkili `/hmt-test/` sekmesi ve staging yönetim sekmesi görünmedi. Önceki staging gezinme engeli sürdüğü için alternatif ağ rotası kullanılmadı. Diş Sağlığı atomik adayında gerçek aday görsel kanıtı ve mevcut onay zinciri hâlâ gerekli. Ana Sayfa/Banner için de dört genişlikte gerçek aday ve geri alma kanıtı oluşmadı. Her iki alanın uygulama kararı **NO-GO**. Staging ve canlı ortamda dosya, ayar ve içerik değişikliği yapılmadı.
+
+[MacBook saha kanıtı aracı](reference/hmt-handoff-20261127/field/README.md) dört kesin belgeyi dört genişlikte ölçer. İlk HTML, çalışmış DOM ve tarayıcı kanıtı ayrıdır. Yeni iki ağ kapsam testi ve JavaScript sözdizimi kontrolü başarılı. Gerçek saha kabulü **0/16**. Merkezî veri aktarımı yazma güvenliği ve izole WordPress testleri OpenCode'a bırakıldı. Diğer Zonguldak rehberlerinin saha kabulü, önce bu iki aşamanın tamamlanmasına bağlı olarak bekliyor.
