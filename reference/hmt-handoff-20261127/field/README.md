@@ -19,3 +19,19 @@ Her satır için ilk yanıt HTML'i, çalışmış DOM, JSON, viewport ve tam say
 Araç için iki yeni kapsam testi başarılı. Gerçek 16 satırlık koşu bu oturumdan yapılmadı.
 
 Aday aşaması ayrıca iki dilde aynı ilk kapak ve beş profil fotoğrafını, yerelleştirilmiş dört SSS'yi, orta/alt vitrinlerde aynı altı işletmeyi ve sıralarını ilk HTML ile DOM'da karşılaştırır. Diş Sağlığı sayfasında sosyal etiketlerin tekil ve gerçek kapakla uyumlu olması gerekir. Belge dili ve Tienne 400/700 yüklemesi iki aşamada kayda geçer. 16 satırın görsel incelemesi ve mevcut yönetici onayları ayrıca tamamlanır.
+
+## İki istekle önizleme teşhisi
+
+`diagnose` yalnız TR ana sayfa ve Diş Sağlığı ana HTML isteklerini birer kez gönderir. Alt kaynak yüklemez. Anahtarın istemcide istek başlığına eklendiğini değerini yazmadan gösterir. İzinli yanıt başlıklarını ve aday işaretlerinin varlığını konsola ve `diagnose/result.json` içine yazar. Bu işlem kabul koşusu veya başlangıç ölçümü değildir.
+
+Güncel araç dizini `HMT_FIELD` ayarlandıktan sonra, staging yönetiminde **Araçlar → HMT Aday Önizlemesi → Önizleme anahtarı oluştur** düğmesiyle yeni anahtar alın. Mac Terminal'de:
+
+```bash
+printf 'Geçici anahtar: '
+IFS= read -rs HMT_PREVIEW_TICKET
+printf '\n'
+HMT_PREVIEW_TICKET="$HMT_PREVIEW_TICKET" node "$HMT_FIELD/field.mjs" diagnose "$(mktemp -d "$HOME/HMT-Preview-Diag.XXXXXXXX")"
+unset HMT_PREVIEW_TICKET
+```
+
+`upstream`, Playwright yönlendirmesinin aldığı gerçek HTTP yanıtıdır. `browser`, Chromium'a iletilen yanıttır. `x-litespeed-cache: hit` ve eksik MU işareti cache katmanını düşündürür. `mu-ticket-header-missing` işareti, teşhis başlığının PHP'ye geçtiğini ama anahtar başlığının gelmediğini gösterir. `authorized-template` ile bir `*-hold` değeri, sorunun aday üretiminde olduğunu gösterir. İki belge de beklenen aday durumunu kanıtlayana kadar 16 ölçümü tekrarlamayın.

@@ -7,11 +7,12 @@ import { homeParityIssues } from './home-parity.mjs';
 
 const widths = [320,390,768,1440];
 const [phase, root] = process.argv.slice(2);
-if (!['baseline','candidate','rollback'].includes(phase) || !root || process.argv.length !== 4)
-  throw Error('node field.mjs baseline|candidate|rollback KANIT_DIZINI');
+if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || process.argv.length !== 4)
+  throw Error('node field.mjs baseline|candidate|rollback|diagnose KANIT_DIZINI');
 
-const previewTicket=phase==='candidate' ? process.env.HMT_PREVIEW_TICKET : undefined;
-if (phase==='candidate' && !/^[0-9a-f]{64}$/.test(previewTicket ?? ''))
+const diagnose=phase==='diagnose';
+const previewTicket=phase==='candidate' || diagnose ? process.env.HMT_PREVIEW_TICKET : undefined;
+if ((phase==='candidate' || diagnose) && !/^[0-9a-f]{64}$/.test(previewTicket ?? ''))
   throw Error('Aday koşusu için yönetim ekranından alınan geçici HMT_PREVIEW_TICKET gerekli.');
 delete process.env.HMT_PREVIEW_TICKET;
 
@@ -98,18 +99,23 @@ const out=resolve(root,phase);
 await mkdir(out);
 const getLibrary=createRequire(resolve(process.cwd(),'package.json'));
 const {chromium}=getLibrary('playwright');
-const jakartaPins=process.env.HMT_JAKARTA_CSS ? pinJakartaEvidence(await readFile(process.env.HMT_JAKARTA_CSS,'utf8')) : undefined;
+const jakartaPins=!diagnose && process.env.HMT_JAKARTA_CSS ? pinJakartaEvidence(await readFile(process.env.HMT_JAKARTA_CSS,'utf8')) : undefined;
 const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PATH||undefined,
   args:['--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE hellomyturkiye.com',
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp']});
 const results=[];
 const homeCandidate=new Map();
 try {
-  for (const [target,url] of Object.entries(visualTargets)) for (const width of widths) {
+  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>!diagnose || ['home-tr','dentistry-tr'].includes(key))) for (const width of diagnose?[390]:widths) {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
-      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket});
+      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose});
+      if (diagnose) {
+        results.push({target,width,status:'diagnosed',...e});
+        console.log(JSON.stringify({target,...e}));
+        continue;
+      }
       const failures=[];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
@@ -164,7 +170,7 @@ try {
       console.log('home-pair',width,'needs-review',issues.join(', '));
     }
   }
-  await writeFile(resolve(out,'result.json'),JSON.stringify({phase,browser:browser.version(),widths,results,
+  await writeFile(resolve(out,'result.json'),JSON.stringify({phase,browser:browser.version(),widths:diagnose?[390]:widths,results,
     acceptance:'manual-visual-and-schema-review-required'},null,2));
 }
-if (results.some(r=>r.status!=='captured')) process.exitCode=1;
+if (results.some(r=>r.status!==(diagnose?'diagnosed':'captured'))) process.exitCode=1;

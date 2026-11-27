@@ -25,13 +25,24 @@ final class HMT_Protected_Preview {
         if (!self::staging()) return;
         add_action('admin_menu', [self::class, 'menu']);
         add_action('admin_post_hmt_candidate_preview', [self::class, 'issue']);
-        if (!array_key_exists('HTTP_X_HMT_PREVIEW', $_SERVER)) return;
-
-        $ticket = $_SERVER['HTTP_X_HMT_PREVIEW'];
         $uri = $_SERVER['REQUEST_URI'] ?? '';
         $home = isset(self::ROOTS[$uri]);
         $path = explode('?', $uri, 2)[0];
         $id = self::ROOTS[$path] ?? 0;
+        if (!array_key_exists('HTTP_X_HMT_PREVIEW', $_SERVER)) {
+            if ($id && ($home || $uri === $path.'?hmt_konu=dentistry')
+                && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
+                && ($_SERVER['HTTP_X_HMT_PREVIEW_PROBE'] ?? '') === '1') {
+                if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+                self::privateHeaders();
+                header('X-HMT-Preview-Trace: mu-ticket-header-missing', true);
+            }
+            return;
+        }
+
+        self::privateHeaders();
+        header('X-HMT-Preview-Trace: mu-ticket-header-seen', true);
+        $ticket = $_SERVER['HTTP_X_HMT_PREVIEW'];
         if (!$id || (!$home && $uri !== $path.'?hmt_konu=dentistry')) self::reject();
         $stored = get_transient(self::TICKET);
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || !is_string($ticket) || !preg_match('/\A[0-9a-f]{64}\z/D', $ticket)
@@ -42,6 +53,7 @@ final class HMT_Protected_Preview {
         if ((defined('HMT_SEO_STAGING_APPLY') && HMT_SEO_STAGING_APPLY === true)
             || (defined('HMT_SEO_DENTISTRY_ATOMIC_APPLY') && HMT_SEO_DENTISTRY_ATOMIC_APPLY === true)) self::reject();
         if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+        header('X-HMT-Preview-Trace: ticket-valid', true);
         if ($home) {
             add_filter('option_active_plugins', [self::class, 'plugins']);
         }
@@ -49,6 +61,7 @@ final class HMT_Protected_Preview {
             if (!is_singular('page') || (int) get_queried_object_id() !== $id || is_user_logged_in()
                 || !user_can($stored['user'], 'manage_options')) self::reject();
             self::privateHeaders();
+            header('X-HMT-Preview-Trace: authorized-template', true);
             if ($home) {
                 if (!function_exists('hmth_language') || !class_exists('HMT_Central_Banner_Pilot')) self::reject();
                 self::captureHome();
@@ -75,8 +88,9 @@ final class HMT_Protected_Preview {
 
     private static function privateHeaders(): void {
         nocache_headers();
+        header('X-LiteSpeed-Cache-Control: no-cache', true);
         header('Cache-Control: private, no-store, max-age=0', true);
-        header('Vary: X-HMT-Preview', false);
+        header('Vary: X-HMT-Preview, X-HMT-Preview-Probe', false);
         header('X-Robots-Tag: noindex, nofollow', true);
         header('Referrer-Policy: no-referrer', true);
     }
@@ -92,7 +106,9 @@ final class HMT_Protected_Preview {
             if (($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL) && http_response_code() === 200
                 && strpos($body, 'id="hmth-home-faq"') !== false && strpos($body, 'hmth-home-preview.css') !== false
                 && strpos($body, 'class="hmt-hero-login"') !== false) {
-                header('X-HMT-Preview-State: home', true);
+                if (!headers_sent()) header('X-HMT-Preview-State: home', true);
+            } elseif (!headers_sent()) {
+                header('X-HMT-Preview-State: home-hold', true);
             }
             return $body;
         });
@@ -116,10 +132,12 @@ final class HMT_Protected_Preview {
         require_once $seo.'/class-atomic-preview.php';
 
         ob_start(static function ($body, $phase) use ($profile, $evidence, $lang) {
-            if (!(($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL)) || http_response_code() !== 200) return $body;
+            if (!(($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL)) || http_response_code() !== 200 || headers_sent()) return $body;
             $result = HMT_SEO_Dentistry_Atomic_Preview::review($body, $profile, $evidence);
             if (($result['status'] ?? '') !== 'offline_preview_only') {
-                header('X-HMT-Preview-State: dentistry-hold', true);
+                $reason = $result['reason'] ?? '';
+                $state = $reason === 'fixture_changed' ? 'dentistry-source-hash-hold' : 'dentistry-hold';
+                header('X-HMT-Preview-State: '.$state, true);
                 return $body;
             }
             $out = self::dentistryStyles($result['html'], $lang);

@@ -29,6 +29,15 @@ export async function measure(browser, width, url, directory, request = {}) {
   assert.ok(documents.has(url),'Unauthorized document');
   const fetchResource = request.fetch ?? ((route, headers) => route.fetch({headers,maxRedirects:0,maxRetries:0,timeout:15000}));
   const ticket = request.previewTicket;
+  const diagnose = request.diagnose === true;
+  assert.ok(!diagnose || (ticket && [targets['home-tr'],targets['dentistry-tr']].includes(url)), 'Unexpected diagnostic target');
+  const observed = {};
+  const recordHeaders = (response, headers) => {
+    const keys=['x-hmt-preview-trace','x-hmt-preview-state','cache-control','vary','age',
+      'x-litespeed-cache','x-litespeed-cache-control','x-qc-cache','cf-cache-status','x-cache','server'];
+    return {status:response.status(),headers:Object.fromEntries(keys.filter(key=>headers[key])
+      .map(key=>[key,sanitize(headers[key]).slice(0,256)]))};
+  };
   const sanitize = value => ticket ? String(value).split(ticket).join('[preview key removed]') : String(value);
   const fulfillResource = request.fulfill ?? ((route,response) => route.fulfill({response}));
   const context = await browser.newContext({viewport:{width,height:900}, serviceWorkers:'block', acceptDownloads:false, reducedMotion:'reduce', deviceScaleFactor:1, colorScheme:'light'});
@@ -59,6 +68,10 @@ export async function measure(browser, width, url, directory, request = {}) {
         const req = route.request();
         const u = req.url();
         const type = req.resourceType();
+        if (diagnose && type !== 'document') {
+          await route.abort('blockedbyclient').catch(() => {});
+          return;
+        }
         if (cdn.permits(u,req.method(),req.isNavigationRequest(),type)) {
           const record = {url:u,type,status:null};
           cdnResponses.push(record);
@@ -80,9 +93,11 @@ export async function measure(browser, width, url, directory, request = {}) {
         }
         try {
           const headers = ticket && type==='document' && u===url
-            ? {...req.headers(),'x-hmt-preview':ticket,'cache-control':'no-cache, no-store'}
+            ? {...req.headers(),'x-hmt-preview':ticket,'cache-control':'no-cache, no-store',...(diagnose?{'x-hmt-preview-probe':'1'}:{})}
             : undefined;
+          if (diagnose && type==='document') observed.previewHeaderAdded=Boolean(headers?.['x-hmt-preview']);
           const res = await fetchResource(route,headers);
+          if (diagnose && type==='document') observed.upstream=recordHeaders(res,res.headers());
           if (res.status() >= 300 && res.status() < 400) {
             assetErrors.push({url:u,status:res.status(),type,reason:'redirect blocked'});
             await res.dispose();
@@ -102,6 +117,15 @@ export async function measure(browser, width, url, directory, request = {}) {
       try { await task; } finally { pending.delete(task); }
     });
     const response = await page.goto(url, {waitUntil:'load', timeout:40000});
+    if (diagnose) {
+      assert.ok(response && response.url()===url, 'Unexpected diagnostic response');
+      const body=await response.text();
+      const evidence={url,...observed,browser:recordHeaders(response,response.headers()),
+        candidateMarkers:{homeCSS:body.includes('hmth-home-preview.css'),
+          dentistryHeading:body.includes('class="hmt-seo-topic-heading"'),dentistryCSS:body.includes('motion-city-hmt-preview.css')}};
+      await writeFile(resolve(directory,'diagnostic.json'),JSON.stringify(evidence,null,2));
+      return evidence;
+    }
     assert.equal(response?.status(), 200);
     assert.equal(page.url(), url);
     assert.equal(new URL(response.url()).href, url);
@@ -125,7 +149,7 @@ export async function measure(browser, width, url, directory, request = {}) {
   } finally {
     await context.close();
     await Promise.allSettled([...pending]);
-    await writeFile(resolve(directory,'requests.json'),JSON.stringify({blocked,assetErrors,cdnResponses},null,2));
+    await writeFile(resolve(directory,'requests.json'),JSON.stringify({blocked,assetErrors,cdnResponses,...(diagnose?{diagnostic:observed}:{})},null,2));
   }
 }
 
