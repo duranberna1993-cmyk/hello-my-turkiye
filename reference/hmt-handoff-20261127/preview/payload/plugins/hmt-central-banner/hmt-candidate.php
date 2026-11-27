@@ -271,7 +271,19 @@ final class HMT_Central_Banner_Pilot {
             } else {
                 $out.='<div class="hmtcb-media hmtcb-media--empty" aria-hidden="true">'.self::symbol($category).'</div>';
             }
-            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($category?$category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
+            $display_category=$category;
+            if ($en && $province==='zonguldak' && $topic==='home') {
+                $labels=[
+                    'Özel Klinikler'=>'Private Clinics',
+                    'Ekonomi & OSB'=>'Economy & Industrial Zones',
+                    'Eczaneler'=>'Pharmacies',
+                    'Ulaşım'=>'Transport',
+                    'Konaklama'=>'Accommodation',
+                    'Restoranlar'=>'Restaurants',
+                ];
+                $display_category=$labels[$category]??$category;
+            }
+            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($display_category?$display_category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
             if ($district) $out.='<p class="hmtcb-location">'.esc_html($district).'</p>';
 
             $out.='<div class="hmtcb-actions"><a class="hmtcb-link" href="'.esc_url(get_permalink($id)).'">'.esc_html($copy['view']).'</a>';

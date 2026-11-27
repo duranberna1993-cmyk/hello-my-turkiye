@@ -512,7 +512,7 @@
                  continue;
              }
              $category=self::terms($id,'at_biz_dir-category');
-@@ -233,18 +262,21 @@
+@@ -233,18 +262,33 @@
              $out.='<article class="hmtcb-card"><div class="hmtcb-tag-stack"><span class="hmtcb-badge">'.esc_html($badge).'</span></div>';
              if ($image) {
                  $alt=$illustrative ? $category.' sektörünü temsil eden görsel; '.get_the_title($id).' işletmesine ait fotoğraf değildir' : get_the_title($id).' işletme görseli';
@@ -528,7 +528,19 @@
                  $out.='<div class="hmtcb-media hmtcb-media--empty" aria-hidden="true">'.self::symbol($category).'</div>';
              }
 -            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($category?$category:'İşletme').'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
-+            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($category?$category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
++            $display_category=$category;
++            if ($en && $province==='zonguldak' && $topic==='home') {
++                $labels=[
++                    'Özel Klinikler'=>'Private Clinics',
++                    'Ekonomi & OSB'=>'Economy & Industrial Zones',
++                    'Eczaneler'=>'Pharmacies',
++                    'Ulaşım'=>'Transport',
++                    'Konaklama'=>'Accommodation',
++                    'Restoranlar'=>'Restaurants',
++                ];
++                $display_category=$labels[$category]??$category;
++            }
++            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($display_category?$display_category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
              if ($district) $out.='<p class="hmtcb-location">'.esc_html($district).'</p>';
  
 -            $out.='<div class="hmtcb-actions"><a class="hmtcb-link" href="'.esc_url(get_permalink($id)).'">İşletmeyi Gör</a>';
@@ -538,7 +550,7 @@
          }
          $out.='</div></section>';
          return $out;
-@@ -276,13 +308,15 @@
+@@ -276,13 +320,15 @@
          return null;
      }
      public static function inject_zonguldak($content) {
@@ -557,7 +569,7 @@
          if (!$middle || !$bottom) return $content;
          $bounds=self::home_topic_section_bounds($content);
          if ($bounds) {
-@@ -356,9 +390,12 @@
+@@ -356,9 +402,12 @@
          if (!$hasBottom) $content=self::before_topic_footer($content,$bottom);
          return $content;
      }

@@ -18,6 +18,9 @@ const requestedWidth=process.env.HMT_HOME_WIDTH;
 if (requestedWidth!==undefined && (!homeOnly || !standardWidths.map(String).includes(requestedWidth)))
   throw Error('HMT_HOME_WIDTH yalnız home adayında 320, 390, 768 veya 1440 olabilir.');
 const widths=requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
+const homeInteractions=process.env.HMT_HOME_INTERACTIONS==='1';
+if (homeInteractions && (!homeOnly || requestedWidth===undefined))
+  throw Error('HMT_HOME_INTERACTIONS için tek ana sayfa genişliği gerekli.');
 const diagnosticTarget=diagnose ? process.env.HMT_DIAG_TARGET : undefined;
 if (diagnosticTarget && !['home-tr','dentistry-tr'].includes(diagnosticTarget))
   throw Error('HMT_DIAG_TARGET yalnız home-tr veya dentistry-tr olabilir.');
@@ -103,6 +106,73 @@ const capture = async (page, folder, initialHTML) => {
   return observations;
 };
 
+async function checkHomeInteractions(page, folder, url) {
+  const checks={images:[],consent:{},login:[],sectorLabels:[]};
+  const failures=[];
+  const images=page.locator('.hmtip--motion img[loading="lazy"]');
+  for (const image of await images.all()) {
+    const source=await image.getAttribute('src');
+    try {
+      await image.scrollIntoViewIfNeeded({timeout:4000});
+      const decoded=await image.evaluate(img=>Promise.race([
+        img.decode().then(()=>img.complete && img.naturalWidth>0,()=>false),
+        new Promise(resolve=>setTimeout(()=>resolve(false),5000)),
+      ]));
+      checks.images.push({source,loaded:decoded});
+    } catch {
+      checks.images.push({source,loaded:false});
+    }
+  }
+  if (!checks.images.length || checks.images.some(im=>!im.loaded)) failures.push('lazy-images');
+  if (new URL(url).pathname.includes('/en/')) {
+    checks.sectorLabels=await page.locator('[data-hmtcb-position] .hmtcb-type').allTextContents();
+    const expected=['Private Clinics','Economy & Industrial Zones','Pharmacies','Transport','Accommodation','Restaurants'];
+    if (checks.sectorLabels.length!==expected.length ||
+        expected.some(label=>!checks.sectorLabels.map(text=>text.trim()).includes(label))) failures.push('sector-labels');
+    const consent=page.locator('.cmplz-cookiebanner[role="dialog"]').first();
+    try {
+      await consent.locator('.cmplz-view-preferences').click({timeout:5000});
+      await consent.locator('.cmplz-save-preferences').waitFor({state:'visible',timeout:3500});
+      checks.consent.preferences=true;
+      const choice=async (action,value)=>{
+        await consent.locator('.cmplz-'+action).click({timeout:5000});
+        await page.waitForFunction(expected=>document.cookie.split(';').some(cookie=>
+          cookie.trim()==='cmplz_marketing='+expected),value,{timeout:5000});
+        await consent.waitFor({state:'hidden',timeout:5000});
+        checks.consent[action]=true;
+      };
+      await choice('deny','deny');
+      await page.locator('#cmplz-manage-consent button[aria-controls]').click({timeout:5000});
+      await choice('accept','allow');
+    } catch {
+      failures.push('consent-controls');
+    }
+    const loginTargets=[
+      ['hero','.hmt-hero-login','/hmt-test/sign-in-2/'],
+      ['business-banner','.hmth-cta-login','/hmt-test/sign-in-2/'],
+      ['footer','.hmtmotion__footer .hmtmotion__button--outline','/hmt-test/kontrol-paneli/'],
+    ];
+    for (const [placement,selector,path] of loginTargets) {
+      const anchor=page.locator(selector);
+      let clicked=false;
+      try {
+        const href=new URL(await anchor.getAttribute('href'),url);
+        if (href.href!==new URL(path,url).href) throw Error('unexpected login target');
+        await anchor.evaluate(el=>el.addEventListener('click',event=>{
+          event.preventDefault();
+          if (event.isTrusted) el.dataset.hmtAcceptanceClicked='1';
+        },{once:true,capture:true}));
+        await anchor.click({timeout:5000});
+        clicked=await anchor.getAttribute('data-hmt-acceptance-clicked')==='1' && page.url()===url;
+      } catch {}
+      checks.login.push({placement,path,clicked});
+    }
+    if (checks.login.some(link=>!link.clicked)) failures.push('business-login-controls');
+  }
+  await writeFile(resolve(folder,'interaction.json'),JSON.stringify(checks,null,2));
+  return failures;
+}
+
 process.umask(0o077);
 await mkdir(resolve(root),{recursive:true});
 const out=resolve(root,phase);
@@ -120,13 +190,14 @@ try {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
-      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose});
+      const afterCapture=homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url) : undefined;
+      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose,afterCapture});
       if (diagnose) {
         results.push({target,width,status:'diagnosed',...e});
         console.log(JSON.stringify({target,...e}));
         continue;
       }
-      const failures=[];
+      const failures=[...(e.interactionFailures??[])];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
       if (!e.font.settled || !/Tienne/i.test(e.font.family ?? '') || ![400,700].every(weight=>e.font.faces.some(f=>f.status==='loaded' && Number(f.weight)===weight))) failures.push('font');

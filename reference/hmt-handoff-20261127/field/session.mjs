@@ -166,9 +166,11 @@ export async function measure(browser, width, url, directory, request = {}) {
     await writeFile(resolve(directory,'initial.html'), html);
     const visuals=await request.capture(page,directory,html.toString('utf8'));
     await writeFile(resolve(directory,'rendered.html'), await page.content());
+    const interactionFailures=request.afterCapture ? await request.afterCapture(page,directory) : undefined;
     const critical = new Set(['stylesheet','font','document']);
     const issues=[...blocked,...assetErrors].filter(x=>critical.has(x.type));
-    const evidence={url,width,status:response.status(),previewState,htmlSha256:hash(html),...visuals,criticalIssues:issues};
+    const evidence={url,width,status:response.status(),previewState,htmlSha256:hash(html),...visuals,criticalIssues:issues,
+      ...(interactionFailures ? {interactionFailures} : {})};
     await writeFile(resolve(directory,'evidence.json'),JSON.stringify(evidence,null,2));
     return evidence;
   } finally {
