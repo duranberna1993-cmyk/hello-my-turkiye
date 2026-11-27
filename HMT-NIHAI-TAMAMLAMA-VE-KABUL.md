@@ -321,3 +321,31 @@ Arşiv HTML'i üzerinde yedi yerel kontrol geçti. EN dört işlem etiketi ve ya
 **TR Diş Sağlığı.** Açık. `HMT_DIAG_TARGET=dentistry-tr` ile bir sonraki yetkili koşuda upstream ve tarayıcı `preview-state` ile `trace`, upstream gövde SHA-256 ve sunucu gönderiyorsa ham PHP ve sınıf SHA-256 değerleri, kabul assert'inden önce `preview-observation.json` içine yazılır. Sunucu hash'i yoksa `null` kaydedilir. Gövde hash'i ham PHP hash'i yerine geçirilmez. Anahtar, ham belge ve özel yol yeni gözlem dosyasına girmez. Eski sınıf geri yüklenmedi, güvenlik ve EN davranışı değişmedi. İki odaklı yerel kontrol başarılı.
 
 **Merkezî öneri.** [Sürüm 1 sözleşme taslağı](reference/hmt-handoff-20261127/source-verification-v1.md) dağıtım kaynağı, yetkili rota/veri kapsamı, dönüşüm öncesi sahiplik ve DOM kabulünü ayrı tanımlar. Güvenlik eşdeğerliği ve geniş uygulama ayrıca onay gerektirir. Bu turda staging dosyalarına yazılmadı ve yeni rehberlere geçilmedi. Restoranlar kabulü sonrası sıradaki rehber Konaklama; 0.4.22, Bartın ve canlı site bekliyor.
+
+### 28 Kasım 2026 — İşitme Cihazları ve Restoranlar EN çalışma zamanı
+
+Her iki devir metni incelendi. GitHub başlangıç dalı `dev/hmt-central-registry`, referans `cb1d107`. Uzak çalışma ağacında OpenCode'un Mac commit'i `760f931` yok. Saklı çalışma ağacı korunarak doğrudan staging'de doğrulanan kaynaklar kullanıldı. Staging `home/siteurl`, `wpjm_` ve gerçek kök doğrulandı. HMT eklenti ve MU kapsamı taramasında her iki hedef sınıfın birer tanımı var. Staging error_log son 400 satırında ilgili fatal/warning eşleşmesi 0. Ölçülen PHP **8.3.37 CLI**. Web SAPI, PHP ve OPcache değerleri bu oturumda ölçülmedi.
+
+**İşitme Cihazları EN yerleşim kök nedeni.** `source_path()` okunabilir `first-render.en.json` dosyasına gitti. `load_layout()` satır 184'te, `{{page:sign-in-2}}` çözülmeden kaldığı için yerleşimi reddetti. `sign-in-2` yayımlanmış, parolasız WordPress sayfası 1934. Polylang EN eşi yok. JSON'un yalnız `after/0/html` alanındaki tek belirteç, daha önce onaylanmış aynı staging girişine işaret eden `{{site}}sign-in-2/` olarak değiştirildi. Yetki ve JSON kapıları korunuyor. Gerçek WordPress PHP kuru koşusunda renderer çalıştı, üç kartın kimliği korundu, giriş bağlantısı bulundu.
+
+**İki EN rehberin katalog kök nedeni.** Tam WordPress rota ve içerik hook zinciriyle, gerçek EN Polylang bağlamı kurulduğunda İşitme Cihazları ve Restoranlar sırasıyla 0/0 kart verdi. Her iki rehberde `the_content` 9998'de 3/20 kart ve uygun `allowed_context` vardı, 10000'de boş mesaj ve 0 kart görüldü. Köprü `catalog_source_language` için TR seçmişti ama sorgu kurulmadan önce `get_term_by()` çağrıları aktif EN dili altında şehir ve kategori terimlerini bulamadı. Açık TR terim sorgusu Zonguldak `301728`, İşitme Cihazları `301473`, Restoranlar `301353` döndürdü. CLI'da EN rota/aktif dil kurulmadan yapılan iki köprü karşılaştırmasında aday ve baseline 20/20 aynı sıralı kartı üretmişti. Bu karşılaştırma HTTP regresyon kanıtı sayılamaz. İlk başarısız gerçek rota koşulu taksonomi çözümlemesidir. Web OPcache farkına ilişkin çıkarım yapılmadı.
+
+**Uygulama ve kabul.** Mevcut köprü yalnız doğrulanmış pilot kaynak dili bulunduğunda şehir ve kategori terimlerini aynı dilde arıyor. Her terim tekil olmalı. Diğer rotaların mevcut `get_term_by()` yolu değişmedi. Yalnız yayımlanmış veriler, mevcut yayın kuralları ve işletme kimlikleri korundu. PHP lint ve dört tam WordPress rota/Polylang/içerik zinciri kontrolü geçti. Bunlar CLI'da simüle edilmiş istek bağlamlarıdır.
+
+| Staging CLI kapsamı | Kart | Directorist kimlikleri | Özel renderer |
+| --- | ---: | --- | --- |
+| İşitme Cihazları TR | 3 | 9214, 9215, 9216 | Var |
+| İşitme Cihazları EN | 3 | 9214, 9215, 9216 | Var |
+| Restoranlar TR | 20 | 9153–9171 ve 9189 | Kapsam dışı |
+| Restoranlar EN | 20 | 9153–9171 ve 9189 | Kapsam dışı |
+
+Sıralı DOM kart kimliği imzaları TR/EN eşleşti. İşitme Cihazları `aac7137c85092621e92b025fb8f994b3246f807eb26af07849f63ad404136ccc`, Restoranlar `516d2561dd0343a858efce7a16aec1a9c0c8a44fb991ec64326c04b800b52808`. TR İşitme Cihazları JSON SHA-256 `a7f312894b967ffb477ca35d81fb99a94c3f1fa5bb1d6f84ae60ec0acd47c30e`, kurulu ortak renderer SHA-256 `eb3e5815fc2c1a0d502466b53fb1df4c851a5f027d9e099329a394e587f64997`. Ortak renderer ve TR veri dosyaları değiştirilmedi.
+
+| Yalnız staging'de değişen dosya | Önceki SHA-256 | Son SHA-256 | Özel geri alma yolu |
+| --- | --- | --- | --- |
+| `hmt-hearing-aids-zonguldak/first-render.en.json` | `76b4ff2242c5310588f1b42b48db101290d9db0f845b21d7fe3abe85154c9f0e` | `92e5e4bf8b0029bc75ffa09de0637ee177d56fade851d21ba0f67881c87c7f30` | `hmt-hearing-en.wl7g87R4/original.json` |
+| `hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php` | `a4ad8ee24c8b10499514dfde57ebbcfc32438d2041bd49a588a1664ed5e140a9` | `9d8141f8c693aabd1f55733bbc56ac0096316c89ab13b18476a6be38336f1200` | `hmt-catalog-terms.8qqkL6z2/original.php` |
+
+Geri alma her hedef için mevcut ve yedek hash'leri doğrulanıp kendi dosyası atomik olarak yerine konularak yapılır. Güncel kurulu sürüm düzeltme sonrası sürümdür. Önceki OpenCode yedeği korundu. Web kökünde geçici teşhis endpoint'i veya yeni geçici dosya kalmadı. Yeniden üretilebilir seçili [düzeltme ve test kaynakları](reference/hmt-handoff-20261127/runtime-20261128/) kaydedildi. Geliştirme dalında Actions iş akışı veya cPanel otomatik yayın manifesti bulunmadı. Staging WordPress kökü Git checkout değil.
+
+**Açık kabul.** Bu oturumda yetkili cPanel CLI çalıştı. Ayrı staging HTTP/Chromium oturumu kurulamadı. Yeni HTTP 200/MISS, web SAPI/OPcache, mobil/masaüstü görsel, filtre tıklaması, tasarım ve FOUC kabulü ölçülmedi. Sonraki doğrulama yalnız İşitme Cihazları TR/EN ve Restoranlar EN. Çalışan TR ve EN Diş Sağlığı sistemleri, korunan modüller, 0.4.22, Bartın ve canlı siteye dokunulmadı. Genel önbellek işlemi, servis yeniden başlatma veya veritabanı yazması yapılmadı.
