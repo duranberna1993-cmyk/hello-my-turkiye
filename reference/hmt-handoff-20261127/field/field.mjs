@@ -132,7 +132,7 @@ async function checkEnglishConsent(page) {
         await page.waitForFunction(expected=>document.cookie.split(';').some(cookie=>
           cookie.trim()==='cmplz_marketing='+expected),value,{timeout:5000});
         await consent.waitFor({state:'hidden',timeout:5000});
-        checks.consent[action]=true;
+        state[action]=true;
       };
       await choice('deny','deny');
       const reopen=page.locator('#cmplz-manage-consent button[aria-controls].cmplz-show');
