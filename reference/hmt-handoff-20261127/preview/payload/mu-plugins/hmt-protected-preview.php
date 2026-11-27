@@ -69,7 +69,7 @@ final class HMT_Protected_Preview {
             header('X-HMT-Preview-Trace: authorized-template', true);
             if ($home) {
                 if (!function_exists('hmth_language') || !class_exists('HMT_Central_Banner_Pilot')) self::reject();
-                self::captureHome();
+                self::captureHome($id === 6985 ? 'en' : 'tr');
             } else {
                 self::captureDentistry($id, $uri);
             }
@@ -106,12 +106,13 @@ final class HMT_Protected_Preview {
         exit('Staging candidate preview unavailable.');
     }
 
-    private static function captureHome(): void {
-        ob_start(static function ($body, $phase) {
+    private static function captureHome(string $lang): void {
+        ob_start(static function ($body, $phase) use ($lang) {
             if (($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL) && http_response_code() === 200
                 && strpos($body, 'id="hmth-home-faq"') !== false && strpos($body, 'hmth-home-preview.css') !== false
                 && strpos($body, 'class="hmt-hero-login"') !== false) {
                 if (!headers_sent()) header('X-HMT-Preview-State: home', true);
+                return self::presentation($body,$lang);
             } elseif (!headers_sent()) {
                 header('X-HMT-Preview-State: home-hold', true);
             }
@@ -151,8 +152,14 @@ final class HMT_Protected_Preview {
                 return $body;
             }
             header('X-HMT-Preview-State: dentistry', true);
-            return $out;
+            return self::presentation($out,$lang);
         });
+    }
+
+    private static function presentation(string $html, string $lang): string {
+        if ($lang !== 'en') return $html;
+        require_once __DIR__.'/hmt-preview-private/province-language.php';
+        return HMT_Province_Preview_Language::apply($html,$lang);
     }
 
     private static function dentistryStyles(string $html, string $lang): ?string {

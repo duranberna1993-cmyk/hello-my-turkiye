@@ -279,3 +279,21 @@ Sırada paketin `mac-test.sh en-diagnose` komutuyla tek yetkili EN isteği, ard�
 - Yeni gerçek Chromium isteği bekliyor. `HMT_CANDIDATE_SCOPE=dentistry-en` yalnız EN Diş Sağlığı 390 px'i ölçer. Yeniden ham yakalama yapılmaz. Ham HTML ve anahtar GitHub'da yok.
 
 Restoranlar pilotu bu iki kabulü, 0.4.22 ve Bartın ise Zonguldak'ın tamamlanmasını bekliyor. Canlı ortam ve kalıcı SEO onayları değişmedi.
+
+### 27 Kasım 2026 — Kesin EN kanıtı, ortak dil katmanı ve Restoranlar pilot başlangıcı
+
+**Gerçek Chromium kabulü 2/2, 0 hata.** Kanıt ZIP SHA-256 `cb64778519f4fea3ddda0c32e73d63f73261d53d49e09ab8c17e455a203edf54`. İki ilk HTML SHA-256 sonucu ve dört PNG bütünlüğü doğrulandı. [Ana sayfa EN özeti](reference/hmt-handoff-20261127/field/mac-home-105/final-en-result.json) altı sektör çevirisi, tercihleri açma, ret, görünür yeniden açma ve kabulü belgeledi. [Diş Sağlığı EN özeti](reference/hmt-handoff-20261127/field/mac-dentistry-final/final-en-result.json) korumalı `dentistry` sonucunu, görünür H1, Tienne, canonical, hreflang ve robots kabulünü belgeledi. Bu koşular tekrarlanmadı. Arşivdeki Diş Sağlığı EN HTML'inde Complianz metinleri Türkçe, beş doğrulanmış footer bağlantısı eksikti.
+
+**Ortak dil katmanı korumalı staging'e uygulandı.** Mevcut İngilizce çerez çevirisi ve yayımlanmış Polylang footer hedefleri, ana sayfaya özel aday kodundan çıkarılıp tek sınıfta toplandı. Korumalı adaptör sınıfı yalnız başarılı şablon/SEO sonucundan sonra çağırır. Diş Sağlığı kaynak hash'i öncesi ham gövdeye yazılmaz. TR çıktısı değişmiyor. EN mobil yeniden açma düğmesi Complianz'ın kendi durum sınıflarıyla çalışıyor. Ayarlar, çerez işleyicileri, diğer konu yolları ve kalıcı SEO bayrakları değişmedi.
+
+Arşiv HTML'i üzerinde yedi yerel kontrol geçti. EN dört işlem etiketi ve yardımcı metinler, beş doğrulanmış link, H1/JSON-LD'nin bayt eşitliği, EN ana sayfada yinelenen link olmaması, TR'nin bayt eşitliği, yanlış dil kapsamının reddi ve ikinci uygulamada aynı çıktı doğrulandı. Üç sunucu PHP lint ve SHA-256 kontrolü başarılı.
+
+**Geri alma.** Özel dizin `hmt-shared-lang.A0Z5xat8`. Önce korumalı adaptörü `original-1.php`, sonra ana sayfa adayını `original-2.php` üzerinden önceki hash'lerine döndürün. Son olarak yalnız bu kurulumun eklediği `province-language.php` dosyasını kaldırın. Diş Sağlığı hash sınıfı bu değişiklikte yer almıyor.
+
+- `wp-content/mu-plugins/hmt-preview-private/province-language.php` · `absent` → `4cef7e9f8b52ae0ceca3fbdb71d0fc84f6f4679a0d393da6ae6c632d4a692e0f`
+- `wp-content/mu-plugins/hmt-protected-preview.php` · `c31c514effb012b9f94b40216b7a111229a8afe7e3d1980c1f18d6662d5c5f7d` → `22a1e9d1076228c5a795341ca5dd72baf82e48568b266c2c1df1b704fe4c090b`
+- `wp-content/plugins/hmt-zonguldak-home-refine/hmt-candidate.php` · `b27ecb0189a3dc0089d31e5d30425eb2b468d5ccc3c4e3e72bb3536560b1d82f` → `3f9caa209bac1c6bfa8a857e9c70f9a13e1c0a9fee3657d2998ee84c9519377a`
+
+**Hedefli güncel kabul bekliyor.** `HMT_CANDIDATE_SCOPE=shared-language` mevcut aday komutuyla yalnız TR Diş Sağlığı 390 px, EN Diş Sağlığı 320/390/768/1440 px ve EN Ana Sayfa 320/768/1440 px ölçer. Diş Sağlığı EN 390 px'de yeni ortak çerez katmanının ret, yeniden açma ve kabul sırası tıklanır. Ana Sayfa EN 390 px'in geçen kabulü tekrarlanmaz.
+
+**Restoranlar pilotu salt okunur başlangıç ölçümüne hazır.** Mevcut Core renderer'ın iki dildeki restoran rehberi, ilçe/lezzet filtreleri, vitrinleri, işletme kartları ve üyelik bileşeni pilot referansı. `HMT_BASELINE_SCOPE=restaurants` ile `baseline` yalnız iki tam Restoranlar staging URL'sini 390 px'de açar. Salt okunur GET, asset sınırları, redirect engeli, ayrı tarama kipi sınır testi geçti. Bu kipte geçici anahtar gönderilmez. Restoranlar gerçek Chromium kanıtı alınmadan içerik veya SEO güncellemesi yapılmadı. Tatil Planlayıcı, Hastaneler, canlı ortam, 0.4.22 kurulumu ve Bartın aktarımı kapsam dışında.

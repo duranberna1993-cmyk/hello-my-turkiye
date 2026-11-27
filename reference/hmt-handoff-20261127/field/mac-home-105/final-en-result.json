@@ -1,0 +1,17 @@
+{
+  "phase": "candidate",
+  "browser": "159.0.8154.6",
+  "widths": [
+    390
+  ],
+  "results": [
+    {
+      "target": "home-en",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "dddb45afc1d5151b87226d66bd566daa8feaccce4a47104c409a89c8fefefefa"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}

@@ -1,0 +1,17 @@
+{
+  "phase": "candidate",
+  "browser": "159.0.8154.6",
+  "widths": [
+    390
+  ],
+  "results": [
+    {
+      "target": "dentistry-en",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "577990a06adda7d6bf06158b357144a138e5485a5e44093e274d2e1e1d8d253a"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}

@@ -13,20 +13,27 @@ const targets = {
 };
 export const visualTargets = Object.freeze(targets);
 const documents = new Set(Object.values(targets));
+export const restaurantTargets = Object.freeze({
+  'restaurants-tr': targets['home-tr']+'?hmt_konu=restaurants',
+  'restaurants-en': targets['home-en']+'?hmt_konu=restaurants',
+});
+const restaurantDocuments = new Set(Object.values(restaurantTargets));
 const hash = body => createHash('sha256').update(body).digest('hex');
 
-export function permits(raw, method, navigation, resource) {
+export function permits(raw, method, navigation, resource, restaurantPilot = false) {
   let url;
   try { url = new URL(raw); } catch { return false; }
   if (url.origin !== origin || url.username || url.password || method !== 'GET') return false;
   if (/%|\\/.test(url.pathname)) return false;
-  if (navigation || resource === 'document') return documents.has(url.href);
+  if (navigation || resource === 'document') return (restaurantPilot ? restaurantDocuments : documents).has(url.href);
   const asset = /^\/hmt-test\/(?:wp-content\/(?:plugins|themes|uploads)|wp-includes)\/[^?]+\.(?:css|m?js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf)$/i;
   return ['stylesheet', 'script', 'image', 'font'].includes(resource) && asset.test(url.pathname);
 }
 
 export async function measure(browser, width, url, directory, request = {}) {
-  assert.ok(documents.has(url),'Unauthorized document');
+  const restaurantPilot = request.restaurantPilot === true;
+  assert.ok((restaurantPilot ? restaurantDocuments : documents).has(url),'Unauthorized document');
+  assert.ok(!restaurantPilot || (!request.previewTicket && !request.diagnose),'Restaurant baseline must be read-only');
   const fetchResource = request.fetch ?? ((route, headers, url) => route.fetch({headers,url,maxRedirects:0,maxRetries:0,timeout:15000}));
   const ticket = request.previewTicket;
   const diagnose = request.diagnose === true;
@@ -85,7 +92,7 @@ export async function measure(browser, width, url, directory, request = {}) {
           }
           return;
         }
-        if (!permits(u, req.method(), req.isNavigationRequest(), type) ||
+        if (!permits(u, req.method(), req.isNavigationRequest(), type, restaurantPilot) ||
             ((req.isNavigationRequest() || type==='document') && (u!==url || !isMainFrame(req,page)))) {
           blocked.push({url:u, type});
           await route.abort('blockedbyclient').catch(() => {});

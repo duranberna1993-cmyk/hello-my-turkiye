@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { measure, visualTargets } from './session.mjs';
+import { measure, visualTargets, restaurantTargets } from './session.mjs';
 import { pinJakartaEvidence } from './cdn.mjs';
 import { homeParityIssues } from './home-parity.mjs';
 
@@ -13,12 +13,16 @@ if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || 
 const diagnose=phase==='diagnose';
 const homeOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='home';
 const dentistryEnOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='dentistry-en';
-if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly)
-  throw Error('HMT_CANDIDATE_SCOPE yalnız home veya dentistry-en olabilir.');
+const sharedLanguage=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='shared-language';
+const restaurantPilot=phase==='baseline' && process.env.HMT_BASELINE_SCOPE==='restaurants';
+if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly && !sharedLanguage)
+  throw Error('HMT_CANDIDATE_SCOPE yalnız home, dentistry-en veya shared-language olabilir.');
+if (process.env.HMT_BASELINE_SCOPE && !restaurantPilot)
+  throw Error('HMT_BASELINE_SCOPE yalnız baseline restaurants olabilir.');
 const requestedWidth=process.env.HMT_HOME_WIDTH;
 if (requestedWidth!==undefined && (!homeOnly || !standardWidths.map(String).includes(requestedWidth)))
   throw Error('HMT_HOME_WIDTH yalnız home adayında 320, 390, 768 veya 1440 olabilir.');
-const widths=dentistryEnOnly ? [390] : requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
+const widths=dentistryEnOnly || restaurantPilot ? [390] : requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
 const homeRemaining=process.env.HMT_HOME_INTERACTIONS==='remaining';
 const homeInteractions=process.env.HMT_HOME_INTERACTIONS==='1' || homeRemaining;
 if (homeInteractions && (!homeOnly || requestedWidth===undefined))
@@ -69,6 +73,14 @@ const capture = async (page, folder, initialHTML) => {
       return {lang:doc.documentElement.lang, H1:headings(doc), schema,
         canonical:documentLink('link[rel="canonical"]'), hreflang:documentLink('link[hreflang]'),
         robots:Array.from(doc.querySelectorAll('meta[name="robots" i]'), node => node.content),
+        consent:Array.from(doc.querySelectorAll('.cmplz-cookiebanner button.cmplz-btn'),node=>node.textContent.trim()),
+        footerLinks:Array.from(doc.querySelectorAll('.hmtmotion__footer a[href]'),node=>node.getAttribute('href')),
+        sharedLanguage:doc.querySelectorAll('#hmt-preview-language-css').length,
+        restaurant:doc.querySelector('#hmtfood-list') ? {
+          cardIds:Array.from(doc.querySelectorAll('#hmtfood-list article[id]'),node=>node.id),
+          filters:doc.querySelectorAll('.hmtfood__filter button[data-filter]').length,
+          showcase:doc.querySelectorAll('.hmtfood__featured-card').length,
+        } : null,
         hero:{image:hero?.querySelector('img')?.getAttribute('src') ?? null,
           heading:hero?.querySelector('h1,h2')?.textContent.trim() ?? null,
           login:hero?.querySelector('.hmt-hero-login')?.getAttribute('href') ?? null},
@@ -108,6 +120,34 @@ const capture = async (page, folder, initialHTML) => {
   return observations;
 };
 
+async function checkEnglishConsent(page) {
+  const state={};
+    const consent=page.locator('.cmplz-cookiebanner[role="dialog"]').first();
+    try {
+      await consent.locator('.cmplz-view-preferences').click({timeout:5000});
+      await consent.locator('.cmplz-save-preferences').waitFor({state:'visible',timeout:3500});
+      state.preferences=true;
+      const choice=async (action,value)=>{
+        await consent.locator('.cmplz-'+action).click({timeout:5000});
+        await page.waitForFunction(expected=>document.cookie.split(';').some(cookie=>
+          cookie.trim()==='cmplz_marketing='+expected),value,{timeout:5000});
+        await consent.waitFor({state:'hidden',timeout:5000});
+        checks.consent[action]=true;
+      };
+      await choice('deny','deny');
+      const reopen=page.locator('#cmplz-manage-consent button[aria-controls].cmplz-show');
+      await reopen.waitFor({state:'visible',timeout:5000});
+      state.reopenVisible=true;
+      await reopen.click({timeout:5000});
+      await consent.waitFor({state:'visible',timeout:5000});
+      state.reopened=true;
+      await choice('accept','allow');
+    } catch (error) {
+      state.error=String(error.message).split('\n')[0];
+    }
+  return state;
+}
+
 async function checkHomeInteractions(page, folder, url) {
   const checks={images:[],consent:{},login:[],sectorLabels:[]};
   const failures=[];
@@ -131,30 +171,8 @@ async function checkHomeInteractions(page, folder, url) {
     const expected=['Private Clinics','Economy & Industrial Zones','Pharmacies','Transport','Accommodation','Restaurants'];
     if (checks.sectorLabels.length!==expected.length ||
         expected.some(label=>!checks.sectorLabels.map(text=>text.trim()).includes(label))) failures.push('sector-labels');
-    const consent=page.locator('.cmplz-cookiebanner[role="dialog"]').first();
-    try {
-      await consent.locator('.cmplz-view-preferences').click({timeout:5000});
-      await consent.locator('.cmplz-save-preferences').waitFor({state:'visible',timeout:3500});
-      checks.consent.preferences=true;
-      const choice=async (action,value)=>{
-        await consent.locator('.cmplz-'+action).click({timeout:5000});
-        await page.waitForFunction(expected=>document.cookie.split(';').some(cookie=>
-          cookie.trim()==='cmplz_marketing='+expected),value,{timeout:5000});
-        await consent.waitFor({state:'hidden',timeout:5000});
-        checks.consent[action]=true;
-      };
-      await choice('deny','deny');
-      const reopen=page.locator('#cmplz-manage-consent button[aria-controls].cmplz-show');
-      await reopen.waitFor({state:'visible',timeout:5000});
-      checks.consent.reopenVisible=true;
-      await reopen.click({timeout:5000});
-      await consent.waitFor({state:'visible',timeout:5000});
-      checks.consent.reopened=true;
-      await choice('accept','allow');
-    } catch (error) {
-      checks.consent.error=String(error.message).split('\n')[0];
-      failures.push('consent-controls');
-    }
+    checks.consent=await checkEnglishConsent(page);
+    if (!checks.consent.accept) failures.push('consent-controls');
     const loginTargets=[
       ['hero','.hmt-hero-login','/hmt-test/sign-in-2/'],
       ['business-banner','.hmth-cta-login','/hmt-test/sign-in-2/'],
@@ -194,15 +212,22 @@ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PAT
 const results=[];
 const homeCandidate=new Map();
 try {
-  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>
+  for (const [target,url] of Object.entries(restaurantPilot ? restaurantTargets : visualTargets).filter(([key])=>
+    restaurantPilot ? true : sharedLanguage ? ['home-en','dentistry-en','dentistry-tr'].includes(key) :
     dentistryEnOnly ? key==='dentistry-en' : homeRemaining ? key==='home-en' : homeOnly ? key.startsWith('home-') :
     (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))))
     for (const width of diagnose?[390]:widths) {
+    if (sharedLanguage && ((target==='dentistry-tr' && width!==390) || (target==='home-en' && width===390))) continue;
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
-      const afterCapture=homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url) : undefined;
-      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose,afterCapture});
+      const afterCapture=homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url)
+        : sharedLanguage && target==='dentistry-en' && width===390 ? async (page,dir)=>{
+          const consent=await checkEnglishConsent(page);
+          await writeFile(resolve(dir,'interaction.json'),JSON.stringify({consent},null,2));
+          return consent.accept ? [] : ['consent-controls'];
+        } : undefined;
+      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose,afterCapture,restaurantPilot});
       if (diagnose) {
         results.push({target,width,status:'diagnosed',...e});
         console.log(JSON.stringify({target,...e}));
@@ -211,6 +236,25 @@ try {
       const failures=[...(e.interactionFailures??[])];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
+      if (sharedLanguage) {
+        const en=target.endsWith('-en');
+        for (const layer of [e.initial,e.rendered]) {
+          if (layer.sharedLanguage!==(en?1:0)) failures.push('shared-presentation-scope');
+          const labels=en?['Accept','Deny','View preferences','Save preferences']:
+            ['Kabul et','Reddet','Tercihleri görüntüle','Tercihleri kaydet'];
+          if (labels.some(label=>!layer.consent.includes(label))) failures.push('shared-consent-language');
+          const paths=en?['/en/privacy-policy/','/en/cookie-policy/','/en/terms-and-conditions/','/en/about-us/','/en/contact-us/']:
+            ['/gizlilik-politikasi/','/cerez-politikasi-ab/','/kullanim-kosullari/','/hakkimizda/','/iletisim/'];
+          if (paths.some(path=>layer.footerLinks.filter(href=>href==='https://hellomyturkiye.com/hmt-test'+path).length!==1))
+            failures.push('shared-footer-links');
+        }
+      }
+      if (restaurantPilot) {
+        if (!e.initial.restaurant?.filters || !e.rendered.restaurant?.showcase) failures.push('restaurants-renderer');
+        results.push({target,width,status:failures.length?'needs-review':'captured',failures,htmlSha256:e.htmlSha256});
+        console.log(target,width,results.at(-1).status);
+        continue;
+      }
       if (homeRemaining) {
         results.push({target,width,status:failures.length?'needs-review':'captured',failures,htmlSha256:e.htmlSha256});
         console.log(target,width,results.at(-1).status);
@@ -269,7 +313,7 @@ try {
   }
 } finally {
   await browser.close();
-  if (phase==='candidate' && !homeRemaining && !dentistryEnOnly) {
+  if (phase==='candidate' && !homeRemaining && !dentistryEnOnly && !sharedLanguage) {
     for (const width of widths) {
       const issues=homeParityIssues(homeCandidate.get('home-tr-'+width),homeCandidate.get('home-en-'+width));
       if (!issues.length) continue;
