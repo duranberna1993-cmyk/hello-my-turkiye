@@ -1,0 +1,12 @@
+{
+  "target": "dentistry-tr",
+  "width": 390,
+  "status": 200,
+  "headers": {
+    "x-hmt-preview-trace": "authorized-template",
+    "x-hmt-preview-state": "dentistry",
+    "x-hmt-dentistry-diag": "rev=hmt-tr-source-gate-20261127-4;stage=hash-accepted;n=422315;sha=b0ba1d506f8edc354cea1fb5f4777490571b74c6b6241487e9855282546e3d3f;loaded=dde1544e54825282cfa74a2db650e9e057167de16794c0adeebbc4ea6e448b96;file=/home/hellomyt/public_html/hmt-test/wp-content/",
+    "cache-control": "private, no-store, max-age=0",
+    "x-cache": "MISS"
+  }
+}

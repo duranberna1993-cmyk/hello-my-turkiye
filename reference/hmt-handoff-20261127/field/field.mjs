@@ -5,7 +5,7 @@ import { measure, visualTargets } from './session.mjs';
 import { pinJakartaEvidence } from './cdn.mjs';
 import { homeParityIssues } from './home-parity.mjs';
 
-const widths = [320,390,768,1440];
+const standardWidths = [320,390,768,1440];
 const [phase, root] = process.argv.slice(2);
 if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || process.argv.length !== 4)
   throw Error('node field.mjs baseline|candidate|rollback|diagnose KANIT_DIZINI');
@@ -14,6 +14,10 @@ const diagnose=phase==='diagnose';
 const homeOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='home';
 if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly)
   throw Error('HMT_CANDIDATE_SCOPE yalnız home olabilir.');
+const requestedWidth=process.env.HMT_HOME_WIDTH;
+if (requestedWidth!==undefined && (!homeOnly || !standardWidths.map(String).includes(requestedWidth)))
+  throw Error('HMT_HOME_WIDTH yalnız home adayında 320, 390, 768 veya 1440 olabilir.');
+const widths=requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
 const diagnosticTarget=diagnose ? process.env.HMT_DIAG_TARGET : undefined;
 if (diagnosticTarget && !['home-tr','dentistry-tr'].includes(diagnosticTarget))
   throw Error('HMT_DIAG_TARGET yalnız home-tr veya dentistry-tr olabilir.');
