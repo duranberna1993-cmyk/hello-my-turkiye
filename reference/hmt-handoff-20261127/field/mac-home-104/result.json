@@ -1,0 +1,69 @@
+{
+  "phase": "candidate",
+  "browser": "159.0.8154.6",
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "results": [
+    {
+      "target": "home-tr",
+      "width": 320,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "25df0789f4dd31d7f5bf7a2e315a2b3813af239f0edc0d0905c6e3fcd91e1201"
+    },
+    {
+      "target": "home-tr",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "d779037a69f106fa9cf600f5271091ce5521482750f683b0d895f54b88d6703c"
+    },
+    {
+      "target": "home-tr",
+      "width": 768,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "5650aed6f4aef36f7784fa175362c1e55283ca0f4120a6167958d687cc7fbe95"
+    },
+    {
+      "target": "home-tr",
+      "width": 1440,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "c33373d07c1590e7b69d62799070ab3b66c56cbf7c9cf74f1764ee04ac765854"
+    },
+    {
+      "target": "home-en",
+      "width": 320,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "8dcd055b67bdab0f1989d4655f78320c8f9c8d0578b899583f65a88713670322"
+    },
+    {
+      "target": "home-en",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "d7b3e76043566fc8ae8ad68f4b563b570ebdb2b794a36f0fafaf97088e5fb9b5"
+    },
+    {
+      "target": "home-en",
+      "width": 768,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "553843504f1f66e6ff3429db4d27482ceb3a3a0329fbb9860a8fbf029e6e37de"
+    },
+    {
+      "target": "home-en",
+      "width": 1440,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "c25caea030749c952c83d3026ba39ffe74746307e568df3ebb4c47f7c0fa7c2c"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}
