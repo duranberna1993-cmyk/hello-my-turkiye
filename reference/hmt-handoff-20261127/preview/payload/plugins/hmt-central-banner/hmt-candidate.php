@@ -242,6 +242,9 @@ final class HMT_Central_Banner_Pilot {
             $badge=self::placement_label($i);
             if ($en) {
                 $badge=$i===0 ? 'HELLO MY RECOMMENDS' : ($paid_active ? ($i===1 ? 'SPONSORED PROMOTION' : 'MONTHLY SPONSORED PROMOTION') : 'PROMOTION PLACEMENT');
+                if ($topic === 'home' && $province === 'zonguldak' && $badge === 'PROMOTION PLACEMENT') {
+                    $badge = $i === 1 ? 'PAID PROMOTION PLACEMENT' : 'MONTHLY PROMOTION PLACEMENT';
+                }
             }
             $slot=$badge;
             $post=$id?get_post($id):null;

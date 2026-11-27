@@ -220,3 +220,23 @@ Kullanıcının sağladığı [aday sonuç JSON'u](reference/hmt-handoff-2026112
 - **Affiliate kaynak kontrolü.** Arşiv EN ilk HTML ve çevrimdışı aday HTML'inde Bilet.com `referrer` ve GetYourGuide `partner_id` içeren iki hedefin tam URL'leri aynı. TR arşivinde bu iki sağlayıcı için bağlantı bulunmadı. Kaynakta TR adayının eski ticari bloğu kaldırdığı görüldüğünden güncel TR/EN aday belgeleri üzerinden link doğrulaması açık. Sağlayıcı sayfalarına yeni istek gönderilmedi.
 - **Görsel ve ayrıntılı Schema kabulü açık.** JSON `manual-visual-and-schema-review-required` durumunu taşıyor. Güncel aday PNG'leri, ilk ve işlenmiş HTML ile satır kanıtları henüz paylaşılmadı. Bu dosyalar renk, motif, kart düzeni, dil eşitliğinin görsel kısmı, şema ilişkileri, nofollow ve güncel affiliate hedeflerini sonuçlandırmak için gerekli. MacBook'taki mevcut `candidate` dizini yeterli.
 - **Korunan kapsam.** Sonuçta yalnız iki ana sayfa var. Önizleme güncellemesi iki ana sayfa aday dosyasıyla sınırlıydı. Korunan sistemlerin bu koşuda çalışma zamanı ölçümü yok. Kalıcı uygulama ve Restoranlar pilotu nihai kabulü bekliyor.
+
+### 27 Kasım 2026 — Zonguldak ana sayfa görsel kabulü ve 1.0.5 düzeltmesi
+
+1.0.4 gerçek Chromium koşusu tekrar edilmedi. Kanıt ZIP SHA-256 `c994bd4be3c804bc0b84031c614a8899581d0c9bea4e5f0d225b99db0a956cae`. Sekiz ilk HTML hash’i sonuçla eşleşti, 16 PNG açıldı, sekiz ölçümde Tienne 400/700 yüklü ve yatay taşma 0 px. İlk ve işlenmiş 16 HTML'de tek CollectionPage, doğru şehir kapağı/URL, geçerli breadcrumb bağlantısı ve noindex/nofollow doğrulandı. Altı işletme görseli ve beş profil görseli eşleşti. İngilizce sayfada aynı üç temsilî kategori görseli ayrıca kullanılıyordu. Tienne'nin yüklenmesi tek tek gliflerin raster kullanımını kanıtlamaz.
+
+Görsel incelemede EN çerez seçenekleri ve kapsam metni Türkçeydi. EN footer'da üç hukuki bağlantı ile Hakkımızda ve İletişim eksikti. EN'de Bilet.com ve GetYourGuide takipli bağlantıları ilk HTML ve DOM'da mevcut, TR'de sıfırdı. 1.0.4'te TR ticari bloğu tamamıyla kaldırılırken EN'de kalıyordu. Vitrinlerde ücretli ve aylık yerleşim için EN aynı genel etiketi kullanıyordu. Rank Math grafiğinde eski sayfa görselinin ayrıca tek başına bir düğümü kalmıştı. Marka logo şemasındaki aynı dosya ayrı bir referanstı.
+
+1.0.5, mevcut Core affiliate ve editoryal bloklarını iki dilde koruyarak doğrulanmış boş reklam yerlerini kaldırıyor. WordPress'te yayımlanmış EN Polylang eşlerinden footer'ı tamamlıyor. Complianz'ın `cmplz_banner_html` filtresi üzerinden bilinen EN etiketleri ve açıklamalarını yerelleştiriyor. İzin işlemleri, düğme öznitelikleri, tercihler ve kayıtlar değişmiyor. Vitrinde iki tanıtım yerleşimi birbirinden ayrıldı. Bu etiketler ödeme doğrulaması sayılmaz. Eski sayfa görseli düğümü, başka şema varlığı o kimliği kullanmıyorsa kaldırılır, marka logosu korunur. Kapak, profil ve işletme medya kimlikleri yeniden eşlenmedi.
+
+**Yerel 10/10.** EN izin metinleri, kontrol öznitelikleri, beş footer yolu ve yayından kaldırılmış eşin dışlanması, iki affiliate hedefinin tam URL eşitliği, boş yerlerin kaldırılması, etiketler, ilişkisiz sayfa görseli, TR izin metni ve alt konu kapsam kontrolü geçti. TR affiliate geri dönüşü ve EN panel etkileşimi gerçek tarayıcı kabulü bekliyor. Yalnız korumalı staging adayına üç dosya uygulandı. İki PHP lint ve üç SHA-256 geçti.
+
+Geri alma kopyası web kökü dışında `hmt-home-105.TdPrFHPF`. Aşağıdaki sıraya göre `original-0.php`, `original-1.css`, `original-2.php` dosyaları önceki hash'leriyle geri yüklenir.
+
+| Korumalı dosya | Önceki SHA-256 | Yeni SHA-256 |
+| --- | --- | --- |
+| `hmt-zonguldak-home-refine/hmt-candidate.php` | `7ac58c4501444cedb6e92b76c7a554ef4822cf03fe70084c0807e31a1f90997f` | `1a330fb211ca3de76f8bce0e730a939af8135da3fcbe7b8042b390638341ad86` |
+| `hmt-zonguldak-home-refine/assets/hmth-home-preview.css` | `ff75fae67cf862fa95848c55e1de3ded1d8cf9b1b24014033e4014024aff4a50` | `3ddb517361f91c8a01824369dfa051baf71d92b5f8671a448435de4103e45c76` |
+| `hmt-central-banner/hmt-candidate.php` | `e89df5d1574a5401bd0f167ccd983d39aa9c17ad184c80cb115631727d910173` | `7e2ea591efb18d85e188dbb38cb376b9d66b4326d6a6d4afd5b5889e6d4024f4` |
+
+**1.0.5 nihai kabul bekliyor.** Önce mevcut araçla birer TR ve EN 390 px kanıtı, ardından yalnız etkilenen cihaz kontrolleri. Restoranlar pilotu ana sayfa ve Diş Sağlığı kabulünden sonra.

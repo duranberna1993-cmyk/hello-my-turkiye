@@ -128,3 +128,10 @@ body.hmth-home-live .hmtip .hmt-hero-actions a:focus-visible {outline:3px solid 
 @media(prefers-reduced-motion:reduce){body.hmth-home-live .hmtip .hmt-hero-actions a {transition:none!important;transform:none!important;}}
 
 body.hmth-home-live .hmtip--motion .hmth-hero-title{font:600 clamp(2.7rem,10vw,8rem)/.98 'Tienne',Georgia,serif;margin:.4rem 0 .8rem;overflow-wrap:break-word}
+
+/* Keep the shared TR/EN footer treatment without changing other views. */
+body.hmth-home-live .hmtmotion__footer .hmth-footer-legal{margin-top:1rem}
+body.hmth-home-live .hmtmotion__footer .hmth-footer-legal ul{list-style:none;padding:0;margin:0}
+body.hmth-home-live .hmtmotion__footer a:not(:hover):not(:focus-visible){text-decoration:none}
+body.hmth-home-live .hmtmotion__footer a:focus-visible{outline:2px solid #fff8f4;outline-offset:3px}
+body.hmth-home-live .hmtmotion__footer .hmtmotion__button--outline{background:#a3263a;color:#fff8f4;border-color:#a3263a}
