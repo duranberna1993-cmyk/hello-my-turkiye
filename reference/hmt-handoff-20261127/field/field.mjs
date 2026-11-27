@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { measure, visualTargets, restaurantTargets } from './session.mjs';
 import { pinJakartaEvidence } from './cdn.mjs';
 import { homeParityIssues } from './home-parity.mjs';
+import { englishRestaurantIssues } from './restaurants-acceptance.mjs';
 
 const standardWidths = [320,390,768,1440];
 const [phase, root] = process.argv.slice(2);
@@ -16,6 +17,8 @@ const dentistryEnOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='
 const sharedLanguage=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='shared-language';
 const restaurantPilot=phase==='baseline' && process.env.HMT_BASELINE_SCOPE==='restaurants';
 const restaurantTarget=process.env.HMT_RESTAURANT_TARGET;
+const acceptRestaurant=restaurantPilot && restaurantTarget==='en';
+const restaurantReference=acceptRestaurant ? JSON.parse(await readFile(new URL('./restaurants-tr-reference.json',import.meta.url),'utf8')) : null;
 if (restaurantTarget!==undefined && (!restaurantPilot || !['tr','en'].includes(restaurantTarget)))
   throw Error('HMT_RESTAURANT_TARGET yalnız Restoranlar başlangıç kipinde tr veya en olabilir.');
 if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly && !sharedLanguage)
@@ -83,6 +86,18 @@ const capture = async (page, folder, initialHTML) => {
           cardIds:Array.from(doc.querySelectorAll('#hmtfood-list article.hmtfood__card[id]'),node=>node.id),
           filters:doc.querySelectorAll('.hmtfood__filter button[data-filter]').length,
           showcase:doc.querySelectorAll('#hmtip-topic-guide :is(.hmtfood__featured-card,.hmtcb-card)').length,
+          filterKeys:Array.from(doc.querySelectorAll('#hmtip-topic-guide .hmtfood__filter button[data-filter]'),node=>[node.closest('[data-group]')?.dataset.group,node.dataset.filter]),
+          sections:Array.from(doc.querySelectorAll('#hmtip-topic-guide > :is(section,aside)[class]'),node=>node.classList[0])
+            .filter(cls=>cls!=='hmtcb-zone'),
+          titles:Array.from(doc.querySelectorAll('head title'),node=>node.textContent.trim()),
+          cards:Array.from(doc.querySelectorAll('#hmtfood-list article.hmtfood__card[id]'),node=>({
+            id:node.id,tier:node.classList.contains('hmtfood__card--basic')?'basic':node.classList.contains('hmtfood__card--enhanced')?'enhanced':'unknown',
+            grant:[...(node.querySelector('.hmtfood__listing-label')?.classList??[])].find(cls=>cls.startsWith('hmtfood__listing-label--'))?.slice('hmtfood__listing-label--'.length)??'',
+            detailLinks:node.querySelectorAll('.hmtfood__action--detail').length,
+            websiteLinks:node.querySelectorAll('.hmtfood__web a').length,
+            paidRibbon:Boolean(node.querySelector('.hmtfood__ribbon--paid')),
+          })),
+
         } : null,
         hero:{image:hero?.querySelector('img')?.getAttribute('src') ?? null,
           heading:hero?.querySelector('h1,h2')?.textContent.trim() ?? null,
@@ -122,6 +137,36 @@ const capture = async (page, folder, initialHTML) => {
   if (!full.length) throw Error('Full-page PNG missing');
   return observations;
 };
+
+async function checkRestaurantFilters(page, directory) {
+  const rows=[];
+  try {
+    const deny=page.locator('.cmplz-cookiebanner .cmplz-deny').first();
+    if (await deny.isVisible()) await deny.click({timeout:3500});
+    const cards=await page.locator('#hmtfood-list article.hmtfood__card[id]').evaluateAll(nodes=>
+      nodes.map(n=>({id:n.id,district:n.dataset.district,food:n.dataset.food})));
+    const visible=()=>page.locator('#hmtfood-list article.hmtfood__card[id]').evaluateAll(nodes=>
+      nodes.filter(n=>!n.hidden).map(n=>n.id));
+    const filter=(group,value)=>page.locator('.hmtfood__filter').getByRole('button').and(
+      page.locator('[data-group="'+group+'"] button[data-filter="'+value+'"]'));
+    for (const group of ['district','food']) {
+      const key=cards.find(c=>/^[a-z0-9-]+$/.test(c[group]??'') && c[group]!=='all' &&
+        cards.some(other=>other[group]!==c[group]))?.[group];
+      if (!key) throw Error('No representative '+group+' filter');
+      await filter(group,key).click({timeout:5000});
+      const actual=await visible();
+      const expected=cards.filter(c=>c[group]===key).map(c=>c.id);
+      rows.push({group,key,actual,expected,passed:JSON.stringify(actual)===JSON.stringify(expected)&&
+        await filter(group,key).getAttribute('aria-pressed')==='true'});
+      await filter(group,'all').click({timeout:5000});
+      rows.push({group,key:'all',passed:JSON.stringify(await visible())===JSON.stringify(cards.map(c=>c.id))});
+    }
+  } catch (error) {
+    rows.push({passed:false,error:String(error.message).split('\n')[0]});
+  }
+  await writeFile(resolve(directory,'restaurant-filters.json'),JSON.stringify(rows,null,2));
+  return rows.length===4 && rows.every(row=>row.passed) ? [] : ['restaurant-filter-interaction'];
+}
 
 async function checkEnglishConsent(page) {
   const state={};
@@ -225,7 +270,7 @@ try {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
-      const afterCapture=homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url)
+      const afterCapture=acceptRestaurant ? checkRestaurantFilters : homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url)
         : sharedLanguage && target==='dentistry-en' && width===390 ? async (page,dir)=>{
           const consent=await checkEnglishConsent(page);
           await writeFile(resolve(dir,'interaction.json'),JSON.stringify({consent},null,2));
@@ -262,6 +307,7 @@ try {
         }
         if (JSON.stringify(e.initial.restaurant?.cardIds)!==JSON.stringify(e.rendered.restaurant?.cardIds))
           failures.push('restaurants-directory-first-html');
+        if (acceptRestaurant) failures.push(...englishRestaurantIssues(e,restaurantReference,restaurantTargets));
         results.push({target,width,status:failures.length?'needs-review':'captured',failures,htmlSha256:e.htmlSha256});
         console.log(target,width,results.at(-1).status);
         continue;

@@ -39,6 +39,12 @@ export async function measure(browser, width, url, directory, request = {}) {
   const diagnose = request.diagnose === true;
   assert.ok(!diagnose || (ticket && [targets['home-tr'],targets['dentistry-tr']].includes(url)), 'Unexpected diagnostic target');
   const observed = {};
+  const observeSource = Boolean(ticket && url===targets['dentistry-tr']);
+  const sourceHashes = headers => {
+    const diag=headers['x-hmt-dentistry-diag']??'';
+    const find=key=>diag.match(new RegExp('(?:^|;)'+key+'=([a-f0-9]{64})(?=;|$)'))?.[1]??null;
+    return {phpSourceSha256:find('sha'),reviewClassSha256:find('loaded')};
+  };
   const recordHeaders = (response, headers) => {
     const keys=['x-hmt-preview-trace','x-hmt-preview-state','cache-control','vary','age',
       'x-litespeed-cache','x-litespeed-cache-control','x-qc-cache','cf-cache-status','x-cache','server'];
@@ -110,7 +116,14 @@ export async function measure(browser, width, url, directory, request = {}) {
             transportURL = scoped.href;
           }
           const res = await fetchResource(route,headers,transportURL);
-          if (diagnose && type==='document') observed.upstream=recordHeaders(res,res.headers());
+          if ((diagnose || observeSource) && type==='document') {
+            const responseHeaders=res.headers();
+            observed.upstream=recordHeaders(res,responseHeaders);
+            if (observeSource) {
+              observed.source={...sourceHashes(responseHeaders),upstreamBodySha256:null};
+              try { observed.source.upstreamBodySha256=hash(await res.body()); } catch {}
+            }
+          }
           if (res.status() >= 300 && res.status() < 400) {
             assetErrors.push({url:u,status:res.status(),type,reason:'redirect blocked'});
             await res.dispose();
@@ -130,6 +143,10 @@ export async function measure(browser, width, url, directory, request = {}) {
       try { await task; } finally { pending.delete(task); }
     });
     const response = await page.goto(url, {waitUntil:'load', timeout:40000});
+    if (observeSource) {
+      observed.browser=response ? recordHeaders(response,response.headers()) : null;
+      await writeFile(resolve(directory,'preview-observation.json'),JSON.stringify(observed,null,2),{mode:0o600});
+    }
     if (diagnose) {
       assert.ok(response && response.url()===url, 'Unexpected diagnostic response');
       const bytes=await response.body();
