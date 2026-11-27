@@ -35,3 +35,5 @@ unset HMT_PREVIEW_TICKET
 ```
 
 `upstream`, Playwright yönlendirmesinin aldığı gerçek HTTP yanıtıdır. `browser`, Chromium'a iletilen yanıttır. `x-litespeed-cache: hit` ve eksik MU işareti cache katmanını düşündürür. `mu-ticket-header-missing` işareti, teşhis başlığının PHP'ye geçtiğini ama anahtar başlığının gelmediğini gösterir. `authorized-template` ile bir `*-hold` değeri, sorunun aday üretiminde olduğunu gösterir. İki belge de beklenen aday durumunu kanıtlayana kadar 16 ölçümü tekrarlamayın.
+
+Cache istisnası staging'de etkinleştirildiğinde, korumalı ana istek her seferinde kamuya açık belge URL'sinden ayrı bir cache anahtarı kullanır. Bu anahtarda önizleme sırrı bulunmaz. Sunucu, mevcut başlık ve süre doğrulamasından sonra WordPress'e özgün sayfa yolunu verir. `diagnose` çıktısında iki upstream yanıtında da cache HIT görülmemeli ve sırasıyla `home` / `dentistry` önizleme durumu görünmelidir. Bunun ardından `candidate` koşusuna geçilir.

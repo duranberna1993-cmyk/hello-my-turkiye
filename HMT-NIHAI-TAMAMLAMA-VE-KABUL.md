@@ -183,3 +183,13 @@ Kullanıcı arşivinde 16/16 `Protected candidate not rendered` var. Arşivde 16
 Yalnız staging MU eklentisine, giriş başlığını ve yetki sonrası şablon aşamasını ayıran teşhis işareti eklendi. Sürüm SHA-256 `6d5197481993ef75c2aeb13d51f6d214cd5bd99f6f30d57a237171d0e7ecc0ff`. CPanel'de PHP lint ve SHA doğrulandı, önceki dosya web kökü dışında özel `hmt-preview-diag.eyTvyIIX/original.php` kopyasına alındı. Erişim anahtarı, süre, yetki ve kalıcı onay koşulları korunuyor. Önbellek ayarları ve .htaccess değiştirilmedi. Canlı siteye dokunulmadı.
 
 [Mevcut MacBook aracının](reference/hmt-handoff-20261127/field/README.md) `diagnose` kipi bir TR ana sayfa ve bir TR Diş Sağlığı isteği yapar. Anahtarı yazmadan gerçek yukarı akış ve Chromium yanıt başlıklarını karşılaştırır. Bağlı tarayıcı alan adı erişimini otomatik inceleme reddetti ve bu oturumda geçerli anahtar yok. İki gerçek isteğin sonucu bekleniyor. Önceki başlangıç ve 16 aday koşusu tekrarlanmadı.
+
+### 27 Kasım 2026 — Korumalı önizleme için dar staging cache istisnası
+
+Kullanıcıdan gelen iki teşhis sonucu HTTP 200, `x-litespeed-cache: hit` ve `x-cache: HIT`. İstemci özel başlığı eklemişti. MU işareti ve aday HTML işaretleri yoktu. Yanıtlar önizleme PHP'sine ulaşmadan cache katmanından geldi.
+
+Staging'e, yalnız dört kesin Zonguldak yolu + GET + korumalı başlık + rastgele cache ayracı koşullarında çalışan LiteSpeed istisnası uygulandı. MacBook aracı her korumalı ana isteğe benzersiz, gizli olmayan cache ayracı ekler. MU, mevcut geçici anahtar ve uygulama kapılarını kontrol ettikten sonra ayracı WordPress'e geçirmeden temizler. Önizleme başlığı olmayan özel ayracı taşıyan istek aday göndermez. Normal URL'ler ile canlı site yapılandırması değişmedi. Genel purge yapılmadı.
+
+Staging PHP lint ve yeni MU hash doğrulaması başarılı. Staging'deki yeni MU SHA-256 `c31c514effb012b9f94b40216b7a111229a8afe7e3d1980c1f18d6662d5c5f7d`. Özgün MU ve staging .htaccess, web kökü dışındaki özel `hmt-preview-cache.hlKWrXSE` dizinine yedeklendi. [Cache kuralı](reference/hmt-handoff-20261127/preview/staging-cache-rule.conf).
+
+**İki gerçek doğrulama isteği bekliyor.** Bağlı tarayıcı önceki erişim reddi kapsamındaki ortak alan adına kullanılmadı. İki isteğin yeni başlıkları ve aday işaretleri sağlanmadan 16 ölçüm, kalıcı uygulama veya sonraki rehber genişlemesi başlatılmadı.

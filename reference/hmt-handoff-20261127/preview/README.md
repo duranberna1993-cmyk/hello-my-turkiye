@@ -25,3 +25,9 @@ unset HMT_PREVIEW_TICKET
 Önizleme anahtarı yönetim ekranından iptal edilebilir. Diş Sağlığı tam HTML imzası, kapak, Schema veya merkezî profil değişmişse aday yanıtı üretilmez. Tam HTML imzası yeniden doğrulanmadan önizleme kanıtı kabul edilmez. Kalıcı uygulama için önce aday kanıtını inceleyin, ardından mevcut SEO pilot onayı ve atomik aday onayı iş akışları uygulanır.
 
 İptal için staging WordPress ekranındaki **Önizleme anahtarını iptal et** düğmesini kullanın. Tam kaldırmada önce yalnız `wp-content/mu-plugins/hmt-protected-preview.php` dosyasını silin, sonra paket manifestindeki diğer yeni dosyaları kaldırın. Mevcut eklenti dosyaları, WordPress içeriği ve uygulama onayı değişmez.
+
+## Staging cache istisnası
+
+`staging-cache-rule.conf` yalnız staging WordPress kurulumunun kendi `.htaccess` dosyasında LiteSpeed eşlemesine eklenir. Kural HTTPS staging sunucu adındaki dört kesin belge, GET, işaretli query ve doğru biçimde önizleme başlığı ile sınırlıdır. Başlığa ilişkin yetki ve süre kontrolü PHP'de değişmeden uygulanır. MacBook aracı korumalı ana istek için rastgele cache anahtarı kullanır, sır URL'ye eklenmez. Normal ziyaretçi yolları bu kurala girmez. Önce iki istekli teşhis, sonra 16 ölçüm yapılır.
+
+Bu ekin geri alınması gerekirse staging `.htaccess` içindeki yalnız `BEGIN HMT PROTECTED PREVIEW CACHE` / `END HMT PROTECTED PREVIEW CACHE` bloğu kaldırılır. Önceki MU kaynağı staging kurulumunda özel ev dizinindeki yedekten geri getirilebilir. Üst dizin veya canlı site `.htaccess` dosyasını düzenlemeyin.

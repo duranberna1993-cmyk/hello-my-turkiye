@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { fontPolicy } from './cdn.mjs';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -27,7 +27,7 @@ export function permits(raw, method, navigation, resource) {
 
 export async function measure(browser, width, url, directory, request = {}) {
   assert.ok(documents.has(url),'Unauthorized document');
-  const fetchResource = request.fetch ?? ((route, headers) => route.fetch({headers,maxRedirects:0,maxRetries:0,timeout:15000}));
+  const fetchResource = request.fetch ?? ((route, headers, url) => route.fetch({headers,url,maxRedirects:0,maxRetries:0,timeout:15000}));
   const ticket = request.previewTicket;
   const diagnose = request.diagnose === true;
   assert.ok(!diagnose || (ticket && [targets['home-tr'],targets['dentistry-tr']].includes(url)), 'Unexpected diagnostic target');
@@ -96,7 +96,13 @@ export async function measure(browser, width, url, directory, request = {}) {
             ? {...req.headers(),'x-hmt-preview':ticket,'cache-control':'no-cache, no-store',...(diagnose?{'x-hmt-preview-probe':'1'}:{})}
             : undefined;
           if (diagnose && type==='document') observed.previewHeaderAdded=Boolean(headers?.['x-hmt-preview']);
-          const res = await fetchResource(route,headers);
+          let transportURL;
+          if (headers?.['x-hmt-preview']) {
+            const scoped = new URL(url);
+            scoped.searchParams.set('hmt_preview_request', randomBytes(16).toString('hex'));
+            transportURL = scoped.href;
+          }
+          const res = await fetchResource(route,headers,transportURL);
           if (diagnose && type==='document') observed.upstream=recordHeaders(res,res.headers());
           if (res.status() >= 300 && res.status() < 400) {
             assetErrors.push({url:u,status:res.status(),type,reason:'redirect blocked'});
@@ -132,6 +138,8 @@ export async function measure(browser, width, url, directory, request = {}) {
     const previewState = response.headers()['x-hmt-preview-state'] ?? null;
     const cacheControl = response.headers()['cache-control'] ?? '';
     if (ticket) {
+      assert.ok(!['x-litespeed-cache','x-cache','x-qc-cache','cf-cache-status'].some(
+        key=>/\bhit\b/i.test(response.headers()[key]??'')), 'Protected response served from cache');
       assert.equal(previewState, url.includes('?hmt_konu=') ? 'dentistry' : 'home', 'Protected candidate not rendered');
       assert.match(cacheControl, /\bno-store\b/i, 'Protected response not marked private for caching');
       assert.match(cacheControl, /\bprivate\b/i, 'Protected response missing private cache directive');

@@ -26,16 +26,15 @@ final class HMT_Protected_Preview {
         add_action('admin_menu', [self::class, 'menu']);
         add_action('admin_post_hmt_candidate_preview', [self::class, 'issue']);
         $uri = $_SERVER['REQUEST_URI'] ?? '';
-        $home = isset(self::ROOTS[$uri]);
         $path = explode('?', $uri, 2)[0];
         $id = self::ROOTS[$path] ?? 0;
+        $query = substr($uri, strlen($path));
+        $privateRequest = preg_match('/\A\?(hmt_konu=dentistry&)?hmt_preview_request=[a-f0-9]{32}\z/D', $query);
         if (!array_key_exists('HTTP_X_HMT_PREVIEW', $_SERVER)) {
-            if ($id && ($home || $uri === $path.'?hmt_konu=dentistry')
-                && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
-                && ($_SERVER['HTTP_X_HMT_PREVIEW_PROBE'] ?? '') === '1') {
-                if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+            if ($id && $privateRequest) {
                 self::privateHeaders();
                 header('X-HMT-Preview-Trace: mu-ticket-header-missing', true);
+                self::reject();
             }
             return;
         }
@@ -43,7 +42,8 @@ final class HMT_Protected_Preview {
         self::privateHeaders();
         header('X-HMT-Preview-Trace: mu-ticket-header-seen', true);
         $ticket = $_SERVER['HTTP_X_HMT_PREVIEW'];
-        if (!$id || (!$home && $uri !== $path.'?hmt_konu=dentistry')) self::reject();
+        if (!$id || $privateRequest !== 1) self::reject();
+        $home = strpos($query, '?hmt_konu=dentistry&') !== 0;
         $stored = get_transient(self::TICKET);
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || !is_string($ticket) || !preg_match('/\A[0-9a-f]{64}\z/D', $ticket)
             || !is_array($stored) || !is_int($stored['expires'] ?? null) || $stored['expires'] <= time()
@@ -53,6 +53,11 @@ final class HMT_Protected_Preview {
         if ((defined('HMT_SEO_STAGING_APPLY') && HMT_SEO_STAGING_APPLY === true)
             || (defined('HMT_SEO_DENTISTRY_ATOMIC_APPLY') && HMT_SEO_DENTISTRY_ATOMIC_APPLY === true)) self::reject();
         if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+        // Remove the cache-only discriminator only after validating the preview ticket.
+        $_SERVER['QUERY_STRING'] = $home ? '' : 'hmt_konu=dentistry';
+        $uri = $path.($home ? '' : '?hmt_konu=dentistry');
+        $_SERVER['REQUEST_URI'] = $uri;
+        unset($_GET['hmt_preview_request'], $_REQUEST['hmt_preview_request']);
         header('X-HMT-Preview-Trace: ticket-valid', true);
         if ($home) {
             add_filter('option_active_plugins', [self::class, 'plugins']);
