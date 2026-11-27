@@ -1,0 +1,190 @@
+<?php
+/** Temporary staging review adapter. Never creates an application approval. */
+if (!defined('ABSPATH')) exit;
+
+final class HMT_Protected_Preview {
+    const ORIGIN = 'https://hellomyturkiye.com/hmt-test';
+    const PAGE = 'hmt-protected-preview';
+    const TICKET = 'hmt_candidate_preview_ticket_v1';
+    const TTL = 900;
+    const ROOTS = [
+        '/hmt-test/sehirler/zonguldak/' => 6984,
+        '/hmt-test/en/cities/zonguldak/' => 6985,
+    ];
+    const PLUGINS = [
+        'hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php' => 'hmt-zonguldak-home-refine/hmt-candidate.php',
+        'hmt-central-banner/hmt-central-banner.php' => 'hmt-central-banner/hmt-candidate.php',
+    ];
+    const STYLES = [
+        'hmt-motion-city' => 'hmt-central-core/modules/integrated-pilot/assets/motion-city.css',
+        'hmt-integrated-pilot' => 'hmt-central-core/modules/integrated-pilot/assets/province.css',
+        'hmt-dentistry-zonguldak' => 'hmt-dentistry-zonguldak/assets/dentistry.css',
+    ];
+
+    public static function boot(): void {
+        if (!self::staging()) return;
+        add_action('admin_menu', [self::class, 'menu']);
+        add_action('admin_post_hmt_candidate_preview', [self::class, 'issue']);
+        if (!array_key_exists('HTTP_X_HMT_PREVIEW', $_SERVER)) return;
+
+        $ticket = $_SERVER['HTTP_X_HMT_PREVIEW'];
+        $uri = $_SERVER['REQUEST_URI'] ?? '';
+        $home = isset(self::ROOTS[$uri]);
+        $path = explode('?', $uri, 2)[0];
+        $id = self::ROOTS[$path] ?? 0;
+        if (!$id || (!$home && $uri !== $path.'?hmt_konu=dentistry')) self::reject();
+        $stored = get_transient(self::TICKET);
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || !is_string($ticket) || !preg_match('/\A[0-9a-f]{64}\z/D', $ticket)
+            || !is_array($stored) || !is_int($stored['expires'] ?? null) || $stored['expires'] <= time()
+            || !is_int($stored['user'] ?? null) || !is_string($stored['digest'] ?? null)
+            || !hash_equals($stored['digest'], hash('sha256', $ticket))) self::reject();
+
+        if ((defined('HMT_SEO_STAGING_APPLY') && HMT_SEO_STAGING_APPLY === true)
+            || (defined('HMT_SEO_DENTISTRY_ATOMIC_APPLY') && HMT_SEO_DENTISTRY_ATOMIC_APPLY === true)) self::reject();
+        if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+        if ($home) {
+            add_filter('option_active_plugins', [self::class, 'plugins']);
+        }
+        add_action('template_redirect', static function () use ($id, $uri, $home, $stored) {
+            if (!is_singular('page') || (int) get_queried_object_id() !== $id || is_user_logged_in()
+                || !user_can($stored['user'], 'manage_options')) self::reject();
+            self::privateHeaders();
+            if ($home) {
+                if (!function_exists('hmth_language') || !class_exists('HMT_Central_Banner_Pilot')) self::reject();
+                self::captureHome();
+            } else {
+                self::captureDentistry($id, $uri);
+            }
+        }, -11000);
+    }
+
+    private static function staging(): bool {
+        return is_ssl() && ($_SERVER['HTTP_HOST'] ?? '') === 'hellomyturkiye.com'
+            && rtrim((string) get_option('home'), '/') === self::ORIGIN
+            && rtrim((string) get_option('siteurl'), '/') === self::ORIGIN;
+    }
+
+    public static function plugins(array $active): array {
+        foreach (self::PLUGINS as $before => $candidate) {
+            $index = array_search($before, $active, true);
+            if ($index === false || !is_file(WP_PLUGIN_DIR.'/'.$candidate)) self::reject();
+            $active[$index] = $candidate;
+        }
+        return $active;
+    }
+
+    private static function privateHeaders(): void {
+        nocache_headers();
+        header('Cache-Control: private, no-store, max-age=0', true);
+        header('Vary: X-HMT-Preview', false);
+        header('X-Robots-Tag: noindex, nofollow', true);
+        header('Referrer-Policy: no-referrer', true);
+    }
+
+    private static function reject(): void {
+        self::privateHeaders();
+        status_header(403);
+        exit('Staging candidate preview unavailable.');
+    }
+
+    private static function captureHome(): void {
+        ob_start(static function ($body, $phase) {
+            if (($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL) && http_response_code() === 200
+                && strpos($body, 'id="hmth-home-faq"') !== false && strpos($body, 'hmth-home-preview.css') !== false
+                && strpos($body, 'class="hmt-hero-login"') !== false) {
+                header('X-HMT-Preview-State: home', true);
+            }
+            return $body;
+        });
+    }
+
+    private static function captureDentistry(int $id, string $uri): void {
+        $seo = __DIR__.'/hmt-preview-private';
+        $file = $seo.'/dentistry.php';
+        if (!class_exists('HMT_SEO_Profile_Resolver') || class_exists('HMT_Topic_SEO_Owner') || !is_readable($file)
+            || !is_readable($seo.'/class-atomic-preview.php')) self::reject();
+        $spec = require $file;
+        if (!is_array($spec) || !is_array($spec['observations'] ?? null)) self::reject();
+        $resolved = HMT_SEO_Profile_Resolver::resolve(self::ORIGIN, $id, $uri, $spec['observations']);
+        if (($resolved['status'] ?? '') !== 'candidate_only') {
+            header('X-HMT-Preview-State: resolver-hold', true);
+            return;
+        }
+        $lang = $resolved['lang'];
+        $profile = $resolved['profiles'][$lang] + ['lang'=>$lang];
+        $evidence = $spec['evidence'][$lang] ?? [];
+        require_once $seo.'/class-atomic-preview.php';
+
+        ob_start(static function ($body, $phase) use ($profile, $evidence, $lang) {
+            if (!(($phase & PHP_OUTPUT_HANDLER_START) && ($phase & PHP_OUTPUT_HANDLER_FINAL)) || http_response_code() !== 200) return $body;
+            $result = HMT_SEO_Dentistry_Atomic_Preview::review($body, $profile, $evidence);
+            if (($result['status'] ?? '') !== 'offline_preview_only') {
+                header('X-HMT-Preview-State: dentistry-hold', true);
+                return $body;
+            }
+            $out = self::dentistryStyles($result['html'], $lang);
+            if ($out === null) {
+                header('X-HMT-Preview-State: dentistry-styles-hold', true);
+                return $body;
+            }
+            header('X-HMT-Preview-State: dentistry', true);
+            return $out;
+        });
+    }
+
+    private static function dentistryStyles(string $html, string $lang): ?string {
+        $headEnd = stripos($html, '</head>');
+        if ($headEnd === false) return null;
+        $head = substr($html, 0, $headEnd);
+        foreach (self::STYLES as $handle => $path) {
+            // The current English Core renderer does not enqueue the TR-specific sheet.
+            if ($lang === 'en' && $handle === 'hmt-dentistry-zonguldak') continue;
+            $variant = substr($path, 0, -4).'-hmt-preview.css';
+            if (!is_file(WP_PLUGIN_DIR.'/'.$variant)) return null;
+            $pattern = '~(<link\b[^>]*\bid=(["\x27])'.preg_quote($handle.'-css', '~').'\2[^>]*>)~i';
+            $changed = false;
+            $head = preg_replace_callback($pattern, static function ($m) use ($path, $variant, &$changed) {
+                $original = '/wp-content/plugins/'.$path;
+                if (substr_count($m[1], $original) !== 1) return $m[1];
+                $changed = true;
+                return str_replace($original, '/wp-content/plugins/'.$variant, $m[1]);
+            }, $head, 1);
+            if (!$changed || $head === null) return null;
+        }
+        return $head.substr($html, $headEnd);
+    }
+
+    public static function menu(): void {
+        add_management_page('HMT Aday Önizlemesi', 'HMT Aday Önizlemesi', 'manage_options', self::PAGE, static function () {
+            if (!current_user_can('manage_options')) wp_die('Yetki gerekli.');
+            echo '<div class="wrap"><h1>HMT Aday Önizlemesi</h1><p>Yalnız dört Zonguldak hedefi, 15 dakika. Kalıcı SEO onayı oluşturulmaz.</p>';
+            echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="hmt_candidate_preview">';
+            wp_nonce_field('hmt_candidate_preview');
+            echo '<button class="button button-primary" name="operation" value="issue">Önizleme anahtarı oluştur</button> ';
+            echo '<button class="button" name="operation" value="revoke">Önizleme anahtarını iptal et</button></form></div>';
+        });
+    }
+
+    public static function issue(): void {
+        if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') self::reject();
+        check_admin_referer('hmt_candidate_preview');
+        self::privateHeaders();
+        $operation = $_POST['operation'] ?? '';
+        if ($operation === 'revoke') {
+            delete_transient(self::TICKET);
+            wp_die('Önizleme anahtarı kaldırıldı.', '', ['response'=>200]);
+        }
+        if ($operation !== 'issue') self::reject();
+        foreach (self::PLUGINS as $file) {
+            if (!is_readable(WP_PLUGIN_DIR.'/'.$file)) wp_die('Önizleme dosyaları eksik.');
+        }
+        if ((defined('HMT_SEO_STAGING_APPLY') && HMT_SEO_STAGING_APPLY === true)
+            || (defined('HMT_SEO_DENTISTRY_ATOMIC_APPLY') && HMT_SEO_DENTISTRY_ATOMIC_APPLY === true))
+            wp_die('Bu inceleme için uygulama bayrakları kapalı olmalıdır.');
+        $ticket = bin2hex(random_bytes(32));
+        if (!set_transient(self::TICKET, ['digest'=>hash('sha256',$ticket), 'user'=>get_current_user_id(),
+            'expires'=>time()+self::TTL], self::TTL)) wp_die('Önizleme anahtarı kaydedilemedi.');
+        wp_die('<p>Bu anahtarı yalnız yerel Terminal oturumunda kullanın.</p><code>'.esc_html($ticket).'</code>', 'Geçici önizleme', ['response'=>200]);
+    }
+}
+HMT_Protected_Preview::boot();

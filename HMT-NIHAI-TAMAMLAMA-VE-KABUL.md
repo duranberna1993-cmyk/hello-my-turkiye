@@ -169,3 +169,9 @@ Başlangıç ZIP SHA-256 `09348b24b9b806497654c9babef5edb4ce5632d4765d1eaa84b40d
 Aday ölçüm aracında TR/EN ana sayfa kapak ve beş içerik fotoğrafı, dört yerelleştirilmiş SSS, orta/alt vitrinlerde aynı altı işletme ve sıra, ilk HTML–DOM kapak farkı zorunlu kontrol oldu. Diş Sağlığı sosyal etiket tekilliği ve gerçek kapak ilişkisi kontrol edilir. Belge dili ve Tienne 400/700 yükü ölçülür. Üç yeni odaklı karşılaştırma testi ve JS sözdizimi kontrolü başarılı. Önceki başlangıç ölçümleri ve çevrimdışı dönüşüm testleri tekrarlanmadı.
 
 **Aday saha kabulü 0/16.** Mevcut sunucu ve yönetici kapıları korundu. Aday yüklemesi, onay kaydı veya staging uygulaması yapılmadı. Canlı site değişmedi. Sıradaki bağımlılık, yalnız izinli staging yolları için mevcut onay akışına bağlı korumalı aday önizlemesinin açılması. Sonrasında mevcut ölçüm aracının `candidate` koşusu, görsel kabul ve onay işlemleri yapılabilir. Restoranlar ve diğer rehberler ilk pilot kabulünden sonra gelir.
+
+### Korumalı aday önizlemesi
+
+Kalıcı onay ve aday görüntüleme ayrıldı. Hazırlanan geçici staging katmanı WordPress yönetici yetkisi ve nonce ile 15 dakikalık anahtar üretir. Mevcut MacBook aracı anahtarı yalnız dört kesin staging belgesinin ana isteğine ekler. Önizleme, kalıcı uygulama bayrakları kapalıyken çalışır, SEO onay kaydı oluşturmaz ve mevcut dosyaların üzerine yazmaz. Bu eşiğe yönelik dokuz PHP 8.3 sentetik kontrol, dokuz dosyanın PHP sözdizimi, kabuk ve JavaScript sözdizimi, paket bütünlüğü başarılı. Önceki kabul testleri tekrar çalıştırılmadı. [Staging kurulum ve kaldırma adımları](reference/hmt-handoff-20261127/preview/README.md).
+
+Gerçek kurulum ve 16 aday ölçümü yetkili staging hosting dosya erişimini bekliyor. Canlı siteye ve staging'deki mevcut eklenti, içerik ve onay kayıtlarına değişiklik yapılmadı. Paket SHA-256 `13a595ce6766e44fa7e268101cba977fcfa4bfc3c7d6517943ffc1b36575bfd9`.

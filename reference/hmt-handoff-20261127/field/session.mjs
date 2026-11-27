@@ -27,7 +27,9 @@ export function permits(raw, method, navigation, resource) {
 
 export async function measure(browser, width, url, directory, request = {}) {
   assert.ok(documents.has(url),'Unauthorized document');
-  const fetchResource = request.fetch ?? (route => route.fetch({maxRedirects:0,maxRetries:0,timeout:15000}));
+  const fetchResource = request.fetch ?? ((route, headers) => route.fetch({headers,maxRedirects:0,maxRetries:0,timeout:15000}));
+  const ticket = request.previewTicket;
+  const sanitize = value => ticket ? String(value).split(ticket).join('[preview key removed]') : String(value);
   const fulfillResource = request.fulfill ?? ((route,response) => route.fulfill({response}));
   const context = await browser.newContext({viewport:{width,height:900}, serviceWorkers:'block', acceptDownloads:false, reducedMotion:'reduce', deviceScaleFactor:1, colorScheme:'light'});
   const blocked = [], assetErrors = [], cdnResponses = [], pending = new Set();
@@ -77,7 +79,10 @@ export async function measure(browser, width, url, directory, request = {}) {
           return;
         }
         try {
-          const res = await fetchResource(route);
+          const headers = ticket && type==='document' && u===url
+            ? {...req.headers(),'x-hmt-preview':ticket,'cache-control':'no-cache, no-store'}
+            : undefined;
+          const res = await fetchResource(route,headers);
           if (res.status() >= 300 && res.status() < 400) {
             assetErrors.push({url:u,status:res.status(),type,reason:'redirect blocked'});
             await res.dispose();
@@ -89,7 +94,7 @@ export async function measure(browser, width, url, directory, request = {}) {
             await fulfillResource(route,res);
           } finally { await res.dispose(); }
         } catch (error) {
-          assetErrors.push({url:u,type,reason:String(error).split('\n')[0]});
+          assetErrors.push({url:u,type,reason:sanitize(error).split('\n')[0]});
           await route.abort('failed').catch(() => {});
         }
       })();
@@ -100,13 +105,21 @@ export async function measure(browser, width, url, directory, request = {}) {
     assert.equal(response?.status(), 200);
     assert.equal(page.url(), url);
     assert.equal(new URL(response.url()).href, url);
+    const previewState = response.headers()['x-hmt-preview-state'] ?? null;
+    const cacheControl = response.headers()['cache-control'] ?? '';
+    if (ticket) {
+      assert.equal(previewState, url.includes('?hmt_konu=') ? 'dentistry' : 'home', 'Protected candidate not rendered');
+      assert.match(cacheControl, /\bno-store\b/i, 'Protected response not marked private for caching');
+      assert.match(cacheControl, /\bprivate\b/i, 'Protected response missing private cache directive');
+      assert.match(response.headers()['vary'] ?? '', /(?:^|,)\s*x-hmt-preview\s*(?:,|$)/i, 'Protected response missing preview variance');
+    }
     const html = await response.body();
     await writeFile(resolve(directory,'initial.html'), html);
     const visuals=await request.capture(page,directory,html.toString('utf8'));
     await writeFile(resolve(directory,'rendered.html'), await page.content());
     const critical = new Set(['stylesheet','font','document']);
     const issues=[...blocked,...assetErrors].filter(x=>critical.has(x.type));
-    const evidence={url,width,status:response.status(),htmlSha256:hash(html),...visuals,criticalIssues:issues};
+    const evidence={url,width,status:response.status(),previewState,htmlSha256:hash(html),...visuals,criticalIssues:issues};
     await writeFile(resolve(directory,'evidence.json'),JSON.stringify(evidence,null,2));
     return evidence;
   } finally {

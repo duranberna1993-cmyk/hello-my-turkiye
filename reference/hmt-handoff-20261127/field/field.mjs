@@ -10,6 +10,11 @@ const [phase, root] = process.argv.slice(2);
 if (!['baseline','candidate','rollback'].includes(phase) || !root || process.argv.length !== 4)
   throw Error('node field.mjs baseline|candidate|rollback KANIT_DIZINI');
 
+const previewTicket=phase==='candidate' ? process.env.HMT_PREVIEW_TICKET : undefined;
+if (phase==='candidate' && !/^[0-9a-f]{64}$/.test(previewTicket ?? ''))
+  throw Error('Aday koşusu için yönetim ekranından alınan geçici HMT_PREVIEW_TICKET gerekli.');
+delete process.env.HMT_PREVIEW_TICKET;
+
 const capture = async (page, folder, initialHTML) => {
   const observations = await page.evaluate(async source => {
     const settled = await Promise.race([
@@ -104,7 +109,7 @@ try {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
-      const e=await measure(browser,width,url,folder,{jakartaPins,capture});
+      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket});
       const failures=[];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
@@ -142,7 +147,7 @@ try {
       }
       results.push({target,width,status:failures.length?'needs-review':'captured',failures:[...new Set(failures)],htmlSha256:e.htmlSha256});
     } catch(error) {
-      results.push({target,width,status:'failed',error:String(error.message).split('\n')[0]});
+      results.push({target,width,status:'failed',error:(previewTicket ? String(error.message).split(previewTicket).join('[preview key removed]') : String(error.message)).split('\n')[0]});
     }
     console.log(target,width,results.at(-1).status);
   }
