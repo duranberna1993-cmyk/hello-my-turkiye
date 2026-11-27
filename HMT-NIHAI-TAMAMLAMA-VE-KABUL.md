@@ -349,3 +349,20 @@ Sıralı DOM kart kimliği imzaları TR/EN eşleşti. İşitme Cihazları `aac71
 Geri alma her hedef için mevcut ve yedek hash'leri doğrulanıp kendi dosyası atomik olarak yerine konularak yapılır. Güncel kurulu sürüm düzeltme sonrası sürümdür. Önceki OpenCode yedeği korundu. Web kökünde geçici teşhis endpoint'i veya yeni geçici dosya kalmadı. Yeniden üretilebilir seçili [düzeltme ve test kaynakları](reference/hmt-handoff-20261127/runtime-20261128/) kaydedildi. Geliştirme dalında Actions iş akışı veya cPanel otomatik yayın manifesti bulunmadı. Staging WordPress kökü Git checkout değil.
 
 **Açık kabul.** Bu oturumda yetkili cPanel CLI çalıştı. Ayrı staging HTTP/Chromium oturumu kurulamadı. Yeni HTTP 200/MISS, web SAPI/OPcache, mobil/masaüstü görsel, filtre tıklaması, tasarım ve FOUC kabulü ölçülmedi. Sonraki doğrulama yalnız İşitme Cihazları TR/EN ve Restoranlar EN. Çalışan TR ve EN Diş Sağlığı sistemleri, korunan modüller, 0.4.22, Bartın ve canlı siteye dokunulmadı. Genel önbellek işlemi, servis yeniden başlatma veya veritabanı yazması yapılmadı.
+
+#### 28 Kasım 2026 — Kurulu kaynak arşivi ve ek regresyon
+
+Kurulu Directorist köprüsü, İşitme Cihazları EN yerleşim JSON'u ve ortak sağlık renderer'ı salt okunur cPanel görüntüleme yoluyla bayt tamlığı korunarak alındı. Üç dosya staging SHA-256 değerleriyle eşleşti. GitHub'da üç tam dosya ve [SHA-256 manifesti](reference/hmt-handoff-20261127/runtime-20261128/installed/SHA256SUMS) var. Bunlar kurulu sürümün kaydıdır. Yeni bir aday, yeni paket veya sunucu konfigürasyonu uygulanmadı.
+
+Köprünün doğrulanmış önceki sürümü ve güncel sürümü ayrı salt okunur PHP süreçlerinde tam WordPress rota/Polylang/içerik zinciriyle karşılaştırıldı. Kayıt sırası ve normalize edilmiş rehber metni **4/4 aynı**. Önceki kabulde geçen İşitme Cihazları ve Restoranlar CLI koşuları tekrarlanmadı.
+
+| Kapsam | Kart sayısı | Eşleşen normalleştirilmiş rehber ve kart dizisi SHA-256 |
+| --- | ---: | --- |
+| Medikal TR | 6 | `b45e817dd130de3dff327cc45c417821d528f9cd5eea2f43331838fb16f55154` |
+| Optikler TR | 3 | `f91df4de7f002b197f98fef9a96fad564e7e02e479031e1ce9c82191f61cdbee` |
+| Diş Sağlığı TR | 3 | `a1ae378162036366c96ce99caaa611e721a223ce832a9e9d5c8eca78db753d31` |
+| Diş Sağlığı EN kamuya açık rota | 0 | `ec758ed885abf6735c91d379a49bc46636867071aaa229ace9c815857d18a9f1` |
+
+Diş Sağlığı EN korumalı sınıfı `dd8491d28d4b744fc34625235e649255116ed4288c349c09ce2690ed4a2d62e9` değerinde. Kamuya açık EN'deki mevcut 0 kart davranışı bu köprü pilotuyla değişmedi. Bu değer korumalı önizleme sonucu değildir. TR Diş Sağlığı korumalı önizleme açık kaydı devam ediyor.
+
+**Gerçek HTTP ve Chromium kabulü açık.** Bağlı tarayıcıda staging sayfa erişimine ilişkin önceki güvenlik reddi sürüyor ve çalışma ortamının dış ağ listesi staging alan adını içermiyor. cPanel dosya/CLI erişimi web oturumu yerine kullanılmadı. Bu turda İşitme Cihazları TR/EN 320, 390, 768, 1440 px ile Restoranlar EN 390 px için yeni Chromium ölçümü **0/9**. HTTPS yanıtı, tarayıcı DOM'u, filtre tıklamaları, ilk boyama, Tienne, motif ve banner görsel kabulü açık. Sıradaki iş izinli staging tarayıcı oturumuyla bu dokuz ölçümü tamamlamaktır. Korunan sistemler, WordPress seçenekleri, staging ve canlı dosyalar bu turda değiştirilmedi.
