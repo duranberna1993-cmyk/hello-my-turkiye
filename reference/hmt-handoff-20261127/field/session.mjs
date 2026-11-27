@@ -125,8 +125,25 @@ export async function measure(browser, width, url, directory, request = {}) {
     const response = await page.goto(url, {waitUntil:'load', timeout:40000});
     if (diagnose) {
       assert.ok(response && response.url()===url, 'Unexpected diagnostic response');
-      const body=await response.text();
-      const evidence={url,...observed,browser:recordHeaders(response,response.headers()),
+      const bytes=await response.body();
+      const body=bytes.toString('utf8');
+      const browserResponse=recordHeaders(response,response.headers());
+      const upstream=observed.upstream;
+      const sourceHold=url===targets['dentistry-tr'] && response.status()===200 && upstream?.status===200 &&
+        upstream.headers['x-hmt-preview-trace']==='authorized-template' &&
+        upstream.headers['x-hmt-preview-state']==='dentistry-source-hash-hold' &&
+        /\bprivate\b/i.test(upstream.headers['cache-control']??'') &&
+        /\bno-store\b/i.test(upstream.headers['cache-control']??'') &&
+        !['x-litespeed-cache','x-cache','x-qc-cache','cf-cache-status'].some(
+          key=>/\bhit\b/i.test(upstream.headers[key]??''));
+      let source=null;
+      if (sourceHold) {
+        assert.ok(!bytes.includes(ticket), 'Source unexpectedly contains preview key');
+        const file='source-hold.html';
+        await writeFile(resolve(directory,file),bytes,{flag:'wx',mode:0o600});
+        source={file,sha256:hash(bytes),bytes:bytes.length};
+      }
+      const evidence={url,...observed,browser:browserResponse,source,
         candidateMarkers:{homeCSS:body.includes('hmth-home-preview.css'),
           dentistryHeading:body.includes('class="hmt-seo-topic-heading"'),dentistryCSS:body.includes('motion-city-hmt-preview.css')}};
       await writeFile(resolve(directory,'diagnostic.json'),JSON.stringify(evidence,null,2));

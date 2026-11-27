@@ -11,6 +11,9 @@ if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || 
   throw Error('node field.mjs baseline|candidate|rollback|diagnose KANIT_DIZINI');
 
 const diagnose=phase==='diagnose';
+const diagnosticTarget=diagnose ? process.env.HMT_DIAG_TARGET : undefined;
+if (diagnosticTarget && !['home-tr','dentistry-tr'].includes(diagnosticTarget))
+  throw Error('HMT_DIAG_TARGET yalnız home-tr veya dentistry-tr olabilir.');
 const previewTicket=phase==='candidate' || diagnose ? process.env.HMT_PREVIEW_TICKET : undefined;
 if ((phase==='candidate' || diagnose) && !/^[0-9a-f]{64}$/.test(previewTicket ?? ''))
   throw Error('Aday koşusu için yönetim ekranından alınan geçici HMT_PREVIEW_TICKET gerekli.');
@@ -106,7 +109,7 @@ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PAT
 const results=[];
 const homeCandidate=new Map();
 try {
-  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>!diagnose || ['home-tr','dentistry-tr'].includes(key))) for (const width of diagnose?[390]:widths) {
+  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))) for (const width of diagnose?[390]:widths) {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
