@@ -1,0 +1,27 @@
+{
+  "phase": "candidate",
+  "browser": "159.0.8154.6",
+  "widths": [
+    390
+  ],
+  "results": [
+    {
+      "target": "home-tr",
+      "width": 390,
+      "status": "captured",
+      "failures": [],
+      "htmlSha256": "eb05e750bf1f6fcb9004b6df4be1c9f1ff3017e498aadf92e4f20e2eef0e8f2d"
+    },
+    {
+      "target": "home-en",
+      "width": 390,
+      "status": "needs-review",
+      "failures": [
+        "sector-labels",
+        "consent-controls"
+      ],
+      "htmlSha256": "05e453cd41b751a8795dfeb98712f966ac7953d8990b03b05df44730fec28b40"
+    }
+  ],
+  "acceptance": "manual-visual-and-schema-review-required"
+}

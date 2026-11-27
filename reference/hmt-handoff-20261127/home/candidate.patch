@@ -70,7 +70,7 @@
 +}
  add_action('wp_enqueue_scripts', function(){
 -    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/home.css', array(), '1.0.2');
-+    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/home.css', array(), '1.0.5');
++    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/home.css', array(), '1.0.5-acceptance');
  }, 999);
 -add_filter('rank_math/frontend/title', function($v){ return hmth_target() ? hmth_config()['title'] : $v; }, 999);
 -add_filter('rank_math/frontend/description', function($v){ return hmth_target() ? hmth_config()['desc'] : $v; }, 999);
@@ -404,7 +404,7 @@
  body.hmth-home-live .hmtip--motion .hmtmotion__covertext p{font:500 clamp(14px,1.22vw,17px)/1.73 'Tienne',Georgia,serif!important;color:#fff9f6!important;margin:0 0 16px!important;max-width:720px}
  body.hmth-home-live .hmtip--motion .hmtmotion__covertext .hmtmotion__button{background:#a3263a!important;border:1px solid #dca4b0!important;color:#fff!important;border-radius:9px!important;font-family:'Tienne',Georgia,serif!important;font-weight:800!important}
  /* Editorial section: the already-established province section positioning and full Tienne family. */
-@@ -104,3 +104,34 @@
+@@ -104,3 +104,47 @@
  @media(max-width:1000px){body.hmth-home-live .hmtip--motion .hmth-story{grid-template-columns:minmax(200px,33%) minmax(0,1fr)!important}body.hmth-home-live .hmtip--motion .hmth-story-copy{padding:17px 18px!important}}
  @media(max-width:720px){body.hmth-home-live .hmtip--motion .hmth-story{grid-template-columns:minmax(0,1fr)!important}body.hmth-home-live .hmtip--motion .hmth-story-photo{height:225px;min-height:225px!important}body.hmth-home-live .hmtip--motion .hmth-home-profile{width:calc(100% - 18px)!important;margin:14px auto 0!important}body.hmth-home-live .hmtip--motion .hmth-profile-intro{padding:17px 16px!important}body.hmth-home-live .hmtip--motion .hmth-story-copy{padding:17px 17px 19px!important}body.hmth-home-live .hmtip--motion .hmtmotion__covertext{padding:20px 19px!important}body.hmth-home-live .hmtip--motion .hmth-cta-actions{justify-content:flex-start!important}}
  @media(prefers-reduced-motion:reduce){body.hmth-home-live .hmtip--motion .hmth-story,body.hmth-home-live .hmtip--motion .hmth-story-photo img{transition:none!important}body.hmth-home-live .hmtip--motion .hmth-story:hover,body.hmth-home-live .hmtip--motion .hmth-story:hover img{transform:none!important}}
@@ -439,6 +439,19 @@
 +body.hmth-home-live .hmtmotion__footer a:not(:hover):not(:focus-visible){text-decoration:none}
 +body.hmth-home-live .hmtmotion__footer a:focus-visible{outline:2px solid #fff8f4;outline-offset:3px}
 +body.hmth-home-live .hmtmotion__footer .hmtmotion__button--outline{background:#a3263a;color:#fff8f4;border-color:#a3263a}
++
++/* Keep Complianz’s own reopening control reachable on the English city home. */
++@media (max-width: 768px) {
++  html[lang^="en"] body.hmth-home-live:has(.cmplz-cookiebanner.cmplz-dismissed)
++  #cmplz-manage-consent button.cmplz-manage-consent:not(.cmplz-hidden):not(.cmplz-dismissed) {
++    display: inline-flex;
++    align-items: center;
++    min-height: 44px;
++    bottom: 0;
++    transform: none;
++    animation: none;
++  }
++}
 --- a/hmt-central-banner/hmt-central-banner.php
 +++ b/hmt-central-banner/hmt-central-banner.php
 @@ -2,7 +2,7 @@
@@ -512,7 +525,7 @@
                  continue;
              }
              $category=self::terms($id,'at_biz_dir-category');
-@@ -233,18 +262,33 @@
+@@ -233,18 +262,34 @@
              $out.='<article class="hmtcb-card"><div class="hmtcb-tag-stack"><span class="hmtcb-badge">'.esc_html($badge).'</span></div>';
              if ($image) {
                  $alt=$illustrative ? $category.' sektörünü temsil eden görsel; '.get_the_title($id).' işletmesine ait fotoğraf değildir' : get_the_title($id).' işletme görseli';
@@ -538,7 +551,8 @@
 +                    'Konaklama'=>'Accommodation',
 +                    'Restoranlar'=>'Restaurants',
 +                ];
-+                $display_category=$labels[$category]??$category;
++                $category_key=html_entity_decode($category, ENT_QUOTES | ENT_HTML5, 'UTF-8');
++                $display_category=$labels[$category_key]??$category;
 +            }
 +            $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($display_category?$display_category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
              if ($district) $out.='<p class="hmtcb-location">'.esc_html($district).'</p>';
@@ -550,7 +564,7 @@
          }
          $out.='</div></section>';
          return $out;
-@@ -276,13 +320,15 @@
+@@ -276,13 +321,15 @@
          return null;
      }
      public static function inject_zonguldak($content) {
@@ -569,7 +583,7 @@
          if (!$middle || !$bottom) return $content;
          $bounds=self::home_topic_section_bounds($content);
          if ($bounds) {
-@@ -356,9 +402,12 @@
+@@ -356,9 +403,12 @@
          if (!$hasBottom) $content=self::before_topic_footer($content,$bottom);
          return $content;
      }

@@ -12,13 +12,15 @@ if (!['baseline','candidate','rollback','diagnose'].includes(phase) || !root || 
 
 const diagnose=phase==='diagnose';
 const homeOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='home';
-if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly)
-  throw Error('HMT_CANDIDATE_SCOPE yalnız home olabilir.');
+const dentistryEnOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='dentistry-en';
+if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly)
+  throw Error('HMT_CANDIDATE_SCOPE yalnız home veya dentistry-en olabilir.');
 const requestedWidth=process.env.HMT_HOME_WIDTH;
 if (requestedWidth!==undefined && (!homeOnly || !standardWidths.map(String).includes(requestedWidth)))
   throw Error('HMT_HOME_WIDTH yalnız home adayında 320, 390, 768 veya 1440 olabilir.');
-const widths=requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
-const homeInteractions=process.env.HMT_HOME_INTERACTIONS==='1';
+const widths=dentistryEnOnly ? [390] : requestedWidth===undefined ? standardWidths : [Number(requestedWidth)];
+const homeRemaining=process.env.HMT_HOME_INTERACTIONS==='remaining';
+const homeInteractions=process.env.HMT_HOME_INTERACTIONS==='1' || homeRemaining;
 if (homeInteractions && (!homeOnly || requestedWidth===undefined))
   throw Error('HMT_HOME_INTERACTIONS için tek ana sayfa genişliği gerekli.');
 const diagnosticTarget=diagnose ? process.env.HMT_DIAG_TARGET : undefined;
@@ -110,7 +112,7 @@ async function checkHomeInteractions(page, folder, url) {
   const checks={images:[],consent:{},login:[],sectorLabels:[]};
   const failures=[];
   const images=page.locator('.hmtip--motion img[loading="lazy"]');
-  for (const image of await images.all()) {
+  for (const image of homeRemaining ? [] : await images.all()) {
     const source=await image.getAttribute('src');
     try {
       await image.scrollIntoViewIfNeeded({timeout:4000});
@@ -123,7 +125,7 @@ async function checkHomeInteractions(page, folder, url) {
       checks.images.push({source,loaded:false});
     }
   }
-  if (!checks.images.length || checks.images.some(im=>!im.loaded)) failures.push('lazy-images');
+  if (!homeRemaining && (!checks.images.length || checks.images.some(im=>!im.loaded))) failures.push('lazy-images');
   if (new URL(url).pathname.includes('/en/')) {
     checks.sectorLabels=await page.locator('[data-hmtcb-position] .hmtcb-type').allTextContents();
     const expected=['Private Clinics','Economy & Industrial Zones','Pharmacies','Transport','Accommodation','Restaurants'];
@@ -142,9 +144,15 @@ async function checkHomeInteractions(page, folder, url) {
         checks.consent[action]=true;
       };
       await choice('deny','deny');
-      await page.locator('#cmplz-manage-consent button[aria-controls]').click({timeout:5000});
+      const reopen=page.locator('#cmplz-manage-consent button[aria-controls].cmplz-show');
+      await reopen.waitFor({state:'visible',timeout:5000});
+      checks.consent.reopenVisible=true;
+      await reopen.click({timeout:5000});
+      await consent.waitFor({state:'visible',timeout:5000});
+      checks.consent.reopened=true;
       await choice('accept','allow');
-    } catch {
+    } catch (error) {
+      checks.consent.error=String(error.message).split('\n')[0];
       failures.push('consent-controls');
     }
     const loginTargets=[
@@ -152,7 +160,7 @@ async function checkHomeInteractions(page, folder, url) {
       ['business-banner','.hmth-cta-login','/hmt-test/sign-in-2/'],
       ['footer','.hmtmotion__footer .hmtmotion__button--outline','/hmt-test/kontrol-paneli/'],
     ];
-    for (const [placement,selector,path] of loginTargets) {
+    for (const [placement,selector,path] of homeRemaining ? [] : loginTargets) {
       const anchor=page.locator(selector);
       let clicked=false;
       try {
@@ -186,7 +194,10 @@ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PAT
 const results=[];
 const homeCandidate=new Map();
 try {
-  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>homeOnly ? key.startsWith('home-') : (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key))))) for (const width of diagnose?[390]:widths) {
+  for (const [target,url] of Object.entries(visualTargets).filter(([key])=>
+    dentistryEnOnly ? key==='dentistry-en' : homeRemaining ? key==='home-en' : homeOnly ? key.startsWith('home-') :
+    (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))))
+    for (const width of diagnose?[390]:widths) {
     const folder=resolve(out,target+'-'+width);
     await mkdir(folder);
     try {
@@ -200,6 +211,11 @@ try {
       const failures=[...(e.interactionFailures??[])];
       if (e.criticalIssues.length) failures.push('critical-resource');
       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
+      if (homeRemaining) {
+        results.push({target,width,status:failures.length?'needs-review':'captured',failures,htmlSha256:e.htmlSha256});
+        console.log(target,width,results.at(-1).status);
+        continue;
+      }
       if (!e.font.settled || !/Tienne/i.test(e.font.family ?? '') || ![400,700].every(weight=>e.font.faces.some(f=>f.status==='loaded' && Number(f.weight)===weight))) failures.push('font');
       if (!e.initial.robots.some(value=>/\bnoindex\b/i.test(value))) failures.push('robots');
       for (const layer of [e.initial,e.rendered]) {
@@ -253,7 +269,7 @@ try {
   }
 } finally {
   await browser.close();
-  if (phase==='candidate') {
+  if (phase==='candidate' && !homeRemaining && !dentistryEnOnly) {
     for (const width of widths) {
       const issues=homeParityIssues(homeCandidate.get('home-tr-'+width),homeCandidate.get('home-en-'+width));
       if (!issues.length) continue;

@@ -281,7 +281,8 @@ final class HMT_Central_Banner_Pilot {
                     'Konaklama'=>'Accommodation',
                     'Restoranlar'=>'Restaurants',
                 ];
-                $display_category=$labels[$category]??$category;
+                $category_key=html_entity_decode($category, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $display_category=$labels[$category_key]??$category;
             }
             $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($display_category?$display_category:$copy['business']).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
             if ($district) $out.='<p class="hmtcb-location">'.esc_html($district).'</p>';

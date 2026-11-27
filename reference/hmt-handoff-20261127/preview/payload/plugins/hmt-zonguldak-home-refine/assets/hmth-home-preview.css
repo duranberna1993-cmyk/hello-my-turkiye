@@ -135,3 +135,16 @@ body.hmth-home-live .hmtmotion__footer .hmth-footer-legal ul{list-style:none;pad
 body.hmth-home-live .hmtmotion__footer a:not(:hover):not(:focus-visible){text-decoration:none}
 body.hmth-home-live .hmtmotion__footer a:focus-visible{outline:2px solid #fff8f4;outline-offset:3px}
 body.hmth-home-live .hmtmotion__footer .hmtmotion__button--outline{background:#a3263a;color:#fff8f4;border-color:#a3263a}
+
+/* Keep Complianz’s own reopening control reachable on the English city home. */
+@media (max-width: 768px) {
+  html[lang^="en"] body.hmth-home-live:has(.cmplz-cookiebanner.cmplz-dismissed)
+  #cmplz-manage-consent button.cmplz-manage-consent:not(.cmplz-hidden):not(.cmplz-dismissed) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    bottom: 0;
+    transform: none;
+    animation: none;
+  }
+}

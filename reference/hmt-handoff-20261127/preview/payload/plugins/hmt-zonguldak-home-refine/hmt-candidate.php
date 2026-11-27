@@ -54,7 +54,7 @@ function hmth_login_url($lang) {
     return is_string($url) && strpos($url, 'https://hellomyturkiye.com/hmt-test/') === 0 ? $url : '';
 }
 add_action('wp_enqueue_scripts', function(){
-    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5');
+    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5-acceptance');
 }, 999);
 /** Find one complete HTML element. DOM is not rewritten, so shortcodes, custom scripts and attributes remain intact. */
 function hmth_find($html, $tag, $attribute_re) {
