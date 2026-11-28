@@ -403,3 +403,21 @@ Açık cPanel Terminal sekmesi görüldü. Otomatik güvenlik incelemesi staging
 [Geçiş kılavuzu](reference/hmt-handoff-20261127/staging-address/README.md) ve [korunan sistemler eki](reference/hmt-handoff-20261127/staging-address/PROTECTED-SYSTEMS.md) okundu. İlk yamanın sağlık renderer’ı ve Directorist köprüsü için beklediği kaynak hash’leri `75c9b2f` kurulu kaynak arşiviyle eşleşiyor. Core için iki ön kontrol manifesti aynı kaynak hash’ini bekliyor. Bu karşılaştırma güncel sunucu ölçümü değildir. Önceki otomatik güvenlik reddi cPanel origin’ini staging diziniyle sınırlandıramadığı için geçerliliğini koruyor. Aynı terminal denemesi tekrarlanmadı. Etkin staging DB kimliği, ham ve etkin URL seçenekleri, kurulu dosya hash’leri ve Harita, Asistan, Seyahat Merkezi, Banner ve işletme sahiplenme sistemlerinin çalışma zamanı uyumu hâlâ doğrulanmayı bekliyor. Mevcut salt okunur PHP CLI ön kontrolü WP-CLI gerektirmiyor.
 
 Sunucu değişikliği, yedekleme ve yama uygulaması yapılmadı. Geçiş sonrası pilot kabulü HTTP **0/4**, Chromium **0/9**. Önceki başarılı kontroller tekrarlanmadı. Devam koşulu staging’e özel yetkili sunucu oturumu, gerçek TLS zinciri ve vhost/noindex teyididir.
+
+### 28 Kasım 2026 TSİ — Bağımsız staging Chromium kabulü
+
+Kullanıcının kurulum kaydı `applied`, kaynak 36/36, aday 30/30, staging DB `hellomyt_hmttest`, önceki HEAD 8/8 HTTP 200. Bu değerler tekrar ölçülmedi. Bağlı Chrome yeni HTTPS origin’ini açtı. **9/9 görünüm ölçüldü, pilot kabulü 0/9.**
+
+| Hedef | Gerçek viewport | Tarayıcının açtığı belge | İşletme kataloğu ve filtre | Banner |
+| --- | --- | --- | --- | --- |
+| [İşitme Cihazları TR](https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=hearing_aids) | 320, 390, 768, 1440 | `lang=tr-TR`, İşitme Cihazları 1.0.1 CSS mevcut | `#hmtfood-list` yok, 0 katalog kartı, 0 filtre | Üst 3 ve alt 3 kart |
+| [İşitme Cihazları EN](https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=hearing_aids) | 320, 390, 768, 1440 | EN URL korunuyor, `lang=tr`, “İşitme Cihazları” başlığı, 1.0.1 CSS yok | `#hmtfood-list` yok, 0 katalog kartı, 0 filtre | Üst ve alt vitrin yok |
+| [Restoranlar EN](https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=restaurants) | 390 | EN URL korunuyor, `lang=tr`, “Restoranlar” başlığı | `#hmtfood-list` yok, 0 katalog kartı, 0 filtre. TR arşiv referansı 20 kart ve 17 filtre | Üst ve alt vitrin yok |
+
+Beklenen işitme kataloğu kimlikleri 9214–9216 ve restoran kimlikleri 9153–9171, 9189. Katalog eksikliği sıralama, filtre tıklaması ve temel/gelişmiş kart hakları kabulünü engelliyor. TR işitme üst vitrini A Plus, Herkül, Ramses sırasıyla üç detay bağlantısı gösterdi. A Plus detayından `?listing_id=9214` başvurusu açıldı, doğru işletme adı ve oturum şartı görüldü. Vitrin kartlarındaki diğer sahiplenme bağlantıları `listing_id` olmadan genel başvuruya gidiyor.
+
+Dokuz görünümün yükleme sonrası DOM’unda yatay taşma saptanmadı. Hesaplanan yazı ailesi `Tienne, Georgia, serif`, stil bağlantısı 400/700 istiyor. Gerçek font yüzü yüklemesi açık. Genel motif sınıfı işitme görünümlerinde 5, restoran EN’de 4. Özel `.hmt-hear-art` işareti 0 ve mevcut sayfa H1’i görsel olarak gizli. Ham ilk HTML, ilk boyama/FOUC ve önbelleksiz GET statüsü bu bağlı Chrome gözleminde ölçülmedi.
+
+**Noindex.** Dokuz pilot görünümde meta robots `nofollow, noindex` görüldü. Staging ana sayfa, giriş, genel sahiplenme ve örnek işletme detayında da aynı meta var. Kullanıcının HEAD çıktısında `X-Robots-Tag` ana sayfada var, alt sayfalarda görünmüyor. HTTP başlığı kapsamı açık.
+
+**Ortak sistemler.** Ana sayfadaki SVG’de 81 yol öğesi var. İl hedefleri ve Harita entegrasyonunun tamamı açık. Asistan düğmesi diyalogu açtı, mesaj gönderilmedi ve Worker/REST çalışması ölçülmedi. Seyahat Merkezi’nin yönetim ve özel önizleme kabulü açık. Staging `/kontrol-paneli/` oturumsuz Chrome’da staging `/sign-in-2/` sayfasına ulaştı. Ana sayfadaki “İşletme Girişi” bağlantısı `https://hellomyturkiye.com/hmt-test/iletisim`, sahiplenme tanıtımındaki giriş bağlantısı `/hmt-test/sign-in-2/`. İki eski hedef açılmadı. Diş Sağlığı korumalı önizlemesi etkinleştirilmedi, yeni TR/EN hash kanıtı bekliyor. WordPress, kod ve önbellekte değişiklik yapılmadı.
