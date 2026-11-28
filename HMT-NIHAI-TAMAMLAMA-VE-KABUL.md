@@ -366,3 +366,16 @@ Köprünün doğrulanmış önceki sürümü ve güncel sürümü ayrı salt oku
 Diş Sağlığı EN korumalı sınıfı `dd8491d28d4b744fc34625235e649255116ed4288c349c09ce2690ed4a2d62e9` değerinde. Kamuya açık EN'deki mevcut 0 kart davranışı bu köprü pilotuyla değişmedi. Bu değer korumalı önizleme sonucu değildir. TR Diş Sağlığı korumalı önizleme açık kaydı devam ediyor.
 
 **Gerçek HTTP ve Chromium kabulü açık.** Bağlı tarayıcıda staging sayfa erişimine ilişkin önceki güvenlik reddi sürüyor ve çalışma ortamının dış ağ listesi staging alan adını içermiyor. cPanel dosya/CLI erişimi web oturumu yerine kullanılmadı. Bu turda İşitme Cihazları TR/EN 320, 390, 768, 1440 px ile Restoranlar EN 390 px için yeni Chromium ölçümü **0/9**. HTTPS yanıtı, tarayıcı DOM'u, filtre tıklamaları, ilk boyama, Tienne, motif ve banner görsel kabulü açık. Sıradaki iş izinli staging tarayıcı oturumuyla bu dokuz ölçümü tamamlamaktır. Korunan sistemler, WordPress seçenekleri, staging ve canlı dosyalar bu turda değiştirilmedi.
+
+
+### 28 Kasım 2026 — Alan adı sahibi izniyle Chrome erişim denemesi
+
+Alan adı sahibi, bağlı Chrome için `hellomyturkiye.com` düzeyinde okuma ve inceleme izni verdi. Uygulama ve yazma kapsamı `/hmt-test/` olarak kaldı. Resmî bağlı Chrome üzerinden yalnız İşitme Cihazları EN staging rotası yeniden açılmaya çalışıldı. Otomatik güvenlik incelemesi ağ isteğinden önce erişimi reddetti. Bildirilen gerekçe, origin düzeyindeki iznin staging sınırını aşarak aynı origin üzerindeki canlı alanı da kapsayabilmesiydi. HTTP yanıtı alınmadı. Alternatif araçla erişim denenmedi.
+
+| Kabul | Tamamlanan | Durum |
+| --- | ---: | --- |
+| İşitme Cihazları TR/EN ve Restoranlar TR/EN önbelleksiz HTTP | 0/4 | Erişim engeli |
+| İşitme Cihazları TR ve EN Chromium (320, 390, 768, 1440 px) | 0/8 | Erişim engeli |
+| Restoranlar EN Chromium (390 px) | 0/1 | Erişim engeli |
+
+Kullanıcının kendi Chrome oturumunda İşitme Cihazları EN ve Restoranlar EN sayfalarını açabildiği bildirildi. Bu gözlem, önbelleksiz HTTP veya otomatik DOM kabulü olarak sayılmadı. Önceki sekiz CLI sonucu ve üç SHA-256 doğrulamalı kaynak dosyası `75c9b2f` referansında geçerliliğini koruyor. Bu erişim denemesi WordPress veya hosting değişikliği, dağıtım ya da yeni saha kanıtı üretmedi. Dokuz gerçek Chromium ölçümü tamamlanana kadar pilot kabulü açık.
