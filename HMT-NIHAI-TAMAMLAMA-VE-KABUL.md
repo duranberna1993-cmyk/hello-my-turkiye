@@ -431,3 +431,25 @@ Güncellenen 7 dosyalık aday referans arşivinde `git apply --check` ve PHP 8.3
 cPanel Dosya Yöneticisi staging fiziksel dizinini gösterdi. Bu oturum sunucuda SHA-256 ve PHP CLI çalıştıran bir bağlantı sağlamıyor. Staging’e özel yetkili komut oturumu veya kullanıcının `repair.sh prepare` çıktısı bekleniyor. Sunucu değişmedi. Gerçek aday kabulü henüz yok, önceki Chromium kabulü 0/9.
 
 Referans envanteri, 6984 / 6985 kökleri ve 15 ana konu + 7 sağlık alt konusu üzerinden 46 TR/EN görünüm. Tatil Planlayıcı uygulama kapsamı dışındadır. `hospitals` ayrıca korunan sağlık kaynağıdır. Diş Sağlığı’nın kamuya açık görünümü ile hash korumalı önizleme kabulü ayrı tutulur. İşitme EN, Restoranlar EN ve dört TR gövde hash’i gerçek yeni adayda ölçülecek. 81 il yayılımına başlanmadı.
+
+### 28 Kasım 2026 TSİ — V2 sonrası Zonguldak kabulü
+
+V2 kurulumu, 9 kaynak ve 7 aday SHA-256 ile PHP lint kullanıcının cPanel çıktısıyla doğrulandı. Kurulum tekrarlanmadı. V2 geri alma yedeği `/home/hellomyt/hmt-v2-repair.YzIof17j`. Bu oturum staging dosyalarına, ayarlarına ve DB’ye yazmadı. Tatil Planlayıcı ve Hastaneler test kapsamı dışındaydı. Canlıya istek gönderilmedi.
+
+**İlk HTML:** Kapsamdaki 44/44 rota HTTP 200 ve hem LiteSpeed hem dış önbellekte MISS. 44/44 doğru sayfa kimliği (TR 6984, EN 6985), ilk belge dili ve HTML noindex. Alt rotalarda HTTP `X-Robots-Tag` görülmedi. Ham gövde cPanel referansındaki aynı yöntemle ölçüldü: PHP DOMDocument + `#hmtip-topic-guide` textContent + boşluk normalizasyonu.
+
+| Rehber | TR kartları ve `listing_id` | TR normalize SHA-256 | EN kart/bağlantı |
+| --- | --- | --- | --- |
+| İşitme Cihazları | 3, 9214–9216 | `fa94ca098628ebeadab7123de8522ee2df4062e23edd7cf05fe403c1381963ed` · eşleşti | 3, aynı ZNG-062–064 sırası. Sahiplenmede `listing_id` yok. Özel ilk HTML düzeni ve CSS yok. |
+| Medikal | 6, 9193–9198 | `0156afb306a7abe121c21856fd8c01d325dfd0a6377591473d67d9b8d964221f` · eşleşti | 0 |
+| Optikler | 3, 9211–9213 | `cfb97df076cf4a6b5d70cfdc90770f727211736870dc9655f9265ab3664c3fa4` · eşleşti | 0 |
+| Diş Sağlığı | 3, 9205–9207 | `0b7c0721db586db52579cabd5d29bdcf7f9017efa92885f9f5090185e65eec7e` · eşleşti | 0 kamuya açık kart. Korumalı önizleme kullanılmadı. |
+| Restoranlar | 20, 9153–9171 ve 9189 | Kabul referansında hash bulunmuyor | 20, TR ile aynı kart sırası ve 17 filtre. Sahiplenmede `listing_id` yok. |
+
+Restoran sırası 9153, 9166, 9156, 9154, 9155, 9157–9165, 9189, 9167–9171. TR sağlık kataloglarında hesaplanan kart sırası da beklenenle aynı. TR dört sağlık rehberinde rehber metin hash’i geçmiş olsa da her birinde 10 eski staging bağlantısı görüldü. TR Etkinlik, Ulaşım ve Eğitim de eski staging bağlantıları içeriyor.
+
+**Gerçek Chrome:** 19 farklı rota/genişlik ölçümü, 13 farklı URL. İşitme TR/EN 320, 390, 768, 1440 px. Restoran TR/EN, Medikal/Optikler/Diş Sağlığı TR, iki ana sayfa ve kurtarılan dört konu ölçümü 390 px. Kalan geniş matris çağrısı zaman aşımına uğradı. Alınan 19 ölçümde yatay taşma görülmedi. Merkez filtresi ve sıfırlama İşitme TR/EN 3→1→3, Restoranlar TR/EN 20→5→20. İşitme EN dört genişlikte ve Restoranlar EN 390 px Chrome DOM `lang=tr`, bağımsız ham HTTP ise `en-US`. Tarayıcıda dil farkının üreticisi henüz kanıtlanmadı. Tienne 400/700 stil isteği ve hesaplanan aile görüldü. Font dosyası, ilk boyama ve tam görsel kabul açık.
+
+**Kalan kaynak zinciri:** TR katalog üretimi ve 4/4 metin hash’i önceki kaybın V2 ile giderildiğini gösteriyor. EN pilotlarında sahiplenme eklentisinin 10001 filtresi `listing_index()` kullanıyor. Geçiş adayı kaynakta bu sorgu açık TR dil/terim bağlamı kurmuyor. EN ilk HTML’de kartlar eski genel iletişim bağlantısında kalıyor. [Tek dosyalık aday](reference/hmt-handoff-20261127/staging-address/staging-en-pilot-claim.patch) yalnız doğrulanmış 6985 İşitme/Restoran rotalarında yayımlanmış TR kataloğunu mevcut dil/terim sözleşmesiyle seçer. Yönetici onayı, haklar ve TR dalı korunur. Kaynak `7a8cda7a7efd86bffd04a8b1d2d8539b20fce3c5d56dbdd1e1c1bf8cea51e53a`, aday `c3d31bde39c1b1d10e1b7b7d1c785cd2fdd2576b8d814751faab564e40d735c5`. Arşivde yama kontrolü ve PHP 8.3 fixture 7/7. Güncel sunucu hash’i, web çalışma zamanı ve adayın gerçek kabulü açık. Geri alma yalnız bu dosyanın ileride alınacak doğrulanmış özel kopyasıdır.
+
+EN ana sayfa ve konuların vitrini ilk HTML’de yok. Arşivdeki etkin ana sayfa ve banner girişleri TR #6984 ile sınırlı. Onaylı 1.0.5 EN davranışı korumalı aday dosyalarında kaydedilmiş. Ana sayfa/banner girişleri ile aday dosyalarının güncel sunucu hash’leri, ayrıca İşitme EN `first-render.en.json` ve Registry sağlık renderer’ının aktif kaynak koşulları doğrulanmadan terfi yapılmadı. Sağlık ailesi topluca etkinleştirilmedi. 46’lı envanter tamamlanmadı ve 81 il yayılımı başlamadı.
