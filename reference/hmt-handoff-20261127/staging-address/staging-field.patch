@@ -1,0 +1,281 @@
+--- a/reference/hmt-handoff-20261127/field/field.mjs
++++ b/reference/hmt-handoff-20261127/field/field.mjs
+@@ -1,7 +1,7 @@
+ import { createRequire } from 'node:module';
+ import { mkdir, readFile, writeFile } from 'node:fs/promises';
+ import { resolve } from 'node:path';
+-import { measure, visualTargets, restaurantTargets } from './session.mjs';
++import { measure, visualTargets, restaurantTargets, stagingOrigin, stagingPilotTargets, stagingRestaurantTargets } from './session.mjs';
+ import { pinJakartaEvidence } from './cdn.mjs';
+ import { homeParityIssues } from './home-parity.mjs';
+ import { englishRestaurantIssues } from './restaurants-acceptance.mjs';
+@@ -16,15 +16,16 @@
+ const dentistryEnOnly=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='dentistry-en';
+ const sharedLanguage=phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE==='shared-language';
+ const restaurantPilot=phase==='baseline' && process.env.HMT_BASELINE_SCOPE==='restaurants';
++const stagingPilot=phase==='baseline' && process.env.HMT_BASELINE_SCOPE==='stage-pilot';
+ const restaurantTarget=process.env.HMT_RESTAURANT_TARGET;
+ const acceptRestaurant=restaurantPilot && restaurantTarget==='en';
+-const restaurantReference=acceptRestaurant ? JSON.parse(await readFile(new URL('./restaurants-tr-reference.json',import.meta.url),'utf8')) : null;
++const restaurantReference=acceptRestaurant || stagingPilot ? JSON.parse(await readFile(new URL('./restaurants-tr-reference.json',import.meta.url),'utf8')) : null;
+ if (restaurantTarget!==undefined && (!restaurantPilot || !['tr','en'].includes(restaurantTarget)))
+   throw Error('HMT_RESTAURANT_TARGET yalnız Restoranlar başlangıç kipinde tr veya en olabilir.');
+ if (phase==='candidate' && process.env.HMT_CANDIDATE_SCOPE && !homeOnly && !dentistryEnOnly && !sharedLanguage)
+   throw Error('HMT_CANDIDATE_SCOPE yalnız home, dentistry-en veya shared-language olabilir.');
+-if (process.env.HMT_BASELINE_SCOPE && !restaurantPilot)
+-  throw Error('HMT_BASELINE_SCOPE yalnız baseline restaurants olabilir.');
++if (process.env.HMT_BASELINE_SCOPE && !restaurantPilot && !stagingPilot)
++  throw Error('HMT_BASELINE_SCOPE yalnız baseline restaurants veya stage-pilot olabilir.');
+ const requestedWidth=process.env.HMT_HOME_WIDTH;
+ if (requestedWidth!==undefined && (!homeOnly || !standardWidths.map(String).includes(requestedWidth)))
+   throw Error('HMT_HOME_WIDTH yalnız home adayında 320, 390, 768 veya 1440 olabilir.');
+@@ -82,6 +83,14 @@
+         consent:Array.from(doc.querySelectorAll('.cmplz-cookiebanner button.cmplz-btn'),node=>node.textContent.trim()),
+         footerLinks:Array.from(doc.querySelectorAll('.hmtmotion__footer a[href]'),node=>node.getAttribute('href')),
+         sharedLanguage:doc.querySelectorAll('#hmt-preview-language-css').length,
++        hearing:doc.querySelector('.hmtip--topic') ? {
++          marker:doc.querySelector('.hmtip--topic').getAttribute('data-hmt-guide-first'),
++          stylesheet:Boolean(doc.querySelector('link[rel="stylesheet"][href*="hmt-hearing-aids-zonguldak"][href*="hearing.css"]')),
++          loginLinks:Array.from(doc.querySelectorAll('.hmtip--topic a[href]'),node=>node.getAttribute('href'))
++            .filter(href=>href?.includes('/sign-in-2/')),
++          banners:doc.querySelectorAll('#hmtip-topic-guide [data-hmtcb-placement], #hmtip-topic-guide [data-hmtcb-position]').length,
++          motifs:doc.querySelectorAll('#hmtip-topic-guide .hmt-hear-art').length,
++        } : null,
+         restaurant:doc.querySelector('#hmtfood-list') ? {
+           cardIds:Array.from(doc.querySelectorAll('#hmtfood-list article.hmtfood__card[id]'),node=>node.id),
+           filters:doc.querySelectorAll('.hmtfood__filter button[data-filter]').length,
+@@ -94,6 +103,8 @@
+             id:node.id,tier:node.classList.contains('hmtfood__card--basic')?'basic':node.classList.contains('hmtfood__card--enhanced')?'enhanced':'unknown',
+             grant:[...(node.querySelector('.hmtfood__listing-label')?.classList??[])].find(cls=>cls.startsWith('hmtfood__listing-label--'))?.slice('hmtfood__listing-label--'.length)??'',
+             detailLinks:node.querySelectorAll('.hmtfood__action--detail').length,
++            detailHrefs:Array.from(node.querySelectorAll('.hmtfood__action--detail[href]'),a=>a.getAttribute('href')),
++            claimHrefs:Array.from(node.querySelectorAll('.hmtfood__claim[href]'),a=>a.getAttribute('href')),
+             websiteLinks:node.querySelectorAll('.hmtfood__web a').length,
+             paidRibbon:Boolean(node.querySelector('.hmtfood__ribbon--paid')),
+           })),
+@@ -121,13 +132,19 @@
+         return {pseudo,content:style.content, background:style.backgroundImage,mask:style.maskImage};
+       })],
+     }));
++    const palette=['header.hmtmotion__cover','#hmtfood-list .hmtfood__card','.hmt-hear-art','.hmtcb-zone'].map(selector=>{
++      const node=document.querySelector(selector);
++      if (!node) return null;
++      const style=getComputedStyle(node);
++      return {selector,text:style.color,background:style.backgroundColor,image:style.backgroundImage};
++    }).filter(Boolean);
+     return {initial:read(new DOMParser().parseFromString(source,'text/html')), rendered:read(document),
+       font:{settled, family:heading ? getComputedStyle(heading).fontFamily : null,
+         samples:[400,700].map(weight=>({weight,coversTR:document.fonts.check(weight+' 16px Tienne','ÇĞİÖŞÜçğıöşü')})),
+         faces:Array.from(document.fonts).filter(face=>face.family.replace(/['"]/g,'').toLowerCase()==='tienne')
+           .map(face=>({weight:face.weight,status:face.status,unicodeRange:face.unicodeRange})),
+       },
+-      motifs, width:innerWidth, overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
++      motifs, palette, width:innerWidth, overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+       timeline:window.hmtAcceptanceTimeline ?? [],
+     };
+   }, initialHTML);
+@@ -138,7 +155,7 @@
+   return observations;
+ };
+ 
+-async function checkRestaurantFilters(page, directory) {
++async function checkRestaurantFilters(page, directory, groups=['district','food'], filename='restaurant-filters.json') {
+   const rows=[];
+   try {
+     const deny=page.locator('.cmplz-cookiebanner .cmplz-deny').first();
+@@ -149,7 +166,7 @@
+       nodes.filter(n=>!n.hidden).map(n=>n.id));
+     const filter=(group,value)=>page.locator('.hmtfood__filter').getByRole('button').and(
+       page.locator('[data-group="'+group+'"] button[data-filter="'+value+'"]'));
+-    for (const group of ['district','food']) {
++    for (const group of groups) {
+       const key=cards.find(c=>/^[a-z0-9-]+$/.test(c[group]??'') && c[group]!=='all' &&
+         cards.some(other=>other[group]!==c[group]))?.[group];
+       if (!key) throw Error('No representative '+group+' filter');
+@@ -164,8 +181,8 @@
+   } catch (error) {
+     rows.push({passed:false,error:String(error.message).split('\n')[0]});
+   }
+-  await writeFile(resolve(directory,'restaurant-filters.json'),JSON.stringify(rows,null,2));
+-  return rows.length===4 && rows.every(row=>row.passed) ? [] : ['restaurant-filter-interaction'];
++  await writeFile(resolve(directory,filename),JSON.stringify(rows,null,2));
++  return rows.length===groups.length*2 && rows.every(row=>row.passed) ? [] : ['directory-filter-interaction'];
+ }
+ 
+ async function checkEnglishConsent(page) {
+@@ -255,28 +272,31 @@
+ const {chromium}=getLibrary('playwright');
+ const jakartaPins=!diagnose && process.env.HMT_JAKARTA_CSS ? pinJakartaEvidence(await readFile(process.env.HMT_JAKARTA_CSS,'utf8')) : undefined;
+ const browser=await chromium.launch({executablePath:process.env.HMT_CHROMIUM_PATH||undefined,
+-  args:['--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE hellomyturkiye.com',
++  args:['--dns-prefetch-disable','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE '+(stagingPilot ? new URL(stagingOrigin).hostname : 'hellomyturkiye.com'),
+     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp']});
+ const results=[];
+ const homeCandidate=new Map();
+ try {
+-  for (const [target,url] of Object.entries(restaurantPilot ? restaurantTargets : visualTargets).filter(([key])=>
+-    restaurantPilot ? !restaurantTarget || key==='restaurants-'+restaurantTarget :
++  for (const [target,url] of Object.entries(stagingPilot ? stagingPilotTargets : restaurantPilot ? restaurantTargets : visualTargets).filter(([key])=>
++    stagingPilot ? true : restaurantPilot ? !restaurantTarget || key==='restaurants-'+restaurantTarget :
+     sharedLanguage ? ['home-en','dentistry-en','dentistry-tr'].includes(key) :
+     dentistryEnOnly ? key==='dentistry-en' : homeRemaining ? key==='home-en' : homeOnly ? key.startsWith('home-') :
+     (!diagnose || (diagnosticTarget ? key===diagnosticTarget : ['home-tr','dentistry-tr'].includes(key)))))
+     for (const width of diagnose?[390]:widths) {
++    if (stagingPilot && target==='restaurants-en' && width!==390) continue;
+     if (sharedLanguage && ((target==='dentistry-tr' && width!==390) || (target==='home-en' && width===390))) continue;
+     const folder=resolve(out,target+'-'+width);
+     await mkdir(folder);
+     try {
+-      const afterCapture=acceptRestaurant ? checkRestaurantFilters : homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url)
++      const afterCapture=stagingPilot && target.startsWith('hearing-')
++        ? (page,dir)=>checkRestaurantFilters(page,dir,['district'],'hearing-filters.json')
++        : acceptRestaurant || stagingPilot ? checkRestaurantFilters : homeInteractions ? (page,dir)=>checkHomeInteractions(page,dir,url)
+         : sharedLanguage && target==='dentistry-en' && width===390 ? async (page,dir)=>{
+           const consent=await checkEnglishConsent(page);
+           await writeFile(resolve(dir,'interaction.json'),JSON.stringify({consent},null,2));
+           return consent.accept ? [] : ['consent-controls'];
+         } : undefined;
+-      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose,afterCapture,restaurantPilot});
++      const e=await measure(browser,width,url,folder,{jakartaPins,capture,previewTicket,diagnose,afterCapture,restaurantPilot,stagingPilot});
+       if (diagnose) {
+         results.push({target,width,status:'diagnosed',...e});
+         console.log(JSON.stringify({target,...e}));
+@@ -285,6 +305,38 @@
+       const failures=[...(e.interactionFailures??[])];
+       if (e.criticalIssues.length) failures.push('critical-resource');
+       if (e.width!==width || e.overflow>0) failures.push('viewport-or-overflow');
++      if (stagingPilot) {
++        const headers=e.upstream?.headers??{};
++        const cacheStates=['x-litespeed-cache','x-cache','x-qc-cache','cf-cache-status'].map(key=>headers[key]??'');
++        if (Number(headers.age??0)>0 || cacheStates.some(value=>/\b(?:hit|stale|updating|revalidated)\b/i.test(value))
++          || !cacheStates.some(value=>/\b(?:miss|bypass|dynamic)\b/i.test(value))) failures.push('pilot-cache-unverified');
++        if (e.pageErrors || e.consoleErrors) failures.push('pilot-browser-errors');
++        if (!e.font.settled || !/Tienne/i.test(e.font.family??'')
++          || ![400,700].every(weight=>e.font.faces.some(face=>face.status==='loaded' && Number(face.weight)===weight))) failures.push('font');
++        if (target==='restaurants-en') failures.push(...englishRestaurantIssues(e,restaurantReference,stagingRestaurantTargets));
++        else {
++          const ids=['hmt-zng-ZNG-062','hmt-zng-ZNG-063','hmt-zng-ZNG-064'];
++          for (const layer of [e.initial,e.rendered]) {
++            if (layer.lang.toLowerCase().split('-')[0]!==target.split('-').at(-1)) failures.push('document-language');
++            if (!layer.hearing?.marker || !layer.hearing.stylesheet || !layer.hearing.motifs || !layer.hearing.banners) failures.push('hearing-renderer');
++            if (target==='hearing-en' && !layer.hearing?.loginLinks.some(href=>href==='/sign-in-2/' || href===stagingOrigin+'/sign-in-2/'))
++              failures.push('hearing-login');
++            if (JSON.stringify(layer.restaurant?.cardIds)!==JSON.stringify(ids)) failures.push('hearing-directory-order');
++            for (const card of layer.restaurant?.cards??[]) {
++              if (card.tier==='basic' && (card.detailLinks || !card.claimHrefs.length)) failures.push('hearing-basic-rights');
++              if ([...card.detailHrefs,...card.claimHrefs].some(href=>{
++                try {
++                  const link=new URL(href,url);
++                  return link.origin!==new URL(url).origin || link.pathname.startsWith('/hmt-test/') || !!link.username || !!link.password;
++                } catch { return true; }
++              })) failures.push('hearing-directory-link');
++            }
++          }
++        }
++        results.push({target,width,status:failures.length?'needs-review':'captured',failures:[...new Set(failures)],htmlSha256:e.htmlSha256});
++        console.log(target,width,results.at(-1).status);
++        continue;
++      }
+       if (sharedLanguage) {
+         const en=target.endsWith('-en');
+         for (const layer of [e.initial,e.rendered]) {
+--- a/reference/hmt-handoff-20261127/field/session.mjs
++++ b/reference/hmt-handoff-20261127/field/session.mjs
+@@ -18,22 +18,40 @@
+   'restaurants-en': targets['home-en']+'?hmt_konu=restaurants',
+ });
+ const restaurantDocuments = new Set(Object.values(restaurantTargets));
++export const stagingOrigin = 'https://staging.hellomyturkiye.com';
++const stagingTurkishRoot = stagingOrigin + '/sehirler/zonguldak/';
++const stagingEnglishRoot = stagingOrigin + '/en/cities/zonguldak/';
++export const stagingRestaurantTargets = Object.freeze({
++  'restaurants-tr': stagingTurkishRoot + '?hmt_konu=restaurants',
++  'restaurants-en': stagingEnglishRoot + '?hmt_konu=restaurants',
++});
++export const stagingPilotTargets = Object.freeze({
++  'hearing-tr': stagingTurkishRoot + '?hmt_konu=hearing_aids',
++  'hearing-en': stagingEnglishRoot + '?hmt_konu=hearing_aids',
++  'restaurants-en': stagingRestaurantTargets['restaurants-en'],
++});
++const stagingPilotDocuments = new Set(Object.values(stagingPilotTargets));
++const documentScope = mode => mode==='stage-pilot' ? stagingPilotDocuments : mode===true ? restaurantDocuments : documents;
+ const hash = body => createHash('sha256').update(body).digest('hex');
+ 
+-export function permits(raw, method, navigation, resource, restaurantPilot = false) {
++export function permits(raw, method, navigation, resource, scope = false) {
+   let url;
+   try { url = new URL(raw); } catch { return false; }
+-  if (url.origin !== origin || url.username || url.password || method !== 'GET') return false;
++  if (url.origin !== (scope==='stage-pilot' ? stagingOrigin : origin) || url.username || url.password || method !== 'GET') return false;
+   if (/%|\\/.test(url.pathname)) return false;
+-  if (navigation || resource === 'document') return (restaurantPilot ? restaurantDocuments : documents).has(url.href);
+-  const asset = /^\/hmt-test\/(?:wp-content\/(?:plugins|themes|uploads)|wp-includes)\/[^?]+\.(?:css|m?js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf)$/i;
+-  return ['stylesheet', 'script', 'image', 'font'].includes(resource) && asset.test(url.pathname);
++  if (navigation || resource === 'document') return documentScope(scope).has(url.href);
++  const path = scope==='stage-pilot' ? url.pathname : url.pathname.replace(/^\/hmt-test(?=\/)/, '');
++  if (scope!=='stage-pilot' && path===url.pathname) return false;
++  const asset = /^\/(?:wp-content\/(?:plugins|themes|uploads)|wp-includes)\/[^?]+\.(?:css|m?js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf)$/i;
++  return ['stylesheet', 'script', 'image', 'font'].includes(resource) && asset.test(path);
+ }
+ 
+ export async function measure(browser, width, url, directory, request = {}) {
+   const restaurantPilot = request.restaurantPilot === true;
+-  assert.ok((restaurantPilot ? restaurantDocuments : documents).has(url),'Unauthorized document');
+-  assert.ok(!restaurantPilot || (!request.previewTicket && !request.diagnose),'Restaurant baseline must be read-only');
++  const stagingPilot = request.stagingPilot === true;
++  const scope = stagingPilot ? 'stage-pilot' : restaurantPilot;
++  assert.ok(documentScope(scope).has(url),'Unauthorized document');
++  assert.ok(!scope || (!request.previewTicket && !request.diagnose),'Pilot baseline must be read-only');
+   const fetchResource = request.fetch ?? ((route, headers, url) => route.fetch({headers,url,maxRedirects:0,maxRetries:0,timeout:15000}));
+   const ticket = request.previewTicket;
+   const diagnose = request.diagnose === true;
+@@ -56,8 +74,14 @@
+   const context = await browser.newContext({viewport:{width,height:900}, serviceWorkers:'block', acceptDownloads:false, reducedMotion:'reduce', deviceScaleFactor:1, colorScheme:'light'});
+   const blocked = [], assetErrors = [], cdnResponses = [], pending = new Set();
+   const cdn = fontPolicy(request.cdnTransport, request.jakartaPins);
++  let consoleErrors=0;
++  let pageErrors=0;
+   try {
+     const page = await context.newPage();
++    if (stagingPilot) {
++      page.on('console', message=>{if(message.type()==='error') consoleErrors++;});
++      page.on('pageerror', ()=>{pageErrors++;});
++    }
+     await page.addInitScript(() => {
+       window.hmtAcceptanceTimeline = [];
+       const record = name => {
+@@ -98,7 +122,7 @@
+           }
+           return;
+         }
+-        if (!permits(u, req.method(), req.isNavigationRequest(), type, restaurantPilot) ||
++        if (!permits(u, req.method(), req.isNavigationRequest(), type, scope) ||
+             ((req.isNavigationRequest() || type==='document') && (u!==url || !isMainFrame(req,page)))) {
+           blocked.push({url:u, type});
+           await route.abort('blockedbyclient').catch(() => {});
+@@ -107,7 +131,7 @@
+         try {
+           const headers = ticket && type==='document' && u===url
+             ? {...req.headers(),'x-hmt-preview':ticket,'cache-control':'no-cache, no-store',...(diagnose?{'x-hmt-preview-probe':'1'}:{})}
+-            : undefined;
++            : stagingPilot && type==='document' ? {...req.headers(),'cache-control':'no-cache','pragma':'no-cache'} : undefined;
+           if (diagnose && type==='document') observed.previewHeaderAdded=Boolean(headers?.['x-hmt-preview']);
+           let transportURL;
+           if (headers?.['x-hmt-preview']) {
+@@ -116,7 +140,7 @@
+             transportURL = scoped.href;
+           }
+           const res = await fetchResource(route,headers,transportURL);
+-          if ((diagnose || observeSource) && type==='document') {
++          if ((diagnose || observeSource || stagingPilot) && type==='document') {
+             const responseHeaders=res.headers();
+             observed.upstream=recordHeaders(res,responseHeaders);
+             if (observeSource) {
+@@ -194,6 +218,7 @@
+     const critical = new Set(['stylesheet','font','document']);
+     const issues=[...blocked,...assetErrors].filter(x=>critical.has(x.type));
+     const evidence={url,width,status:response.status(),previewState,htmlSha256:hash(html),...visuals,criticalIssues:issues,
++      ...(stagingPilot ? {upstream:observed.upstream??null,consoleErrors,pageErrors} : {}),
+       ...(interactionFailures ? {interactionFailures} : {})};
+     await writeFile(resolve(directory,'evidence.json'),JSON.stringify(evidence,null,2));
+     return evidence;

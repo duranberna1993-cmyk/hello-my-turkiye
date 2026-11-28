@@ -379,3 +379,11 @@ Alan adı sahibi, bağlı Chrome için `hellomyturkiye.com` düzeyinde okuma ve 
 | Restoranlar EN Chromium (390 px) | 0/1 | Erişim engeli |
 
 Kullanıcının kendi Chrome oturumunda İşitme Cihazları EN ve Restoranlar EN sayfalarını açabildiği bildirildi. Bu gözlem, önbelleksiz HTTP veya otomatik DOM kabulü olarak sayılmadı. Önceki sekiz CLI sonucu ve üç SHA-256 doğrulamalı kaynak dosyası `75c9b2f` referansında geçerliliğini koruyor. Bu erişim denemesi WordPress veya hosting değişikliği, dağıtım ya da yeni saha kanıtı üretmedi. Dokuz gerçek Chromium ölçümü tamamlanana kadar pilot kabulü açık.
+
+### 28 Kasım 2026 — Bağımsız staging adresi hazırlığı
+
+Hosting, `staging.hellomyturkiye.com` alt alan adını mevcut `/public_html/hmt-test` köküne bağladığını bildirdi. SSL bekleniyor. WordPress seçenekleri, yönlendirme, önbellek ve hosting ayarlarında değişiklik yapılmadı.
+
+[Adres envanteri ve geçiş/geri dönüş kılavuzu](reference/hmt-handoff-20261127/staging-address/README.md) kaydedildi. Eklenti arşivi SHA-256 ile doğrulandı. Core, Registry sağlık renderer’ı ve Directorist köprüsü için hash kontrollü yerel kapsam yaması hazırlandı. PHP 8.3 WASM hedefli kontrolleri 26/26 geçti. Yeni staging origin’i ve dokuz Chromium ölçümü için mevcut saha aracına yerel yama hazırlandı. Çevrimdışı kapsam testi 13/13 geçti. Üç aday dosya hash’i yerelde yama uygulanarak yeniden üretildi. Altı güncel dal dosyasının ve üç kurulu pilot dosyasının seçili incelemesi kayda geçti. Etkin eklentilerin tamamı ve özel hosting yapılandırması bu turda sunucudan yeniden okunmadı.
+
+**Geçiş NO-GO.** SSL ve yeni origin doğrulaması, etkin ortam bağımlılıkları ve korunan modül uyumu kapanmadan home/siteurl değişmeyecek. Resmî kabul HTTP 0/4 ve Chromium 0/9. Önceki sekiz CLI kanıtı korunuyor.

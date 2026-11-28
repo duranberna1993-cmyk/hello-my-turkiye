@@ -1,0 +1,77 @@
+--- a/wp-content/plugins/hmt-central-core/core/class-hmt-central-core.php
++++ b/wp-content/plugins/hmt-central-core/core/class-hmt-central-core.php
+@@ -16,6 +16,31 @@
+             'status' => 'active',
+         ));
+         do_action('hmt_core_ready', self::CONTRACT_VERSION);
++    }
++
++    /**
++     * The physical staging installation can be served by either configured address.
++     * Check the installation identity before using request data to narrow the host.
++     */
++    public static function staging_base_path(): ?string {
++        if (!defined('DB_NAME') || DB_NAME !== 'hellomyt_hmttest') {
++            return null;
++        }
++        $home = rtrim((string) get_option('home'), '/');
++        $site = rtrim((string) get_option('siteurl'), '/');
++        $addresses = array(
++            'https://hellomyturkiye.com/hmt-test' => array('hellomyturkiye.com', '/hmt-test'),
++            'https://staging.hellomyturkiye.com' => array('staging.hellomyturkiye.com', ''),
++        );
++        if ($home !== $site || !isset($addresses[$home])) {
++            return null;
++        }
++        list($host, $path) = $addresses[$home];
++        $request_host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
++        if ($request_host === '' && defined('WP_CLI') && WP_CLI) {
++            return $path;
++        }
++        return $request_host === $host ? $path : null;
+     }
+ 
+     public static function provinces() {
+--- a/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
++++ b/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+@@ -95,8 +95,9 @@
+             && (int) get_the_ID() !== (int) get_queried_object_id()) {
+             return false;
+         }
+-        return function_exists('home_url')
+-            && untrailingslashit(home_url('/')) === 'https://hellomyturkiye.com/hmt-test';
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+     }
+ 
+     /**
+--- a/wp-content/plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php
++++ b/wp-content/plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php
+@@ -32,7 +32,9 @@
+         add_shortcode('hmt_zonguldak_isletme_rehberi', array(__CLASS__, 'render_all_businesses'));
+     }
+     private static function test_installation() {
+-        return trim((string)wp_parse_url(home_url('/'), PHP_URL_PATH), '/') === 'hmt-test';
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+     }
+     private static function allowed_context($content) {
+         if (!self::test_installation() || is_admin() || !is_singular('page')) { return false; }
+@@ -108,14 +110,12 @@
+     }
+     private static function catalog_source_language($city,$topic,$preview) {
+         if ($city !== 'zonguldak' || !in_array($topic, array('restaurants', 'hearing_aids'), true) || $preview || !self::test_installation()
+-            || rtrim((string)get_option('home'), '/') !== 'https://hellomyturkiye.com/hmt-test'
+-            || rtrim((string)get_option('siteurl'), '/') !== 'https://hellomyturkiye.com/hmt-test'
+             || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')
+             || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
+             || wp_unslash($_GET['hmt_konu']) !== $topic) { return ''; }
+         $path = wp_parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+         $id = (int)get_queried_object_id();
+-        if ($path !== '/hmt-test/en/cities/zonguldak/' || $id !== 6985
++        if ($path !== HMT_Central_Core::staging_base_path() . '/en/cities/zonguldak/' || $id !== 6985
+             || pll_get_post_language($id, 'slug') !== 'en' || (int)pll_get_post($id, 'tr') !== 6984
+             || (int)pll_get_post(6984, 'en') !== $id) { return ''; }
+         // The hearing-aids pilot is public EN only. Do not extend the restaurant preview policy.

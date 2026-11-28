@@ -1,0 +1,26 @@
+PASS legacy address
+PASS independent staging root
+PASS mixed options during cutover
+PASS production root
+PASS old host with new options
+PASS new host before options move
+PASS missing web host
+PASS lookalike host
+PASS non-HTTPS address
+PASS unexpected port
+PASS hellomyturkiye.com hearing_aids catalog
+PASS hellomyturkiye.com restaurants catalog
+PASS hellomyturkiye.com existing renderer context
+PASS hellomyturkiye.com preview guard
+PASS hellomyturkiye.com other city guard
+PASS staging.hellomyturkiye.com hearing_aids catalog
+PASS staging.hellomyturkiye.com restaurants catalog
+PASS staging.hellomyturkiye.com existing renderer context
+PASS staging.hellomyturkiye.com preview guard
+PASS staging.hellomyturkiye.com other city guard
+PASS Polylang mismatch
+PASS other topic guard
+PASS legacy route on new host
+PASS renderer fails closed with mixed options
+PASS foreign database rejected
+PASS official WP-CLI without request host

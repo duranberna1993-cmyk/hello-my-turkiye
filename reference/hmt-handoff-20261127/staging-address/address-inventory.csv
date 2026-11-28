@@ -1,0 +1,548 @@
+snapshot,path,kind,matching_lines,lines
+plugins-snapshot,plugins/hmt-about-editorial/assets/about-page.html,old-web-base,5,15 42 43 44 45
+plugins-snapshot,plugins/hmt-about-editorial/assets/about-page.html,hmt-test-prefix,9,10 15 42 43 44 45 59 61 63
+plugins-snapshot,plugins/hmt-about-editorial/assets/about-page.html,transport,5,15 42 43 44 45
+plugins-snapshot,plugins/hmt-about-editorial/assets/about-site-footer.html,hmt-test-prefix,4,4 6 8 9
+plugins-snapshot,plugins/hmt-about-editorial/assets/about-site-header.html,hmt-test-prefix,8,2 4 5 6 7 8 10 12
+plugins-snapshot,plugins/hmt-about-editorial/hmt-about-editorial.php,old-web-base,3,32 33 57
+plugins-snapshot,plugins/hmt-about-editorial/hmt-about-editorial.php,hmt-test-prefix,4,4 32 33 57
+plugins-snapshot,plugins/hmt-about-editorial/hmt-about-editorial.php,local-path-api,3,18 79 80
+plugins-snapshot,plugins/hmt-about-editorial/hmt-about-editorial.php,transport,3,32 33 57
+plugins-snapshot,plugins/hmt-asistan-sohbet/chat.js,hmt-test-prefix,2,8 10
+plugins-snapshot,plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php,hmt-test-prefix,7,13 16 44 168 337 347 349
+plugins-snapshot,plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php,wp-address-options,1,13
+plugins-snapshot,plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php,request-context,1,337
+plugins-snapshot,plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php,local-path-api,1,9
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,old-web-base,2,7 8
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,hmt-test-prefix,3,7 8 143
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,home-url,1,7
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,site-url,1,8
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,request-context,2,15 30
+plugins-snapshot,plugins/hmt-asistan-sohbet/local-services.php,local-path-api,1,37
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/affiliates.php,request-context,1,10
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/affiliates.php,local-path-api,2,19 21
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php,hmt-test-prefix,3,16 35 235
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php,home-url,1,14
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php,site-url,1,14
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php,request-context,4,15 89 137 234
+plugins-snapshot,plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php,local-path-api,2,9 10
+plugins-snapshot,plugins/hmt-banner-audit/hmt-banner-audit.php,home-url,1,11
+plugins-snapshot,plugins/hmt-banner-planlayici/hmt-banner-planlayici.php,hmt-test-prefix,1,31
+plugins-snapshot,plugins/hmt-banner-planlayici/hmt-banner-planlayici.php,home-url,1,30
+plugins-snapshot,plugins/hmt-banner-planlayici/hmt-banner-planlayici.php,request-context,1,30
+plugins-snapshot,plugins/hmt-bartin-21-pilot/hmt-bartin-21-pilot.php,local-path-api,7,9 47 158 159 485 487 1006
+plugins-snapshot,plugins/hmt-bartin-21-pilot/includes/shared-layout.php,home-url,10,28 29 30 50 51 52 57 58 72 73
+plugins-snapshot,plugins/hmt-central-banner/hmt-central-banner.php,hmt-test-prefix,2,94 431
+plugins-snapshot,plugins/hmt-central-banner/hmt-central-banner.php,home-url,4,93 224 247 430
+plugins-snapshot,plugins/hmt-central-banner/hmt-central-banner.php,request-context,2,93 430
+plugins-snapshot,plugins/hmt-central-banner/hmt-central-banner.php,transport,2,166 167
+plugins-snapshot,plugins/hmt-central-core/hmt-central-core.php,local-path-api,1,14
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php,home-url,2,466 677
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php,request-context,5,223 383 443 466 677
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php,local-path-api,15,21 27 37 38 39 40 41 42 43 44 45 50 52 54 55
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/central-approval.php,request-context,2,21 69
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/class-hmt-zonguldak-guide.php,request-context,1,137
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/class-hmt-zonguldak-guide.php,local-path-api,1,7
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/health-guide.php,local-path-api,1,16
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/integrations.php,request-context,2,76 77
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php,home-url,5,39 40 263 464 468
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php,request-context,3,156 229 263
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php,local-path-api,4,20 128 172 280
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/pool-audit.php,local-path-api,1,4
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/pools.php,local-path-api,2,12 44
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-candidate-catalog.php,home-url,1,6
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-candidate-catalog.php,request-context,1,6
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-candidate-catalog.php,local-path-api,2,10 44
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-listing-tier.php,home-url,1,76
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-listing-tier.php,local-path-api,4,12 13 15 75
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-places-pool.php,home-url,1,23
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-places-pool.php,request-context,4,23 59 60 72
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-places-pool.php,local-path-api,4,9 28 39 42
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-restaurant-experience.php,home-url,2,10 111
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-restaurant-experience.php,request-context,1,10
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-restaurant-experience.php,local-path-api,5,13 30 61 113 171
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-topic-commerce.php,home-url,7,13 49 66 86 97 132 240
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-topic-commerce.php,request-context,1,13
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-topic-commerce.php,local-path-api,4,16 43 130 219
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/pools-smoke.php,local-path-api,1,4
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/smoke.php,request-context,1,20
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/smoke.php,local-path-api,2,3 23
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-admin-panel.php,local-path-api,1,13
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-approval-readiness.php,local-path-api,1,14
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-audit.php,local-path-api,1,6
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-business-inventory.php,local-path-api,1,18
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-candidates.php,local-path-api,1,5
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-district-counts.php,local-path-api,1,12
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-district-review.php,local-path-api,1,11
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-evidence.php,local-path-api,2,5 20
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-geographic-evidence.php,local-path-api,1,11
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-directorist-hierarchy.php,local-path-api,1,8
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-district-services.php,request-context,1,6
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-district-services.php,local-path-api,1,9
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-preview-status.php,local-path-api,1,5
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-province-approved.php,local-path-api,1,5
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tests/test-province-render.php,local-path-api,1,55
+plugins-snapshot,plugins/hmt-central-core/modules/integrated-pilot/tools-content-audit.php,local-path-api,1,4
+plugins-snapshot,plugins/hmt-central-map/admin/edit-city.php,local-path-api,1,42
+plugins-snapshot,plugins/hmt-central-map/admin/media.php,local-path-api,1,20
+plugins-snapshot,plugins/hmt-central-map/frontend/cities.json,old-web-base,162,21 22 42 43 63 64 84 85 105 106 126 127 147 148 168 169 189 190 210 211 231 232 252 253 273 274 294 295 315 316 336 337 357 358 378 379 399 400 420 421 441 442 462 463 483 484 504 505 525 526 546 547 567 568 588 589 609 610 630 631 651 652 672 673 693 694 714 715 735 736 756 757 777 778 798 799 819 820 840 841 861 862 882 883 903 904 924 925 945 946 966 967 987 988 1008 1009 1029 1030 1050 1051 1071 1072 1092 1093 1113 1114 1134 1135 1155 1156 1175 1176 1196 1197 1217 1218 1238 1239 1259 1260 1280 1281 1301 1302 1322 1323 1343 1344 1364 1365 1385 1386 1406 1407 1427 1428 1448 1449 1469 1470 1490 1491 1511 1512 1532 1533 1553 1554 1574 1575 1595 1596 1616 1617 1637 1638 1658 1659 1679 1680 1700 1701
+plugins-snapshot,plugins/hmt-central-map/frontend/cities.json,hmt-test-prefix,162,21 22 42 43 63 64 84 85 105 106 126 127 147 148 168 169 189 190 210 211 231 232 252 253 273 274 294 295 315 316 336 337 357 358 378 379 399 400 420 421 441 442 462 463 483 484 504 505 525 526 546 547 567 568 588 589 609 610 630 631 651 652 672 673 693 694 714 715 735 736 756 757 777 778 798 799 819 820 840 841 861 862 882 883 903 904 924 925 945 946 966 967 987 988 1008 1009 1029 1030 1050 1051 1071 1072 1092 1093 1113 1114 1134 1135 1155 1156 1175 1176 1196 1197 1217 1218 1238 1239 1259 1260 1280 1281 1301 1302 1322 1323 1343 1344 1364 1365 1385 1386 1406 1407 1427 1428 1448 1449 1469 1470 1490 1491 1511 1512 1532 1533 1553 1554 1574 1575 1595 1596 1616 1617 1637 1638 1658 1659 1679 1680 1700 1701
+plugins-snapshot,plugins/hmt-central-map/frontend/map.js,hmt-test-prefix,1,133
+plugins-snapshot,plugins/hmt-central-map/hmt-central-map.php,local-path-api,12,50 52 53 54 57 61 65 69 72 73 76 80
+plugins-snapshot,plugins/hmt-central-map/includes/central-bridge.php,hmt-test-prefix,2,126 127
+plugins-snapshot,plugins/hmt-central-map/includes/central-bridge.php,request-context,1,112
+plugins-snapshot,plugins/hmt-central-map/includes/media-security.php,hmt-test-prefix,1,55
+plugins-snapshot,plugins/hmt-central-map/includes/media-security.php,request-context,1,39
+plugins-snapshot,plugins/hmt-central-map/includes/media-security.php,transport,1,55
+plugins-snapshot,plugins/hmt-central-map/includes/registry.php,local-path-api,1,8
+plugins-snapshot,plugins/hmt-central-map/includes/rest-api.php,local-path-api,1,28
+plugins-snapshot,plugins/hmt-central-map/includes/write-lock.php,environment,1,11
+plugins-snapshot,plugins/hmt-central-registry/data/bartin-home.php,home-url,1,7
+plugins-snapshot,plugins/hmt-central-registry/data/registry.json,old-web-base,21,935 940 945 950 955 960 965 970 975 980 985 990 995 1000 1005 1010 1015 1020 1025 1030 1035
+plugins-snapshot,plugins/hmt-central-registry/data/registry.json,hmt-test-prefix,21,935 940 945 950 955 960 965 970 975 980 985 990 995 1000 1005 1010 1015 1020 1025 1030 1035
+plugins-snapshot,plugins/hmt-central-registry/data/registry.json,transport,7,943 948 953 958 963 968 978
+plugins-snapshot,plugins/hmt-central-registry/data/staging-audit.php,old-web-base,63,10 14 34 54 70 86 98 117 135 155 173 193 213 233 251 268 287 306 313 332 351 372 390 399 417 429 442 455 468 481 494 507 520 531 542 553 564 583 602 621 640 659 678 697 716 735 754 773 792 811 830 849 868 887 906 925 944 963 979 994 1013 1031 1049
+plugins-snapshot,plugins/hmt-central-registry/data/staging-audit.php,hmt-test-prefix,63,10 14 34 54 70 86 98 117 135 155 173 193 213 233 251 268 287 306 313 332 351 372 390 399 417 429 442 455 468 481 494 507 520 531 542 553 564 583 602 621 640 659 678 697 716 735 754 773 792 811 830 849 868 887 906 925 944 963 979 994 1013 1031 1049
+plugins-snapshot,plugins/hmt-central-registry/data/zonguldak-en-images.json,transport,104,6 14 24 34 35 48 60 68 76 84 85 98 106 114 122 130 138 146 154 162 163 176 184 192 200 208 216 224 225 238 246 254 262 263 276 284 285 298 306 314 322 323 336 344 352 360 368 369 382 390 398 399 412 420 428 429 442 450 451 464 472 480 488 489 502 510 518 526 534 535 548 556 564 572 573 586 594 602 603 616 624 625 638 646 654 662 670 671 684 692 700 701 714 722 730 731 744 752 760 768 769 782 790 791
+plugins-snapshot,plugins/hmt-central-registry/data/zonguldak-quality-audit.php,old-web-base,47,10 14 27 44 61 74 93 112 129 145 158 175 188 203 217 231 246 260 274 288 304 318 333 347 360 378 393 409 424 439 456 471 488 503 520 535 552 570 588 605 622 639 656 673 688 703 718
+plugins-snapshot,plugins/hmt-central-registry/data/zonguldak-quality-audit.php,hmt-test-prefix,47,10 14 27 44 61 74 93 112 129 145 158 175 188 203 217 231 246 260 274 288 304 318 333 347 360 378 393 409 424 439 456 471 488 503 520 535 552 570 588 605 622 639 656 673 688 703 718
+plugins-snapshot,plugins/hmt-central-registry/hmt-central-registry.php,local-path-api,17,13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 30
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-bartin-editorial.php,home-url,3,55 56 79
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-bartin-editorial.php,local-path-api,1,16
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-bartin-editorial.php,transport,1,33
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-guide-navigation.php,old-web-base,1,54
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-guide-navigation.php,hmt-test-prefix,1,54
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-guide-navigation.php,home-url,1,54
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-guide-navigation.php,request-context,2,187 192
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-guide-navigation.php,local-path-api,1,9
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-health-first-content.php,old-web-base,1,11
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-health-first-content.php,hmt-test-prefix,1,11
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-health-first-content.php,home-url,2,11 18
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-audit.php,old-web-base,2,9 91
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-audit.php,hmt-test-prefix,2,9 91
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-audit.php,home-url,3,8 26 90
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-audit.php,request-context,2,43 52
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-audit.php,local-path-api,2,12 92
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-design.php,old-web-base,1,5
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-design.php,hmt-test-prefix,1,5
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-design.php,home-url,1,9
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry-design.php,environment,2,5 9
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-registry.php,local-path-api,1,8
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-topic-seo.php,old-web-base,1,7
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-topic-seo.php,hmt-test-prefix,1,7
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-topic-seo.php,home-url,1,7
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php,old-web-base,1,4
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php,hmt-test-prefix,1,4
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php,home-url,1,10
+plugins-snapshot,plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php,local-path-api,1,33
+plugins-snapshot,plugins/hmt-central-registry/tests/audit-snapshot.php,old-web-base,1,9
+plugins-snapshot,plugins/hmt-central-registry/tests/audit-snapshot.php,hmt-test-prefix,2,9 22
+plugins-snapshot,plugins/hmt-central-registry/tests/audit-snapshot.php,request-context,1,5
+plugins-snapshot,plugins/hmt-central-registry/tests/audit-snapshot.php,local-path-api,1,3
+plugins-snapshot,plugins/hmt-central-registry/tests/health-first-content.php,local-path-api,2,3 5
+plugins-snapshot,plugins/hmt-central-registry/tests/run.php,old-web-base,1,12
+plugins-snapshot,plugins/hmt-central-registry/tests/run.php,hmt-test-prefix,1,12
+plugins-snapshot,plugins/hmt-central-registry/tests/run.php,local-path-api,4,5 6 7 8
+plugins-snapshot,plugins/hmt-central-registry/tests/source-compatibility.php,hmt-test-prefix,1,23
+plugins-snapshot,plugins/hmt-central-registry/tests/source-compatibility.php,home-url,3,22 23 40
+plugins-snapshot,plugins/hmt-central-registry/tests/source-compatibility.php,request-context,1,24
+plugins-snapshot,plugins/hmt-central-registry/tests/source-compatibility.php,local-path-api,1,86
+plugins-snapshot,plugins/hmt-central-registry/tests/source-compatibility.php,transport,1,53
+plugins-snapshot,plugins/hmt-central-registry/tests/typography.php,old-web-base,1,52
+plugins-snapshot,plugins/hmt-central-registry/tests/typography.php,hmt-test-prefix,1,52
+plugins-snapshot,plugins/hmt-central-registry/tests/typography.php,home-url,1,13
+plugins-snapshot,plugins/hmt-central-registry/tests/typography.php,local-path-api,1,3
+plugins-snapshot,plugins/hmt-central-registry/tests/wordpress-guide-navigation.php,hmt-test-prefix,1,29
+plugins-snapshot,plugins/hmt-central-registry/tests/wordpress-guide-navigation.php,request-context,1,44
+plugins-snapshot,plugins/hmt-contact-editorial/assets/contact-page.html,hmt-test-prefix,5,47 65 75 88 93
+plugins-snapshot,plugins/hmt-contact-editorial/assets/contact-site-footer.html,hmt-test-prefix,4,4 6 8 9
+plugins-snapshot,plugins/hmt-contact-editorial/assets/contact-site-header.html,hmt-test-prefix,8,2 4 5 6 7 8 10 12
+plugins-snapshot,plugins/hmt-contact-editorial/hmt-contact-editorial.php,local-path-api,3,19 92 93
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,old-web-base,1,4
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,hmt-test-prefix,2,3 4
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,transport,1,35
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,home-url,6,23 26 33 36 37 52
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,local-path-api,1,72
+plugins-snapshot,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,transport,1,55
+plugins-snapshot,plugins/hmt-design-center/hmt-design-center.php,home-url,3,131 185 190
+plugins-snapshot,plugins/hmt-design-center/hmt-design-center.php,local-path-api,2,11 282
+plugins-snapshot,plugins/hmt-design-center/includes/accommodation-editorial.php,local-path-api,1,188
+plugins-snapshot,plugins/hmt-design-center/includes/listing-card-actions.php,local-path-api,1,23
+plugins-snapshot,plugins/hmt-design-center/includes/restaurants-editorial.php,home-url,2,115 116
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php,hmt-test-prefix,1,353
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php,home-url,3,35 336 392
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php,request-context,2,35 49
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php,environment,7,34 38 310 325 344 355 411
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php,local-path-api,2,314 406
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/includes/all-businesses-zonguldak.php,hmt-test-prefix,1,2
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/includes/all-businesses-zonguldak.php,home-url,1,9
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/includes/all-businesses-zonguldak.php,local-path-api,2,4 5
+plugins-snapshot,plugins/hmt-directorist-konu-senkronu/includes/enhanced-detail-template.php,home-url,2,11 39
+plugins-snapshot,plugins/hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php,hmt-test-prefix,3,4 18 187
+plugins-snapshot,plugins/hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php,home-url,4,17 106 127 186
+plugins-snapshot,plugins/hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php,request-context,2,17 186
+plugins-snapshot,plugins/hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php,transport,2,48 49
+plugins-snapshot,plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php,home-url,2,21 40
+plugins-snapshot,plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php,local-path-api,1,43
+plugins-snapshot,plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php,transport,1,22
+plugins-snapshot,plugins/hmt-economy-zonguldak/includes/content.php,home-url,1,8
+plugins-snapshot,plugins/hmt-economy-zonguldak/includes/content.php,transport,3,7 110 122
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.css,old-web-base,2,6 98
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.css,hmt-test-prefix,2,6 98
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.css,transport,2,6 98
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.js,old-web-base,2,5 6
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.js,hmt-test-prefix,3,3 5 6
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-hero-seo.js,transport,2,5 6
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-intro.js,hmt-test-prefix,1,5
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-last-two-server.html,old-web-base,3,5 12 19
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-last-two-server.html,hmt-test-prefix,3,5 12 19
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-last-two-server.html,transport,2,5 12
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-last-two.js,hmt-test-prefix,1,5
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five-server.html,old-web-base,9,5 6 10 11 15 16 20 25 26
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five-server.html,hmt-test-prefix,9,5 6 10 11 15 16 20 25 26
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five-server.html,transport,5,5 10 15 20 25
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five.js,old-web-base,2,6 7
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five.js,hmt-test-prefix,3,5 6 7
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-next-five.js,transport,1,7
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-sections.js,old-web-base,5,40 45 49 50 51
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-sections.js,hmt-test-prefix,6,5 40 45 49 50 51
+plugins-snapshot,plugins/hmt-events-editorial-only/assets/events-sections.js,transport,3,49 50 51
+plugins-snapshot,plugins/hmt-events-editorial-only/hmt-events-editorial-only.php,hmt-test-prefix,1,4
+plugins-snapshot,plugins/hmt-events-editorial-only/hmt-events-editorial-only.php,home-url,1,66
+plugins-snapshot,plugins/hmt-events-editorial-only/hmt-events-editorial-only.php,local-path-api,1,46
+plugins-snapshot,plugins/hmt-events-editorial-only/hmt-events-editorial-only.php,transport,5,69 163 164 165 178
+plugins-snapshot,plugins/hmt-footer-bridge/hmt-footer-bridge.php,hmt-test-prefix,1,13
+plugins-snapshot,plugins/hmt-footer-bridge/hmt-footer-bridge.php,home-url,8,12 17 18 19 20 21 60 62
+plugins-snapshot,plugins/hmt-footer-bridge/hmt-footer-bridge.php,request-context,1,12
+plugins-snapshot,plugins/hmt-gallery-audit/hmt-gallery-audit.php,hmt-test-prefix,2,11 43
+plugins-snapshot,plugins/hmt-gallery-audit/hmt-gallery-audit.php,home-url,2,10 42
+plugins-snapshot,plugins/hmt-gallery-audit/hmt-gallery-audit.php,request-context,3,10 42 53
+plugins-snapshot,plugins/hmt-health-zonguldak/assets/health.js,old-web-base,1,6
+plugins-snapshot,plugins/hmt-health-zonguldak/assets/health.js,hmt-test-prefix,2,3 6
+plugins-snapshot,plugins/hmt-health-zonguldak/assets/health.js,transport,3,110 111 218
+plugins-snapshot,plugins/hmt-health-zonguldak/first-render.php,home-url,1,9
+plugins-snapshot,plugins/hmt-health-zonguldak/first-render.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-health-zonguldak/first-render.php,transport,1,40
+plugins-snapshot,plugins/hmt-health-zonguldak/health-sections.json,transport,2,3 44
+plugins-snapshot,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,old-web-base,1,97
+plugins-snapshot,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,hmt-test-prefix,1,97
+plugins-snapshot,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,home-url,7,37 41 57 60 61 83 97
+plugins-snapshot,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,local-path-api,2,11 21
+plugins-snapshot,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,transport,1,84
+plugins-snapshot,plugins/hmt-health-zonguldak/tests/first-render.php,local-path-api,1,3
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,old-web-base,1,4
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,hmt-test-prefix,2,3 4
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,transport,1,22
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/first-render.json,old-web-base,4,5 7 60 66
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/first-render.json,hmt-test-prefix,4,5 7 60 66
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,home-url,6,22 25 45 48 49 66
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,local-path-api,1,86
+plugins-snapshot,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,transport,1,69
+plugins-snapshot,plugins/hmt-hospital-15-demo/hmt-hospital-15-demo.php,home-url,1,71
+plugins-snapshot,plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php,hmt-test-prefix,2,4 24
+plugins-snapshot,plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php,home-url,4,19 65 172 428
+plugins-snapshot,plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php,request-context,1,19
+plugins-snapshot,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,old-web-base,2,38 53
+plugins-snapshot,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,hmt-test-prefix,3,38 52 53
+plugins-snapshot,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,transport,2,38 53
+plugins-snapshot,plugins/hmt-medical-zonguldak/assets/medical.js,old-web-base,1,6
+plugins-snapshot,plugins/hmt-medical-zonguldak/assets/medical.js,hmt-test-prefix,2,3 6
+plugins-snapshot,plugins/hmt-medical-zonguldak/assets/medical.js,transport,1,75
+plugins-snapshot,plugins/hmt-medical-zonguldak/first-render.json,old-web-base,4,7 89 94 103
+plugins-snapshot,plugins/hmt-medical-zonguldak/first-render.json,hmt-test-prefix,4,7 89 94 103
+plugins-snapshot,plugins/hmt-medical-zonguldak/first-render.json,transport,1,7
+plugins-snapshot,plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php,home-url,6,49 50 59 64 88 117
+plugins-snapshot,plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php,local-path-api,1,132
+plugins-snapshot,plugins/hmt-mobile-audit/hmt-mobile-audit.php,hmt-test-prefix,1,12
+plugins-snapshot,plugins/hmt-mobile-audit/hmt-mobile-audit.php,home-url,3,11 84 99
+plugins-snapshot,plugins/hmt-mobile-audit/hmt-mobile-audit.php,request-context,1,11
+plugins-snapshot,plugins/hmt-municipality-zonguldak/assets/municipality.css,hmt-test-prefix,15,12 22 31 37 38 39 40 41 42 73 80 81 82 109 125
+plugins-snapshot,plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php,home-url,2,19 35
+plugins-snapshot,plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php,transport,1,20
+plugins-snapshot,plugins/hmt-municipality-zonguldak/includes/content.php,transport,3,12 34 69
+plugins-snapshot,plugins/hmt-opticians-zonguldak/assets/opticians.js,old-web-base,1,4
+plugins-snapshot,plugins/hmt-opticians-zonguldak/assets/opticians.js,hmt-test-prefix,2,3 4
+plugins-snapshot,plugins/hmt-opticians-zonguldak/assets/opticians.js,transport,1,22
+plugins-snapshot,plugins/hmt-opticians-zonguldak/first-render.json,old-web-base,4,5 7 60 66
+plugins-snapshot,plugins/hmt-opticians-zonguldak/first-render.json,hmt-test-prefix,4,5 7 60 66
+plugins-snapshot,plugins/hmt-opticians-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,home-url,6,23 26 40 43 44 61
+plugins-snapshot,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,local-path-api,1,81
+plugins-snapshot,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,transport,1,64
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,old-web-base,2,4 64
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,hmt-test-prefix,3,3 4 64
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,transport,1,64
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/first-render.json,old-web-base,5,5 7 51 56 89
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/first-render.json,hmt-test-prefix,5,5 7 51 56 89
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,home-url,6,23 26 33 36 37 52
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,local-path-api,1,71
+plugins-snapshot,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,transport,1,55
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,old-web-base,1,4
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,hmt-test-prefix,2,3 4
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,transport,1,25
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,home-url,6,30 35 56 59 60 81
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,local-path-api,1,101
+plugins-snapshot,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,transport,1,84
+plugins-snapshot,plugins/hmt-psychology-zonguldak/assets/psychology.js,old-web-base,1,4
+plugins-snapshot,plugins/hmt-psychology-zonguldak/assets/psychology.js,hmt-test-prefix,2,3 4
+plugins-snapshot,plugins/hmt-psychology-zonguldak/assets/psychology.js,transport,1,30
+plugins-snapshot,plugins/hmt-psychology-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+plugins-snapshot,plugins/hmt-psychology-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+plugins-snapshot,plugins/hmt-psychology-zonguldak/first-render.json,transport,1,5
+plugins-snapshot,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,home-url,6,23 26 33 36 37 52
+plugins-snapshot,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,local-path-api,1,71
+plugins-snapshot,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,transport,1,55
+plugins-snapshot,plugins/hmt-seo-source-audit/hmt-seo-source-audit.php,local-path-api,7,9 10 11 12 13 14 15
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-hmt-seo-profile-resolver.php,old-web-base,1,4
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-hmt-seo-profile-resolver.php,hmt-test-prefix,3,4 11 31
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-metadata-audit.php,hmt-test-prefix,1,27
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-source-audit.php,old-web-base,1,4
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-source-audit.php,hmt-test-prefix,1,4
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/class-source-audit.php,home-url,1,7
+plugins-snapshot,plugins/hmt-seo-source-audit/includes/staging-runtime.php,request-context,1,6
+plugins-snapshot,plugins/hmt-shared-design-shell/hmt-shared-design-shell.php,home-url,4,19 22 32 33
+plugins-snapshot,plugins/hmt-shared-design-shell/hmt-shared-design-shell.php,local-path-api,2,51 55
+plugins-snapshot,plugins/hmt-shopping-native-bridge/hmt-shopping-native-bridge.php,home-url,1,121
+plugins-snapshot,plugins/hmt-shopping-zonguldak/guide.php,old-web-base,1,7
+plugins-snapshot,plugins/hmt-shopping-zonguldak/guide.php,hmt-test-prefix,1,7
+plugins-snapshot,plugins/hmt-shopping-zonguldak/hmt-shopping-zonguldak.php,old-web-base,1,15
+plugins-snapshot,plugins/hmt-shopping-zonguldak/hmt-shopping-zonguldak.php,hmt-test-prefix,2,11 15
+plugins-snapshot,plugins/hmt-shopping-zonguldak/hmt-shopping-zonguldak.php,request-context,1,10
+plugins-snapshot,plugins/hmt-shopping-zonguldak/hmt-shopping-zonguldak.php,local-path-api,1,19
+plugins-snapshot,plugins/hmt-sistem/hmt-sistem.php,old-web-base,4,167 168 209 210
+plugins-snapshot,plugins/hmt-sistem/hmt-sistem.php,hmt-test-prefix,4,167 168 209 210
+plugins-snapshot,plugins/hmt-sistem/hmt-sistem.php,home-url,16,167 204 205 207 209 213 229 237 270 271 723 725 1048 1049 1050 1051
+plugins-snapshot,plugins/hmt-sistem/hmt-sistem.php,site-url,2,168 210
+plugins-snapshot,plugins/hmt-sistem/hmt-sistem.php,transport,18,32 33 34 35 36 37 38 42 43 44 45 208 511 512 513 514 515 516
+plugins-snapshot,plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php,old-web-base,1,20
+plugins-snapshot,plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php,hmt-test-prefix,1,20
+plugins-snapshot,plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php,home-url,3,19 34 36
+plugins-snapshot,plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php,transport,1,20
+plugins-snapshot,plugins/hmt-sports-zonguldak/includes/content.php,old-web-base,3,35 70 71
+plugins-snapshot,plugins/hmt-sports-zonguldak/includes/content.php,hmt-test-prefix,3,35 70 71
+plugins-snapshot,plugins/hmt-sports-zonguldak/includes/content.php,local-path-api,1,6
+plugins-snapshot,plugins/hmt-sports-zonguldak/includes/content.php,transport,4,35 70 71 119
+plugins-snapshot,plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php,old-web-base,1,16
+plugins-snapshot,plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php,hmt-test-prefix,1,16
+plugins-snapshot,plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php,home-url,1,16
+plugins-snapshot,plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php,environment,2,21 23
+plugins-snapshot,plugins/hmt-topic-seo-center/hmt-topic-seo-center.php,home-url,1,24
+plugins-snapshot,plugins/hmt-topic-seo-center/hmt-topic-seo-center.php,request-context,1,26
+plugins-snapshot,plugins/hmt-topic-seo-center/hmt-topic-seo-center.php,local-path-api,1,13
+plugins-snapshot,plugins/hmt-topic-seo-center/includes/class-hmt-topic-seo-owner.php,old-web-base,1,4
+plugins-snapshot,plugins/hmt-topic-seo-center/includes/class-hmt-topic-seo-owner.php,hmt-test-prefix,2,4 5
+plugins-snapshot,plugins/hmt-topic-seo-center/includes/class-hmt-topic-seo-owner.php,local-path-api,2,9 197
+plugins-snapshot,plugins/hmt-topic-seo-center/includes/profiles.php,transport,1,8
+plugins-snapshot,plugins/hmt-transport-probe/hmt-transport-probe.php,old-web-base,1,16
+plugins-snapshot,plugins/hmt-transport-probe/hmt-transport-probe.php,hmt-test-prefix,1,16
+plugins-snapshot,plugins/hmt-travel-hub/hmt-travel-hub.php,local-path-api,9,9 19 20 23 29 40 43 46 49
+plugins-snapshot,plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php,old-web-base,1,5
+plugins-snapshot,plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php,hmt-test-prefix,1,5
+plugins-snapshot,plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php,home-url,1,9
+plugins-snapshot,plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php,local-path-api,1,115
+plugins-snapshot,plugins/hmt-travel-hub/includes/class-hmt-travel-widgets.php,local-path-api,1,82
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php,old-web-base,1,16
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php,hmt-test-prefix,1,16
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php,home-url,2,15 28
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php,transport,1,16
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/includes/content.php,old-web-base,5,35 44 56 62 82
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/includes/content.php,hmt-test-prefix,5,35 44 56 62 82
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/includes/content.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-zonguldak-about-guide/includes/content.php,transport,5,35 44 56 62 82
+plugins-snapshot,plugins/hmt-zonguldak-egitim-editorial/education.html,old-web-base,10,2 16 25 35 45 55 63 73 83 93
+plugins-snapshot,plugins/hmt-zonguldak-egitim-editorial/education.html,hmt-test-prefix,10,2 16 25 35 45 55 63 73 83 93
+plugins-snapshot,plugins/hmt-zonguldak-egitim-editorial/education.html,transport,9,2 16 25 35 45 55 63 73 83
+plugins-snapshot,plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php,home-url,1,66
+plugins-snapshot,plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php,local-path-api,1,39
+plugins-snapshot,plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php,old-web-base,1,76
+plugins-snapshot,plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php,hmt-test-prefix,2,20 76
+plugins-snapshot,plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php,request-context,1,18
+plugins-snapshot,plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php,transport,1,76
+plugins-snapshot,plugins/hmt-zonguldak-egitim/hmt-zonguldak-egitim.php,old-web-base,1,14
+plugins-snapshot,plugins/hmt-zonguldak-egitim/hmt-zonguldak-egitim.php,hmt-test-prefix,1,14
+plugins-snapshot,plugins/hmt-zonguldak-egitim/hmt-zonguldak-egitim.php,local-path-api,1,46
+plugins-snapshot,plugins/hmt-zonguldak-egitim/hmt-zonguldak-egitim.php,transport,2,14 47
+plugins-snapshot,plugins/hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge.php,local-path-api,1,43
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/assets/home.css,hmt-test-prefix,10,13 14 15 32 38 57 58 70 72 98
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php,old-web-base,1,23
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php,hmt-test-prefix,1,23
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php,home-url,2,22 103
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php,transport,1,23
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/includes/profile.php,old-web-base,5,7 10 13 16 19
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/includes/profile.php,hmt-test-prefix,5,7 10 13 16 19
+plugins-snapshot,plugins/hmt-zonguldak-home-refine/includes/profile.php,transport,5,7 10 13 16 19
+plugins-snapshot,plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php,home-url,1,28
+plugins-snapshot,plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php,local-path-api,1,10
+plugins-snapshot,plugins/hmt-zonguldak-tarih-veri/assets/history.css,hmt-test-prefix,1,6
+plugins-snapshot,plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php,home-url,1,167
+plugins-snapshot,plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php,local-path-api,1,53
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/content.json,old-web-base,12,168 188 224 244 248 268 272 276 280 300 316 320
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/content.json,hmt-test-prefix,12,168 188 224 244 248 268 272 276 280 300 316 320
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php,old-web-base,11,58 59 60 61 62 63 64 65 66 67 121
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php,hmt-test-prefix,11,58 59 60 61 62 63 64 65 66 67 121
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php,request-context,1,130
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php,local-path-api,2,46 51
+plugins-snapshot,plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php,transport,11,58 59 60 61 62 63 64 65 66 67 121
+plugins-snapshot,plugins/interactive-svg-map/classes/class.interactive.map.php,local-path-api,8,36 37 51 60 61 62 63 79
+local-git-5c227d7,hmt-central-registry/data/registry.json,old-web-base,21,934 939 944 949 954 959 964 969 974 979 984 989 994 999 1004 1009 1014 1019 1024 1029 1034
+local-git-5c227d7,hmt-central-registry/data/registry.json,hmt-test-prefix,21,934 939 944 949 954 959 964 969 974 979 984 989 994 999 1004 1009 1014 1019 1024 1029 1034
+local-git-5c227d7,hmt-central-registry/data/registry.json,transport,7,942 947 952 957 962 967 977
+local-git-5c227d7,hmt-central-registry/hmt-central-registry.php,local-path-api,13,13 14 15 16 17 18 19 20 21 22 23 24 26
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-guide-navigation.php,request-context,2,150 155
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-guide-navigation.php,local-path-api,1,9
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-health-first-content.php,old-web-base,1,11
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-health-first-content.php,hmt-test-prefix,1,11
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-health-first-content.php,home-url,2,11 18
+local-git-5c227d7,hmt-central-registry/includes/class-hmt-registry.php,local-path-api,1,8
+local-git-5c227d7,hmt-central-registry/tests/health-first-content.php,local-path-api,2,3 5
+local-git-5c227d7,hmt-central-registry/tests/run.php,old-web-base,1,12
+local-git-5c227d7,hmt-central-registry/tests/run.php,hmt-test-prefix,1,12
+local-git-5c227d7,hmt-central-registry/tests/run.php,local-path-api,4,5 6 7 8
+local-git-5c227d7,hmt-central-registry/tests/source-compatibility.php,hmt-test-prefix,1,23
+local-git-5c227d7,hmt-central-registry/tests/source-compatibility.php,home-url,3,22 23 40
+local-git-5c227d7,hmt-central-registry/tests/source-compatibility.php,request-context,1,24
+local-git-5c227d7,hmt-central-registry/tests/source-compatibility.php,local-path-api,1,86
+local-git-5c227d7,hmt-central-registry/tests/source-compatibility.php,transport,1,53
+local-git-5c227d7,hmt-central-registry/tests/wordpress-guide-navigation.php,hmt-test-prefix,1,29
+local-git-5c227d7,hmt-central-registry/tests/wordpress-guide-navigation.php,request-context,1,44
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,old-web-base,1,4
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,hmt-test-prefix,2,3 4
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/assets/dentistry.js,transport,1,35
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,home-url,6,23 26 33 36 37 52
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,local-path-api,1,72
+local-git-5c227d7,plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php,transport,1,55
+local-git-5c227d7,plugins/hmt-health-zonguldak/assets/health.js,old-web-base,1,6
+local-git-5c227d7,plugins/hmt-health-zonguldak/assets/health.js,hmt-test-prefix,2,3 6
+local-git-5c227d7,plugins/hmt-health-zonguldak/assets/health.js,transport,3,110 111 218
+local-git-5c227d7,plugins/hmt-health-zonguldak/first-render.php,home-url,1,9
+local-git-5c227d7,plugins/hmt-health-zonguldak/first-render.php,local-path-api,1,10
+local-git-5c227d7,plugins/hmt-health-zonguldak/first-render.php,transport,1,40
+local-git-5c227d7,plugins/hmt-health-zonguldak/health-sections.json,transport,2,3 44
+local-git-5c227d7,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,old-web-base,1,97
+local-git-5c227d7,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,hmt-test-prefix,1,97
+local-git-5c227d7,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,home-url,7,37 41 57 60 61 83 97
+local-git-5c227d7,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,local-path-api,2,11 21
+local-git-5c227d7,plugins/hmt-health-zonguldak/hmt-health-zonguldak.php,transport,1,84
+local-git-5c227d7,plugins/hmt-health-zonguldak/tests/first-render.php,local-path-api,1,3
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,old-web-base,1,4
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,hmt-test-prefix,2,3 4
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/assets/hearing.js,transport,1,22
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/first-render.json,old-web-base,4,5 7 60 66
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/first-render.json,hmt-test-prefix,4,5 7 60 66
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,home-url,6,22 25 45 48 49 66
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,local-path-api,1,86
+local-git-5c227d7,plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php,transport,1,69
+local-git-5c227d7,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,old-web-base,2,38 53
+local-git-5c227d7,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,hmt-test-prefix,3,38 52 53
+local-git-5c227d7,plugins/hmt-medical-live-fix/hmt-medical-live-fix.php,transport,2,38 53
+local-git-5c227d7,plugins/hmt-medical-zonguldak/assets/medical.js,old-web-base,1,6
+local-git-5c227d7,plugins/hmt-medical-zonguldak/assets/medical.js,hmt-test-prefix,2,3 6
+local-git-5c227d7,plugins/hmt-medical-zonguldak/assets/medical.js,transport,1,75
+local-git-5c227d7,plugins/hmt-medical-zonguldak/first-render.json,old-web-base,4,7 89 94 103
+local-git-5c227d7,plugins/hmt-medical-zonguldak/first-render.json,hmt-test-prefix,4,7 89 94 103
+local-git-5c227d7,plugins/hmt-medical-zonguldak/first-render.json,transport,1,7
+local-git-5c227d7,plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php,home-url,6,49 50 59 64 88 117
+local-git-5c227d7,plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php,local-path-api,1,132
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/assets/opticians.js,old-web-base,1,4
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/assets/opticians.js,hmt-test-prefix,2,3 4
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/assets/opticians.js,transport,1,22
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/first-render.json,old-web-base,4,5 7 60 66
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/first-render.json,hmt-test-prefix,4,5 7 60 66
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,home-url,6,23 26 40 43 44 61
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,local-path-api,1,81
+local-git-5c227d7,plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php,transport,1,64
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,old-web-base,2,4 64
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,hmt-test-prefix,3,3 4 64
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/assets/pharmacies.js,transport,1,64
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/first-render.json,old-web-base,5,5 7 51 56 89
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/first-render.json,hmt-test-prefix,5,5 7 51 56 89
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,home-url,6,23 26 33 36 37 52
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,local-path-api,1,71
+local-git-5c227d7,plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php,transport,1,55
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,old-web-base,1,4
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,hmt-test-prefix,2,3 4
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/assets/clinics.js,transport,1,25
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,home-url,6,30 35 56 59 60 81
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,local-path-api,1,101
+local-git-5c227d7,plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php,transport,1,84
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/assets/psychology.js,old-web-base,1,4
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/assets/psychology.js,hmt-test-prefix,2,3 4
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/assets/psychology.js,transport,1,30
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/first-render.json,old-web-base,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/first-render.json,hmt-test-prefix,4,5 7 55 61
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/first-render.json,transport,1,5
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,home-url,6,23 26 33 36 37 52
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,local-path-api,1,71
+local-git-5c227d7,plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php,transport,1,55
+local-git-5c227d7,reference/hmt-handoff-20261127/home/check-home.php,old-web-base,1,5
+local-git-5c227d7,reference/hmt-handoff-20261127/home/check-home.php,hmt-test-prefix,3,5 79 115
+local-git-5c227d7,reference/hmt-handoff-20261127/home/check-home.php,home-url,5,28 30 72 92 109
+local-git-5c227d7,reference/hmt-handoff-20261127/home/check-home.php,request-context,2,27 84
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/check-atomic.php,old-web-base,1,15
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/check-atomic.php,hmt-test-prefix,1,15
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/check-atomic.php,local-path-api,1,24
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/check-atomic.php,transport,1,36
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-atomic-preview.php,old-web-base,1,11
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-atomic-preview.php,hmt-test-prefix,1,11
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-atomic-preview.php,local-path-api,3,3 4 5
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-runtime.php,old-web-base,3,12 13 31
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-runtime.php,hmt-test-prefix,3,12 13 31
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-runtime.php,local-path-api,1,54
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-schema.php,old-web-base,1,8
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-schema.php,hmt-test-prefix,1,8
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-dentistry-schema.php,transport,2,14 41
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-visible-heading.php,old-web-base,2,7 8
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/class-visible-heading.php,hmt-test-prefix,2,7 8
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/staging-runtime.php,request-context,1,6
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/review-overlay/hmt-seo-source-audit/includes/staging-runtime.php,local-path-api,3,8 13 16
+local-git-5c227d7,reference/hmt-handoff-20261127/seo/rollback-files/hmt-seo-source-audit/includes/staging-runtime.php,request-context,1,6
+local-git-5c227d7,reference/hmt-handoff-20261127/transfer/check-transfer.php,old-web-base,1,6
+local-git-5c227d7,reference/hmt-handoff-20261127/transfer/check-transfer.php,hmt-test-prefix,2,6 42
+local-git-5c227d7,reference/zonguldak-shopping-first-paint-v2-2026-11-24.html,old-web-base,2,14 105
+local-git-5c227d7,reference/zonguldak-shopping-first-paint-v2-2026-11-24.html,hmt-test-prefix,3,14 93 105
+local-git-5c227d7,reference/zonguldak-shopping-first-paint-v2-2026-11-24.html,transport,1,14
+local-git-5c227d7,reference/zonguldak-shopping-premium-2026-11-24.html,old-web-base,12,79 112 130 136 144 150 182 183 202 222 223 257
+local-git-5c227d7,reference/zonguldak-shopping-premium-2026-11-24.html,hmt-test-prefix,14,79 112 130 136 144 150 182 183 191 202 222 223 227 257
+local-git-5c227d7,reference/zonguldak-shopping-premium-2026-11-24.html,transport,7,79 112 130 136 144 150 223
+branch-63dd97b-selected,class-hmt-guide-navigation.php,request-context,2,150 155
+branch-63dd97b-selected,class-hmt-guide-navigation.php,local-path-api,1,9
+branch-63dd97b-selected,class-hmt-health-first-content.php,old-web-base,1,11
+branch-63dd97b-selected,class-hmt-health-first-content.php,hmt-test-prefix,1,11
+branch-63dd97b-selected,class-hmt-health-first-content.php,home-url,2,11 18
+branch-63dd97b-selected,field.mjs,old-web-base,1,297
+branch-63dd97b-selected,field.mjs,hmt-test-prefix,4,225 226 227 297
+branch-63dd97b-selected,session.mjs,hmt-test-prefix,5,9 10 11 12 29
+branch-63dd97b-selected,session.mjs,transport,1,29
+verified-installed-pilot,class-hmt-health-first-content.php,old-web-base,1,99
+verified-installed-pilot,class-hmt-health-first-content.php,hmt-test-prefix,1,99
+verified-installed-pilot,class-hmt-health-first-content.php,home-url,3,99 172 236
+verified-installed-pilot,class-hmt-health-first-content.php,local-path-api,1,309
+verified-installed-pilot,first-render.en.json,transport,1,5
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,old-web-base,2,111 112
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,hmt-test-prefix,4,111 112 118 388
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,home-url,3,35 371 427
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,wp-address-options,2,111 112
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,request-context,3,35 49 116
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,environment,8,34 38 110 345 360 379 390 446
+verified-installed-pilot,hmt-directorist-konu-senkronu.php,local-path-api,2,349 441

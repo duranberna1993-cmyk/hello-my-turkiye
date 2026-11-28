@@ -1,0 +1,21 @@
+✔ EN hearing (1.498995ms)
+✔ TR hearing (0.229787ms)
+✔ EN restaurants (0.133722ms)
+✔ HTTPS asset (0.280064ms)
+✔ old address denied by new profile (0.150267ms)
+✔ old asset denied by new profile (0.149656ms)
+✔ HTTP blocked (0.139801ms)
+✔ unapproved navigation (0.160402ms)
+✔ additional query rejected (0.265651ms)
+✔ POST rejected (0.335747ms)
+✔ fetch rejected (0.157408ms)
+✔ legacy profile unchanged (0.109425ms)
+✔ new address denied by legacy profile (0.095404ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.131881
