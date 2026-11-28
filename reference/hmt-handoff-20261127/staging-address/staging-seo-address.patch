@@ -1,0 +1,124 @@
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/class-approval.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/class-approval.php
+@@ -6,10 +6,13 @@
+     public static function prepare(array $input,string $home,int $now): array {
+         $hold=static function($r){return ['status'=>'hold','reason'=>$r];};
+         $city=$input['city']??null;$topic=$input['topic']??null;$obs=$input['observations']??null;
+-        if($home!==HMT_SEO_Profile_Resolver::HOME||!is_string($city)||!is_string($topic)||!is_array($obs)||!class_exists('HMT_Registry'))return $hold('scope');
++        if($home!==HMT_SEO_Source_Audit::staging_base()||!is_string($city)||!is_string($topic)||!is_array($obs)||!class_exists('HMT_Registry'))return $hold('scope');
+         if(!preg_match('/^[a-z0-9-]{1,40}$/D',$city)||!preg_match('/^[a-z0-9_]{1,40}$/D',$topic)||!HMT_Registry::province($city)||!HMT_Registry::topic($topic))return $hold('catalog');
+         foreach(['tr','en'] as $l){if(!is_array($obs[$l]??null)||!is_string($obs[$l]['hero_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$obs[$l]['hero_sha256'])||!is_string($obs[$l]['final_url']??null)||!is_string($obs[$l]['html_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$obs[$l]['html_sha256']))return $hold('evidence');}
+-        $id=HMT_Registry::verified_page_id($city,'tr');$uri=substr($obs['tr']['final_url'],strlen('https://hellomyturkiye.com'));
++        $origin=HMT_SEO_Source_Audit::staging_origin();
++        if($origin===null||strpos($obs['tr']['final_url'],$home.'/')!==0)return $hold('scope');
++        $id=HMT_Registry::verified_page_id($city,'tr');
++        $uri=substr($obs['tr']['final_url'],strlen($origin));
+         $r=HMT_SEO_Profile_Resolver::resolve($home,$id,$uri,$obs);
+         if($r['status']!=='candidate_only'||$r['city']!==$city||$r['topic']!==$topic)return $hold($r['reason']??'source_scope');
+         $profiles=$r['profiles'];
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/class-hmt-seo-profile-resolver.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/class-hmt-seo-profile-resolver.php
+@@ -8,7 +8,9 @@
+     public static function request(string $uri): ?array {
+         if (strlen($uri)>4096 || preg_match('/[\x00-\x20\x7f#]/', $uri)) return null;
+         $parts=explode('?', $uri, 2);
+-        if (count($parts)!==2 || !preg_match('~\A/hmt-test/(?:[a-z0-9-]+/)+\z~D',$parts[0])) return null;
++        if (!HMT_SEO_Source_Audit::staging() || count($parts)!==2) return null;
++        $prefix = HMT_Central_Core::staging_base_path();
++        if ($prefix === null || !preg_match('~\A'.preg_quote($prefix, '~').'/(?:[a-z0-9-]+/)+\z~D',$parts[0])) return null;
+         $args=[];
+         foreach (explode('&',$parts[1]) as $pair) {
+             if (strpos($pair,'=')===false || preg_match('/%(?![0-9a-f]{2})/i',$pair)) return null;
+@@ -24,12 +26,7 @@
+     }
+ 
+     private static function local_url($url): bool {
+-        if (!is_string($url) || strlen($url)>2048 || preg_match('/[\x00-\x20\x7f\\\\]/',$url)) return false;
+-        $p=parse_url($url);
+-        return is_array($p) && ($p['scheme']??'')==='https' && ($p['host']??'')==='hellomyturkiye.com'
+-            && !isset($p['user'],$p['pass']) && !isset($p['user']) && !isset($p['pass']) && !isset($p['port'])
+-            && !isset($p['query']) && !isset($p['fragment']) && strpos($p['path']??'','/hmt-test/')===0
+-            && !preg_match('~(?:^|/)\.{1,2}(?:/|$)|%(?:2e|2f|5c|00)~i',$p['path']);
++        return HMT_SEO_Source_Audit::local_url($url);
+     }
+     private static function text($value): string {
+         if (!is_string($value)) return '';
+@@ -52,7 +49,7 @@
+      * This function proposes profiles; it does not assert that output is approved for publication.
+      */
+     public static function resolve(string $home,int $pageId,string $uri,array $observations): array {
+-        if ($home!==self::HOME) return self::hold('not_staging');
++        if ($home!==HMT_SEO_Source_Audit::staging_base()) return self::hold('not_staging');
+         $req=self::request($uri);
+         if (!$req) return self::hold('unsupported_request');
+         $topic=$req['topic'];
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/class-metadata-audit.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/class-metadata-audit.php
+@@ -20,11 +20,7 @@
+         return count($a)>$max ? rtrim(implode('',array_slice($a,0,$max-1)),' ,;:.-').'…' : $s;
+     }
+     private static function local_url($url): bool {
+-        if (!is_string($url)||strlen($url)>2048||preg_match('/[\x00-\x20\x7f\\\\]/',$url)) return false;
+-        $p=parse_url($url);
+-        return is_array($p)&&($p['scheme']??'')==='https'&&($p['host']??'')==='hellomyturkiye.com'
+-            &&!isset($p['user'])&&!isset($p['pass'])&&!isset($p['port'])&&!isset($p['query'])&&!isset($p['fragment'])
+-            &&strpos($p['path']??'','/hmt-test/')===0&&!preg_match('~(?:^|/)\.{1,2}(?:/|$)|%(?:2e|2f|5c|00)~i',$p['path']);
++        return HMT_SEO_Source_Audit::local_url($url);
+     }
+     public static function inspect($city,$topic,$lang): array {
+         $out=['status'=>'hold','publishing'=>false,'output_verified'=>false,'root_meta'=>[],'draft'=>[],'draft_source'=>'','route'=>'','alternate'=>''];
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/class-source-audit.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/class-source-audit.php
+@@ -4,7 +4,29 @@
+     const HOME = 'https://hellomyturkiye.com/hmt-test';
+     const POOL_HASH = 'b4a2d190de9260d593e3e5a55c2ae6e76beec2ffa335bba6d0d0ca5e40fdaf43';
+     public static function staging(): bool {
+-        return function_exists('home_url') && rtrim(home_url('/'), '/') === self::HOME;
++        return self::staging_base() !== null;
++    }
++    public static function staging_base(): ?string {
++        if (!class_exists('HMT_Central_Core') || !method_exists('HMT_Central_Core', 'staging_base_url')) {
++            return null;
++        }
++        $base = HMT_Central_Core::staging_base_url();
++        return $base !== null && function_exists('home_url') && rtrim(home_url('/'), '/') === $base ? $base : null;
++    }
++    public static function staging_origin(): ?string {
++        return self::staging_base() === null ? null : HMT_Central_Core::staging_origin();
++    }
++    public static function local_url($url): bool {
++        $base = self::staging_base();
++        if ($base === null || !is_string($url) || strlen($url) > 2048
++            || strpos($url, $base . '/') !== 0 || strpos($url, '\\') !== false
++            || preg_match('/[\x00-\x20\x7f]/', $url)) {
++            return false;
++        }
++        $parts = parse_url($url);
++        return is_array($parts) && !isset($parts['user']) && !isset($parts['pass']) && !isset($parts['port'])
++            && !isset($parts['query']) && !isset($parts['fragment'])
++            && !preg_match('~(?:^|/)\.{1,2}(?:/|$)|%(?:2e|2f|5c|00)~i', $parts['path'] ?? '');
+     }
+     public static function allowed($city, $topic, $lang): bool {
+         return self::staging() && is_string($city) && is_string($topic) && in_array($lang,['tr','en'],true)
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/staging-approval-ui.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/staging-approval-ui.php
+@@ -21,7 +21,7 @@
+         if(($_POST['reviewed']??null)!=='1'||!is_string($raw)||strlen($raw)>16000)wp_die('Onay ve geçerli kanıt gerekli.');
+         $in=json_decode(wp_unslash($raw),true,32);
+         if(!is_array($in))wp_die('Geçersiz JSON.');
+-        $a=HMT_SEO_Approval::prepare($in,HMT_SEO_Profile_Resolver::HOME,time());
++        $a=HMT_SEO_Approval::prepare($in,HMT_SEO_Source_Audit::staging_base(),time());
+         if($a['status']!=='approved_for_staging_trial')$result='Bekletildi: '.$a['reason'];
+         else {update_option(HMT_SEO_Approval::OPTION,$a,false);$result='Pilot onayı kaydedildi; sunucu izni ayrıca gerekli.';}
+     }
+--- a/wp-content/plugins/hmt-seo-source-audit/includes/staging-runtime.php
++++ b/wp-content/plugins/hmt-seo-source-audit/includes/staging-runtime.php
+@@ -3,7 +3,7 @@
+ add_action('template_redirect',static function(){
+     if(!defined('HMT_SEO_STAGING_APPLY')||HMT_SEO_STAGING_APPLY!==true||!HMT_SEO_Source_Audit::staging()||is_admin()||!is_singular('page')||is_preview()||is_feed()||is_paged()||is_user_logged_in()||($_SERVER['REQUEST_METHOD']??'')!=='GET'||(defined('REST_REQUEST')&&REST_REQUEST)||(function_exists('wp_doing_ajax')&&wp_doing_ajax())||class_exists('HMT_Topic_SEO_Owner'))return;
+     $a=get_option(HMT_SEO_Approval::OPTION,[]);if(!is_array($a)||!$a)return;
+-    try{$p=HMT_SEO_Approval::current($a,HMT_SEO_Profile_Resolver::HOME,(int)get_queried_object_id(),$_SERVER['REQUEST_URI']??'',time());}catch(Throwable $e){return;}
++    try{$p=HMT_SEO_Approval::current($a,HMT_SEO_Source_Audit::staging_base(),(int)get_queried_object_id(),$_SERVER['REQUEST_URI']??'',time());}catch(Throwable $e){return;}
+     if(!$p)return;
+     if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
+     nocache_headers();
