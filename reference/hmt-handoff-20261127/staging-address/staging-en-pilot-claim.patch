@@ -1,0 +1,78 @@
+--- a/wp-content/plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php
++++ b/wp-content/plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php
+@@ -104,21 +104,49 @@
+         return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.
+             esc_html($lang === 'en' ? 'Claim this business' : 'İşletmeni Sahiplen').' &rarr;</a>';
+     }
+-    private static function listing_index() {
+-        static $index = null;
+-        if (is_array($index)) { return $index; }
++    private static function listing_index($source_language = '') {
++        static $cache = array();
++        if (isset($cache[$source_language])) { return $cache[$source_language]; }
+         $index = array();
+-        $posts = get_posts(array(
++        $query = array(
+             'post_type'=>'at_biz_dir','post_status'=>'publish','numberposts'=>-1,
+             'fields'=>'ids','no_found_rows'=>true,
+             'tax_query'=>array(array('taxonomy'=>'at_biz_dir-location','field'=>'slug','terms'=>array('zonguldak'),'include_children'=>true)),
+-        ));
+-        foreach ($posts as $id) {
++        );
++        if ($source_language === 'tr') {
++            $terms = get_terms(array('taxonomy'=>'at_biz_dir-location', 'slug'=>'zonguldak',
++                'lang'=>'tr', 'hide_empty'=>false, 'number'=>2));
++            if (!is_array($terms) || count($terms) !== 1 || !($terms[0] instanceof WP_Term)) { return array(); }
++            $query['tax_query'][0]['field'] = 'term_id';
++            $query['tax_query'][0]['terms'] = array((int)$terms[0]->term_id);
++            $query['lang'] = 'tr';
++            $query['suppress_filters'] = false;
++        }
++        foreach (get_posts($query) as $id) {
+             $slug = (string)get_post_field('post_name', (int)$id);
+             if (preg_match('/^hmt-zng-(\d{3})-/', $slug, $m)) { $index['ZNG-'.$m[1]] = (int)$id; }
+         }
+-        return $index;
+-    }
++        return $cache[$source_language] = $index;
++    }
++
++    private static function english_catalog_pilot($page_id) {
++        $topic = $_GET['hmt_konu'] ?? null;
++        if ($page_id !== 6985 || !is_string($topic)
++            || !in_array(wp_unslash($topic), array('hearing_aids', 'restaurants'), true)
++            || !is_main_query() || !in_the_loop() || is_preview() || is_feed() || is_embed()
++            || isset($_GET['hmt_dir_preview']) || !self::is_test_site()
++            || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) {
++            return false;
++        }
++        $base = HMT_Central_Core::staging_base_path();
++        $path = wp_parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
++        return $path === $base . '/en/cities/zonguldak/'
++            && pll_get_post_language(6984, 'slug') === 'tr'
++            && pll_get_post_language(6985, 'slug') === 'en'
++            && (int)pll_get_post(6984, 'en') === 6985
++            && (int)pll_get_post(6985, 'tr') === 6984;
++    }
++
+     public static function add_claim_links($content) {
+         if (!is_string($content) || is_admin()) { return $content; }
+         if (is_singular('at_biz_dir')) {
+@@ -134,13 +162,14 @@
+         if (!is_singular('page') || !str_contains_compat($content, 'hmtfood__list')) { return $content; }
+         $page_id=(int)get_queried_object_id();
+         if (get_post_field('post_name', $page_id)!=='zonguldak') { return $content; }
+-        $lookup = self::listing_index();
++        $english_pilot = self::english_catalog_pilot($page_id);
++        $lookup = self::listing_index($english_pilot ? 'tr' : '');
+         $changed = 0;
+         $new = preg_replace_callback('~(<article\b[^>]*class="[^"]*\bhmtfood__card\b[^"]*"[^>]*\bid="hmt-zng-(ZNG-\d{3})"[^>]*>)(.*?)(</article>)~s',
+-            static function($m) use ($lookup,&$changed) {
++            static function($m) use ($lookup, $english_pilot, &$changed) {
+                 $source = $m[2];
+                 if (!isset($lookup[$source])) { return $m[0]; }
+-                $link = HMT_Listing_Claims_100::link_markup($lookup[$source]);
++                $link = HMT_Listing_Claims_100::link_markup($lookup[$source], $english_pilot ? 'en' : 'tr');
+                 if ($link==='') { return $m[0]; }
+                 $body=$m[3];
+                 // Change only normal listing cards, never featured banners.
