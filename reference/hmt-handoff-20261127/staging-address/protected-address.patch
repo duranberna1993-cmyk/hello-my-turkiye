@@ -1,0 +1,311 @@
+--- a/wp-content/plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php
++++ b/wp-content/plugins/hmt-asistan-sohbet/hmt-asistan-sohbet.php
+@@ -10,7 +10,7 @@
+ final class HMT_Assistant_Chat_010 {
+  const OPT='hmt_asistan_sohbet_010';
+  const ORIGIN='https://hellomyturkiye.com';
+- static function scoped(){return untrailingslashit((string)get_option('home'))===self::ORIGIN.'/hmt-test';}
++ static function scoped(){return HMT_Assistant_Local_Services::scoped();}
+  static function settings(){return array_merge(['enabled'=>0,'free_confirmed'=>0,'token'=>'','minute'=>5,'day'=>50,'total'=>200],(array)get_option(self::OPT,[]));}
+  static function table(){global $wpdb;return $wpdb->prefix.'hmt_chat_quota';}
+  static function activate(){if(!self::scoped()){wp_die('Bu eklenti yalnız /hmt-test içindir.');}global $wpdb;require_once ABSPATH.'wp-admin/includes/upgrade.php';$t=self::table();dbDelta("CREATE TABLE $t ( bucket varchar(100) NOT NULL, n int unsigned NOT NULL DEFAULT 0, expires bigint unsigned NOT NULL, PRIMARY KEY  (bucket), KEY expires (expires) ) ".$wpdb->get_charset_collate().';');if(!wp_next_scheduled('hmt_chat_cleanup'))wp_schedule_event(time()+3600,'hourly','hmt_chat_cleanup');}
+@@ -41,7 +41,8 @@
+  static function route(){register_rest_route('hmt-chat/v1','/message',['methods'=>'POST','callback'=>[__CLASS__,'message'],'permission_callback'=>'__return_true']);}
+  // Only rewrite locally verified guide prose. Business lists and affiliate objects stay server-owned.
+  static function guide_text($local){
+-  if(!is_array($local)||empty($local['verified'])||array_key_exists('booking',$local)||!is_string($local['answer']??null)||!is_string($local['url']??null)||!preg_match('~\Ahttps://hellomyturkiye\.com/hmt-test/(?:sehirler|en/cities)/[a-z0-9-]+/(?:\?hmt_konu=[a-z_]+)?\z~D',$local['url']))return null;
++  $base = (is_callable(['HMT_Central_Core', 'staging_base_url']) ? HMT_Central_Core::staging_base_url() : null);
++  if(!$base||!is_array($local)||empty($local['verified'])||array_key_exists('booking',$local)||!is_string($local['answer']??null)||!is_string($local['url']??null)||!preg_match('~\A'.preg_quote($base,'~').'/(?:sehirler|en/cities)/[a-z0-9-]+/(?:\?hmt_konu=[a-z_]+)?\z~D',$local['url']))return null;
+   if(!in_array($local['topic']??null,['places','events','beaches','history','education','economy','municipality','sports','about','transport','shopping','restaurants','accommodation'],true))return null;
+   if(preg_match('/(?:^|\n)\s*-\s/u',$local['answer']))return null;
+   $parts=preg_split('/\R{2,}/u',trim($local['answer']));$out=[];
+@@ -165,7 +166,8 @@
+   if(!is_string($city)||!preg_match('/\A[a-z]{2,25}\z/D',$city)||!is_callable(['HMT_Registry','verified_page_id']))return null;
+   $id=HMT_Registry::verified_page_id($city,$lang);$url=$id?get_permalink($id):null;
+   $prefix=$lang==='en'?'en/cities':'sehirler';
+-  return is_string($url)&&$url===self::ORIGIN.'/hmt-test/'.$prefix.'/'.$city.'/'?$url:null;
++  $base = (is_callable(['HMT_Central_Core', 'staging_base_url']) ? HMT_Central_Core::staging_base_url() : null);
++  return $base && is_string($url) && $url === $base.'/'.$prefix.'/'.$city.'/' ? $url : null;
+  }
+  static function service_intent($message){
+   $service=HMT_Assistant_Local_Services::service($message);
+@@ -265,7 +267,7 @@
+   for($i=1;$i<=$days;$i++)if(!preg_match($lang==='en'?'~\bday\s*'.$i.'\b~':'~\b'.$i.'\s*\.?\s*gun\b~',$text))return false;
+   return true;
+  }
+- static function message($r){$s=self::settings();if(!self::ready($s))return self::respond(['code'=>'disabled'],503);if($r->get_header('origin')!==self::ORIGIN)return self::respond(['code'=>'origin'],403);if(!preg_match('/^application\/json(?:\s*;|$)/i',$r->get_header('content-type')))return self::respond(['code'=>'json'],415);if(strlen($r->get_body())>16000)return self::respond(['code'=>'size'],413);$d=$r->get_json_params();if(!is_array($d)||!isset($d['message'])||!is_string($d['message'])||!trim($d['message'])||strlen($d['message'])>4000||mb_strlen($d['message'],'UTF-8')>1000)return self::respond(['code'=>'message'],400);$lang=$d['lang']??'tr';if(!in_array($lang,['tr','en'],true))return self::respond(['code'=>'language'],400);$city=$d['city']??null;$topic=$d['topic']??null;$topics=['places','events','restaurants','accommodation','beaches','transport','history','shopping','education','medical','pharmacies','private_clinics','dentistry','psychology','opticians','hearing_aids','economy','municipality','sports','about'];if($city!==null&&(!is_string($city)||!preg_match('/^[a-z]{2,25}$/D',$city)))return self::respond(['code'=>'city'],400);if($topic!==null&&!in_array($topic,$topics,true))return self::respond(['code'=>'topic'],400);$history=$d['history']??[];if(!is_array($history)||count($history)>6)return self::respond(['code'=>'history'],400);$clean=[];foreach($history as $h){if(!is_array($h)||!in_array($h['role']??null,['user','assistant'],true)||!is_string($h['content']??null)||!trim($h['content'])||mb_strlen($h['content'],'UTF-8')>1000)return self::respond(['code'=>'history'],400);$clean[]=['role'=>$h['role'],'content'=>$h['content']];}
++ static function message($r){$s=self::settings();if(!self::ready($s))return self::respond(['code'=>'disabled'],503);if($r->get_header('origin')!==HMT_Central_Core::staging_origin())return self::respond(['code'=>'origin'],403);if(!preg_match('/^application\/json(?:\s*;|$)/i',$r->get_header('content-type')))return self::respond(['code'=>'json'],415);if(strlen($r->get_body())>16000)return self::respond(['code'=>'size'],413);$d=$r->get_json_params();if(!is_array($d)||!isset($d['message'])||!is_string($d['message'])||!trim($d['message'])||strlen($d['message'])>4000||mb_strlen($d['message'],'UTF-8')>1000)return self::respond(['code'=>'message'],400);$lang=$d['lang']??'tr';if(!in_array($lang,['tr','en'],true))return self::respond(['code'=>'language'],400);$city=$d['city']??null;$topic=$d['topic']??null;$topics=['places','events','restaurants','accommodation','beaches','transport','history','shopping','education','medical','pharmacies','private_clinics','dentistry','psychology','opticians','hearing_aids','economy','municipality','sports','about'];if($city!==null&&(!is_string($city)||!preg_match('/^[a-z]{2,25}$/D',$city)))return self::respond(['code'=>'city'],400);if($topic!==null&&!in_array($topic,$topics,true))return self::respond(['code'=>'topic'],400);$history=$d['history']??[];if(!is_array($history)||count($history)>6)return self::respond(['code'=>'history'],400);$clean=[];foreach($history as $h){if(!is_array($h)||!in_array($h['role']??null,['user','assistant'],true)||!is_string($h['content']??null)||!trim($h['content'])||mb_strlen($h['content'],'UTF-8')>1000)return self::respond(['code'=>'history'],400);$clean[]=['role'=>$h['role'],'content'=>$h['content']];}
+  if(!self::quotas($s))return self::respond(['code'=>'limit'],429);
+  $message=trim($d['message']);$currentCities=self::cities_in($message);
+  $last=self::last_user($clean);$service=self::service_intent($message);
+@@ -334,7 +336,7 @@
+  static function admin(){if(!current_user_can('manage_options')||!self::scoped())return;$s=self::settings();if(isset($_POST['hmt_save'])){check_admin_referer('hmt_chat_save');$token=trim((string)wp_unslash($_POST['token']??''));if($token!==''&&preg_match('/^[a-f0-9]{64}$/D',$token))$s['token']=$token;$s['minute']=max(1,min(5,absint($_POST['minute']??5)));$s['day']=max(1,min(50,absint($_POST['day']??50)));$s['total']=max(1,min(200,absint($_POST['total']??200)));$s['free_confirmed']=isset($_POST['free_confirmed'])?1:0;$s['enabled']=isset($_POST['enabled'])&&$s['free_confirmed']&&preg_match('/^[a-f0-9]{64}$/D',$s['token'])===1?1:0;update_option(self::OPT,$s,false);echo '<div class="notice notice-success"><p>Ayarlar kaydedildi.</p></div>';}
+  global $wpdb;$t=self::table();$n=$wpdb->get_var($wpdb->prepare("SELECT n FROM $t WHERE bucket=%s",'g:'.gmdate('Y-m-d')));?>
+  <div class="wrap"><h1>HMT Asistan Sohbet 0.2.3</h1><p>Yalnız /hmt-test. Doğrulanmış sağlayıcı kotası bağlanana kadar yapay zekâ motorları kapalıdır. Yerel rehber, işletme ve ortaklık yanıtları çalışır.</p><p>Bugün ayrılan mesaj hakkı (UTC): <strong><?php echo esc_html((string)($n??0)); ?> / <?php echo esc_html($s['total']); ?></strong> — başarısız istekler de sayılır.</p><p>Durum: <strong><?php echo self::ready($s)?'Açık — tüm ziyaretçiler':'Kapalı'; ?></strong></p><form method="post"><?php wp_nonce_field('hmt_chat_save'); ?><table class="form-table"><tr><th>Worker test anahtarı</th><td><input type="password" name="token" autocomplete="new-password" maxlength="64" placeholder="<?php echo $s['token']?'Tanımlı (değiştirmek için yazın)':'HMT_TEST_TOKEN'; ?>"><p>Cloudflare HMT_TEST_TOKEN ile aynı 64 karakterli rastgele hex anahtar. Boş bırakırsanız mevcut değer korunur. Anahtar ekrana geri yazılmaz.</p></td></tr><tr><th>Dakikalık IP sınırı</th><td><input type="number" min="1" max="5" name="minute" value="<?php echo esc_attr($s['minute']); ?>"></td></tr><tr><th>Günlük IP sınırı</th><td><input type="number" min="1" max="50" name="day" value="<?php echo esc_attr($s['day']); ?>"></td></tr><tr><th>Site geneli günlük sınır</th><td><input type="number" min="1" max="200" name="total" value="<?php echo esc_attr($s['total']); ?>"></td></tr><tr><th>Ücretsiz paketler</th><td><label><input type="checkbox" name="free_confirmed" <?php checked($s['free_confirmed']); ?>> Gemini ve Cloudflare Workers ücretsiz paketlerini doğruladım.</label></td></tr><tr><th>Asistanı aç</th><td><label><input type="checkbox" name="enabled" <?php checked($s['enabled']); ?>> Tüm ziyaretçiler (giriş gerekmez)</label></td></tr></table><?php submit_button('Kaydet','primary','hmt_save'); ?></form></div><?php }
+- static function frontend(){if(is_admin()||!self::ready(self::settings())||!isset($_SERVER['REQUEST_URI'])||strpos($_SERVER['REQUEST_URI'],'/hmt-test/')!==0)return;wp_enqueue_style('hmt-asistan-sohbet',plugins_url('chat.css',__FILE__),[], '0.1.4');wp_register_script('hmt-asistan-sohbet',false,[],'0.2.3',true);wp_enqueue_script('hmt-asistan-sohbet');wp_localize_script('hmt-asistan-sohbet','HMTChatConfig',['endpoint'=>rest_url('hmt-chat/v1/message')]);wp_add_inline_script('hmt-asistan-sohbet',self::client_script(),'after');add_action('wp_footer',[__CLASS__,'markup']);}
++ static function frontend(){if(is_admin()||!self::ready(self::settings())||!isset($_SERVER['REQUEST_URI'])||strpos($_SERVER['REQUEST_URI'],HMT_Central_Core::staging_base_path().'/')!==0)return;wp_enqueue_style('hmt-asistan-sohbet',plugins_url('chat.css',__FILE__),[], '0.1.4');wp_register_script('hmt-asistan-sohbet',false,[],'0.2.3',true);wp_enqueue_script('hmt-asistan-sohbet');wp_localize_script('hmt-asistan-sohbet','HMTChatConfig',['endpoint'=>rest_url('hmt-chat/v1/message'),'basePath'=>HMT_Central_Core::staging_base_path()]);wp_add_inline_script('hmt-asistan-sohbet',self::client_script(),'after');add_action('wp_footer',[__CLASS__,'markup']);}
+  // Single-file pilot update: original chat.js remains unchanged on disk for rollback.
+  static function client_script(){return <<<'HMT_CLIENT_020'
+ (()=>{'use strict';
+@@ -344,9 +346,9 @@
+ const en={welcome:'Hello and welcome! I am the Hello My Türkiye Assistant. Explore the 81 province guides, plan trips using available verified information and find business or booking links. How can I help?',city:'City',select:'Select',language:'Language',title:'Hello My Türkiye Assistant',sub:'81 PROVINCES. ENDLESS DISCOVERY.',close:'Close',clear:'Clear chat',placeholder:'Ask me something…',send:'Send',note:'AI can make mistakes. Messages are sent to AI providers; do not share personal information. History stays in this tab.',wait:'Preparing your reply…',limit:'Usage limit reached. Please try again later.',error:'The assistant is temporarily unavailable. Please try again later.',link:'Open city guide',topicLink:'Open topic guide',quick:['Places to visit','Restaurants','History and culture']};
+ const labels=()=>lang.value==='en'?en:tr, normalize=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i');
+ const key='hmt-chat-session-v1',validCities=new Set([...city.options].map(o=>o.value)),topics=new Set('places events restaurants accommodation beaches transport history shopping education medical pharmacies private_clinics dentistry psychology opticians hearing_aids economy municipality sports about'.split(' ')),businesses=new Set('restaurants accommodation shopping transport medical pharmacies private_clinics dentistry psychology opticians hearing_aids economy'.split(' '));
+-const p=location.pathname.match(/\/(?:sehirler|cities)\/([a-z]+)(?:\/|$)/),pageCity=p&&validCities.has(p[1])?p[1]:'',pageLang=document.documentElement.lang.toLowerCase().startsWith('en')||location.pathname.startsWith('/hmt-test/en/')?'en':'tr';
++const p=location.pathname.match(/\/(?:sehirler|cities)\/([a-z]+)(?:\/|$)/),pageCity=p&&validCities.has(p[1])?p[1]:'',pageLang=document.documentElement.lang.toLowerCase().startsWith('en')||location.pathname.startsWith(window.HMTChatConfig.basePath+'/en/')?'en':'tr';
+ let history=[],messages=[],topic=null,busy=false,contextCity=pageCity||null,welcome=null;
+-function validUrl(url){if(typeof url!=='string')return false;try{const u=new URL(url),m=u.pathname.match(/^\/hmt-test\/(?:en\/cities|sehirler)\/([a-z]+)\/$/);if(u.origin!=='https://hellomyturkiye.com'||u.username||u.password||u.hash||!m||!m[1]||!validCities.has(m[1]))return false;if(!u.search)return true;const t=u.searchParams.get('hmt_konu');return u.searchParams.size===1&&m[1]==='zonguldak'&&(topics.has(t)||t==='holiday_planner');}catch{return false;}}
++function validUrl(url){if(typeof url!=='string')return false;try{const u=new URL(url),base=window.HMTChatConfig.basePath,m=typeof base==='string'&&u.pathname.startsWith(base+'/')&&u.pathname.slice(base.length).match(/^\/(?:en\/cities|sehirler)\/([a-z]+)\/$/);if(u.origin!==location.origin||u.username||u.password||u.hash||!m||!m[1]||!validCities.has(m[1]))return false;if(!u.search)return true;const t=u.searchParams.get('hmt_konu');return u.searchParams.size===1&&m[1]==='zonguldak'&&(topics.has(t)||t==='holiday_planner');}catch{return false;}}
+ function inline(el,text){for(const part of text.split(/(\*\*[^*\n]+\*\*)/g)){if(part.startsWith('**')&&part.endsWith('**')&&part.length>4){const b=document.createElement('strong');b.textContent=part.slice(2,-2);el.append(b);}else el.append(document.createTextNode(part));}}
+ function format(el,text){let list=null;for(const line of text.split('\n')){const m=line.match(/^\s*(?:([-*])\s+|(\d+)\.\s+)(.*)$/);if(m){const kind=m[2]?'ol':'ul';if(!list||list.tagName.toLowerCase()!==kind){list=document.createElement(kind);if(m[2])list.start=Number(m[2]);el.append(list);}const li=document.createElement('li');inline(li,m[3]);list.append(li);}else{list=null;const div=document.createElement('div');if(!line.trim()){div.className='hmt-chat-space';}else inline(div,line.replace(/^#{1,6}\s+/,''));el.append(div);}}}
+ const guideNames={tr:{places:'Gezilecek Yerler Rehberi',events:'Etkinlik Rehberi',restaurants:'Restoran Rehberi',accommodation:'Konaklama Rehberi',beaches:'Deniz ve Plaj Rehberi',transport:'Ulaşım Rehberi',history:'Tarih ve Kültür Rehberi',shopping:'Alışveriş Rehberi',education:'Eğitim Rehberi',medical:'Medikal Rehberi',pharmacies:'Eczane Rehberi',private_clinics:'Özel Klinikler Rehberi',dentistry:'Diş Sağlığı Rehberi',psychology:'Psikoloji Rehberi',opticians:'Optik Rehberi',hearing_aids:'İşitme Cihazları Rehberi',economy:'Ekonomi ve OSB Rehberi',municipality:'Belediyecilik Rehberi',sports:'Spor Rehberi',about:'Şehir Rehberi'},en:{places:'Places to Visit',events:'Events Guide',restaurants:'Restaurant Guide',accommodation:'Accommodation Guide',beaches:'Beach Guide',transport:'Transport Guide',history:'History and Culture Guide',shopping:'Shopping Guide',education:'Education Guide',medical:'Medical Guide',pharmacies:'Pharmacy Guide',private_clinics:'Private Clinics Guide',dentistry:'Dental Health Guide',psychology:'Psychology Guide',opticians:'Opticians Guide',hearing_aids:'Hearing Aids Guide',economy:'Economy and Industry Guide',municipality:'Municipal Guide',sports:'Sports Guide',about:'City Guide'}};
+@@ -371,4 +373,14 @@
+  }
+  static function markup(){?><div id="hmt-chat-root"><button id="hmt-chat-launch" type="button" aria-label="Hello My Türkiye Asistanı" aria-controls="hmt-chat-panel" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M37 7v8m-4-4h8M24 11C14.6 11 7 17.2 7 24.8c0 4.1 2.2 7.8 5.9 10.3L11 42l9.2-3.8c1.3.3 2.5.4 3.8.4 9.4 0 17-6.2 17-13.8S33.4 11 24 11Z M17 25h.1M24 25h.1M31 25h.1"/></svg></button><section id="hmt-chat-panel" role="dialog" aria-labelledby="hmt-chat-title" hidden><header><span class="hmt-chat-mark" aria-hidden="true">H</span><div><h2 id="hmt-chat-title">Hello My Türkiye Asistanı</h2><small id="hmt-chat-sub">81 İL. SINIRSIZ KEŞİF.</small></div><button id="hmt-chat-clear" type="button" aria-label="Sohbeti temizle" title="Sohbeti temizle">↺</button><button id="hmt-chat-close" type="button" aria-label="Kapat">×</button></header><div class="hmt-chat-selects"><label><span id="hmt-city-label">Şehir</span><select id="hmt-chat-city"><option value="">Seçiniz</option><option value="adana">Adana</option><option value="adiyaman">Adıyaman</option><option value="afyonkarahisar">Afyonkarahisar</option><option value="agri">Ağrı</option><option value="aksaray">Aksaray</option><option value="amasya">Amasya</option><option value="ankara">Ankara</option><option value="antalya">Antalya</option><option value="ardahan">Ardahan</option><option value="artvin">Artvin</option><option value="aydin">Aydın</option><option value="balikesir">Balıkesir</option><option value="bartin">Bartın</option><option value="batman">Batman</option><option value="bayburt">Bayburt</option><option value="bilecik">Bilecik</option><option value="bingol">Bingöl</option><option value="bitlis">Bitlis</option><option value="bolu">Bolu</option><option value="burdur">Burdur</option><option value="bursa">Bursa</option><option value="canakkale">Çanakkale</option><option value="cankiri">Çankırı</option><option value="corum">Çorum</option><option value="denizli">Denizli</option><option value="diyarbakir">Diyarbakır</option><option value="duzce">Düzce</option><option value="edirne">Edirne</option><option value="elazig">Elazığ</option><option value="erzincan">Erzincan</option><option value="erzurum">Erzurum</option><option value="eskisehir">Eskişehir</option><option value="gaziantep">Gaziantep</option><option value="giresun">Giresun</option><option value="gumushane">Gümüşhane</option><option value="hakkari">Hakkâri</option><option value="hatay">Hatay</option><option value="igdir">Iğdır</option><option value="isparta">Isparta</option><option value="istanbul">İstanbul</option><option value="izmir">İzmir</option><option value="kahramanmaras">Kahramanmaraş</option><option value="karabuk">Karabük</option><option value="karaman">Karaman</option><option value="kars">Kars</option><option value="kastamonu">Kastamonu</option><option value="kayseri">Kayseri</option><option value="kirikkale">Kırıkkale</option><option value="kirklareli">Kırklareli</option><option value="kirsehir">Kırşehir</option><option value="kilis">Kilis</option><option value="kocaeli">Kocaeli</option><option value="konya">Konya</option><option value="kutahya">Kütahya</option><option value="malatya">Malatya</option><option value="manisa">Manisa</option><option value="mardin">Mardin</option><option value="mersin">Mersin</option><option value="mugla">Muğla</option><option value="mus">Muş</option><option value="nevsehir">Nevşehir</option><option value="nigde">Niğde</option><option value="ordu">Ordu</option><option value="osmaniye">Osmaniye</option><option value="rize">Rize</option><option value="sakarya">Sakarya</option><option value="samsun">Samsun</option><option value="siirt">Siirt</option><option value="sinop">Sinop</option><option value="sivas">Sivas</option><option value="sanliurfa">Şanlıurfa</option><option value="sirnak">Şırnak</option><option value="tekirdag">Tekirdağ</option><option value="tokat">Tokat</option><option value="trabzon">Trabzon</option><option value="tunceli">Tunceli</option><option value="usak">Uşak</option><option value="van">Van</option><option value="yalova">Yalova</option><option value="yozgat">Yozgat</option><option value="zonguldak">Zonguldak</option></select></label><label><span id="hmt-lang-label">Dil</span><select id="hmt-chat-lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label></div><div id="hmt-chat-log" role="log" aria-live="polite"></div><div class="hmt-chat-quick"><button type="button" data-topic="places">Gezilecek yerler</button><button type="button" data-topic="restaurants">Restoranlar</button><button type="button" data-topic="history">Tarih ve kültür</button></div><form id="hmt-chat-form"><textarea id="hmt-chat-input" maxlength="1000" rows="2" required aria-label="Mesajınızı yazın" placeholder="Bir şey sorun…"></textarea><button id="hmt-chat-send" type="submit" aria-label="Gönder">➤</button></form><p id="hmt-chat-note">Yapay zekâ yanılabilir. Mesajlarınız AI sağlayıcılarına iletilir; kişisel bilgi yazmayın.</p></section></div><?php }
+ }
+-register_activation_hook(__FILE__,['HMT_Assistant_Chat_010','activate']);register_deactivation_hook(__FILE__,['HMT_Assistant_Chat_010','deactivate']);if(HMT_Assistant_Chat_010::scoped()){add_action('rest_api_init',['HMT_Assistant_Chat_010','route']);add_action('admin_menu',['HMT_Assistant_Chat_010','admin_menu']);add_action('wp_enqueue_scripts',['HMT_Assistant_Chat_010','frontend']);add_action('hmt_chat_cleanup',['HMT_Assistant_Chat_010','cleanup']);}
++register_activation_hook(__FILE__, ['HMT_Assistant_Chat_010', 'activate']);
++register_deactivation_hook(__FILE__, ['HMT_Assistant_Chat_010', 'deactivate']);
++add_action('plugins_loaded', static function () {
++    if (!HMT_Assistant_Chat_010::scoped()) {
++        return;
++    }
++    add_action('rest_api_init', ['HMT_Assistant_Chat_010', 'route']);
++    add_action('admin_menu', ['HMT_Assistant_Chat_010', 'admin_menu']);
++    add_action('wp_enqueue_scripts', ['HMT_Assistant_Chat_010', 'frontend']);
++    add_action('hmt_chat_cleanup', ['HMT_Assistant_Chat_010', 'cleanup']);
++});
+--- a/wp-content/plugins/hmt-asistan-sohbet/local-services.php
++++ b/wp-content/plugins/hmt-asistan-sohbet/local-services.php
+@@ -4,8 +4,9 @@
+  const OPTION='hmt_asistan_local_services_01';
+  const SERVICES=['bus'=>'Otobüs','flight'=>'Uçak','hotel'=>'Otel','car'=>'Araç kiralama','tour'=>'Tur ve aktivite','rail'=>'Tren','ferry'=>'Feribot','transfer'=>'Transfer','tickets'=>'Müze ve etkinlik'];
+  static function scoped(){
+-  return function_exists('home_url') && untrailingslashit(home_url('/'))==='https://hellomyturkiye.com/hmt-test'
+-   && untrailingslashit(site_url('/'))==='https://hellomyturkiye.com/hmt-test';
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+  }
+  static function clean($row){
+   if(!is_array($row))return null;
+@@ -140,7 +141,8 @@
+      !is_callable(['HMT_Registry_Topic_View','stored_records']))return null;
+   $id=HMT_Registry::verified_page_id($city,$lang);
+   $root=$id?get_permalink($id):'';
+-  if(!is_string($root)||!preg_match('~\Ahttps://hellomyturkiye\.com/hmt-test/(?:en/cities|sehirler)/[a-z0-9-]+/\z~D',$root))return null;
++  $base = HMT_Central_Core::staging_base_url();
++  if(!$base||!is_string($root)||!preg_match('~\A'.preg_quote($base,'~').'/(?:en/cities|sehirler)/[a-z0-9-]+/\z~D',$root))return null;
+   $items=[];
+   foreach((array)HMT_Registry_Topic_View::stored_records($city,$topic,$lang) as $r){
+    if(!is_array($r)||!HMT_Registry::is_publishable($r,$city,$topic,$lang))continue;
+@@ -173,4 +175,8 @@
+   return ['answer'=>implode("\n\n",$items),'lang'=>$lang,'city'=>$city,'topic'=>$topic,'verified'=>true,'url'=>$url];
+  }
+ }
+-if(HMT_Assistant_Local_Services::scoped())add_action('admin_menu',['HMT_Assistant_Local_Services','admin_menu']);
++add_action('plugins_loaded', static function () {
++    if (HMT_Assistant_Local_Services::scoped()) {
++        add_action('admin_menu', ['HMT_Assistant_Local_Services', 'admin_menu']);
++    }
++});
+--- a/wp-content/plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php
++++ b/wp-content/plugins/hmt-asistan-veri-koprusu/hmt-asistan-veri-koprusu.php
+@@ -11,11 +11,9 @@
+ final class HMT_Assistant_Bridge_015 {
+     const OPTION = 'hmt_assistant_bridge_010_key_hash';
+     public static function staging(): bool {
+-        foreach (array(home_url('/'), site_url('/')) as $url) {
+-            $p = wp_parse_url($url);
+-            if (($p['scheme'] ?? '') !== 'https' || ($p['host'] ?? '') !== 'hellomyturkiye.com' || rtrim($p['path'] ?? '', '/') !== '/hmt-test') return false;
+-        }
+-        return true;
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+     }
+     public static function error($code, $status) { return new WP_Error($code, $code, array('status'=>$status)); }
+     public static function admin_menu() {
+@@ -231,8 +229,10 @@
+     }
+     private static function safe_url($url) {
+         if (!is_string($url)) return null;
++        if (!self::staging()) return null;
++        $base = wp_parse_url(HMT_Central_Core::staging_base_url());
+         $p = wp_parse_url($url);
+-        return ($p['scheme'] ?? '') === 'https' && ($p['host'] ?? '') === 'hellomyturkiye.com' && strpos($p['path'] ?? '', '/hmt-test/') === 0 && !isset($p['user']) && !isset($p['pass']) && !isset($p['port']) ? $url : null;
++        return ($p['scheme'] ?? '') === 'https' && ($p['host'] ?? '') === ($base['host'] ?? null) && strpos($p['path'] ?? '', ($base['path'] ?? '').'/') === 0 && !isset($p['user']) && !isset($p['pass']) && !isset($p['port']) ? $url : null;
+     }
+     private static function pilot_categories(): array {
+         return array(
+--- a/wp-content/plugins/hmt-banner-planlayici/hmt-banner-planlayici.php
++++ b/wp-content/plugins/hmt-banner-planlayici/hmt-banner-planlayici.php
+@@ -26,9 +26,9 @@
+    register_post_type(self::CPT,array('label'=>'HMT Reklam Rezervasyonları','public'=>false,'show_ui'=>false,'show_in_rest'=>false,'supports'=>array('title'), 'capability_type'=>'post'));
+  }
+  private static function site_scope(){
+-   if (!function_exists('home_url'))return false;
+-   $path=wp_parse_url(home_url('/'),PHP_URL_PATH);
+-   return is_string($path) && strpos(rtrim($path,'/').'/', '/hmt-test/')===0;
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+  }
+  private static function normalize($v){return sanitize_key((string)$v);}
+  private static function valid_date($date){return is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/',$date) && (bool)DateTimeImmutable::createFromFormat('!Y-m-d',$date);}
+--- a/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
++++ b/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
+@@ -90,8 +90,9 @@
+         update_option('hmtcb_v13_photo_sync_version',self::VERSION,false);
+     }
+     private static function test_site() {
+-        $home = function_exists('home_url') ? wp_parse_url(home_url('/'), PHP_URL_PATH) : '';
+-        return is_string($home) && strpos(rtrim($home, '/').'/', '/hmt-test/') === 0;
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+     }
+     private static function key($province, $topic, $position) {
+         return self::PREFIX.'group_'.sanitize_key($province).'_'.sanitize_key($topic).'_'.sanitize_key($position);
+@@ -427,8 +428,9 @@
+     }
+ }
+ register_activation_hook(__FILE__, static function() {
+-    $path = wp_parse_url(home_url('/'), PHP_URL_PATH);
+-    if (is_string($path) && strpos(rtrim($path, '/').'/', '/hmt-test/') === 0 && get_option('hmtcb_v13_enabled', null) === null) {
++    if ((class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null) && get_option('hmtcb_v13_enabled', null) === null) {
+         update_option('hmtcb_v13_enabled', true, false);
+     }
+ });
+--- a/wp-content/plugins/hmt-central-core/core/class-hmt-central-core.php
++++ b/wp-content/plugins/hmt-central-core/core/class-hmt-central-core.php
+@@ -41,6 +41,19 @@
+             return $path;
+         }
+         return $request_host === $host ? $path : null;
++    }
++
++    public static function staging_base_url(): ?string {
++        return self::staging_base_path() === null ? null : rtrim((string) get_option('home'), '/');
++    }
++
++    public static function staging_origin(): ?string {
++        $path = self::staging_base_path();
++        if ($path === null) {
++            return null;
++        }
++        $url = rtrim((string) get_option('home'), '/');
++        return substr($url, 0, strlen($url) - strlen($path));
+     }
+ 
+     public static function provinces() {
+--- a/wp-content/plugins/hmt-central-map/frontend/map.js
++++ b/wp-content/plugins/hmt-central-map/frontend/map.js
+@@ -130,7 +130,10 @@
+   let safe = null;
+   try {
+     const u = new URL(province.url?.[language]);
+-    if (u.origin === "https://hellomyturkiye.com" && !u.username && !u.password && /^\/hmt-test\/(?:sehirler|en\/cities)\/[^/]+\/$/.test(u.pathname) && !u.search && !u.hash) safe = u.href;
++    const migrated = location.origin === "https://staging.hellomyturkiye.com";
++    const origin = migrated ? location.origin : "https://hellomyturkiye.com";
++    const path = migrated ? /^\/(?:sehirler|en\/cities)\/[^/]+\/$/ : /^\/hmt-test\/(?:sehirler|en\/cities)\/[^/]+\/$/;
++    if (u.origin === origin && !u.username && !u.password && path.test(u.pathname) && !u.search && !u.hash) safe = u.href;
+   } catch {}
+   const live = province.status === "live" && !!safe;
+   link.removeAttribute("href");
+--- a/wp-content/plugins/hmt-central-map/includes/central-bridge.php
++++ b/wp-content/plugins/hmt-central-map/includes/central-bridge.php
+@@ -109,11 +109,14 @@
+         return '';
+     }
+ 
++    $base = (is_callable(['HMT_Central_Core', 'staging_base_url']) ? HMT_Central_Core::staging_base_url() : null) ?? 'https://hellomyturkiye.com/hmt-test';
++    $base_host = wp_parse_url($base, PHP_URL_HOST);
++    $base_path = (string) wp_parse_url($base, PHP_URL_PATH);
+     $parts = wp_parse_url($url);
+ 
+     if (!is_array($parts) ||
+         ($parts['scheme'] ?? '') !== 'https' ||
+-        ($parts['host'] ?? '') !== 'hellomyturkiye.com' ||
++        ($parts['host'] ?? '') !== $base_host ||
+         isset($parts['user']) ||
+         isset($parts['pass']) ||
+         isset($parts['port']) ||
+@@ -122,9 +125,7 @@
+         return '';
+     }
+ 
+-    $prefix = $lang === 'en'
+-        ? '/hmt-test/en/cities/'
+-        : '/hmt-test/sehirler/';
++    $prefix = $base_path . ($lang === 'en' ? '/en/cities/' : '/sehirler/');
+ 
+     $path = $parts['path'] ?? '';
+ 
+--- a/wp-content/plugins/hmt-central-map/includes/media-security.php
++++ b/wp-content/plugins/hmt-central-map/includes/media-security.php
+@@ -36,11 +36,14 @@
+         return '';
+     }
+ 
++    $base = (is_callable(['HMT_Central_Core', 'staging_base_url']) ? HMT_Central_Core::staging_base_url() : null) ?? 'https://hellomyturkiye.com/hmt-test';
++    $base_host = wp_parse_url($base, PHP_URL_HOST);
++    $base_path = (string) wp_parse_url($base, PHP_URL_PATH);
+     $parts = wp_parse_url($url);
+ 
+     if (!is_array($parts) ||
+         ($parts['scheme'] ?? '') !== 'https' ||
+-        ($parts['host'] ?? '') !== 'hellomyturkiye.com' ||
++        ($parts['host'] ?? '') !== $base_host ||
+         isset($parts['user']) ||
+         isset($parts['pass']) ||
+         isset($parts['port']) ||
+@@ -52,7 +55,7 @@
+     $path = $parts['path'] ?? '';
+ 
+     if (!preg_match(
+-        '~^/hmt-test/wp-content/uploads/[a-zA-Z0-9/_%.-]+\.(jpg|jpeg|png|webp|avif|gif)$~iD',
++        '~^' . preg_quote($base_path, '~') . '/wp-content/uploads/[a-zA-Z0-9/_%.-]+\.(jpg|jpeg|png|webp|avif|gif)$~iD',
+         $path
+     )) {
+         return '';
+--- a/wp-content/plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php
++++ b/wp-content/plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php
+@@ -16,7 +16,9 @@
+     const META_ORIGINAL_AUTHOR = '_hmt_claim_original_author';
+ 
+     private static function is_test_site() {
+-        return trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/') === 'hmt-test';
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null;
+     }
+     public static function activate() {
+         if (!self::is_test_site()) {
+--- a/wp-content/plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php
++++ b/wp-content/plugins/hmt-svg-map-init-guard/hmt-svg-map-init-guard.php
+@@ -13,7 +13,8 @@
+ 
+ function hmt_svg_map_guard_replace_initializer($src, $handle) {
+     if ($handle !== 'map-frontend-handler' || is_admin()
+-        || untrailingslashit(home_url('/')) !== 'https://hellomyturkiye.com/hmt-test') {
++        || !is_callable(['HMT_Central_Core', 'staging_base_url'])
++        || HMT_Central_Core::staging_base_url() === null) {
+         return $src;
+     }
+ 
+--- a/wp-content/plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php
++++ b/wp-content/plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php
+@@ -6,7 +6,9 @@
+     const TOPICS = ['transport','accommodation','events','places'];
+     const PROVIDERS = ['www.bilet.com'=>['name'=>'Bilet.com','key'=>'referrer'], 'www.getyourguide.com'=>['name'=>'GetYourGuide','key'=>'partner_id']];
+     public static function permitted(): bool {
+-        return rtrim(home_url('/'),'/') === self::STAGING && current_user_can('manage_options');
++        return class_exists('HMT_Central_Core')
++            && method_exists('HMT_Central_Core', 'staging_base_path')
++            && HMT_Central_Core::staging_base_path() !== null && current_user_can('manage_options');
+     }
+     public static function private_preview(): bool {
+         if (!self::permitted() || !is_singular('page')) return false;

@@ -387,3 +387,11 @@ Hosting, `staging.hellomyturkiye.com` alt alan adını mevcut `/public_html/hmt-
 [Adres envanteri ve geçiş/geri dönüş kılavuzu](reference/hmt-handoff-20261127/staging-address/README.md) kaydedildi. Eklenti arşivi SHA-256 ile doğrulandı. Core, Registry sağlık renderer’ı ve Directorist köprüsü için hash kontrollü yerel kapsam yaması hazırlandı. PHP 8.3 WASM hedefli kontrolleri 26/26 geçti. Yeni staging origin’i ve dokuz Chromium ölçümü için mevcut saha aracına yerel yama hazırlandı. Çevrimdışı kapsam testi 13/13 geçti. Üç aday dosya hash’i yerelde yama uygulanarak yeniden üretildi. Altı güncel dal dosyasının ve üç kurulu pilot dosyasının seçili incelemesi kayda geçti. Etkin eklentilerin tamamı ve özel hosting yapılandırması bu turda sunucudan yeniden okunmadı.
 
 **Geçiş NO-GO.** SSL ve yeni origin doğrulaması, etkin ortam bağımlılıkları ve korunan modül uyumu kapanmadan home/siteurl değişmeyecek. Resmî kabul HTTP 0/4 ve Chromium 0/9. Önceki sekiz CLI kanıtı korunuyor.
+
+### 28 Kasım 2026 — Korunan sistemler ve PHP CLI ön kontrolü
+
+Açık cPanel Terminal sekmesi görüldü. Otomatik güvenlik incelemesi staging ile sınırlandırılamayan cPanel origin erişimini reddetti. Etkin eklenti listesi, kurulu kaynak hash’leri ve veritabanı bu oturumda yeniden okunamadı. Sunucuda komut veya yazma çalışmadı.
+
+[Korunan sistemler ve WP-CLI’siz geçiş eki](reference/hmt-handoff-20261127/staging-address/PROTECTED-SYSTEMS.md) doğrulanmış arşivden Harita, Asistan, Seyahat Merkezi, Banner ve sahiplenme kaynaklarını inceler. Core adres tespitini kullanan yerel uyumluluk yaması, kaynak/aday hash’leri ve WordPress’i yüklemeyen salt okunur PHP CLI ön kontrolü kaydedildi. 29 yeni PHP fixture kontrolü başarılı. 12 değiştirilmiş aday kaynak hash’i yerelde yeniden üretildi. Önceki başarılı kontroller tekrarlanmadı.
+
+**Geçiş NO-GO.** Etkin kaynaklar ve SSL bekliyor. Önceki HTTP/Chromium durumları değişmedi. Staging veya canlı sunucuya değişiklik uygulanmadı.

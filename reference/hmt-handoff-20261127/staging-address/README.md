@@ -30,6 +30,8 @@ Fiziksel kök ve mutlak dosya referansları korunur. home_url(), site_url(), plu
 | Tatil Planlayıcı, Hastaneler ve affiliate | Planlayıcı ve Hastaneler kaynakları arşivde. Etkin içerik, ortam ve özel seçeneklerin uyumu henüz kanıtlanmadı | Korunan kod ve tasarımı aynen bırak. Yönetim, checkout veya işletme formu göndermeden provider hostname ve mevcut izleme parametrelerini gözle. Bilet.com/GetYourGuide hedeflerini toplu dönüşüme katma |
 | REST, AJAX ve giriş | Bazı kaynaklarda eski /hmt-test web öneki veya host sabiti var | WordPress URL API’leri, yeni origin nonce, yetkili oturum, doğrulanmış CORS ve varsa staging Worker izin listesiyle kontrol et. Canlı Worker ayarları dışarıda |
 
+WP-CLI bulunmayan cPanel için [korunan sistemler ve PHP CLI eki](PROTECTED-SYSTEMS.md) uygulanabilir ön kontrol yolunu tarif eder.
+
 ## SSL sonrası sıra
 
 1. **TLS ve izolasyon.** Hosting bildirimi sonrası yeni origin’de sertifika adı ve zinciri normal doğrulamayla kontrol et. İlk HTTP yönlendirmesini takip etmeden hedefi incele. Eski staging adresine dönüş, seçenekler eskiyken beklenir. Yeni hostun belge kökü ve noindex başlığı teyit edilmelidir. Yeni origin izin kapısı reddederse ölçümü durdur.

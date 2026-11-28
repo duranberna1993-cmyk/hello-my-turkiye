@@ -1,0 +1,29 @@
+PASS hellomyturkiye.com origin
+PASS hellomyturkiye.com chat
+PASS hellomyturkiye.com bridge
+PASS hellomyturkiye.com travel manager
+PASS hellomyturkiye.com banner
+PASS hellomyturkiye.com planner
+PASS hellomyturkiye.com claims
+PASS hellomyturkiye.com guide link
+PASS hellomyturkiye.com denies non-manager
+PASS staging.hellomyturkiye.com origin
+PASS staging.hellomyturkiye.com chat
+PASS staging.hellomyturkiye.com bridge
+PASS staging.hellomyturkiye.com travel manager
+PASS staging.hellomyturkiye.com banner
+PASS staging.hellomyturkiye.com planner
+PASS staging.hellomyturkiye.com claims
+PASS staging.hellomyturkiye.com guide link
+PASS staging.hellomyturkiye.com denies non-manager
+PASS old origin denied after transition
+PASS lookalike origin rejected
+PASS chat registers REST after Core loads
+PASS wrong host denied
+PASS preflight parses literal prefix without bootstrap
+PASS preflight decodes PHP single quote literals
+PASS preflight reports override declaration only
+PASS preflight rejects unsupported config 1
+PASS preflight rejects unsupported config 2
+PASS preflight rejects unsupported config 3
+PASS preflight rejects unsupported config 4
