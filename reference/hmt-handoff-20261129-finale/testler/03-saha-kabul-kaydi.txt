@@ -1,0 +1,14 @@
+Önceki oturumda gözlenen HTTP kabul çıktısı
+EN marker=1 css=1 common=1 lang=en-US ids=9214,9215,9216 title=Zonguldak Hearing Aid Centres
+TR marker=1 css=1 common=1 lang=tr-TR ids=9214,9215,9216 title=Zonguldak İşitme Cihazı Merkezleri
+HTTP_ACCEPTED
+
+Önceki temiz Chrome
+width=1363 overflow=false lang=en-US translated=false
+Tienne, Georgia, serif; başlık ağırlığı 700
+bordo ve krem gözlendi; motif sayısı 11; kapak doğal genişliği 1600
+EN banner yerleşimi 0; sahiplenme 9214,9215,9216
+
+Önceki MacBook Chrome 390
+width=390 client=375 scroll=375 lang=tr translated=true
+Tienne 400/700 CSS bağlantıları mevcut

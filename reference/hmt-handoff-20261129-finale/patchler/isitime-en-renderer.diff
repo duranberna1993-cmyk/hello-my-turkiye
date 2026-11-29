@@ -1,0 +1,58 @@
+--- a/class-hmt-health-first-content.php
++++ b/class-hmt-health-first-content.php
+@@ -167,7 +167,7 @@
+         if (!is_string($json)) {
+             return null;
+         }
+-        $json = self::replace_links($json, $lang);
++        $json = self::replace_links($json, $lang, $topic);
+         // Preserve the original TR replacement order byte-for-byte; health TR used it, others did not.
+         if ($lang === 'en' || $topic === 'health') {
+             $site = esc_url(trailingslashit(home_url('/')));
+@@ -212,7 +212,7 @@
+      * Resolve EN links through verified WordPress/Polylang data. No /en/ prefix is guessed.
+      * TR JSON never contains these placeholders, so its output is untouched.
+      */
+-    private static function replace_links(string $json, string $lang): string {
++    private static function replace_links(string $json, string $lang, string $topic = ''): string {
+         if ($lang !== 'en' || !class_exists('HMT_Registry')
+             || !function_exists('add_query_arg') || !function_exists('esc_url') || !function_exists('get_permalink')) {
+             return $json;
+@@ -230,11 +230,22 @@
+             return $resolved !== '' ? $resolved : $matches[0];
+         }, $json) ?? $json;
+ 
+-        return preg_replace_callback('/\{\{page:([a-z0-9-]+)\}\}/', static function (array $matches): string {
++        return preg_replace_callback('/\{\{page:([a-z0-9-]+)\}\}/', static function (array $matches) use ($topic): string {
+             if (!function_exists('url_to_postid') || !function_exists('pll_get_post') || !function_exists('home_url')) {
+                 return $matches[0];
+             }
+             $tr_id = (int) url_to_postid(home_url('/' . $matches[1] . '/'));
++            $hearing_tr_pages = array('iletisim' => 1202, 'listeleme-ekle' => 1917);
++            if ($topic === 'hearing_aids' && isset($hearing_tr_pages[$matches[1]])) {
++                // Polylang can localize url_to_postid() in an EN web request.
++                $page = get_page_by_path($matches[1], OBJECT, 'page');
++                if (!$page || (int) $page->ID !== $hearing_tr_pages[$matches[1]]
++                    || $page->post_status !== 'publish' || $page->post_password !== ''
++                    || !function_exists('pll_get_post_language') || pll_get_post_language($page->ID, 'slug') !== 'tr') {
++                    return $matches[0];
++                }
++                $tr_id = (int) $page->ID;
++            }
+             if (!$tr_id) {
+                 return $matches[0];
+             }
+@@ -242,6 +253,13 @@
+             if (!$en_id || (int) pll_get_post($en_id, 'tr') !== $tr_id) {
+                 return $matches[0];
+             }
++            if ($topic === 'hearing_aids' && isset($hearing_tr_pages[$matches[1]])) {
++                $page = get_post($en_id);
++                if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish'
++                    || $page->post_password !== '' || pll_get_post_language($en_id, 'slug') !== 'en') {
++                    return $matches[0];
++                }
++            }
+             $url = get_permalink($en_id);
+             $resolved = is_string($url) && $url !== '' ? esc_url($url) : '';
+             return $resolved !== '' ? $resolved : $matches[0];

@@ -1,0 +1,267 @@
+{
+  "env": [
+    "litespeed",
+    "8.3.37",
+    true,
+    "1",
+    "1",
+    "2"
+  ],
+  "classes": {
+    "HMT_Registry_Health_First_Content": [
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php",
+      "2c799e5781a54ac56be0a33692bd9dc5b2791d5ceed8e9502f075adba2e5a351",
+      855,
+      true,
+      [
+        "register",
+        "guard",
+        "en_scope",
+        "source_path",
+        "load_layout",
+        "render"
+      ]
+    ],
+    "HMT_Central_Core": [
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-central-core/core/class-hmt-central-core.php",
+      "73080ad77c247201462896f366034b6d948110ad6289f8b740bd7bd6c767b2c0",
+      215,
+      true,
+      [
+        "staging_base_path",
+        "normalize_context"
+      ]
+    ]
+  },
+  "wp": {
+    "base": "",
+    "query_id": 6985,
+    "post_id": 6985,
+    "locale": "en",
+    "main": true,
+    "loop": false,
+    "guard": true,
+    "en_scope": true
+  },
+  "hooks": {
+    "wp_enqueue_scripts": [
+      2000,
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php",
+      27,
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-hearing-aids-zonguldak/first-render.json",
+      null
+    ],
+    "the_content": [
+      9223372036854776000,
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php",
+      45,
+      "/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-hearing-aids-zonguldak/first-render.json",
+      "hmt-hearing-aids-zonguldak"
+    ]
+  },
+  "wp_enqueue_scripts": [
+    {
+      "context": {
+        "base": "",
+        "query_id": 6985,
+        "post_id": 6985,
+        "locale": "en",
+        "main": true,
+        "loop": false,
+        "guard": true,
+        "en_scope": true
+      },
+      "layout": {
+        "home": "https://staging.hellomyturkiye.com/",
+        "unresolved": [
+          "{{page:iletisim}}",
+          "{{page:listeleme-ekle}}"
+        ],
+        "json": true,
+        "shape": true,
+        "i18n_ok": true,
+        "links": {
+          "iletisim": [
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            1202,
+            1535,
+            1202
+          ],
+          "listeleme-ekle": [
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            1917,
+            2780,
+            1917
+          ],
+          "sign-in-2": [
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            1934,
+            0,
+            0
+          ]
+        }
+      },
+      "styles_in": [],
+      "styles_out": []
+    }
+  ],
+  "enqueue_tail": [
+    {
+      "base": "",
+      "query_id": 6985,
+      "post_id": 6985,
+      "locale": "en",
+      "main": true,
+      "loop": false,
+      "guard": true,
+      "en_scope": true
+    },
+    []
+  ],
+  "the_content": [
+    {
+      "context": {
+        "base": "",
+        "query_id": 6985,
+        "post_id": 6985,
+        "locale": "en",
+        "main": true,
+        "loop": false,
+        "guard": false,
+        "en_scope": true
+      },
+      "layout": {
+        "home": "https://staging.hellomyturkiye.com/",
+        "unresolved": [
+          "{{page:iletisim}}",
+          "{{page:listeleme-ekle}}"
+        ],
+        "json": true,
+        "shape": true,
+        "i18n_ok": true,
+        "links": {
+          "iletisim": [
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            1202,
+            1535,
+            1202
+          ],
+          "listeleme-ekle": [
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            1917,
+            2780,
+            1917
+          ],
+          "sign-in-2": [
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            1934,
+            0,
+            0
+          ]
+        }
+      },
+      "styles_in": [],
+      "html_in": [
+        0,
+        "00000000"
+      ],
+      "tr_match": false,
+      "styles_out": [],
+      "html_out": [
+        0,
+        "00000000"
+      ]
+    },
+    {
+      "context": {
+        "base": "",
+        "query_id": 6985,
+        "post_id": 6985,
+        "locale": "en",
+        "main": true,
+        "loop": true,
+        "guard": true,
+        "en_scope": true
+      },
+      "layout": {
+        "home": "https://staging.hellomyturkiye.com/",
+        "unresolved": [
+          "{{page:iletisim}}",
+          "{{page:listeleme-ekle}}"
+        ],
+        "json": true,
+        "shape": true,
+        "i18n_ok": true,
+        "links": {
+          "iletisim": [
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            "https://staging.hellomyturkiye.com/iletisim/",
+            1535,
+            1202,
+            1535,
+            1202
+          ],
+          "listeleme-ekle": [
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            "https://staging.hellomyturkiye.com/listeleme-ekle/",
+            2780,
+            1917,
+            2780,
+            1917
+          ],
+          "sign-in-2": [
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            "https://staging.hellomyturkiye.com/sign-in-2/",
+            1934,
+            1934,
+            0,
+            0
+          ]
+        }
+      },
+      "styles_in": [],
+      "html_in": [
+        38624,
+        "01111111"
+      ],
+      "tr_match": false,
+      "styles_out": [],
+      "html_out": [
+        38624,
+        "01111111"
+      ]
+    }
+  ],
+  "tail": [
+    [
+      0,
+      "00000000"
+    ],
+    [
+      38624,
+      "01111111"
+    ]
+  ],
+  "final_styles": []
+}
