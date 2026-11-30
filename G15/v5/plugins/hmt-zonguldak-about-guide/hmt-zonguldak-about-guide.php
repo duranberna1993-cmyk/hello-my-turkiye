@@ -57,7 +57,10 @@ function hmta_move_bottom_banner($html){
  }return $html;
 }
 function hmta_remove_legacy_about($html){
- $needle='Şehri ilk defa ziyaret ediyorsanız';$second='Gündelik hayat açısından';$pos=stripos($html,$needle);if($pos===false)return $html;
+ $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+ $needle=$en?'For a first visit':'Şehri ilk defa ziyaret ediyorsanız';
+ $second=$en?'Everyday life in the province':'Gündelik hayat açısından';
+ $pos=stripos($html,$needle);if($pos===false)return $html;
  $base=max(0,$pos-14000);$before=substr($html,$base,$pos-$base);
  if(preg_match_all('~<(section|article|div|aside)\b[^>]*>~i',$before,$matches,PREG_SET_ORDER|PREG_OFFSET_CAPTURE)){
  for($i=count($matches)-1;$i>=0;$i--){$tag=$matches[$i][1][0];$start=$base+$matches[$i][0][1];$end=hmta_element_end($html,$start,$tag);
@@ -65,11 +68,11 @@ function hmta_remove_legacy_about($html){
  $part=substr($html,$start,$end-$start);
  if(stripos($part,$needle)===false||stripos($part,$second)===false)continue;
  if(preg_match('~hmtcb-topic-placement|hmtmotion-more-guides|hmta-section|hmtip-district-guide~i',substr($part,0,250)))continue;
- if(!preg_match('~Hakkında\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak~iu',$part))continue;
+ if(!preg_match('~<(?:h2|h3)[^>]*>\s*(?:Hakkında\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak|About the City\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak)\s*</(?:h2|h3)>~iu',$part))continue;
  return substr($html,0,$start).substr($html,$end);
  }}
  // Fallback: remove headings and short notes only; preserve uncertain wrappers.
- $html=preg_replace('~<h2[^>]*>\s*Hakkında\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak\s*</h2>~iu','',$html,1);
+ $html=preg_replace('~<h2[^>]*>\s*(?:Hakkında\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak|About the City\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak)\s*</h2>~iu','',$html,1);
  foreach(array($needle,$second) as $heading)$html=preg_replace('~<h3[^>]*>\s*'.preg_quote($heading,'~').'\s*</h3>\s*<p[^>]*>.*?</p>~isu','',$html,1);
  return $html;
 }
@@ -98,6 +101,7 @@ function hmta_transform_html($html){
  $html=hmta_move_bottom_banner($html);
  $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmta-live"',$html,1,$body_count);if(!$body_count)return $original;
  $end=stripos($html,'</head>');$head=substr($html,0,$end);$tail=substr($html,$end);
+ $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
  $metas=array('description','og:description','twitter:description','og:title','og:type','og:url','og:image','og:image:secure_url','og:image:width','og:image:height','og:image:alt','og:image:type','twitter:title','twitter:image','twitter:card');
  $head=preg_replace_callback('~<meta\s+[^>]*>~i',function($m)use($metas){return preg_match('~\b(?:name|property)\s*=\s*["\']([^"\']+)["\']~i',$m[0],$a)&&in_array(strtolower($a[1]),$metas,true)?'':$m[0];},$head);
  $head=preg_replace_callback('~<link\s+[^>]*>~i',function($m){return preg_match('~\brel\s*=\s*["\']canonical["\']~i',$m[0])?'':$m[0];},$head);
