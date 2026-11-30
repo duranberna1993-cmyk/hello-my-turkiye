@@ -1,0 +1,842 @@
+.hmtip--motion {
+  --paper: #f7f3eb;
+  --ink: #201d1b;
+  --red: #a71724;
+  --white: #fffaf2;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+}
+.hmtip--motion .hmtmotion__bar, .hmtip--motion .hmtmotion__footer {
+  background: #231e1c;
+  color: var(--white);
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+.hmtip--motion .hmtmotion__bar, .hmtip--motion .hmtmotion__bar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  justify-content: space-between;
+}
+.hmtip--motion .hmtmotion__bar a { color: inherit; text-decoration: none; font-weight: 700; }
+.hmtip--motion .hmtmotion__bar > a { letter-spacing: .07em; }
+.hmtip--motion .hmtmotion__bar a:hover { text-decoration: underline; }
+.hmtip--motion .hmtmotion__cover {
+  min-height: clamp(28rem, 63vw, 42rem);
+  border-radius: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: #37201e;
+  padding: clamp(1.25rem, 6vw, 5rem);
+}
+.hmtip--motion .hmtmotion__cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(12deg, #1b1413 6%, #211614a8 54%, #21161400 100%);
+}
+.hmtip--motion .hmtmotion__cover img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hmtip--motion .hmtmotion__cover :is(h2,h1:where(.hmt-seo-topic-heading)) {
+  font: 600 clamp(2.7rem, 10vw, 8rem)/.98 Georgia, serif;
+  letter-spacing: -.06em;
+  margin: .4rem 0 .8rem;
+  overflow-wrap: break-word;
+}
+.hmtip--motion .hmtmotion__cover p { color: var(--white); max-width: 36rem; font-size: clamp(1rem, 2vw, 1.25rem); }
+.hmtip--motion .hmtmotion__preview { display: table; padding: .3rem .6rem; background: var(--ink); margin-bottom: .7rem; }
+.hmtip--motion .hmtmotion__button {
+  display: inline-block;
+  color: white;
+  background: var(--red);
+  text-decoration: none;
+  padding: .65rem 1rem;
+  border-radius: .25rem;
+  font-weight: 700;
+}
+.hmtip--motion .hmtmotion__button:hover { background: #821520; }
+.hmtip--motion :is(#hmtip-profile, #hmtip-topics, #hmtip-services, .hmtmotion__credits) {
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+.hmtip--motion .hmtip__sectiontitle, .hmtip--motion .hmtmotion__gallery h2 {
+  font: 600 clamp(1.85rem, 4.5vw, 3.75rem)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 0 0 1.25rem;
+}
+.hmtip--motion .hmtmotion__lead { font-size: clamp(1.1rem, 2.2vw, 1.55rem); line-height: 1.55; max-width: 67ch; }
+.hmtip--motion .hmtmotion__gallery { padding: clamp(1.25rem, 5vw, 4rem); background: #211d1b; color: var(--white); overflow: hidden; }
+.hmtip--motion .hmtmotion__gallery h2 { color: inherit; }
+.hmtip--motion .hmtmotion__album {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(83%, 24rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.hmtip--motion :is(.hmtmotion__photo, .hmtmotion__tile) {
+  position: relative;
+  margin: 0;
+  background: #453932;
+  border-radius: .4rem;
+}
+.hmtip--motion .hmtmotion__photo { scroll-snap-align: start; padding: .35rem .35rem 0; }
+.hmtip--motion :is(.hmtmotion__photo, .hmtmotion__tile) img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .25rem;
+}
+.hmtip--motion :is(.hmtmotion__photo, .hmtmotion__tile) figcaption { color: var(--white); padding: .55rem .7rem; }
+.hmtip--motion .hmtmotion__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.hmtip--motion .hmtmotion__tile { isolation: isolate; }
+.hmtip--motion .hmtmotion__tile::before, .hmtip--motion .hmtmotion__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #79564a;
+  border-radius: inherit;
+  z-index: -1;
+  transition: transform .4s ease;
+}
+.hmtip--motion .hmtmotion__tile::after { background: #a23236; z-index: -2; }
+.hmtip--motion .hmtip__card { border-radius: .55rem; border-color: #e5ddd1; }
+.hmtip--motion .hmtmotion__footer p { color: inherit; margin: .3rem 0 0; }
+.hmtip--motion :focus-visible { outline: 2px solid #de6959; outline-offset: 4px; }
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hmtip--motion .hmtmotion__album--stack {
+    --spread: 1;
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    justify-items: center;
+    padding-block: 2.3rem;
+  }
+  .hmtip--motion .hmtmotion__album--stack .hmtmotion__photo {
+    grid-area: 1 / 1;
+    width: min(37%, 25rem);
+    box-shadow: 0 1rem 2rem #0008;
+  }
+  .hmtip--motion .hmtmotion__album--stack .hmtmotion__photo:first-child {
+    transform: translateX(calc(-78% * var(--spread))) rotate(calc(-10deg * var(--spread)));
+  }
+  .hmtip--motion .hmtmotion__album--stack .hmtmotion__photo:nth-child(2) {
+    transform: translateX(calc(78% * var(--spread))) rotate(calc(10deg * var(--spread)));
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hmtip--motion .hmtmotion__tile:is(:hover, :focus-visible)::before { transform: translate(-4%, -4%) rotate(-5deg); }
+  .hmtip--motion .hmtmotion__tile:is(:hover, :focus-visible)::after { transform: translate(4%, -4%) rotate(5deg); }
+}
+@media (max-width: 640px) {
+  .hmtip--motion .hmtmotion__tiles { grid-template-columns: 1fr; }
+  .hmtip--motion .hmtmotion__bar nav { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hmtip--motion .hmtip__card { transition: none; }
+  .hmtip--motion .hmtip__card:is(:hover, :focus-within) { transform: none; }
+}
+
+.hmtip--motion .hmtmotion__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: .07em;
+  text-decoration: none;
+}
+.hmtip--motion .hmtmotion__brand span {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: .25rem;
+  background: var(--red);
+  color: white;
+  font: 700 1.3rem/1 Georgia, serif;
+}
+.hmtip--motion .hmtmotion__languages,
+.hmtip--motion .hmtmotion__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.hmtip--motion .hmtmotion__languages a {
+  border: 1px solid #fff4;
+  border-radius: .25rem;
+  color: var(--white);
+  text-decoration: none;
+  padding: .35rem .6rem;
+  font-size: .88rem;
+}
+.hmtip--motion .hmtmotion__languages a[aria-current] { background: var(--white); color: var(--ink); }
+.hmtip--motion .hmtmotion__footer { padding-block: clamp(2rem, 5vw, 4.5rem) 1.2rem; }
+.hmtip--motion .hmtmotion__footergrid { display: grid; grid-template-columns: 1.1fr .9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.hmtip--motion .hmtmotion__footer h3 { color: inherit; margin: 0 0 .7rem; font-size: 1.2rem; }
+.hmtip--motion .hmtmotion__footer p { color: #e7dcd1; margin: .75rem 0 1rem; line-height: 1.6; }
+.hmtip--motion .hmtmotion__footer ul { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.hmtip--motion .hmtmotion__footer li { margin-block: .3rem; }
+.hmtip--motion .hmtmotion__footer li a { color: var(--white); text-underline-offset: .22em; }
+.hmtip--motion .hmtmotion__footerline { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #fff4; letter-spacing: .13em; font-weight: 700; font-size: .77rem; }
+.hmtip--motion .hmtmotion__button--outline { border: 1px solid currentColor; color: var(--red); background: transparent; }
+.hmtip--motion .hmtmotion__button--outline:hover { color: white; }
+.hmtip--motion .hmtmotion__footer .hmtmotion__button--outline { color: var(--white); }
+.hmtip--motion .hmtmotion__search label { display: block; margin-bottom: .35rem; }
+.hmtip--motion .hmtmotion__search div { display: flex; max-width: 18rem; }
+.hmtip--motion .hmtmotion__search input { min-width: 0; width: 100%; padding: .45rem; border-radius: .25rem 0 0 .25rem; }
+.hmtip--motion .hmtmotion__search button { border: 0; cursor: pointer; border-radius: 0 .25rem .25rem 0; padding: .45rem .65rem; color: white; background: var(--red); }
+@media (max-width: 760px) {
+  .hmtip--motion .hmtmotion__footergrid { grid-template-columns: 1fr; }
+}
+
+.hmtip--motion .hmtmotion__needs {
+  padding: clamp(1.5rem, 4.5vw, 3.6rem);
+  background: #2d2321;
+  color: #fff8f0;
+}
+.hmtip--motion :is(.hmtmotion__needs h2,.hmtmotion__businessbanner h2) {
+  color: inherit;
+  font: 600 clamp(1.7rem,4vw,3.2rem)/1.13 Georgia,serif;
+  margin: 0 0 1.2rem;
+}
+.hmtip--motion .hmtmotion__needsgrid {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.hmtip--motion .hmtmotion__need {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .3rem .75rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid #71564f;
+  border-radius: .55rem;
+  color: inherit;
+  background: #3a2b29;
+  text-decoration: none;
+}
+.hmtip--motion .hmtmotion__need:hover { background: #502e2e; border-color: #df827b; }
+.hmtip--motion .hmtmotion__needicon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #6c222a;
+  border-radius: .4rem;
+  color: #fff8f0;
+  font-size: 1.3rem;
+}
+.hmtip--motion .hmtmotion__need strong { color: #fff8f0; }
+.hmtip--motion .hmtmotion__need span:last-child { color: #efded5; font-size: .89rem; }
+.hmtip--motion .hmtip__profilegrid:has(.hmtmotion__story) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+}
+.hmtip--motion .hmtmotion__story {
+  padding: clamp(1.25rem,3vw,2.2rem);
+  border: 1px solid #e4d7ca;
+  border-top: .25rem solid #a31e2c;
+  border-radius: .65rem;
+  background: #fffdfa;
+}
+.hmtip--motion .hmtmotion__story p { margin: .8rem 0 0; line-height: 1.68; }
+.hmtip--motion .hmtmotion__story h3 { font: 600 clamp(1.3rem,2.6vw,2rem)/1.2 Georgia,serif; }
+.hmtip--motion .hmtmotion__story-label { color: #92202a; font-weight: 700; font-size: .85rem; }
+.hmtip--motion .hmtmotion__district-guide { padding: clamp(1.3rem,5vw,4rem); background: #eee5d9; }
+.hmtip--motion .hmtmotion__district-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; align-items: start; }
+.hmtip--motion .hmtmotion__district-card { background: #fffdfa; border: 1px solid #d4bda9; border-radius: .55rem; }
+.hmtip--motion .hmtmotion__district-card summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+}
+.hmtip--motion .hmtmotion__district-card summary::-webkit-details-marker { display: none; }
+.hmtip--motion .hmtmotion__district-card summary h3 { margin: 0; font-size: 1.16rem; }
+.hmtip--motion .hmtmotion__district-card summary span::before { content: '+'; color: var(--red); font-size: 1.5rem; line-height: 1; }
+.hmtip--motion .hmtmotion__district-card[open] summary span::before { content: '−'; }
+.hmtip--motion .hmtmotion__district-body { padding: 0 1.2rem 1.1rem; }
+.hmtip--motion .hmtmotion__district-body p { line-height: 1.63; }
+.hmtip--motion .hmtmotion__district-body > div { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.hmtip--motion .hmtmotion__official { color: #88202b; text-underline-offset: .18em; }
+.hmtip--motion .hmtmotion__businessbanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  padding: clamp(1.5rem,4.5vw,3.6rem);
+  border-radius: .65rem;
+  background: linear-gradient(128deg,#70151f,#462321 78%);
+  color: #fff8f0;
+}
+.hmtip--motion .hmtmotion__businessbanner p { margin: 0; max-width: 60ch; color: inherit; }
+.hmtip--motion .hmtmotion__businessbanner .hmtmotion__button { color: #661622; background: #fff8f0; }
+.hmtip--motion .hmtmotion__businessbanner .hmtmotion__button:hover { background: #f3ddd2; }
+.hmtip--motion [id^="hmtip-topic-"] { scroll-margin-top: 2rem; }
+.hmtip--motion [id^="hmtip-topic-"]:target { outline: 2px solid var(--red); outline-offset: 4px; }
+.hmtip--motion aside.hmtmotion__credits { border-top: 1px solid #e5ddd1; }
+.hmtip--motion aside.hmtmotion__credits h2 { font-size: 1.2rem; }
+.hmtip--motion aside.hmtmotion__credits li { margin-bottom: .3rem; }
+@media (max-width: 650px) {
+  .hmtip--motion .hmtmotion__needsgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hmtip--motion .hmtmotion__district-grid,
+  .hmtip--motion .hmtip__profilegrid:has(.hmtmotion__story) { grid-template-columns: minmax(0,1fr); }
+  .hmtip--motion .hmtmotion__need { grid-template-columns: minmax(0,1fr); }
+  .hmtip--motion .hmtmotion__needicon { grid-row: auto; }
+}
+
+.hmtip--motion .hmtmotion__routes { padding: clamp(1.3rem,5vw,4rem); background: #f7f0e6; }
+.hmtip--motion .hmtmotion__partner { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: 1.25rem 0 0; }
+.hmtip--motion .hmtmotion__partner span { color: #662129; background: #f0ded8; border-radius: .25rem; padding: .3rem .55rem; font-size: .82rem; font-weight: 700; }
+
+.hmtip--motion .hmtmotion__topic-details > summary {
+  color: var(--red);
+  cursor: pointer;
+  font-weight: 700;
+}
+.hmtip--motion .hmtmotion__topic-details[open] > summary { margin-bottom: .85rem; }
+.hmtip--motion .hmtmotion__topic-details ul { margin: .8rem 0 0; padding-inline-start: 1.1rem; }
+.hmtip--motion .hmtmotion__topic-details li { overflow-wrap: anywhere; }
+
+.hmtip--topic .hmtmotion__cover :is(h2,h1:where(.hmt-seo-topic-heading)) { font-size: clamp(2.15rem, 7vw, 5.5rem); }
+.hmtip--topic .hmtmotion__cover { min-height: clamp(23rem, 50vw, 35rem); }
+.hmtip--topic .hmtmotion__topicbody {
+  margin: 0;
+  padding: clamp(1.4rem, 5vw, 4rem);
+  background: var(--paper);
+}
+.hmtip--topic .hmtmotion__topicbody > p { max-width: 75ch; }
+.hmtip--topic .hmtmotion__topic-section,
+.hmtip--topic .hmtmotion__topic-sources {
+  margin: 1.5rem 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid #e4d7ca;
+  border-left: .25rem solid var(--red);
+  border-radius: .55rem;
+  background: #fffdfa;
+}
+.hmtip--topic .hmtmotion__topic-section h3, .hmtip--topic .hmtmotion__topic-sources h3 {
+  font: 600 clamp(1.25rem, 2.6vw, 1.8rem)/1.2 Georgia, serif;
+  margin: 0 0 .65rem;
+}
+.hmtip--topic .hmtmotion__topic-section p { max-width: 75ch; margin: .75rem 0 0; line-height: 1.7; }
+.hmtip--topic .hmtmotion__topic-sources li { overflow-wrap: anywhere; }
+.hmtip--topic .hmtmotion__topic-index {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: #f7f7f8;
+  border-radius: 1.125rem;
+}
+.hmtip--topic .hmtmotion__topic-index h3 { margin: 0 0 .75rem; }
+.hmtip--topic .hmtmotion__topic-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .5rem 1.5rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.hmtip--topic .hmtmotion__topic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .9rem;
+}
+.hmtip--topic .hmtmotion__topic-actions a {
+  background: #fff1f2;
+  color: #981323;
+  border-radius: .625rem;
+  padding: .45rem .75rem;
+  font-weight: 650;
+}
+.hmtip--topic .hmtmotion__topic-section { scroll-margin-top: 2.5rem; }
+.hmtip--topic .hmtmotion__health-cards .hmtip__card {
+  border-top: .25rem solid #d71920;
+  padding: clamp(1rem, 2.75vw, 1.5rem);
+}
+.hmtip--topic .hmtmotion__health-cards h3 a { color: #22242a; }
+.hmtip--topic .hmtmotion__health-directory { background: #f8f8f9; }
+
+/* Zonguldak only: elegant discovery cards at the END of the topic page. */
+.hmtip--motion.hmtip--topic .hmtmotion__compact-guide {
+  padding: clamp(2.4rem, 6vw, 5rem) clamp(1.2rem, 5vw, 4rem);
+  background: linear-gradient(145deg, #f4ede3 0%, #e8d8c8 100%);
+  border-top: 1px solid #d5bfb0;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-intro {max-width: 49rem; margin: 0 0 1.6rem;}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-kicker {
+  display: inline-block; color: #8f202a; font-size: .82rem; font-weight: 800;
+  letter-spacing: .14em; margin-bottom: .65rem;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__compact-guide h2 {
+  font: 600 clamp(1.8rem, 4.2vw, 3.5rem)/1.1 Georgia, serif;
+  margin: 0 0 .7rem; letter-spacing: -.025em; color: #251e1c;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-intro p {
+  color: #594844; max-width: 65ch; line-height: 1.7; margin: 0;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__compact-topics {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card {
+  min-width: 0; display: flex; align-items: center; gap: .85rem;
+  min-height: 5.3rem; padding: 1rem 1.1rem;
+  background: #fffdfa; border: 1px solid #dbc8ba; border-top: 3px solid #a71724;
+  box-shadow: 0 .3rem 1rem #38251e0b; border-radius: .7rem;
+  color: #30201e; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card strong { flex: 1; line-height: 1.3; font-weight: 700; }
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card-mark {
+  width: 2rem; height: 2rem; flex: 0 0 2rem;
+  display: grid; place-items: center; background: #f6e5df; border-radius: 50%; color: #9e222d;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card-arrow {font-size: 1.25rem; color: #9e222d;}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card:is(:hover,:focus-visible) {
+  transform: translateY(-3px); box-shadow: 0 .7rem 1.6rem #38251e24;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card.is-current {
+  background: #5a2327; color: #fffaf2; border-color: #5a2327;
+}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-card.is-current :is(.hmtmotion__discover-card-mark,.hmtmotion__discover-card-arrow) {color:#fffaf2;}
+.hmtip--motion.hmtip--topic .hmtmotion__discover-foot {margin:1.5rem 0 0; color:#63544d; font-size:.9rem;}
+@media (max-width: 960px) {
+  .hmtip--motion.hmtip--topic .hmtmotion__compact-topics {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width: 560px) {
+  .hmtip--motion.hmtip--topic .hmtmotion__compact-topics {grid-template-columns:1fr;}
+  .hmtip--motion.hmtip--topic .hmtmotion__discover-card {min-height:4.1rem;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .hmtip--motion.hmtip--topic .hmtmotion__discover-card {transition:none;}
+  .hmtip--motion.hmtip--topic .hmtmotion__discover-card:is(:hover,:focus-visible) {transform:none;}
+}
+
+/* Verified businesses: uses the same Zonguldak Motion City design tokens. */
+.hmtip--topic .hmtmotion__verified-businesses{margin:2rem 0;}
+.hmtip--topic .hmtmotion__verified-businesses>h2{font:600 clamp(1.5rem,3vw,2.1rem)/1.15 Georgia,serif;margin:0 0 1rem;}
+.hmtip--topic .hmtmotion__verified-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;}
+.hmtip--topic .hmtmotion__verified-card{background:#fffdfa;border:1px solid #e4d7ca;border-radius:.65rem;overflow:hidden;min-width:0;}
+.hmtip--topic .hmtmotion__verified-photo img{display:block;width:100%;height:12rem;object-fit:cover;}
+.hmtip--topic .hmtmotion__verified-detail{padding:1.1rem;}
+.hmtip--topic .hmtmotion__verified-detail h3{font:600 1.3rem/1.25 Georgia,serif;margin:.4rem 0;}
+.hmtip--topic .hmtmotion__verified-detail p{margin:.35rem 0;overflow-wrap:anywhere;}
+.hmtip--topic .hmtmotion__verified-category{color:var(--red);font-size:.85rem;font-weight:700;}
+.hmtip--topic .hmtmotion__verified-detail a{color:var(--red);font-weight:700;text-underline-offset:.2em;}
+
+/* Opt-in sponsored placements: never confuse paid listings with verified editorial cards. */
+.hmtip--motion.hmtip--topic .hmtmotion__topic-promotions { margin: 2rem 0; }
+.hmtip--motion.hmtip--topic .hmtmotion__topic-promotions > h2 { font: 600 clamp(1.5rem,3vw,2.1rem)/1.15 Georgia,serif; margin:0 0 1rem; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-card { background:#f2e8df; border:1px solid #bba496; border-radius:.65rem; padding:1.2rem; min-width:0; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-card h3 { font:600 1.3rem/1.25 Georgia,serif; margin:.6rem 0; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-card p { line-height:1.55; overflow-wrap:anywhere; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-disclosure { color:#7a262c; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.hmtip--motion.hmtip--topic .hmtmotion__promotion-card a { color:#7a262c; font-weight:700; text-underline-offset:.2em; }
+
+/* Real editorial local business cards - same Motion City theme. */
+.hmtip--topic .hmtmotion__verified-card { box-shadow:0 .6rem 1.5rem #39241c12; border-top:4px solid var(--red); }
+.hmtip--topic .hmtmotion__verified-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.hmtip--topic .hmtmotion__verified-actions a {display:inline-flex;align-items:center;justify-content:center;min-height:2.3rem;padding:.52rem .8rem;border-radius:.4rem;background:#f5e6e1;border:1px solid #e1cac3;color:#75202a;text-decoration:none;font-size:.9rem;}
+.hmtip--topic .hmtmotion__verified-actions a:hover {background:#edd0ca;}
+.hmtip--topic .hmtmotion__verified-actions a:focus-visible {outline:3px solid #a71724;outline-offset:3px;}
+
+/* HMT Zonguldak: research directory, in test environment only. */
+.hmtip--topic .hmtmotion__research-catalog{margin:2.4rem 0;padding:clamp(1.15rem,3vw,2.2rem);border-radius:1rem;background:linear-gradient(150deg,#f1e5da,#f8f3eb);border:1px solid #d4bcac;}
+.hmtip--topic .hmtmotion__research-intro{max-width:72ch;margin-bottom:1.5rem;}
+.hmtip--topic .hmtmotion__research-intro>span{font-size:.73rem;letter-spacing:.18em;font-weight:800;color:#94202c;}
+.hmtip--topic .hmtmotion__research-intro h2{font:600 clamp(1.55rem,3.7vw,2.75rem)/1.12 Georgia,serif;color:#2a1e1c;margin:.55rem 0;}
+.hmtip--topic .hmtmotion__research-intro p{line-height:1.65;color:#59453e;margin:.6rem 0;}
+.hmtip--topic .hmtmotion__research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
+.hmtip--topic .hmtmotion__research-card{display:flex;flex-direction:column;min-width:0;padding:1.15rem 1.2rem;background:#fffcf7;border:1px solid #dfcdbd;border-top:3px solid #a71724;border-radius:.75rem;box-shadow:0 4px 15px #3720140e;}
+.hmtip--topic .hmtmotion__research-cardhead{display:flex;align-items:center;gap:.45rem;min-height:1.7rem;}
+.hmtip--topic .hmtmotion__research-marker{color:#a71724;font-size:1.1rem;}
+.hmtip--topic .hmtmotion__research-status{font-size:.73rem;font-weight:700;color:#755043;}
+.hmtip--topic .hmtmotion__research-card h3{font:600 clamp(1.12rem,2vw,1.4rem)/1.25 Georgia,serif;color:#2e2422;margin:.65rem 0 .35rem;}
+.hmtip--topic .hmtmotion__research-category{font-weight:650;color:#8c2630;margin:.25rem 0 .6rem;}
+.hmtip--topic .hmtmotion__research-address{font-size:.88rem;color:#55443e;line-height:1.55;}
+.hmtip--topic .hmtmotion__research-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:1rem;}
+.hmtip--topic .hmtmotion__research-actions a{display:inline-flex;align-items:center;justify-content:center;padding:.55rem .75rem;min-height:2.5rem;border-radius:.45rem;color:#7d1d29;border:1px solid #e0c4c0;background:#f8ede8;text-decoration:none;font-size:.87rem;font-weight:750;}
+.hmtip--topic .hmtmotion__research-actions a:hover{background:#ead5cc;}
+@media(max-width:1050px){.hmtip--topic .hmtmotion__research-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:630px){.hmtip--topic .hmtmotion__research-grid{grid-template-columns:1fr;}}
+
+/* v15: compact, accessible centrally-provided travel partner fallback */
+.hmtip--motion .hmtmotion__partner-section{margin:2.25rem 0;padding:clamp(1.1rem,3vw,2rem);border:1px solid #d8bdb2;border-radius:22px;background:linear-gradient(120deg,#fff8f0,#f2e4da);color:#342323} 
+.hmtmotion__partner-kicker{font-size:.74rem;letter-spacing:.16em;font-weight:800;color:#a71724} 
+.hmtmotion__partner-intro h3{font-family:Georgia,serif;font-size:clamp(1.45rem,3vw,2rem);margin:.45rem 0} 
+.hmtmotion__partner-intro p{margin:0 0 1rem;line-height:1.65} 
+.hmtmotion__partner-actions{display:flex;gap:.75rem;flex-wrap:wrap} 
+.hmtip--motion .hmtmotion__partner-link{padding:.8rem 1.1rem;border-radius:999px;background:#a71724;color:#fffaf2;text-decoration:none;font-weight:700;transition:background .2s} 
+.hmtip--motion .hmtmotion__partner-link:hover,.hmtip--motion .hmtmotion__partner-link:focus-visible{background:#67141d;color:white;outline-offset:3px} 
+@media(max-width:600px){.hmtmotion__partner-actions{flex-direction:column}.hmtip--motion .hmtmotion__partner-link{text-align:center}}
+
+/* V16 — Honest illustrated research cards. Topic-specific artwork is not business photography. */
+.hmtmotion__research-art{height:145px;background-size:cover;background-position:center;border-radius:14px 14px 0 0;position:relative;overflow:hidden}
+.hmtmotion__research-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,16,18,.12),transparent)}
+.hmtmotion__research-card{overflow:hidden}
+.hmtmotion__research-cardhead,.hmtmotion__research-card h3,.hmtmotion__research-card p,.hmtmotion__research-actions{margin-left:16px;margin-right:16px}
+.hmtmotion__research-cardhead{margin-top:14px}
+.hmtmotion__research-actions{margin-bottom:16px}
+@media(max-width:640px){.hmtmotion__research-art{height:130px}}
+
+/* v20: test-only editorial and commercial placement areas. */
+.hmtmotion__commercial-zones{margin:2.3rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid #d8bdb2;border-radius:20px;background:linear-gradient(140deg,#fff9f0,#f6e5e0);color:#342323}
+.hmtmotion__editorial-intro>span{font-size:.73rem;font-weight:800;letter-spacing:.13em;color:#9b1724}
+.hmtmotion__editorial-intro h2{margin:.45rem 0;font:600 clamp(1.5rem,3.5vw,2.4rem)/1.12 Georgia,serif}
+.hmtmotion__editorial-intro p{margin:.45rem 0 1.2rem;line-height:1.6}
+.hmtmotion__ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.hmtmotion__ad-placeholder{min-height:160px;border:2px dashed #bd938c;border-radius:14px;background:linear-gradient(115deg,#f7e8e1,#fffaf3);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;padding:1.2rem;text-align:center}
+.hmtmotion__ad-placeholder span{font-size:.75rem;letter-spacing:.15em;font-weight:800;color:#85202b}
+.hmtmotion__ad-placeholder strong{font:600 clamp(1.05rem,2vw,1.35rem)/1.25 Georgia,serif}
+.hmtmotion__ad-placeholder small{font-size:.8rem;color:#695a57}
+@media(max-width:600px){.hmtmotion__ad-grid{grid-template-columns:1fr}}
+
+/* HMT v21: topic thumbnails, populated editorial discovery, genuine affiliate banners */
+.hmtip--motion .hmtmotion__discover-card{overflow:hidden;position:relative;isolation:isolate;min-height:5.8rem}
+.hmtip--motion .hmtmotion__discover-thumb{width:4.8rem;min-width:4.8rem;min-height:4.2rem;align-self:stretch;background-size:cover;background-position:center;border-radius:.6rem}
+.hmtip--motion .hmtmotion__discover-card-mark{display:none}
+.hmtmotion__editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 1.8rem}
+.hmtmotion__editorial-card{overflow:hidden;border:1px solid #d8bdb2;border-radius:15px;background:#fffaf2;text-decoration:none!important;color:#302021!important;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+.hmtmotion__editorial-card:hover,.hmtmotion__editorial-card:focus-visible{transform:translateY(-2px);box-shadow:0 9px 23px rgba(54,20,23,.13)}
+.hmtmotion__editorial-card img{width:100%;height:138px;object-fit:cover;display:block}
+.hmtmotion__editorial-content{display:flex;flex-direction:column;gap:.35rem;padding:1rem;line-height:1.35}
+.hmtmotion__editorial-content small{font-size:.7rem;color:#a71724;text-transform:uppercase;letter-spacing:.06em}
+.hmtmotion__editorial-content strong{font:600 1.14rem/1.25 Georgia,serif}
+.hmtmotion__editorial-content>span{font-size:.86rem;color:#6c5851}
+.hmtmotion__banner-title{font:600 clamp(1.25rem,2.8vw,1.7rem)/1.2 Georgia,serif;margin:1.3rem 0 .9rem;color:#42252b}
+.hmtmotion__affiliate-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1.3rem}
+.hmtmotion__affiliate-banner{position:relative;min-height:190px;isolation:isolate;overflow:hidden;border-radius:17px;color:#fffaf2!important;text-decoration:none!important;background:#381c25;display:flex;align-items:flex-end}
+.hmtmotion__affiliate-picture{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transition:transform .25s}
+.hmtmotion__affiliate-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,11,17,.94),rgba(36,11,17,.2));z-index:-1}
+.hmtmotion__affiliate-banner:hover .hmtmotion__affiliate-picture{transform:scale(1.04)}
+.hmtmotion__affiliate-content{display:flex;flex-direction:column;gap:.35rem;padding:1.3rem}
+.hmtmotion__affiliate-content small{font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hmtmotion__affiliate-content strong{font:600 clamp(1.5rem,3vw,2rem)/1 Georgia,serif}
+.hmtmotion__affiliate-content>span{font-size:.88rem}
+.hmtmotion__affiliate-content b{font-size:.87rem}
+@media(max-width:800px){.hmtmotion__editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hmtmotion__editorial-grid,.hmtmotion__affiliate-banners{grid-template-columns:1fr}.hmtmotion__editorial-card img{height:155px}.hmtip--motion .hmtmotion__discover-thumb{width:4.3rem;min-width:4.3rem}}
+@media(prefers-reduced-motion:reduce){.hmtmotion__affiliate-picture,.hmtmotion__editorial-card{transition:none}.hmtmotion__editorial-card:hover,.hmtmotion__editorial-card:focus-visible{transform:none}}
+
+
+/* v22 — screenshot content architecture, with existing Motion City burgundy/paper identity. */
+.hmtip--motion .hmtfood{--hmtfood-red:#a71724;--hmtfood-ink:#2b2321;--hmtfood-paper:#fffaf2;color:var(--hmtfood-ink);margin:0;padding:clamp(1rem,3vw,2.25rem);background:#f7f3eb}
+.hmtfood__intro{padding:1.5rem 1.65rem;border-radius:18px;background:linear-gradient(120deg,#391d28,#8c1d2c);color:#fffaf2}
+.hmtfood__intro>span,.hmtfood__membership-intro span{letter-spacing:.18em;font-weight:800;font-size:.73rem;opacity:.9}
+.hmtfood__intro h2{font:600 clamp(1.8rem,4vw,3rem)/1.1 Georgia,serif;color:#fffaf2;margin:.4rem 0}
+.hmtfood__intro p{max-width:72ch;line-height:1.6;color:#ffebdf}
+.hmtfood__stats{font-size:.92rem;margin-top:.8rem}.hmtfood__stats b{font-size:1.3rem}.hmtfood__stats span{margin:0 .55rem}
+.hmtfood__filter{background:var(--hmtfood-paper);border:1px solid #dfcac1;box-shadow:0 12px 30px #46251f12;border-radius:17px;padding:1rem 1.2rem;margin:1.2rem 0 2.25rem}
+.hmtfood__filter-row{display:flex;align-items:flex-start;gap:1.25rem;padding:.5rem 0}.hmtfood__filter-row+ .hmtfood__filter-row{border-top:1px solid #eaded7}.hmtfood__filter-row>strong{width:10.5rem;flex-shrink:0;font-size:.93rem;padding-top:.43rem}
+.hmtfood__pills{display:flex;flex-wrap:wrap;gap:.45rem;min-width:0}
+.hmtfood__pills button,.hmtfood__district-grid button{cursor:pointer;background:#f7f0e9;border:1px solid #dfc9bf;color:#4b3031;border-radius:999px;min-height:2.35rem;padding:.5rem .82rem;font-weight:700;font:inherit}
+.hmtfood__pills button.is-active,.hmtfood__pills button:hover,.hmtfood__district-grid button:hover{background:#a71724;color:#fff;border-color:#a71724}
+.hmtfood button:focus-visible,.hmtfood a:focus-visible{outline:3px solid #bc333d;outline-offset:3px}
+.hmtfood__section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.hmtfood__section-head h2,.hmtfood__districts h2,.hmtfood__tastes h2{font:600 clamp(1.45rem,3vw,2.2rem)/1.15 Georgia,serif;margin:0}
+.hmtfood__section-head>span{color:#86555a;font-size:.86rem}
+.hmtfood__featured{margin-bottom:2.5rem}.hmtfood__featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.hmtfood__featured-card{position:relative;isolation:isolate;border-radius:17px;overflow:hidden;min-height:225px;background:#3c2229;display:flex;align-items:flex-end;color:#fff;border:1px solid #c29b87;box-shadow:0 .6rem 1.2rem #3d25181c}
+.hmtfood__featured-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(28,13,17,.95),rgba(28,13,17,.12))}
+.hmtfood__featured-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hmtfood__featured-card>span{position:absolute;top:.8rem;left:.8rem;padding:.42rem .7rem;border-radius:40px;background:#a71724;color:white;font-size:.69rem;letter-spacing:.03em;font-weight:800}
+.hmtfood__featured-card--free>span{background:#fffaf2;color:#5b3333}.hmtfood__featured-card--sponsor>span{background:#8a2631}
+.hmtfood__featured-card>div{padding:1.1rem 1.2rem}.hmtfood__featured-card h3{font:600 1.2rem/1.2 Georgia,serif;margin:.2rem 0;color:#fff}.hmtfood__featured-card p{font-size:.82rem;line-height:1.48;margin:0;color:#fff0e7}
+.hmtfood__list{scroll-margin-top:1rem}.hmtfood__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.hmtfood__card[hidden],.hmtfood__empty[hidden]{display:none!important}
+.hmtfood__card{background:#fffcf8;border:1px solid #e1cfc5;border-radius:15px;overflow:hidden;min-width:0;display:flex;flex-direction:column;box-shadow:0 6px 15px #3216190b}
+.hmtfood__card-media{position:relative}.hmtfood__card-media img{width:100%;height:180px;object-fit:cover;display:block}
+.hmtfood__ribbon{position:absolute;top:.6rem;left:.6rem;background:#fff9ee;color:#633537;border-radius:99px;padding:.3rem .6rem;font-size:.72rem;font-weight:800}
+.hmtfood__ribbon--paid{color:white;background:#a71724}.hmtfood__ribbon--editorial{color:white;background:#702c45}
+.hmtfood__card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;flex:1;gap:.3rem}
+.hmtfood__card h3{font:600 1.32rem/1.2 Georgia,serif;margin:0;color:#2a2020}.hmtfood__meta{color:#a71724;font-weight:750;font-size:.83rem;margin:.2rem 0}
+.hmtfood__address,.hmtfood__phone{font-size:.87rem;color:#554443;line-height:1.45;margin:.18rem 0}
+.hmtfood__actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.8rem}.hmtfood__actions a{display:inline-flex;align-items:center;justify-content:center;min-height:2.35rem;border-radius:7px;background:#f6ebe6;border:1px solid #e6d1c7;padding:.4rem .7rem;font-size:.83rem;font-weight:800;text-decoration:none;color:#6b252c}.hmtfood__actions .hmtfood__action--primary{background:#a71724;color:#fff;border-color:#a71724}
+.hmtfood__photo-note{color:#786b68;font-size:.67rem;margin-top:.7rem}
+.hmtfood__membership{margin:2.5rem 0;border-radius:19px;overflow:hidden;color:#fffaf2;background:linear-gradient(115deg,#331d27,#77212f);padding:1.35rem 1.6rem;display:grid;grid-template-columns:.85fr 2fr;gap:1.2rem}
+.hmtfood__membership-intro h2{font:600 1.7rem/1.2 Georgia,serif;color:#fff;margin:.5rem 0}.hmtfood__membership-intro p{color:#f6dcd6;font-size:.88rem;line-height:1.5}
+.hmtfood__membership-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:stretch}
+.hmtfood__membership-steps>div{border-radius:10px;background:#fff9f1;color:#302322;padding:1rem}.hmtfood__membership-steps h3{font:600 1.18rem/1.25 Georgia,serif;color:#85202d;margin:0 0 .4rem}.hmtfood__membership-steps p{font-size:.83rem;line-height:1.55;margin:0}
+.hmtfood__districts,.hmtfood__tastes{margin:2rem 0}.hmtfood__districts p{color:#66504b}.hmtfood__district-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-top:1.1rem}
+.hmtfood__district-grid button{border-radius:12px;display:flex;align-items:flex-start;flex-direction:column;gap:.2rem;text-align:left;padding:.85rem 1rem;font-weight:800}.hmtfood__district-grid button small{font-weight:500}
+.hmtfood__taste-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}.hmtfood__taste-grid article{background:#fffbf5;border:1px solid #e1cfc4;border-radius:12px;overflow:hidden}.hmtfood__taste-grid img{display:block;width:100%;height:135px;object-fit:cover}.hmtfood__taste-grid strong{display:block;padding:.75rem 1rem;font:600 1rem Georgia,serif}
+@media(max-width:1000px){.hmtfood__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hmtfood__membership{grid-template-columns:1fr}.hmtfood__featured-grid{gap:.65rem}}
+@media(max-width:700px){.hmtfood__filter-row{display:block}.hmtfood__filter-row>strong{display:block;width:auto;padding:0 0 .6rem}.hmtfood__featured-grid,.hmtfood__grid,.hmtfood__membership-steps{grid-template-columns:1fr}.hmtfood__featured-card{min-height:180px}.hmtfood__district-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hmtfood__taste-grid{grid-template-columns:1fr}.hmtfood__taste-grid img{height:190px}.hmtfood__section-head{align-items:flex-start;flex-direction:column}.hmtfood__card-media img{height:190px}}
+@media(prefers-reduced-motion:reduce){.hmtfood *{scroll-behavior:auto}}
+
+.hmtfood__partners{margin:2rem 0}.hmtfood__partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.hmtfood__partner{isolation:isolate;position:relative;min-height:170px;background:#391f26;border-radius:15px;overflow:hidden;color:white!important;text-decoration:none!important;display:flex;align-items:end}.hmtfood__partner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#201319f0,#20131944);z-index:-1}.hmtfood__partner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hmtfood__partner span{display:flex;flex-direction:column;gap:.2rem;padding:1.2rem}.hmtfood__partner small{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase}.hmtfood__partner strong{font:600 1.8rem Georgia,serif}.hmtfood__partner em{font-style:normal;font-size:.9rem}.hmtfood__unsold-ad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.hmtfood__unsold-ad>div{padding:1rem 1.2rem;border-radius:12px;border:1px dashed #bb9085;background:#fff9f0}.hmtfood__unsold-ad strong{color:#95212e}.hmtfood__unsold-ad p{font-size:.85rem;margin:.3rem 0;color:#6a4d48}@media(max-width:700px){.hmtfood__partner-grid,.hmtfood__unsold-ad{grid-template-columns:1fr}}
+
+/* v23 — restaurant-only benefits and transparent membership ladder */
+.hmtfood__membership{grid-template-columns:1fr!important;gap:1.35rem!important}
+.hmtfood__membership-intro{max-width:78ch}
+.hmtfood__membership-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hmtfood__membership-steps .hmtfood__plan{padding:1.15rem!important;background:#fffaf2;color:#2c2020;border:1px solid #f6d6c9;box-shadow:0 7px 16px #200b1412}
+.hmtfood__plan-number{display:inline-flex;width:2rem;height:2rem;align-items:center;justify-content:center;border-radius:50%;background:#a71724;color:white;font-weight:800;font-size:.77rem;margin-bottom:.6rem}
+.hmtfood__plan-benefit{display:block;color:#6d2832;font-size:.9rem;margin-bottom:.5rem}
+.hmtfood__membership-trust{font-size:.8rem;opacity:.94}
+.hmtfood__membership-cta{background:#ffeedb;border-radius:12px;padding:1rem 1.2rem;color:#41242a}
+.hmtfood__membership-cta strong{color:#a71724;font:600 1.13rem Georgia,serif}
+.hmtfood__membership-cta p{margin:.45rem 0 0;line-height:1.55;font-size:.9rem}
+@media(max-width:1050px){.hmtfood__membership-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.hmtfood__membership-steps{grid-template-columns:1fr!important}}
+
+/* v24 restaurant pilot: use one content tree, consistent responsive grids and card image scale */
+.hmtip--topic .hmtfood{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip}
+.hmtip--topic .hmtfood__intro{background:linear-gradient(90deg,rgba(35,19,27,.94),rgba(74,23,36,.7)),url('zonguldak-food/terrace.webp') center / cover;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.hmtfood__membership-steps .hmtfood__plan{min-width:0;border-radius:13px;display:flex;flex-direction:column;gap:.25rem}
+.hmtfood__plan h3{font:600 1.14rem/1.24 Georgia,serif;color:#7d1e2b;margin:0 0 .25rem}
+.hmtfood__plan p{font-size:.84rem;line-height:1.5;margin:0;color:#463637}
+.hmtfood__membership-cta{grid-column:1/-1}
+.hmtfood__filter-row{min-width:0}
+.hmtfood__actions a:hover,.hmtfood__partner:hover{filter:brightness(.95)}
+.hmtfood__card-media img{aspect-ratio:16/9;height:auto;min-height:170px;max-height:230px}
+.hmtfood__featured-card{min-width:0}
+.hmtfood__partner img{height:100%}
+@media(max-width:1050px){.hmtfood__membership-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.hmtip--topic .hmtfood{padding:.75rem}.hmtfood__intro{padding:1.2rem}.hmtfood__filter{padding:.8rem}.hmtfood__membership{padding:1rem}.hmtfood__grid{grid-template-columns:1fr}.hmtfood__membership-steps{grid-template-columns:1fr!important}.hmtfood__featured-grid{grid-template-columns:1fr}.hmtfood__district-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hmtfood__intro-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.hmtfood__intro-actions a{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#fffaf2;color:#77212f;font-weight:800;text-decoration:none;padding:.68rem 1.1rem}
+.hmtfood__intro-actions a+a{background:transparent;color:white;border:1px solid #ffecd9}
+.hmtfood__intro-actions a:focus-visible{outline:3px solid #fff}
+
+/* v25: restaurant pilot final, replace duplicate oversized hero and expose real conversion actions */
+.hmtip--topic .hmtfood__intro{background:#fff9f1!important;color:#34242a!important;border:1px solid #e7cabd;min-height:0!important;padding:1rem 1.35rem!important;box-shadow:none}
+.hmtip--topic .hmtfood__intro>span{color:#a71724!important;opacity:1}
+.hmtip--topic .hmtfood__intro h2{color:#54232c!important;font-size:clamp(1.5rem,2.8vw,2.2rem)!important;margin:.25rem 0}
+.hmtip--topic .hmtfood__intro p{color:#66504d!important;margin:.3rem 0!important}
+.hmtfood__intro-actions a{background:#a71724!important;color:#fff!important}
+.hmtfood__intro-actions a+a{background:transparent!important;color:#74202b!important;border:1px solid #a71724!important}
+.hmtfood__featured-card{isolation:isolate}
+.hmtfood__featured-link{display:inline-flex;align-items:center;margin-top:.6rem;font-weight:800;font-size:.82rem;color:#fff!important;min-height:30px;text-decoration:underline;text-underline-offset:3px}
+.hmtfood__plan{display:flex;flex-direction:column;min-height:230px}
+.hmtfood__plan-cta{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;margin-top:auto;padding:.55rem .7rem;background:#a71724;color:#fff!important;border-radius:9px;font-size:.78rem;font-weight:800;text-decoration:none!important;text-align:center}
+.hmtfood__plan-cta:hover,.hmtfood__contact-cta:hover{background:#7c1726}
+.hmtfood__contact-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:.7rem;min-height:2.6rem;background:#a71724;color:#fff!important;border-radius:9px;padding:.55rem 1rem;text-decoration:none!important;font-weight:800;font-size:.88rem}
+.hmtfood__photo-note{display:block;line-height:1.5;margin:.85rem .25rem;color:#715b57;font-size:.77rem}
+.hmtfood__card img{background:#e8dfd5}
+@media(max-width:700px){.hmtfood__plan{min-height:0}.hmtfood__intro-actions{align-items:stretch}.hmtfood__intro-actions a{font-size:.8rem;padding:.6rem .8rem}}
+
+/* v26 — visual hierarchy and differentiated, transparent conversion for restaurants */
+.hmtip--topic .hmtfood{--hmtfood-card-shadow:0 12px 35px rgba(47,18,26,.11);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.hmtip--topic .hmtfood__intro{border:0!important;background:linear-gradient(100deg,rgba(40,18,27,.96) 2%,rgba(78,22,34,.74) 50%,rgba(32,15,22,.24)),url('zonguldak-food/terrace.webp') center/cover!important;color:#fff!important;min-height:205px!important;padding:clamp(1.3rem,3vw,2.4rem)!important;border-radius:20px}
+.hmtip--topic .hmtfood__intro>span,.hmtip--topic .hmtfood__intro h2{color:#fffaf4!important}
+.hmtip--topic .hmtfood__intro p{color:#ffeae4!important;max-width:58ch!important}
+.hmtip--topic .hmtfood__intro .hmtfood__stats{color:#fff4ec}
+.hmtip--topic .hmtfood__intro-actions a{background:#fffaf2!important;color:#762131!important}
+.hmtip--topic .hmtfood__intro-actions a+a{background:#a71724!important;color:white!important;border-color:#f5bec0}
+.hmtfood__featured-card{min-height:266px;box-shadow:var(--hmtfood-card-shadow);transition:transform .2s ease}
+.hmtfood__featured-card:hover{transform:translateY(-3px)}
+.hmtfood__featured-card--sponsor{border:2px solid #ba2b41;box-shadow:0 16px 38px rgba(133,33,50,.23)}
+.hmtfood__featured-card--editorial{border:2px solid #c9a16d}
+.hmtfood__featured-card--free{border:2px solid #d6d1cc}
+.hmtfood__featured-card>span{font-size:.71rem;padding:.5rem .8rem;letter-spacing:.035em}
+.hmtfood__featured-card>div{padding:1.3rem;max-width:42ch}
+.hmtfood__featured-card h3{font-size:clamp(1.19rem,2vw,1.5rem);line-height:1.13}
+.hmtfood__featured-link,.hmtfood__plan-cta,.hmtfood__contact-cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.48rem .83rem;margin-top:.8rem;border-radius:8px;background:#fff9f0;color:#831c2c!important;font-weight:800;text-decoration:none!important;font-size:.86rem}
+.hmtfood__card{box-shadow:var(--hmtfood-card-shadow);transition:transform .2s ease,border-color .2s ease}
+.hmtfood__card:hover{transform:translateY(-3px);border-color:#c89d95}
+.hmtfood__card-media img{aspect-ratio:16/9;min-height:0;max-height:none;object-fit:cover}
+.hmtfood__card h3{font-size:1.25rem}
+.hmtfood__image-disclosure{font-size:.71rem;color:#806a61;margin:0;line-height:1.25}
+.hmtfood__ribbon{font-size:.69rem;box-shadow:0 3px 10px rgba(33,13,17,.18)}
+.hmtfood__membership{border:2px solid #8e2b3a;box-shadow:0 15px 40px rgba(60,21,36,.18)}
+.hmtfood__plan{transition:transform .2s ease}
+.hmtfood__plan:hover{transform:translateY(-3px)}
+.hmtfood__plan:nth-child(4){border:2px solid #b32b39!important;background:linear-gradient(180deg,#fff8f2,#ffe9e1)!important}
+.hmtfood__plan:nth-child(3){border-color:#caaf78!important}
+.hmtfood__membership-cta{padding:1.2rem 1.4rem}
+.hmtfood__membership-cta p{max-width:90ch}
+@media(min-width:1051px){.hmtfood__membership-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:750px){.hmtfood__featured-card{min-height:210px}.hmtfood__featured-card:hover,.hmtfood__card:hover,.hmtfood__plan:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hmtfood__featured-card,.hmtfood__card,.hmtfood__plan{transition:none}}
+
+/* v27 review: factual detail disclosures and honest claim enquiry. */
+.hmtip--topic .hmtfood__details{margin:.65rem 0 0;border:1px solid #e4d3ca;border-radius:9px;background:#fff9f2;padding:.6rem .7rem;color:#39292b}
+.hmtip--topic .hmtfood__details>summary{cursor:pointer;font-weight:800;color:#8b2532;list-style-position:inside;min-height:30px}
+.hmtip--topic .hmtfood__details dl{display:grid;grid-template-columns:minmax(90px,.5fr) 1.5fr;gap:.35rem .6rem;margin:.65rem 0;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.hmtip--topic .hmtfood__details dt{font-weight:800;color:#655056}
+.hmtip--topic .hmtfood__details dd{margin:0}
+.hmtip--topic .hmtfood__location-note{font-size:.78rem;line-height:1.45;color:#8b3f2d;margin:.5rem 0 0}
+.hmtip--topic .hmtfood__claim{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #cfa9a8;border-radius:8px;padding:.5rem .6rem;min-height:40px;color:#8b2532;text-decoration:none;font-weight:800;font-size:.77rem;margin-top:.55rem}
+.hmtip--topic .hmtfood__claim:hover{background:#fbeee9}
+.hmtip--topic .hmtfood :is(a,button,summary):focus-visible{outline:3px solid #b83243;outline-offset:3px}
+@media(max-width:375px){.hmtip--topic .hmtfood__details dl{grid-template-columns:1fr;gap:.2rem}.hmtip--topic .hmtfood__details dd{margin-bottom:.5rem}}
+
+
+/* v29: editorial separation and consistent business cards for all populated guides */
+.hmtip--topic .hmtfood__gastronomy,
+.hmtip--topic .hmtfood__directory-intro {
+  position:relative; margin:2.1rem 0 2.5rem; padding:clamp(1.2rem,3.1vw,2rem);
+  border-radius:19px; background:#fffaf2; border:1px solid #e8d3c6;
+  border-left:5px solid #a71724; box-shadow:0 10px 30px #4b25200d;
+}
+.hmtip--topic .hmtfood__gastronomy-kicker,
+.hmtip--topic .hmtfood__directory-intro>span {
+  display:inline-block;letter-spacing:.15em;text-transform:uppercase;
+  color:#a71724;font-size:.73rem;font-weight:850;margin-bottom:.35rem;
+}
+.hmtip--topic .hmtfood__gastronomy h2,
+.hmtip--topic .hmtfood__directory-intro h2 {
+  margin:.12rem 0 1.05rem;color:#522934;font:600 clamp(1.5rem,3vw,2.25rem)/1.17 Georgia,serif;
+}
+.hmtip--topic .hmtfood__gastronomy p,
+.hmtip--topic .hmtfood__directory-intro p {
+  max-width:94ch;line-height:1.75;color:#463c3a;font-size:clamp(.95rem,1.5vw,1.05rem);
+  margin:.7rem 0 0;overflow-wrap:anywhere;
+}
+.hmtip--topic .hmtfood--directory .hmtfood__intro {
+  background:linear-gradient(100deg,rgba(40,18,27,.94) 2%,rgba(78,22,34,.75) 52%,rgba(32,15,22,.30)),var(--hmt-topic-cover) center/cover!important;
+}
+.hmtip--topic .hmtfood--directory .hmtfood__grid {align-items:stretch}
+.hmtip--topic .hmtfood--directory .hmtfood__card-media img{width:100%;height:195px;object-fit:cover}
+.hmtip--topic .hmtfood__neutral-note{margin:1.2rem 0 2rem;border-left:4px solid #8c2131;padding:.9rem 1rem;border-radius:8px;background:#fff8ef;color:#543e3b;line-height:1.6}
+.hmtip--topic .hmtfood__supplement{margin:1.7rem 0 2.6rem;padding:1.1rem 1.35rem;background:#fffaf3;border:1px solid #dec9bb;border-radius:14px;color:#3a2c30}
+.hmtip--topic .hmtfood__supplement summary{cursor:pointer;font-weight:800;color:#8e2333}
+.hmtip--topic .hmtfood__supplement p{max-width:95ch;line-height:1.7}
+.hmtip--topic .hmtfood__supplement h3{margin-top:1.5rem;color:#692935;font:600 1.2rem Georgia,serif}
+/* Two contextual banner placements are separated by the article's real content. */
+.hmtip--topic .hmtmotion__context-ad {
+  display:grid;grid-template-columns:minmax(160px,34%) minmax(0,1fr);gap:0;
+  margin:1.65rem 0 2rem;overflow:hidden;border-radius:18px;
+  border:1px solid #d9b9ae;background:#fffaf4;min-height:180px;
+  box-shadow:0 10px 30px #35201912;
+}
+.hmtip--topic .hmtmotion__context-ad--2{background:#33222a;color:#fff8ed;border-color:#5c3540}
+.hmtip--topic .hmtmotion__context-ad-art{display:block;background-position:center;background-size:cover;min-height:175px}
+.hmtip--topic .hmtmotion__context-ad-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem;padding:clamp(1rem,2.7vw,1.7rem);min-width:0}
+.hmtip--topic .hmtmotion__context-ad-kicker{letter-spacing:.12em;font-size:.66rem;font-weight:900;color:#a71724}
+.hmtip--topic .hmtmotion__context-ad--2 .hmtmotion__context-ad-kicker{color:#f3bbb1}
+.hmtip--topic .hmtmotion__context-ad-copy small{font-size:.7rem;color:#8e5258;font-weight:750}
+.hmtip--topic .hmtmotion__context-ad--2 small{color:#e2bdb5}
+.hmtip--topic .hmtmotion__context-ad h3{margin:.15rem 0 .22rem;font:600 clamp(1.25rem,2.5vw,1.9rem)/1.18 Georgia,serif;color:#542631}
+.hmtip--topic .hmtmotion__context-ad--2 h3{color:#fff9f3}
+.hmtip--topic .hmtmotion__context-ad p{margin:0;line-height:1.55;color:#584744;font-size:.91rem}
+.hmtip--topic .hmtmotion__context-ad--2 p{color:#f0d9d5}
+.hmtip--topic .hmtmotion__context-ad a{
+  display:inline-flex;align-items:center;margin-top:.65rem;text-decoration:none;
+  border-radius:8px;padding:.62rem .95rem;color:#fff!important;background:#a71724;
+  font-weight:800;min-height:40px;
+}
+.hmtip--topic .hmtmotion__context-ad a:focus-visible{outline:3px solid #d83c4c;outline-offset:3px}
+@media(max-width:600px){
+  .hmtip--topic .hmtmotion__context-ad{grid-template-columns:1fr}
+  .hmtip--topic .hmtmotion__context-ad-art{height:155px;min-height:0}
+  .hmtip--topic .hmtmotion__context-ad-copy{padding:1.15rem}
+  .hmtip--topic .hmtfood__gastronomy,.hmtip--topic .hmtfood__directory-intro{margin:1.25rem 0 1.75rem;padding:1.2rem}
+}
+
+/* HMT v30 — shared BASIC directory tier in every business topic. No full profile
+   photo/address/website/detail disclosure unless verified premium/advertiser. */
+.hmtip--topic .hmtfood__card--basic{display:grid;grid-template-columns:76px minmax(0,1fr);gap:.85rem;padding:.85rem;border:1px solid #e2d1c7;background:#fffdfa;align-content:start;box-shadow:0 3px 10px rgba(41,20,28,.055)}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-media{width:76px;height:76px;min-width:0;border-radius:10px;overflow:hidden;align-self:start}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-media img,
+.hmtip--topic .hmtfood--directory .hmtfood__card--basic .hmtfood__card-media img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;min-height:0;max-height:none}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-body{min-width:0;padding:0;gap:.26rem}
+.hmtip--topic .hmtfood__card--basic h3{font-size:clamp(1.02rem,1.6vw,1.24rem);line-height:1.2;margin:.15rem 0 .08rem}
+.hmtip--topic .hmtfood__listing-label{display:inline-block;align-self:flex-start;background:#f4ede4;color:#775157;border:1px solid #e5d6ca;padding:.15rem .5rem;border-radius:50px;font-size:.68rem;font-weight:750;letter-spacing:.03em}
+.hmtip--topic .hmtfood__editorial-label{font-size:.7rem;font-weight:850;color:#8b2734}
+.hmtip--topic .hmtfood__card--basic .hmtfood__actions{gap:.43rem;margin:.2rem 0 .02rem;flex-wrap:wrap}
+.hmtip--topic .hmtfood__card--basic .hmtfood__actions a{font-size:.78rem;min-height:36px;padding:.4rem .65rem}
+.hmtip--topic .hmtfood__upgrade-hint{font-size:.74rem;line-height:1.45;color:#73615e;margin:.1rem 0 0}
+.hmtip--topic .hmtfood__card--basic .hmtfood__claim{font-size:.76rem;padding:.3rem .55rem;margin-top:.3rem;min-height:33px;align-self:flex-start}
+.hmtip--topic .hmtfood__secondary-showcase{margin:2.5rem 0 2.7rem;padding:1.2rem;border-radius:18px;background:linear-gradient(135deg,#fff9ef,#f1e2dc);border:1px solid #dfc6ba}
+.hmtip--topic .hmtfood__secondary-showcase .hmtfood__featured-card--monthly{border:2px solid #d3aa73}
+.hmtip--topic .hmtfood__secondary-showcase .hmtfood__featured-grid{gap:.9rem}
+@media (max-width:560px){
+  .hmtip--topic .hmtfood__card--basic{grid-template-columns:66px minmax(0,1fr);gap:.7rem;padding:.72rem}
+  .hmtip--topic .hmtfood__card--basic .hmtfood__card-media{width:66px;height:66px}
+  .hmtip--topic .hmtfood__secondary-showcase{padding:.85rem;margin:1.4rem 0}
+}
+
+/* HMT v30 — shared BASIC directory tier in every business topic. No full profile
+   photo/address/website/detail disclosure unless verified premium/advertiser. */
+.hmtip--topic .hmtfood__card--basic{display:grid;grid-template-columns:76px minmax(0,1fr);gap:.85rem;padding:.85rem;border:1px solid #e2d1c7;background:#fffdfa;align-content:start;box-shadow:0 3px 10px rgba(41,20,28,.055)}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-media{width:76px;height:76px;min-width:0;border-radius:10px;overflow:hidden;align-self:start}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-media img,
+.hmtip--topic .hmtfood--directory .hmtfood__card--basic .hmtfood__card-media img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;min-height:0;max-height:none}
+.hmtip--topic .hmtfood__card--basic .hmtfood__card-body{min-width:0;padding:0;gap:.26rem}
+.hmtip--topic .hmtfood__card--basic h3{font-size:clamp(1.02rem,1.6vw,1.24rem);line-height:1.2;margin:.15rem 0 .08rem}
+.hmtip--topic .hmtfood__listing-label{display:inline-block;align-self:flex-start;background:#f4ede4;color:#775157;border:1px solid #e5d6ca;padding:.15rem .5rem;border-radius:50px;font-size:.68rem;font-weight:750;letter-spacing:.03em}
+.hmtip--topic .hmtfood__editorial-label{font-size:.7rem;font-weight:850;color:#8b2734}
+.hmtip--topic .hmtfood__card--basic .hmtfood__actions{gap:.43rem;margin:.2rem 0 .02rem;flex-wrap:wrap}
+.hmtip--topic .hmtfood__card--basic .hmtfood__actions a{font-size:.78rem;min-height:36px;padding:.4rem .65rem}
+.hmtip--topic .hmtfood__upgrade-hint{font-size:.74rem;line-height:1.45;color:#73615e;margin:.1rem 0 0}
+.hmtip--topic .hmtfood__card--basic .hmtfood__claim{font-size:.76rem;padding:.3rem .55rem;margin-top:.3rem;min-height:33px;align-self:flex-start}
+.hmtip--topic .hmtfood__secondary-showcase{margin:2.5rem 0 2.7rem;padding:1.2rem;border-radius:18px;background:linear-gradient(135deg,#fff9ef,#f1e2dc);border:1px solid #dfc6ba}
+.hmtip--topic .hmtfood__secondary-showcase .hmtfood__featured-card--monthly{border:2px solid #d3aa73}
+.hmtip--topic .hmtfood__secondary-showcase .hmtfood__featured-grid{gap:.9rem}
+@media (max-width:560px){
+  .hmtip--topic .hmtfood__card--basic{grid-template-columns:66px minmax(0,1fr);gap:.7rem;padding:.72rem}
+  .hmtip--topic .hmtfood__card--basic .hmtfood__card-media{width:66px;height:66px}
+  .hmtip--topic .hmtfood__secondary-showcase{padding:.85rem;margin:1.4rem 0}
+}
+
+/* v31 — real-business showcases, complementary HMT grants, free listings compact */
+.hmtip--topic .hmtfood__featured-card--business{min-height:340px;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#24191e;position:relative;color:#fff}
+.hmtip--topic .hmtfood__featured-card--business>img{position:absolute;inset:0;width:100%;height:100%;min-height:340px;object-fit:cover;filter:brightness(.52) saturate(1.07)}
+.hmtip--topic .hmtfood__featured-card--business::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,rgba(25,11,19,.96),rgba(25,11,19,.68) 55%,transparent)}
+.hmtip--topic .hmtfood__featured-card--business>span,.hmtip--topic .hmtfood__featured-card--business>div{position:relative;z-index:1}
+.hmtip--topic .hmtfood__featured-card--business .hmtfood__showcase-body{margin-top:auto;max-width:none;padding:1.12rem;display:flex;flex-direction:column;gap:.28rem}
+.hmtip--topic .hmtfood__featured-card--business h3{font-size:clamp(1.2rem,2vw,1.65rem);margin:0;color:#fff}
+.hmtip--topic .hmtfood__showcase-meta{margin:0;font-size:.8rem;color:#f8d5c1}
+.hmtip--topic .hmtfood__showcase-note{font-size:.76rem;color:#fbe0d4;line-height:1.4;margin:.2rem 0}
+.hmtip--topic .hmtfood__showcase-address{font-size:.77rem;color:#ffecde;line-height:1.35;margin:.3rem 0 .25rem;overflow-wrap:anywhere}
+.hmtip--topic .hmtfood__showcase-actions{display:flex;gap:.48rem;flex-wrap:wrap;margin:.35rem 0}
+.hmtip--topic .hmtfood__showcase-actions a{color:#3d1823!important;background:#fff3ea;padding:.42rem .78rem;border-radius:8px;font-weight:800;font-size:.76rem;text-decoration:none;min-height:35px;display:inline-flex;align-items:center}
+.hmtip--topic .hmtfood__featured-card--business .hmtfood__featured-link{background:transparent!important;color:#fff!important;justify-content:flex-start;min-height:24px;padding:0;margin:.2rem 0 0;text-decoration:underline!important}
+.hmtip--topic .hmtfood__card--enhanced{border:2px solid #cfa679;background:#fffaf2}
+.hmtip--topic .hmtfood__grant-note{font-size:.74rem;line-height:1.5;color:#73515b;background:#f5e9df;padding:.5rem .6rem;border-radius:7px}
+.hmtip--topic .hmtfood__featured-card--monthly{border:2px solid #d3aa73}
+@media(max-width:700px){.hmtip--topic .hmtfood__featured-card--business{min-height:330px}.hmtip--topic .hmtfood__featured-card--business>img{min-height:330px}}
+
+/* v32: unified bright HMT crimson labels across showcase and listing cards */
+.hmtip--topic .hmtfood__card--enhanced .hmtfood__listing-label,
+.hmtip--topic .hmtfood__featured-card--business>span,
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-kicker {
+ display:inline-flex;align-items:center;width:max-content;max-width:calc(100% - 14px);
+ background:#e30613!important;color:#fff!important;border:1px solid #f25a62!important;
+ padding:.32rem .7rem!important;border-radius:5px!important;font-size:.72rem!important;
+ font-weight:900!important;letter-spacing:.06em!important;text-transform:uppercase!important;
+ line-height:1.35!important;white-space:normal;box-shadow:0 4px 14px rgba(83,8,21,.22);
+}
+.hmtip--topic .hmtfood__featured-card--business>span {margin:.85rem .9rem 0!important;z-index:3}
+.hmtip--topic .hmtfood__card--enhanced .hmtfood__card-body{align-items:flex-start}
+.hmtip--topic .hmtfood__card--enhanced .hmtfood__listing-label{margin:0 0 .35rem}
+.hmtip--topic .hmtfood__featured-card--business>img{display:block;opacity:1;min-height:100%;height:100%;width:100%;object-fit:cover}
+.hmtip--topic .hmtfood__featured-card--monthly>img{filter:brightness(.63) saturate(1.07)}
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-art{width:100%;height:100%;min-height:210px;max-height:none;object-fit:cover;display:block;background:#4a3034}
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-copy{gap:.52rem}
+.hmtip--topic .hmtmotion__context-ad--real h3{font-size:clamp(1.27rem,2.6vw,1.85rem)}
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-meta{font-weight:750;font-size:.83rem}
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-address{font-size:.77rem;line-height:1.48}
+.hmtip--topic .hmtmotion__context-ad-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.45rem}
+.hmtip--topic .hmtmotion__context-ad-actions a{margin:0;padding:.54rem .8rem;min-height:38px;font-size:.77rem}
+.hmtip--topic .hmtmotion__context-ad--2 .hmtmotion__context-ad-actions a{background:#e30613!important;color:#fff!important}
+.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-kicker{max-width:100%}
+@media(max-width:600px){.hmtip--topic .hmtmotion__context-ad--real .hmtmotion__context-ad-art{height:205px;min-height:205px;max-height:205px}}
+
+/* HMT v33: distinct business artwork and sparse-directory guidance slots. */
+.hmtip--topic .hmtfood__featured-card--guidance{border-color:#d9c5b6;background:#42232d}
+.hmtip--topic .hmtfood__featured-card--guidance>img{opacity:.78;filter:brightness(.65)}
+.hmtip--topic .hmtfood__featured-card--guidance .hmtfood__featured-link{color:#fff!important}
+.hmtip--topic .hmtfood__featured-card--business>img{object-position:center}
