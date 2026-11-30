@@ -15,6 +15,10 @@ function countClass(html, cls) {
   return (html.match(re) || []).length;
 }
 function tagCount(html, tag) { return (html.match(new RegExp('<' + tag + '[\\s>]', 'g')) || []).length; }
+function executableScripts(html) {
+  const withoutJsonLd = html.replace(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+  return (withoutJsonLd.match(/<script\b/gi) || []).length;
+}
 
 const checks = [];
 function check(name, cond, detail = '') { checks.push({ name, pass: !!cond, detail }); }
@@ -42,8 +46,9 @@ for (const topic of TOPICS) {
   // counts
   check(`${topic}: topic nav parity`, countClass(tr, 'hmtmotion__discover-card') === countClass(en, 'hmtmotion__discover-card'),
     `tr=${countClass(tr, 'hmtmotion__discover-card')} en=${countClass(en, 'hmtmotion__discover-card')}`);
-  check(`${topic}: 8 districts`, countClass(tr, 'hmtmotion__district-card') === 8 && countClass(en, 'hmtmotion__district-card') === 8,
-    `tr=${countClass(tr, 'hmtmotion__district-card')} en=${countClass(en, 'hmtmotion__district-card')}`);
+  const districtClass = topic === 'sports' ? 'hmts-district' : 'hmtmotion__district-card';
+  check(`${topic}: 8 districts`, countClass(tr, districtClass) === 8 && countClass(en, districtClass) === 8,
+    `tr=${countClass(tr, districtClass)} en=${countClass(en, districtClass)}`);
   check(`${topic}: keşfetmeye devam`, tr.includes('KEŞFETMEYE DEVAM ET') && en.includes('KEEP EXPLORING'));
   check(`${topic}: slogan`, tr.includes('81 İL. SINIRSIZ KEŞİF.') && en.includes('81 PROVINCES. ENDLESS DISCOVERY.'));
 
@@ -62,11 +67,34 @@ for (const topic of TOPICS) {
   check(`${topic}: no /hmt-test link EN`, !/(href|src|action|content)="[^"]*hmt-test/.test(en));
 
   // first-HTML: content present without JS; no late-content injection markers
-  check(`${topic}: no <script> injection in fragment`, !/<script\b/i.test(tr) && !/<script\b/i.test(en));
+  check(`${topic}: no executable <script> in fragment`, executableScripts(tr) === 0 && executableScripts(en) === 0,
+    `tr=${executableScripts(tr)} en=${executableScripts(en)}`);
   check(`${topic}: no FOUC hiding`, !/display\s*:\s*none[^;]*!important/i.test(tr) && !/\bhidden\b[^>]*class="hmtmotion__topicbody/.test(tr));
 
   // staging noindex not altered (we never emit robots here)
   check(`${topic}: no noindex injected`, !/noindex/i.test(tr) && !/noindex/i.test(en));
+}
+
+// Homepage 15 topic cards must use the same cover as the rendered subpage header.
+{
+  const guideCoverIds = {
+    history: 9685, beaches: 9577, education: 9676, sports: 9790,
+    municipality: 9658, events: 9439, about: 9658,
+  };
+  for (const lang of ['tr', 'en']) {
+    const home = (await render({ lang, topic: 'home', mode: 'province' })).html;
+    const covers = [...home.matchAll(/<img class="hmtip__cardcover" src="([^"]+)"/g)].map((m) => m[1]);
+    check(`home ${lang}: 15 card covers`, covers.length === 15, `n=${covers.length}`);
+    const used = new Set(covers.map((url) => url.split('/').pop()));
+    for (const [topic, id] of Object.entries(guideCoverIds)) {
+      check(`home ${lang}: ${topic} uses guide cover #${id}`, used.has(`test-media-${id}.jpg`),
+        [...used].join(','));
+    }
+    check(`home ${lang}: health keeps medical artwork`, used.has('medical.webp'), [...used].join(','));
+    for (const topic of ['places', 'holiday_planner', 'restaurants', 'accommodation', 'transport', 'shopping', 'economy']) {
+      check(`home ${lang}: ${topic} keeps thematic artwork`, used.has(`${topic}.webp`), [...used].join(','));
+    }
+  }
 }
 
 const failed = checks.filter((c) => !c.pass);
