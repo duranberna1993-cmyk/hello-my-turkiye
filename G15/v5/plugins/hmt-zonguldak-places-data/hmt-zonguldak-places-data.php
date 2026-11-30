@@ -28,7 +28,7 @@ function hmt_places_data_bridge_cards() {
         <div id="hmtplaces42-selected-items" class="hmtplaces42__selected-items"></div>
         <div class="hmtplaces42__selection-actions">
           <button type="button" id="hmtplaces42-copy-route" class="hmtplaces42__smallbutton"><?php echo esc_html($en?'Copy my selection':'Seçimimi kopyala'); ?></button>
-          <a id="hmtplaces42-planner-link" class="hmtplaces42__smallbutton" href="<?php echo esc_url(home_url('/sehirler/zonguldak/?hmt_konu=holiday_planner')); ?>">Tatil Planlayıcıya Git ↗</a>
+          <a id="hmtplaces42-planner-link" class="hmtplaces42__smallbutton" href="<?php echo esc_url(function_exists('hmt_g15_canonical') ? hmt_g15_canonical('holiday_planner') : add_query_arg('hmt_konu','holiday_planner',get_permalink($en?6985:6984))); ?>"><?php echo esc_html($en?'Open Holiday Planner':'Tatil Planlayıcıya Git'); ?> ↗</a>
           <button type="button" id="hmtplaces42-clear" class="hmtplaces42__smallbutton"><?php echo esc_html($en?'Clear list':'Listeyi temizle'); ?></button>
         </div>
         <p class="hmtplaces42__selection-note"><?php echo esc_html($en?'Your selections are stored in this browser. The planner link opens the existing tool; automatic transfer is not yet enabled.':'Seçtiğin yerler bu tarayıcıda saklanır. Tatil Planlayıcı bağlantısı mevcut planlayıcıyı açar; seçimin otomatik olarak planlayıcıya aktarılması henüz etkin değildir.'); ?></p>
@@ -38,7 +38,8 @@ function hmt_places_data_bridge_cards() {
         $id = isset($r['id']) ? $r['id'] : '';
         if (!preg_match('/^ZNG-POI-\d{3}$/', $id)) continue;
         $name = (string)($r['name'] ?? ''); $district=(string)($r['district']??'');
-        $description=(string)(($en ? ($r['description_en'] ?? '') : '') ?: ($r['description_tr'] ?? '') ?: ($r['description_en'] ?? ''));
+        $description=(string)($en ? ($r['description_en'] ?? '') : ($r['description_tr'] ?? ''));
+        if (trim($description)==='') $description=$en?'English description is being prepared.':'Açıklama hazırlanıyor.';
         $cat=(string)($r['category']??'');
         $type= $en ? ($cats_en[$cat] ?? 'Discovery') : ($cats[$cat] ?? 'Keşif');
         $approx_km=isset($r['distance_from_zonguldak_center_km_approx']) ? (int)$r['distance_from_zonguldak_center_km_approx'] : 0;
@@ -49,7 +50,7 @@ function hmt_places_data_bridge_cards() {
       ?>
       <article class="hmtplaces42__card" data-place-id="<?php echo esc_attr($id); ?>" data-place-name="<?php echo esc_attr($name); ?>" data-place-district="<?php echo esc_attr($district); ?>" data-place-map="<?php echo esc_url($map); ?>" id="hmt-place-<?php echo esc_attr($id); ?>" style="--place-row:<?php echo (int)floor($i/3); ?>">
         <div class="hmtplaces42__picture">
-          <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($name.' için hazırlanmış temsili gezi görseli'); ?>" loading="lazy" decoding="async" width="900" height="600">
+          <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($en?'Illustrative travel image for '.$name:$name.' için hazırlanmış temsili gezi görseli'); ?>" loading="lazy" decoding="async" width="900" height="600">
           <span class="hmtplaces42__note"><?php echo esc_html($en?'Illustrative image':'Temsili görsel'); ?></span>
 
         </div>
@@ -61,7 +62,7 @@ function hmt_places_data_bridge_cards() {
           <div class="hmtplaces42__distance" aria-label="<?php echo esc_attr($en?'Approximate distance from central Zonguldak':'Zonguldak merkezden yaklaşık uzaklık'); ?>"><span aria-hidden="true">📍</span> <?php echo esc_html($en?'Approximately ':'Zonguldak Merkez’den yaklaşık '); ?><strong><?php echo (int)$approx_km; ?> km</strong></div>
           <?php endif; ?>
           <?php if (in_array($museum_status,['yes','free'],true) && filter_var($museum_link,FILTER_VALIDATE_URL)): ?>
-          <a class="hmtplaces42__official" href="<?php echo esc_url($museum_link); ?>" target="_blank" rel="noopener noreferrer"><?php echo $museum_status==='yes' ? 'MüzeKart / Resmî Bilgi ↗' : 'Ücretsiz Giriş / Resmî Bilgi ↗'; ?></a>
+          <a class="hmtplaces42__official" href="<?php echo esc_url($museum_link); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($en ? ($museum_status==='yes' ? 'Museum Pass / Official information' : 'Free admission / Official information') : ($museum_status==='yes' ? 'MüzeKart / Resmî Bilgi' : 'Ücretsiz Giriş / Resmî Bilgi')); ?> ↗</a>
           <?php endif; ?>
           <div class="hmtplaces42__actions">
             <a class="hmtplaces42__map" href="<?php echo esc_url($map); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($en?'Search location on the map':'Konumu haritada ara'); ?>"><?php echo esc_html($en?'Directions':'Yol Tarifi'); ?> <span aria-hidden="true">↗</span></a>

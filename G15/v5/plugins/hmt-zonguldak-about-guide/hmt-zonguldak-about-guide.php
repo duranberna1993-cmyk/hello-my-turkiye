@@ -13,8 +13,8 @@ function hmta_seo(){return array(
  'title'=>(function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en')?'About Zonguldak | History, Culture and Local Life':'Zonguldak Hakkında | Tarih, Kültür ve Yerel Yaşam',
  'description'=>(function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en')?'About Zonguldak: coal heritage, eight districts, Black Sea coast, Devrek bastons and local life.':'Zonguldak hakkında: kara elmasın tarihi, sekiz ilçe, Karadeniz kıyıları, Devrek bastonu ve yerel yaşam. Gerçek fotoğraflarla şehri yakından tanıyın.',
  'url'=>hmt_g15_canonical('about'),
- 'image'=>'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg',
- 'focus'=>'Zonguldak hakkında'
+ 'image'=>hmta_media_url('hmt-zonguldak-ulasim-gercek-37291183.jpg'),
+ 'focus'=>(function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en')?'about Zonguldak':'Zonguldak hakkında'
 );}
 add_action('wp_enqueue_scripts',function(){if(hmta_target())wp_enqueue_style('hmta-about-design',plugin_dir_url(__FILE__).'assets/about.css',array(),'1.0.1');},99);
 add_filter('rank_math/frontend/title',function($s){return hmta_target()?hmta_seo()['title']:$s;},999);
@@ -24,8 +24,10 @@ add_filter('pre_get_document_title',function($s){return hmta_target()?hmta_seo()
 add_action('wp_head',function(){
  if(!hmta_target())return;
  $s=hmta_seo();$items=[];
- foreach(array('Zonguldak kısaca'=>'hmta-kisaca','Tarih ve maden mirası'=>'hmta-tarih','Coğrafya ve iklim'=>'hmta-cografya','Sekiz ilçe'=>'hmtip-district-guide','Kültür ve zanaat'=>'hmta-kultur','Yerel yaşam'=>'hmta-yasam','Merak edilenler'=>'hmta-sorular') as $name=>$id)$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);
- $json=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>'tr-TR','image'=>$s['image'],'about'=>array('@type'=>'City','name'=>'Zonguldak','containedInPlace'=>array('@type'=>'AdministrativeArea','name'=>'Zonguldak, Türkiye')),'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>'Zonguldak şehir rehberi bölümleri','itemListElement'=>$items));
+ $en=hmt_g15_lang()==='en';
+ $sections=$en?array('Zonguldak at a glance'=>'hmta-kisaca','History and mining heritage'=>'hmta-tarih','Geography and climate'=>'hmta-cografya','Eight districts'=>'hmta-ilceler','Culture and crafts'=>'hmta-kultur','Local life'=>'hmta-yasam','Frequently asked questions'=>'hmta-sorular'):array('Zonguldak kısaca'=>'hmta-kisaca','Tarih ve maden mirası'=>'hmta-tarih','Coğrafya ve iklim'=>'hmta-cografya','Sekiz ilçe'=>'hmta-ilceler','Kültür ve zanaat'=>'hmta-kultur','Yerel yaşam'=>'hmta-yasam','Merak edilenler'=>'hmta-sorular');
+ foreach($sections as $name=>$id)$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);
+ $json=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','image'=>$s['image'],'about'=>array('@type'=>'City','name'=>'Zonguldak','containedInPlace'=>array('@type'=>'AdministrativeArea','name'=>'Zonguldak, Türkiye')),'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>$en?'Sections of the Zonguldak city guide':'Zonguldak şehir rehberi bölümleri','itemListElement'=>$items));
  echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";
  echo '<script id="hmta-about-jsonld" type="application/ld+json">'.wp_json_encode($json,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>' . "\n";
 },55);
@@ -75,13 +77,13 @@ add_action('template_redirect',function(){
  if(!hmta_target())return;
  if(hmt_g15_lang()==='en'){
   $GLOBALS['hmta_front']=array(
-   'lead'=>'<header class="hmtip__hero hmtmotion__cover hmta-v5-en" lang="en"><div class="hmtmotion__covertext"><span class="hmtip__eyebrow">DISCOVER ZONGULDAK</span><h2>About Zonguldak</h2><p>Zonguldak is a Black Sea province shaped by mining heritage, port industry, coastal landscapes and eight districts.</p></div></header><section class="hmta-v5-en hmtmotion__topicbody"><h2>Zonguldak at a glance</h2><p>Its modern identity grew with hard coal; Ereğli and Filyos preserve much older layers of coastal, Roman and Byzantine history. The province combines mining towns, beaches, forests and local crafts.</p></section>',
-   'trailing'=>'<section class="hmta-v5-en hmtmotion__topicbody"><h2>Culture and local life</h2><p>Devrek bastons, Elpek fabric and mining memory remain important markers of local culture. The district pages help visitors compare coast, industry and inland routes.</p></section>'
+   'lead'=>hmta_english_hero().hmta_english_intro().hmta_english_history().hmta_english_geography(),
+   'trailing'=>hmta_english_districts().hmta_english_culture().hmta_english_daily().hmta_english_faq()
   );
  }else{
  // All content is present in the first response, no JS visual replacement.
  $GLOBALS['hmta_front']=array('lead'=>hmta_hero().hmta_intro().hmta_history().hmta_geography(),
- 'trailing'=>hmta_culture().hmta_daily().hmta_faq());
+ 'trailing'=>hmta_districts().hmta_culture().hmta_daily().hmta_faq());
  }
  ob_start('hmta_transform_html');
 },0);
@@ -106,7 +108,7 @@ function hmta_transform_html($html){
   '<meta property="og:type" content="website">',
   '<meta property="og:url" content="'.esc_url($s['url']).'">',
   '<meta property="og:image" content="'.esc_url($s['image']).'">',
-  '<meta property="og:image:alt" content="Zonguldak kent merkezi, limanı ve Karadeniz kıyısı gerçek panoraması">',
+  '<meta property="og:image:alt" content="'.esc_attr($en?'Panoramic photograph of Zonguldak city centre, harbour and Black Sea coast':'Zonguldak kent merkezi, limanı ve Karadeniz kıyısı gerçek panoraması').'">',
   '<meta name="twitter:card" content="summary_large_image">',
   '<meta name="twitter:title" content="'.esc_attr($s['title']).'">',
   '<meta name="twitter:description" content="'.esc_attr($s['description']).'">',

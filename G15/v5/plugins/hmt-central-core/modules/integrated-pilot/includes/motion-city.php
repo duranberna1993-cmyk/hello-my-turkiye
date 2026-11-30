@@ -120,12 +120,15 @@ final class HMT_IP_Motion_City {
             return $fallback;
         }
         // Local, originally generated thematic artwork: no claims of depicting a real venue.
-        $topics = array('places','holiday_planner','events','restaurants','accommodation',
-            'beaches','transport','history','shopping','education','medical','pharmacies',
-            'private_clinics','dentistry','psychology','opticians','hearing_aids',
-            'economy','municipality','sports','about');
-        if (in_array($topic, $topics, true)) {
-            $url = plugins_url('assets/zonguldak-hmt-original/' . $topic . '.webp', dirname(__DIR__) . '/hmt-integrated-pilot.php');
+        $covers = array(
+            'places'=>'places','holiday_planner'=>'holiday_planner','events'=>'events',
+            'restaurants'=>'restaurants','accommodation'=>'accommodation','beaches'=>'beaches',
+            'transport'=>'transport','history'=>'history','shopping'=>'shopping',
+            'education'=>'education','health'=>'medical','medical'=>'medical',
+            'economy'=>'economy','municipality'=>'municipality','sports'=>'sports','about'=>'about',
+        );
+        if (isset($covers[$topic])) {
+            $url = plugins_url('assets/zonguldak-hmt-original/' . $covers[$topic] . '.webp', dirname(__DIR__) . '/hmt-integrated-pilot.php');
             $fallback = esc_url_raw($url);
         }
         // Defaults to zero. A verified module or a deliberate future admin setting

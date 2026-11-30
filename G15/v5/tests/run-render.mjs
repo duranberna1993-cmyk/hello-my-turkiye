@@ -18,7 +18,7 @@ function walk(dir, base, out = []) {
   return out;
 }
 
-export async function render({ lang = 'tr', topic = 'places', src = SRC, mode = 'topic' } = {}) {
+export async function render({ lang = 'tr', topic = 'places', src = SRC, mode = 'topic', diagnostics = false } = {}) {
   const php = new PhpNode({ version: '8.3' });
   // build filesystem
   try { await php.mkdir('/app'); } catch (e) {}
@@ -55,7 +55,7 @@ export async function render({ lang = 'tr', topic = 'places', src = SRC, mode = 
   const argvLang = JSON.stringify(lang);
   const argvTopic = JSON.stringify(topic);
   // inject argv
-  const phpCode = '<?php $argv=["cli",' + argvLang + ',' + argvTopic + ']; ' + (mode ? ('$_GET["hmt_mode"]=' + JSON.stringify(mode) + '; ') : '') + code.toString().replace(/^<\?php/, '');
+  const phpCode = '<?php $argv=["cli",' + argvLang + ',' + argvTopic + ']; ' + (mode ? ('$_GET["hmt_mode"]=' + JSON.stringify(mode) + '; ') : '') + (diagnostics ? '$_GET["hmt_test_diagnostics"]=true; ' : '') + code.toString().replace(/^<\?php/, '');
   let ret = 0;
   try { ret = await php.run(phpCode); } catch (e) { err += 'RUN_THROW: ' + e.message; }
   return { html: out, err, ret };

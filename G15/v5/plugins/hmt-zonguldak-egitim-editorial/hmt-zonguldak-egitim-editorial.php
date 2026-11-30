@@ -42,6 +42,16 @@ function hmtedu2_rewrite_html($html){
     $replacement=file_get_contents($file);
     if (!is_string($replacement) || strpos($replacement,'<!-- HMT_EXISTING_BANNER -->')===false){return $html;}
     $replacement=str_replace('<!-- HMT_EXISTING_BANNER -->','<div class="hmtedu2-midbanner">'.$banner.'</div>',$replacement);
+    $replacement=str_replace(
+        'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/',
+        trailingslashit(content_url('/uploads/2026/11/')),
+        $replacement
+    );
+    $replacement=preg_replace_callback(
+        '~https://hellomyturkiye\.com/hmt-test/sehirler/zonguldak/\?hmt_konu=([a-z0-9_-]+)~i',
+        static function($match){return hmt_g15_canonical(sanitize_key($match[1]));},
+        $replacement
+    );
     $updated=substr_replace($html,$replacement,$open,strlen($existing));
     // Education-only: remove the legacy Core topic cover so the new editorial
     // cover is the sole visible page heading. This changes no database content.
@@ -54,7 +64,10 @@ function hmtedu2_rewrite_html($html){
     }
     return $updated;
 }
-add_action('template_redirect',function(){if(hmtedu2_is_target()){ob_start('hmtedu2_rewrite_html');}},0);
+add_action('template_redirect',function(){
+    if (!hmtedu2_is_target() || (function_exists('hmt_g15_lang') && hmt_g15_lang() === 'en')) { return; }
+    ob_start('hmtedu2_rewrite_html');
+},0);
 add_action('wp_enqueue_scripts',function(){
     if(!hmtedu2_is_target()){return;}
     wp_enqueue_style('hmtedu2-editorial',plugins_url('assets/education.css',__FILE__),array(),'1.2.2');

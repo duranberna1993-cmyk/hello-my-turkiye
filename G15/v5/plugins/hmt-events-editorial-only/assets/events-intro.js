@@ -1,8 +1,8 @@
 /* HMT Events editorial introduction — site changes restricted to one query route. */
 (function () {
   'use strict';
-  const path = window.location.pathname.replace(/\/+$/, '/');
-  if (path !== '/hmt-test/sehirler/zonguldak/' || new URLSearchParams(window.location.search).get('hmt_konu') !== 'events') return;
+  const config=window.HMTEventsConfig||{};
+  if (!config.isEventsRoute || config.lang!=='tr') return;
   const normalize = s => (s || '').replace(/\s+/g, ' ').replace(/&amp;/g, '&').trim();
   const match = (el, value) => normalize(el.textContent) === value;
   const $headings = () => Array.from(document.querySelectorAll('h1,h2,h3'));

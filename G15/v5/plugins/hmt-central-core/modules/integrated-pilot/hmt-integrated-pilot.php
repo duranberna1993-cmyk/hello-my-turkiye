@@ -235,6 +235,46 @@ final class HMT_Integrated_Pilot_020 {
         }
         return isset($item['key']) ? (string) $item['key'] : '';
     }
+    private static function home_topic_fallback($key, $lang) {
+        $labels = array(
+            'places'=>array('Places to Visit','Gezilecek Yerler'),
+            'holiday_planner'=>array('Holiday Planner','Tatil Planlayıcı'),
+            'events'=>array('Events','Etkinlikler'),
+            'restaurants'=>array('Restaurants','Restoranlar'),
+            'accommodation'=>array('Accommodation','Konaklama'),
+            'beaches'=>array('Beaches','Plajlar'),
+            'transport'=>array('Transport','Ulaşım'),
+            'history'=>array('History','Tarih'),
+            'shopping'=>array('Shopping','Alışveriş'),
+            'education'=>array('Education','Eğitim'),
+            'health'=>array('Health','Sağlık'),
+            'economy'=>array('Economy','Ekonomi'),
+            'municipality'=>array('Municipal Services','Belediyecilik'),
+            'sports'=>array('Sports','Spor'),
+            'about'=>array('About the City','Şehri Tanıyın'),
+        );
+        return $labels[$key][$lang === 'en' ? 0 : 1] ?? $key;
+    }
+    private static function home_topic_summary($key, $lang) {
+        $summaries = array(
+            'places'=>array('Explore historic sites, caves, coast and natural landscapes across Zonguldak.','Zonguldak genelindeki tarihî durakları, mağaraları, kıyıları ve doğal alanları keşfedin.'),
+            'holiday_planner'=>array('Plan routes, daily stops and practical details for a visit to Zonguldak.','Zonguldak geziniz için rotaları, durakları ve pratik ayrıntıları planlayın.'),
+            'events'=>array('Find cultural programmes, seasonal festivals and family activities.','Kültür programlarını, mevsimlik festivalleri ve aile etkinliklerini bulun.'),
+            'restaurants'=>array('Explore local restaurants, regional dishes and places to eat.','Yerel restoranları, yöresel lezzetleri ve yeme içme noktalarını keşfedin.'),
+            'accommodation'=>array('Compare places to stay and plan where to base your trip.','Konaklama seçeneklerini karşılaştırın ve seyahatinizin merkezini planlayın.'),
+            'beaches'=>array('Explore the Black Sea coast and check practical beach information.','Karadeniz kıyılarını keşfedin ve plajlar hakkındaki pratik bilgileri inceleyin.'),
+            'transport'=>array('Review transport options for the city and its districts.','Şehir ve ilçeler için ulaşım seçeneklerini inceleyin.'),
+            'history'=>array('Discover Zonguldak’s mining heritage and historic coastal settlements.','Zonguldak’ın madencilik mirasını ve tarihî kıyı yerleşimlerini tanıyın.'),
+            'shopping'=>array('Find local products, craft traditions and shopping areas.','Yerel ürünleri, el sanatlarını ve alışveriş noktalarını bulun.'),
+            'education'=>array('Explore schools, university life, courses and lifelong learning.','Okulları, üniversite yaşamını, kursları ve yaşam boyu öğrenmeyi keşfedin.'),
+            'health'=>array('Find official health services and current healthcare information.','Resmî sağlık hizmetlerini ve güncel sağlık bilgilerini bulun.'),
+            'economy'=>array('Learn about local industries, businesses and economic activity.','Yerel sanayiyi, işletmeleri ve ekonomik faaliyetleri tanıyın.'),
+            'municipality'=>array('Reach municipal services, district websites and local project notices.','Belediye hizmetlerine, ilçe sitelerine ve yerel proje duyurularına ulaşın.'),
+            'sports'=>array('Find sports facilities, courses, clubs and outdoor activities.','Spor tesislerini, kursları, kulüpleri ve açık hava etkinliklerini bulun.'),
+            'about'=>array('Get to know the province’s districts, culture, landscape and everyday life.','İlin ilçelerini, kültürünü, coğrafyasını ve günlük yaşamını tanıyın.'),
+        );
+        return $summaries[$key][$lang === 'en' ? 0 : 1] ?? '';
+    }
     private static function province_label($item, $slug) {
         foreach (array('name', 'tr', 'title') as $field) {
             if (isset($item[$field]) && is_scalar($item[$field])) { return (string) $item[$field]; }
@@ -628,6 +668,16 @@ final class HMT_Integrated_Pilot_020 {
         if (!$motion) {
         echo '<div class="hmtip__intro"><h3>' . esc_html($lang === 'en' ? 'City guide' : 'Şehir rehberi') . '</h3><p>' . esc_html($lang === 'en' ? 'Verified local information is added topic by topic.' : 'Şehir bilgileri konu konu, kaynak kontrolüyle eklenir.') . '</p></div>';
         }
+        if ($zonguldak_guide && !$draft_view && function_exists('hmt_g15_home_topics')) {
+            $catalog = array();
+            foreach ($topics as $item) {
+                if (!empty($item['key'])) { $catalog[sanitize_key($item['key'])] = $item; }
+            }
+            $topics = array();
+            foreach (hmt_g15_home_topics() as $home_key) {
+                $topics[] = $catalog[$home_key] ?? array('key'=>$home_key);
+            }
+        }
         echo '<section id="hmtip-topics" aria-label="' . esc_attr($lang === 'en' ? 'Topic guide' : 'Konu rehberi') . '"><h2 class="hmtip__sectiontitle">' . esc_html($lang === 'en' ? 'Explore by topic' : ($zonguldak_guide && !$draft_view ? 'İhtiyacınıza göre Zonguldak rehberi' : '21 konuda şehri keşfedin')) . '</h2><div class="hmtip__grid">';
         foreach ($topics as $topic) {
             if (empty($topic['key'])) { continue; }
@@ -636,8 +686,10 @@ final class HMT_Integrated_Pilot_020 {
                 && !in_array($key, hmt_g15_home_topics(), true)) { continue; }
             $data = array_key_exists($key, $topic_records)
                 ? $topic_records[$key] : self::topic_data($bridge, $city, $key, $lang, $is_preview);
-            if ($zonguldak_guide && !$draft_view && !$data) { continue; }
             $label = self::topic_label($topic, $lang);
+            if ($zonguldak_guide && !$draft_view && (!$data || $label === $key)) {
+                $label = self::home_topic_fallback($key, $lang);
+            }
             // The Zonguldak pilot deliberately uses the original ?hmt_konu= routes.
             // Legacy child pages must never override those route links.
             $url = $city === 'zonguldak' && $motion && !$is_preview
@@ -646,6 +698,9 @@ final class HMT_Integrated_Pilot_020 {
                 $root = self::province_route_root($city, $lang);
                 if ($root) { $url = add_query_arg('hmt_konu', $key, get_permalink($root)); }
             }
+            if (!$url && $zonguldak_guide && !$draft_view && $root) {
+                $url = add_query_arg('hmt_konu', $key, get_permalink($root));
+            }
             list($tag, $cta) = self::card_labels($key, $lang);
             $anchor = $zonguldak_guide ? ' id="hmtip-topic-' . esc_attr($key) . '"' : '';
             $cover = $zonguldak_guide ? HMT_IP_Motion_City::topic_hero_url($city, $key, $lang) : '';
@@ -653,8 +708,12 @@ final class HMT_Integrated_Pilot_020 {
             if ($cover) { echo '<img class="hmtip__cardcover" src="' . esc_url($cover) . '" alt="" loading="lazy" decoding="async">'; }
             echo '<div class="hmtip__cardhead"><span class="hmtip__cardtag">'
                 . esc_html($tag) . '</span><h3>' . esc_html($label) . '</h3></div>';
-            if ($data && !empty($data['summary'])) {
-                echo '<p>' . esc_html($data['summary']) . '</p>';
+            $summary = $data['summary'] ?? '';
+            if ($zonguldak_guide && !$draft_view && trim((string)$summary) === '') {
+                $summary = self::home_topic_summary($key, $lang);
+            }
+            if (is_string($summary) && trim($summary) !== '') {
+                echo '<p>' . esc_html($summary) . '</p>';
             }
             if (!$url && $zonguldak_guide && self::is_publicly_verified($data)) {
                 HMT_IP_Zonguldak_Guide::topic_details($data, $lang);

@@ -108,20 +108,25 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
     }
 
     public static function content_finish($html) {
-        if (hmt_g15_lang()==='en') { return $html; }
         if (!self::target() || !is_main_query() || !in_the_loop() ||
             (int)get_the_ID() !== (int)get_queried_object_id() || !is_string($html) ||
             strpos($html, 'id="hmtip-guide-section-14"') === false ||
             strpos($html, 'id="hmtip-topic-guide"') === false ||
             strpos($html, 'hmt-zk-history-data-v2') !== false) { return $html; }
 
-        $payload = self::payload();
+        $en = hmt_g15_lang() === 'en';
+        $payload = $en ? self::payload_en() : self::payload();
         if (!$payload || count((array)$payload['sections']) !== 15) { return $html; }
         // Do not show the 25-item navigational duplication. The section texts stay.
         $html = preg_replace('~<nav class="hmtmotion__topic-index"[^>]*>.*?</nav>~s', '', $html, 1) ?: $html;
 
         $motifs = ['scroll','column','castle','museum','ship','amphora','castle','gem','museum','factory','train','leaf','scroll','museum','book'];
-        $kickers = [
+        $kickers = $en ? [
+            'LAYERS OF HISTORY','ANCIENT BLACK SEA','MYTH AND BELIEF','MUSEUM AND CITY MEMORY',
+            'NATIONAL STRUGGLE','ARCHAEOLOGY','COASTAL DEFENCE','THE STORY OF BLACK GOLD',
+            'MINING HERITAGE','INDUSTRY AND THE CITY','RAILWAY MEMORY','LIVING CRAFT',
+            'TRADITIONAL WEAVING','ETHNOGRAPHY','LIVING CULTURE'
+        ] : [
             'TARİHİN KATMANLARI','ANTİK KARADENİZ','EFSANE VE İNANÇ','MÜZE VE KENT BELLEĞİ',
             'MİLLÎ MÜCADELE','ARKEOLOJİ','KIYI SAVUNMASI','KARAELMASIN HİKÂYESİ',
             'MADENCİLİK MİRASI','SANAYİ VE ŞEHİR','DEMİRYOLU HAFIZASI','YAŞAYAN ZANAAT',
@@ -135,11 +140,24 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             11=>9432, // Devrek bastonu
             12=>9694, // Zonguldak Elpek bezi
         ];
-        $buttons = [
+        $buttons = $en ? [
+            0 => ['Explore the province’s history', 'https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html'],
+            4 => ['Gazi Alemdar Museum Ship', 'https://www.kdzeregli.bel.tr/detay/61-gazi-alemdar-gemi-muzesi'],
+            8 => ['Discover the Mining Museum', 'https://www.zonguldakmadenmuzesi.com/'],
+            14=> ['Explore places in Zonguldak', hmt_g15_canonical('places')]
+        ] : [
             0 => ['İlin tarihçesini incele', 'https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html'],
             4 => ['Gazi Alemdar Müze Gemisi', 'https://www.kdzeregli.bel.tr/detay/61-gazi-alemdar-gemi-muzesi'],
             8 => ['Maden Müzesini tanı', 'https://www.zonguldakmadenmuzesi.com/'],
-            14=> ['Zonguldak gezi noktaları', add_query_arg('hmt_konu','places',get_permalink(self::PAGE_ID))]
+            14=> ['Zonguldak gezi noktaları', hmt_g15_canonical('places')]
+        ];
+        $photo_alts = [
+            2 => 'Cehennemağzı Caves in Karadeniz Ereğli',
+            3 => 'Historic Halil Paşa Mansion, home of the Ereğli Museum',
+            6 => 'Filyos Castle above the ancient harbour',
+            9 => 'Historic mining equipment at Zonguldak Mining Museum',
+            11 => 'Hand-carved Devrek walking stick',
+            12 => 'Traditional Elpek fabric from the Zonguldak region'
         ];
         $motif_base = plugins_url('assets/topic-motifs/', 'hmt-design-center/hmt-design-center.php');
         for ($i=0; $i<15; $i++) {
@@ -159,9 +177,12 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             }, $html, 1) ?: $html;
             if ($has_photo) {
                 $photo_id = $photos[$i];
+                $alt = $en
+                    ? ($photo_alts[$i] ?? 'Historic site in Zonguldak')
+                    : (string)get_post_meta($photo_id,'_wp_attachment_image_alt',true);
                 $img = wp_get_attachment_image($photo_id, 'large', false, [
                     'loading' => 'lazy', 'decoding'=>'async',
-                    'alt'=>(string)get_post_meta($photo_id,'_wp_attachment_image_alt',true)
+                    'alt'=>$alt
                 ]);
                 if ($img) {
                     $caption = trim(wp_strip_all_tags((string)wp_get_attachment_caption($photo_id)));
@@ -201,11 +222,20 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             strpos($html, 'id="hmtip-guide-section-14"') === false ||
             strpos($html, '<head') === false) { return $html; }
 
+        $en = hmt_g15_lang() === 'en';
         // Scope the historic decoration to this topic only; preserve the global wrapper and site header/footer.
-        $html = str_replace('<section class="hmtip hmtip--motion hmtip--topic" lang="tr">', '<section class="hmtip hmtip--motion hmtip--topic hmt-zk-history" lang="tr">', $html);
+        $lang = $en ? 'en' : 'tr';
+        $html = str_replace(
+            '<section class="hmtip hmtip--motion hmtip--topic" lang="' . $lang . '">',
+            '<section class="hmtip hmtip--motion hmtip--topic hmt-zk-history" lang="' . $lang . '">',
+            $html
+        );
         $hero = wp_get_attachment_image_url(self::HERO_MEDIA_ID, 'full');
         if ($hero) {
-            $new_img = '<img src="' . esc_url($hero) . '" alt="Zonguldak Madenciler Anıtı; kentteki taşkömürü madenciliğinin tarihî mirası" fetchpriority="high" decoding="async">';
+            $hero_alt = $en
+                ? 'Zonguldak Miners’ Monument, commemorating the city’s hard-coal heritage'
+                : 'Zonguldak Madenciler Anıtı; kentteki taşkömürü madenciliğinin tarihî mirası';
+            $new_img = '<img src="' . esc_url($hero) . '" alt="' . esc_attr($hero_alt) . '" fetchpriority="high" decoding="async">';
             $html = preg_replace_callback(
                 '~(<header class="hmtip__hero hmtmotion__cover">\s*)<img\b[^>]*>~s',
                 static function($m) use ($new_img) { return $m[1] . $new_img; }, $html, 1
@@ -213,8 +243,22 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         }
 
         // Historic hero wording: leave existing markup and button classes unchanged.
-        $html = str_replace('<h2>Tarih &amp; Kültür</h2>', '<h2>Zonguldak Tarih ve Kültür Rehberi</h2>', $html);
-        $html = str_replace('Zonguldak, 1 Nisan 1924 tarihinde il statüsü kazanmıştır. Kentin tarihi, Karadeniz kıyısındaki yerleşimler ve kömür madenciliğiyle şekillenmiştir.', 'Antik Herakleia’dan Filyos’un taşlarına, maden ocaklarından Devrek ustalarının el emeğine uzanan gerçek hikâyeleri keşfedin.', $html);
+        if ($en) {
+            $html = preg_replace(
+                '~(<h2\b[^>]*>)History &amp; Culture\s*·\s*Zonguldak(</h2>)~u',
+                '$1Zonguldak History and Culture Guide$2',
+                $html,
+                1
+            ) ?: $html;
+            $html = str_replace(
+                'Zonguldak became a province on 1 April 1924. Its history has been shaped by Black Sea settlements and coal mining.',
+                'Explore real stories from ancient Herakleia and Filyos to the mines and the handwork of Devrek craftspeople.',
+                $html
+            );
+        } else {
+            $html = str_replace('<h2>Tarih &amp; Kültür</h2>', '<h2>Zonguldak Tarih ve Kültür Rehberi</h2>', $html);
+            $html = str_replace('Zonguldak, 1 Nisan 1924 tarihinde il statüsü kazanmıştır. Kentin tarihi, Karadeniz kıyısındaki yerleşimler ve kömür madenciliğiyle şekillenmiştir.', 'Antik Herakleia’dan Filyos’un taşlarına, maden ocaklarından Devrek ustalarının el emeğine uzanan gerçek hikâyeleri keşfedin.', $html);
+        }
         // Existing Central Banner blocks are MOVED intact; no new banner card or template.
         $top = self::zone($html, 'top');
         $bottom = self::zone($html, 'bottom');
@@ -238,7 +282,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             '~<!-- ThinkRank SEO Twitter Card Tags \(Enhanced\) -->.*?<!-- /ThinkRank SEO Twitter Card Tags -->~s',
         ];
         foreach ($blocks as $pattern) { $html = preg_replace($pattern, '', $html, 1) ?: $html; }
-        $canon = esc_url(add_query_arg('hmt_konu', 'history', get_permalink(self::PAGE_ID)));
+        $canon = esc_url(hmt_g15_canonical('history'));
         $html = preg_replace(
             '~<!-- ThinkRank SEO Canonical URL -->.*?<!-- /ThinkRank SEO Canonical URL -->~s',
             '<!-- HMT history-only canonical -->' . "\n" . '<link rel="canonical" href="' . $canon . '">',

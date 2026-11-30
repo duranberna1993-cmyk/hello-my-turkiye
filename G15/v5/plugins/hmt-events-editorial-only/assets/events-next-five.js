@@ -1,10 +1,11 @@
 /* HMT Zonguldak Events 6–10, append only after existing section; never run on another topic. */
 (function(){
   'use strict';
-  const path=window.location.pathname.replace(/\/+$/, '/');
-  if (path !== '/hmt-test/sehirler/zonguldak/' || new URLSearchParams(location.search).get('hmt_konu') !== 'events') return;
-  const base='https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=';
-  const imgbase='https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/';
+  const config=window.HMTEventsConfig||{};
+  if (!config.isEventsRoute || (config.lang==='en' && !document.getElementById('hmt-events-next-five'))) return;
+  const root=(config.root||'').replace(/\/+$/,'')+'/';
+  const base=root+'?hmt_konu=';
+  const imgbase=config.uploads||'';
   const link=(label,href,isOutside=false)=>`<a class="hmt-e2-link ${isOutside?'hmt-e2-link--external':''}" href="${href}"${isOutside?' target="_blank" rel="noopener noreferrer"':''}>${label} <span aria-hidden="true">${isOutside?'↗':'→'}</span></a>`;
   const image=(file,alt)=>`<img loading="lazy" decoding="async" src="${imgbase+file}" width="768" height="512" alt="${alt}">`;
   const card=(num,cls,label,title,photo,alt,paragraphs,details,links)=>`<article class="hmt-e2-card hmt-e2-card--${cls}">

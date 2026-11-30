@@ -110,10 +110,12 @@ if (!function_exists('hmt_g15_is_target')) { function hmt_g15_is_target($topics=
     if (get_post_field('post_password',$id)) return false;
     if (get_post_field('post_name',$id)!==hmt_g15_city()) return false;
     $hubs=hmt_g15_hub_ids(); if ((int)get_post_field('post_parent',$id)!==(int)$hubs[$root_lang]) return false;
-    if (function_exists('pll_get_post_language')) {
-        if (pll_get_post_language($id,'slug')!==$root_lang) return false;
-        if (function_exists('pll_get_post')) { $other=$root_lang==='en'?'tr':'en'; $paired=absint(pll_get_post($id,$other)); if ($paired && $paired!==(int)$ids[$other]) return false; }
-    }
+    if (!function_exists('pll_get_post_language') || !function_exists('pll_get_post')) return false;
+    if (pll_get_post_language($id,'slug')!==$root_lang) return false;
+    $other=$root_lang==='en'?'tr':'en';
+    if (absint(pll_get_post($id,$other))!==(int)$ids[$other]) return false;
+    if (pll_get_post_language((int)$ids[$other],'slug')!==$other) return false;
+    if (absint(pll_get_post((int)$ids[$other],$root_lang))!==$id) return false;
     /* Central staging gate is mandatory for G15 virtual routes. */
     if (class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core','staging_base_path')) {
         if (HMT_Central_Core::staging_base_path() === null) return false;

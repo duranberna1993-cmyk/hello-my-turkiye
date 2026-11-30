@@ -19,8 +19,8 @@ function hmts_seo() {
  'title'=>$en?'Zonguldak Sports Guide | Facilities, Courses and Clubs':'Zonguldak Spor Rehberi | Spor Tesisleri, Kurslar ve Kulüpler',
  'description'=>$en?'Zonguldak sports guide: sports facilities, courses, BEUN swimming pool, Zonguldakspor, match fixtures and sporting options across eight districts.':'Zonguldak spor rehberi: ücretsiz GSB kursları, spor tesisleri, BEUN yüzme havuzu, Zonguldakspor, maç fikstürü ve 8 ilçede spor imkânları.',
  'url'=>hmt_g15_canonical('sports'),
- 'image'=>'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg',
- 'focus'=>'Zonguldak spor rehberi',
+ 'image'=>hmts_media_url('hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg'),
+ 'focus'=>$en?'Zonguldak sports guide':'Zonguldak spor rehberi',
  );
 }
 add_action('wp_enqueue_scripts', function(){if (hmts_target()) wp_enqueue_style('hmts-sports-design',plugin_dir_url(__FILE__).'assets/sports.css',array(),'1.0.3');},99);
@@ -31,11 +31,13 @@ add_filter('pre_get_document_title',function($s){return hmts_target()?hmts_seo()
 add_action('wp_head',function(){
  if(!hmts_target()) return;
  $s=hmts_seo();$items=array();
- foreach(array('Spor branşları'=>'hmts-branslar','Spor kursları'=>'kurslar','Spor tesisleri'=>'tesisler','Spor kulüpleri'=>'hmts-kulupler','Maç fikstürü'=>'fikstur','Başvuru işlemleri'=>'basvurular') as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
- $j=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>'tr-TR','image'=>$s['image'],
+ $en=hmt_g15_lang()==='en';
+ $labels=$en?array('Sports disciplines'=>'hmts-branslar','Sports courses'=>'kurslar','Sports facilities'=>'tesisler','Sports clubs'=>'hmts-kulupler','Fixtures'=>'fikstur','Applications'=>'basvurular'):array('Spor branşları'=>'hmts-branslar','Spor kursları'=>'kurslar','Spor tesisleri'=>'tesisler','Spor kulüpleri'=>'hmts-kulupler','Maç fikstürü'=>'fikstur','Başvuru işlemleri'=>'basvurular');
+ foreach($labels as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
+ $j=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','image'=>$s['image'],
    'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),
-   'mainEntity'=>array('@type'=>'ItemList','name'=>'Zonguldak spor tesisleri, kurslar ve başvurular','itemListElement'=>$items),
-   'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>'Zonguldak','item'=>home_url('/sehirler/zonguldak/')),array('@type'=>'ListItem','position'=>3,'name'=>'Spor','item'=>$s['url']))));
+     'mainEntity'=>array('@type'=>'ItemList','name'=>$en?'Zonguldak sports facilities, courses and applications':'Zonguldak spor tesisleri, kurslar ve başvurular','itemListElement'=>$items),
+   'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>'Zonguldak','item'=>home_url('/sehirler/zonguldak/')),array('@type'=>'ListItem','position'=>3,'name'=>$en?'Sports':'Spor','item'=>$s['url']))));
  echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";
  echo '<script id="hmts-json-ld" type="application/ld+json">'.wp_json_encode($j,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>' . "\n";
 },55);
@@ -96,10 +98,10 @@ function hmts_remove_legacy_sports_notes($html){
 add_action('template_redirect',function(){
  if(!hmts_target())return;
  if(hmt_g15_lang()==='en'){
-  $s=hmts_seo();
-  $lead='<header class="hmtip__hero hmtmotion__cover hmts-v5-en" lang="en"><div class="hmtmotion__covertext"><span class="hmtip__eyebrow">ZONGULDAK SPORTS</span><h2>Zonguldak Sports and Outdoor Guide</h2><p>Use verified official sources to compare clubs, facilities, courses and outdoor activities across eight districts.</p><a class="hmtmotion__button" href="#hmts-v5-en">Explore sports ↓</a></div></header>';
-  $body='<section id="hmts-v5-en" class="hmts-v5-en hmtmotion__topicbody"><h2>Sports in Zonguldak</h2><p>Check GSB course notices, facility opening times and match dates before travelling. Zonguldakspor and local clubs publish official schedules separately.</p><ul><li><strong>Facilities:</strong> Zonguldak Bülent Ecevit University swimming pool and district sports halls.</li><li><strong>Courses:</strong> GSB and public programmes vary by season and capacity.</li><li><strong>Clubs:</strong> Football, basketball, volleyball and athletics programmes should be checked with their official organisers.</li><li><strong>Outdoor:</strong> Coastal walks, forest routes and caves require weather and route checks.</li></ul><p><a href="'.$s['url'].'#hmts-kulupler">Official guide section</a></p></section>';
-  $GLOBALS['hmts_front']=array('lead'=>$lead,'body'=>$body);
+  $page=hmts_english_guide();$hero_end=strpos($page,'</section>');
+  if($hero_end===false)return;
+  $hero_end+=strlen('</section>');
+  $GLOBALS['hmts_front']=array('lead'=>substr($page,0,$hero_end),'body'=>substr($page,$hero_end));
  }else{
   $GLOBALS['hmts_front']=array('lead'=>hmts_hero().hmts_branches().hmts_courses(),'body'=>hmts_facilities().hmts_university().hmts_clubs().hmts_fixtures().hmts_outdoors().hmts_applications().hmts_faq().hmts_districts());
  }
@@ -131,7 +133,7 @@ function hmts_transform_html($html){
  '<meta property="og:type" content="website">',
  '<meta property="og:url" content="'.esc_url($s['url']).'">',
  '<meta property="og:image" content="'.esc_url($s['image']).'">',
- '<meta property="og:image:alt" content="Zonguldak spor rehberi, atletizm pistinde koşan sporcu (temsili fotoğraf)">',
+ '<meta property="og:image:alt" content="'.esc_attr(hmt_g15_lang()==='en'?'Runner on an athletics track; illustrative image, not a Zonguldak venue':'Zonguldak spor rehberi, atletizm pistinde koşan sporcu (temsili fotoğraf)').'">',
  '<meta name="twitter:card" content="summary_large_image">',
  '<meta name="twitter:title" content="'.esc_attr($s['title']).'">',
  '<meta name="twitter:description" content="'.esc_attr($s['description']).'">',

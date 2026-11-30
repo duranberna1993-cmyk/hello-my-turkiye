@@ -105,16 +105,20 @@ function hmth_home_transform($html) {
     $cta=hmth_find($html,'div',hmth_css_class('hmtmotion__businessbanner'));
     $footer=hmth_find($html,'footer',hmth_css_class('hmtmotion__footer'));
     $profile=hmth_find($html,'section','id=["\']hmtip-profile["\']');
-    if (!$gallery || !$middle || !$bottom || !$commercial || !$needs || !$hero || !$cta || !$footer || !$profile) return $original;
+    if (!$gallery || !$commercial || !$needs || !$hero || !$cta || !$footer || !$profile) return $original;
     $c=hmth_config();
     $en=($c['lang']??'tr')==='en';
     // Use the visitor-provided complete 5-topic city descriptions rather than old shortened copy.
-    $html=str_replace($profile['text'],$en?hmth_profile_html_en():hmth_profile_html(),$html);
+    $profile_html=$en?hmth_profile_html_en():hmth_profile_html();
+    $profile_html=str_replace('/wp-content/uploads/',rtrim(content_url('/uploads'),'/').'/',$profile_html);
+    $html=str_replace($profile['text'],$profile_html,$html);
     // Keep the actual native middle-business banner/cards; relocate, never duplicate or fabricate records.
-    $middle_html=$middle['text'];
-    $middle_html=preg_replace('~<section\b~','<section id="hmtip-home-showcase"', $middle_html,1);
-    $html=str_replace($middle['text'],'',$html);
-    $html=str_replace($gallery['text'],$middle_html,$html);
+    if ($middle) {
+        $middle_html=$middle['text'];
+        $middle_html=preg_replace('~<section\b~','<section id="hmtip-home-showcase"', $middle_html,1);
+        $html=str_replace($middle['text'],'',$html);
+        $html=str_replace($gallery['text'],$middle_html,$html);
+    }
     // Remove the entire obsolete editorial block (includes old placeholder ads and affiliate panel).
     $html=str_replace($commercial['text'],'',$html);
     $html=str_replace($needs['text'],'',$html);
@@ -136,17 +140,22 @@ function hmth_home_transform($html) {
     }
     $html=str_replace($cta['text'],$cta_text,$html);
     // Natural, verifiable high-quality Zonguldak harbor photograph. No red transparent overlay.
-    $hero_html=preg_replace('~<img\b[^>]*>~i','<img src="'.esc_url($c['image']).'" alt="Zonguldak kent merkezi, limanı ve Karadeniz kıyısının gerçek panoraması" fetchpriority="high" decoding="async">',$hero['text'],1);
+    $hero_alt=$en?'Zonguldak city centre, harbour and Black Sea coast':'Zonguldak kent merkezi, limanı ve Karadeniz kıyısının gerçek panoraması';
+    $hero_html=preg_replace('~<img\b[^>]*>~i','<img src="'.esc_url($c['image']).'" alt="'.esc_attr($hero_alt).'" fetchpriority="high" decoding="async">',$hero['text'],1);
     $hero_html=preg_replace('~(<span\s+class="hmtip__eyebrow">)[^<]*(</span>)~iu',$en?'$1THE CAPITAL OF THE BLACK DIAMOND$2':'$1KARA ELMASIN BAŞKENTİ$2',$hero_html,1);
     $hero_html=preg_replace('~(<div\s+class="hmtmotion__covertext"[^>]*>[\s\S]*?<h2[^>]*>Zonguldak</h2>\s*<p[^>]*>)[\s\S]*?(</p>)~iu',$en?'$1On the Black Sea, Zonguldak combines mining heritage, ancient cities, green valleys and eight districts. Discover the province through its nature, culture and people.$2':'$1Karadeniz’in kıyısında taşkömürünün mirası, antik kentler, yeşil vadiler ve sekiz ilçede yaşanan bir şehir. Zonguldak’ı doğası, kültürü ve insanıyla keşfedin.$2',$hero_html,1);
     $html=str_replace($hero['text'],$hero_html,$html);
     // Keep 15 topic cards, routes and eight native districts intact; move the existing bottom banner to last position.
-    $html=str_replace($bottom['text'],'',$html);
+    if ($bottom) {
+        $html=str_replace($bottom['text'],'',$html);
+    }
     if (!preg_match('~<footer\s+class=["\'][^"\']*\bhmtmotion__footer\b[^"\']*["\']~i',$html,$footerMatch,PREG_OFFSET_CAPTURE)) return $original;
     $at=$footerMatch[0][1];
-    $html=substr($html,0,$at)."\n".hmth_faq()."\n".$bottom['text']."\n".substr($html,$at);
-    // Correct top-nav "Yerel işletmeler" shortcut to the relocated existing banner.
-    $html=str_replace('/sehirler/zonguldak/#hmtip-services','/sehirler/zonguldak/#hmtip-home-showcase',$html);
+    $html=substr($html,0,$at)."\n".hmth_faq()."\n".($bottom?$bottom['text']:'')."\n".substr($html,$at);
+    if ($middle) {
+        $html=str_replace('/sehirler/zonguldak/#hmtip-services','#hmtip-home-showcase',$html);
+        $html=str_replace('/en/cities/zonguldak/#hmtip-services','#hmtip-home-showcase',$html);
+    }
     // Dedicated body scope makes CSS powerless on English Zonguldak or other topic pages.
     $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmth-home-live"',$html,1,$count);
     if (!$count) return $original;
@@ -156,7 +165,7 @@ function hmth_home_transform($html) {
     $names=array('description','og:description','twitter:description','og:title','og:url','og:image','og:image:secure_url','og:image:width','og:image:height','og:image:alt','og:image:type','twitter:title','twitter:image','twitter:card');
     $head=preg_replace_callback('~<meta\s+[^>]*>~i',function($m)use($names){return preg_match('~\b(?:name|property)\s*=\s*["\']([^"\']+)["\']~i',$m[0],$a)&&in_array(strtolower($a[1]),$names,true)?'':$m[0];},$head);
     $head=preg_replace_callback('~<link\s+[^>]*>~i',function($m){return preg_match('~\brel\s*=\s*["\']canonical["\']~i',$m[0])?'':$m[0];},$head);
-    $meta=array('<meta name="description" content="'.esc_attr($c['desc']).'">','<meta property="og:title" content="'.esc_attr($c['title']).'">','<meta property="og:description" content="'.esc_attr($c['desc']).'">','<meta property="og:url" content="'.esc_url($c['url']).'">','<meta property="og:image" content="'.esc_url($c['image']).'">','<meta property="og:image:alt" content="Zonguldak kent merkezi ve Karadeniz limanı">','<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:title" content="'.esc_attr($c['title']).'">','<meta name="twitter:description" content="'.esc_attr($c['desc']).'">','<meta name="twitter:image" content="'.esc_url($c['image']).'">','<link rel="canonical" href="'.esc_url($c['url']).'">');
+    $meta=array('<meta name="description" content="'.esc_attr($c['desc']).'">','<meta property="og:title" content="'.esc_attr($c['title']).'">','<meta property="og:description" content="'.esc_attr($c['desc']).'">','<meta property="og:url" content="'.esc_url($c['url']).'">','<meta property="og:image" content="'.esc_url($c['image']).'">','<meta property="og:image:alt" content="'.esc_attr($hero_alt).'">','<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:title" content="'.esc_attr($c['title']).'">','<meta name="twitter:description" content="'.esc_attr($c['desc']).'">','<meta name="twitter:image" content="'.esc_url($c['image']).'">','<link rel="canonical" href="'.esc_url($c['url']).'">');
     return $head."\n".implode("\n",$meta)."\n".$tail;
 }
 add_action('template_redirect',function(){if (hmth_target()) ob_start('hmth_home_transform');},0);

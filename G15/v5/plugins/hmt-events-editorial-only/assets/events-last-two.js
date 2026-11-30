@@ -1,8 +1,8 @@
 /* Isolated HMT Events final two cards: relocate the server-rendered section after 6–10. */
 (function(){
  'use strict';
- const path=window.location.pathname.replace(/\/+$/, '/');
- if(path!=='/hmt-test/sehirler/zonguldak/' || new URLSearchParams(location.search).get('hmt_konu')!=='events')return;
+ const config=window.HMTEventsConfig||{};
+ if(!config.isEventsRoute)return;
  const position=()=>{
   const before=document.getElementById('hmt-events-next-five');
   const current=document.getElementById('hmt-events-last-two');

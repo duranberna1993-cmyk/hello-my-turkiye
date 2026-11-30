@@ -10,7 +10,8 @@ define('WP_STUB_LOADED', true);
 define('ABSPATH', '/app/');
 define('WP_PLUGIN_DIR', '/app/plugins');
 define('WP_CONTENT_DIR', '/app/wp-content');
-define('DB_NAME', 'hmt_offline_test'); // not a real database; no connection is made
+$hmt_test_scenario = isset($_GET['hmt_test_scenario']) && is_string($_GET['hmt_test_scenario']) ? $_GET['hmt_test_scenario'] : '';
+define('DB_NAME', $hmt_test_scenario === 'wrong_database' ? 'production' : 'hellomyt_hmttest'); // Test-only DB identity; no connection is made.
 if (!defined('PHP_INT_MIN')) { define('PHP_INT_MIN', -PHP_INT_MAX - 1); }
 if (!defined('OBJECT')) { define('OBJECT', 'OBJECT'); }
 if (!defined('ARRAY_A')) { define('ARRAY_A', 'ARRAY_A'); }
@@ -156,6 +157,7 @@ function is_embed() { return false; }
 
 /* ---------------- posts ---------------- */
 function hmt_stub_page($id) {
+    global $stub_state;
     $id = (int) $id;
     static $pages = null;
     if ($pages === null) {
@@ -166,12 +168,18 @@ function hmt_stub_page($id) {
             1519 => array('ID'=>1519, 'post_type'=>'page', 'post_status'=>'publish', 'post_password'=>'', 'post_parent'=>0, 'post_name'=>'cities', 'post_title'=>'Cities', 'post_content'=>'', 'path'=>'en/cities'),
         );
     }
-    return isset($pages[$id]) ? $pages[$id] : null;
+    if (!isset($pages[$id])) { return null; }
+    $page = $pages[$id];
+    if (isset($stub_state['page_overrides'][$id]) && is_array($stub_state['page_overrides'][$id])) {
+        $page = array_merge($page, $stub_state['page_overrides'][$id]);
+    }
+    return $page;
 }
 function get_post($id = null) { $id = is_object($id) ? $id->ID : (int) $id; $p = hmt_stub_page($id); return $p ? (object) $p : null; }
 function get_page($id = null) { return get_post($id); }
 function get_page_by_path($path, $output = OBJECT, $post_type = 'page') { return null; }
 function get_pages($args = array()) { return array(); }
+function taxonomy_exists($taxonomy) { return false; }
 function get_post_type($id = null) { $p = get_post($id); return $p ? $p->post_type : false; }
 function post_type_exists($t) { return in_array($t, array('page', 'post', 'hmt_central_item', 'at_biz_dir'), true); }
 function get_post_status($id = null) { $p = get_post(is_object($id) ? $id->ID : ($id ?: get_queried_object_id())); return $p ? $p->post_status : false; }
@@ -189,7 +197,10 @@ function add_post_meta($id, $k, $v, $u = false) { return true; }
 function delete_post_meta($id, $k, $v = null) { return true; }
 
 /* ---------------- options / meta ---------------- */
-global $stub_options; $stub_options = array();
+global $stub_options; $stub_options = array(
+    'home' => 'https://staging.hellomyturkiye.com',
+    'siteurl' => 'https://staging.hellomyturkiye.com',
+);
 function get_option($k, $default = false) { global $stub_options; return array_key_exists($k, $stub_options) ? $stub_options[$k] : $default; }
 function update_option($k, $v, $a = null) { global $stub_options; $stub_options[$k] = $v; return true; }
 function add_option($k, $v = '', $x = '', $y = true) { global $stub_options; if (array_key_exists($k, $stub_options)) { return false; } $stub_options[$k] = $v; return true; }
@@ -210,9 +221,21 @@ class WP_Error { private $m; public function __construct($c = '', $m = '') { $th
 function is_wp_error($t) { return $t instanceof WP_Error; }
 
 /* ---------------- media ---------------- */
-function wp_attachment_is_image($id) { return false; }
-function wp_get_attachment_image_url($id, $size = 'thumbnail') { return ''; }
-function wp_get_attachment_image($id, $size = 'thumbnail', $icon = false, $attr = '') { return ''; }
+function wp_attachment_is_image($id) { return (int) $id > 0; }
+function wp_get_attachment_image_url($id, $size = 'thumbnail') {
+    return (int) $id > 0 ? home_url('/wp-content/uploads/test-media-' . (int) $id . '.jpg') : '';
+}
+function wp_get_attachment_image($id, $size = 'thumbnail', $icon = false, $attr = '') {
+    $src = wp_get_attachment_image_url($id, $size);
+    if ($src === '') { return ''; }
+    $attributes = array('src' => $src);
+    foreach ((array) $attr as $name => $value) {
+        if (is_string($name) && is_scalar($value)) { $attributes[$name] = (string) $value; }
+    }
+    $html = '<img';
+    foreach ($attributes as $name => $value) { $html .= ' ' . esc_attr($name) . '="' . esc_attr($value) . '"'; }
+    return $html . '>';
+}
 function wp_get_attachment_caption($id) { return ''; }
 function get_attached_file($id) { return ''; }
 
@@ -273,10 +296,23 @@ function ob_start_handler() {}
 function pll_current_language($what = '') { global $stub_state; return $stub_state['lang']; }
 function pll_get_post_language($id, $field = 'slug') { global $stub_state;
     $id = is_object($id) ? $id->ID : (int) $id;
+    if (($stub_state['scenario'] ?? '') === 'wrong_page_language' && $id === 6985) { return 'tr'; }
+    if (($stub_state['scenario'] ?? '') === 'wrong_root_language' && $id === (int) $stub_state['queried_id']) {
+        return $stub_state['lang'] === 'en' ? 'tr' : 'en';
+    }
     if ($id === 6984) { return 'tr'; } if ($id === 6985) { return 'en'; }
     return $stub_state['lang'];
 }
-function pll_get_post($id, $lang) { $id = is_object($id) ? $id->ID : (int) $id; if ($id === 6984 && $lang === 'en') { return 6985; } if ($id === 6985 && $lang === 'tr') { return 6984; } return $id === 6984 || $id === 6985 ? $id : 0; }
+function pll_get_post($id, $lang) { global $stub_state;
+    $id = is_object($id) ? $id->ID : (int) $id;
+    $scenario = $stub_state['scenario'] ?? '';
+    if ($scenario === 'pair_missing') { return 0; }
+    if ($scenario === 'pair_not_mutual' && $id === 6985 && $lang === 'tr') { return 0; }
+    if ($scenario === 'wrong_pair' && $id === 6984 && $lang === 'en') { return 6984; }
+    if ($id === 6984 && $lang === 'en') { return 6985; }
+    if ($id === 6985 && $lang === 'tr') { return 6984; }
+    return $id === 6984 || $id === 6985 ? $id : 0;
+}
 function pll_home_url($lang = '') { return home_url($lang === 'en' ? '/en/' : '/'); }
 function pll_set_post_language($id, $lang) { return true; }
 function pll_get_post_translations($id) { $id = (int) $id; return $id === 6984 ? array('tr'=>6984, 'en'=>6985) : array('tr'=>6984, 'en'=>6985); }

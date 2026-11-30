@@ -1,23 +1,513 @@
 {
-  "province":"zonguldak",
-  "language":"en",
-  "schema_version":"1.5.3",
-  "seo":{"title":"Zonguldak Beaches and Coast Guide","description":"Explore Zonguldak beaches, coastal walks, transport and practical visitor information.","focus_keyword":"Zonguldak beaches"},
-  "hero":{"image_id":9577,"eyebrow":"ZONGULDAK COAST · BLACK SEA BLUE","heading":"Zonguldak Beaches and Coast Guide","description":"Explore coves and beaches from Kapuz to Filyos, Kilimli and Ereğli.","cta":"Explore the coast"},
-  "intro":{"eyebrow":"FOLLOW THE SOUND OF THE WAVES","title":"Every coast has a different story","lead":"Zonguldak's coastline ranges from lively beaches near the city to long horizons at Filyos and quiet coves around Kilimli."},
-  "featured":[
-    {"title":"Kapuz Beach","district":"Central Zonguldak","motif":"wave","image_id":9578,"image_context":"Kapuz Beach","kicker":"ONE STEP FROM THE CITY","description":"Kapuz is practical for combining a central Zonguldak visit with a swim. Check current facilities and sea conditions before arrival.","style":"fan","surface":"Fine sand","admission":"Municipal beach · paid facilities","shower":"yes","wc":"yes","parking":"limited","blue":"—","public_transport":"City buses and taxis connect central Zonguldak with Kapuz.","transport_links":[],"photo_verified":true,"image_file":"kapuz-plaji-zonguldak.webp"},
-    {"title":"Filyos Beach","district":"Çaycuma · Filyos","motif":"shell","image_id":9566,"image_context":"Filyos Beach","kicker":"LONG SHORE, OPEN HORIZON","description":"Filyos Beach has a broad coastal landscape and easy access to the ancient Tios site. Public transport and train options should be checked before travel.","style":"spread","surface":"Sand","admission":"Public beach","shower":"—","wc":"—","parking":"coast","blue":"—","public_transport":"Regional train and local bus or dolmuş connections.","transport_links":[{"label":"Train tickets","url":"https://ebilet.tcddtasimacilik.gov.tr/","type":"train"}],"photo_verified":true,"image_file":"filyos-plaji-zonguldak.jpg"},
-    {"title":"Türkali Coast","district":"Kilimli","motif":"compass","image_id":9579,"image_context":"Türkali Coast","kicker":"BETWEEN GREEN AND BLUE","description":"Türkali combines wooded slopes with the open sea. It suits an unhurried coastal walk or a photo stop.","style":"tilt","surface":"Sand","admission":"Open coast","shower":"—","wc":"—","parking":"road","blue":"—","public_transport":"Regional train and local onward transport.","transport_links":[{"label":"Train tickets","url":"https://ebilet.tcddtasimacilik.gov.tr/","type":"train"}],"photo_verified":true,"image_file":"turkali-kiyilari-zonguldak.webp"}
+  "province": "zonguldak",
+  "language": "en",
+  "schema_version": "1.5.3",
+  "seo": {
+    "title": "Zonguldak Beaches and Coast Guide | 12 Shores, Transport and Tips",
+    "description": "A guide to Zonguldak beaches and shores, including Kapuz, Filyos, Türkali, Ilıksu, Değirmenağzı, Barış, Erdemir and Köseağzı. Photos, beach facilities, transport and parking.",
+    "focus_keyword": "Zonguldak beaches",
+    "secondary_keywords": [
+      "where to swim in Zonguldak",
+      "Zonguldak beaches and coastline",
+      "Kapuz Beach",
+      "Ilıksu Beach",
+      "Değirmenağzı Beach",
+      "Köseağzı Beach",
+      "Filyos Beach",
+      "Zonguldak beach admission fees"
+    ]
+  },
+  "hero": {
+    "image_id": 9577,
+    "eyebrow": "THE COAST OF KARAELMAS · THE BLACK SEA IN BLUE",
+    "heading": "Zonguldak Sea and Beaches Guide",
+    "description": "Small coves tucked behind green hills on one side, long stretches of sand on the other. From Kapuz to Filyos and from Ilıksu to Ereğli, the sea tells a different story along every part of this coast.",
+    "cta": "Explore the coast"
+  },
+  "intro": {
+    "eyebrow": "FOLLOW THE SOUND OF THE WAVES",
+    "title": "One coast, many different stories",
+    "lead": "When I reach the Black Sea coast, the first thing I notice is not the colour of the water but the character of the shore. Kapuz's lively little cove, Filyos's far-reaching horizon, Değirmenağzı's green slopes: each has its own best time and its own kind of day. What I enjoy most about this guide is sharing those differences. As you choose where to swim, take time to discover the places around the shore, too."
+  },
+  "featured": [
+    {
+      "title": "Kapuz Beach",
+      "district": "Central Zonguldak",
+      "motif": "wave",
+      "image_id": 9578,
+      "image_context": "Kapuz Beach",
+      "kicker": "FROM THE CITY TO THE SHORE IN A STEP",
+      "description": "Kapuz is a good choice for anyone who wants to enjoy the sea without leaving Zonguldak behind. The cove opens up after a narrow approach, with hills behind it and colourful umbrellas along the shore. The beach is especially peaceful in the morning, while the afternoon brings a livelier atmosphere. It is one of the easiest places to fit a breath of sea air into a day spent exploring the city centre.",
+      "style": "fan",
+      "map_query": "Kapuz Beach, Zonguldak",
+      "surface": "Fine sand",
+      "admission": "Municipal facilities · paid services",
+      "shower": "yes",
+      "wc": "yes",
+      "parking": "limited",
+      "blue": "—",
+      "public_transport": "Local public transport from the centre towards Kapuz, followed by a short taxi ride if needed.",
+      "transport_links": [
+        {
+          "label": "Zonguldak bus timetables",
+          "url": "https://www.zonguldak.bel.tr/otobus-saatleri",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "kapuz-plaji-zonguldak.webp"
+    },
+    {
+      "title": "Filyos Beach",
+      "district": "Çaycuma · Filyos",
+      "motif": "shell",
+      "image_id": 9566,
+      "image_context": "Filyos Beach",
+      "kicker": "A LONG SHORE AND AN OPEN HORIZON",
+      "description": "The spaciousness of the shore is immediately apparent when you arrive in Filyos. History rises beside the broad beach, making this more than an ordinary day by the sea. Breathe in the morning air, take a longer walk, then follow the traces of the ancient city of Tieion. It is the kind of place that makes you feel the day still has more to offer as you leave the coast.",
+      "style": "spread",
+      "map_query": "Filyos Beach, Zonguldak",
+      "surface": "Sand",
+      "admission": "Public beach",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "Regional trains on the Zonguldak–Filyos route, as well as minibus connections from Çaycuma and Filyos.",
+      "transport_links": [
+        {
+          "label": "Train timetables and tickets",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "filyos-plaji-zonguldak.jpg"
+    },
+    {
+      "title": "Türkali Coast",
+      "district": "Kilimli",
+      "motif": "compass",
+      "image_id": 9579,
+      "image_context": "Türkali Coast",
+      "kicker": "BETWEEN GREEN AND BLUE",
+      "description": "Along the shore towards Türkali, a green hillside seems to descend suddenly into the blue. The open horizon and sound of the sea make this a special place for a quiet morning walk. If you have time to linger, stop along the curves of the coast for a photo; it is a lovely way to stretch out an unhurried day.",
+      "style": "tilt",
+      "map_query": "Türkali Coast, Zonguldak",
+      "surface": "Sand",
+      "admission": "Open coast",
+      "shower": "—",
+      "wc": "—",
+      "parking": "road",
+      "blue": "—",
+      "public_transport": "The Türkali stop on the Zonguldak–Filyos regional train, followed by local transport to the shore.",
+      "transport_links": [
+        {
+          "label": "Train timetables and tickets",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "turkali-kiyilari-zonguldak.webp"
+    }
   ],
-  "more":[
-    {"title":"Karadeniz Ereğli Coast","district":"Karadeniz Ereğli","motif":"sun","image_id":9572,"image_context":"Karadeniz Ereğli Coast","kicker":"A LONG EVENING ON THE SHORE","description":"Ereğli's promenade is both a coastal walk and a way to connect the city centre with the waterfront.","style":"spread","surface":"Promenade","admission":"Public waterfront","shower":"—","wc":"—","parking":"coast","blue":"—","public_transport":"District minibuses and local buses.","transport_links":[],"photo_verified":true,"image_file":"karadeniz-eregli-kiyilari.jpg"},
-    {"title":"Göbü Coast","district":"Kilimli","motif":"wave","image_id":9570,"image_context":"Göbü Coast","kicker":"THE NATURAL FACE OF THE BLACK SEA","description":"Göbü is a quieter natural coast where forested hills meet the sea.","style":"tilt","surface":"Sand / gravel","admission":"Natural coast","shower":"—","wc":"—","parking":"road","blue":"—","public_transport":"Regional train stops at Göbü; local access is needed.","transport_links":[],"photo_verified":true,"image_file":"gobu-sahili-zonguldak.jpg"},
-    {"title":"Alaplı Coast","district":"Alaplı","motif":"shell","image_id":9567,"image_context":"Alaplı Coast","kicker":"A RESTFUL STOP BY THE SEA","description":"Alaplı offers an open coastal view west of Ereğli and a slower pace than the city beaches.","style":"fan","surface":"Coast / sand","admission":"Municipal coast","shower":"—","wc":"—","parking":"coast","blue":"—","public_transport":"District minibuses connect Ereğli and Alaplı.","transport_links":[],"photo_verified":false,"image_credit":"The exact location of this image has not been verified."}
+  "more": [
+    {
+      "title": "Karadeniz Ereğli Coast",
+      "district": "Karadeniz Ereğli",
+      "motif": "sun",
+      "image_id": 9572,
+      "image_context": "Karadeniz Ereğli Coast",
+      "kicker": "A LONG EVENING BY THE SHORE",
+      "description": "In Ereğli, the coast is not only a place to swim; it is a cityscape that unfolds as you walk. A light breeze along the waterfront, a short turn towards the bazaar and the sea changing colour in the evening light all invite you to slow down. Treat Barış and Sevgi beaches as separate swimming stops, and give the coastal walk the time it deserves.",
+      "style": "spread",
+      "map_query": "Karadeniz Ereğli Coast, Zonguldak",
+      "surface": "Coastal promenade",
+      "admission": "Public waterfront",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "District minibuses from Zonguldak to Ereğli and local transport within the district.",
+      "transport_links": [
+        {
+          "label": "Ereğli Municipality transport",
+          "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "karadeniz-eregli-kiyilari.jpg"
+    },
+    {
+      "title": "Göbü Coast",
+      "district": "Kilimli",
+      "motif": "wave",
+      "image_id": 9570,
+      "image_context": "Göbü Coast",
+      "kicker": "THE NATURAL FACE OF THE BLACK SEA",
+      "description": "As you approach Göbü, the sound of the coast takes the place of large facilities. It feels good simply to stop and look at the horizon between the green hills and the sea. If you enjoy train journeys, turning the Göbü stop into a coastal exploration is a pleasure in itself.",
+      "style": "tilt",
+      "map_query": "Göbü Coast, Zonguldak",
+      "surface": "Sand / gravel",
+      "admission": "Natural coast",
+      "shower": "—",
+      "wc": "—",
+      "parking": "road",
+      "blue": "—",
+      "public_transport": "The Göbü stop on the Zonguldak–Filyos regional train; local access is needed for the final stretch to the shore.",
+      "transport_links": [
+        {
+          "label": "Train timetables and tickets",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "gobu-sahili-zonguldak.jpg"
+    },
+    {
+      "title": "Alaplı Coast",
+      "district": "Alaplı",
+      "motif": "shell",
+      "image_id": 9567,
+      "image_context": "A seaside walk with a view of the sea in Zonguldak Province",
+      "kicker": "A BREEZY BREAK ALONG THE COAST",
+      "description": "As you continue west from Ereğli, the pace of the coast changes in Alaplı. There is an open sea view, a refreshing stretch for a walk and a pleasant place to stop for tea. For anyone who does not want a day by the sea to mean only time on the sand, this shore is a lovely addition along the way.",
+      "style": "fan",
+      "map_query": "Alaplı Coast, Zonguldak",
+      "surface": "Coastal strip / sand",
+      "admission": "Municipal beach",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "District minibuses between Ereğli and Alaplı.",
+      "transport_links": [
+        {
+          "label": "Alaplı bus timetables",
+          "url": "https://alapli.bel.tr/otobus-hareket-saatleri",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": false,
+      "image_credit": "The location where this image was taken has not been verified as Alaplı Coast."
+    }
   ],
-  "additional":{"title":"More Zonguldak shores","eyebrow":"COASTAL STOPS","lead":"Choose between developed beaches and natural coast; facilities and access differ by season.","cards":[]},
-  "comparison":{"title":"Compare the coast","kicker":"PRACTICAL INFORMATION","intro":"Information marked unavailable is not established and must not be interpreted as a negative facility claim."},
-  "lake":{"title":"Kızılcapınar Reservoir","kicker":"INLAND WATER","description":"For an inland alternative, check current access and swimming permissions before visiting the reservoir.","image_id":0},
-  "food":{"title":"Food beside the coast","kicker":"LOCAL FLAVOURS","lead":"Try local seafood and Black Sea dishes after a coastal walk.","items":[{"title":"Seafood","description":"Fish and local dishes vary by season."},{"title":"Traditional snacks","description":"Look for established bakeries and cafés in the surrounding district."},{"title":"Tea stops","description":"Small tea houses are common around coastal promenades."}]},
-  "transport":{"title":"Getting to Zonguldak's coast","kicker":"PLAN THE JOURNEY","lead":"Use official transport notices and check the sea and facility status before departure.","items":[{"title":"Bus","description":"Local buses and district minibuses serve many coastal areas."},{"title":"Train","description":"Regional trains provide an alternative for Filyos, Göbü and Türkali routes."},{"title":"Car","description":"Parking may be limited near populated beaches."}]}
+  "additional": {
+    "eyebrow": "COVE BY COVE, SHORE BY SHORE",
+    "title": "Beaches in Kozlu and Ereğli Not to Miss",
+    "lead": "Short paths lead down to green coves around Kozlu, while Ereğli invites you to spend longer by the sea. It would be a shame to pass these places by in a single line. Each one can be the highlight of a day in its own right.",
+    "cards": [
+      {
+        "title": "Ilıksu Beach",
+        "district": "Kozlu",
+        "kicker": "THE WESTERN SIDE OF THE CITY",
+        "motif": "shell",
+        "style": "spread",
+        "image_id": 9584,
+        "image_context": "A green cove and coastline in Zonguldak",
+        "description": "The best thing about Ilıksu is how the view opens up as the road narrows. At the cove near Aşağıçayır, the Black Sea stretches beyond the sand and a green valley rises behind it. Tea gardens and places to eat make a day trip more comfortable. If you like combining a picnic atmosphere with time by the shore, you will enjoy this spot.",
+        "surface": "Sand",
+        "admission": "Beach with facilities",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Take transport from Zonguldak to Kozlu, then use a local vehicle or taxi towards Aşağıçayır and Ilıksu.",
+        "map_query": "Ilıksu Beach, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ services",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": false,
+        "image_credit": "The location where this image was taken has not been verified as Ilıksu Beach."
+      },
+      {
+        "title": "Değirmenağzı Beach",
+        "district": "Kozlu",
+        "kicker": "A COVE TUCKED BETWEEN TUNNELS",
+        "motif": "wave",
+        "style": "fan",
+        "image_id": 9577,
+        "image_context": "Değirmenağzı Beach",
+        "description": "Değirmenağzı surprises visitors with beauty hidden just off the road. Where greenery opens up between two tunnels, a small cove appears, with the sea and shaded picnic spots close together. On the shore of sand and fine pebbles, take off your shoes and listen to the waves; it can change the mood of an entire afternoon.",
+        "surface": "Sand and fine gravel",
+        "admission": "Picnic / managed areas",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Take public transport towards Kozlu to the main route, then use local transport or a taxi for the final stretch to the shore.",
+        "map_query": "Değirmenağzı Beach, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ services",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "degirmenagzi-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Kozlu Coast",
+        "district": "Kozlu",
+        "kicker": "FOR WALKS AND VIEWS",
+        "motif": "compass",
+        "style": "tilt",
+        "image_id": 9585,
+        "image_context": "Kozlu Coast",
+        "description": "For me, Kozlu is a stretch of coast made for long walks. Keep the sea beside you, pause among the parks and resting places, and stop for tea in the evening breeze. Not every coast needs to be a swimming beach; Kozlu also welcomes anyone who enjoys spending time by the water.",
+        "surface": "Coastal walking path",
+        "admission": "Public space",
+        "shower": "—",
+        "wc": "—",
+        "parking": "coast",
+        "blue": "—",
+        "public_transport": "Municipal buses and minibuses between central Zonguldak and Kozlu.",
+        "map_query": "Kozlu Coast, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ services",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "kozlu-sahili-zonguldak.jpg"
+      },
+      {
+        "title": "Barış Beach",
+        "district": "Karadeniz Ereğli",
+        "kicker": "A BLUE FLAG BEACH",
+        "motif": "sun",
+        "style": "fan",
+        "image_id": 9586,
+        "image_context": "Barış Beach",
+        "description": "If you are looking for an organised beach day in Ereğli, Barış Beach stands out for its facilities. Choose a spot on the sand, enjoy the sea and sunshine, and relax in the lifeguarded area before heading back to the town centre. It is one of the municipal beaches that received a Blue Flag for the 2026 season.",
+        "surface": "Sand",
+        "admission": "Municipal · admission / sunbed services are paid",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "coast",
+        "blue": "yes",
+        "public_transport": "Local transport from central Karadeniz Ereğli towards the municipal beaches.",
+        "map_query": "Barış Beach, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Municipality transport",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "baris-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Erdemir Beach",
+        "district": "Karadeniz Ereğli",
+        "kicker": "A FAMILY BEACH DAY IN EREĞLİ",
+        "motif": "shell",
+        "style": "spread",
+        "image_id": 9582,
+        "image_context": "Erdemir Beach",
+        "description": "Located around Göktepe in Ereğli, Erdemir Beach is a familiar stop for families who enjoy spending the day by the sea. The beach, resting areas and social facilities come together here. Arriving early to find a place on the sand, then spending the middle of the day in the shade, makes for a more relaxed visit.",
+        "surface": "Sand",
+        "admission": "Beach with social facilities",
+        "shower": "—",
+        "wc": "—",
+        "parking": "coast",
+        "blue": "—",
+        "public_transport": "Use a local minibus or taxi from central Ereğli towards Göktepe.",
+        "map_query": "Erdemir Beach, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Municipality transport",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "erdemir-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Köseağzı Beach",
+        "district": "Karadeniz Ereğli",
+        "kicker": "FOR A QUIET COVE",
+        "motif": "wave",
+        "style": "tilt",
+        "image_id": 9565,
+        "image_context": "Köseağzı Beach",
+        "description": "At Köseağzı, the way the sea and trees draw so close to one another immediately catches your eye. Follow the curve of the cove with green slopes on one side and waves on the other. The mixed sand-and-pebble shore and picnic atmosphere make it easy to leave the rush behind. Set aside time for a short walk and explore the surroundings, too.",
+        "surface": "Sand and gravel",
+        "admission": "Natural coast / businesses",
+        "shower": "—",
+        "wc": "—",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Use a local connection or taxi from central Ereğli towards Köseağzı.",
+        "map_query": "Köseağzı Beach, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Municipality transport",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "koseagzi-plaji-zonguldak.jpg"
+      }
+    ]
+  },
+  "comparison": {
+    "title": "Compare the coastline",
+    "kicker": "PRACTICAL INFORMATION",
+    "intro": "An unavailable value means the information has not been established; it must not be interpreted as a claim that a facility is absent."
+  },
+  "lake": {
+    "title": "Kızılcapınar Reservoir",
+    "kicker": "NOT THE SEA · A SCENIC BREAK",
+    "description": "The road inland to Kızılcapınar in Ereğli leaves the sound of the coastal waves behind and opens onto water surrounded by forest. This is a reservoir, not a beach: a peaceful nature and photography stop that can be added to a coastal trip.",
+    "image_id": 9588,
+    "district": "Karadeniz Ereğli",
+    "image_context": "Kızılcapınar Reservoir",
+    "credit_line": "",
+    "credit_url": "",
+    "image_file": "kizilcapinar-baraj-golu-zonguldak.jpg",
+    "image_note": ""
+  },
+  "stories": [
+    {
+      "motif": "shell",
+      "kicker": "A FAMILY DAY BY THE SEA",
+      "title": "Small Things to Know When Going to the Beach with Children",
+      "lead": "When I come to the shore with children, the first thing I do is find a shady spot. After that, the day is easier: a little sand play, a little rest and plenty of fresh sea air.",
+      "body": "Kapuz, Ilıksu and the Ereğli beaches with social facilities offer suitable options for spending a long day together as a family. Bring an umbrella, a change of clothes and water; even a quiet corner of the shore can make for a lovely day.",
+      "image_id": 9582,
+      "image_context": "A family and children walking by the sea",
+      "image_file": "ailece-sahil-gunu.jpg"
+    },
+    {
+      "motif": "compass",
+      "kicker": "BEAUTIFUL EVEN WITHOUT A SWIM",
+      "title": "Coastal Walks and Scenic Breaks",
+      "lead": "To me, the Black Sea is about more than swimming. Sometimes stopping during a walk to listen to the waves becomes the loveliest moment of the day.",
+      "body": "The coastal path in Ereğli and the waterfront in Kozlu are made for long walks. In Filyos, you can fit the traces of the ancient city and time by the sea into the same day.",
+      "image_id": 9580,
+      "image_context": "A harbour, small boats and the shore in a coastal view",
+      "image_file": "denize-girmeden-de-guzel.png"
+    },
+    {
+      "motif": "sun",
+      "kicker": "THE LAST LIGHT OF THE DAY",
+      "title": "Coasts Made for Sunset",
+      "lead": "As the day begins to fade, the colour of the sea slowly changes. Sitting somewhere at that hour and looking towards the horizon without rushing can become one of the lasting memories of a trip.",
+      "body": "Tea by the Ereğli shore, a walk facing the horizon in Filyos or a brief scenic stop in the city centre: sometimes the best way to end the day is simply to stay a little longer, without a plan.",
+      "image_id": 9581,
+      "image_context": "A wide panorama of the Karadeniz Ereğli coast"
+    }
+  ],
+  "route": {
+    "kicker": "SHORT ROUTES · BIG VIEWS",
+    "title": "Where to Start If You Have One Day",
+    "plans": [
+      {
+        "title": "A Coastal Break in the City",
+        "description": "Start with a short walk around central Zonguldak, then stop by the shore at Kapuz. Leave the rest of the day for the sea air.",
+        "badge": "1 DAY"
+      },
+      {
+        "title": "See the Sea and History in One Day",
+        "description": "Head to Filyos via Çaycuma. Spend the morning around the shore, then use the afternoon to explore the ancient city of Tieion and the small streets of the town.",
+        "badge": "1 DAY"
+      },
+      {
+        "title": "Make Time for the Ereğli Coast",
+        "description": "Fit a coastal walk, the bazaar and evening views into your plan for Ereğli. Add Barış Beach to your route as a separate break for swimming.",
+        "badge": "1–2 DAYS"
+      }
+    ]
+  },
+  "food": {
+    "title": "A Tasteful Stop After the Shore",
+    "kicker": "SEA AIR WORKS UP AN APPETITE",
+    "lead": "After a long day along the coast, a good meal is often the first thing that comes to mind. In Zonguldak, the transition from the sea to the table is one of the most enjoyable parts of the trip.",
+    "items": [
+      {
+        "title": "A Fish Stop in Filyos",
+        "description": "After a walk along the shore, extend the day with seasonal fish and seafood near the harbour. Let the sound of the sea stay with you at the table."
+      },
+      {
+        "title": "Pide Time in Ereğli",
+        "description": "After exploring the shore, freshly baked Ereğli pide is a lovely continuation of a long day out. The thin dough and warm table make it especially satisfying."
+      },
+      {
+        "title": "A Tea Break in the Centre or Kozlu",
+        "description": "Find a tea table with a view after visiting Kapuz or Kozlu. Sit back without rushing as the last light of the day shifts over the Black Sea."
+      }
+    ]
+  },
+  "transport": {
+    "title": "Getting to the Beaches and Parking",
+    "kicker": "A GUIDE TO THE JOURNEY",
+    "lead": "The shores in Zonguldak may look close to one another, but the roads do not always connect them directly. Public transport is useful for beaches near the city centre, the train is an option for Filyos, and a private car or taxi may be more convenient for remote coves.",
+    "items": [
+      {
+        "title": "Municipal Buses and Minibuses",
+        "description": "Consider local public transport from the centre for Kapuz and Kozlu, and plan the final connection to coves such as Ilıksu and Değirmenağzı."
+      },
+      {
+        "title": "Filyos and Türkali by Train",
+        "description": "The Zonguldak–Filyos line is a scenic option and includes stops such as Türkali and Göbü. Include the walk from the station to the shore in your route planning."
+      },
+      {
+        "title": "Private Car and Parking",
+        "description": "There are parking areas around Ilıksu and Değirmenağzı. On summer weekends, arriving early can make for an easier day on the narrow coastal roads."
+      }
+    ]
+  },
+  "safety": {
+    "kicker": "BEFORE YOU SET OUT",
+    "title": "Respecting the Black Sea Is Part of a Good Day",
+    "lead": "A beautiful view on the Black Sea does not always mean conditions are suitable for swimming. Waves, currents, wind and swimming restrictions can change even within the same day.",
+    "tips": [
+      "Choose areas with lifeguards where swimming is permitted.",
+      "Do not enter the water when a red flag, restriction sign or official warning is in place.",
+      "Check announcements from official authorities for water quality and current notices.",
+      "On windy days, taking photographs from the shore can be a lovely alternative."
+    ],
+    "url": "https://yuzme.saglik.gov.tr",
+    "cta": "Check official bathing water information"
+  },
+  "faq": [
+    {
+      "q": "Which beach stands out in central Zonguldak?",
+      "a": "Kapuz Beach is one of the most convenient options for combining a visit to the city centre with time by the sea. It is known for its beach facilities and lively summer atmosphere."
+    },
+    {
+      "q": "Are there any Blue Flag beaches in Zonguldak?",
+      "a": "For the 2026 season, Barış and Sevgi beaches operated by Ereğli Municipality received Blue Flag awards. A Blue Flag award and a bathing-water analysis classification are not the same assessment."
+    },
+    {
+      "q": "Can I travel to Filyos by train?",
+      "a": "Yes. The regional train towards Filyos from Zonguldak also passes coastal stops such as Göbü and Türkali. Use the TCDD Taşımacılık link for current services."
+    },
+    {
+      "q": "Can you swim at Kızılcapınar?",
+      "a": "Kızılcapınar is not a seaside beach; it is a reservoir in Ereğli. It is included on this page as a photography and nature stop."
+    }
+  ],
+  "sources": [
+    "https://www.visitzonguldak.com/tr/places/degirmenagzi-plaji",
+    "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/iliksu-plaji",
+    "https://www.mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1971",
+    "https://www.kdzeregli.bel.tr/yayin/3478-yaz-sezonunun-ardindan-plajlar-kapaniyor",
+    "https://ebilet.tcddtasimacilik.gov.tr/",
+      "https://www.zonguldak.bel.tr/"
+    ]
 }

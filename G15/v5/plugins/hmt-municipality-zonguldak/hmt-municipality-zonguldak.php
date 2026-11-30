@@ -33,8 +33,10 @@ add_filter('pre_get_document_title',function($v){return hmtmun_target()?hmtmun_s
 add_action('wp_head',function(){
  if(!hmtmun_target())return;
  $s=hmtmun_seo();$items=array();
- foreach(array('Belediye işlemleri'=>'hmtmun-islemler','Projeler ve kent hizmetleri'=>'hmtmun-projeler','İlçe belediyeleri'=>'hmtmun-ilceler') as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
- $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'image'=>$s['image'],'inLanguage'=>'tr-TR','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>'Zonguldak belediyeleri ve hizmetleri','itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>'Zonguldak','item'=>home_url('/sehirler/zonguldak/')),array('@type'=>'ListItem','position'=>3,'name'=>'Belediyecilik ve Projeler','item'=>$s['url']))));
+ $en=hmt_g15_lang()==='en';
+ $sections=$en?array('Municipal services'=>'hmtmun-islemler','Projects and city services'=>'hmtmun-projeler','District municipalities'=>'hmtmun-ilceler'):array('Belediye işlemleri'=>'hmtmun-islemler','Projeler ve kent hizmetleri'=>'hmtmun-projeler','İlçe belediyeleri'=>'hmtmun-ilceler');
+ foreach($sections as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
+ $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'image'=>$s['image'],'inLanguage'=>$en?'en':'tr-TR','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>$en?'Zonguldak municipalities and services':'Zonguldak belediyeleri ve hizmetleri','itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>'Zonguldak','item'=>home_url('/sehirler/zonguldak/')),array('@type'=>'ListItem','position'=>3,'name'=>$en?'Municipal Services and Projects':'Belediyecilik ve Projeler','item'=>$s['url']))));
  echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";
  echo '<script type="application/ld+json" id="hmtmun-topic-schema">'.wp_json_encode($schema,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>' . "\n";
 },55);
@@ -106,10 +108,15 @@ add_action('template_redirect',function(){
  if(hmt_g15_lang()==='en'){
   $s=hmtmun_seo();
   $GLOBALS['hmtmun_fragments']=array(
-   'hero'=>'<header class="hmtip__hero hmtmotion__cover hmtmun-v5-en" lang="en"><div class="hmtmotion__covertext"><span class="hmtip__eyebrow">ZONGULDAK MUNICIPALITIES</span><h2>Zonguldak Municipal Services and Projects</h2><p>Use official district municipality websites for current services, planning notices and local projects.</p></div></header>',
-   'mayor'=>'',
-   'services'=>'<section id="hmtmun-v5-en" class="hmtmotion__topicbody hmtmun-v5-en"><h2>Municipal services</h2><p>For tax, water, waste, permits and marriage or social services, open the relevant municipality's official channel. The eight district sites may provide different services and payment portals.</p><ul><li>Central Zonguldak, Karadeniz Ereğli and Alaplı</li><li>Çaycuma, Devrek, Gökçebey, Kilimli and Kozlu</li></ul><p><a href="'.$s['url'].'">Canonical English guide URL</a></p></section>',
-   'projects'=>'','districts'=>'','help'=>'','advice'=>'','practical'=>'','context'=>''
+   'hero'=>hmtmun_english_html(hmtmun_hero()),
+   'mayor'=>hmtmun_english_html(hmtmun_mayor()),
+   'services'=>hmtmun_english_html(hmtmun_service_cards()),
+   'projects'=>hmtmun_english_html(hmtmun_projects()),
+   'districts'=>hmtmun_english_html(hmtmun_districts()),
+   'help'=>hmtmun_english_html(hmtmun_help()),
+   'advice'=>hmtmun_english_html(hmtmun_advice()),
+   'practical'=>hmtmun_english_html(hmtmun_practical()),
+   'context'=>hmtmun_english_html(hmtmun_context())
   );
  }else{
   $GLOBALS['hmtmun_fragments']=array('hero'=>hmtmun_hero(),'mayor'=>hmtmun_mayor(),'services'=>hmtmun_service_cards(),'projects'=>hmtmun_projects(),'districts'=>hmtmun_districts(),'help'=>hmtmun_help(),'advice'=>hmtmun_advice(),'practical'=>hmtmun_practical(),'context'=>hmtmun_context());

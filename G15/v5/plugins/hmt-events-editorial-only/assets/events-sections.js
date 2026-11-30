@@ -1,8 +1,11 @@
 /* HMT Zonguldak Events content -- only ?hmt_konu=events on page 6984. */
 (function(){
   'use strict';
-  const path = window.location.pathname.replace(/\/+$/, '/');
-  if (path !== '/hmt-test/sehirler/zonguldak/' || new URLSearchParams(location.search).get('hmt_konu') !== 'events') return;
+  const config=window.HMTEventsConfig||{};
+  if (!config.isEventsRoute || (config.lang==='en' && !document.getElementById('hmt-events-five-sections'))) return;
+  const root=(config.root||'').replace(/\/+$/,'')+'/';
+  const topicUrl=topic=>root+'?hmt_konu='+encodeURIComponent(topic);
+  const imageBase=config.uploads||'';
   const external = (text,url) => `<a class="hmt-es-button" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${text} yeni sekmede açılır">${text}<span aria-hidden="true"> ↗</span></a>`;
   const internal = (text,url) => `<a class="hmt-es-button hmt-es-button--internal" href="${url}">${text}<span aria-hidden="true"> →</span></a>`;
   const festivals = [
@@ -37,18 +40,18 @@
     <article class="hmt-es-card hmt-es-card--nature">
       <span class="hmt-es-card-decoration" aria-hidden="true">⌁</span><span class="hmt-es-category">04 · YEŞİL & MAVİ</span><h3>Doğa, Macera ve Açık Hava Deneyimleri</h3>
       <p>Gümeli'nin yaylaları, Harmankaya Şelaleleri, Süzek Kanyonu çevresi ve Karadeniz kıyıları; yürüyüş, fotoğraf ve doğayla baş başa kalmak isteyenlere farklı seçenekler sunuyor. Hava ve parkur koşullarına uygun bir yer seçip ayrıntılı gezi bilgilerine veya kendi tatil planınıza geçebilirsiniz.</p>
-      <div class="hmt-es-links">${internal('Zonguldak Gezilecek Yerler','https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=places')}${internal('Tatil Planlayıcı & Rotalar','https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=holiday_planner')}</div>
+      <div class="hmt-es-links">${internal('Zonguldak Gezilecek Yerler',topicUrl('places'))}${internal('Tatil Planlayıcı & Rotalar',topicUrl('holiday_planner'))}</div>
     </article>
     <article class="hmt-es-card hmt-es-card--mine">
       <span class="hmt-es-card-decoration" aria-hidden="true">◆</span><span class="hmt-es-category">05 · KARAELMAS HAFIZASI</span><h3>Madencilik Mirası ve Yeraltı Deneyimleri</h3>
       <p>Zonguldak'ın kimliği, taşkömürünün çevresinde büyüyen emek ve üretim kültürüyle şekillendi. Ocaklardan limana uzanan kömür taşımacılığı, demiryolu ve endüstri yapıları yalnızca geçmişin izleri değil, şehrin mahallelerini ve gündelik yaşamını da anlatan parçalar. Madencilik tarihini merak ediyorsanız Maden Müzesi'ne kısaca uğrayabilir; ardından kentin eski üretim ve kıyı dokusunu güvenli, ziyarete açık noktalardan gözlemleyebilirsiniz.</p>
-      <div class="hmt-es-links">${internal('Gezilecek Yerler Rehberine Git','https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=places')}${external('Zonguldak Kültür Rehberi','https://zonguldak.ktb.gov.tr/')}</div>
+      <div class="hmt-es-links">${internal('Gezilecek Yerler Rehberine Git',topicUrl('places'))}${external('Zonguldak Kültür Rehberi','https://zonguldak.ktb.gov.tr/')}</div>
     </article>
   </div>
   <div class="hmt-es-photo-grid" aria-label="Etkinlikleri keşfet görselleri">
-    <figure class="hmt-es-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-events-pixabay-festival-768x512.jpg" loading="lazy" width="768" height="512" alt="Açık hava konserinde ışıklar ve izleyiciler; temsili fotoğraf"><figcaption><span>FESTİVALLER</span><strong>Birlikte yaşanan anlar</strong><small>Konser ve şenlik atmosferi</small></figcaption></figure>
-    <figure class="hmt-es-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-events-pixabay-tiyatro-768x415.jpg" loading="lazy" width="768" height="415" alt="Kırmızı tiyatro perdesi; temsili kültür ve sanat görseli"><figcaption><span>KÜLTÜR & SANAT</span><strong>Sahnenin ışıkları</strong><small>Tiyatro ve gösteriler</small></figcaption></figure>
-    <figure class="hmt-es-photo"><img src="https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-events-pixabay-orman-768x512.jpg" loading="lazy" width="768" height="512" alt="Orman içindeki yürüyüş yolu; temsili doğa görseli"><figcaption><span>DOĞA & KEŞİF</span><strong>Şehrin yeşil yüzü</strong><small>Yürüyüş ve açık hava</small></figcaption></figure>
+    <figure class="hmt-es-photo"><img src="${imageBase}hmt-events-pixabay-festival-768x512.jpg" loading="lazy" width="768" height="512" alt="Açık hava konserinde ışıklar ve izleyiciler; temsili fotoğraf"><figcaption><span>FESTİVALLER</span><strong>Birlikte yaşanan anlar</strong><small>Konser ve şenlik atmosferi</small></figcaption></figure>
+    <figure class="hmt-es-photo"><img src="${imageBase}hmt-events-pixabay-tiyatro-768x415.jpg" loading="lazy" width="768" height="415" alt="Kırmızı tiyatro perdesi; temsili kültür ve sanat görseli"><figcaption><span>KÜLTÜR & SANAT</span><strong>Sahnenin ışıkları</strong><small>Tiyatro ve gösteriler</small></figcaption></figure>
+    <figure class="hmt-es-photo"><img src="${imageBase}hmt-events-pixabay-orman-768x512.jpg" loading="lazy" width="768" height="512" alt="Orman içindeki yürüyüş yolu; temsili doğa görseli"><figcaption><span>DOĞA & KEŞİF</span><strong>Şehrin yeşil yüzü</strong><small>Yürüyüş ve açık hava</small></figcaption></figure>
   </div>
 </section>`;
   const isIntro = el => el?.id==='hmt-events-editorial-intro';

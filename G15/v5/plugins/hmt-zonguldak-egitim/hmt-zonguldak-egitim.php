@@ -11,7 +11,6 @@ final class HMT_Zonguldak_Egitim_Isolated {
  const TITLE='Zonguldak Eğitim Rehberi | Okullar, Üniversite ve Kurslar';
  const DESC='Zonguldak eğitim rehberi: anaokulları, liseler, Bülent Ecevit Üniversitesi, mesleki eğitim, kurslar, rehberlik, sınavlar ve kütüphaneler.';
  const FOCUS='Zonguldak eğitim rehberi';
- const IMG='https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-egitim-hero-8617741.jpg';
  private static $head_buf=null;
  public static function boot(){
   add_filter('the_content',[__CLASS__,'render'],999999);
@@ -69,13 +68,16 @@ final class HMT_Zonguldak_Egitim_Isolated {
   list($slug,$number,$title,$kicker,$sub,$p1,$p2,$action,$motif)=$s;
   $out='<article class="hmt-beach-place hmted-card hmted-reveal" id="hmted-'.esc_attr($slug).'" data-hmted-motif="'.esc_attr($motif).'">';
   // Photos have gentle zoom/reveal only, never Beaches fan/spread/tilt deck animation.
-  $out.='<div class="hmt-beach-photo-wrap hmted-pic"><img class="hmt-beach-photo hmted-photo" src="'.esc_url(self::photo($slug)).'" alt="'.esc_attr($title.' konusuyla ilgili gerçek eğitim fotoğrafı').'" loading="lazy" decoding="async" width="1600" height="1067"><span class="hmt-beach-img-motif" aria-hidden="true"></span></div>';
+  $en=hmt_g15_lang()==='en';
+  $alt=$en?'Real classroom photograph illustrating '.$title:$title.' konusuyla ilgili gerçek eğitim fotoğrafı';
+  $out.='<div class="hmt-beach-photo-wrap hmted-pic"><img class="hmt-beach-photo hmted-photo" src="'.esc_url(self::photo($slug)).'" alt="'.esc_attr($alt).'" loading="lazy" decoding="async" width="1600" height="1067"><span class="hmt-beach-img-motif" aria-hidden="true"></span></div>';
   $out.='<div class="hmt-beach-place-body hmted-card-body"><span class="hmt-beach-kicker">'.esc_html($number).' · '.esc_html($kicker).'</span><h3>'.esc_html($title).'</h3><p class="hmt-beach-area">'.esc_html($sub).'</p><p class="hmt-beach-text">'.esc_html($p1).'</p><p class="hmt-beach-note">'.esc_html($p2).'</p><div class="hmt-beach-card-actions hmted-actions">'.self::btn($action[0],$action[1]).'</div></div></article>';
   return $out;
  }
  private static function hero(){
    $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
-   $out='<header class="hmted-hero" aria-labelledby="hmted-title"><img class="hmted-hero-photo" src="'.esc_url(self::photo('hero')).'" alt="Öğretmen ve öğrencilerin bulunduğu gerçek sınıf ortamı" decoding="async" fetchpriority="high">';
+   $alt=$en?'A real classroom in Zonguldak with a teacher and students':'Öğretmen ve öğrencilerin bulunduğu gerçek sınıf ortamı';
+   $out='<header class="hmted-hero" aria-labelledby="hmted-title"><img class="hmted-hero-photo" src="'.esc_url(self::photo('hero')).'" alt="'.esc_attr($alt).'" decoding="async" fetchpriority="high">';
    if($en){
     $out.='<span class="hmted-hero-glow" aria-hidden="true"></span><div class="hmted-hero-inner"><span class="hmted-eyebrow">HELLO MY TÜRKİYE · ZONGULDAK</span><h2 id="hmted-title">Zonguldak Education Guide</h2><p>Explore education in Zonguldak from the first school day to university, vocational training and lifelong learning.</p><div class="hmted-hero-actions"><a href="#hmted-preschool">Explore schools <span aria-hidden="true">↓</span></a><a href="#hmted-university">Discover the university <span aria-hidden="true">↓</span></a><a href="#hmted-courses">See courses <span aria-hidden="true">↓</span></a></div></div><span class="hmted-hero-orn" aria-hidden="true"></span></header>';
    }else{
@@ -90,13 +92,13 @@ final class HMT_Zonguldak_Egitim_Isolated {
   $guide_label=$en?'Zonguldak education guide':'Zonguldak eğitim rehberi';
   $intro_title=$en?'Many ways to learn':'Öğrenmek İçin Birçok Yol Var';
   $intro_kicker=$en?'AT EVERY STAGE OF EDUCATION':'EĞİTİMİN HER AŞAMASINDA';
-  $intro_text=$en?'Choose schools and universities by location, transport, programme and official information.':'Bir okul seçmek, üniversiteye hazırlanmak ya da yeni bir meslek öğrenmek farklı sorularla başlar.';
+  $intro_text=$en?'Choosing a school, preparing for university or learning a new profession begins with different questions. Explore the information and official starting points that fit your circumstances.':'Bir okul seçmek, üniversiteye hazırlanmak ya da yeni bir meslek öğrenmek farklı sorularla başlar.';
   $options_title=$en?'Education options in Zonguldak':'Zonguldak’ta Eğitim Seçenekleri';
   $options_kicker=$en?'FROM PRESCHOOL TO WORK':'OKUL ÖNCESİNDEN MESLEK HAYATINA';
   $out='<section class="hmtip__topicbody hmtmotion__topicbody hmt-dc-beaches hmt-dc-beaches--guide hmted" id="hmtip-topic-guide" lang="'.$lang_attr.'" aria-label="'.$guide_label.'"><!-- HMT Education Isolated v1.2.0 -->';
   $out.=self::hero();
   $out.='<section class="hmt-beach-intro hmted-intro hmted-reveal">'.self::heading($intro_title,$intro_kicker,'book').'<p class="hmt-beach-lead">'.$intro_text.'</p></section>';
-  $out.='<nav class="hmted-quick" aria-label="Eğitim rehberi hızlı bağlantıları">';
+  $out.='<nav class="hmted-quick" aria-label="'.($en?'Education guide quick links':'Eğitim rehberi hızlı bağlantıları').'">';
   foreach($d['sections'] as $s)$out.='<a href="#hmted-'.esc_attr($s[0]).'">'.esc_html($s[2]).'</a>';
   $out.='</nav>';
   $out.=self::heading($options_title,$options_kicker,'graduation');
@@ -104,15 +106,23 @@ final class HMT_Zonguldak_Egitim_Isolated {
   foreach($d['sections'] as $i=>$s){
    $out.=self::section($s,$i);
    if($i===3 && $banner){
-    $out.='</div><div class="hmted-midbanner" aria-label="Yerel işletme tanıtımları">'.$banner.'</div>';
-    $out.=self::heading('Öğrenmeye Devam Et','KURSLARDAN KÜTÜPHANELERE','lightbulb');
+    $out.='</div><div class="hmted-midbanner" aria-label="'.($en?'Local business listings':'Yerel işletme tanıtımları').'">'.$banner.'</div>';
+    $out.=self::heading($en?'Keep Learning':'Öğrenmeye Devam Et',$en?'FROM COURSES TO LIBRARIES':'KURSLARDAN KÜTÜPHANELERE','lightbulb');
     $out.='<div class="hmt-beach-place-grid hmted-grid hmted-grid--second">';
    }
   }
   $out.='</div>';
-  $out.='<section class="hmt-beach-safety hmted-guidance hmted-reveal">'.self::heading('Okul, Kampüs ve Günlük Yaşamı Birlikte Planlayın','EĞİTİMDE YOLUNUZU KOLAYLAŞTIRIN','graduation').'<p class="hmt-beach-lead">Bir eğitim kurumuna karar verirken ulaşım, konaklama ve sosyal yaşam seçeneklerini de göz önünde bulundurun. Öğrenciler ve veliler için bu ayrıntılar günlük hayatı doğrudan etkiler.</p><div class="hmted-guidance-links">'.self::btn('Zonguldak Ulaşım',add_query_arg('hmt_konu','transport',get_permalink(self::PAGE)),false).self::btn('Zonguldak Konaklama',add_query_arg('hmt_konu','accommodation',get_permalink(self::PAGE)),false).'</div></section>';
-  $out.='<section class="hmt-beach-faq hmted-faq">'.self::heading('Zonguldak Eğitim Hakkında Kısa Yanıtlar','EN ÇOK MERAK EDİLENLER','book');
-  $q=[['Üniversite bölümlerini ve yerleşkeleri nereden görebilirim?','Zonguldak Bülent Ecevit Üniversitesinin aday öğrenci sayfasından bölüm bilgilerini ve yerleşke haritalarını inceleyebilirsiniz.'],['Okul kayıt ve tercih duyurularını nereden takip edebilirim?','Kayıt, nakil ve tercih bilgileri için Zonguldak İl Millî Eğitim Müdürlüğü ile MEB’in güncel resmî duyurularını takip edin.'],['Halk eğitimi kurslarının açılış tarihlerini nasıl öğrenebilirim?','Kurs ve kontenjan bilgileri dönemsel olarak değişir. İlgili halk eğitimi merkezinin duyurularını ve başvuru koşullarını kontrol edin.']];
+  $out.='<section class="hmt-beach-safety hmted-guidance hmted-reveal">'.self::heading($en?'Plan for School, Campus and Daily Life':'Okul, Kampüs ve Günlük Yaşamı Birlikte Planlayın',$en?'MAKE EDUCATION EASIER':'EĞİTİMDE YOLUNUZU KOLAYLAŞTIRIN','graduation').'<p class="hmt-beach-lead">'.($en?'When choosing an institution, also consider transport, accommodation and social life. These details shape everyday life for students and families.':'Bir eğitim kurumuna karar verirken ulaşım, konaklama ve sosyal yaşam seçeneklerini de göz önünde bulundurun. Öğrenciler ve veliler için bu ayrıntılar günlük hayatı doğrudan etkiler.').'</p><div class="hmted-guidance-links">'.self::btn($en?'Zonguldak transport':'Zonguldak Ulaşım',hmt_g15_canonical('transport'),false).self::btn($en?'Zonguldak accommodation':'Zonguldak Konaklama',hmt_g15_canonical('accommodation'),false).'</div></section>';
+  $out.='<section class="hmt-beach-faq hmted-faq">'.self::heading($en?'Education in Zonguldak: Quick Answers':'Zonguldak Eğitim Hakkında Kısa Yanıtlar',$en?'FREQUENT QUESTIONS':'EN ÇOK MERAK EDİLENLER','book');
+  $q=$en?[
+   ['Where can I find university programmes and campus locations?','Use Zonguldak Bülent Ecevit University’s prospective-student pages to review programmes and campus maps.'],
+   ['Where can I follow school registration and placement notices?','Check current official notices from the Provincial Directorate of National Education and the Ministry of National Education.'],
+   ['How can I find out when public education courses open?','Course dates and capacity change by term. Check the relevant public education centre’s latest notices and application rules.']
+  ]:[
+   ['Üniversite bölümlerini ve yerleşkeleri nereden görebilirim?','Zonguldak Bülent Ecevit Üniversitesinin aday öğrenci sayfasından bölüm bilgilerini ve yerleşke haritalarını inceleyebilirsiniz.'],
+   ['Okul kayıt ve tercih duyurularını nereden takip edebilirim?','Kayıt, nakil ve tercih bilgileri için Zonguldak İl Millî Eğitim Müdürlüğü ile MEB’in güncel resmî duyurularını takip edin.'],
+   ['Halk eğitimi kurslarının açılış tarihlerini nasıl öğrenebilirim?','Kurs ve kontenjan bilgileri dönemsel olarak değişir. İlgili halk eğitimi merkezinin duyurularını ve başvuru koşullarını kontrol edin.']
+  ];
   foreach($q as $v)$out.='<details><summary>'.esc_html($v[0]).'</summary><p>'.esc_html($v[1]).'</p></details>';
   return $out.'</section></section>';
  }
@@ -130,14 +140,16 @@ final class HMT_Zonguldak_Egitim_Isolated {
  }
  public static function title($old){if(!self::target())return $old;$en=hmt_g15_lang()==='en';return $en?'Zonguldak Education Guide | Schools, University and Courses':self::TITLE;}
  public static function desc($old){if(!self::target())return $old;$en=hmt_g15_lang()==='en';return $en?'Zonguldak education guide: schools, Bülent Ecevit University, vocational training, courses, guidance, examinations and libraries.':self::DESC;}
- public static function image($old){return self::target()?self::IMG:$old;}
- public static function canonical($old){return self::target()?add_query_arg('hmt_konu','education',get_permalink(self::PAGE)):$old;}
- public static function title_parts($parts){if(self::target())$parts['title']=self::TITLE;return $parts;}
- public static function focus_keyword($value,$object_id,$meta_key,$single){if(self::target()&&(int)$object_id===self::PAGE&&$meta_key==='rank_math_focus_keyword')return $single?self::FOCUS:[self::FOCUS];return $value;}
+ public static function image($old){return self::target()?self::photo('hero'):$old;}
+ public static function canonical($old){return self::target()?hmt_g15_canonical('education'):$old;}
+ public static function title_parts($parts){if(self::target())$parts['title']=self::title($parts['title']??'');return $parts;}
+ public static function focus_keyword($value,$object_id,$meta_key,$single){if(self::target()&&(int)$object_id===self::PAGE&&$meta_key==='rank_math_focus_keyword'){$focus=hmt_g15_lang()==='en'?'Zonguldak education guide':self::FOCUS;return $single?$focus:[$focus];}return $value;}
  public static function head_before(){if(!self::target() || self::$head_buf!==null)return;self::$head_buf=ob_get_level();ob_start();}
  public static function head_after(){if(self::$head_buf===null || ob_get_level()!==self::$head_buf+1){self::$head_buf=null;return;}
   $h=(string)ob_get_clean();self::$head_buf=null;
-  $tags=['description'=>self::DESC,'og:title'=>self::TITLE,'og:description'=>self::DESC,'og:url'=>self::canonical(''),'og:image'=>self::IMG,'og:image:secure_url'=>self::IMG,'og:image:alt'=>'Zonguldak eğitim rehberi için gerçek sınıf fotoğrafı','twitter:title'=>self::TITLE,'twitter:description'=>self::DESC,'twitter:image'=>self::IMG,'twitter:card'=>'summary_large_image'];
+  $en=hmt_g15_lang()==='en';$title=self::title('');$description=self::desc('');
+  $image=self::photo('hero');$image_alt=$en?'A classroom in Zonguldak with a teacher and students':'Zonguldak eğitim rehberi için gerçek sınıf fotoğrafı';
+  $tags=['description'=>$description,'og:title'=>$title,'og:description'=>$description,'og:url'=>self::canonical(''),'og:image'=>$image,'og:image:secure_url'=>$image,'og:image:alt'=>$image_alt,'twitter:title'=>$title,'twitter:description'=>$description,'twitter:image'=>$image,'twitter:card'=>'summary_large_image'];
   $seen=[];$h=preg_replace_callback('~<meta\b[^>]*>~i',function($m)use($tags,&$seen){$tag=$m[0];
    if(!preg_match('~\b(?:name|property)\s*=\s*([\'"])(.*?)\1~i',$tag,$a))return $tag;
    $key=strtolower($a[2]);if($key==='og:image:width'||$key==='og:image:height')return '';
@@ -153,7 +165,7 @@ final class HMT_Zonguldak_Egitim_Isolated {
  }
  public static function schema(){if(!self::target())return;$d=self::data();if(!$d)return;$url=self::canonical('');$items=[];
   foreach($d['sections'] as $i=>$s)$items[]=['@type'=>'ListItem','position'=>$i+1,'name'=>$s[2],'url'=>$url.'#hmted-'.$s[0]];
-  $schema=['@context'=>'https://schema.org','@type'=>'ItemList','name'=>'Zonguldak Eğitim Rehberi Konuları','itemListElement'=>$items];
+  $schema=['@context'=>'https://schema.org','@type'=>'ItemList','name'=>hmt_g15_lang()==='en'?'Education Guide Topics in Zonguldak':'Zonguldak Eğitim Rehberi Konuları','inLanguage'=>hmt_g15_lang()==='en'?'en':'tr-TR','itemListElement'=>$items];
   echo '<script type="application/ld+json">'.wp_json_encode($schema,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).'</script>';
  }
 }
