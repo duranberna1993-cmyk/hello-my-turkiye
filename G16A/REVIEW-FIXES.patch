@@ -1,0 +1,69 @@
+diff --git a/G16A/build-g16a-candidate.php b/G16A/build-g16a-candidate.php
+--- a/G16A/build-g16a-candidate.php
++++ b/G16A/build-g16a-candidate.php
+@@
+     private static function translated_page_id($source_id, $lang) {
+         $source_id = (int) $source_id;
+-        if ($source_id <= 0 || get_post_type($source_id) !== 'page') { return 0; }
+-        if ($lang === 'en' && function_exists('pll_get_post')) {
++        if ($source_id <= 0 || get_post_type($source_id) !== 'page' || get_post_status($source_id) !== 'publish') { return 0; }
++        if ($lang === 'en' && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
+             $translated = (int) pll_get_post($source_id, 'en');
+-            if ($translated > 0 && get_post_type($translated) === 'page') { return $translated; }
++            if ($translated > 0
++                && get_post_type($translated) === 'page'
++                && get_post_status($translated) === 'publish'
++                && pll_get_post_language($source_id, 'slug') === 'tr'
++                && pll_get_post_language($translated, 'slug') === 'en'
++                && (int) pll_get_post($translated, 'tr') === $source_id) {
++                return $translated;
++            }
+         }
+         return $source_id;
+@@
+-        if ($user && is_email($user->user_email)) { wp_mail($user->user_email, 'HMT: İşletme sahiplenme başvurunuz alındı', get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz."); }
++        if ($user && is_email($user->user_email)) {
++            $subject = self::text($lang, 'HMT: İşletme sahiplenme başvurunuz alındı', 'HMT: Your business claim application was received');
++            $message = self::text($lang,
++                get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz.",
++                'Your application for '.get_the_title($id).' has been received. We will notify you after it has been reviewed.');
++            wp_mail($user->user_email, $subject, $message);
++        }
+@@
+-        if (substr_count($source, $old) !== 1) g16a_fail('Unexpected add_claim_links anchor count.');
+-        $source = str_replace($old, "            $link = self::link_markup($listing_id, self::current_language());", $source);
++        if (substr_count($source, $old) !== 1) g16a_fail('Unexpected add_claim_links anchor count.');
++        $source = str_replace($old, "            $lang = self::current_language();\n            $link = self::link_markup($listing_id, $lang);", $source);
++        $oldDetail = <<<'PHP'
++            $note = self::verified_user($listing_id)
++                ? 'Bu işletmenin sahipliği doğrulanmıştır.'
++                : 'Bu rehber kaydı henüz gerçek işletme sahibi tarafından doğrulanmamıştır. Sahiplenme ücretsizdir ve yönetici onayına tabidir.';
++            return $content.'<section class="hmt-claim-detail" aria-label="İşletme sahipliği"><strong>İşletme sahipliği</strong><p>'.esc_html($note).'</p>'.$link.'</section>';
++PHP;
++        $newDetail = <<<'PHP'
++            $note = self::verified_user($listing_id)
++                ? self::text($lang, 'Bu işletmenin sahipliği doğrulanmıştır.', 'Ownership of this business has been verified.')
++                : self::text($lang, 'Bu rehber kaydı henüz gerçek işletme sahibi tarafından doğrulanmamıştır. Sahiplenme ücretsizdir ve yönetici onayına tabidir.', 'This directory listing has not yet been verified by the business owner. Claiming is free and subject to administrator approval.');
++            $ownershipLabel = self::text($lang, 'İşletme sahipliği', 'Business ownership');
++            return $content.'<section class="hmt-claim-detail" aria-label="'.esc_attr($ownershipLabel).'"><strong>'.esc_html($ownershipLabel).'</strong><p>'.esc_html($note).'</p>'.$link.'</section>';
++PHP;
++        if (substr_count($source, $oldDetail) !== 1) g16a_fail('Unexpected ownership detail block count.');
++        $source = str_replace($oldDetail, $newDetail, $source);
+@@
+-        echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap" rel="stylesheet">';
++        echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap" rel="stylesheet">';
+@@
+-.hmt-claim-eyebrow{display:block;font:700 12px/1.5 'Tienne',Georgia,serif;letter-spacing:.12em;color:#f2d8d5;margin-bottom:16px}
+-.hmt-claim-hero h1,.hmt-claim-business h2,.hmt-claim-panel h3{font-family:'Tienne',Georgia,serif;font-weight:700}
++.hmt-claim-eyebrow{display:block;font:700 12px/1.5 'Tienne',serif;letter-spacing:.12em;color:#f2d8d5;margin-bottom:16px}
++.hmt-claim-hero h1,.hmt-claim-business h2,.hmt-claim-panel h3{font-family:'Tienne',serif;font-weight:700}
+@@
+-.hmt-claim-step b{font:700 24px/1 'Tienne',Georgia,serif;color:var(--hmtc-wine)}
++.hmt-claim-step b{font:700 24px/1 'Tienne',serif;color:var(--hmtc-wine)}
+@@
+-if (strpos($source, 'body.page-id-9229') !== false || strpos($source, 'Georgia,serif') !== false) g16a_fail('Legacy page-ID CSS or Georgia selector remains.');
++if (strpos($source, 'body.page-id-9229') !== false || strpos($source, 'Georgia,serif') !== false || strpos($source, 'Georgia, serif') !== false) g16a_fail('Legacy page-ID CSS or Georgia fallback remains.');
++if (strpos($source, "get_post_status($translated) === 'publish'") === false || strpos($source, "pll_get_post_language($translated, 'slug') === 'en'") === false) g16a_fail('English translation publication/language guard missing.');
++if (strpos($source, 'Your application for ') === false || strpos($source, 'Business ownership') === false) g16a_fail('Localized claim email/detail copy missing.');
+@@
+*** End Patch

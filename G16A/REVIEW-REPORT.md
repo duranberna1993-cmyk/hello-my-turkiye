@@ -1,14 +1,9 @@
-# G16-A implementation and verification status
+# G16-A review report — corrective review
 
-- Branch: `dev/hmt-g16a-claim-en`.
-- Current source hash contract: `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`.
-- Current masked review text: used only to define intended scope; not installable.
-- Old archived GitHub plugin source: excluded.
-- Added: fail-closed PHP candidate builder, page bodies/admin instructions, static and browser acceptance procedures.
-- Candidate generation: not run; original unmasked bytes are not available in this execution environment.
-- PHP lint: not run; no PHP runtime available here.
-- Browser, WordPress/Polylang, listing-ID and claim-flow tests: not run.
-- Server/production: untouched.
-- `main` and other work branches: untouched.
+Corrective items prepared on the dedicated G16-A branch:
 
-The patch builder refuses to proceed unless the exact source file hash matches, target markers are unambiguous, and both protected method regions remain byte-identical. Treat the candidate as unapproved until the builder and acceptance commands in `PATCH-AND-TESTS.md` are run on staging and reviewed.
+- Added `REVIEW-FIXES.patch`, a targeted correction to the candidate builder for the font fallback self-check, published/reciprocal Polylang EN validation, localized applicant receipt email, and localized listing-detail copy/ARIA label.
+- Clarified that Draft preview alone cannot pass guest-flow acceptance. Full guest acceptance uses a short, owner-approved staging-only publication window behind verified staging access control; otherwise guest tests remain blocked.
+- Updated regression evidence requirements for preserving the existing Turkish form and all claim security/ownership workflows.
+
+These are review artifacts only. The correction patch has not been executed against the builder, and no generated candidate or test result is claimed. The exact source-hash check, protected function byte comparison, PHP lint and WordPress staging tests remain outstanding. No server, production, main branch, or other work branch was changed.

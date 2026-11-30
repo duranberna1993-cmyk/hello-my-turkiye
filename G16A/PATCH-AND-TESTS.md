@@ -1,46 +1,24 @@
-# G16-A patch and verification tests
+# G16-A patch and verification tests — review corrections
 
-## Patch builder
+## Scope and corrected expectations
 
-`build-g16a-candidate.php` is the executable, fail-closed patch. It accepts a source file and a new output path; it does not overwrite the source or an existing output. It requires exact SHA-256 `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`, then applies replacements only to named claim page/form/link/submit/style/helper areas. It snapshots and compares the complete two protected method regions containing the masked source lines before and after the patch. A mismatch aborts without output.
+- Use `REVIEW-FIXES.patch` against `build-g16a-candidate.php` before building. This is a narrow correction patch, not a plugin patch.
+- The font stack is `Tienne` with generic `serif` fallback; there is no Georgia fallback or page-ID selector in generated claim CSS.
+- English claim-page resolution must be a published WordPress page and a reciprocal Polylang translation (`TR -> EN` and `EN -> TR`). If the EN translation is missing, unpaired, or unpublished, the link safely falls back to the configured published TR claim page. Never send visitors to a draft.
+- Claim detail section title, explanatory copy, and `aria-label` are localized. Applicant receipt email subject/body use the selected form language. Administrator email recipient, subject/body, and delivery mechanism remain unchanged.
 
-The masked archive is for review only. The operator must run the patcher against the unmodified original source on staging after independently verifying the supplied hash. Do not copy the masked review PHP into WordPress.
+## Controlled staging test lifecycle
 
-## Local/server-side verification commands
+A Draft EN page can be previewed by an authorized editor, but guest links, normal public permalinks, and guest sign-in return flows cannot be fully acceptance-tested as a Draft. Do not mark the whole test as passed using Preview alone.
 
-Run in a private staging work directory, not in the plugin directory:
+1. Protect staging with the site's normal staging-level access control (HTTP/basic auth or equivalent) and verify anonymous requests cannot reach staging from the public Internet.
+2. Create and pair the EN translation in Polylang as a Draft. Verify its language and reciprocal translation relationship in the editor.
+3. During an owner-approved staging-only test window, publish the EN page while staging remains access-restricted. Run anonymous/guest and logged-in functional tests against the published staging URL. Do not create real claims; use an owner-approved disposable test listing/account only if needed.
+4. After checks, return the page to Draft (or the previously agreed staging visibility) and verify the site-level access control remains in place. Record the temporary publication interval; do not copy this workflow to production.
+5. If staging access restriction cannot be verified, do not publish even temporarily. Limit checks to authenticated preview and mark guest-route tests BLOCKED.
 
-```sh
-sha256sum hmt-isletme-sahiplenme.php
-php build-g16a-candidate.php hmt-isletme-sahiplenme.php hmt-isletme-sahiplenme-g16a-candidate.php
-php -l hmt-isletme-sahiplenme-g16a-candidate.php
-sha256sum hmt-isletme-sahiplenme.php hmt-isletme-sahiplenme-g16a-candidate.php
-```
+## Regression proof requirements
 
-Expected: input hash exactly matches the source contract; patcher prints `Protected function byte checks: PASS`; PHP lint reports no syntax errors. Keep the candidate outside web root until review. Any marker mismatch or hash mismatch means STOP—do not edit the script to force it through.
-
-## Static regression checks
-
-Review candidate diff against original and verify only these functional areas changed:
-
-- language/page resolver and link markup;
-- singular listing claim-link language selection;
-- front-end claim form strings and hidden language field;
-- submission error text and return URL;
-- claim-page CSS scope/design;
-- public 81-province helper uses shared resolver.
-
-Confirm unchanged: `listing_index`, `strict_new_topic_en_claim_route`, `english_catalog_pilot`, claim post/meta keys, form field names and values, nonce action, eligibility, pending lock, rate cap, admin decision/revocation, and email delivery. Patcher mechanically verifies the two protected catalog function regions. A human must still review all other unchanged behavior.
-
-## Browser acceptance matrix (staging only; tests not run here)
-
-- TR and EN claim pages render translated first-response HTML with a single `[hmt_claim_listing_form]` shortcode and matching page translation in Polylang.
-- Same test Directorist listing ID is preserved on TR and EN card claim links, guest login `redirect_to`, and success return.
-- Guest sign-in uses the translated `sign-in-2` page if it is an actual Polylang page; otherwise uses the existing `/sign-in-2/` fallback. Directory link resolves the Polylang translation of `tum-listelemeler` if present.
-- Test 320, 390, 768, and 1440 CSS viewport widths; document no horizontal overflow and equal content hierarchy.
-- Validate invalid relation, phone, evidence, declaration; invalid nonce; pending lock; verified listing; five-per-day rate cap. Do not create real applicant data. Use owner-approved disposable staging test account/listing only.
-- Do not approve/revoke a real claim. Confirm admin UI and existing claims remain unchanged.
-- Compare accepted 73 listing IDs and 12 catalog content as narrow read-only before/after checks only if the diff touches those paths; do not repeat already accepted full catalog testing.
-- Verify no changes to production, main branch, other work branches, or unrelated plugins.
-
-**Current test status: NOT RUN.** The current interactive environment has no access to the original unmasked server bytes or a PHP runtime, so it cannot produce or lint the generated candidate. Passing is not claimed until the operator runs the commands and staging browser checks.
+- For the original Turkish form, compare the pre/post server-rendered Turkish labels, validation requirements, field `name`/`value` pairs, nonce action, claim ID, eligibility, pending locks, verified-owner state, rate cap, and success behavior. The localized renderer must preserve the Turkish copy/behavior while adding EN strings.
+- Verify exact original bytes of both functions containing masked source lines 145 and 165 with the builder's guard; never reconstruct or modify those functions. This has not been run in this environment.
+- PHP lint, builder execution, WordPress/Polylang integration, email delivery, browser viewport and no-overflow tests remain NOT RUN until the source hash gate and controlled staging procedure are completed.
