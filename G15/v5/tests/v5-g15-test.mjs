@@ -41,6 +41,12 @@ for (const [topic, relative] of topics) {
 const core = read('plugins/hmt-central-core/hmt-central-core.php');
 check('staging: central gate implemented', core.includes('HMT_Central_Core::staging_base_path() === null'));
 check('staging: empty condition removed', !core.includes('// no constraint added'));
+const pilotCore = read('plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
+check('canonical: topic route filter registered', pilotCore.includes("add_filter('get_canonical_url', array(__CLASS__, 'topic_route_canonical'))") &&
+  pilotCore.includes("add_filter('rank_math/frontend/canonical', array(__CLASS__, 'topic_route_canonical')"));
+check('canonical: topic redirect guard registered', pilotCore.includes("add_filter('redirect_canonical', array(__CLASS__, 'topic_route_redirect')"));
+check('canonical: history and beaches override base canonical', read('plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php').includes('seo_canonical') &&
+  read('plugins/hmt-design-center/includes/beaches-editorial.php').includes('hmt_dc_beaches_canonical'));
 
 const enFiles = [
   'plugins/hmt-zonguldak-tarih-veri/icerik-en.json',
@@ -59,6 +65,10 @@ const centralGuide = read('plugins/hmt-central-core/hmt-central-core.php');
 check('home: 15-topic map present', centralGuide.includes('hmt_g15_home_topics') && centralGuide.includes("'holiday_planner'") && centralGuide.includes("'health'"));
 const pilot = read('plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
 check('home: 15-card cover element', pilot.includes('hmtip__cardcover'));
+const candidates = JSON.parse(read('plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-73-candidates.json'));
+check('directory: 73 business candidates preserved', Array.isArray(candidates) && candidates.length === 73, `n=${candidates.length}`);
+check('directory: 12 catalog topics preserved', new Set(candidates.map((row) => row.topic)).size === 12,
+  [...new Set(candidates.map((row) => row.topic))].join(','));
 
 const motionCss = read('plugins/hmt-central-core/modules/integrated-pilot/assets/motion-city.css');
 const homeCss = read('plugins/hmt-zonguldak-home-refine/assets/home.css');

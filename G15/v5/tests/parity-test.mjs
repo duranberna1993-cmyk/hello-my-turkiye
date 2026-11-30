@@ -58,9 +58,13 @@ for (const topic of TOPICS) {
   check(`${topic}: no duplicate id TR`, dup(idtr).length === 0, dup(idtr).join(','));
   check(`${topic}: no duplicate id EN`, dup(iden).length === 0, dup(iden).join(','));
 
-  // language switch present both directions
+  // language switch present both directions with topic-preserving routes
   check(`${topic}: hreflang tr+en`, (tr.match(/hreflang="tr"/g) || []).length >= 1 && (tr.match(/hreflang="en"/g) || []).length >= 1);
   check(`${topic}: hreflang tr+en EN`, (en.match(/hreflang="tr"/g) || []).length >= 1 && (en.match(/hreflang="en"/g) || []).length >= 1);
+  const langBlock = (html) => (html.match(/<div class="hmtmotion__languages"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '';
+  const trSwitch = langBlock(tr), enSwitch = langBlock(en);
+  check(`${topic}: TR switch keeps topic`, trSwitch.includes(`/sehirler/zonguldak/?hmt_konu=${topic}`) && trSwitch.includes(`/en/cities/zonguldak/?hmt_konu=${topic}`), trSwitch);
+  check(`${topic}: EN switch keeps topic`, enSwitch.includes(`/sehirler/zonguldak/?hmt_konu=${topic}`) && enSwitch.includes(`/en/cities/zonguldak/?hmt_konu=${topic}`), enSwitch);
 
   // no old /hmt-test links
   check(`${topic}: no /hmt-test link TR`, !/(href|src|action|content)="[^"]*hmt-test/.test(tr));
@@ -94,6 +98,16 @@ for (const topic of TOPICS) {
     for (const topic of ['places', 'holiday_planner', 'restaurants', 'accommodation', 'transport', 'shopping', 'economy']) {
       check(`home ${lang}: ${topic} keeps thematic artwork`, used.has(`${topic}.webp`), [...used].join(','));
     }
+  }
+}
+
+// Health children keep their existing routes, images and shared topic shell.
+for (const topic of ['health', 'pharmacies', 'private_clinics', 'dentistry', 'psychology', 'opticians', 'hearing_aids']) {
+  for (const lang of ['tr', 'en']) {
+    const html = (await render({ lang, topic })).html;
+    const hero = (html.match(/<header class="hmtip__hero[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/) || [])[1] || '';
+    check(`health ${topic} ${lang}: renders topic shell`, html.includes('hmtip--motion') && html.includes('hmtip__hero'), `len=${html.length}`);
+    check(`health ${topic} ${lang}: keeps one cover`, !!hero, hero);
   }
 }
 
