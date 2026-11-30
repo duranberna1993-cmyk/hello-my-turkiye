@@ -1,0 +1,3 @@
+4534e524ef54bacd53591e4b0ba6e1f539b57c41fb82b6b4a40c7e6926b83422  hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php
+  hmt-g15-parity/hmt-g15-parity.php
+f8e283d65530c1454756f904323c89804dafea89eed1d83bfae99b7a149a0586  hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php

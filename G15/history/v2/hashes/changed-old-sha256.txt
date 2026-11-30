@@ -1,0 +1,1 @@
+4534e524ef54bacd53591e4b0ba6e1f539b57c41fb82b6b4a40c7e6926b83422  hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php

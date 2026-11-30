@@ -4,7 +4,7 @@
 - V1, V2, V3 ve V4 aday arşivlerinin tamamı ve 488 dosyalı ek kaynak arşivi korunur. Hiçbiri sunucuya kurulmadı.
 - V3 kaynak ağacındaki iki değiştirilmiş PHP dosyası V3 birleşik diff ters uygulanarak yeniden oluşturuldu; 583/583 birleşik orijinal SHA-256 eşleşti, ilk 123/123 ve ek 488/488 dosyaları eşleşti. İlk 123 dosyalı özgün tar.gz bu oturumun dosya alanında bulunmadı; byte-identical dosyalar yeniden elde edildi. Bu orijinal tar.gz arşivinin kendisinin kopyası değildir.
 - V4 ZIP CRC kontrolü başarılı. SHA-256: 3bd2a354fb2d22aac0b3dffbed723147863ef6a7eda0e5ef554b0900f32edef3. V3 ile karşılaştırma: 583 dosya, 13 PHP değişikliği, eklenen/silinen dosya yok. V3'ten devralınan iki değişiklik hariç 15 dosya orijinalden farklı.
-- Ek arşiv: SHA-256 02d3eb4703ae3069943741025295ebbf8b7982b6157e0c8142d140f9b554bf9a, 488/488 içerik orijinal ağaçla eşleşiyor. MEDIA-NAMES.txt yalnız isim listesi. Eksik hmt-zonguldak-egitim-gorsel/assets. Gerçek medya dosyalarının tamamı mevcut değil.
+- Ek arşiv: SHA-256 02d3eb4703ae3069943741025295eb7982b6157e0c8142d140f9b554bf9a, 488/488 içerik orijinal ağaçla eşleşiyor. MEDIA-NAMES.txt yalnız isim listesi. Eksik hmt-zonguldak-egitim-gorsel/assets. Gerçek medya dosyalarının tamamı mevcut değil.
 - İlk gerçek Mac baseline (18 görünüm, 390 px) yerel /Users/suki/HMT-G15-BASELINE.IvLYk3nM; bu aktarımda özgün baseline.json ve ekran görüntüleri yok. Aşağıdaki değerler önceki çalışma kaydındaki özet, ham kanıt yerine geçmez.
 
 ## Önceki gerçek baseline özeti (TR/EN article sayısı, global; özgün bölüm kapsamı değil)

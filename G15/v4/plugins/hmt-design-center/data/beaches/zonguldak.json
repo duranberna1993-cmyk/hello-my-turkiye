@@ -1,0 +1,513 @@
+{
+  "province": "zonguldak",
+  "language": "tr",
+  "schema_version": "1.5.3",
+  "seo": {
+    "title": "Zonguldak Plajları ve Deniz Rehberi | 12 Sahil, Ulaşım, İpuçları",
+    "description": "Zonguldak plajları rehberi: Kapuz, Filyos, Türkali, Ilıksu, Değirmenağzı, Barış, Erdemir ve Köseağzı. Fotoğraflar, plaj özellikleri, ulaşım ve otopark.",
+    "focus_keyword": "Zonguldak plajları",
+    "secondary_keywords": [
+      "Zonguldak denize girilecek yerler",
+      "Zonguldak plajları ve sahilleri",
+      "Kapuz Plajı",
+      "Ilıksu Plajı",
+      "Değirmenağzı Plajı",
+      "Köseağzı Plajı",
+      "Filyos Plajı",
+      "Zonguldak plaj giriş ücretleri"
+    ]
+  },
+  "hero": {
+    "image_id": 9577,
+    "eyebrow": "KARAELMASIN KIYILARI · KARADENİZ’İN MAVİSİ",
+    "heading": "Zonguldak Deniz ve Plajlar Rehberi",
+    "description": "Bir tarafta yeşil yamaçların ardına saklanan küçük koylar, diğer tarafta yürüdükçe uzayan kumsallar… Kapuz’dan Filyos’a, Ilıksu’dan Ereğli’ye uzanan bu kıyılarda denizin her gün başka bir hikâyesi var.",
+    "cta": "Kıyıları keşfet"
+  },
+  "intro": {
+    "eyebrow": "DALGANIN SESİNİ TAKİP EDİN",
+    "title": "Bir sahil, başka başka hikâyeler",
+    "lead": "Karadeniz’in kıyısına geldiğimde ilk baktığım şey denizin rengi değil, kıyının karakteri olur. Kapuz’un canlı küçük koyu, Filyos’un uzun ufku, Değirmenağzı’nın yeşil yamaçları… Her birinin kendine has bir saati, kendine yakışan bir günü var. Bu rehberde en sevdiğim şey de o farkı hissettirmek: denize nereye gideceğinizi seçerken çevresini de tanıyın."
+  },
+  "featured": [
+    {
+      "title": "Kapuz Plajı",
+      "district": "Merkez",
+      "motif": "wave",
+      "image_id": 9578,
+      "image_context": "Kapuz Plajı",
+      "kicker": "ŞEHİRDEN SAHİLE BİR ADIM",
+      "description": "Kapuz, Zonguldak’ta denizi şehirden kopmadan yaşamak isteyenlerin adresi. Dar bir geçişten sonra koy karşınıza açılıyor; arka planda yamaçlar, önde şemsiyelerin renkleri. Sabah saatlerinde kumsalın sakinliği, öğleden sonra kıyının hareketi ayrı güzel. Şehir merkezini gezip aynı gün deniz havası almak için en pratik duraklardan.",
+      "style": "fan",
+      "map_query": "Kapuz Plajı, Zonguldak",
+      "surface": "İnce kum",
+      "admission": "Belediye tesisli · ücretli hizmet",
+      "shower": "yes",
+      "wc": "yes",
+      "parking": "limited",
+      "blue": "—",
+      "public_transport": "Merkezden Kapuz yönüne giden şehir içi toplu taşıma seçenekleri ve kısa taksi yolculuğu.",
+      "transport_links": [
+        {
+          "label": "Zonguldak otobüs saatleri",
+          "url": "https://www.zonguldak.bel.tr/otobus-saatleri",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "kapuz-plaji-zonguldak.webp"
+    },
+    {
+      "title": "Filyos Plajı",
+      "district": "Çaycuma · Filyos",
+      "motif": "shell",
+      "image_id": 9566,
+      "image_context": "Filyos Plajı",
+      "kicker": "UZUN KIYILAR, AÇIK UFUK",
+      "description": "Filyos’a geldiğimde kıyının ferahlığı hemen hissediliyor. Geniş kumsalın yanı başında yükselen tarih, bu sahili sıradan bir deniz gününden çıkarıyor. Sabah deniz havasını içinize çekin, yürüyüşü uzatın, ardından Tieion Antik Kenti’nin izlerini takip edin. Kıyıdan ayrılırken günün daha bitmediğini hissettiren yerlerden.",
+      "style": "spread",
+      "map_query": "Filyos Plajı, Zonguldak",
+      "surface": "Kum",
+      "admission": "Halk sahili",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "Zonguldak–Filyos yönündeki bölgesel tren; ayrıca Çaycuma/Filyos dolmuş bağlantıları.",
+      "transport_links": [
+        {
+          "label": "Tren saatleri / biletler",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "filyos-plaji-zonguldak.jpg"
+    },
+    {
+      "title": "Türkali Kıyıları",
+      "district": "Kilimli",
+      "motif": "compass",
+      "image_id": 9579,
+      "image_context": "Türkali Kıyıları",
+      "kicker": "YEŞİLLE MAVİNİN ARASINDA",
+      "description": "Türkali’ye uzanan sahilde yeşil bir yamaç ansızın mavinin yanına iniyor. Kumsalın açık ufku ve denizin sesi, burayı sessiz bir sabah yürüyüşü için özel kılıyor. Biraz daha oyalanmak isterseniz kıyının kıvrımlarında durup fotoğraf çekmek, telaşsız bir günü uzatmanın en güzel yolu.",
+      "style": "tilt",
+      "map_query": "Türkali Kıyıları, Zonguldak",
+      "surface": "Kum",
+      "admission": "Açık sahil",
+      "shower": "—",
+      "wc": "—",
+      "parking": "road",
+      "blue": "—",
+      "public_transport": "Zonguldak–Filyos bölgesel treninin Türkali durağı, ardından kıyıya yerel ulaşım.",
+      "transport_links": [
+        {
+          "label": "Tren saatleri / biletler",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "turkali-kiyilari-zonguldak.webp"
+    }
+  ],
+  "more": [
+    {
+      "title": "Karadeniz Ereğli Kıyıları",
+      "district": "Karadeniz Ereğli",
+      "motif": "sun",
+      "image_id": 9572,
+      "image_context": "Karadeniz Ereğli Kıyıları",
+      "kicker": "SAHİLDE UZUN BİR AKŞAM",
+      "description": "Ereğli’de sahil, yalnız denize girilecek bir yer değil; yürüdükçe uzayan bir şehir manzarası. Kıyı yolunda hafif bir rüzgâr, çarşıya doğru kısa bir dönüş, akşam ışığında denizin renk değiştirmesi… Barış ve Sevgi plajlarını ayrı bir deniz günü olarak düşünün, sahil yürüyüşünü ise aceleye getirmeyin.",
+      "style": "spread",
+      "map_query": "Karadeniz Ereğli Kıyıları, Zonguldak",
+      "surface": "Yürüyüş kıyısı",
+      "admission": "Kamusal sahil bandı",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "Zonguldak–Ereğli ilçe minibüsleri ve ilçe içi ulaşım.",
+      "transport_links": [
+        {
+          "label": "Ereğli Belediyesi ulaşım",
+          "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "karadeniz-eregli-kiyilari.jpg"
+    },
+    {
+      "title": "Göbü Sahili",
+      "district": "Kilimli",
+      "motif": "wave",
+      "image_id": 9570,
+      "image_context": "Göbü Sahili",
+      "kicker": "KARADENİZ’İN DOĞAL YÜZÜ",
+      "description": "Göbü tarafına yaklaştıkça büyük tesislerin yerini kıyının kendi sesi alıyor. Yeşil tepelerle denizin arasındaki bu sahilde durup yalnız ufku seyretmek bile iyi geliyor. Tren yolculuğunu da seviyorsanız Göbü durağını bir sahil keşfine dönüştürmek ayrı bir keyif.",
+      "style": "tilt",
+      "map_query": "Göbü Sahili, Zonguldak",
+      "surface": "Kum / çakıl",
+      "admission": "Doğal kıyı",
+      "shower": "—",
+      "wc": "—",
+      "parking": "road",
+      "blue": "—",
+      "public_transport": "Zonguldak–Filyos bölgesel treninin Göbü durağı; sahile son bölüm yerel erişim.",
+      "transport_links": [
+        {
+          "label": "Tren saatleri / biletler",
+          "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+          "type": "train"
+        }
+      ],
+      "photo_verified": true,
+      "image_file": "gobu-sahili-zonguldak.jpg"
+    },
+    {
+      "title": "Alaplı Sahili",
+      "district": "Alaplı",
+      "motif": "shell",
+      "image_id": 9567,
+      "image_context": "Zonguldak ili deniz manzaralı sahil yürüyüşü",
+      "kicker": "SAHİL BOYUNCA FERAH BİR MOLA",
+      "description": "Ereğli’den batıya devam ederken Alaplı’da kıyının temposu değişiyor. Açık deniz manzarası, yürüyüş için ferah bir hat ve çay molasına yakışan bir durak var. Deniz gününü yalnız kumsalla sınırlamayanlar için bu sahil, yol üzerindeki güzel bir tamamlayıcı.",
+      "style": "fan",
+      "map_query": "Alaplı Sahili, Zonguldak",
+      "surface": "Sahil bandı / kum",
+      "admission": "Belediye sahili",
+      "shower": "—",
+      "wc": "—",
+      "parking": "coast",
+      "blue": "—",
+      "public_transport": "Ereğli–Alaplı ilçe minibüsleri.",
+      "transport_links": [
+        {
+          "label": "Alaplı otobüs saatleri",
+          "url": "https://alapli.bel.tr/otobus-hareket-saatleri",
+          "type": "bus"
+        }
+      ],
+      "photo_verified": false,
+      "image_credit": "Bu görselin Alaplı Sahili konumunda çekildiği doğrulanamadı."
+    }
+  ],
+  "stories": [
+    {
+      "motif": "shell",
+      "kicker": "AİLECE SAHİL GÜNÜ",
+      "title": "Çocuklarla Denize Giderken Küçük Ayrıntılar",
+      "lead": "Çocuklarla sahile geldiğimde ilk iş gölgeli bir köşe seçerim. Sonrası daha kolay: biraz kum oyunu, biraz dinlenme, bolca deniz havası.",
+      "body": "Sosyal tesisli Kapuz, Ilıksu ve Ereğli sahilleri ailece uzun vakit geçirmek için uygun seçenekler sunar. Şemsiye, yedek kıyafet ve suyu yanınıza alın; kıyının sakin bir köşesinde bile keyifli bir gün çıkar.",
+      "image_id": 9582,
+      "image_context": "Ailece deniz kenarında yürüyen aile ve çocuklar",
+      "image_file": "ailece-sahil-gunu.jpg"
+    },
+    {
+      "motif": "compass",
+      "kicker": "DENİZE GİRMEDEN DE GÜZEL",
+      "title": "Sahil Yürüyüşleri ve Manzara Molaları",
+      "lead": "Karadeniz bana göre yalnız yüzmek demek değil. Bazen yürürken durup dalgaların sesini dinlemek, bütün günün en güzel anı olur.",
+      "body": "Ereğli’nin sahil yolu ve Kozlu’nun kıyı bandı uzun yürüyüşlere yakışır; Filyos’ta ise antik kentin izleriyle denizi aynı güne sığdırabilirsiniz.",
+      "image_id": 9580,
+      "image_context": "Sahil manzarasında liman, küçük tekneler ve kıyı",
+      "image_file": "denize-girmeden-de-guzel.png"
+    },
+    {
+      "motif": "sun",
+      "kicker": "GÜNÜN SON IŞIKLARI",
+      "title": "Gün Batımına Yakışan Kıyılar",
+      "lead": "Gün alçalmaya başladığında denizin rengi ağır ağır değişiyor. O saatte bir yerde oturup acele etmeden ufka bakmak, gezinin kalıcı anlarından biri.",
+      "body": "Ereğli sahilinde çay, Filyos’ta ufka dönük bir yürüyüş ya da merkezde kısa bir manzara molası… Günü en güzel bitiren plan, bazen plansızca biraz daha kalmak.",
+      "image_id": 9581,
+      "image_context": "Karadeniz Ereğli kıyısının geniş panoraması"
+    }
+  ],
+  "route": {
+    "kicker": "KÜÇÜK ROTALAR · BÜYÜK MANZARALAR",
+    "title": "Bir Gününüz Varsa Nereden Başlamalı?",
+    "plans": [
+      {
+        "title": "Şehirde Sahil Molası",
+        "description": "Zonguldak merkezde kısa bir şehir yürüyüşüyle başlayın, sonra Kapuz kıyısına uğrayın. Günün kalanını sahil havasına ayırın.",
+        "badge": "1 GÜN"
+      },
+      {
+        "title": "Denizle Tarihi Aynı Gün Görün",
+        "description": "Çaycuma üzerinden Filyos’a uzanın. Sabahı sahil çevresine, öğleden sonrayı Tieion Antik Kenti ve belde içindeki küçük sokaklara ayırın.",
+        "badge": "1 GÜN"
+      },
+      {
+        "title": "Ereğli Sahiline Zaman Bırakın",
+        "description": "Ereğli’de kıyı yürüyüşünü, çarşıyı ve akşam manzarasını aynı plana sığdırın. Barış Plajı’nı ayrı bir deniz molası olarak rotanıza ekleyin.",
+        "badge": "1–2 GÜN"
+      }
+    ]
+  },
+  "safety": {
+    "kicker": "YOLA ÇIKMADAN ÖNCE",
+    "title": "Karadeniz’e Saygı, Güzel Bir Günün Parçası",
+    "lead": "Karadeniz’de güzel bir manzara her zaman yüzmeye uygun koşullar anlamına gelmez. Dalgalar, akıntı, rüzgâr ve yüzme yasakları aynı gün içinde bile değişebilir.",
+    "tips": [
+      "Cankurtaran bulunan ve yüzmeye izin verilen alanları tercih edin.",
+      "Kırmızı bayrak, yasak levhası veya yetkili uyarısı varsa denize girmeyin.",
+      "Su kalitesi ve güncel duyurular için resmî kurumların açıklamalarına bakın.",
+      "Rüzgârlı havalarda kıyıdan fotoğraf çekmekle yetinmek de güzel bir seçenektir."
+    ],
+    "url": "https://yuzme.saglik.gov.tr",
+    "cta": "Resmî yüzme suyu bilgilerine bak"
+  },
+  "faq": [
+    {
+      "q": "Zonguldak merkezde hangi plaj öne çıkıyor?",
+      "a": "Kapuz Plajı, merkezde geziyle denizi birleştirmek için en pratik seçeneklerden. Tesisli kumsalı ve canlı yaz atmosferiyle biliniyor."
+    },
+    {
+      "q": "Zonguldak’ta Mavi Bayraklı plaj var mı?",
+      "a": "2026 sezonunda Ereğli Belediyesi Barış ve Sevgi plajları Mavi Bayrak ödülüyle hizmet verdi. Mavi Bayrak ile yüzme suyu analiz sınıfı aynı değerlendirme değildir."
+    },
+    {
+      "q": "Filyos’a trenle gidilebilir mi?",
+      "a": "Evet. Zonguldak–Filyos yönündeki bölgesel tren, Göbü ve Türkali gibi kıyı duraklarından da geçiyor. Güncel seferler için TCDD Taşımacılık bağlantısını kullanabilirsiniz."
+    },
+    {
+      "q": "Kızılcapınar’da denize girilir mi?",
+      "a": "Kızılcapınar deniz plajı değil, Ereğli’deki baraj gölüdür. Sayfada fotoğraf ve doğa rotası olarak yer alıyor."
+    }
+  ],
+  "sources": [
+    "https://www.visitzonguldak.com/tr/places/degirmenagzi-plaji",
+    "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/iliksu-plaji",
+    "https://www.mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1971",
+    "https://www.kdzeregli.bel.tr/yayin/3478-yaz-sezonunun-ardindan-plajlar-kapaniyor",
+    "https://ebilet.tcddtasimacilik.gov.tr/",
+    "https://www.zonguldak.bel.tr/"
+  ],
+  "additional": {
+    "eyebrow": "KOY KOY, KIYI KIYI",
+    "title": "Kozlu ve Ereğli’de Kaçırılmayacak Plajlar",
+    "lead": "Kozlu tarafında yeşil koylara inen kısa yollar, Ereğli’de daha uzun bir deniz günü… Bu durakları tek bir satırda geçmek haksızlık olur. Her biri kendi başına bir günün yıldızı olabilir.",
+    "cards": [
+      {
+        "title": "Ilıksu Plajı",
+        "district": "Kozlu",
+        "kicker": "ŞEHRİN BATI YÜZÜ",
+        "motif": "shell",
+        "style": "spread",
+        "image_id": 9584,
+        "image_context": "Zonguldak’ta yeşillikler arasındaki kıyı ve koy manzarası",
+        "description": "Ilıksu’nun en güzel yanı, yolu kısaldıkça manzaranın büyümesi. Aşağıçayır tarafındaki koyda kumun önünde Karadeniz, geride yeşil bir vadi uzanıyor. Günübirlik gelecekler için çay bahçesi ve yeme içme alanları, deniz molasını daha rahat bir güne çeviriyor. Piknik havasıyla sahili aynı planda yaşamak isteyenler burayı sevecek.",
+        "surface": "Kum",
+        "admission": "Tesisli plaj",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Zonguldak–Kozlu araçlarıyla Kozlu, ardından Aşağıçayır/Ilıksu yönünde yerel araç veya taksi.",
+        "map_query": "Ilıksu Plajı, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ seferleri",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": false,
+        "image_credit": "Bu görselin Ilıksu Plajı konumunda çekildiği doğrulanamadı."
+      },
+      {
+        "title": "Değirmenağzı Plajı",
+        "district": "Kozlu",
+        "kicker": "TÜNELLER ARASINDA GİZLENEN KOY",
+        "motif": "wave",
+        "style": "fan",
+        "image_id": 9577,
+        "image_context": "Değirmenağzı Plajı",
+        "description": "Değirmenağzı, yolu geçerken görünmeyen güzellikleriyle şaşırtıyor. İki tünelin arasında yeşilliklerin açıldığı yerde küçük bir koy beliriyor; denizle piknik yapacak gölgeli alanlar birbirine yakın. Kum ve ince çakılın bir arada olduğu kıyıda ayakkabınızı çıkarıp dalga sesini dinlemek, bütün bir öğleden sonranın havasını değiştiriyor.",
+        "surface": "Kum ve ince çakıl",
+        "admission": "Mesire / işletme alanları",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Kozlu yönüne çalışan toplu taşımayla ana güzergâha, kıyıya son bölüm için yerel araç veya taksi.",
+        "map_query": "Değirmenağzı Plajı, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ seferleri",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "degirmenagzi-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Kozlu Sahili",
+        "district": "Kozlu",
+        "kicker": "YÜRÜYÜŞE VE MANZARAYA",
+        "motif": "compass",
+        "style": "tilt",
+        "image_id": 9585,
+        "image_context": "Kozlu Sahili",
+        "description": "Kozlu kıyısı benim için uzun uzun yürünecek bir sahil hattı. Denizi bir tarafta tutup yürümek, parklar ve dinlenme noktaları arasında durmak, akşamüstü rüzgârında çay içmek… Her kıyının yüzme plajı olması gerekmiyor; Kozlu sahili deniz kenarında vakit geçirmeyi sevenlere de sesleniyor.",
+        "surface": "Sahil yürüyüş bandı",
+        "admission": "Kamusal alan",
+        "shower": "—",
+        "wc": "—",
+        "parking": "coast",
+        "blue": "—",
+        "public_transport": "Zonguldak merkezi ile Kozlu arasındaki belediye otobüsleri ve minibüsler.",
+        "map_query": "Kozlu Sahili, Kozlu, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Kozlu KOZTAŞ seferleri",
+            "url": "https://www.kozlu.bel.tr/koztas-otobus-sefer-saatleri",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "kozlu-sahili-zonguldak.jpg"
+      },
+      {
+        "title": "Barış Plajı",
+        "district": "Karadeniz Ereğli",
+        "kicker": "MAVİ BAYRAKLI SAHİL",
+        "motif": "sun",
+        "style": "fan",
+        "image_id": 9586,
+        "image_context": "Barış Plajı",
+        "description": "Ereğli’de düzenli bir plaj günü arıyorsanız Barış Plajı’nın tesisli yapısı öne çıkıyor. Kumsalda yerinizi seçip denizle güneşi aynı güne sığdırmak, cankurtaranlı alanda dinlenmek ve çarşıya dönmeden önce sahile biraz daha zaman ayırmak için güzel bir seçenek. 2026 sezonunda Mavi Bayrak ödülüyle hizmet veren belediye plajlarından.",
+        "surface": "Kum",
+        "admission": "Belediye · giriş/şezlong ücretli hizmet",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "coast",
+        "blue": "yes",
+        "public_transport": "Karadeniz Ereğli merkezden belediye plajları yönüne giden yerel ulaşım.",
+        "map_query": "Barış Plajı, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Belediyesi ulaşım",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "baris-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Erdemir Plajı",
+        "district": "Karadeniz Ereğli",
+        "kicker": "EREĞLİ’DE AİLECE DENİZ GÜNÜ",
+        "motif": "shell",
+        "style": "spread",
+        "image_id": 9582,
+        "image_context": "Erdemir Plajı",
+        "description": "Ereğli’nin Göktepe tarafında konumlanan Erdemir Plajı, günü sahilde geçirmeyi seven ailelerin bildiği duraklardan. Deniz, dinlenme alanları ve sosyal tesisler bir araya geliyor. Erken gidip kumsalda yerinizi ayırmak, ardından öğle vaktini gölgede geçirmek günün akışını güzelleştiriyor.",
+        "surface": "Kum",
+        "admission": "Sosyal tesis plajı",
+        "shower": "—",
+        "wc": "—",
+        "parking": "coast",
+        "blue": "—",
+        "public_transport": "Ereğli merkezden Göktepe yönüne yerel minibüs veya taksi.",
+        "map_query": "Erdemir Plajı, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Belediyesi ulaşım",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "erdemir-plaji-zonguldak.jpg"
+      },
+      {
+        "title": "Köseağzı Plajı",
+        "district": "Karadeniz Ereğli",
+        "kicker": "SAKİN KOY ARAYANLARA",
+        "motif": "wave",
+        "style": "tilt",
+        "image_id": 9565,
+        "image_context": "Köseağzı Plajı",
+        "description": "Köseağzı’nda denizle ağaçların birbirine bu kadar yaklaşması hemen dikkat çekiyor. Koyun kıvrımını takip ederken bir tarafta yeşil yamaçlar, diğer tarafta dalgalar var. Kum ve çakılın karıştığı kıyı ile piknik havasını birleştirmek isteyenler burada telaşı bırakabiliyor. Etrafı keşfetmek için kısa bir yürüyüşe de zaman ayırın.",
+        "surface": "Kum ve çakıl",
+        "admission": "Doğal kıyı / işletmeler",
+        "shower": "—",
+        "wc": "—",
+        "parking": "yes",
+        "blue": "—",
+        "public_transport": "Ereğli merkezden Köseağzı yönüne yerel bağlantı veya taksi.",
+        "map_query": "Köseağzı Plajı, Karadeniz Ereğli, Zonguldak",
+        "transport_links": [
+          {
+            "label": "Ereğli Belediyesi ulaşım",
+            "url": "https://www.kdzeregli.bel.tr/ulasim-hizmetleri-mudurlugu",
+            "type": "bus"
+          }
+        ],
+        "photo_verified": true,
+        "image_file": "koseagzi-plaji-zonguldak.jpg"
+      }
+    ]
+  },
+  "lake": {
+    "title": "Kızılcapınar Baraj Gölü",
+    "kicker": "DENİZ DEĞİL, MANZARA MOLASI",
+    "description": "Ereğli iç kesimlerinde Kızılcapınar’a uzanan yol, kıyıdaki dalga sesini geride bırakıp ormanın içindeki su manzarasına açılıyor. Burası bir plaj değil, baraj gölü; kıyı yolculuğuna eklenebilecek sakin bir doğa ve fotoğraf durağı.",
+    "image_id": 9588,
+    "district": "Karadeniz Ereğli",
+    "image_context": "Kızılcapınar Baraj Gölü",
+    "credit_line": "",
+    "credit_url": "",
+    "image_file": "kizilcapinar-baraj-golu-zonguldak.jpg",
+    "image_note": ""
+  },
+  "comparison": {
+    "title": "Plajları Hızlıca Karşılaştırın",
+    "kicker": "KUMSAL MI, KOY MU, TESİS Mİ?",
+    "intro": "Plajların kendine özgü yanlarını bir bakışta görün. “—” işareti kesinleşmiş bilgi bulunmayan özelliği gösterir; olumsuz anlamına gelmez."
+  },
+  "food": {
+    "title": "Sahil Dönüşü Lezzet Molaları",
+    "kicker": "DENİZ HAVASI ACIKTIRIR",
+    "lead": "Uzun bir sahil gününün ardından insanın aklına ilk güzel bir sofra geliyor. Zonguldak’ta denizden sofraya geçiş de gezinin en keyifli parçalarından.",
+    "items": [
+      {
+        "title": "Filyos’ta Balık Molası",
+        "description": "Sahil yürüyüşünün ardından liman çevresinde mevsim balığı ve deniz ürünleriyle günü uzatın. Denizin sesi sofrada da sizinle kalsın."
+      },
+      {
+        "title": "Ereğli’de Pide Zamanı",
+        "description": "Sahil turundan sonra fırından yeni çıkmış Ereğli pidesi, uzun bir gezinin en güzel devamı. İnce hamurun ve sıcak sofranın tadı bir başka."
+      },
+      {
+        "title": "Merkez ve Kozlu’da Çay Molası",
+        "description": "Kapuz veya Kozlu dönüşünde manzaralı bir çay masası bulun. Günün son ışıkları Karadeniz’in üzerinde değişirken acele etmeden oturun."
+      }
+    ]
+  },
+  "transport": {
+    "title": "Plajlara Ulaşım ve Park Bilgisi",
+    "kicker": "YOLA ÇIKMA REHBERİ",
+    "lead": "Zonguldak’ta kıyılar birbirine yakın görünse de yolları her zaman aynı değil. Şehir merkezindeki sahiller için toplu taşıma, Filyos için tren, uzak koylarda ise özel araç veya taksi daha kullanışlı olabilir.",
+    "items": [
+      {
+        "title": "Belediye Otobüsü ve Dolmuş",
+        "description": "Kapuz ve Kozlu için merkezden hareket eden şehir içi toplu taşımayı; Ilıksu ve Değirmenağzı gibi koylarda son kilometre bağlantısını düşünün."
+      },
+      {
+        "title": "Trenle Filyos ve Türkali",
+        "description": "Zonguldak–Filyos hattı, Türkali ve Göbü gibi durakları da içeren manzaralı bir seçenek. İstasyondan sahile yürüyüşü de rota hesabına katın."
+      },
+      {
+        "title": "Özel Araç ve Otopark",
+        "description": "Ilıksu ve Değirmenağzı çevresinde park alanları bulunuyor. Yaz hafta sonlarında erken saatlerde gitmek, dar sahil yollarında daha rahat bir gün sağlar."
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "php_files": 98,
+  "lint_ok": 98,
+  "lint_fail": 0,
+  "engine": "php-wasm PHP 8.3.11 token_get_all(TOKEN_PARSE)",
+  "target": "PHP 8.3.37 staging; real `php -l` not performed offline"
+}

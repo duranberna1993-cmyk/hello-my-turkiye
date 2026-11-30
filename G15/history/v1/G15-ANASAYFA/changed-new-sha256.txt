@@ -1,0 +1,2 @@
+4cfdb47cae431e223b82ce9509395c814d13788828540d970e5de6ca0019fc15  hmt-g15-home-parity/hmt-g15-home-parity.php
+9393df39d1a83927804eb9c7d3b35f97d1ba43524eca1a45d97a6dee8f8920f1  hmt-g15-parity/hmt-g15-parity.php

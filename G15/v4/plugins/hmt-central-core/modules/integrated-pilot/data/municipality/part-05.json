@@ -1,0 +1,103 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "municipality",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Belediye ve e-Devlet Hizmetleri",
+        "summary": "Zonguldak Belediyesi'nin bazı hizmetlerine e-Devlet üzerinden erişilebilir.",
+        "content": "e-Devlet Kapısı'nda Zonguldak Belediyesi için imar, evrak işlemleri, ödeme ve su aboneliği gibi hizmet kategorileri listelenir. Hangi işlemlerin çevrim içi yapılabildiği ve başvuru şartları zamanla değişebilir; işlem öncesinde belediyenin resmî sayfası veya e-Devlet'teki güncel hizmet ekranı kullanılmalıdır. İlçe belediyelerinin hizmetleri ayrı kurum sayfalarından kontrol edilmelidir.",
+        "sources": [
+          "https://www.turkiye.gov.tr/zonguldak-belediyesi"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Hangi kurumdan bilgi alınır?",
+            "paragraphs": [
+              "Yaşadığınız veya ziyaret ettiğiniz ilçe için ilgili belediyenin duyuru kanallarını izleyin. Su kesintisi, yol çalışması ve yerel etkinlik gibi konularda adres veya mahalle bilgisine göre duyuru arayın. Bildirim gönderirken sorunun yerini ve zamanını açık yazın."
+            ]
+          },
+          {
+            "heading": "Projeleri takip etmek",
+            "paragraphs": [
+              "Bir proje haberinde duyuru tarihi, uygulama alanı ve çalışmanın hangi aşamada olduğu önemlidir. Yol veya durak değişikliği seyahatinizi etkiliyorsa güzergâhı hareket günü tekrar teyit edin. Başvuru veya ödeme işlemlerinde belediyenin resmî hizmet bağlantısını kullanın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Municipal and e-Government Services in Zonguldak",
+        "summary": "Some Zonguldak Municipality services can be accessed through Türkiye's official e-Government portal.",
+        "content": "The official e-Government portal lists Zonguldak Municipality service categories including zoning, document handling, payments and water subscriptions. Availability and application requirements may change; users should consult the municipality or the current e-Government service page before applying. District municipalities have their own service listings.",
+        "sources": [
+          "https://www.turkiye.gov.tr/zonguldak-belediyesi"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Find the responsible authority",
+            "paragraphs": [
+              "Follow the municipal announcements for the district where you live or plan to visit. Look up water interruptions, road works or local events by street or neighbourhood where possible. When making a report, specify the location and time."
+            ]
+          },
+          {
+            "heading": "Following local projects",
+            "paragraphs": [
+              "Check the announcement date, the area affected and the stage of the project. If a road or stop change affects your plans, verify the route on the day of travel. Use official municipal service links for applications or payments."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+/* HMT Sports: only Zonguldak sports topic. Health-family design system; no global rules. */
+body.hmts-live .hmtip--topic{--hmts-red:#a3263a;--hmts-cream:#fff8f4;--hmts-ink:#542c3f;--hmts-muted:#63505b;--hmts-shadow:0 9px 23px rgba(84,25,45,.10);color:var(--hmts-ink)}
+body.hmts-live .hmtip--topic :is(.hmts-hero,.hmts-section){box-sizing:border-box;width:calc(100% - 28px);max-width:1260px;margin-left:auto;margin-right:auto;min-width:0}
+body.hmts-live .hmtip--topic :is(.hmts-hero,.hmts-section) *{box-sizing:border-box}
+body.hmts-live .hmtip--topic :is(.hmts-section h2,.hmts-section h3,.hmts-hero h2){font-family:'Tienne',Georgia,serif!important;letter-spacing:-.02em;line-height:1.26!important}
+body.hmts-live .hmtip--topic :is(.hmtfood__directory-intro,.hmtfood__intro,.hmtfood__supplement){display:none!important}
+/* Hero mirrors the existing premium topic covers, with one responsive image and readable overlay. */
+body.hmts-live .hmtip--topic .hmts-hero{position:relative;display:flex;align-items:center;min-height:550px;overflow:hidden;isolation:isolate;border:0!important;border-radius:0 0 27px 27px!important;background:#a3263a;margin-top:0;margin-bottom:14px;box-shadow:0 16px 31px rgba(86,27,45,.16)}
+body.hmts-live .hmtip--topic .hmts-hero-img{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 47%;z-index:-2;filter:contrast(1.05) saturate(1.04)}
+body.hmts-live .hmtip--topic .hmts-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(111,25,47,.97) 0%,rgba(132,28,48,.90) 42%,rgba(100,22,42,.56) 66%,rgba(45,23,34,.10) 100%)}
+body.hmts-live .hmtip--topic .hmts-hero-text{position:relative;z-index:2;max-width:880px;padding:clamp(26px,5.3vw,70px);color:#fff!important}
+body.hmts-live .hmtip--topic .hmts-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:rgba(163,38,58,.9);font:900 11px/1.4 system-ui,Arial,sans-serif;letter-spacing:.11em;color:#fff!important}
+body.hmts-live .hmtip--topic .hmts-eyebrow:before{content:"";display:block;width:20px;height:20px;background:url('motifs/medal.svg') center/contain no-repeat;filter:brightness(0) invert(1)}
+body.hmts-live .hmtip--topic .hmts-hero h2{font-size:clamp(30px,4vw,58px)!important;color:#fff!important;margin:18px 0 15px!important;text-shadow:0 3px 14px rgba(27,5,15,.19)}
+body.hmts-live .hmtip--topic .hmts-hero-text>p{font:450 clamp(14px,1.3vw,17px)/1.8 system-ui,Arial,sans-serif!important;max-width:740px;color:#fff9f8!important;margin:0!important}
+body.hmts-live .hmtip--topic .hmts-hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+body.hmts-live .hmtip--topic :is(.hmts-btn,.hmts-link){display:inline-flex!important;align-items:center;justify-content:center;gap:6px;max-width:100%;padding:10px 13px;text-decoration:none!important;border-radius:9px;border:1px solid #a3263a;background:#a3263a!important;color:#fff!important;font:800 12px/1.38 system-ui,Arial,sans-serif!important;box-shadow:0 4px 12px rgba(72,20,37,.11);position:relative;z-index:2;transition:transform .26s ease,box-shadow .26s ease,background .26s ease}
+body.hmts-live .hmtip--topic .hmts-btn{min-height:44px;border-color:rgba(255,255,255,.65);padding:11px 15px;font-size:13px!important}
+body.hmts-live .hmtip--topic .hmts-btn--light{background:#fffaf5!important;color:#77243e!important;border-color:#fffaf5}
+body.hmts-live .hmtip--topic :is(.hmts-btn,.hmts-link):hover{transform:translateY(-3px);background:#812037!important;color:#fff!important;box-shadow:0 9px 20px rgba(55,12,32,.19)}
+body.hmts-live .hmtip--topic :is(.hmts-btn,.hmts-link):focus-visible{outline:3px solid #f5b5c6;outline-offset:3px}
+/* A closely spaced grid, matching the health and municipal cards. */
+body.hmts-live .hmtip--topic .hmts-section{position:relative;isolation:isolate;margin-top:17px;margin-bottom:17px;padding:clamp(19px,2.1vw,27px);border:1px solid #e6c5ce;background:linear-gradient(148deg,#fffbf7,#f8ebee);border-radius:20px;box-shadow:var(--hmts-shadow);overflow:hidden}
+body.hmts-live .hmtip--topic .hmts-section:before{content:"";position:absolute;right:-30px;top:-34px;width:181px;height:181px;background:url('motifs/trophy.svg') center/contain no-repeat;opacity:.052;pointer-events:none}
+body.hmts-live .hmtip--topic .hmts-section:nth-of-type(even){background:linear-gradient(148deg,#fffdf9,#f7e9ed)}
+body.hmts-live .hmtip--topic .hmts-heading{position:relative;z-index:1;max-width:990px;margin:0 0 16px}
+body.hmts-live .hmtip--topic .hmts-kicker{display:inline-flex;padding:7px 10px;border:1px solid #e7b9c5;border-radius:7px;background:#f7e0e7;color:#a3263a!important;font:900 11px/1.3 system-ui,Arial,sans-serif;letter-spacing:.095em;margin-bottom:10px}
+body.hmts-live .hmtip--topic .hmts-heading h2{font-size:clamp(23px,2.45vw,34px)!important;margin:0 0 10px!important;color:#65283f!important}
+body.hmts-live .hmtip--topic .hmts-heading p{font:450 14px/1.73 system-ui,Arial,sans-serif!important;color:#61505a!important;margin:0!important;max-width:870px}
+body.hmts-live .hmtip--topic .hmts-grid{position:relative;z-index:1;display:grid!important;gap:11px!important;min-width:0}
+body.hmts-live .hmtip--topic .hmts-grid--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.hmts-live .hmtip--topic .hmts-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.hmts-live .hmtip--topic .hmts-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer,.hmts-facility){position:relative;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(145deg,#fffdfa,#f7e9ec);border:1px solid #e7c4ce;border-radius:17px;box-shadow:0 5px 15px rgba(73,25,42,.08);transition:transform .28s ease,box-shadow .28s ease}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer):hover,body.hmts-live .hmtip--topic .hmts-facility:hover{transform:translateY(-5px) rotate(-.13deg);box-shadow:0 15px 25px rgba(77,25,46,.15)}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer){padding:19px}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer):after{content:"";position:absolute;right:-18px;bottom:-28px;width:100px;height:100px;background:url('motifs/ball.svg') center/contain no-repeat;opacity:.058;pointer-events:none}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer) h3{color:#592b3d!important;font:800 19px/1.32 'Tienne',Georgia,serif!important;margin:12px 0 8px!important}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer)>p{font:450 13px/1.68 system-ui,Arial,sans-serif!important;color:#65505b!important;margin:0 0 15px!important;flex:1}
+body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer) .hmts-link{align-self:flex-start;margin-top:auto;font-size:11px!important}
+body.hmts-live .hmtip--topic .hmts-icon{display:block;width:52px;height:52px;flex:none;background-color:#f4dfe5;background-position:center;background-size:32px;background-repeat:no-repeat;border-radius:14px;border:1px solid #e7c4cd;position:relative;z-index:1}
+body.hmts-live .hmtip--topic .hmts-icon--ball{background-image:url('motifs/ball.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--swim{background-image:url('motifs/swim.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--run{background-image:url('motifs/run.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--medal{background-image:url('motifs/medal.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--racket{background-image:url('motifs/racket.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--dumbbell{background-image:url('motifs/dumbbell.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--heart{background-image:url('motifs/heart.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--stadium{background-image:url('motifs/stadium.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--trophy{background-image:url('motifs/trophy.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--whistle{background-image:url('motifs/whistle.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--canoe{background-image:url('motifs/canoe.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--compass{background-image:url('motifs/compass.svg')}
+body.hmts-live .hmtip--topic .hmts-icon--file{background-image:url('motifs/file.svg')}
+body.hmts-live .hmtip--topic .hmts-hint{margin:13px 0 0;padding:11px 14px;border:1px solid #e4bbc6;background:#fff7f3;border-radius:11px;color:#614351;font:450 12px/1.65 system-ui,Arial,sans-serif}
+body.hmts-live .hmtip--topic .hmts-hint strong{color:#8e2943}
+body.hmts-live .hmtip--topic .hmts-facility-photo{position:relative;height:183px;overflow:hidden;background:#eee2e7}
+body.hmts-live .hmtip--topic .hmts-facility-photo img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block;transition:transform .4s ease}
+body.hmts-live .hmtip--topic .hmts-facility:hover .hmts-facility-photo img{transform:scale(1.04)}
+body.hmts-live .hmtip--topic .hmts-facility-photo>span{position:absolute;left:8px;bottom:8px;background:rgba(55,21,34,.75);border-radius:6px;padding:4px 7px;color:#fff;font:600 10px system-ui,Arial,sans-serif}
+body.hmts-live .hmtip--topic .hmts-facility-band{min-height:120px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(125deg,#f0dbe2,#fff9f4)}
+body.hmts-live .hmtip--topic .hmts-facility-band span:last-child{color:#862d49;font:900 11px system-ui,Arial,sans-serif;letter-spacing:.06em}
+body.hmts-live .hmtip--topic .hmts-facility-body{padding:18px;display:flex;flex-direction:column;flex:1}
+body.hmts-live .hmtip--topic .hmts-location{font:800 11px/1.5 system-ui,Arial,sans-serif;color:#a3263a}
+body.hmts-live .hmtip--topic .hmts-facility-body h3{font:800 21px/1.3 'Tienne',Georgia,serif!important;color:#582b40!important;margin:7px 0 8px!important}
+body.hmts-live .hmtip--topic .hmts-facility-body p{font:450 13px/1.69 system-ui,Arial,sans-serif!important;color:#61505b!important;flex:1;margin:0 0 16px!important}
+body.hmts-live .hmtip--topic .hmts-facility-body .hmts-link{align-self:flex-start;margin-top:auto}
+body.hmts-live .hmtip--topic .hmts-story{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:15px;align-items:center;padding:18px;margin-top:12px;border:1px solid #e6b4c2;background:linear-gradient(125deg,#fffaf6,#f3e0e6);border-radius:17px}
+body.hmts-live .hmtip--topic .hmts-story .hmts-kicker{margin-bottom:5px}
+body.hmts-live .hmtip--topic .hmts-story h3{font:800 21px/1.3 'Tienne',Georgia,serif!important;color:#642b42!important;margin:0 0 5px!important}
+body.hmts-live .hmtip--topic .hmts-story p{font:450 12px/1.67 system-ui,Arial,sans-serif!important;color:#64515a!important;margin:0!important}
+body.hmts-live .hmtip--topic .hmts-nature-photo{position:relative;overflow:hidden;min-width:0;margin:0 0 11px!important;border-radius:16px;background:#7d334f;height:235px}
+body.hmts-live .hmtip--topic .hmts-nature-photo>img{height:100%;width:100%;display:block;object-fit:cover;object-position:center 50%;transition:transform .5s ease}
+body.hmts-live .hmtip--topic .hmts-nature-photo:hover>img{transform:scale(1.04)}
+body.hmts-live .hmtip--topic .hmts-nature-photo figcaption{position:absolute;left:0;bottom:0;right:0;padding:21px 19px 14px;color:#fff;background:linear-gradient(0deg,rgba(41,13,28,.87),transparent);display:flex;gap:6px;flex-direction:column}
+body.hmts-live .hmtip--topic .hmts-nature-photo figcaption strong{font:800 20px/1.3 'Tienne',Georgia,serif}
+body.hmts-live .hmtip--topic .hmts-nature-photo figcaption span{font:550 11px system-ui,Arial,sans-serif}
+body.hmts-live .hmtip--topic .hmts-answer{min-height:186px}
+body.hmts-live .hmtip--topic .hmts-answer-index{position:absolute;right:18px;top:17px;color:#a3263a;font:900 11px system-ui,Arial,sans-serif}
+body.hmts-live .hmtip--topic .hmts-answer h3{max-width:calc(100% - 30px);margin-top:2px!important}
+body.hmts-live .hmtip--topic .hmts-district-no{position:absolute;right:15px;top:15px;font:900 11px system-ui,Arial,sans-serif;color:#a3263a}
+/* Real native advertisements: only theme, never rewrite listing data. */
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"]{box-sizing:border-box!important;position:relative;width:calc(100% - 18px);max-width:1290px;margin:19px auto!important;padding:16px!important;border:1px solid #b25a6c!important;border-radius:22px!important;background:#a3263a!important;background-image:repeating-linear-gradient(138deg,rgba(255,255,255,.048) 0 1px,transparent 1px 21px)!important;box-shadow:0 15px 30px rgba(78,25,42,.16)!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone{background-color:#a3263a!important;background-image:repeating-linear-gradient(132deg,rgba(255,255,255,.04) 0 1px,transparent 1px 25px)!important;border:0!important;border-radius:17px!important;position:relative;overflow:hidden}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone:after{content:"";position:absolute;right:-30px;top:-20px;width:166px;height:166px;pointer-events:none;background:url('motifs/trophy.svg') center/contain no-repeat;filter:brightness(0) invert(1);opacity:.07}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone-head{position:relative;z-index:1;background:transparent!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone-head>*{color:#fffaf6!important;opacity:1!important;visibility:visible!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone-head h2{font:800 clamp(23px,2.4vw,33px)/1.3 'Tienne',Georgia,serif!important;color:#fff!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-zone-head p{color:#fff9f4!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] :is(.hmtcb-card,.hmtcb-item){position:relative;background:#fffaf6!important;border:1px solid #e7bdc7!important;border-radius:17px!important;box-shadow:0 6px 17px rgba(71,27,43,.13)!important;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] :is(.hmtcb-card,.hmtcb-item):hover{transform:translateY(-5px);box-shadow:0 13px 24px rgba(70,27,43,.23)!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-card:after{content:"";position:absolute;right:10px;bottom:9px;width:52px;height:52px;background:url('motifs/trophy.svg') center/contain no-repeat;opacity:.09;pointer-events:none}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] :is(.hmtcb-card,.hmtcb-item) :is(h2,h3,p){color:#4b2b3a!important;opacity:1!important;visibility:visible!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-card :is(.hmtcb-link,.hmtcb-badge){background:#a3263a!important;border-color:#a3263a!important;color:#fff!important}
+body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"] .hmtcb-card .hmtcb-claim{color:#792f48!important;border-color:#ba6d83!important}
+/* Native Directorist cards stay intact, but inherit consistent color, spacing and typography. */
+body.hmts-live .hmtip--topic .hmtfood__grid{gap:11px!important}
+body.hmts-live .hmtip--topic .hmtfood__card{position:relative;overflow:hidden;border:1px solid #e4bfca!important;border-radius:17px!important;background:#fffaf6!important;box-shadow:0 5px 15px rgba(76,25,44,.10)!important}
+body.hmts-live .hmtip--topic .hmtfood__card h3{color:#592b3d!important;font:800 19px/1.3 'Tienne',Georgia,serif!important}
+body.hmts-live .hmtip--topic .hmtfood__card :is(.hmtfood__listing-label,.hmtfood__action--primary){background:#a3263a!important;color:#fff!important;border-color:#a3263a!important}
+body.hmts-live .hmtip--topic .hmtfood__card:after{content:"";position:absolute;right:8px;bottom:8px;width:55px;height:55px;background:url('motifs/ball.svg') center/contain no-repeat;opacity:.075;pointer-events:none}
+/* The user’s unchanged native 15-topic discovery/footer remain unscoped. */
+body.hmts-live .hmtip--topic [id^="hmts-"]{scroll-margin-top:105px}
+body.hmts-live .hmtip--topic :is(#kurslar,#tesisler,#fikstur,#basvurular){scroll-margin-top:105px}
+@media(max-width:1120px){body.hmts-live .hmtip--topic .hmts-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmts-live .hmtip--topic .hmts-grid--three{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmts-live .hmtip--topic .hmts-story{grid-template-columns:56px minmax(0,1fr)}body.hmts-live .hmtip--topic .hmts-story>.hmts-link{grid-column:2;justify-self:start}}
+@media(max-width:760px){body.hmts-live .hmtip--topic .hmts-hero{display:block;min-height:0!important;background:#a3263a}body.hmts-live .hmtip--topic .hmts-hero-img{height:270px!important;inset:0 0 auto;object-position:center 40%}body.hmts-live .hmtip--topic .hmts-hero-shade{background:linear-gradient(180deg,rgba(163,38,58,.07) 0,rgba(163,38,58,.24) 205px,#a3263a 278px,#a3263a 100%)}body.hmts-live .hmtip--topic .hmts-hero-text{padding:280px 24px 26px}body.hmts-live .hmtip--topic .hmts-hero h2{font-size:clamp(29px,5.7vw,38px)!important}body.hmts-live .hmtip--topic .hmts-section{padding:19px}body.hmts-live .hmtip--topic .hmts-grid--three{grid-template-columns:1fr}body.hmts-live .hmtip--topic .hmts-grid--two{grid-template-columns:1fr}body.hmts-live .hmtip--topic .hmts-nature-photo{height:210px}}
+@media(max-width:570px){body.hmts-live .hmtip--topic :is(.hmts-hero,.hmts-section){width:calc(100% - 22px)}body.hmts-live .hmtip--topic .hmts-hero-img{height:208px!important;object-position:center 35%}body.hmts-live .hmtip--topic .hmts-hero-shade{background:linear-gradient(180deg,rgba(163,38,58,.07) 0,rgba(163,38,58,.22) 145px,#a3263a 214px,#a3263a 100%)}body.hmts-live .hmtip--topic .hmts-hero-text{padding:216px 19px 23px}body.hmts-live .hmtip--topic .hmts-hero h2{font-size:28px!important}body.hmts-live .hmtip--topic .hmts-hero-text>p{font-size:13px!important;line-height:1.7!important}body.hmts-live .hmtip--topic .hmts-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}body.hmts-live .hmtip--topic .hmts-hero-actions .hmts-btn{padding:10px 8px;font-size:11px!important;min-width:0;white-space:normal;text-align:center}body.hmts-live .hmtip--topic .hmts-grid--four{grid-template-columns:1fr}body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer){padding:17px}body.hmts-live .hmtip--topic .hmts-heading h2{font-size:24px!important}body.hmts-live .hmtip--topic .hmts-heading p{font-size:13px!important}body.hmts-live .hmtip--topic .hmts-story{grid-template-columns:1fr}body.hmts-live .hmtip--topic .hmts-story>.hmts-link{grid-column:1}body.hmts-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="sports"]{padding:12px!important;width:calc(100% - 14px)}}
+@media(prefers-reduced-motion:no-preference){html:has(body.hmts-live){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){body.hmts-live .hmtip--topic :is(.hmts-tile,.hmts-district,.hmts-answer,.hmts-facility,.hmts-btn,.hmts-link,.hmtcb-card,.hmts-nature-photo img){transition:none!important;transform:none!important}}
+
+/* 1.0.2: existing HMT design tokens, legible SVG motifs & photo-led visual refinements. */
+body.hmts-live .hmtip--topic .hmts-icon{display:inline-flex!important;align-items:center;justify-content:center;background-image:none!important;overflow:hidden}
+body.hmts-live .hmtip--topic .hmts-icon svg{display:block!important;width:33px!important;height:33px!important;max-width:100%;flex:none;color:#a3263a}
+body.hmts-live .hmtip--topic .hmts-hero-img{object-position:center 58%;filter:contrast(1.02) saturate(.94)}
+body.hmts-live .hmtip--topic .hmts-hero-shade{background:linear-gradient(90deg,rgba(96,22,47,.94) 0%,rgba(120,29,56,.79) 41%,rgba(90,23,44,.27) 74%,rgba(50,16,32,.06) 100%)}
+body.hmts-live .hmtip--topic .hmts-hero-credit{position:absolute;right:18px;bottom:13px;color:#fff4ee;font:500 10px/1.35 system-ui,Arial,sans-serif;text-shadow:0 2px 5px #2d1221;z-index:3;background:#401a2866;padding:5px 7px;border-radius:6px}
+body.hmts-live .hmtip--topic .hmts-heading h2{font-weight:700!important;letter-spacing:-.025em!important}
+body.hmts-live .hmtip--topic .hmts-grid{gap:11px!important}
+body.hmts-live .hmtip--topic .hmts-facility-photo{height:225px}
+body.hmts-live .hmtip--topic .hmts-facility-photo img{object-position:center center}
+body.hmts-live .hmtip--topic .hmts-facility-band{min-height:154px}
+body.hmts-live .hmtip--topic .hmts-photo-license{font:500 10px/1.5 system-ui,Arial,sans-serif;color:#61414f;margin-top:10px}
+body.hmts-live .hmtip--topic .hmts-photo-license a{color:#802f49;text-decoration:underline;text-underline-offset:2px}
+body.hmts-live .hmtip--topic .hmts-nature-photo{max-width:860px;margin-left:auto!important;margin-right:auto!important;height:300px}
+body.hmts-live .hmtip--topic .hmts-nature-photo>img{object-position:center 55%}
+body.hmts-live .hmtip--topic .hmts-facility-body h3{font-size:20px!important}
+body.hmts-live .hmtip--topic .hmts-tile h3{font-size:18px!important;letter-spacing:-.015em!important}
+@media(max-width:760px){body.hmts-live .hmtip--topic .hmts-hero-shade{background:linear-gradient(180deg,rgba(100,24,51,.08) 0%,rgba(99,25,51,.17) 185px,#a3263a 274px,#a3263a 100%)}}
+@media(max-width:570px){body.hmts-live .hmtip--topic .hmts-hero-credit{top:174px;bottom:auto;right:11px;font-size:9px}body.hmts-live .hmtip--topic .hmts-hero-shade{background:linear-gradient(180deg,rgba(100,24,51,.04) 0%,rgba(100,24,51,.14) 145px,#a3263a 210px,#a3263a 100%)}body.hmts-live .hmtip--topic .hmts-facility-photo{height:185px}body.hmts-live .hmtip--topic .hmts-nature-photo{height:195px}}
+
+/* 1.0.2 typography parity with the already approved Zonguldak Health style. */
+body.hmts-live .hmtip--topic{--hmts-serif:'Tienne',Georgia,serif}
+body.hmts-live .hmtip--topic .hmts-hero-text>p{font-family:var(--hmts-serif)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.78!important}
+body.hmts-live .hmtip--topic :is(.hmts-btn,.hmts-link){font-family:var(--hmts-serif)!important;font-weight:800!important}
+body.hmts-live .hmtip--topic .hmts-heading h2{font-family:var(--hmts-serif)!important;font-weight:700!important;line-height:1.25!important}
+body.hmts-live .hmtip--topic :is(.hmts-heading p,.hmts-tile>p,.hmts-answer>p,.hmts-district>p,.hmts-facility-body>p){font-family:var(--hmts-serif)!important;line-height:1.72!important}
+body.hmts-live .hmtip--topic :is(.hmts-tile h3,.hmts-district h3,.hmts-answer h3,.hmts-facility-body h3){font-family:var(--hmts-serif)!important;font-weight:700!important}
+body.hmts-live .hmtip--topic .hmts-heading{border-left:5px solid #a3263a;padding-left:13px}
+body.hmts-live .hmtip--topic .hmts-section{margin-top:14px;margin-bottom:14px}
+@media(max-width:570px){body.hmts-live .hmtip--topic .hmts-hero-text>p{font-size:14px!important}}
+
+/* 1.0.3: no visible captions/credit labels on sports photos. Accessible license links stay in compact disclosure. */
+body.hmts-live .hmtip--topic .hmts-hero-credit,body.hmts-live .hmtip--topic .hmts-facility-photo>span,body.hmts-live .hmtip--topic .hmts-photo-license{display:none!important}
+body.hmts-live .hmtip--topic .hmts-photo-info{position:absolute;right:10px;bottom:10px;z-index:9;font-family:'Tienne',Georgia,serif}
+body.hmts-live .hmtip--topic .hmts-photo-info summary{display:grid!important;place-items:center;width:30px;height:30px;list-style:none;cursor:pointer;border-radius:50%;border:1px solid #fff9;background:#42192bbd;color:#fff;box-shadow:0 2px 7px #2c111b44;transition:background .2s ease}
+body.hmts-live .hmtip--topic .hmts-photo-info summary::-webkit-details-marker{display:none}
+body.hmts-live .hmtip--topic .hmts-photo-info summary::marker{content:''}
+body.hmts-live .hmtip--topic .hmts-photo-info summary:hover,body.hmts-live .hmtip--topic .hmts-photo-info summary:focus-visible{background:#a3263a;outline:2px solid #fff9;outline-offset:1px}
+body.hmts-live .hmtip--topic .hmts-photo-info-pop{position:absolute;right:0;bottom:37px;width:min(290px,80vw);padding:12px 13px;border-radius:10px;background:#fffaf5;color:#422c34;box-shadow:0 6px 22px #35172860;border:1px solid #dcb8c3;font-size:12px;line-height:1.65;text-align:left}
+body.hmts-live .hmtip--topic .hmts-photo-info-pop a{color:#862c47!important;text-decoration:underline!important}
+body.hmts-live .hmtip--topic .hmts-nature-photo figcaption{pointer-events:none;padding-right:46px}
+@media(max-width:570px){body.hmts-live .hmtip--topic .hmts-photo-info summary{width:29px;height:29px}}

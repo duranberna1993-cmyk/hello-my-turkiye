@@ -1,0 +1,29 @@
+(function(){
+'use strict';
+var root=document.getElementById('hmt-places-42');if(!root)return;
+var storageKey='hmt-zonguldak-gezi-secimleri-v1';
+var cards=Array.prototype.slice.call(root.querySelectorAll('.hmtplaces42__card'));
+var byId=Object.create(null);
+cards.forEach(function(c){byId[c.dataset.placeId]={id:c.dataset.placeId,name:c.dataset.placeName,district:c.dataset.placeDistrict,map:c.dataset.placeMap};});
+function get(){try{var a=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(a)?a.filter(function(id){return !!byId[id];}).slice(0,42):[];}catch(e){return [];}}
+function save(ids){try{localStorage.setItem(storageKey,JSON.stringify(ids));}catch(e){} }
+var selected=get();
+var panel=document.getElementById('hmtplaces42-selection'), title=document.getElementById('hmtplaces42-selection-title'), items=document.getElementById('hmtplaces42-selected-items');
+function rerender(){
+ panel.hidden=selected.length===0;
+ title.textContent='Seçtiğin '+selected.length+' yer · Gezi listesi';items.textContent='';
+ selected.forEach(function(id){var tag=document.createElement('span');tag.textContent=byId[id].name;items.appendChild(tag);});
+ cards.forEach(function(c){var active=selected.indexOf(c.dataset.placeId)!==-1;var btn=c.querySelector('.hmtplaces42__add');btn.setAttribute('aria-pressed',String(active));btn.innerHTML=active?'✓ Listeden Çıkar':'<span aria-hidden="true">+</span> Gezi Planına Ekle';btn.classList.toggle('is-selected',active);});
+}
+function selectionText(){return 'Zonguldak gezi listem:\n'+selected.map(function(id,i){var p=byId[id];return (i+1)+'. '+p.name+' ('+p.district+')\n'+p.map;}).join('\n\n');}
+async function copy(value){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true;}}catch(e){}
+ var t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.left='-2000px';document.body.appendChild(t);t.select();var result=false;try{result=document.execCommand('copy');}catch(e){}t.remove();return result;
+}
+root.addEventListener('click',function(ev){
+ var add=ev.target.closest('.hmtplaces42__add');if(add){var id=add.closest('.hmtplaces42__card').dataset.placeId;selected=selected.indexOf(id)===-1?selected.concat(id):selected.filter(function(n){return n!==id;});save(selected);rerender();add.blur();return;}
+ if(ev.target.closest('#hmtplaces42-clear')){selected=[];save(selected);rerender();return;}
+ if(ev.target.closest('#hmtplaces42-copy-route')){copy(selectionText()).then(function(ok){var btn=document.getElementById('hmtplaces42-copy-route');btn.textContent=ok?'Liste kopyalandı ✓':'Kopyalama başarısız';setTimeout(function(){btn.textContent='Seçimimi kopyala';},1800);});}
+});
+rerender();
+})();

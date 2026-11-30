@@ -1,0 +1,83 @@
+/* Zonguldak About 1.0.0 — scoped premium HMT design, matching Health's Tienne and burgundy/cream tokens. */
+body.hmta-live .hmtip--topic{--hmta-red:#a3263a;--hmta-burgundy:#742c43;--hmta-cream:#fff8f4;--hmta-stroke:#e8cbd2;--hmta-ink:#422c34;--hmta-shadow:0 12px 28px rgba(87,26,44,.10)}
+body.hmta-live .hmtip--topic :is(.hmta-hero,.hmta-section){box-sizing:border-box;position:relative;width:calc(100% - 28px);max-width:1260px;min-width:0;margin-left:auto;margin-right:auto}
+body.hmta-live .hmtip--topic :is(.hmta-hero,.hmta-section) *{box-sizing:border-box}
+body.hmta-live .hmtip--topic :is(.hmta-hero,.hmta-section) :is(h2,h3,p,a,strong,span,li){font-family:'Tienne',Georgia,serif}
+body.hmta-live .hmtip--topic :is(.hmta-hero,.hmta-section) :is(h2,h3){letter-spacing:-.025em;line-height:1.27!important}
+body.hmta-live .hmtip--topic .hmta-hero{display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#a3263a;min-height:530px;border:0!important;border-radius:0 0 26px 26px!important;margin-top:0;margin-bottom:12px;box-shadow:var(--hmta-shadow)}
+body.hmta-live .hmtip--topic .hmta-hero>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center 48%;display:block!important;max-width:none!important;z-index:-2;filter:contrast(1.03) saturate(1.05)}
+body.hmta-live .hmtip--topic .hmta-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(101,24,43,.97) 0%,rgba(118,26,46,.89) 43%,rgba(93,23,43,.60) 69%,rgba(43,20,37,.14) 100%);z-index:-1}
+body.hmta-live .hmtip--topic .hmta-hero__text{padding:clamp(28px,5.4vw,70px);max-width:900px;color:white!important;position:relative;z-index:1}
+body.hmta-live .hmtip--topic .hmta-hero__tag{display:inline-flex;padding:7px 12px;border-radius:9px;background:#a3263a;color:#fff!important;border:1px solid rgba(255,255,255,.66);font-size:10px!important;letter-spacing:.12em;font-weight:900}
+body.hmta-live .hmtip--topic .hmta-hero h2{font-size:clamp(31px,4.1vw,58px)!important;color:white!important;margin:17px 0 15px!important;text-shadow:0 3px 14px rgba(35,8,22,.2)}
+body.hmta-live .hmtip--topic .hmta-hero__text>p{font-size:clamp(14px,1.2vw,18px)!important;line-height:1.81!important;color:#fff9f5!important;max-width:720px;margin:0!important}
+body.hmta-live .hmtip--topic .hmta-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+body.hmta-live .hmtip--topic :is(.hmta-button,.hmta-link){display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:10px 14px;border:1px solid #a3263a;border-radius:10px;text-decoration:none!important;background:#a3263a!important;color:white!important;font-size:12px!important;font-weight:800;line-height:1.38;box-shadow:0 5px 12px rgba(54,18,36,.15);transition:transform .25s ease,background .25s ease;position:relative;z-index:2}
+body.hmta-live .hmtip--topic .hmta-button{border-color:rgba(255,255,255,.71);min-height:45px}
+body.hmta-live .hmtip--topic .hmta-button--light{background:#fffaf5!important;color:#72293f!important;border-color:#fffaf5}
+body.hmta-live .hmtip--topic :is(.hmta-link,.hmta-button):hover{background:#7c1d38!important;color:#fff!important;transform:translateY(-3px)}
+body.hmta-live .hmtip--topic :is(.hmta-link,.hmta-button):focus-visible{outline:3px solid #eaaebc;outline-offset:3px}
+body.hmta-live .hmtip--topic .hmta-section{overflow:hidden;isolation:isolate;border-radius:20px;border:1px solid var(--hmta-stroke);background:linear-gradient(145deg,#fffdfa,#f9eeeb);margin-top:16px;margin-bottom:16px;padding:clamp(20px,2.35vw,30px);box-shadow:var(--hmta-shadow);color:var(--hmta-ink)}
+body.hmta-live .hmtip--topic .hmta-section:before{content:"";position:absolute;top:-44px;right:-35px;width:180px;height:180px;background:url('motifs/lighthouse.svg') center/contain no-repeat;opacity:.045;pointer-events:none}
+body.hmta-live .hmtip--topic #hmta-tarih:before{background-image:url('motifs/mine.svg')}
+body.hmta-live .hmtip--topic #hmta-cografya:before{background-image:url('motifs/leaf.svg')}
+body.hmta-live .hmtip--topic #hmta-kultur:before{background-image:url('motifs/baston.svg')}
+body.hmta-live .hmtip--topic #hmta-yasam:before{background-image:url('motifs/factory.svg')}
+body.hmta-live .hmtip--topic #hmta-sorular:before{background-image:url('motifs/compass.svg')}
+body.hmta-live .hmtip--topic .hmta-heading{position:relative;z-index:1;padding:0 0 15px;margin:0 0 16px;border-bottom:1px solid #ead1d6;max-width:1050px}
+body.hmta-live .hmtip--topic .hmta-overline{display:inline-flex;padding:7px 10px;margin-bottom:11px;border-radius:8px;background:#f7e0e6;border:1px solid #e7b9c5;color:#a3263a!important;font-size:11px!important;font-weight:900;letter-spacing:.085em}
+body.hmta-live .hmtip--topic .hmta-heading h2{margin:0 0 9px!important;color:#68293e!important;font-size:clamp(25px,2.55vw,36px)!important}
+body.hmta-live .hmtip--topic .hmta-heading p{font-size:14px!important;line-height:1.78!important;color:#5d4a54!important;margin:0!important;max-width:930px}
+body.hmta-live .hmtip--topic .hmta-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}
+body.hmta-live .hmtip--topic .hmta-fact{min-width:0;background:#fff9f5;border:1px solid #e8c9d0;border-radius:14px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:5px}
+body.hmta-live .hmtip--topic .hmta-fact strong{font:900 clamp(24px,3vw,37px)/1.1 'Tienne',Georgia,serif;color:#a3263a!important}
+body.hmta-live .hmtip--topic .hmta-fact span{font-size:12px;color:#6c4b5c}
+body.hmta-live .hmtip--topic .hmta-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:13px;align-items:stretch;margin:0 0 12px;min-width:0}
+body.hmta-live .hmtip--topic .hmta-feature--reverse{grid-template-columns:.95fr 1.05fr}
+body.hmta-live .hmtip--topic .hmta-feature>div:not(.hmta-photo){padding:23px;border:1px solid #e8c9d0;border-radius:17px;background:linear-gradient(145deg,#fffcf9,#f6e6e8);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+body.hmta-live .hmtip--topic .hmta-feature h3{font-size:clamp(21px,2.3vw,29px)!important;color:#6d2943!important;margin:0 0 11px!important}
+body.hmta-live .hmtip--topic .hmta-feature p{font-size:13px!important;line-height:1.8!important;color:#5d4a54!important;margin:0 0 11px!important}
+body.hmta-live .hmtip--topic .hmta-feature .hmta-link{margin-top:auto}
+body.hmta-live .hmtip--topic .hmta-photo{position:relative;min-width:0;margin:0!important;border:1px solid #e7bfc8;border-radius:17px;overflow:hidden;background:#f3e5e8;min-height:220px}
+body.hmta-live .hmtip--topic .hmta-photo img{display:block;width:100%!important;height:100%!important;min-height:220px;object-fit:cover;transition:transform .45s ease}
+body.hmta-live .hmtip--topic .hmta-photo:hover img{transform:scale(1.04)}
+body.hmta-live .hmtip--topic .hmta-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:27px 16px 14px;background:linear-gradient(transparent,rgba(35,16,27,.78));color:white!important;font-size:13px;font-weight:700}
+body.hmta-live .hmtip--topic .hmta-photo .hmta-license{position:absolute;right:9px;top:9px;z-index:3}
+body.hmta-live .hmtip--topic .hmta-photo .hmta-license summary{cursor:pointer;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:rgba(255,248,244,.96);color:#752741!important;border:1px solid #d5b2bb;list-style:none;font:900 15px/1 'Tienne',Georgia,serif;box-shadow:0 3px 12px #351a2488}
+body.hmta-live .hmtip--topic .hmta-photo .hmta-license summary::-webkit-details-marker{display:none}
+body.hmta-live .hmtip--topic .hmta-photo .hmta-license__box{position:absolute;right:0;top:33px;width:min(290px,75vw);font-size:11px;line-height:1.5;color:#47303b;background:#fffaf7;border:1px solid #e3c7cf;padding:10px;border-radius:9px;box-shadow:0 8px 22px #32172233}
+body.hmta-live .hmtip--topic .hmta-grid{display:grid;gap:11px;min-width:0}
+body.hmta-live .hmtip--topic .hmta-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.hmta-live .hmtip--topic .hmta-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.hmta-live .hmtip--topic .hmta-grid--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.hmta-live .hmtip--topic :is(.hmta-card,.hmta-answer,.hmta-timeline,.hmta-district){position:relative;min-width:0;background:linear-gradient(150deg,#fffdfa,#f8ebec);border:1px solid #e8c8d0;border-radius:17px;padding:19px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;box-shadow:0 5px 13px #51203c0c;transition:transform .27s ease,box-shadow .27s ease}
+body.hmta-live .hmtip--topic :is(.hmta-card,.hmta-answer,.hmta-timeline,.hmta-district):hover{transform:translateY(-5px);box-shadow:0 14px 25px #54233d23}
+body.hmta-live .hmtip--topic :is(.hmta-card,.hmta-answer,.hmta-timeline,.hmta-district):after{content:"";position:absolute;right:-16px;bottom:-23px;width:91px;height:91px;background:url('motifs/waves.svg') center/contain no-repeat;opacity:.055;pointer-events:none}
+body.hmta-live .hmtip--topic .hmta-card h3,body.hmta-live .hmtip--topic .hmta-answer h3,body.hmta-live .hmtip--topic .hmta-timeline h3{font-size:19px!important;color:#542c40!important;margin:12px 0 8px!important}
+body.hmta-live .hmtip--topic :is(.hmta-card,.hmta-answer,.hmta-timeline) p{font-size:13px!important;line-height:1.73!important;color:#624f59!important;margin:0 0 13px!important;flex:1}
+body.hmta-live .hmtip--topic .hmta-icon{display:grid;place-items:center;width:49px;height:49px;flex:none;border-radius:13px;background:#f4e0e6;border:1px solid #e4bec7}
+body.hmta-live .hmtip--topic .hmta-icon>svg{width:29px;height:29px;max-width:100%;max-height:100%}
+body.hmta-live .hmtip--topic .hmta-card>.hmta-link{margin-top:auto}
+body.hmta-live .hmtip--topic .hmta-history-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:12px}
+body.hmta-live .hmtip--topic .hmta-timeline>span{display:inline-block;background:#a3263a;color:#fff!important;border-radius:8px;padding:7px 11px;font-weight:900;font-size:12px}
+body.hmta-live .hmtip--topic .hmta-timeline h3{margin-top:13px!important}
+body.hmta-live .hmtip--topic .hmta-photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+body.hmta-live .hmtip--topic .hmta-photo-strip .hmta-photo{height:238px}
+body.hmta-live .hmtip--topic .hmta-photo-strip .hmta-photo img{height:100%!important}
+body.hmta-live .hmtip--topic .hmta-answer h3{margin-top:0!important}
+/* Native banners styled, no ad record or HTML changes. */
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"]{box-sizing:border-box!important;background:#a3263a!important;border:1px solid #ba6d7a!important;background-image:repeating-linear-gradient(132deg,#ffffff08 0 1px,transparent 1px 22px)!important;border-radius:21px!important;padding:16px!important;width:calc(100% - 18px)!important;max-width:1290px!important;margin:17px auto!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] .hmtcb-zone{background:#a3263a!important;border-color:#a3263a!important;border-radius:16px!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] .hmtcb-zone-head>*{color:#fff8f4!important;opacity:1!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] .hmtcb-zone-head h2{font:800 clamp(24px,2.5vw,34px)/1.3 'Tienne',Georgia,serif!important;color:#fff!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] :is(.hmtcb-card,.hmtcb-item){background:#fffaf5!important;color:#482a39!important;border:1px solid #e6c8cf!important;border-radius:16px!important;box-shadow:0 7px 14px #4e253022!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] :is(.hmtcb-card,.hmtcb-item) :is(h2,h3,p){color:#482a39!important;opacity:1!important}
+body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"] :is(.hmtcb-link,.hmtcb-badge){background:#a3263a!important;color:#fff!important;border-color:#a3263a!important}
+body.hmta-live .hmtip--topic .hmtfood__card{background:#fffaf5!important;border:1px solid #e8cbd2!important;border-radius:16px!important}
+body.hmta-live .hmtip--topic .hmtfood__card h3{font:800 19px/1.3 'Tienne',Georgia,serif!important;color:#5b2d40!important}
+body.hmta-live .hmtip--topic :is(#hmta-kisaca,#hmta-tarih,#hmta-cografya,#hmta-kultur,#hmta-yasam,#hmta-sorular){scroll-margin-top:106px}
+@media(max-width:1100px){body.hmta-live .hmtip--topic .hmta-facts,body.hmta-live .hmtip--topic .hmta-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmta-live .hmtip--topic .hmta-grid--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body.hmta-live .hmtip--topic .hmta-hero{display:block;min-height:0!important}body.hmta-live .hmtip--topic .hmta-hero>img{height:266px!important;inset:0 0 auto;object-position:center 41%}body.hmta-live .hmtip--topic .hmta-shade{background:linear-gradient(180deg,#a3263a00 0,#a3263a33 195px,#a3263a 275px,#a3263a 100%)}body.hmta-live .hmtip--topic .hmta-hero__text{padding:280px 24px 27px}body.hmta-live .hmtip--topic .hmta-feature,body.hmta-live .hmtip--topic .hmta-feature--reverse{grid-template-columns:1fr}body.hmta-live .hmtip--topic .hmta-feature--reverse>.hmta-photo{order:2}body.hmta-live .hmtip--topic .hmta-feature--reverse>div{order:1}body.hmta-live .hmtip--topic .hmta-grid--two,body.hmta-live .hmtip--topic .hmta-grid--three{grid-template-columns:1fr}body.hmta-live .hmtip--topic .hmta-photo-strip{grid-template-columns:1fr}body.hmta-live .hmtip--topic .hmta-photo-strip .hmta-photo{height:235px}}
+@media(max-width:520px){body.hmta-live .hmtip--topic :is(.hmta-hero,.hmta-section){width:calc(100% - 20px)}body.hmta-live .hmtip--topic .hmta-hero>img{height:207px!important;object-position:center 38%}body.hmta-live .hmtip--topic .hmta-shade{background:linear-gradient(180deg,#a3263a08 0,#a3263a55 145px,#a3263a 211px,#a3263a 100%)}body.hmta-live .hmtip--topic .hmta-hero__text{padding:215px 19px 25px}body.hmta-live .hmtip--topic .hmta-hero h2{font-size:29px!important}body.hmta-live .hmtip--topic .hmta-hero__text>p{font-size:13px!important}body.hmta-live .hmtip--topic .hmta-section{padding:19px}body.hmta-live .hmtip--topic .hmta-facts,body.hmta-live .hmtip--topic .hmta-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.hmta-live .hmtip--topic .hmta-fact{padding:13px 8px}body.hmta-live .hmtip--topic .hmta-fact strong{font-size:25px}body.hmta-live .hmtip--topic .hmta-heading h2{font-size:25px!important}body.hmta-live .hmtip--topic .hmta-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}body.hmta-live .hmtip--topic .hmta-actions>a{padding:10px 7px;font-size:11px!important;text-align:center;white-space:normal}body.hmta-live .hmtip--topic .hmta-timeline{padding:15px}body.hmta-live .hmtip--topic .hmtcb-topic-placement[data-hmtcb-topic="about"]{padding:11px!important;width:calc(100% - 14px)!important}}
+@media(prefers-reduced-motion:no-preference){html:has(body.hmta-live){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){body.hmta-live .hmtip--topic :is(.hmta-photo img,.hmta-card,.hmta-timeline,.hmta-answer,.hmta-button,.hmta-link){transition:none!important;transform:none!important}}

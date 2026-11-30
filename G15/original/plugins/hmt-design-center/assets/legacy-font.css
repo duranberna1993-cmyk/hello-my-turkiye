@@ -1,0 +1,17 @@
+/* Only typography. All Zonguldak topic routes use this reversible body class. */
+body.hmt-dc-active {
+  font-family: 'Tienne', Georgia, serif !important;
+  font-weight: 400;
+}
+/* Body copy, card text, banners, businesses, links, buttons, menus, district area and footer. */
+body.hmt-dc-active :is(p,a,button,label,li,blockquote,small,figcaption,th,td,summary,input,select,textarea,time,dt,dd,caption),
+body.hmt-dc-active :is(div,span,strong,em,b,nav,aside,footer,article,section,header):not([class*="icon"]):not([class*="fa-"]):not(.dashicons):not([aria-hidden="true"]) {
+  font-family: 'Tienne', Georgia, serif !important;
+}
+/* Preserve icon fonts by not assigning the text face to icon elements. */
+/* All semantic and visual heading elements (including banner and business titles). */
+body.hmt-dc-active :is(h1,h2,h3,h4,h5,h6),
+body.hmt-dc-active :is(h1,h2,h3,h4,h5,h6) :is(span,strong,b,a,em,small) {
+  font-family: 'Tienne', Georgia, serif !important;
+  font-weight: 700 !important;
+}

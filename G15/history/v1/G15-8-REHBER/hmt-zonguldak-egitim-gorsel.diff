@@ -1,0 +1,52 @@
+diff -ruN kaynak/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php HMT-G15-ADAY/plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php
+--- kaynak/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php	2026-11-24 02:42:22
++++ HMT-G15-ADAY/plugins/hmt-zonguldak-egitim-gorsel/hmt-zonguldak-egitim-gorsel.php	2026-11-30 13:17:31
+@@ -15,9 +15,15 @@
+  */
+ function hmt_edu_three_photos_is_target() {
+     if (is_admin() || !isset($_GET['hmt_konu'])) { return false; }
+-    $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+     $topic = sanitize_text_field(wp_unslash($_GET['hmt_konu']));
+-    return $topic === 'education' && rtrim((string) $path, '/') === '/hmt-test/sehirler/zonguldak';
++    if ($topic !== 'education') { return false; }
++    // G15 fix: do not hardcode the physical "/hmt-test" web path. Accept the verified
++    // Zonguldak roots (TR #6984 / EN #6985) on any host; server-side rewrite only.
++    if (function_exists('is_page') && (is_page(6984) || is_page(6985))) { return true; }
++    $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
++    $path = rtrim($path, '/');
++    return substr($path, -strlen('/sehirler/zonguldak')) === '/sehirler/zonguldak'
++        || substr($path, -strlen('/en/cities/zonguldak')) === '/en/cities/zonguldak';
+ }
+ 
+ function hmt_edu_three_photos_swap_output($html) {
+@@ -57,27 +63,11 @@
+ }
+ 
+ 
+-// Avoid whole-document buffering: it can rewrite the client-side replacement lookup table.
++// G15 no-late-content: image corrections are applied server-side on the_content only;
++// no client-side rewriting, no footer JS, no post-load DOM changes.
+ 
+-
+-add_action('wp_footer', static function () {
+-  if (hmt_edu_three_photos_is_target()) { echo "<!-- hmt-edu-image-swap-enabled-104 -->"; }
+-}, 99999);
+-
+-// Rendered shortcode content also receives replacement when using the_content.
++// Rendered shortcode content receives replacement when using the_content.
+ add_filter('the_content', static function ($content) {
+    if (!hmt_edu_three_photos_is_target()) { return $content; }
+    return hmt_edu_three_photos_swap_output($content);
+-}, 99999);
+-
+-// Front-end fallback covers markup injected after server-side content filters.
+-add_action('wp_footer', static function () {
+-  if (!hmt_edu_three_photos_is_target()) { return; }
+-  $url = 'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/';
+-  $maps = array(
+-    'hmt-zonguldak-egitim-hero-8617741.jpg' => array('src' => $url . 'hmt-zonguldak-education-banner-beun.jpeg', 'alt' => 'Zonguldak kıyısındaki üniversite yerleşkesi ve Karadeniz manzarası', 'w' => 1600, 'h' => 1200),
+-    'hmt-zonguldak-egitim-preschool-8617967.jpg' => array('src' => $url . 'hmt-zonguldak-education-child.webp', 'alt' => 'Sınıfta defterine yazı yazan küçük öğrenci', 'w' => 1536, 'h' => 1024),
+-    'hmt-zonguldak-egitim-secondary-8617940.jpg' => array('src' => $url . 'hmt-zonguldak-education-classroom.jpeg', 'alt' => 'Sınıfta öğretmeniyle birlikte ders yapan öğrenciler', 'w' => 664, 'h' => 354),
+-  );
+-  echo '<script id="hmt-education-3-real-photos">(function(){"use strict";const map=' . wp_json_encode($maps, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';function apply(){document.querySelectorAll("img[src],source[srcset]").forEach(function(el){const src=el.getAttribute("src")||el.getAttribute("srcset")||"";for(const old in map){if(!src.includes(old))continue;const cfg=map[old];if(el.tagName.toLowerCase()==="img"){el.removeAttribute("srcset");el.removeAttribute("sizes");el.setAttribute("src",cfg.src);el.setAttribute("alt",cfg.alt);el.setAttribute("width",cfg.w);el.setAttribute("height",cfg.h);}else{el.setAttribute("srcset",cfg.src);}break;}});document.querySelectorAll("meta[property=\"og:image\"],meta[name=\"twitter:image\"]").forEach(function(el){const val=el.getAttribute("content")||"";for(const old in map){if(val.includes(old)){el.setAttribute("content",map[old].src);break;}}});}apply();if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply,{once:true});}window.addEventListener("load",apply,{once:true});})();</script>';
+ }, 99999);

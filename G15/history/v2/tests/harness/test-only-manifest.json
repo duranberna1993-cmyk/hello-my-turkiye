@@ -1,0 +1,7 @@
+{
+  "_test_only_note": "TEST-ONLY manifest for offline rendering. NOT shipped in candidate. The real staging data/manifest.json (referenced by pools.php, absent from kaynak) must be used on staging.",
+  "schema": "hmt-pools-1",
+  "routes": { "zonguldak": 5 },
+  "topics": ["places","holiday_planner","events","restaurants","accommodation","beaches","transport","history","shopping","education","health","medical","pharmacies","private_clinics","dentistry","psychology","opticians","hearing_aids","economy","municipality","sports","about"],
+  "topic_parts": { "places": 5, "events": 5, "restaurants": 5, "accommodation": 5, "beaches": 5, "transport": 5, "history": 5, "shopping": 5, "education": 5, "health": 5, "medical": 5, "pharmacies": 5, "private_clinics": 5, "dentistry": 5, "psychology": 5, "opticians": 5, "hearing_aids": 5, "economy": 5, "municipality": 5, "sports": 5, "about": 5, "holiday_planner": 5 }
+}

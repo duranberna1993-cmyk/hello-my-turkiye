@@ -1,0 +1,345 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "history",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Tarih ve Kültür",
+        "summary": "Zonguldak, 1 Nisan 1924 tarihinde il statüsü kazanmıştır. Kentin tarihi, Karadeniz kıyısındaki yerleşimler ve kömür madenciliğiyle şekillenmiştir.",
+        "content": "Zonguldak'ın kent kimliği, Batı Karadeniz'deki taşkömürü havzasının gelişimiyle yakından ilişkilidir. İl Kültür ve Turizm Müdürlüğünün tarihçe anlatımına göre kömür işletmeciliğinin büyümesi, yeni yerleşim alanlarının ve çalışma hayatının oluşmasında önemli rol oynamıştır. Bu nedenle Zonguldak'ı anlamak için yalnızca sahili değil, madencilik ve endüstri mirasını da incelemek gerekir.\n\nMerkez ilçede Zonguldak Maden Müzesi, Fener Bölgesi, Uzunmehmet Anıtı ve Şarjöman Rapid İskelesi resmî gezilecek yerler listesinde yer alır. Karadeniz Ereğli'de Ereğli Müzesi, Cehennemağzı Mağaraları ve Alemdar Gezi Müzesi; Çaycuma/Filyos'ta ise Tieion Antik Kenti farklı tarih katmanlarını tanımak için başlangıç noktalarıdır. Bu noktaların tamamı aynı güzergâhta veya yürüme mesafesinde değildir; ilçe bazında planlama yapılmalıdır.\n\nAileler ve öğrenciler için müze gezisini yerel tarih okumalarıyla birleştirmek faydalı olabilir. Kültür mirası meraklıları eserlerin dönemlerini, kazı alanlarının ziyaret koşullarını ve rehberli tur imkânlarını resmî kurumlara sorabilir. Özellikle Kadıoğlu Köyü Mozaik Kazı Alanı resmî listede kapalı olarak işaretlendiğinden ziyaret edilebilir varsayılmamalıdır. Müze saatleri, biletler, geçici kapanışlar ve erişilebilirlik bilgileri gitmeden önce güncel olarak doğrulanmalıdır.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html",
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html",
+          "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html",
+          "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/bastoncular-carsisi",
+          "https://www.kulturportali.gov.tr/turkiye/zonguldak"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Madencilik tarihine limandan bakın",
+            "paragraphs": [
+              "Maden Müzesi’ni ziyaret ettikten sonra merkezde kıyıya inin. Müzedeki çalışma hayatı ve üretim anlatısı, limanın kentle ilişkisini yerinde okumayı kolaylaştırır. Fotoğraf çekecekseniz ziyaret alanındaki kuralları ve tesis sınırlarını gözetin."
+            ]
+          },
+          {
+            "heading": "Antik kent ve yerel bellek",
+            "paragraphs": [
+              "Filyos’taki Tios çevresiyle Karadeniz Ereğli Müzesi’ni ayrı duraklar olarak planlayın. Arkeolojik alan ve müzeyi aynı gün görmek istiyorsanız önce ziyaret saatlerini ve ilçeler arasındaki ulaşımı kontrol edin. Geziye çıkmadan önce resmî kaynaklardan her durağın kısa geçmişini okumak ziyaretinizi zenginleştirir."
+            ]
+          },
+          {
+            "heading": "Antik kıyı yerleşimleri",
+            "paragraphs": [
+              "Zonguldak adını taşıyan bugünkü kent merkezinin kuruluşu ile ilin antik geçmişi iki farklı zaman çizgisine oturur. Antik dönemin izlerini kıyıdaki Tios ve Herakleia Pontike üzerinden izleyebilirsiniz. Filyos ve Karadeniz Ereğli’yi birlikte düşününce Karadeniz kıyısının ticaret yollarında oynadığı rol daha görünür hâle gelir. Bu yerleri gezerken önce konumlarına bakın. Biri Filyos Çayı’nın denize ulaştığı çevrede, diğeri Ereğli kıyısında gelişmiştir."
+            ],
+            "links": [
+              {
+                "label": "İlin tarihçesi",
+                "url": "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+              }
+            ]
+          },
+          {
+            "heading": "Filyos Tios Ören Yeri",
+            "paragraphs": [
+              "Tios, Çaycuma ilçesinin Filyos beldesinde, kıyıya yakın bir arkeoloji durağı. Antik liman kenti fikrini anlamak için geziye deniz ve nehir bağlantısını haritada inceleyerek başlayın. Ören yerinde hangi alanların ziyaret edilebildiğini güncel duyurulardan öğrenin. Kazı ya da bakım nedeniyle kapalı alanlar varsa, Filyos kıyısına yürüyerek geziyi tamamlayabilirsiniz. Açık alanda geçirilen süreyi mevsime ve hava durumuna göre ayarlayın."
+            ],
+            "links": [
+              {
+                "label": "Yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Filyos+Tios+%C3%96ren+Yeri%2C+%C3%87aycuma"
+              },
+              {
+                "label": "Giriş bilgileri",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Karadeniz Ereğli Müzesi ve Halil Paşa Konağı",
+            "paragraphs": [
+              "Ereğli Müzesi’ni barındıran Halil Paşa Konağı, koleksiyon kadar durup bakmaya değer bir yapı. Müze ziyareti, antik kentin arkeolojik izlerini ve yörenin gündelik yaşamına ilişkin eserleri aynı durakta görme fırsatı sunuyor. Müzenin giriş ve ziyaret koşullarını önceden kontrol edin. Ardından şehir içinde kalarak kıyıya yürüyebilir veya günün ikinci yarısını Cehennemağzı çevresine ayırabilirsiniz."
+            ],
+            "links": [
+              {
+                "label": "Müzeye yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Karadeniz+Ere%C4%9Fli+M%C3%BCzesi%2C+Zonguldak"
+              },
+              {
+                "label": "İl turizm rehberi",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          },
+          {
+            "heading": "Cehennemağzı Mağaraları ve Herakles anlatısı",
+            "paragraphs": [
+              "Ereğli’deki Cehennemağzı Mağaraları, doğa ile antik anlatıların kesiştiği bir durak. Herakles’in yeraltı dünyasına inişiyle ilişkilendirilen hikâyeyi, tarihî kalıntılarla aynı şey olarak görmeden okuyun. Rehber levhaları mağaraların niçin kültürel miras rotasına alındığını anlamaya yardımcı olur. Zemin ve erişim koşullarını ziyaret öncesi kontrol edin; yağmurlu bir günde müzeye daha geniş zaman ayırabilirsiniz."
+            ],
+            "links": [
+              {
+                "label": "Yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Cehennema%C4%9Fz%C4%B1+Ma%C4%9Faralar%C4%B1%2C+Karadeniz+Ere%C4%9Fli"
+              },
+              {
+                "label": "Giriş bilgileri",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Maden ocakları, liman ve şehrin gelişimi",
+            "paragraphs": [
+              "Bugünkü Zonguldak, taş kömürü ocakları işletilmeye başladıkça büyüdü. Ocaklarda üretim artınca yükün kıyıya inmesi ve taşınması da şehir hayatının merkezine oturdu. İl Kültür ve Turizm Müdürlüğünün tarihçesi, 1893’teki liman mendireği inşaatını ve 1899’da kaza oluşunu bu gelişimin önemli adımları olarak anlatır. Cumhuriyet döneminde il statüsü kazanan Zonguldak’ı gezerken yolların ve demiryolunun limana nasıl bağlandığını gözünüzde canlandırın."
+            ],
+            "links": [
+              {
+                "label": "Kent tarihçesini okuyun",
+                "url": "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+              }
+            ]
+          },
+          {
+            "heading": "Zonguldak Maden Müzesi ve eğitim ocağı",
+            "paragraphs": [
+              "Maden Müzesi’nde kömürün nasıl çıkarıldığını, işçilerin hangi araçlarla çalıştığını ve üretimin kent yaşamına nasıl yansıdığını birlikte okuyabilirsiniz. Eğitim ocağı da yeraltı çalışma ortamını anlamayı kolaylaştırır. Ocağa giriş düzenini, yaş veya erişim şartlarını müzeden güncel olarak öğrenin. Ziyaretin ardından kıyıya inmek, müzede gördüğünüz üretim hikâyesini liman manzarasıyla ilişkilendirmenin iyi bir yolu."
+            ],
+            "links": [
+              {
+                "label": "Müzeye yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Maden+M%C3%BCzesi"
+              },
+              {
+                "label": "Giriş bilgileri",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Devrek bastonu ve Elpek bezi",
+            "paragraphs": [
+              "Zonguldak’ın yerel kültürünü müze salonlarından dışarı taşımak için el sanatlarına bakın. Devrek Bastoncular Çarşısı’nda bastonun üretimi ve satışı bir arada görülebiliyor. Ustaya işçiliği, kullanılan malzemeyi ve bir bastonun nasıl hazırlandığını sorabilirsiniz. Ereğli’nin Elpek bezi ise dokuma geleneğini okumak için ayrı bir iz. Yerel bir ürün satın alırken hangi parçaların bölgede üretildiğini öğrenmek, ziyaretin kendisi kadar ilgi çekici olabilir."
+            ],
+            "links": [
+              {
+                "label": "Bastoncular Çarşısı",
+                "url": "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/bastoncular-carsisi"
+              },
+              {
+                "label": "Zonguldak Kültür Atlası",
+                "url": "https://www.kulturportali.gov.tr/turkiye/zonguldak"
+              }
+            ]
+          },
+          {
+            "heading": "Bir veya iki günlük kültür rotası",
+            "paragraphs": [
+              "Tek gününüz varsa Maden Müzesi ve merkezde kıyı yürüyüşünü aynı güne alın. İki gün ayırabiliyorsanız ikinci gün için antik kent ağırlıklı Filyos ya da müze ve mağaraları birleştiren Ereğli rotasından birini seçin. Devrek’i el sanatları için ayrı bir geziye ekleyebilirsiniz. Her rotada önce açılış durumunu ve dönüş ulaşımını, sonra yemek ve yürüyüş duraklarını planlayın."
+            ],
+            "links": [
+              {
+                "label": "Turizm noktalarını inceleyin",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "History and Culture of Zonguldak",
+        "summary": "Zonguldak's heritage combines the Black Sea's ancient coastal settlements, mining history and the archaeology of Tios at Filyos.",
+        "content": "Zonguldak's urban identity is closely tied to the development of the coal basin in the western Black Sea region. According to the Provincial Directorate of Culture and Tourism, expanding mining activity helped shape settlements, employment and social life. Understanding the province therefore involves both its coastline and its industrial heritage.\n\nThe official visitor list includes the Zonguldak Mining Museum, Fener district, Uzunmehmet Monument and Şarjöman Rapid Pier in the central district. Karadeniz Ereğli offers the Ereğli Museum, Cehennemağzı Caves and Alemdar Museum Ship, while the Tieion archaeological site near Filyos in Çaycuma represents another layer of local history. These attractions are spread across districts; do not assume they are within walking distance of each other.\n\nFamilies and students can combine museum visits with accessible introductions to mining and local history. Visitors interested in archaeology should check site access, guided visits and preservation rules with official institutions. The official attractions list currently marks the Kadıoğlu village mosaic excavation area as closed; it should not be presented as open for visits. Museum hours, tickets, temporary closures and accessibility arrangements must be confirmed before travelling.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html",
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html",
+          "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html",
+          "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/bastoncular-carsisi",
+          "https://www.kulturportali.gov.tr/turkiye/zonguldak"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Read the mining story from the harbour",
+            "paragraphs": [
+              "After visiting the Mining Museum, walk down to the city waterfront. Exhibits on working life and coal production help explain the relationship between the harbour and the city. Respect photography rules and site boundaries while exploring."
+            ]
+          },
+          {
+            "heading": "Ancient sites and local memory",
+            "paragraphs": [
+              "Plan the area around Tios in Filyos and the Karadeniz Ereğli Museum as separate stops. If you want to see both in one day, check opening times and transport between districts first. Reading the short official history of each site beforehand gives you more to look for on arrival."
+            ]
+          },
+          {
+            "heading": "Ancient settlements on the coast",
+            "paragraphs": [
+              "The present-day city of Zonguldak and the ancient history of the province follow different timelines. Follow the ancient coastal story through Tios and Heraclea Pontica. Looking at Filyos and Karadeniz Ereğli together helps explain the place of the Black Sea shore in trading routes. Start with the geography. One settlement grew around the mouth of the Filyos River and the other on the coast of Ereğli."
+            ],
+            "links": [
+              {
+                "label": "Provincial history",
+                "url": "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+              }
+            ]
+          },
+          {
+            "heading": "Ancient Tios at Filyos",
+            "paragraphs": [
+              "Tios is a coastal archaeological stop in Filyos, in the district of Çaycuma. To understand what made this a port town, begin by locating the sea and the river on the map. Check which areas are currently open to visitors. If excavations or maintenance limit access, finish your visit with a walk along the shore. Allow for the season and weather when planning time outdoors."
+            ],
+            "links": [
+              {
+                "label": "Directions",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Filyos+Tios+%C3%96ren+Yeri%2C+%C3%87aycuma"
+              },
+              {
+                "label": "Admission information",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Karadeniz Ereğli Museum and Halil Paşa Mansion",
+            "paragraphs": [
+              "The mansion that houses Ereğli Museum deserves as much attention as the collection. The visit brings together archaeological traces of the ancient city and objects connected with everyday life in the region. Check admission and opening arrangements ahead of time. Afterwards, walk down to the waterfront or save the second half of the day for Cehennemağzı."
+            ],
+            "links": [
+              {
+                "label": "Directions to the museum",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Karadeniz+Ere%C4%9Fli+M%C3%BCzesi%2C+Zonguldak"
+              },
+              {
+                "label": "Provincial visitor guide",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          },
+          {
+            "heading": "Cehennemağzı Caves and the story of Heracles",
+            "paragraphs": [
+              "The Cehennemağzı Caves in Ereğli bring the landscape and ancient storytelling together. The association with Heracles’ descent into the underworld is a mythological tradition. Read the interpretation signs for the reasons the caves feature on the heritage route. Check the ground and access conditions before visiting, and give the museum more time if the weather turns wet."
+            ],
+            "links": [
+              {
+                "label": "Directions",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Cehennema%C4%9Fz%C4%B1+Ma%C4%9Faralar%C4%B1%2C+Karadeniz+Ere%C4%9Fli"
+              },
+              {
+                "label": "Admission information",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Mining, the harbour and the making of a city",
+            "paragraphs": [
+              "Present-day Zonguldak grew as its hard-coal mines came into operation. As production increased, moving coal to the shore and shipping it became central to city life. The provincial history records construction of the harbour breakwater in 1893 and district status in 1899 as milestones. Zonguldak gained provincial status in the republican period. While exploring the city, look at how roads and the railway connect with the harbour."
+            ],
+            "links": [
+              {
+                "label": "Read the city history",
+                "url": "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+              }
+            ]
+          },
+          {
+            "heading": "Zonguldak Mining Museum and training mine",
+            "paragraphs": [
+              "At the Mining Museum, learn how coal was extracted, what tools miners used and how the work shaped daily life. The training mine gives visitors a sense of the underground working environment. Confirm current access arrangements and any age or accessibility requirements with the museum. Afterwards, go down to the waterfront to link the production story with the harbour you see today."
+            ],
+            "links": [
+              {
+                "label": "Directions to the museum",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Maden+M%C3%BCzesi"
+              },
+              {
+                "label": "Admission information",
+                "url": "https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html"
+              }
+            ]
+          },
+          {
+            "heading": "Devrek walking sticks and Elpek cloth",
+            "paragraphs": [
+              "Follow the province’s craft traditions beyond the museum. At Devrek’s walking-stick bazaar, production and sales share the same space. Ask a maker about the workmanship, materials and how a stick is prepared. Ereğli’s Elpek cloth offers another way into the region’s weaving traditions. When buying a locally made item, ask which steps of production happen nearby."
+            ],
+            "links": [
+              {
+                "label": "Walking-stick bazaar",
+                "url": "https://www.kulturportali.gov.tr/turkiye/zonguldak/gezilecekyer/bastoncular-carsisi"
+              },
+              {
+                "label": "Zonguldak Culture Atlas",
+                "url": "https://www.kulturportali.gov.tr/turkiye/zonguldak"
+              }
+            ]
+          },
+          {
+            "heading": "A one- or two-day heritage itinerary",
+            "paragraphs": [
+              "With one day, combine the Mining Museum and a city waterfront walk. With two days, choose Filyos for an archaeology-focused day or Ereğli for the museum and caves. Save Devrek for a separate craft-focused visit if time allows. Start by checking opening arrangements and the return journey, then fit meals and walks around those anchors."
+            ],
+            "links": [
+              {
+                "label": "Explore official visitor information",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

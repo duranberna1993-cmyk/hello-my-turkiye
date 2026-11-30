@@ -1,0 +1,7 @@
+/* Complianz's mobile width includes the panel padding and border. */
+@media (max-width: 768px) {
+    #cmplz-cookiebanner-container > .cmplz-cookiebanner {
+        box-sizing: border-box !important;
+        max-width: 100%;
+    }
+}

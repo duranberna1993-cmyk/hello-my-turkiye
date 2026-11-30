@@ -1,0 +1,13 @@
+diff -ruN kaynak/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php HMT-G15-ADAY-V2/plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php
+--- kaynak/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php	2026-11-28 17:25:20
++++ HMT-G15-ADAY-V2/plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php	2026-11-30 14:34:14
+@@ -277,7 +277,8 @@
+         static $route = false;
+         if ($route !== false) { return $route; }
+         $route = null;
+-        $key = wp_unslash($_GET['hmt_konu']);
++        // G15: normalize route key exactly like topic_shortcode()/topic_data(); scope check == content lookup.
++        $key = sanitize_key(wp_unslash($_GET['hmt_konu']));
+         $topics = array_column(self::topics(), null, 'key');
+         if ((!isset($topics[$key]) && !isset(HMT_IP_Health_Guide::labels('tr')[$key])) || !function_exists('pll_get_post_language')) { return null; }
+         $root = get_queried_object_id();

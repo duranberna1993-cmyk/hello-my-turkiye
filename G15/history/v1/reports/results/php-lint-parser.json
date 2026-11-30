@@ -1,0 +1,7 @@
+{
+  "php_files": 98,
+  "lint_ok": 98,
+  "lint_fail": 0,
+  "engine": "php-parser (PHP 8.3 grammar)",
+  "note": "real `php -l` (PHP 8.3.37) not performed offline"
+}

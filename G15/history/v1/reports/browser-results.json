@@ -1,0 +1,657 @@
+{
+  "summary": {
+    "checks": 64,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "failed": 0,
+    "totalConsoleErrors": 0,
+    "totalPageErrors": 0,
+    "note": "Synthetic offline first-HTML pages WITHOUT real motion-city.css (absent from kaynak); external resources neutralised. Checks no-late-change + no-duplicate-id + no-JS-errors. NOT a real-asset/overflow acceptance; horizontal overflow fields recorded but NOT asserted without production CSS. Resource-load console noise filtered."
+  },
+  "results": [
+    {
+      "lang": "tr",
+      "topic": "places",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "places",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "places",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "places",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "history",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "history",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "history",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "history",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "beaches",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "beaches",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "beaches",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "beaches",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "education",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "education",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "education",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "education",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "sports",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "sports",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "sports",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "sports",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "municipality",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "municipality",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "municipality",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "municipality",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "events",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "events",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "events",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "events",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "about",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "about",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "about",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "tr",
+      "topic": "about",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "places",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "places",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "places",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "places",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "history",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "history",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "history",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "history",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "beaches",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "beaches",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "beaches",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "beaches",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "education",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "education",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "education",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "education",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "sports",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "sports",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "sports",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "sports",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "municipality",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "municipality",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "municipality",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "municipality",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "events",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "events",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "events",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "events",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "about",
+      "width": 320,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "about",
+      "width": 390,
+      "overflow": true,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "about",
+      "width": 768,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "lang": "en",
+      "topic": "about",
+      "width": 1440,
+      "overflow": false,
+      "noLateChange": true,
+      "dupIds": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}

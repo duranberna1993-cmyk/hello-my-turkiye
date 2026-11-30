@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "sports",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Doğa Sporları ve Yürüyüş",
+        "summary": "Devrek, Alaplı ve Merkez’de açık hava rotalarını karşılaştırın ve yola çıkmadan erişim durumunu kontrol edin.",
+        "content": "Kültür ve Turizm Müdürlüğünün sportif faaliyet envanterinde Merkez ilçede Harmankaya Şelaleleri, Devrek’te Dirgine Vadisi ve Alaplı’da Gümeli yaylaları gibi yürüyüş noktaları yer alıyor. Seçiminizi ilçeye, ayırabileceğiniz süreye ve grubunuzun deneyimine göre yapın. Kısa bir günübirlik gezi için tek bölge seçmek dönüşü planlamayı kolaylaştırır.\n\nŞelale, dere ve orman rotalarında hava ile zemin koşullarını önceden kontrol edin. Yerel yetkililerden erişim, yol durumu ve varsa geçici kısıtlamaları öğrenin. Su sporları için tesisin güncel hizmet ve güvenlik bilgilerini ayrıca kontrol edin.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/Eklenti/24756%2Cturizm-amacli-sportif-alanlar.pdf?0="
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Çocuklar ve yetişkinler için seçenekler",
+            "paragraphs": [
+              "Kurs veya tesis ararken branş, yaş grubu, ders saati ve ulaşım bilgilerini birlikte kontrol edin. İl merkezi ile kendi ilçenizin duyurularına ayrı bakın. Bir tesise ilk kez gidecekseniz kayıt, ekipman ve varsa rezervasyon koşullarını sorun."
+            ]
+          },
+          {
+            "heading": "Maç veya etkinlik gününüz",
+            "paragraphs": [
+              "Bir müsabaka için tarih ile salon ya da saha adresini aynı duyurudan teyit edin. Bilet veya giriş koşullarını kontrol edin, akşam biten karşılaşmalarda dönüşü önceden planlayın. Kıyı yürüyüşü içinse hava durumuna ve güzergâhtaki güncel koşullara bakın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Zonguldak Outdoor Activities and Hiking",
+        "summary": "Compare outdoor routes in Devrek, Alaplı and the central district, and check access before setting out.",
+        "content": "The provincial tourism inventory lists walking areas such as Harmankaya Waterfalls in the central district, Dirgine Valley in Devrek and the Gümeli highlands in Alaplı. Choose a district to suit your time and group’s experience. For a short outing, focusing on one area makes the return easier to plan.\n\nCheck weather and ground conditions before visiting waterfalls, streams or forests. Ask local authorities about access, road conditions and temporary restrictions. For water sports, check current services and safety arrangements with the operator.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/Eklenti/24756%2Cturizm-amacli-sportif-alanlar.pdf?0="
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Options for children and adults",
+            "paragraphs": [
+              "When looking for a class or facility, check the sport, age group, times and transport together. Look at announcements for both the city centre and your district. For a first visit, ask about registration, equipment and booking requirements."
+            ]
+          },
+          {
+            "heading": "Match and event days",
+            "paragraphs": [
+              "Verify the date and venue address in the same announcement. Check tickets or entry conditions, and plan the return for fixtures that finish in the evening. For a coastal walk, consult the weather and current route conditions."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

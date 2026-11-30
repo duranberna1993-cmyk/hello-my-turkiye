@@ -1,0 +1,13 @@
+{
+  "checks": 64,
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "failed": 0,
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0,
+  "note": "Synthetic offline first-HTML pages WITHOUT real motion-city.css (absent from kaynak); external resources neutralised. Checks no-late-change + no-duplicate-id + no-JS-errors. NOT a real-asset/overflow acceptance; horizontal overflow fields recorded but NOT asserted without production CSS. Resource-load console noise filtered."
+}
