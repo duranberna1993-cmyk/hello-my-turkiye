@@ -146,6 +146,30 @@
   .hmtip--motion .hmtmotion__tiles { grid-template-columns: 1fr; }
   .hmtip--motion .hmtmotion__bar nav { font-size: .9rem; }
 }
+@media (max-width: 520px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  .hmtip--motion,
+  .hmtip--motion :is(#hmtip-profile, #hmtip-topics, #hmtip-services, .hmtmotion__gallery) {
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .hmtip--motion .hmtmotion__gallery {
+    overflow-x: clip;
+  }
+  .hmtip--motion .hmtmotion__album {
+    width: 100%;
+    max-width: 100%;
+    grid-auto-columns: min(82%, 220px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .hmtip--motion .hmtmotion__photo {
+    max-width: 220px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hmtip--motion .hmtip__card { transition: none; }
   .hmtip--motion .hmtip__card:is(:hover, :focus-within) { transform: none; }
