@@ -1,17 +1,14 @@
-# G16-A review report — initial pass
+# G16-A implementation and verification status
 
-- Repository access: confirmed.
-- Working branch: `dev/hmt-g16a-claim-en`.
-- Task document: read from this branch.
-- Old archived GitHub plugin source: explicitly excluded as stale.
-- Expected current server source SHA-256: recorded as `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`.
-- Current source artifact in this branch: absent.
-- Masked source available in conversation: incomplete for byte/hash validation; masking markers remain and source archive is not attached as a retrievable file in the branch.
-- Executable patch/candidate ZIP: not created; no installable artifact is committed.
-- Test execution: none; see the acceptance matrix.
-- Server/live changes: none.
-- Main/other work branches: untouched.
+- Branch: `dev/hmt-g16a-claim-en`.
+- Current source hash contract: `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`.
+- Current masked review text: used only to define intended scope; not installable.
+- Old archived GitHub plugin source: excluded.
+- Added: fail-closed PHP candidate builder, page bodies/admin instructions, static and browser acceptance procedures.
+- Candidate generation: not run; original unmasked bytes are not available in this execution environment.
+- PHP lint: not run; no PHP runtime available here.
+- Browser, WordPress/Polylang, listing-ID and claim-flow tests: not run.
+- Server/production: untouched.
+- `main` and other work branches: untouched.
 
-## Decision
-
-Do not create a PHP candidate from the stale archive or a masked/truncated representation. This is an intentional fail-closed stop, not a successful implementation. To continue without broad source collection, provide only the exact expected-hash review archive or a secure copy of the exact source file, with secrets removed only if doing so does not change the required source hash. The archive must be available to this coding session; a filename and checksum alone do not provide its contents.
+The patch builder refuses to proceed unless the exact source file hash matches, target markers are unambiguous, and both protected method regions remain byte-identical. Treat the candidate as unapproved until the builder and acceptance commands in `PATCH-AND-TESTS.md` are run on staging and reviewed.

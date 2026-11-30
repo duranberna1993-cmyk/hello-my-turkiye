@@ -1,0 +1,274 @@
+<?php
+/**
+ * G16-A fail-closed patch builder.
+ * Usage: php build-g16a-candidate.php /secure/path/original.php /secure/path/candidate.php
+ * This script never modifies the input. It requires the exact source SHA-256.
+ */
+const G16A_SOURCE_SHA256 = 'e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5';
+
+function g16a_fail($message) {
+    fwrite(STDERR, "G16-A STOP: {$message}\n");
+    exit(1);
+}
+function g16a_region($source, $start, $end) {
+    $a = strpos($source, $start);
+    if ($a === false) g16a_fail("Missing start marker: {$start}");
+    $b = strpos($source, $end, $a + strlen($start));
+    if ($b === false) g16a_fail("Missing end marker: {$end}");
+    return substr($source, $a, $b - $a);
+}
+function g16a_replace_region(&$source, $start, $end, $replacement) {
+    $first = strpos($source, $start);
+    if ($first === false || strpos($source, $start, $first + 1) !== false) g16a_fail("Start marker absent/ambiguous: {$start}");
+    $last = strpos($source, $end, $first + strlen($start));
+    if ($last === false) g16a_fail("End marker absent: {$end}");
+    $source = substr_replace($source, $replacement, $first, $last - $first);
+}
+function g16a_protected($source) {
+    return array(
+        'strict_new_topic_en_claim_route' => g16a_region($source, '    private static function strict_new_topic_en_claim_route(', '    private static function english_catalog_pilot('),
+        'english_catalog_pilot' => g16a_region($source, '    private static function english_catalog_pilot(', '    public static function add_claim_links('),
+    );
+}
+if ($argc !== 3) g16a_fail('Expected input and output file paths.');
+$input = $argv[1]; $output = $argv[2];
+if (!is_file($input) || !is_readable($input)) g16a_fail('Input source is missing or unreadable.');
+if (file_exists($output)) g16a_fail('Refusing to overwrite an existing output file.');
+$source = file_get_contents($input);
+if ($source === false || !hash_equals(G16A_SOURCE_SHA256, hash('sha256', $source))) g16a_fail('Original SHA-256 does not match; no output written.');
+$protectedBefore = g16a_protected($source);
+
+$helpers = <<<'PHP'
+    private static function current_language() {
+        if (function_exists('pll_current_language')) {
+            $language = (string) pll_current_language('slug');
+            if ($language === 'en') { return 'en'; }
+        }
+        return 'tr';
+    }
+    private static function text($lang, $tr, $en) { return $lang === 'en' ? $en : $tr; }
+    private static function translated_page_id($source_id, $lang) {
+        $source_id = (int) $source_id;
+        if ($source_id <= 0 || get_post_type($source_id) !== 'page') { return 0; }
+        if ($lang === 'en' && function_exists('pll_get_post')) {
+            $translated = (int) pll_get_post($source_id, 'en');
+            if ($translated > 0 && get_post_type($translated) === 'page') { return $translated; }
+        }
+        return $source_id;
+    }
+    public static function page_url($listing_id = 0, $lang = 'tr') {
+        $lang = $lang === 'en' ? 'en' : 'tr';
+        $id = (int) get_option('hmt_claim_page_id');
+        $id = self::translated_page_id($id, $lang);
+        $url = $id ? get_permalink($id) : home_url('/' . self::PAGE_SLUG . '/');
+        return $listing_id ? add_query_arg('listing_id', (int) $listing_id, $url) : $url;
+    }
+    private static function site_page_url($slug, $lang, $fallback) {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if ($page && $page->post_type === 'page') {
+            $id = self::translated_page_id((int) $page->ID, $lang);
+            if ($id) { return get_permalink($id); }
+        }
+        return home_url($fallback);
+    }
+PHP;
+$start = '    private static function page_url($listing_id = 0) {';
+$end = '    private static function is_eligible($listing_id) {';
+g16a_replace_region($source, $start, $end, $helpers . "\n");
+
+$link = <<<'PHP'
+    private static function link_markup($listing_id, $lang = 'tr') {
+        $lang = $lang === 'en' ? 'en' : 'tr';
+        if (!self::is_eligible($listing_id)) { return ''; }
+        if (self::verified_user($listing_id)) {
+            $verified = self::text($lang, 'İşletme sahibi doğrulandı', 'Verified business owner');
+            return '<span class="hmtfood__claim hmt-claim-verified" data-listing-id="'.esc_attr($listing_id).'" aria-label="'.esc_attr($verified).'">'.esc_html($verified).'</span>';
+        }
+        $url = self::page_url($listing_id, $lang);
+        return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.
+            esc_html(self::text($lang, 'İşletmeni Sahiplen', 'Claim this business')).' &rarr;</a>';
+    }
+PHP;
+g16a_replace_region($source, '    private static function link_markup(', '    private static function listing_index(', $link . "\n");
+
+$form = <<<'PHP'
+    public static function form() {
+        if (!self::is_test_site()) { return ''; }
+        $lang = self::current_language();
+        $id = isset($_GET['listing_id']) ? absint($_GET['listing_id']) : 0;
+        if (!self::is_eligible($id)) {
+            return '<div class="hmt-claim-form hmt-claim-form--error"><p>'.esc_html(self::text($lang,
+                'Geçerli bir işletme kaydı seçilmedi. Lütfen işletme detayındaki sahiplenme bağlantısını kullanın.',
+                'No valid business listing was selected. Please use the claim link on the business detail page.')).'</p></div>';
+        }
+        $name = get_the_title($id);
+        $out = '<div class="hmt-claim-form">';
+        $out .= '<header class="hmt-claim-hero"><span class="hmt-claim-eyebrow">HELLO MY TÜRKİYE / '.esc_html(self::text($lang, 'İŞLETME YETKİSİ', 'BUSINESS ACCESS')).'</span>';
+        $out .= '<h1>'.esc_html(self::text($lang, 'İşletmeni Sahiplen', 'Claim Your Business')).'</h1><p>'.esc_html(self::text($lang,
+            'Rehberimizde yer alan işletmenin sahibi veya yetkili temsilcisiysen, işletme yönetim yetkisi için ücretsiz ve güvenli bir başvuru yapabilirsin. Başvurular yönetici tarafından incelenir.',
+            'If you own or are authorized to represent a business in our directory, submit a free and secure request for management access. Every request is reviewed by an administrator.')).'</p>';
+        $out .= '<div class="hmt-claim-hero-points"><span>'.esc_html(self::text($lang,'Ücretsiz başvuru','Free application')).'</span><span>'.esc_html(self::text($lang,'Yönetici doğrulaması','Administrator review')).'</span><span>'.esc_html(self::text($lang,'Onay sonrası işletme yönetimi','Manage your listing after approval')).'</span></div></header>';
+        $out .= '<section class="hmt-claim-business" aria-label="'.esc_attr(self::text($lang,'Sahiplenilecek işletme','Business to claim')).'"><div><span class="hmt-claim-kicker">'.esc_html(self::text($lang,'BAŞVURU YAPILAN İŞLETME','BUSINESS LISTING')).'</span><h2>'.esc_html($name).'</h2><p>'.esc_html(self::text($lang,'Bu başvuru yalnızca seçtiğin işletmenin yönetim yetkisi içindir.','This request applies only to management access for the selected business.')).'</p></div><span class="hmt-claim-record">'.esc_html(self::text($lang,'Kayıt #','Listing #')).esc_html((string)$id).'</span></section>';
+        $out .= '<div class="hmt-claim-intro"><div class="hmt-claim-step"><b>01</b><span>'.esc_html(self::text($lang,'Yetkini belirt','Describe your authority')).'</span></div><div class="hmt-claim-step"><b>02</b><span>'.esc_html(self::text($lang,'İletişim bilgini doğrula','Verify your contact details')).'</span></div><div class="hmt-claim-step"><b>03</b><span>'.esc_html(self::text($lang,'Yönetici incelemesini bekle','Wait for administrator review')).'</span></div></div>';
+        if (self::verified_user($id)) { return $out.'<p class="hmt-claim-success" role="status">'.esc_html(self::text($lang,'Bu işletmenin sahibi zaten doğrulanmış.','The owner of this business has already been verified.')).'</p></div>'; }
+        if (isset($_GET['durum']) && $_GET['durum'] === 'gonderildi' && is_user_logged_in() && self::my_pending($id, get_current_user_id())) {
+            return $out.'<p class="hmt-claim-success" role="status">'.esc_html(self::text($lang,'Başvurun alındı. İnceleme sonucunu kayıtlı e-posta adresine bildireceğiz.','Your application has been received. We will notify you by email after review.')).'</p></div>';
+        }
+        if (!is_user_logged_in()) {
+            $claim_url = self::page_url($id, $lang);
+            $login_url = self::site_page_url('sign-in-2', $lang, '/sign-in-2/');
+            $login = add_query_arg('redirect_to', $claim_url, $login_url);
+            $out .= '<section class="hmt-claim-panel"><h3>'.esc_html(self::text($lang,'Başvurmak için hesabına giriş yap','Sign in to submit an application')).'</h3><p>'.esc_html(self::text($lang,'Başvurular yalnızca oturum açmış hesaplardan alınır.','Applications are accepted from signed-in accounts only.')).'</p><a class="hmt-claim-btn" href="'.esc_url($login).'">'.esc_html(self::text($lang,'Giriş Yap / Üye Ol','Sign In / Register')).'</a></section>';
+            $directory = self::site_page_url('tum-listelemeler', $lang, '/tum-listelemeler/');
+            $out .= '<p class="hmt-claim-page-links"><a href="'.esc_url($directory).'">'.esc_html(self::text($lang,'İşletme Rehberi','Business Directory')).'</a></p></div>';
+            return $out;
+        }
+        if (self::my_pending($id, get_current_user_id())) { return $out.'<p class="hmt-claim-notice" role="status">'.esc_html(self::text($lang,'Bu işletme için başvurun inceleniyor. Yeniden başvurmana gerek yok.','Your application for this business is under review. You do not need to apply again.')).'</p></div>'; }
+        if (self::pending_for_listing($id)) { return $out.'<p class="hmt-claim-notice" role="status">'.esc_html(self::text($lang,'Bu işletme için bir sahiplenme başvurusu inceleniyor. İnceleme tamamlandıktan sonra yeniden başvurabilirsin.','A claim for this business is under review. You can apply again after the review is complete.')).'</p></div>'; }
+        $user = wp_get_current_user();
+        $out .= '<section class="hmt-claim-panel" aria-labelledby="hmt-claim-fields-title"><div class="hmt-claim-form-heading"><span class="hmt-claim-kicker">'.esc_html(self::text($lang,'GÜVENLİ BAŞVURU','SECURE APPLICATION')).'</span><h3 id="hmt-claim-fields-title">'.esc_html(self::text($lang,'Sahiplik doğrulama bilgileri','Ownership verification details')).'</h3><p>'.esc_html(self::text($lang,'İşletmeyle ilişkin hakkında doğru bilgi ver. Gerekirse yöneticimiz ek belge isteyebilir.','Provide accurate information about your relationship to the business. An administrator may request supporting documents.')).'</p></div>';
+        $out .= '<div class="hmt-claim-account"><span>'.esc_html(self::text($lang,'BAŞVURAN HESAP','APPLICANT ACCOUNT')).'</span><strong>'.esc_html($user->display_name).'</strong><span class="hmt-claim-email">'.esc_html($user->user_email).'</span></div>';
+        $out .= '<form class="hmt-claim-fields" method="post" action="'.esc_url(admin_url('admin-post.php')).'">';
+        $out .= '<input type="hidden" name="action" value="hmt_claim_submit"><input type="hidden" name="listing_id" value="'.esc_attr($id).'"><input type="hidden" name="claim_language" value="'.esc_attr($lang).'">';
+        $out .= wp_nonce_field('hmt_claim_submit_'.$id,'hmt_claim_nonce',true,false);
+        $out .= '<div class="hmt-claim-field"><label for="hmt-claim-relation">'.esc_html(self::text($lang,'İşletmeyle ilişkin','Your relationship to the business')).' <span aria-hidden="true">*</span></label><select id="hmt-claim-relation" name="relation" required><option value="">'.esc_html(self::text($lang,'İlişkini seç','Select your relationship')).'</option><option value="owner">'.esc_html(self::text($lang,'İşletme sahibi','Business owner')).'</option><option value="authorized">'.esc_html(self::text($lang,'Yetkili temsilci','Authorized representative')).'</option><option value="manager">'.esc_html(self::text($lang,'İşletme yöneticisi','Business manager')).'</option></select></div>';
+        $out .= '<div class="hmt-claim-field"><label for="hmt-claim-phone">'.esc_html(self::text($lang,'Doğrulama için telefon numaran','Phone number for verification')).' <span aria-hidden="true">*</span></label><input id="hmt-claim-phone" name="phone" type="tel" maxlength="30" required autocomplete="tel" inputmode="tel" placeholder="'.esc_attr(self::text($lang,'05xx xxx xx xx','+90 5xx xxx xx xx')).'"><small>'.esc_html(self::text($lang,'Gerektiğinde yalnızca yetki kontrolü amacıyla aranabilirsin.','We may call you only when needed to verify your authority.')).'</small></div>';
+        $out .= '<div class="hmt-claim-field hmt-claim-field--wide"><label for="hmt-claim-evidence">'.esc_html(self::text($lang,'İşletme adına başvurma yetkini açıkla','Explain your authority to apply for this business')).' <span aria-hidden="true">*</span></label><textarea id="hmt-claim-evidence" name="evidence" required minlength="20" maxlength="1500" rows="5" placeholder="'.esc_attr(self::text($lang,'İşletmeyle ilişkin, görevin ve yetkinin nasıl doğrulanabileceği hakkında kısa bilgi ver.','Briefly describe your relationship, role, and how your authority can be verified.')).'"></textarea><small>'.esc_html(self::text($lang,'En az 20 karakter. Bu açıklama herkese açık işletme kartında gösterilmez.','At least 20 characters. This explanation is not shown on the public listing.')).'</small></div>';
+        $out .= '<label class="hmt-claim-consent"><input name="declaration" type="checkbox" value="1" required><span>'.esc_html(self::text($lang,'Bu işletme adına başvurmaya yetkili olduğumu ve paylaştığım bilgilerin doğru olduğunu kabul ediyorum.','I confirm that I am authorized to apply for this business and that the information I provided is accurate.')).' <b>*</b></span></label>';
+        $out .= '<div class="hmt-claim-actions"><p class="hmt-claim-help">'.esc_html(self::text($lang,'Başvuru bilgileri herkese açık kartlarda görünmez. İşletme sahipliği, yönetici onayı olmadan değiştirilmez.','Application details are not public. Business ownership is never changed without administrator approval.')).'</p><button class="hmt-claim-btn" type="submit">'.esc_html(self::text($lang,'Sahiplenme Başvurusunu Gönder','Submit Claim Application')).'</button></div></form></section></div>';
+        return $out;
+    }
+PHP;
+g16a_replace_region($source, '    public static function form() {', '    public static function submit() {', $form . "\n");
+
+$submit = <<<'PHP'
+    public static function submit() {
+        if (!self::is_test_site()) { wp_die('Test sitesi dışında çalışmaz.', '', 403); }
+        if (!is_user_logged_in()) { auth_redirect(); exit; }
+        if (strtoupper((string)$_SERVER['REQUEST_METHOD']) !== 'POST') { wp_die('Geçersiz yöntem.', '', 405); }
+        $lang = isset($_POST['claim_language']) ? sanitize_key(wp_unslash($_POST['claim_language'])) : 'tr';
+        $lang = $lang === 'en' ? 'en' : 'tr';
+        $id = isset($_POST['listing_id']) ? absint($_POST['listing_id']) : 0;
+        $nonce = isset($_POST['hmt_claim_nonce']) ? sanitize_text_field(wp_unslash($_POST['hmt_claim_nonce'])) : '';
+        if (!self::is_eligible($id) || !wp_verify_nonce($nonce, 'hmt_claim_submit_'.$id)) { wp_die(self::text($lang,'Doğrulama başarısız.','Verification failed.'), '', 403); }
+        if (self::verified_user($id) || self::pending_for_listing($id)) { wp_die(self::text($lang,'İşletme sahipliği zaten doğrulanmış veya incelemede.','Ownership is already verified or a claim is under review.'), '', 409); }
+        $uid = get_current_user_id();
+        $relation = isset($_POST['relation']) ? sanitize_key(wp_unslash($_POST['relation'])) : '';
+        $phone = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
+        $evidence = isset($_POST['evidence']) ? sanitize_textarea_field(wp_unslash($_POST['evidence'])) : '';
+        if (!in_array($relation, array('owner','authorized','manager'), true) || strlen(preg_replace('/\D/','',$phone)) < 7 || strlen($phone) > 30 || strlen($evidence) < 20 || strlen($evidence) > 1500 || empty($_POST['declaration'])) {
+            wp_die(self::text($lang,'Lütfen geçerli ilişki, telefon, açıklama ve yetki beyanı sağlayın.','Please provide a valid relationship, phone number, explanation, and authorization declaration.'), '', 422);
+        }
+        $rate = (array) get_user_meta($uid, '_hmt_claim_submission_times', true);
+        $now = time();
+        $rate = array_values(array_filter(array_map('intval', $rate), static function($ts) use ($now) { return $ts > ($now - 86400) && $ts <= $now; }));
+        if (count($rate) >= 5) { wp_die(self::text($lang,'Günlük başvuru sınırına ulaşıldı.','The daily application limit has been reached.'), '', 429); }
+        $claim = wp_insert_post(array('post_type'=>self::CPT,'post_status'=>'private','post_author'=>$uid,'post_title'=>'Sahiplenme talebi – '.get_the_title($id).' – '.current_time('mysql')), true);
+        if (is_wp_error($claim) || !$claim) { wp_die(self::text($lang,'Başvuru kaydedilemedi.','The application could not be saved.'), '', 500); }
+        foreach (array('_hmt_claim_listing_id'=>$id,'_hmt_claim_user_id'=>$uid,'_hmt_claim_status'=>'pending','_hmt_claim_relation'=>$relation,'_hmt_claim_phone'=>$phone,'_hmt_claim_evidence'=>$evidence) as $key=>$value) { update_post_meta($claim, $key, $value); }
+        if (!add_post_meta($id, '_hmt_claim_pending_request_id', (int)$claim, true)) {
+            wp_delete_post($claim, true);
+            wp_die(self::text($lang,'Bu işletmenin sahiplenme başvurusu zaten inceleniyor.','A claim for this business is already under review.'), '', 409);
+        }
+        $rate[] = $now;
+        update_user_meta($uid, '_hmt_claim_submission_times', $rate);
+        $admin_url = admin_url('edit.php?post_type=at_biz_dir&page=hmt-ownership-claims');
+        wp_mail(get_option('admin_email'), 'HMT: Yeni işletme sahiplenme başvurusu #'.$claim, "İşletme: ".get_the_title($id)."\nBaşvuru ID: ".$claim."\nİnceleme: ".$admin_url);
+        $user = get_userdata($uid);
+        if ($user && is_email($user->user_email)) { wp_mail($user->user_email, 'HMT: İşletme sahiplenme başvurunuz alındı', get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz."); }
+        wp_safe_redirect(add_query_arg('durum', 'gonderildi', self::page_url($id, $lang)));
+        exit;
+    }
+PHP;
+g16a_replace_region($source, '    public static function submit() {', '    public static function register_admin() {', $submit . "\n");
+
+// Singular listing details use the actual page language; catalog pilot checks are untouched.
+$old = '            $link = self::link_markup($listing_id);';
+if (substr_count($source, $old) !== 1) g16a_fail('Unexpected add_claim_links anchor count.');
+$source = str_replace($old, "            $link = self::link_markup($listing_id, self::current_language());", $source);
+
+$styles = <<<'PHP'
+    public static function styles() {
+        if (!self::is_test_site() || is_admin()) { return; }
+        echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap" rel="stylesheet">';
+        echo '<style id="hmt-claim-detail-styles">.hmt-claim-detail{border:1px solid #ded6c9;border-radius:6px;padding:18px;margin:20px 0}.hmt-claim-detail .hmtfood__claim{display:inline-block}.hmt-claim-verified{color:#25743d!important;font-weight:700}</style>';
+        if (!is_page(self::PAGE_SLUG) && (int)get_queried_object_id() !== (int)get_option('hmt_claim_page_id') && !(function_exists('pll_get_post') && (int)pll_get_post((int)get_option('hmt_claim_page_id'), 'en') === (int)get_queried_object_id())) { return; }
+        echo <<<'HMT_CLAIM_CSS'
+<style id="hmt-claim-bilingual-v1">
+.hmt-claim-form{--hmtc-cream:#FFF8F4;--hmtc-paper:#fffdfb;--hmtc-wine:#A3263A;--hmtc-ink:#251d1d;--hmtc-border:#eadbd6;--hmtc-muted:#665657;box-sizing:border-box;width:min(1100px,100%);margin:10px auto 48px;padding:0;color:var(--hmtc-ink);font-family:'Tienne',Georgia,serif;overflow-wrap:anywhere}
+.hmt-claim-form *,.hmt-claim-form *:before,.hmt-claim-form *:after{box-sizing:border-box}
+.hmt-claim-hero{padding:clamp(24px,5vw,56px);background:linear-gradient(115deg,#231c1e,#49232c 65%,#681c2a);border-left:6px solid var(--hmtc-wine);border-radius:6px;color:#fff8f4}
+.hmt-claim-eyebrow{display:block;font:700 12px/1.5 'Tienne',Georgia,serif;letter-spacing:.12em;color:#f2d8d5;margin-bottom:16px}
+.hmt-claim-hero h1,.hmt-claim-business h2,.hmt-claim-panel h3{font-family:'Tienne',Georgia,serif;font-weight:700}
+.hmt-claim-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;color:#fff8f4;margin:0 0 15px}
+.hmt-claim-hero p{max-width:740px;font-size:16px;line-height:1.75;color:#fff8f4;margin:0}
+.hmt-claim-hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hmt-claim-hero-points span{border:1px solid #e4cfc887;color:#fff8f4;padding:8px 13px;font-size:13px;font-weight:700;border-radius:4px}
+.hmt-claim-business{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--hmtc-cream);border:1px solid var(--hmtc-border);border-radius:5px;margin:18px 0;padding:22px clamp(16px,3vw,25px)}
+.hmt-claim-kicker{display:block;color:var(--hmtc-wine);font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.hmt-claim-business h2{font-size:clamp(24px,3vw,36px);line-height:1.2;color:var(--hmtc-ink);margin:4px 0 7px}
+.hmt-claim-business p{color:var(--hmtc-muted);margin:0;line-height:1.6}
+.hmt-claim-record{flex:0 0 auto;background:#f0e5e0;color:#55433e;padding:8px 12px;border-radius:4px;font-size:12px;font-weight:700}
+.hmt-claim-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 23px}
+.hmt-claim-step{display:flex;gap:12px;align-items:center;min-width:0;border:1px solid var(--hmtc-border);background:#fffdfb;padding:15px;border-radius:5px;font-size:14px;font-weight:700}
+.hmt-claim-step b{font:700 24px/1 'Tienne',Georgia,serif;color:var(--hmtc-wine)}
+.hmt-claim-panel{padding:clamp(18px,3vw,34px);background:#fffdfb;border:1px solid var(--hmtc-border);border-radius:6px}
+.hmt-claim-panel h3{font-size:clamp(22px,3vw,32px);line-height:1.25;color:var(--hmtc-ink);margin:0 0 8px}
+.hmt-claim-form-heading p{margin:0 0 20px;color:var(--hmtc-muted);line-height:1.7}
+.hmt-claim-account{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;background:#f3eae5;border-left:4px solid var(--hmtc-wine);border-radius:3px;padding:14px 16px;margin-bottom:22px}
+.hmt-claim-account>span:first-child{font-size:11px;color:var(--hmtc-wine);font-weight:700;letter-spacing:.08em}
+.hmt-claim-account strong{font-size:15px;color:var(--hmtc-ink)}
+.hmt-claim-email{color:#51433d;font-size:14px;overflow-wrap:anywhere}
+.hmt-claim-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hmt-claim-field{min-width:0}.hmt-claim-field--wide,.hmt-claim-consent,.hmt-claim-actions{grid-column:1/-1}
+.hmt-claim-field label{display:block;color:var(--hmtc-ink);font-weight:700;font-size:14px;margin:0 0 7px}
+.hmt-claim-field label span,.hmt-claim-consent b{color:var(--hmtc-wine)}
+.hmt-claim-field :is(select,input[type=tel],textarea){width:100%;max-width:100%;min-height:48px;border:1px solid #d9c9c4!important;border-radius:4px;background:#fff!important;color:var(--hmtc-ink)!important;padding:12px;font:400 14px/1.5 'Tienne',Georgia,serif;box-shadow:none;margin:0}
+.hmt-claim-field textarea{min-height:145px;resize:vertical}.hmt-claim-field :is(select,input,textarea):focus-visible{outline:2px solid var(--hmtc-wine);outline-offset:2px}
+.hmt-claim-field small{display:block;color:var(--hmtc-muted);font-size:12px;line-height:1.55;margin-top:7px}
+.hmt-claim-consent{display:flex;gap:11px;align-items:flex-start;background:#f6eeea;border:1px solid var(--hmtc-border);border-radius:4px;padding:15px;line-height:1.65;font-size:13px;color:#3c302c;margin:0;cursor:pointer}
+.hmt-claim-consent input[type=checkbox]{flex:0 0 auto;margin:4px 0 0;width:18px;height:18px;accent-color:var(--hmtc-wine)}
+.hmt-claim-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:4px}
+.hmt-claim-help{flex:1;max-width:600px;margin:0;color:var(--hmtc-muted);font-size:12px;line-height:1.65}
+.hmt-claim-btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;background:var(--hmtc-wine)!important;color:#fff!important;border:1px solid var(--hmtc-wine)!important;border-radius:4px;text-decoration:none!important;min-height:48px;padding:12px 18px;font:700 14px/1.4 'Tienne',Georgia,serif;cursor:pointer}
+.hmt-claim-btn:hover{background:#7d1d2c!important;color:#fff!important}.hmt-claim-btn:focus-visible{outline:3px solid #bd5964;outline-offset:3px}
+.hmt-claim-notice,.hmt-claim-success{padding:17px 20px;margin-top:20px;background:#f6eeea;border-left:4px solid var(--hmtc-wine);border-radius:4px;color:var(--hmtc-ink);line-height:1.7}
+.hmt-claim-page-links{margin:18px 0 0}.hmt-claim-page-links a{color:var(--hmtc-wine);font-weight:700}
+@media(max-width:780px){.hmt-claim-intro{grid-template-columns:1fr}.hmt-claim-fields{grid-template-columns:1fr}.hmt-claim-business{align-items:flex-start;flex-direction:column}.hmt-claim-hero{padding:26px 20px}}
+@media(max-width:390px){.hmt-claim-form{padding:0 2px}.hmt-claim-hero{padding:23px 16px}.hmt-claim-account{gap:8px}.hmt-claim-btn{width:100%}.hmt-claim-actions{align-items:stretch}}
+</style>
+HMT_CLAIM_CSS;
+    }
+PHP;
+g16a_replace_region($source, '    public static function styles() {', "\n\n}\n// Keep compatibility with PHP 7.4;", $styles . "\n");
+
+$global = <<<'PHP'
+// Future 81-province templates share the same translated claim-page resolver.
+if (!function_exists('hmt_claim_link_for_listing')) {
+    function hmt_claim_link_for_listing($listing_id, $language = 'tr') {
+        $id = (int) $listing_id;
+        $lang = $language === 'en' ? 'en' : 'tr';
+        if ($id <= 0 || get_post_type($id) !== 'at_biz_dir' || get_post_status($id) !== 'publish') { return ''; }
+        if ((int) get_post_meta($id, '_hmt_claim_verified_user_id', true) > 0) {
+            $label = $lang === 'en' ? 'Verified business owner' : 'İşletme sahibi doğrulandı';
+            return '<span class="hmt-claim-verified">'.esc_html($label).'</span>';
+        }
+        $url = HMT_Listing_Claims_100::page_url($id, $lang);
+        $label = $lang === 'en' ? 'Claim this business' : 'İşletmeni Sahiplen';
+        return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.esc_html($label).' &rarr;</a>';
+    }
+}
+PHP;
+$globalStart = '// Future 81-province templates: use with the Directorist listing ID, without duplicating ownership data.';
+$pos = strpos($source, $globalStart);
+if ($pos === false || strpos($source, $globalStart, $pos + 1) !== false) g16a_fail('Global helper marker absent/ambiguous.');
+$source = substr($source, 0, $pos) . $global . "\n";
+
+$protectedAfter = g16a_protected($source);
+foreach ($protectedBefore as $name => $body) {
+    if (!isset($protectedAfter[$name]) || !hash_equals(hash('sha256', $body), hash('sha256', $protectedAfter[$name]))) g16a_fail("Protected function changed: {$name}");
+}
+if (strpos($source, 'body.page-id-9229') !== false || strpos($source, 'Georgia,serif') !== false) g16a_fail('Legacy page-ID CSS or Georgia selector remains.');
+if (strpos($source, 'name="claim_language"') === false || strpos($source, 'self::page_url($id, $lang)') === false) g16a_fail('Language field/redirect check failed.');
+if (file_put_contents($output, $source, LOCK_EX) === false) g16a_fail('Could not write candidate.');
+echo "Candidate written (source untouched).\nSource SHA-256: ".G16A_SOURCE_SHA256."\nCandidate SHA-256: ".hash_file('sha256', $output)."\nProtected function byte checks: PASS\nNext: run php -l on candidate and the acceptance matrix.\n";
