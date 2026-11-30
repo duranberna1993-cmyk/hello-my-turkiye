@@ -249,7 +249,7 @@ function hmt_dc_saved_topic_images() {
 function hmt_dc_media_is_usable($id) {
     return $id > 0 && wp_attachment_is_image($id) && get_post_status($id) === 'inherit';
 }
-// -1 = Core's actual topic-specific artwork (ignoring other arbitrary media overrides);
+// -1 = Core's actual topic-specific artwork (bypasses guide-owned photos);
 //  0 = follow existing Core/verified provider mapping; positive = verified selected media.
 add_filter('hmt_integrated_topic_hero_image_id', function($current, $city, $topic, $lang) {
     if (!hmt_dc_enabled() || $city !== 'zonguldak'
@@ -257,7 +257,7 @@ add_filter('hmt_integrated_topic_hero_image_id', function($current, $city, $topi
     $saved = hmt_dc_saved_topic_images();
     if (!array_key_exists($topic, hmt_dc_topic_image_labels()) || !array_key_exists($topic, $saved)) return $current;
     $id = (int)$saved[$topic];
-    if ($id === -1) return 0;
+    if ($id === -1) return -1;
     if (hmt_dc_media_is_usable($id)) return $id;
     return $current;
 }, 999, 4);

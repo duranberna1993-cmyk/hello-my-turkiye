@@ -127,18 +127,38 @@ final class HMT_IP_Motion_City {
             'education'=>'education','health'=>'medical','medical'=>'medical',
             'economy'=>'economy','municipality'=>'municipality','sports'=>'sports','about'=>'about',
         );
+        $art = '';
         if (isset($covers[$topic])) {
             $url = plugins_url('assets/zonguldak-hmt-original/' . $covers[$topic] . '.webp', dirname(__DIR__) . '/hmt-integrated-pilot.php');
-            $fallback = esc_url_raw($url);
+            $art = esc_url_raw($url);
+            $fallback = $art;
         }
         // Defaults to zero. A verified module or a deliberate future admin setting
         // may supply a WordPress attachment ID; nothing changes on deployment alone.
-        $id = absint(apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, $lang));
-        if (!$id || !wp_attachment_is_image($id) || get_post_status($id) !== 'inherit') {
-            return $fallback;
+        // -1 explicitly selects the thematic artwork, bypassing guide-owned covers.
+        $id = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, $lang);
+        if ($id === -1) {
+            return $art !== '' ? $art : $fallback;
         }
-        $url = wp_get_attachment_image_url($id, 'full');
-        return is_string($url) && $url !== '' ? $url : $fallback;
+        if ($id > 0 && wp_attachment_is_image($id) && get_post_status($id) === 'inherit') {
+            $url = wp_get_attachment_image_url($id, 'full');
+            if (is_string($url) && $url !== '') {
+                return $url;
+            }
+        }
+        // Guide-owned topics use the same uploaded cover as their rendered subpage
+        // header. Other topics keep their thematic artwork.
+        $guide_ids = array(
+            'history'=>9685, 'beaches'=>9577, 'education'=>9676,
+            'sports'=>9790, 'municipality'=>9658, 'events'=>9439, 'about'=>9658,
+        );
+        if (isset($guide_ids[$topic]) && wp_attachment_is_image($guide_ids[$topic])) {
+            $url = wp_get_attachment_image_url($guide_ids[$topic], 'full');
+            if (is_string($url) && $url !== '') {
+                return $url;
+            }
+        }
+        return $fallback;
     }
 
     /** Optional business provider, strictly scoped to the requested city/topic/language. */
