@@ -1,0 +1,13 @@
+/* HMT v1.3.0 – existing Core listing CTA integration. */
+body.page-id-6984.hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero) .hmtfood__card .hmt-dc-listing-view,
+body.page-id-6984.hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) .hmtfood__card .hmt-dc-listing-view,
+body.page-id-6984.hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) .hmtfood__card .hmt-dc-listing-call {
+ display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+ padding:8px 12px;border-radius:8px;border:1px solid #b9a19e;
+ background:#fff9f5;color:#722c3b!important;font-family:Tienne,Georgia,serif;
+ font-weight:700;text-decoration:none!important;box-sizing:border-box;
+}
+body.page-id-6984.hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) .hmtfood__card--basic .hmt-dc-listing-call {
+ background:#a41424;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border-color:#a41424;
+}

@@ -1,0 +1,23 @@
+{
+  "photos": {
+    "hero":"hmt-zonguldak-egitim-hero-8617741.jpg",
+    "preschool":"hmt-zonguldak-egitim-preschool-8617967.jpg",
+    "secondary":"hmt-zonguldak-egitim-secondary-8617940.jpg",
+    "university":"hmt-zonguldak-egitim-university-7972502.jpg",
+    "vocational":"hmt-zonguldak-egitim-vocational-14382529.jpg",
+    "courses":"hmt-zonguldak-egitim-courses-7983560.jpg",
+    "special":"hmt-zonguldak-egitim-special-5212350.jpg",
+    "exam":"hmt-zonguldak-egitim-exam-37811262.jpg",
+    "library":"hmt-zonguldak-egitim-library-9572545.jpg"
+  },
+  "sections": [
+    ["preschool","01","Preschool and Primary Schools","FROM CHILDHOOD TO THE FIRST STEP","Choosing a first school in Zonguldak","Families should consider location, transport, facilities and communication with the school—not only the building.","Admissions, catchment areas and classroom age rules vary. Check current notices from the school or Zonguldak Provincial Directorate of National Education.",["Zonguldak Provincial Education Directorate","https://zonguldak.meb.gov.tr/"],"book"],
+    ["secondary","02","Middle Schools and High Schools","CHOOSE A SCHOOL FOR THE STUDENT'S GOALS","School types and the selection process","Compare the features of Anatolian, science, vocational and technical, Imam Hatip and private schools rather than treating them as a single list.","Entrance, transfer and capacity rules change. Verify transport, foreign languages, clubs and laboratories before deciding.",["Explore schools","https://zonguldak.meb.gov.tr/"],"pencil"],
+    ["university","03","University and Campus Life","HIGHER EDUCATION IN ZONGULDAK","Understand the campus with the programme","Zonguldak Bülent Ecevit University is the province's principal higher-education institution. Research the campus, laboratories, libraries and student organisations as well as the degree title.","A programme may be in a different district from the main campus. Check accommodation, dining, social life and transport.",["BEUN prospective-student guide","https://aday.beun.edu.tr/"],"cap"],
+    ["vocational","04","Vocational and Technical Education","FROM SKILL TO OCCUPATION","A route through workshops and industry","Vocational and technical schools and training centres combine classroom education with practical skills suited to Zonguldak's industrial heritage.","Check course content, workshops, workplace training and graduation routes directly with the institution.",["Vocational education information","https://zonguldak.meb.gov.tr/"],"gear"],
+    ["courses","05","Courses and Lifelong Learning","A NEW START AT EVERY AGE","Make room for another skill","Public education centres and authorised course providers may offer computer, language, art and vocational programmes in different periods.","Check current dates and capacity before applying, and ask whether a course is in person or remote.",["Public education notices","https://zonguldak.meb.gov.tr/"],"lightbulb"],
+    ["special","06","Special Education and Guidance","THE RIGHT SUPPORT FOR EACH STUDENT","Support matched to learning needs","Students have different interests, learning speeds and support requirements. Guidance and research centres and school counselling teams can help families reach appropriate services.","For special education, confirm the provider's scope and authorisation rather than relying on advertising or unverified recommendations.",["Zonguldak Guidance and Research Centre","https://zonguldakram.meb.k12.tr/"],"heart"],
+    ["exam","07","Exams, Registration and Scholarships","DO NOT MISS THE CALENDAR","Track official notices","LGS, YKS, school registration, transfers and scholarship applications are managed by different institutions. Current dates and conditions take priority over old posts.","Use the official ÖSYM, MEB and university announcements and verify documents and deadlines before applying.",["ÖSYM notices","https://www.osym.gov.tr/"],"calendar"],
+    ["library","08","Libraries and Student Life","LEARNING CONTINUES OUTSIDE CLASS","Study spaces and university life","Zonguldak's public and university libraries, reading rooms and student organisations offer places for research and study.","Check membership rules and opening hours. New students should also compare halls of residence, public transport and social facilities.",["Zonguldak Public Library","https://zonguldak.kutuphane.gov.tr/"],"library"]
+  ]
+}

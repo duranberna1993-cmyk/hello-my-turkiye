@@ -1,0 +1,800 @@
+{
+  "": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/about.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-ana-kapak-neslihan.jpg",
+        "id": 9812,
+        "alt": "Zonguldak’s waterfront, coastal road and hills on the Black Sea",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/beaches.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg",
+        "id": 9806,
+        "alt": "Wooded hills along the Black Sea coast of Zonguldak",
+        "role": "section",
+        "match_alt": "Illustrative Black Sea coast artwork",
+        "caption_from": "Black Sea coast · illustration",
+        "caption_to": "Zonguldak’s Black Sea coast"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/history.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg",
+        "id": 9805,
+        "alt": "A representative photograph of hard coal",
+        "role": "section",
+        "match_alt": "Illustrative cultural heritage artwork",
+        "caption_from": "Heritage · illustration",
+        "caption_to": "Hard coal · representative photograph"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
+      "id": 9658,
+      "alt": "Zonguldak city centre and harbour on the Black Sea",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "places": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-021.webp",
+        "to": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+        "id": 9255,
+        "alt": "Dedeman Zonguldak",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ]
+  },
+  "events": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/events.webp",
+        "to": "uploads/2026/11/hmt-events-pixabay-festival.jpg",
+        "id": 9439,
+        "alt": "Festival scene for the Zonguldak events guide",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-022.webp",
+        "to": "uploads/2026/11/zng-022-buyuk-anadolu-eregli-otel-768x432.jpg",
+        "id": 9263,
+        "alt": "Büyük Anadolu Ereğli Oteli",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-005.webp",
+        "to": "uploads/2026/11/zng-005-cati-cafe.jpg",
+        "id": 9266,
+        "alt": "Çatı Cafe",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-events-pixabay-festival.jpg",
+      "id": 9439,
+      "alt": "Festival scene for the Zonguldak events guide",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1280,
+      "height": 853
+    }
+  },
+  "restaurants": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/restaurants.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-temsili-turk-mutfagi-karisik-izgara-pexels-1536x1024.jpg",
+        "id": 9540,
+        "alt": "A selection of Turkish grilled dishes served with flatbread",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-food/fish.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-temsili-balik-tabagi-pixabay-768x512.jpg",
+        "id": 9543,
+        "alt": "Illustrative photograph of a fish dish served with lemon",
+        "role": "section",
+        "match_alt": "Illustrative local cuisine"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-food/pide.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-temsili-pide-yemek-pexels-768x1365.jpg",
+        "id": 9542,
+        "alt": "Illustrative photograph of pide served with sides",
+        "role": "section",
+        "match_alt": "Illustrative local cuisine"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-001.webp",
+        "to": "uploads/2026/11/zng-001-ali-usta-et-lokantasi-768x576.jpeg",
+        "id": 9271,
+        "alt": "Ali Usta Et Lokantası",
+        "role": "card",
+        "match_alt": "Representative food artwork, not a business photo"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-003.webp",
+        "to": "uploads/2026/11/zng-003-botanik-park.jpg",
+        "id": 9265,
+        "alt": "Botanık Park Köy Kahvaltısı & Izgara",
+        "role": "card",
+        "match_alt": "Representative food artwork, not a business photo"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-014.webp",
+        "to": "uploads/2026/11/hmt-filyos-marina-restaurant-dis-mekan-768x576.jpg",
+        "id": 9257,
+        "alt": "Filyos Marina Restaurant",
+        "role": "card",
+        "match_alt": "Representative food artwork, not a business photo"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-005.webp",
+        "to": "uploads/2026/11/zng-005-cati-cafe.jpg",
+        "id": 9266,
+        "alt": "Çatı Cafe",
+        "role": "card",
+        "match_alt": "Representative food artwork, not a business photo"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-004.webp",
+        "to": "uploads/2026/11/zng-004-caycuma-koy-sofrasi.png",
+        "id": 9272,
+        "alt": "Çaycuma Köy Sofrası",
+        "role": "card",
+        "match_alt": "Representative food artwork, not a business photo"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-temsili-turk-mutfagi-karisik-izgara-pexels-scaled.jpg",
+      "id": 9540,
+      "alt": "A selection of Turkish grilled dishes served with flatbread",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2560,
+      "height": 1707
+    }
+  },
+  "accommodation": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/accommodation.webp",
+        "to": "uploads/2026/11/zonguldak-konaklama-kapagi-karadeniz-otel-terasi.png",
+        "id": 9555,
+        "alt": "An illustrated boutique hotel terrace overlooking the Black Sea",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-022.webp",
+        "to": "uploads/2026/11/zng-022-buyuk-anadolu-eregli-otel-768x432.jpg",
+        "id": 9263,
+        "alt": "Büyük Anadolu Ereğli Oteli",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-021.webp",
+        "to": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+        "id": 9255,
+        "alt": "Dedeman Zonguldak",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-024.webp",
+        "to": "uploads/2026/11/zng-024-devrek-otel-768x588.jpg",
+        "id": 9273,
+        "alt": "Devrek Otel",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-025.webp",
+        "to": "uploads/2026/11/zng-025-otel-perla-768x466.jpg",
+        "id": 9264,
+        "alt": "Otel Perla",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-023.webp",
+        "to": "uploads/2026/11/zng-023-river-mill-park-768x512.jpg",
+        "id": 9262,
+        "alt": "River Mill Park",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/zonguldak-konaklama-kapagi-karadeniz-otel-terasi.png",
+      "id": 9555,
+      "alt": "An illustrated boutique hotel terrace overlooking the Black Sea",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1672,
+      "height": 941
+    }
+  },
+  "beaches": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/beaches.webp",
+        "to": "uploads/2026/11/hmt-plajlar-hero-zonguldak-kayalik-deniz-pexels-1024x683.jpg",
+        "id": 9577,
+        "alt": "Green cliffs above the Black Sea on the Zonguldak coast",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-014.webp",
+        "to": "uploads/2026/11/hmt-filyos-marina-restaurant-dis-mekan-768x576.jpg",
+        "id": 9257,
+        "alt": "Filyos Marina Restaurant",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-025.webp",
+        "to": "uploads/2026/11/zng-025-otel-perla-768x466.jpg",
+        "id": 9264,
+        "alt": "Otel Perla",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-plajlar-hero-zonguldak-kayalik-deniz-pexels.jpg",
+      "id": 9577,
+      "alt": "Green cliffs above the Black Sea on the Zonguldak coast",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1800,
+      "height": 1200
+    }
+  },
+  "transport": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/transport.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-kent-sahil-pexels.jpg",
+        "id": 9585,
+        "alt": "Zonguldak’s waterfront on the Black Sea",
+        "role": "hero",
+        "priority": true
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-kent-sahil-pexels.jpg",
+      "id": 9585,
+      "alt": "Zonguldak’s waterfront on the Black Sea",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1800,
+      "height": 1200
+    }
+  },
+  "history": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/history.webp",
+        "to": "uploads/2026/11/hmt-tarih-madenci-aniti-hero-dosseman.jpg",
+        "id": 9685,
+        "alt": "The miners’ monument in Zonguldak",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-068.webp",
+        "to": "uploads/2026/11/zng-068-devrek-bastonevi-urun.jpg",
+        "id": 9278,
+        "alt": "Devrek Bastonevi ve Hediyelik Eşya",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-004.webp",
+        "to": "uploads/2026/11/zng-004-caycuma-koy-sofrasi.png",
+        "id": 9272,
+        "alt": "Çaycuma Köy Sofrası",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-tarih-madenci-aniti-hero-dosseman.jpg",
+      "id": 9685,
+      "alt": "The miners’ monument in Zonguldak",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1920,
+      "height": 1275
+    }
+  },
+  "shopping": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/shopping.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg",
+        "id": 9821,
+        "alt": "Traditional woven textiles and handmade bags on display",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-069.webp",
+        "to": "uploads/2026/11/zng-069-aynur-abla-768x492.jpg",
+        "id": 9274,
+        "alt": "Aynur Abla Yöresel Doğal Organik Ev Ürünleri",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-068.webp",
+        "to": "uploads/2026/11/zng-068-devrek-bastonevi-urun.jpg",
+        "id": 9278,
+        "alt": "Devrek Bastonevi ve Hediyelik Eşya",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-070.webp",
+        "to": "uploads/2026/11/zng-070-hafize-ana-manda-yogurdu.png",
+        "id": 9279,
+        "alt": "Hafize Ana Yöresel Ürünler ve Manda Yoğurdu",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg",
+      "id": 9821,
+      "alt": "Traditional woven textiles and handmade bags on display",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2048,
+      "height": 1149
+    }
+  },
+  "education": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/education.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-education-banner-beun.jpeg",
+        "id": 9702,
+        "alt": "The university campus overlooking the Black Sea in Zonguldak",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-005.webp",
+        "to": "uploads/2026/11/zng-005-cati-cafe.jpg",
+        "id": 9266,
+        "alt": "Çatı Cafe",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-egitim-hero-8617741.jpg",
+      "id": 9676,
+      "alt": "Students learning in a classroom",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "medical": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp",
+        "to": "uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg",
+        "id": 9755,
+        "alt": "Blue medical technology icons for the Zonguldak medical supplies guide",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-042.webp",
+        "to": "uploads/2026/11/zng-042-hacettepe-medikal-768x444.jpg",
+        "id": 9268,
+        "alt": "Zonguldak Hacettepe Medikal Sağlık Ürünleri",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg",
+      "id": 9755,
+      "alt": "Blue medical technology icons for the Zonguldak medical supplies guide",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1000,
+      "height": 625
+    }
+  },
+  "pharmacies": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/pharmacies.webp",
+        "to": "uploads/2026/11/zonguldak-eczaneler-kapak-pexels-shvets-9742765.jpg",
+        "id": 9732,
+        "alt": "Illustration of tablets, capsules and blister packs on a purple background",
+        "role": "hero",
+        "priority": true
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/zonguldak-eczaneler-kapak-pexels-shvets-9742765.jpg",
+      "id": 9732,
+      "alt": "Illustration of tablets, capsules and blister packs on a purple background",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2048,
+      "height": 1365
+    }
+  },
+  "private_clinics": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/private_clinics.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-ozel-klinikler-giris-pexels-sparkphotopro-10711075.jpg",
+        "id": 9736,
+        "alt": "Representative photograph of healthcare staff working in a clinic",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-052.webp",
+        "to": "uploads/2026/11/zng-052-anadolu-hastanesi.jpg",
+        "id": 9260,
+        "alt": "Özel Ereğli Anadolu Hastanesi",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-050.webp",
+        "to": "uploads/2026/11/zng-050-level-hospital-resepsiyon-768x512.jpg",
+        "id": 9259,
+        "alt": "Özel Zonguldak Level Hastanesi",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-ozel-klinikler-giris-pexels-sparkphotopro-10711075.jpg",
+      "id": 9736,
+      "alt": "Representative photograph of healthcare staff working in a clinic",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2048,
+      "height": 1388
+    }
+  },
+  "dentistry": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/dentistry.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg",
+        "id": 9741,
+        "alt": "Representative photograph of dental care tools next to the word “Smile”",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-054.webp",
+        "to": "uploads/2026/11/zng-054-armident-klinik-768x510.jpg",
+        "id": 9261,
+        "alt": "Armident Ağız ve Diş Sağlığı Polikliniği",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-053.webp",
+        "to": "uploads/2026/11/zng-053-aryadent-zonguldak-poliklinik-768x1024.jpeg",
+        "id": 9280,
+        "alt": "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-055.webp",
+        "to": "uploads/2026/11/zng-055-my-dental-resmi-galeri-768x576.webp",
+        "id": 9276,
+        "alt": "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg",
+      "id": 9741,
+      "alt": "Representative photograph of dental care tools next to the word “Smile”",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2048,
+      "height": 1365
+    }
+  },
+  "psychology": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/psychology.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-psikoloji-hero-yesil-beyin.png",
+        "id": 9743,
+        "alt": "Illustration of a head in profile with gears and science symbols",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-057.webp",
+        "to": "uploads/2026/11/zng-057-elmas-psikoloji-768x576.jpg",
+        "id": 9270,
+        "alt": "Elmas Psikoloji",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-056.webp",
+        "to": "uploads/2026/11/zng-056-selda-sefercik-resmi-gorsel-768x871.jpg",
+        "id": 9277,
+        "alt": "Selda Sefercik Psikolojik Danışmanlık ve Koçluk Merkezi",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-psikoloji-hero-yesil-beyin.png",
+      "id": 9743,
+      "alt": "Illustration of a head in profile with gears and science symbols",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1300,
+      "height": 650
+    }
+  },
+  "opticians": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/opticians.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-optikler-kapak-pexels-saliemolini-13430474.jpg",
+        "id": 9747,
+        "alt": "Four differently coloured eyeglass frames on a white background",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-060.webp",
+        "to": "uploads/2026/11/zng-060-karadeniz-optik-768x576.jpg",
+        "id": 9269,
+        "alt": "Zonguldak Karadeniz Optik",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-optikler-kapak-pexels-saliemolini-13430474.jpg",
+      "id": 9747,
+      "alt": "Four differently coloured eyeglass frames on a white background",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2048,
+      "height": 950
+    }
+  },
+  "hearing_aids": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/hearing_aids.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-isitme-cihazlari-kapak.webp",
+        "id": 9752,
+        "alt": "An ear model with behind-the-ear and in-ear hearing aids",
+        "role": "hero",
+        "priority": true
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-isitme-cihazlari-kapak.webp",
+      "id": 9752,
+      "alt": "An ear model with behind-the-ear and in-ear hearing aids",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1600,
+      "height": 1000
+    }
+  },
+  "economy": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/economy.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-ekonomi-erdemir-gercek-fotograf-scaled.jpg",
+        "id": 9759,
+        "alt": "The Erdemir steelworks in Karadeniz Ereğli",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-071.webp",
+        "to": "uploads/2026/11/zng-071-erdemir-fabrika-768x512.jpg",
+        "id": 9267,
+        "alt": "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-072.webp",
+        "to": "uploads/2026/11/zng-072-tatmetal-768x433.jpg",
+        "id": 9275,
+        "alt": "Tatmetal Çelik Sanayi ve Ticaret A.Ş.",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-073.webp",
+        "to": "uploads/2026/11/hmt-creavit-gokcebey-fabrika-dis-cephesi-768x310.jpg",
+        "id": 9256,
+        "alt": "Çanakçılar Şirketler Grubu / Creavit",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-ekonomi-erdemir-gercek-fotograf-scaled.jpg",
+      "id": 9759,
+      "alt": "The Erdemir steelworks in Karadeniz Ereğli",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2560,
+      "height": 1702
+    }
+  },
+  "municipality": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/municipality.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
+        "id": 9658,
+        "alt": "Zonguldak city centre and harbour on the Black Sea",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-071.webp",
+        "to": "uploads/2026/11/zng-071-erdemir-fabrika-768x512.jpg",
+        "id": 9267,
+        "alt": "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
+      "id": 9658,
+      "alt": "Zonguldak city centre and harbour on the Black Sea",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "sports": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/sports.webp",
+        "to": "uploads/2026/11/hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg",
+        "id": 9790,
+        "alt": "Representative photograph of a runner on an athletics track",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-021.webp",
+        "to": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+        "id": 9255,
+        "alt": "Dedeman Zonguldak",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg",
+      "id": 9790,
+      "alt": "Representative photograph of a runner on an athletics track",
+      "role": "share",
+      "old_id": 1364,
+      "width": 2000,
+      "height": 1333
+    }
+  },
+  "about": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/about.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
+        "id": 9658,
+        "alt": "Zonguldak city centre and harbour on the Black Sea",
+        "role": "hero",
+        "priority": true
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-021.webp",
+        "to": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+        "id": 9255,
+        "alt": "Dedeman Zonguldak",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      },
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-business-art/zng-014.webp",
+        "to": "uploads/2026/11/hmt-filyos-marina-restaurant-dis-mekan-768x576.jpg",
+        "id": 9257,
+        "alt": "Filyos Marina Restaurant",
+        "role": "card",
+        "match_alt": "Representative category artwork"
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-ulasim-gercek-37291183.jpg",
+      "id": 9658,
+      "alt": "Zonguldak city centre and harbour on the Black Sea",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "health": {
+    "images": [
+      {
+        "from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak/liman.webp",
+        "to": "uploads/2026/11/hmt-zonguldak-medikal-hero.jpg",
+        "id": 9134,
+        "alt": "Medical equipment in a hospital",
+        "role": "hero",
+        "priority": true
+      }
+    ],
+    "share": {
+      "from": "uploads/2026/10/Unknown-1.jpeg",
+      "to": "uploads/2026/11/hmt-zonguldak-medikal-hero.jpg",
+      "id": 9134,
+      "alt": "Medical equipment in a hospital",
+      "role": "share",
+      "old_id": 1364,
+      "width": 1600,
+      "height": 2399
+    }
+  }
+}

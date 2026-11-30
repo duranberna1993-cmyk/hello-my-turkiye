@@ -1,0 +1,75 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "sports",
+  "part": 3,
+  "cities": {
+    "gumushane": {
+      "tr": null,
+      "en": null
+    },
+    "hakkari": {
+      "tr": null,
+      "en": null
+    },
+    "hatay": {
+      "tr": null,
+      "en": null
+    },
+    "igdir": {
+      "tr": null,
+      "en": null
+    },
+    "isparta": {
+      "tr": null,
+      "en": null
+    },
+    "istanbul": {
+      "tr": null,
+      "en": null
+    },
+    "izmir": {
+      "tr": null,
+      "en": null
+    },
+    "kahramanmaras": {
+      "tr": null,
+      "en": null
+    },
+    "karabuk": {
+      "tr": null,
+      "en": null
+    },
+    "karaman": {
+      "tr": null,
+      "en": null
+    },
+    "kars": {
+      "tr": null,
+      "en": null
+    },
+    "kastamonu": {
+      "tr": null,
+      "en": null
+    },
+    "kayseri": {
+      "tr": null,
+      "en": null
+    },
+    "kilis": {
+      "tr": null,
+      "en": null
+    },
+    "kirikkale": {
+      "tr": null,
+      "en": null
+    },
+    "kirklareli": {
+      "tr": null,
+      "en": null
+    },
+    "kirsehir": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

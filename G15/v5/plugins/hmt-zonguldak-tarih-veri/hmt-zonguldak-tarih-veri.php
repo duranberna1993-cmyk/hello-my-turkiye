@@ -1,0 +1,280 @@
+<?php
+/**
+ * Plugin Name: HMT Zonguldak Tarih - Yalnız İçerik Verisi
+ * Description: Yalnız Zonguldak Tarih ve Kültür görünümü: 15 doğrulanmış anlatım, tarihî fotoğraflar, bu konuya özgü editoryal süslemeler ve SEO.
+ * Version: 1.1.1
+ * Author: Hello My Türkiye
+ */
+defined('ABSPATH') || exit;
+
+final class HMT_Zonguldak_Tarih_Verisi_V100 {
+    private const PAGE_ID = 6984;
+    private const HERO_MEDIA_ID = 9685; // Zonguldak Madenciler Anıtı: gerçek, lisanslı fotoğraf
+    private const FOCUS = 'Zonguldak tarih ve kültür rehberi';
+    private const TITLE = 'Zonguldak Tarih ve Kültür Rehberi | Tios, Maden, Ereğli';
+    private const DESC = 'Zonguldak tarih ve kültür rehberi: Tios Antik Kenti, Cehennemağzı Mağaraları, Gazi Alemdar, Maden Müzesi, Filyos Kalesi ve Devrek bastonu.';
+
+    public static function boot(): void {
+        // Mevcut Central Core şablonuna VERİ ekle: yeni HTML/CSS şablonu oluşturma.
+        add_filter('hmt_bridge_content', [__CLASS__, 'provide'], 99, 4);
+        add_filter('hmt_integrated_city_profile', [__CLASS__, 'hero'], 99, 3);
+        // Yalnızca içerik bölümlerine görsel ve dekoratif işaret ekle; mevcut bannerları taşı.
+        add_filter('the_content', [__CLASS__, 'content_finish'], 999, 1);
+        add_action('wp_enqueue_scripts', [__CLASS__, 'styles'], 99);
+        // Final server HTML: ThinkRank and Rank Math SEO duplicates are resolved ONLY for history.
+        add_action('template_redirect', [__CLASS__, 'output_start'], 0);
+        // Konu başına sanal URL: il ana sayfasındaki genel Rank Math meta ayarlarına dokunma.
+        add_filter('rank_math/frontend/title', [__CLASS__, 'seo_title'], 999);
+        add_filter('rank_math/frontend/description', [__CLASS__, 'seo_description'], 999);
+        add_filter('rank_math/frontend/canonical', [__CLASS__, 'seo_canonical'], 999);
+        add_filter('rank_math/opengraph/url', [__CLASS__, 'seo_canonical'], 999);
+        add_filter('rank_math/opengraph/facebook/og_title', [__CLASS__, 'seo_title'], 999);
+        add_filter('rank_math/opengraph/facebook/og_description', [__CLASS__, 'seo_description'], 999);
+        add_filter('rank_math/opengraph/facebook/og_image', [__CLASS__, 'seo_image'], 999);
+        add_filter('rank_math/opengraph/twitter/og_title', [__CLASS__, 'seo_title'], 999);
+        add_filter('rank_math/opengraph/twitter/og_description', [__CLASS__, 'seo_description'], 999);
+        add_filter('rank_math/opengraph/twitter/og_image', [__CLASS__, 'seo_image'], 999);
+    }
+
+    private static function target(): bool {
+        // G15: unified scope; BOTH TR #6984 and EN #6985; city+topic+lang separated; verified Polylang pairing.
+        // The original Turkish renderer is preserved; TR-only conditions are not removed blindly.
+        if (function_exists('hmt_g15_is_target')) { return hmt_g15_is_target('history'); }
+        if (is_admin() || !is_page(self::PAGE_ID) || is_preview() || get_post_status(self::PAGE_ID) !== 'publish') { return false; }
+        if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || sanitize_key(wp_unslash($_GET['hmt_konu'])) !== 'history') { return false; }
+        return !function_exists('pll_get_post_language') || pll_get_post_language(self::PAGE_ID, 'slug') === 'tr';
+    }
+
+    private static function payload(): array {
+        static $cache = null;
+        if ($cache !== null) { return $cache; }
+        $raw = @file_get_contents(__DIR__ . '/icerik.json');
+        $decoded = $raw ? json_decode($raw, true) : null;
+        $cache = is_array($decoded) && count((array)($decoded['sections'] ?? [])) === 15 ? $decoded : [];
+        return $cache;
+    }
+
+    private static function payload_en(): array {
+        static $cache = null;
+        if ($cache !== null) { return $cache; }
+        $raw = @file_get_contents(__DIR__ . '/icerik-en.json');
+        $decoded = $raw ? json_decode($raw, true) : null;
+        $cache = is_array($decoded) && count((array)($decoded['sections'] ?? [])) === 15 ? $decoded : [];
+        return $cache;
+    }
+
+    public static function provide($current, $city, $topic, $lang) {
+        if (!self::target() || $city !== 'zonguldak' || $topic !== 'history' ||
+            !in_array($lang, ['tr','en'], true) ||
+            !is_array($current) || !in_array((string)($current['editorial_status'] ?? ''), ['approved','verified'], true)) {
+            return $current;
+        }
+        $p = $lang === 'en' ? self::payload_en() : self::payload();
+        if (!$p) { return $current; }
+        // Tek tarih rehberi: kullanıcı tarafından verilen 15 bölüm ve tek giriş.
+        // Önceki 10 tekrar bölümü, yeni bölümlerle birleştirilmez.
+        $current['content'] = trim((string)$p['intro']);
+        $new_sections = [];
+        foreach ($p['sections'] as $entry) {
+            $new_sections[] = [
+                'heading' => (string)($entry['heading'] ?? ''),
+                'paragraphs' => (array)($entry['paragraphs'] ?? []),
+                'links' => []
+            ];
+        }
+        $current['sections'] = $new_sections;
+        $current['sources'] = array_values(array_unique(array_merge(
+            array_filter((array)($current['sources'] ?? []), 'is_string'),
+            (array)($p['sources'] ?? [])
+        )));
+        return $current;
+    }
+
+    public static function hero($profile, $city, $lang) {
+        if (!self::target() || $city !== 'zonguldak' || !in_array($lang,['tr','en'],true) ||
+            !wp_attachment_is_image(self::HERO_MEDIA_ID)) { return $profile; }
+        if (!is_array($profile)) { $profile = []; }
+        $profile['image_id'] = self::HERO_MEDIA_ID;
+        return $profile;
+    }
+
+    public static function styles(): void {
+        if (!self::target()) { return; }
+        wp_enqueue_style(
+            'hmt-zonguldak-history-unique',
+            plugins_url('assets/history.css', __FILE__),
+            [], '1.1.1'
+        );
+    }
+
+    public static function content_finish($html) {
+        if (hmt_g15_lang()==='en') { return $html; }
+        if (!self::target() || !is_main_query() || !in_the_loop() ||
+            (int)get_the_ID() !== (int)get_queried_object_id() || !is_string($html) ||
+            strpos($html, 'id="hmtip-guide-section-14"') === false ||
+            strpos($html, 'id="hmtip-topic-guide"') === false ||
+            strpos($html, 'hmt-zk-history-data-v2') !== false) { return $html; }
+
+        $payload = self::payload();
+        if (!$payload || count((array)$payload['sections']) !== 15) { return $html; }
+        // Do not show the 25-item navigational duplication. The section texts stay.
+        $html = preg_replace('~<nav class="hmtmotion__topic-index"[^>]*>.*?</nav>~s', '', $html, 1) ?: $html;
+
+        $motifs = ['scroll','column','castle','museum','ship','amphora','castle','gem','museum','factory','train','leaf','scroll','museum','book'];
+        $kickers = [
+            'TARİHİN KATMANLARI','ANTİK KARADENİZ','EFSANE VE İNANÇ','MÜZE VE KENT BELLEĞİ',
+            'MİLLÎ MÜCADELE','ARKEOLOJİ','KIYI SAVUNMASI','KARAELMASIN HİKÂYESİ',
+            'MADENCİLİK MİRASI','SANAYİ VE ŞEHİR','DEMİRYOLU HAFIZASI','YAŞAYAN ZANAAT',
+            'GELENEKSEL DOKUMA','ETNOGRAFİ','YAŞAYAN KÜLTÜR'
+        ];
+        $photos = [
+            2=>9686, // Cehennemağzı Mağaraları
+            3=>9672, // Ereğli Müzesinin gerçek konağı
+            6=>9687, // Filyos Kalesi
+            9=>9673, // Zonguldak'ta gerçek maden ekipmanları
+            11=>9432, // Devrek bastonu
+            12=>9694, // Zonguldak Elpek bezi
+        ];
+        $buttons = [
+            0 => ['İlin tarihçesini incele', 'https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html'],
+            4 => ['Gazi Alemdar Müze Gemisi', 'https://www.kdzeregli.bel.tr/detay/61-gazi-alemdar-gemi-muzesi'],
+            8 => ['Maden Müzesini tanı', 'https://www.zonguldakmadenmuzesi.com/'],
+            14=> ['Zonguldak gezi noktaları', add_query_arg('hmt_konu','places',get_permalink(self::PAGE_ID))]
+        ];
+        $motif_base = plugins_url('assets/topic-motifs/', 'hmt-design-center/hmt-design-center.php');
+        for ($i=0; $i<15; $i++) {
+            $needle = '<section class="hmtmotion__topic-section" id="hmtip-guide-section-' . $i . '">';
+            if (substr_count($html, $needle) !== 1) { return $html; }
+            $has_photo = isset($photos[$i]) && wp_attachment_is_image($photos[$i]);
+            $mode = $has_photo ? ' hmt-zk-history__chapter--photo' : ' hmt-zk-history__chapter--text';
+            if (in_array($i, [0,5,8,12,14], true)) { $mode .= ' hmt-zk-history__chapter--feature'; }
+            $section_open = '<section class="hmtmotion__topic-section hmt-zk-history__chapter' . $mode . '" id="hmtip-guide-section-' . $i . '">';
+            $html = str_replace($needle, $section_open, $html);
+            $seal = '<span class="hmt-zk-history__seal" aria-hidden="true" style="--hmt-zk-seal:url(' . esc_url($motif_base . $motifs[$i] . '.svg') . ')"></span>';
+            $eyebrow = '<span class="hmt-zk-history__eyebrow">' . esc_html(str_pad((string)($i+1),2,'0',STR_PAD_LEFT) . ' · ' . $kickers[$i]) . '</span>';
+            // Intro marks go inside the existing heading (no new heading or card system).
+            $pattern = '~(<section class="hmtmotion__topic-section hmt-zk-history__chapter[^>]*" id="hmtip-guide-section-' . $i . '">\s*<h3\b[^>]*>)~s';
+            $html = preg_replace_callback($pattern, static function($m) use ($seal, $eyebrow) {
+                return $m[1] . $seal . $eyebrow;
+            }, $html, 1) ?: $html;
+            if ($has_photo) {
+                $photo_id = $photos[$i];
+                $img = wp_get_attachment_image($photo_id, 'large', false, [
+                    'loading' => 'lazy', 'decoding'=>'async',
+                    'alt'=>(string)get_post_meta($photo_id,'_wp_attachment_image_alt',true)
+                ]);
+                if ($img) {
+                    $caption = trim(wp_strip_all_tags((string)wp_get_attachment_caption($photo_id)));
+                    $fig = '<figure class="hmt-zk-history__image">' . $img .
+                        ($caption ? '<figcaption>' . esc_html($caption) . '</figcaption>' : '') . '</figure>';
+                    $html = self::append_to_section($html, $i, $fig);
+                }
+            }
+            if (isset($buttons[$i])) {
+                [$label,$url] = $buttons[$i];
+                $link = '<div class="hmtmotion__topic-actions hmt-zk-history__actions"><a href="' . esc_url($url) . '"' .
+                    (strpos($url, home_url()) !== 0 ? ' target="_blank" rel="noopener noreferrer"' : '') .
+                    '>' . esc_html($label) . ' <span aria-hidden="true">↗</span></a></div>';
+                $html = self::append_to_section($html, $i, $link);
+            }
+        }
+        $closing = '<p class="hmt-zk-history__closing"><em>' . esc_html((string)$payload['closing']) . '</em></p>';
+        $html = self::append_to_section($html, 14, $closing);
+        return '<!-- hmt-zk-history-data-v2 -->' . $html;
+    }
+
+    private static function append_to_section(string $html, int $i, string $addition): string {
+        $pattern = '~(<section class="hmtmotion__topic-section hmt-zk-history__chapter[^>]*" id="hmtip-guide-section-' . $i . '">.*?)(</section>)~s';
+        return preg_replace_callback($pattern, static function($m) use ($addition) {
+            return $m[1] . $addition . $m[2];
+        }, $html, 1) ?: $html;
+    }
+
+    public static function output_start(): void {
+        if (self::target() && !is_feed() && !wp_doing_ajax() && !wp_is_json_request()) {
+            ob_start([__CLASS__, 'final_output']);
+        }
+    }
+
+    public static function final_output($html) {
+        if (!is_string($html) || strpos($html, 'hmt-zk-history-data-v2') === false ||
+            strpos($html, 'id="hmtip-guide-section-14"') === false ||
+            strpos($html, '<head') === false) { return $html; }
+
+        // Scope the historic decoration to this topic only; preserve the global wrapper and site header/footer.
+        $html = str_replace('<section class="hmtip hmtip--motion hmtip--topic" lang="tr">', '<section class="hmtip hmtip--motion hmtip--topic hmt-zk-history" lang="tr">', $html);
+        $hero = wp_get_attachment_image_url(self::HERO_MEDIA_ID, 'full');
+        if ($hero) {
+            $new_img = '<img src="' . esc_url($hero) . '" alt="Zonguldak Madenciler Anıtı; kentteki taşkömürü madenciliğinin tarihî mirası" fetchpriority="high" decoding="async">';
+            $html = preg_replace_callback(
+                '~(<header class="hmtip__hero hmtmotion__cover">\s*)<img\b[^>]*>~s',
+                static function($m) use ($new_img) { return $m[1] . $new_img; }, $html, 1
+            ) ?: $html;
+        }
+
+        // Historic hero wording: leave existing markup and button classes unchanged.
+        $html = str_replace('<h2>Tarih &amp; Kültür</h2>', '<h2>Zonguldak Tarih ve Kültür Rehberi</h2>', $html);
+        $html = str_replace('Zonguldak, 1 Nisan 1924 tarihinde il statüsü kazanmıştır. Kentin tarihi, Karadeniz kıyısındaki yerleşimler ve kömür madenciliğiyle şekillenmiştir.', 'Antik Herakleia’dan Filyos’un taşlarına, maden ocaklarından Devrek ustalarının el emeğine uzanan gerçek hikâyeleri keşfedin.', $html);
+        // Existing Central Banner blocks are MOVED intact; no new banner card or template.
+        $top = self::zone($html, 'top');
+        $bottom = self::zone($html, 'bottom');
+        if ($top !== '' && $bottom !== '' &&
+            preg_match('~<section class="hmtmotion__topic-section[^"]*" id="hmtip-guide-section-3">.*?</section>~s', $html) &&
+            preg_match('~<section class="hmtmotion__topic-section[^"]*" id="hmtip-guide-section-12">.*?</section>~s', $html)) {
+            $html = str_replace($top, '', $html);
+            $html = str_replace($bottom, '', $html);
+            $html = preg_replace_callback('~(<section class="hmtmotion__topic-section[^"]*" id="hmtip-guide-section-3">.*?</section>)~s',
+                static function($m) use ($top) { return $m[1] . $top; }, $html, 1) ?: $html;
+            $html = preg_replace_callback('~(<section class="hmtmotion__topic-section[^"]*" id="hmtip-guide-section-12">.*?</section>)~s',
+                static function($m) use ($bottom) { return $m[1] . $bottom; }, $html, 1) ?: $html;
+        }
+
+        // Rank Math prints this virtual topic's correct title, description, OG and image.
+        // ThinkRank prints duplicate GENERIC city tags from the same base WP page ID.
+        // Remove ONLY those extra ThinkRank blocks in this history URL's final HTML.
+        $blocks = [
+            '~<!-- ThinkRank SEO Meta Description -->.*?<!-- /ThinkRank SEO Meta Description -->~s',
+            '~<!-- ThinkRank SEO Open Graph Tags \(Enhanced\) -->.*?<!-- /ThinkRank SEO Open Graph Tags -->~s',
+            '~<!-- ThinkRank SEO Twitter Card Tags \(Enhanced\) -->.*?<!-- /ThinkRank SEO Twitter Card Tags -->~s',
+        ];
+        foreach ($blocks as $pattern) { $html = preg_replace($pattern, '', $html, 1) ?: $html; }
+        $canon = esc_url(add_query_arg('hmt_konu', 'history', get_permalink(self::PAGE_ID)));
+        $html = preg_replace(
+            '~<!-- ThinkRank SEO Canonical URL -->.*?<!-- /ThinkRank SEO Canonical URL -->~s',
+            '<!-- HMT history-only canonical -->' . "\n" . '<link rel="canonical" href="' . $canon . '">',
+            $html, 1
+        ) ?: $html;
+        return $html;
+    }
+
+    private static function zone(string $html, string $position): string {
+        $mark = '<div class="hmtcb-topic-placement" data-hmtcb-topic="history" data-hmtcb-placement="' . $position . '">';
+        if (substr_count($html, $mark) !== 1) { return ''; }
+        $start = strpos($html, $mark);
+        $end = strpos($html, '</section></div>', $start);
+        if ($end === false) { return ''; }
+        return substr($html, $start, $end + strlen('</section></div>') - $start);
+    }
+
+    public static function seo_title($value) {
+        if (!self::target()) return $value;
+        return hmt_g15_lang()==='en'
+            ? 'Zonguldak History and Culture Guide | Tios, Mining and Ereğli'
+            : self::TITLE;
+    }
+    public static function seo_description($value) {
+        if (!self::target()) return $value;
+        return hmt_g15_lang()==='en'
+            ? 'Explore Zonguldak history and culture: ancient Tios, Cehennemağzı Caves, Ereğli Museum, coal heritage, Filyos Castle and Devrek bastons.'
+            : self::DESC;
+    }
+    public static function seo_canonical($value) {
+        return self::target() ? add_query_arg('hmt_konu', 'history', hmt_g15_root_url()) : $value;
+    }
+    public static function seo_image($value) {
+        if (!self::target()) { return $value; }
+        $url = wp_get_attachment_image_url(self::HERO_MEDIA_ID, 'full');
+        return $url ?: $value;
+    }
+}
+add_action('plugins_loaded', ['HMT_Zonguldak_Tarih_Verisi_V100', 'boot']);
