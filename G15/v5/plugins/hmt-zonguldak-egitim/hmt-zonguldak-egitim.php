@@ -164,7 +164,8 @@ final class HMT_Zonguldak_Egitim_Isolated {
   echo $h;
  }
  public static function schema(){if(!self::target())return;$d=self::data();if(!$d)return;$url=self::canonical('');$items=[];
-  foreach($d['sections'] as $i=>$s)$items[]=['@type'=>'ListItem','position'=>$i+1,'name'=>$s[2],'url'=>$url.'#hmted-'.$s[0]];
+  $anchors=['preschool'=>'hmtedu2-okul-oncesi','secondary'=>'hmtedu2-koklu-liseler','university'=>'hmtedu2-universite','vocational'=>'hmtedu2-mesleki-teknik','courses'=>'hmtedu2-halk-egitimi','special'=>'hmtedu2-ozel-egitim','exam'=>'hmtedu2-sinavlar-burslar','library'=>'hmtedu2-kutuphaneler-bilim'];
+  foreach($d['sections'] as $i=>$s)$items[]=['@type'=>'ListItem','position'=>$i+1,'name'=>$s[2],'url'=>$url.'#'.($anchors[$s[0]]??'hmted-'.$s[0])];
   $schema=['@context'=>'https://schema.org','@type'=>'ItemList','name'=>hmt_g15_lang()==='en'?'Education Guide Topics in Zonguldak':'Zonguldak Eğitim Rehberi Konuları','inLanguage'=>hmt_g15_lang()==='en'?'en':'tr-TR','itemListElement'=>$items];
   echo '<script type="application/ld+json">'.wp_json_encode($schema,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).'</script>';
  }

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: HMT Zonguldak Eğitim — Editoryal İçerik Katmanı
- * Description: Sadece Zonguldak Türkçe Eğitim görünümündeki editoryal içerikleri yerinde yeniler. Mevcut merkezi banner HTML'sini ve eğitim görünümü dışındaki bütün sayfaları korur. Devre dışı bırakılarak eski görünüme dönülebilir.
- * Version: 1.2.2
+ * Description: Zonguldak Türkçe ve İngilizce eğitim görünümündeki editoryal içerikleri yerinde yeniler. Mevcut merkezi banner HTML'sini ve eğitim görünümü dışındaki bütün sayfaları korur. Devre dışı bırakılarak eski görünüme dönülebilir.
+ * Version: 1.3.0
  * Author: Hello My Türkiye
  * Requires PHP: 7.4
  */
@@ -37,7 +37,8 @@ function hmtedu2_rewrite_html($html){
     $bannerStart=strrpos(substr($existing,0,$bannerMarker),'<div');
     $banner=hmtedu2_extract_balanced($existing,$bannerStart,'div');
     if ($banner===false) {return $html;}
-    $file=__DIR__.'/education.html';
+    $english=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+    $file=__DIR__.'/'.($english?'education-en.html':'education.html');
     if (!is_readable($file)) {return $html;}
     $replacement=file_get_contents($file);
     if (!is_string($replacement) || strpos($replacement,'<!-- HMT_EXISTING_BANNER -->')===false){return $html;}
@@ -65,27 +66,53 @@ function hmtedu2_rewrite_html($html){
     return $updated;
 }
 add_action('template_redirect',function(){
-    if (!hmtedu2_is_target() || (function_exists('hmt_g15_lang') && hmt_g15_lang() === 'en')) { return; }
+    if (!hmtedu2_is_target()) { return; }
     ob_start('hmtedu2_rewrite_html');
 },0);
 add_action('wp_enqueue_scripts',function(){
     if(!hmtedu2_is_target()){return;}
-    wp_enqueue_style('hmtedu2-editorial',plugins_url('assets/education.css',__FILE__),array(),'1.2.2');
-    wp_enqueue_script('hmtedu2-editorial',plugins_url('assets/education.js',__FILE__),array(),'1.2.2',true);
+    wp_enqueue_style('hmtedu2-editorial',plugins_url('assets/education.css',__FILE__),array(),'1.3.0');
+    wp_enqueue_script('hmtedu2-editorial',plugins_url('assets/education.js',__FILE__),array(),'1.3.0',true);
 },99);
-add_filter('rank_math/frontend/title',function($title){return hmtedu2_is_target()?'Zonguldak Eğitim Rehberi | Üniversiteler, Liseler ve Kurslar | Hello My Türkiye':$title;},99);
-add_filter('rank_math/frontend/description',function($desc){return hmtedu2_is_target()?'Zonguldak eğitim rehberi: BEUN, köklü liseler, mesleki eğitim, halk eğitim kursları, BİLSEM, kütüphaneler, sınavlar ve yurt bilgileri.':$desc;},99);
+function hmtedu2_english(){
+    return function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+}
+add_filter('rank_math/frontend/title',function($title){
+    if(!hmtedu2_is_target())return $title;
+    return hmtedu2_english()?'Zonguldak Education Guide | Universities, Schools and Courses | Hello My Türkiye':'Zonguldak Eğitim Rehberi | Üniversiteler, Liseler ve Kurslar | Hello My Türkiye';
+},99);
+add_filter('rank_math/frontend/description',function($desc){
+    if(!hmtedu2_is_target())return $desc;
+    return hmtedu2_english()?'Zonguldak education guide: BEUN, established high schools, vocational training, public education courses, BİLSEM, libraries, exams and student housing.':'Zonguldak eğitim rehberi: BEUN, köklü liseler, mesleki eğitim, halk eğitim kursları, BİLSEM, kütüphaneler, sınavlar ve yurt bilgileri.';
+},99);
 add_filter('rank_math/json_ld',function($data,$jsonld){
     if(!hmtedu2_is_target() || !is_array($data)){return $data;}
-    $data['hmt_education_list']=array('@type'=>'ItemList','@id'=>home_url('/sehirler/zonguldak/?hmt_konu=education#bolumler'),'name'=>'Zonguldak Eğitim Rehberi Konuları','itemListElement'=>array(
-      array('@type'=>'ListItem','position'=>1,'name'=>'Okul Öncesi ve İlkokul Eğitimi'),
-      array('@type'=>'ListItem','position'=>2,'name'=>'Köklü Liseler, Ortaokullar ve Tercihler'),
-      array('@type'=>'ListItem','position'=>3,'name'=>'Yükseköğretim ve Üniversite Yaşamı'),
-      array('@type'=>'ListItem','position'=>4,'name'=>'Mesleki ve Teknik Eğitim'),
-      array('@type'=>'ListItem','position'=>5,'name'=>'Halk Eğitimi ve Hayat Boyu Öğrenme'),
-      array('@type'=>'ListItem','position'=>6,'name'=>'Özel Eğitim ve Rehberlik'),
-      array('@type'=>'ListItem','position'=>7,'name'=>'Sınavlar, Kayıtlar, Burslar ve Yurtlar'),
-      array('@type'=>'ListItem','position'=>8,'name'=>'Kütüphaneler, BİLSEM ve Bilim Atölyeleri')));
+    $en=hmtedu2_english();
+    $url=function_exists('hmt_g15_canonical')?hmt_g15_canonical('education'):home_url('/sehirler/zonguldak/?hmt_konu=education');
+    $sections=$en?array(
+      'hmtedu2-okul-oncesi'=>'Preschool and Primary Education',
+      'hmtedu2-koklu-liseler'=>'Established High Schools, Middle Schools and Preferences',
+      'hmtedu2-universite'=>'Higher Education and University Life',
+      'hmtedu2-mesleki-teknik'=>'Vocational and Technical Education',
+      'hmtedu2-halk-egitimi'=>'Public Education and Lifelong Learning',
+      'hmtedu2-ozel-egitim'=>'Special Education and Guidance',
+      'hmtedu2-sinavlar-burslar'=>'Exams, Registration, Scholarships and Housing',
+      'hmtedu2-kutuphaneler-bilim'=>'Libraries, BİLSEM and Science Workshops'
+    ):array(
+      'hmtedu2-okul-oncesi'=>'Okul Öncesi ve İlkokul Eğitimi',
+      'hmtedu2-koklu-liseler'=>'Köklü Liseler, Ortaokullar ve Tercihler',
+      'hmtedu2-universite'=>'Yükseköğretim ve Üniversite Yaşamı',
+      'hmtedu2-mesleki-teknik'=>'Mesleki ve Teknik Eğitim',
+      'hmtedu2-halk-egitimi'=>'Halk Eğitimi ve Hayat Boyu Öğrenme',
+      'hmtedu2-ozel-egitim'=>'Özel Eğitim ve Rehberlik',
+      'hmtedu2-sinavlar-burslar'=>'Sınavlar, Kayıtlar, Burslar ve Yurtlar',
+      'hmtedu2-kutuphaneler-bilim'=>'Kütüphaneler, BİLSEM ve Bilim Atölyeleri'
+    );
+    $items=array();
+    foreach($sections as $id=>$name){
+      $items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$url.'#'.$id);
+    }
+    $data['hmt_education_list']=array('@type'=>'ItemList','@id'=>$url.'#hmtedu2-guide','name'=>$en?'Zonguldak Education Guide topics':'Zonguldak Eğitim Rehberi Konuları','itemListElement'=>$items);
     return $data;
 },99,2);
 register_activation_hook(__FILE__,function(){if(function_exists('do_action')){do_action('litespeed_purge_all');}});
