@@ -68,8 +68,9 @@ function hmts_move_bottom_banner($html){
  * just their distinct headings/paragraphs without deleting neighboring content.
  */
 function hmts_remove_legacy_sports_notes($html){
- $needle='Çocuklar ve yetişkinler için seçenekler';
- $old='Maç veya etkinlik gününüz';
+ $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+ $needle=$en?'Options for children and adults':'Çocuklar ve yetişkinler için seçenekler';
+ $old=$en?'Match and event days':'Maç veya etkinlik gününüz';
  $pos=stripos($html,$needle);
  if($pos===false)return $html;
  $window_start=max(0,$pos-18000);
@@ -82,12 +83,12 @@ function hmts_remove_legacy_sports_notes($html){
    $part=substr($html,$begin,$end-$begin);
    if(stripos($part,$needle)===false||stripos($part,$old)===false)continue;
    if(stripos($part,'hmts-section')!==false||stripos($part,'hmtcb-topic-placement')!==false||stripos($part,'hmtmotion-more-guides')!==false)continue;
-   if(!preg_match('~<h2[^>]*>[^<]*Spor\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak[^<]*</h2>~iu',$part))continue;
+   if(!preg_match('~<h2[^>]*>[^<]*(?:Spor|Sports)\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak[^<]*</h2>~iu',$part))continue;
    return substr($html,0,$begin).substr($html,$end);
   }
  }
  // Conservative fallback deletes only the explicitly duplicated heading/notes.
- $html=preg_replace('~<h2[^>]*>\s*Spor\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak\s*</h2>~iu','',$html,1);
+ $html=preg_replace('~<h2[^>]*>\s*(?:Spor|Sports)\s*(?:·|&middot;|&#183;|&#x[bB]7;)\s*Zonguldak\s*</h2>~iu','',$html,1);
  foreach(array($needle,$old) as $h){
   $html=preg_replace('~<h3[^>]*>\s*'.preg_quote($h,'~').'\s*</h3>\s*<p[^>]*>.*?</p>~isu','',$html,1);
  }
