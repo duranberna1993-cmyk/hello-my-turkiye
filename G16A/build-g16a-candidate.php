@@ -1,7 +1,7 @@
 <?php
 /**
  * G16-A fail-closed patch builder. Builds a separate candidate from the exact
- * server original. Never run this against the masked review copy.
+ * server original. Never use the masked review copy as input.
  * Usage: php build-g16a-candidate.php original.php candidate.php
  */
 const G16A_SOURCE_SHA256 = 'e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5';
@@ -35,7 +35,7 @@ $source = file_get_contents($input);
 if ($source === false || !hash_equals(G16A_SOURCE_SHA256, hash('sha256', $source))) g16a_fail('Original SHA-256 mismatch; no output written.');
 $protectedBefore = g16a_protected($source);
 
-$helpers = <<<'PHP'
+$helpers = <<<'PATCH'
     private static function current_language() {
         return function_exists('pll_current_language') && pll_current_language('slug') === 'en' ? 'en' : 'tr';
     }
@@ -66,10 +66,10 @@ $helpers = <<<'PHP'
         }
         return home_url($fallback);
     }
-PHP;
+PATCH;
 g16a_replace($source, '    private static function page_url($listing_id = 0) {', '    private static function is_eligible($listing_id) {', $helpers."\n");
 
-$link = <<<'PHP'
+$link = <<<'PATCH'
     private static function link_markup($listing_id, $lang = 'tr') {
         $lang = $lang === 'en' ? 'en' : 'tr';
         if (!self::is_eligible($listing_id)) { return ''; }
@@ -79,19 +79,19 @@ $link = <<<'PHP'
         }
         return '<a class="hmtfood__claim" href="'.esc_url(self::page_url($listing_id, $lang)).'">'.esc_html(self::text($lang, 'İşletmeni Sahiplen', 'Claim this business')).' &rarr;</a>';
     }
-PHP;
+PATCH;
 g16a_replace($source, '    private static function link_markup(', '    private static function listing_index(', $link."\n");
 
-$form = <<<'PHP'
+$form = <<<'PATCH'
     public static function form() {
         if (!self::is_test_site()) { return ''; }
         $lang = self::current_language();
         $id = isset($_GET['listing_id']) ? absint($_GET['listing_id']) : 0;
+        $t = static function($tr, $en) use ($lang) { return esc_html(HMT_Listing_Claims_100::text($lang, $tr, $en)); };
         if (!self::is_eligible($id)) {
-            return '<div class="hmt-claim-form hmt-claim-form--error"><p>'.esc_html(self::text($lang, 'Geçerli bir işletme kaydı seçilmedi. Lütfen işletme detayındaki sahiplenme bağlantısını kullanın.', 'No valid business listing was selected. Please use the claim link on the business detail page.')).'</p></div>';
+            return '<div class="hmt-claim-form hmt-claim-form--error"><p>'.$t('Geçerli bir işletme kaydı seçilmedi. Lütfen işletme detayındaki sahiplenme bağlantısını kullanın.','No valid business listing was selected. Please use the claim link on the business detail page.').'</p></div>';
         }
         $name = get_the_title($id);
-        $t = static function($tr, $en) use ($lang) { return esc_html(HMT_Listing_Claims_100::text($lang, $tr, $en)); };
         $out = '<div class="hmt-claim-form"><header class="hmt-claim-hero"><span class="hmt-claim-eyebrow">HELLO MY TÜRKİYE / '.$t('İŞLETME YETKİSİ','BUSINESS ACCESS').'</span><h1>'.$t('İşletmeni Sahiplen','Claim Your Business').'</h1><p>'.$t('Rehberimizde yer alan işletmenin sahibi veya yetkili temsilcisiysen, işletme yönetim yetkisi için ücretsiz ve güvenli bir başvuru yapabilirsin. Başvurular yönetici tarafından incelenir.','If you own or are authorized to represent a business in our directory, submit a free and secure request for management access. Every request is reviewed by an administrator.').'</p><div class="hmt-claim-hero-points"><span>'.$t('Ücretsiz başvuru','Free application').'</span><span>'.$t('Yönetici doğrulaması','Administrator review').'</span><span>'.$t('Onay sonrası işletme yönetimi','Manage your listing after approval').'</span></div></header>';
         $out .= '<section class="hmt-claim-business" aria-label="'.esc_attr(self::text($lang,'Sahiplenilecek işletme','Business to claim')).'"><div><span class="hmt-claim-kicker">'.$t('BAŞVURU YAPILAN İŞLETME','BUSINESS LISTING').'</span><h2>'.esc_html($name).'</h2><p>'.$t('Bu başvuru yalnızca seçtiğin işletmenin yönetim yetkisi içindir.','This request applies only to management access for the selected business.').'</p></div><span class="hmt-claim-record">'.$t('Kayıt #','Listing #').esc_html((string)$id).'</span></section>';
         $out .= '<div class="hmt-claim-intro"><div class="hmt-claim-step"><b>01</b><span>'.$t('Yetkini belirt','Describe your authority').'</span></div><div class="hmt-claim-step"><b>02</b><span>'.$t('İletişim bilgini doğrula','Verify your contact details').'</span></div><div class="hmt-claim-step"><b>03</b><span>'.$t('Yönetici incelemesini bekle','Wait for administrator review').'</span></div></div>';
@@ -105,72 +105,95 @@ $form = <<<'PHP'
         if (self::my_pending($id, get_current_user_id())) { return $out.'<p class="hmt-claim-notice" role="status">'.$t('Bu işletme için başvurun inceleniyor. Yeniden başvurmana gerek yok.','Your application for this business is under review. You do not need to apply again.').'</p></div>'; }
         if (self::pending_for_listing($id)) { return $out.'<p class="hmt-claim-notice" role="status">'.$t('Bu işletme için bir sahiplenme başvurusu inceleniyor. İnceleme tamamlandıktan sonra yeniden başvurabilirsin.','A claim for this business is under review. You can apply again after the review is complete.').'</p></div>'; }
         $user = wp_get_current_user();
-        $out .= '<section class="hmt-claim-panel" aria-labelledby="hmt-claim-fields-title"><div class="hmt-claim-form-heading"><span class="hmt-claim-kicker">'.$t('GÜVENLİ BAŞVURU','SECURE APPLICATION').'</span><h3 id="hmt-claim-fields-title">'.$t('Sahiplik doğrulama bilgileri','Ownership verification details').'</h3><p>'.$t('İşletmeyle ilişkin hakkında doğru bilgi ver. Gerekirse yöneticimiz ek belge isteyebilir.','Provide accurate information about your relationship to the business. An administrator may request supporting documents.').'</p></div>';
-        $out .= '<div class="hmt-claim-account"><span>'.$t('BAŞVURAN HESAP','APPLICANT ACCOUNT').'</span><strong>'.esc_html($user->display_name).'</strong><span class="hmt-claim-email">'.esc_html($user->user_email).'</span></div><form class="hmt-claim-fields" method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="hmt_claim_submit"><input type="hidden" name="listing_id" value="'.esc_attr($id).'"><input type="hidden" name="claim_language" value="'.esc_attr($lang).'">'.wp_nonce_field('hmt_claim_submit_'.$id,'hmt_claim_nonce',true,false);
+        $out .= '<section class="hmt-claim-panel" aria-labelledby="hmt-claim-fields-title"><div class="hmt-claim-form-heading"><span class="hmt-claim-kicker">'.$t('GÜVENLİ BAŞVURU','SECURE APPLICATION').'</span><h3 id="hmt-claim-fields-title">'.$t('Sahiplik doğrulama bilgileri','Ownership verification details').'</h3><p>'.$t('İşletmeyle ilişkin hakkında doğru bilgi ver. Gerekirse yöneticimiz ek belge isteyebilir.','Provide accurate information about your relationship to the business. An administrator may request supporting documents.').'</p></div><div class="hmt-claim-account"><span>'.$t('BAŞVURAN HESAP','APPLICANT ACCOUNT').'</span><strong>'.esc_html($user->display_name).'</strong><span class="hmt-claim-email">'.esc_html($user->user_email).'</span></div>';
+        $out .= '<form class="hmt-claim-fields" method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="hmt_claim_submit"><input type="hidden" name="listing_id" value="'.esc_attr($id).'"><input type="hidden" name="claim_language" value="'.esc_attr($lang).'">'.wp_nonce_field('hmt_claim_submit_'.$id,'hmt_claim_nonce',true,false);
         $out .= '<div class="hmt-claim-field"><label for="hmt-claim-relation">'.$t('İşletmeyle ilişkin','Your relationship to the business').' <span aria-hidden="true">*</span></label><select id="hmt-claim-relation" name="relation" required><option value="">'.$t('İlişkini seç','Select your relationship').'</option><option value="owner">'.$t('İşletme sahibi','Business owner').'</option><option value="authorized">'.$t('Yetkili temsilci','Authorized representative').'</option><option value="manager">'.$t('İşletme yöneticisi','Business manager').'</option></select></div>';
         $out .= '<div class="hmt-claim-field"><label for="hmt-claim-phone">'.$t('Doğrulama için telefon numaran','Phone number for verification').' <span aria-hidden="true">*</span></label><input id="hmt-claim-phone" name="phone" type="tel" maxlength="30" required autocomplete="tel" inputmode="tel" placeholder="'.esc_attr(self::text($lang,'05xx xxx xx xx','+90 5xx xxx xx xx')).'"><small>'.$t('Gerektiğinde yalnızca yetki kontrolü amacıyla aranabilirsin.','We may call you only when needed to verify your authority.').'</small></div>';
         $out .= '<div class="hmt-claim-field hmt-claim-field--wide"><label for="hmt-claim-evidence">'.$t('İşletme adına başvurma yetkini açıkla','Explain your authority to apply for this business').' <span aria-hidden="true">*</span></label><textarea id="hmt-claim-evidence" name="evidence" required minlength="20" maxlength="1500" rows="5" placeholder="'.esc_attr(self::text($lang,'İşletmeyle ilişkin, görevin ve yetkinin nasıl doğrulanabileceği hakkında kısa bilgi ver.','Briefly describe your relationship, role, and how your authority can be verified.')).'"></textarea><small>'.$t('En az 20 karakter. Bu açıklama herkese açık işletme kartında gösterilmez.','At least 20 characters. This explanation is not shown on the public listing.').'</small></div><label class="hmt-claim-consent"><input name="declaration" type="checkbox" value="1" required><span>'.$t('Bu işletme adına başvurmaya yetkili olduğumu ve paylaştığım bilgilerin doğru olduğunu kabul ediyorum.','I confirm that I am authorized to apply for this business and that the information I provided is accurate.').' <b>*</b></span></label><div class="hmt-claim-actions"><p class="hmt-claim-help">'.$t('Başvuru bilgileri herkese açık kartlarda görünmez. İşletme sahipliği, yönetici onayı olmadan değiştirilmez.','Application details are not public. Business ownership is never changed without administrator approval.').'</p><button class="hmt-claim-btn" type="submit">'.$t('Sahiplenme Başvurusunu Gönder','Submit Claim Application').'</button></div></form></section></div>';
         return $out;
     }
-PHP;
+PATCH;
 g16a_replace($source, '    public static function form() {', '    public static function submit() {', $form."\n");
 
-// Preserve original submit() implementation. Only add the language selector,
-// localize user-facing validation, change applicant receipt language, and pass
-// language to the existing safe redirect. Nonce/eligibility/rate/pending/write
-// and admin-mail logic stays byte-for-byte unchanged outside these fragments.
+// Keep submit() sourced from the verified original. Changes below are exact,
+// literal fragment substitutions; all other validation, nonce, rate-limit,
+// pending-lock, record-write and admin-notification code remains untouched.
 $submitStart = strpos($source, '    public static function submit() {');
 $submitEnd = strpos($source, '    public static function register_admin() {', $submitStart);
 if ($submitStart === false || $submitEnd === false) g16a_fail('Original submit function boundaries missing.');
 $submitBody = substr($source, $submitStart, $submitEnd - $submitStart);
-$methodLine = "        if (strtoupper((string)\$_SERVER['REQUEST_METHOD'])!=='POST') { wp_die('Geçersiz yöntem.', '', 405); }";
-g16a_once($submitBody, $methodLine, $methodLine."\n        $lang=isset(\$_POST['claim_language'])?sanitize_key(wp_unslash(\$_POST['claim_language'])):'tr';\n        $lang=$lang==='en'?'en':'tr';", 'submit language initialization');
-$validation = "wp_die('Doğrulama başarısız.', '', 403);";
-g16a_once($submitBody, $validation, "wp_die(self::text($lang,'Doğrulama başarısız.','Verification failed.'), '', 403);", 'nonce error localization');
-$invalid = "wp_die('Lütfen geçerli ilişki, telefon, açıklama ve yetki beyanı sağlayın.', '', 422);";
-g16a_once($submitBody, $invalid, "wp_die(self::text($lang,'Lütfen geçerli ilişki, telefon, açıklama ve yetki beyanı sağlayın.','Please provide a valid relationship, phone number, explanation, and authorization declaration.'), '', 422);", 'input error localization');
-$receipt = <<<'PHP'
+$methodLine = <<<'PATCH'
+        if (strtoupper((string)$_SERVER['REQUEST_METHOD'])!=='POST') { wp_die('Geçersiz yöntem.', '', 405); }
+PATCH;
+$methodInsert = <<<'PATCH'
+        if (strtoupper((string)$_SERVER['REQUEST_METHOD'])!=='POST') { wp_die('Geçersiz yöntem.', '', 405); }
+        $lang=isset($_POST['claim_language'])?sanitize_key(wp_unslash($_POST['claim_language'])):'tr';
+        $lang=$lang==='en'?'en':'tr';
+PATCH;
+g16a_once($submitBody, $methodLine, $methodInsert, 'submit language initialization');
+$oldNonceError = <<<'PATCH'
+wp_die('Doğrulama başarısız.', '', 403);
+PATCH;
+$newNonceError = <<<'PATCH'
+wp_die(self::text($lang,'Doğrulama başarısız.','Verification failed.'), '', 403);
+PATCH;
+g16a_once($submitBody, $oldNonceError, $newNonceError, 'localized nonce failure message');
+$oldInputError = <<<'PATCH'
+wp_die('Lütfen geçerli ilişki, telefon, açıklama ve yetki beyanı sağlayın.', '', 422);
+PATCH;
+$newInputError = <<<'PATCH'
+wp_die(self::text($lang,'Lütfen geçerli ilişki, telefon, açıklama ve yetki beyanı sağlayın.','Please provide a valid relationship, phone number, explanation, and authorization declaration.'), '', 422);
+PATCH;
+g16a_once($submitBody, $oldInputError, $newInputError, 'localized input failure message');
+$oldReceipt = <<<'PATCH'
+        if ($user && is_email($user->user_email)) {
+            wp_mail($user->user_email,'HMT: İşletme sahiplenme başvurunuz alındı',get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz.");
+        }
+PATCH;
+$newReceipt = <<<'PATCH'
         if ($user && is_email($user->user_email)) {
             $subject=self::text($lang,'HMT: İşletme sahiplenme başvurunuz alındı','HMT: Your business claim application was received');
             $message=self::text($lang,get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz.",'Your application for '.get_the_title($id).' has been received. We will notify you after it has been reviewed.');
             wp_mail($user->user_email,$subject,$message);
         }
-PHP;
-$oldReceipt = <<<'PHP'
-        if ($user && is_email($user->user_email)) {
-            wp_mail($user->user_email,'HMT: İşletme sahiplenme başvurunuz alındı',get_the_title($id)." için başvurunuz alındı. İnceleme sonrasında bilgilendirileceksiniz.");
-        }
-PHP;
-g16a_once($submitBody, $oldReceipt, $receipt, 'applicant receipt email');
-g16a_once($submitBody, "self::page_url($id)", "self::page_url($id,$lang)", 'language-aware success redirect');
+PATCH;
+g16a_once($submitBody, $oldReceipt, $newReceipt, 'localized applicant receipt email');
+$oldRedirect = <<<'PATCH'
+self::page_url($id)
+PATCH;
+$newRedirect = <<<'PATCH'
+self::page_url($id,$lang)
+PATCH;
+g16a_once($submitBody, $oldRedirect, $newRedirect, 'language-aware success redirect');
 $source = substr_replace($source, $submitBody, $submitStart, $submitEnd - $submitStart);
 
-// Keep replacement source literal: nowdoc prevents $lang/$listing_id interpolation here.
-$oldLink = <<<'PHP'
+// Literal nowdoc fragments prevent the patch builder from interpolating PHP
+// variables belonging to the target plugin.
+$oldLink = <<<'PATCH'
             $link = self::link_markup($listing_id);
-PHP;
-$newLink = <<<'PHP'
+PATCH;
+$newLink = <<<'PATCH'
             $lang = self::current_language();
             $link = self::link_markup($listing_id, $lang);
-PHP;
+PATCH;
 g16a_once($source, $oldLink, $newLink, 'singular listing link call');
-$oldDetail = <<<'PHP'
+$oldDetail = <<<'PATCH'
             $note = self::verified_user($listing_id)
                 ? 'Bu işletmenin sahipliği doğrulanmıştır.'
                 : 'Bu rehber kaydı henüz gerçek işletme sahibi tarafından doğrulanmamıştır. Sahiplenme ücretsizdir ve yönetici onayına tabidir.';
             return $content.'<section class="hmt-claim-detail" aria-label="İşletme sahipliği"><strong>İşletme sahipliği</strong><p>'.esc_html($note).'</p>'.$link.'</section>';
-PHP;
-$newDetail = <<<'PHP'
+PATCH;
+$newDetail = <<<'PATCH'
             $note = self::verified_user($listing_id)
                 ? self::text($lang, 'Bu işletmenin sahipliği doğrulanmıştır.', 'Ownership of this business has been verified.')
                 : self::text($lang, 'Bu rehber kaydı henüz gerçek işletme sahibi tarafından doğrulanmamıştır. Sahiplenme ücretsizdir ve yönetici onayına tabidir.', 'This directory listing has not yet been verified by the business owner. Claiming is free and subject to administrator approval.');
             $ownershipLabel = self::text($lang, 'İşletme sahipliği', 'Business ownership');
             return $content.'<section class="hmt-claim-detail" aria-label="'.esc_attr($ownershipLabel).'">'.
                 '<strong>'.esc_html($ownershipLabel).'</strong><p>'.esc_html($note).'</p>'.$link.'</section>';
-PHP;
+PATCH;
 g16a_once($source, $oldDetail, $newDetail, 'localized listing detail');
 
-$styles = <<<'PHP'
+$styles = <<<'PATCH'
     public static function styles() {
         if (!self::is_test_site() || is_admin()) { return; }
         echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap" rel="stylesheet">';
@@ -201,10 +224,10 @@ $styles = <<<'PHP'
 </style>
 HMT_CLAIM_CSS;
     }
-PHP;
+PATCH;
 g16a_replace($source, '    public static function styles() {', "\n\n}\n// Keep compatibility with PHP 7.4;", $styles."\n");
 
-$global = <<<'PHP'
+$global = <<<'PATCH'
 // Future 81-province templates share the translated claim-page resolver.
 if (!function_exists('hmt_claim_link_for_listing')) {
     function hmt_claim_link_for_listing($listing_id, $language = 'tr') {
@@ -217,7 +240,7 @@ if (!function_exists('hmt_claim_link_for_listing')) {
         return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.esc_html($lang === 'en' ? 'Claim this business' : 'İşletmeni Sahiplen').' &rarr;</a>';
     }
 }
-PHP;
+PATCH;
 $globalStart = '// Future 81-province templates: use with the Directorist listing ID, without duplicating ownership data.';
 if (substr_count($source, $globalStart) !== 1) g16a_fail('Global helper marker absent/ambiguous.');
 $source = substr($source, 0, strpos($source, $globalStart)).$global."\n";
@@ -228,7 +251,13 @@ foreach ($protectedBefore as $name => $body) {
 }
 if (stripos($source, 'Georgia') !== false || strpos($source, 'body.page-id-9229') !== false) g16a_fail('Forbidden legacy font or page-ID selector remains.');
 if (strpos($source, 'name="claim_language"') === false || strpos($source, 'self::page_url($id,$lang)') === false) g16a_fail('Language field/redirect check failed.');
-if (strpos($source, 'get_post_status($en)') === false || strpos($source, "pll_get_post_language($en, 'slug') === 'en'") === false) g16a_fail('Published reciprocal English translation guard missing.');
+$publishedGuard = <<<'CHECK'
+get_post_status($en) === 'publish'
+CHECK;
+$languageGuard = <<<'CHECK'
+pll_get_post_language($en, 'slug') === 'en'
+CHECK;
+if (strpos($source, $publishedGuard) === false || strpos($source, $languageGuard) === false) g16a_fail('Published reciprocal English translation guard missing.');
 if (strpos($source, 'Your application for ') === false || strpos($source, 'Business ownership') === false) g16a_fail('Localized applicant email/detail text missing.');
 if (file_put_contents($output, $source, LOCK_EX) === false) g16a_fail('Could not write candidate.');
 echo "Candidate written (original untouched).\nSource SHA-256: ".G16A_SOURCE_SHA256."\nCandidate SHA-256: ".hash_file('sha256',$output)."\nProtected functions byte checks: PASS\nNext: run php -l and the acceptance matrix.\n";
