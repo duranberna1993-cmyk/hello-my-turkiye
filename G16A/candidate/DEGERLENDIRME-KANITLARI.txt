@@ -100,3 +100,51 @@ anonim GET; istekler arası >=5 sn; benzersiz mktemp çalışma dizini):
   - cPanel'de PHP 8.3 mevcut olduğundan kabul koşusunda NOT_TESTED beklenmez;
     yine de parite satırları PASS/FAIL/BİLGİ olarak rapora yazılır.
 
+
+10) v3 GÜNCELLEMESİ — SEÇİM/GEÇERSİZ EKRAN (2026-12-01)
+-------------------------------------------------------
+Kapsam: yalnız form() içindeki "işletme seçilmemiş / geçersiz kimlik" dalı.
+  ÖNCE (kurulu v2): 023e310d2c06cad15acea0a5f7224782ff31e71b032b80f4d9dabb7ae7dffdf3
+  SONRA (v3)      : dc5d61ef7c967ccf1bc5ae6d9a549c92ee4e6a28daa83df4355e219046d924a6 (47.525 B)
+
+Üretim zinciri (değişmedi, fail-closed):
+- Girdi orijinal sunucu dosyası e700e0d9… (builder hash kapısı zorunlu).
+- Builder: G16A/build-g16a-candidate.php (v3, SHA-256
+  `6abbd9483c62b236f84496e25edf0e83327e9faeafa737826af9efe2a161bd74`);
+  iki bağımsız php-wasm 8.3 üretimi bayt-eşit (dc5d61ef… iki kez).
+- php -l: orijinal + v3 temiz.
+- Korumalı fonksiyonlar bayt-eşit: strict_new_topic_en_claim_route (cda2e2e9…),
+  english_catalog_pilot (a80d0a2c…) — builder kapısı PASS.
+- Yasak iz yok: 'Georgia', 'body.page-id-9229', eski kısa hata dizesi yok;
+  gizli anahtar/kişisel veri taraması değişmedi.
+
+Fark: G16A/candidate/G16A-V3-GUNCELLEME-FARK.patch
+  (24 satır, tek hunk, +11/−3; yalnız form() seçim/geçersiz dalı).
+
+Davranış koşumu (php-wasm 8.3, stub harness; form gönderimi YOK):
+  RESULT 26/26 PASS
+  - S1 TR listing_id yok -> state=select, CTA + rehber düğmesi, form yok,
+    claim_language yok, "tüm illerdeki" metni var, 'Zonguldak' yok.
+  - S2 EN listing_id yok -> EN başlık/CTA, EN rehber sayfası (?p=9903).
+  - S3/S4/S5/S6 geçersiz: 999999, 'abc', dizin, yayında-değil (draft) ->
+    state=invalid + role=alert + uyarı + rehber bağlantısı, form yok.
+  - S7 geçerli (9153) anonim: yeni işaret yok, giriş kapısı + redirect_to
+    listing_id taşır, anonimde claim_language yok (v2 davranışı aynı).
+  - S8 geçerli (9153) oturumlu EN: tam form, claim_language=en, gizli
+    listing_id=9153 (v2 davranışı aynı).
+  - S9 oturumlu, listing_id yok -> yine seçim ekranı.
+  - S10 EN geçersiz metni.
+
+Doğrulayıcı (G16A/archives/HMT-G16A-V3-GUNCELLEME-20261201/claim-screens-verify.sh):
+- Yalnız GET; istekler arası >=5 sn; 503/bağlantı/önbellek -> DUR.
+- Yerel sahte sunucu koşusu (6 GET, TR+EN): RESULT attempted=47 passed=47
+  failed=0 not_tested=0.
+- Sunucuda: --claim-en <EN sahiplenme yolu> --listing-id 9153 önerilir.
+
+Paket: G16A/archives/HMT-G16A-V3-GUNCELLEME-20261201/
+  - files/install/.../hmt-isletme-sahiplenme.php (dc5d61ef…)
+  - SHA256-BEFORE/AFTER, CHANGED-FILES.tsv, SHA256SUMS.txt
+  - preflight/install/rollback (v2 güvenlik mantığı; BEFORE=023e310d…,
+    AFTER=dc5d61ef…; tri-state geri dönüş)
+  - claim-screens-verify.sh, README-TR.md
+Kurulum: YAPILMADI. Sunucu/canlı/DB/.htaccess dokunulmadı. Test tekrarı yok.

@@ -233,10 +233,18 @@ final class HMT_Listing_Claims_100 {
     public static function form() {
         if (!self::is_test_site()) { return ''; }
         $lang = self::current_language();
-        $id = isset($_GET['listing_id']) ? absint($_GET['listing_id']) : 0;
+        $rawId = isset($_GET['listing_id']) ? wp_unslash($_GET['listing_id']) : '';
+        if (!is_string($rawId) && !is_int($rawId)) { $rawId = 'invalid'; }
+        $id = $rawId === '' ? 0 : absint($rawId);
         $t = static function($tr, $en) use ($lang) { return esc_html(HMT_Listing_Claims_100::text($lang, $tr, $en)); };
-        if (!self::is_eligible($id)) {
-            return '<div class="hmt-claim-form hmt-claim-form--error"><p>'.$t('Geçerli bir işletme kaydı seçilmedi. Lütfen işletme detayındaki sahiplenme bağlantısını kullanın.','No valid business listing was selected. Please use the claim link on the business detail page.').'</p></div>';
+        if ($id === 0 || !self::is_eligible($id)) {
+            $directory = self::site_page_url('tum-listelemeler', $lang, '/tum-listelemeler/');
+            $selecting = $rawId === '';
+            $out = '<div class="hmt-claim-form" data-hmt-claim-state="'.($selecting ? 'select' : 'invalid').'"><header class="hmt-claim-hero"><span class="hmt-claim-eyebrow">HELLO MY TÜRKİYE / '.$t('İŞLETME YETKİSİ','BUSINESS ACCESS').'</span><h1>'.$t('İşletmeni Sahiplen','Claim Your Business').'</h1><p>'.$t('Bu sayfa, rehberimizde yer alan bir işletmenin sahiplenme başvurusu içindir. Başvurmak için işletmeni rehberde bul ve kartındaki sahiplenme bağlantısını kullan.','This page is for claim applications for businesses listed in our directory. To apply, find your business in the directory and use the claim link on its card.').'</p><div class="hmt-claim-hero-points"><span>'.$t('Ücretsiz başvuru','Free application').'</span><span>'.$t('Yönetici doğrulaması','Administrator review').'</span><span>'.$t('Onay sonrası işletme yönetimi','Manage your listing after approval').'</span></div></header>';
+            $out .= '<div class="hmt-claim-intro"><div class="hmt-claim-step"><b>01</b><span>'.$t('Yetkini belirt','Describe your authority').'</span></div><div class="hmt-claim-step"><b>02</b><span>'.$t('İletişim bilgini doğrula','Verify your contact details').'</span></div><div class="hmt-claim-step"><b>03</b><span>'.$t('Yönetici incelemesini bekle','Wait for administrator review').'</span></div></div>';
+            if (!$selecting) { $out .= '<p class="hmt-claim-notice" role="alert">'.$t('Seçilen işletme kaydı bulunamadı veya yayında değil. Rehberden işletmeni yeniden seçebilirsin.','The selected business listing was not found or is not published. You can select your business again from the directory.').'</p>'; }
+            $out .= '<section class="hmt-claim-panel"><h3>'.$t($selecting ? 'Başlamak için işletmeni seç' : 'İşletme rehberine dön', $selecting ? 'Start by selecting your business' : 'Back to the business directory').'</h3><p>'.$t('Rehberdeki tüm illerdeki işletmeler aynı sahiplenme akışını kullanır.','Businesses in all cities use the same claim flow.').'</p><a class="hmt-claim-btn" href="'.esc_url($directory).'">'.$t('İşletme Rehberine Git','Go to the Business Directory').'</a></section></div>';
+            return $out;
         }
         $name = get_the_title($id);
         $out = '<div class="hmt-claim-form"><header class="hmt-claim-hero"><span class="hmt-claim-eyebrow">HELLO MY TÜRKİYE / '.$t('İŞLETME YETKİSİ','BUSINESS ACCESS').'</span><h1>'.$t('İşletmeni Sahiplen','Claim Your Business').'</h1><p>'.$t('Rehberimizde yer alan işletmenin sahibi veya yetkili temsilcisiysen, işletme yönetim yetkisi için ücretsiz ve güvenli bir başvuru yapabilirsin. Başvurular yönetici tarafından incelenir.','If you own or are authorized to represent a business in our directory, submit a free and secure request for management access. Every request is reviewed by an administrator.').'</p><div class="hmt-claim-hero-points"><span>'.$t('Ücretsiz başvuru','Free application').'</span><span>'.$t('Yönetici doğrulaması','Administrator review').'</span><span>'.$t('Onay sonrası işletme yönetimi','Manage your listing after approval').'</span></div></header>';

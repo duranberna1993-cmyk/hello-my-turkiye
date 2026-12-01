@@ -115,6 +115,33 @@ $form = <<<'PATCH'
 PATCH;
 g16a_replace($source, '    public static function form() {', '    public static function submit() {', $form."\n");
 
+// v3: claim page opened without a selected business (or with an invalid ID)
+// shows a localized, directory-first intro screen. The valid-business form
+// below this branch stays exactly as in v2. Content is city-agnostic (81 il).
+$oldFormBranch = <<<'PATCH'
+        $id = isset($_GET['listing_id']) ? absint($_GET['listing_id']) : 0;
+        $t = static function($tr, $en) use ($lang) { return esc_html(HMT_Listing_Claims_100::text($lang, $tr, $en)); };
+        if (!self::is_eligible($id)) {
+            return '<div class="hmt-claim-form hmt-claim-form--error"><p>'.$t('Geçerli bir işletme kaydı seçilmedi. Lütfen işletme detayındaki sahiplenme bağlantısını kullanın.','No valid business listing was selected. Please use the claim link on the business detail page.').'</p></div>';
+        }
+PATCH;
+$newFormBranch = <<<'PATCH'
+        $rawId = isset($_GET['listing_id']) ? wp_unslash($_GET['listing_id']) : '';
+        if (!is_string($rawId) && !is_int($rawId)) { $rawId = 'invalid'; }
+        $id = $rawId === '' ? 0 : absint($rawId);
+        $t = static function($tr, $en) use ($lang) { return esc_html(HMT_Listing_Claims_100::text($lang, $tr, $en)); };
+        if ($id === 0 || !self::is_eligible($id)) {
+            $directory = self::site_page_url('tum-listelemeler', $lang, '/tum-listelemeler/');
+            $selecting = $rawId === '';
+            $out = '<div class="hmt-claim-form" data-hmt-claim-state="'.($selecting ? 'select' : 'invalid').'"><header class="hmt-claim-hero"><span class="hmt-claim-eyebrow">HELLO MY TÜRKİYE / '.$t('İŞLETME YETKİSİ','BUSINESS ACCESS').'</span><h1>'.$t('İşletmeni Sahiplen','Claim Your Business').'</h1><p>'.$t('Bu sayfa, rehberimizde yer alan bir işletmenin sahiplenme başvurusu içindir. Başvurmak için işletmeni rehberde bul ve kartındaki sahiplenme bağlantısını kullan.','This page is for claim applications for businesses listed in our directory. To apply, find your business in the directory and use the claim link on its card.').'</p><div class="hmt-claim-hero-points"><span>'.$t('Ücretsiz başvuru','Free application').'</span><span>'.$t('Yönetici doğrulaması','Administrator review').'</span><span>'.$t('Onay sonrası işletme yönetimi','Manage your listing after approval').'</span></div></header>';
+            $out .= '<div class="hmt-claim-intro"><div class="hmt-claim-step"><b>01</b><span>'.$t('Yetkini belirt','Describe your authority').'</span></div><div class="hmt-claim-step"><b>02</b><span>'.$t('İletişim bilgini doğrula','Verify your contact details').'</span></div><div class="hmt-claim-step"><b>03</b><span>'.$t('Yönetici incelemesini bekle','Wait for administrator review').'</span></div></div>';
+            if (!$selecting) { $out .= '<p class="hmt-claim-notice" role="alert">'.$t('Seçilen işletme kaydı bulunamadı veya yayında değil. Rehberden işletmeni yeniden seçebilirsin.','The selected business listing was not found or is not published. You can select your business again from the directory.').'</p>'; }
+            $out .= '<section class="hmt-claim-panel"><h3>'.$t($selecting ? 'Başlamak için işletmeni seç' : 'İşletme rehberine dön', $selecting ? 'Start by selecting your business' : 'Back to the business directory').'</h3><p>'.$t('Rehberdeki tüm illerdeki işletmeler aynı sahiplenme akışını kullanır.','Businesses in all cities use the same claim flow.').'</p><a class="hmt-claim-btn" href="'.esc_url($directory).'">'.$t('İşletme Rehberine Git','Go to the Business Directory').'</a></section></div>';
+            return $out;
+        }
+PATCH;
+g16a_once($source, $oldFormBranch, $newFormBranch, 'v3 claim page selection/invalid screen');
+
 // Keep submit() sourced from the verified original. Changes below are exact,
 // literal fragment substitutions; all other validation, nonce, rate-limit,
 // pending-lock, record-write and admin-notification code remains untouched.
@@ -294,5 +321,12 @@ if (strpos($source, 'Business ownership is already verified or under review.') =
     || strpos($source, 'Daily application limit reached.') === false
     || strpos($source, 'The application could not be saved.') === false
     || strpos($source, 'A claim application for this business is already under review.') === false) g16a_fail('Localized submit error messages missing.');
+if (substr_count($source, 'data-hmt-claim-state="') !== 1
+    || strpos($source, "\$selecting ? 'select' : 'invalid'") === false) g16a_fail('Claim selection/invalid screen marker missing or ambiguous.');
+if (strpos($source, 'Go to the Business Directory') === false
+    || strpos($source, 'Back to the business directory') === false
+    || strpos($source, 'The selected business listing was not found or is not published.') === false) g16a_fail('Claim selection/invalid screen EN copy missing.');
+if (strpos($source, 'Geçerli bir işletme kaydı seçilmedi') !== false) g16a_fail('Legacy terse claim error branch still present.');
+if (strpos($source, "site_page_url('tum-listelemeler', \$lang, '/tum-listelemeler/')") === false) g16a_fail('Directory return link missing from claim selection screen.');
 if (file_put_contents($output, $source, LOCK_EX) === false) g16a_fail('Could not write candidate.');
 echo "Candidate written (original untouched).\nSource SHA-256: ".G16A_SOURCE_SHA256."\nCandidate SHA-256: ".hash_file('sha256',$output)."\nProtected functions byte checks: PASS\nNext: run php -l and the acceptance matrix.\n";
