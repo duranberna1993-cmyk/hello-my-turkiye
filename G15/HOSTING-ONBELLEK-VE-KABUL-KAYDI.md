@@ -63,6 +63,17 @@
   cat /home/hellomyt/public_html/hmt-test/.htaccess
   ```
 - **Operator incelemesi tamamlandı (1 Aralık 2026, cPanel Terminal salt okunur):** dosya SHA-256 `53fc17e8347fd5cfc733fc6f33b0d0e3723e3dd0db0bed7d6ad0e99b0df0f35e`; hosting koruması **134–141. satırlarda**, kurallar arasında `CacheLookup off` ve `Cache-Control: no-cache` mevcut.
+- **Hosting'in uyguladığı kesin koruma kuralı (operator birebir iletimi, 1 Aralık 2026) — gelecekteki tüm dağıtımlarda korunacak birebir metin:**
+  ```apache
+  # BEGIN STAGING NO-CACHE (destek)
+  <IfModule LiteSpeed>
+  CacheLookup off
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} =staging.hellomyturkiye.com
+  RewriteRule .* - [E=Cache-Control:no-cache]
+  </IfModule>
+  # END STAGING NO-CACHE
+  ```
 - Gelecek dağıtım öncesi bütünlük denetimi (salt okunur): `sha256sum /home/hellomyt/public_html/hmt-test/.htaccess` çıktısı yukarıdaki hash ile eşleşmeli; eşleşmezse `.htaccess` değişmiştir, kabul testine geçilmeden kullanıcıya bildirilir.
 - **Dağıtım kuralı:** V7 ve gelecekteki paketlerin kurulum/rollback betikleri yalnız listelenen PHP dosyalarına dokunur; `.htaccess` hiçbir paketin dosya listesinde değildir ve değiştirilmemelidir. Hosting'in bu kuralı staging'de kalıcıdır; canlı `.htaccess` dosyasına dokunulmamıştır.
 
