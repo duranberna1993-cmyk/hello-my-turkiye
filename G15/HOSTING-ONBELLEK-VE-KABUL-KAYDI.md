@@ -62,7 +62,8 @@
   ```sh
   cat /home/hellomyt/public_html/hmt-test/.htaccess
   ```
-  Çıktı bu kayda eklenecek; hosting'in uyguladığı tam sayfa önbellek devre dışı bırakma kuralı (ör. LiteSpeed `CacheDisable` / `CacheLookup` kaldırılması biçiminde) birebir korunmalıdır.
+- **Operator incelemesi tamamlandı (1 Aralık 2026, cPanel Terminal salt okunur):** dosya SHA-256 `53fc17e8347fd5cfc733fc6f33b0d0e3723e3dd0db0bed7d6ad0e99b0df0f35e`; hosting koruması **134–141. satırlarda**, kurallar arasında `CacheLookup off` ve `Cache-Control: no-cache` mevcut.
+- Gelecek dağıtım öncesi bütünlük denetimi (salt okunur): `sha256sum /home/hellomyt/public_html/hmt-test/.htaccess` çıktısı yukarıdaki hash ile eşleşmeli; eşleşmezse `.htaccess` değişmiştir, kabul testine geçilmeden kullanıcıya bildirilir.
 - **Dağıtım kuralı:** V7 ve gelecekteki paketlerin kurulum/rollback betikleri yalnız listelenen PHP dosyalarına dokunur; `.htaccess` hiçbir paketin dosya listesinde değildir ve değiştirilmemelidir. Hosting'in bu kuralı staging'de kalıcıdır; canlı `.htaccess` dosyasına dokunulmamıştır.
 
 ## 8. Geçerli kullanıcı yasakları
@@ -73,7 +74,7 @@ Cache dosyası silme (grep/rm yöntemi reddedildi), genel önbellek temizliği, 
 
 - **Yedek kökü:** `/home/hellomyt/hmt-g15-backups` (web kökü `public_html` tamamen dışında).
 - **V7 kurulum öncesi yedeği (sunucuda):** `/home/hellomyt/hmt-g15-backups/hmt-g15-v7-preflight.NdyXCJ0r` — V7 kurulumunun preflight aşamasında alınmış, kurulu V5 durumunun 5 dosyalık yedeği.
-- **V5 kurulum yedeği (sunucuda):** aynı kök altında UTC damgalı alt dizin (`/home/hellomyt/hmt-g15-backups/<UTC-stamp>`); kesin alt dizin adı kurulum çıktısında raporlanmıştır, repo kaydında kök yeterlidir.
+- **V5 kurulum yedeği (sunucuda, operator doğrulaması 1 Aralık 2026):** `/home/hellomyt/hmt-g15-backups/hmt-g15-preflight.yPy95Uox`
 - **Depo içi kalıcı geri dönüş kaynakları:** `archives/HMT-G15-V5-FULL-DIFF-20261201/files/rollback/` + SHA256 manifestleri (kurulu V5 = V7 BEFORE) ve `archives/HMT-G15-V7-INCREMENTAL-20261201/files/rollback/` + `rollback.sh`. Sunucu yedeği kaybolursa bile paket rollback ağacıyla V5 durumuna dönülebilir.
 
 ## 10. G17 açık maddesi — mükerrer meta description
@@ -106,3 +107,8 @@ Cache dosyası silme (grep/rm yöntemi reddedildi), genel önbellek temizliği, 
 - `diagnosis/` — kök neden teşhisi: normal vs cache-bust HTML + başlıkları, IPv4/IPv6 karşılaştırması.
 - `preinstall-snapshots/` — V7 kurulumu öncesi 14 sayfa anlık görüntüsü (bayt eşitliği kanıtının referansları).
 - `scripts/` — teşhis ve doğrulama betikleri (salt okunur GET, 5 sn aralık).
+
+## 14. G16-A orijinal kaynak doğrulaması (operator, 1 Aralık 2026)
+
+- Orijinal sahiplenme eklentisi (salt okunur cPanel doğrulaması): `/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-isletme-sahiplenme/hmt-isletme-sahiplenme.php` — SHA-256 `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`; G16-A builder sözleşmesiyle birebir eşleşti.
+- G16-A aday üretimi ve kabulü ayrı dalda (`dev/hmt-g16a-claim-en`) yürütülür; G15 kapsamı ve G15 testleri etkilenmez, tekrar edilmez.
