@@ -1,0 +1,16 @@
+status=200 final=https://staging.hellomyturkiye.com/sehirler/zonguldak/
+Date: Tue, 01 Dec 2026 10:45:51 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 419438
+Connection: close
+Vary: Accept-Encoding
+Permissions-Policy: private-state-token-redemption=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com"), private-state-token-issuance=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com")
+Link: <https://staging.hellomyturkiye.com/wp-json/>; rel="https://api.w.org/"
+ETag: W/"6b0e8af6-12906"
+Cache-Control: no-cache, must-revalidate
+X-Gws-Cache: hit
+X-Cache: HIT
+X-LiteSpeed-Cache: hit
+Server: gws
+Alt-Svc: clear
+Accept-Ranges: bytes

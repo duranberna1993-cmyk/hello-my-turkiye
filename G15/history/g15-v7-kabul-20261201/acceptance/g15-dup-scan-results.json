@@ -1,0 +1,508 @@
+[
+ {
+  "name": "home tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "places tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "holiday_planner tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "events tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "restaurants tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "accommodation tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "beaches tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "transport tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "history tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "shopping tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "education tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "economy tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "municipality tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "sports tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "about tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health medical tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health pharmacies tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health private_clinics tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health dentistry tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health psychology tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health opticians tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health hearing_aids tr",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "home en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "places en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "holiday_planner en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "events en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "restaurants en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "accommodation en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 2,
+  "ok": true
+ },
+ {
+  "name": "beaches en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 2,
+  "ok": true
+ },
+ {
+  "name": "transport en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "history en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "shopping en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 2,
+  "ok": true
+ },
+ {
+  "name": "education en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "economy en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "municipality en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "sports en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "about en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health medical en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health pharmacies en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health private_clinics en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health dentistry en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health psychology en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health opticians en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ },
+ {
+  "name": "health hearing_aids en",
+  "status": 200,
+  "canonical_count": 1,
+  "hreflang_counts": {
+   "tr": 1,
+   "en": 1
+  },
+  "description_meta_count": 1,
+  "ok": true
+ }
+]

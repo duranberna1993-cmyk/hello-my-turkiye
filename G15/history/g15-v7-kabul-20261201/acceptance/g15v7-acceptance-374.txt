@@ -1,0 +1,379 @@
+# HMT-G15 staging verifier
+# started_utc=2026-12-01T11:56:53Z
+# base=https://staging.hellomyturkiye.com
+# delay_seconds=5
+PASS	home tr: HTTP 200 with final URL on staging origin	
+PASS	home tr: robots noindex	
+PASS	home tr: canonical on staging origin and correct route	
+PASS	home tr: hreflang tr on staging origin and correct route	
+PASS	home tr: hreflang en on staging origin and correct route	
+PASS	home tr: 15 cards	
+PASS	home tr: first-HTML slogan	
+PASS	home tr: no /hmt-test in HTML links or resource URLs	
+PASS	places tr: HTTP 200 with final URL on staging origin	
+PASS	places tr: robots noindex	
+PASS	places tr: canonical on staging origin and correct route	
+PASS	places tr: hreflang tr on staging origin and correct route	
+PASS	places tr: hreflang en on staging origin and correct route	
+PASS	places tr: card equals own subpage hero	
+PASS	places tr: thematic cover places.webp	
+PASS	places tr: first-HTML slogan	
+PASS	places tr: no /hmt-test in HTML links or resource URLs	
+PASS	holiday_planner tr: HTTP 200 with final URL on staging origin	
+PASS	holiday_planner tr: robots noindex	
+PASS	holiday_planner tr: canonical on staging origin and correct route	
+PASS	holiday_planner tr: hreflang tr on staging origin and correct route	
+PASS	holiday_planner tr: hreflang en on staging origin and correct route	
+PASS	holiday_planner tr: card equals own subpage hero	
+PASS	holiday_planner tr: thematic cover holiday_planner.webp	
+PASS	holiday_planner tr: first-HTML slogan	
+PASS	holiday_planner tr: no /hmt-test in HTML links or resource URLs	
+PASS	events tr: HTTP 200 with final URL on staging origin	
+PASS	events tr: robots noindex	
+PASS	events tr: canonical on staging origin and correct route	
+PASS	events tr: hreflang tr on staging origin and correct route	
+PASS	events tr: hreflang en on staging origin and correct route	
+PASS	events tr: card equals own subpage hero	
+PASS	events tr: first-HTML slogan	
+PASS	events tr: no /hmt-test in HTML links or resource URLs	
+PASS	restaurants tr: HTTP 200 with final URL on staging origin	
+PASS	restaurants tr: robots noindex	
+PASS	restaurants tr: canonical on staging origin and correct route	
+PASS	restaurants tr: hreflang tr on staging origin and correct route	
+PASS	restaurants tr: hreflang en on staging origin and correct route	
+PASS	restaurants tr: card equals own subpage hero	
+PASS	restaurants tr: thematic cover hmt-zonguldak-temsili-turk-mutfagi-karisik-izgara-pexels-1536x1024.jpg	
+PASS	restaurants tr: first-HTML slogan	
+PASS	restaurants tr: no /hmt-test in HTML links or resource URLs	
+PASS	accommodation tr: HTTP 200 with final URL on staging origin	
+PASS	accommodation tr: robots noindex	
+PASS	accommodation tr: canonical on staging origin and correct route	
+PASS	accommodation tr: hreflang tr on staging origin and correct route	
+PASS	accommodation tr: hreflang en on staging origin and correct route	
+PASS	accommodation tr: card equals own subpage hero	
+PASS	accommodation tr: thematic cover zonguldak-konaklama-kapagi-karadeniz-otel-terasi.png	
+PASS	accommodation tr: first-HTML slogan	
+PASS	accommodation tr: no /hmt-test in HTML links or resource URLs	
+PASS	beaches tr: HTTP 200 with final URL on staging origin	
+PASS	beaches tr: robots noindex	
+PASS	beaches tr: canonical on staging origin and correct route	
+PASS	beaches tr: hreflang tr on staging origin and correct route	
+PASS	beaches tr: hreflang en on staging origin and correct route	
+PASS	beaches tr: card equals own subpage hero	
+PASS	beaches tr: first-HTML slogan	
+PASS	beaches tr: no /hmt-test in HTML links or resource URLs	
+PASS	transport tr: HTTP 200 with final URL on staging origin	
+PASS	transport tr: robots noindex	
+PASS	transport tr: canonical on staging origin and correct route	
+PASS	transport tr: hreflang tr on staging origin and correct route	
+PASS	transport tr: hreflang en on staging origin and correct route	
+PASS	transport tr: card equals own subpage hero	
+PASS	transport tr: thematic cover hmt-zonguldak-kent-sahil-pexels.jpg	
+PASS	transport tr: first-HTML slogan	
+PASS	transport tr: no /hmt-test in HTML links or resource URLs	
+PASS	history tr: HTTP 200 with final URL on staging origin	
+PASS	history tr: robots noindex	
+PASS	history tr: canonical on staging origin and correct route	
+PASS	history tr: hreflang tr on staging origin and correct route	
+PASS	history tr: hreflang en on staging origin and correct route	
+PASS	history tr: card equals own subpage hero	
+PASS	history tr: first-HTML slogan	
+PASS	history tr: no /hmt-test in HTML links or resource URLs	
+PASS	shopping tr: HTTP 200 with final URL on staging origin	
+PASS	shopping tr: robots noindex	
+PASS	shopping tr: canonical on staging origin and correct route	
+PASS	shopping tr: hreflang tr on staging origin and correct route	
+PASS	shopping tr: hreflang en on staging origin and correct route	
+PASS	shopping tr: card equals own subpage hero	
+PASS	shopping tr: thematic cover hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg	
+PASS	shopping tr: first-HTML slogan	
+PASS	shopping tr: no /hmt-test in HTML links or resource URLs	
+PASS	education tr: HTTP 200 with final URL on staging origin	
+PASS	education tr: robots noindex	
+PASS	education tr: canonical on staging origin and correct route	
+PASS	education tr: hreflang tr on staging origin and correct route	
+PASS	education tr: hreflang en on staging origin and correct route	
+PASS	education tr: card equals own subpage hero	
+PASS	education tr: first-HTML slogan	
+PASS	education tr: no /hmt-test in HTML links or resource URLs	
+PASS	health tr: HTTP 200 with final URL on staging origin	
+PASS	health tr: robots noindex	
+PASS	health tr: canonical on staging origin and correct route	
+PASS	health tr: hreflang tr on staging origin and correct route	
+PASS	health tr: hreflang en on staging origin and correct route	
+PASS	health tr: card equals own subpage hero	
+PASS	health tr: thematic cover hmt-zonguldak-medikal-hero.jpg	
+PASS	health tr: health topic shell	
+PASS	health tr: health one cover	
+PASS	health tr: first-HTML slogan	
+PASS	health tr: no /hmt-test in HTML links or resource URLs	
+PASS	economy tr: HTTP 200 with final URL on staging origin	
+PASS	economy tr: robots noindex	
+PASS	economy tr: canonical on staging origin and correct route	
+PASS	economy tr: hreflang tr on staging origin and correct route	
+PASS	economy tr: hreflang en on staging origin and correct route	
+PASS	economy tr: card equals own subpage hero	
+PASS	economy tr: thematic cover economy.webp	
+PASS	economy tr: first-HTML slogan	
+PASS	economy tr: no /hmt-test in HTML links or resource URLs	
+PASS	municipality tr: HTTP 200 with final URL on staging origin	
+PASS	municipality tr: robots noindex	
+PASS	municipality tr: canonical on staging origin and correct route	
+PASS	municipality tr: hreflang tr on staging origin and correct route	
+PASS	municipality tr: hreflang en on staging origin and correct route	
+PASS	municipality tr: card equals own subpage hero	
+PASS	municipality tr: first-HTML slogan	
+PASS	municipality tr: no /hmt-test in HTML links or resource URLs	
+PASS	sports tr: HTTP 200 with final URL on staging origin	
+PASS	sports tr: robots noindex	
+PASS	sports tr: canonical on staging origin and correct route	
+PASS	sports tr: hreflang tr on staging origin and correct route	
+PASS	sports tr: hreflang en on staging origin and correct route	
+PASS	sports tr: card equals own subpage hero	
+PASS	sports tr: first-HTML slogan	
+PASS	sports tr: no /hmt-test in HTML links or resource URLs	
+PASS	about tr: HTTP 200 with final URL on staging origin	
+PASS	about tr: robots noindex	
+PASS	about tr: canonical on staging origin and correct route	
+PASS	about tr: hreflang tr on staging origin and correct route	
+PASS	about tr: hreflang en on staging origin and correct route	
+PASS	about tr: card equals own subpage hero	
+PASS	about tr: first-HTML slogan	
+PASS	about tr: no /hmt-test in HTML links or resource URLs	
+PASS	health medical tr: HTTP 200 with final URL on staging origin	
+PASS	health medical tr: robots noindex	
+PASS	health medical tr: canonical on staging origin and correct route	
+PASS	health medical tr: hreflang tr on staging origin and correct route	
+PASS	health medical tr: hreflang en on staging origin and correct route	
+PASS	health medical tr: health topic shell	
+PASS	health medical tr: health one cover	
+PASS	health pharmacies tr: HTTP 200 with final URL on staging origin	
+PASS	health pharmacies tr: robots noindex	
+PASS	health pharmacies tr: canonical on staging origin and correct route	
+PASS	health pharmacies tr: hreflang tr on staging origin and correct route	
+PASS	health pharmacies tr: hreflang en on staging origin and correct route	
+PASS	health pharmacies tr: health topic shell	
+PASS	health pharmacies tr: health one cover	
+PASS	health private_clinics tr: HTTP 200 with final URL on staging origin	
+PASS	health private_clinics tr: robots noindex	
+PASS	health private_clinics tr: canonical on staging origin and correct route	
+PASS	health private_clinics tr: hreflang tr on staging origin and correct route	
+PASS	health private_clinics tr: hreflang en on staging origin and correct route	
+PASS	health private_clinics tr: health topic shell	
+PASS	health private_clinics tr: health one cover	
+PASS	health dentistry tr: HTTP 200 with final URL on staging origin	
+PASS	health dentistry tr: robots noindex	
+PASS	health dentistry tr: canonical on staging origin and correct route	
+PASS	health dentistry tr: hreflang tr on staging origin and correct route	
+PASS	health dentistry tr: hreflang en on staging origin and correct route	
+PASS	health dentistry tr: health topic shell	
+PASS	health dentistry tr: health one cover	
+PASS	health psychology tr: HTTP 200 with final URL on staging origin	
+PASS	health psychology tr: robots noindex	
+PASS	health psychology tr: canonical on staging origin and correct route	
+PASS	health psychology tr: hreflang tr on staging origin and correct route	
+PASS	health psychology tr: hreflang en on staging origin and correct route	
+PASS	health psychology tr: health topic shell	
+PASS	health psychology tr: health one cover	
+PASS	health opticians tr: HTTP 200 with final URL on staging origin	
+PASS	health opticians tr: robots noindex	
+PASS	health opticians tr: canonical on staging origin and correct route	
+PASS	health opticians tr: hreflang tr on staging origin and correct route	
+PASS	health opticians tr: hreflang en on staging origin and correct route	
+PASS	health opticians tr: health topic shell	
+PASS	health opticians tr: health one cover	
+PASS	health hearing_aids tr: HTTP 200 with final URL on staging origin	
+PASS	health hearing_aids tr: robots noindex	
+PASS	health hearing_aids tr: canonical on staging origin and correct route	
+PASS	health hearing_aids tr: hreflang tr on staging origin and correct route	
+PASS	health hearing_aids tr: hreflang en on staging origin and correct route	
+PASS	health hearing_aids tr: health topic shell	
+PASS	health hearing_aids tr: health one cover	
+PASS	home en: HTTP 200 with final URL on staging origin	
+PASS	home en: robots noindex	
+PASS	home en: canonical on staging origin and correct route	
+PASS	home en: hreflang tr on staging origin and correct route	
+PASS	home en: hreflang en on staging origin and correct route	
+PASS	home en: 15 cards	
+PASS	home en: first-HTML slogan	
+PASS	home en: no /hmt-test in HTML links or resource URLs	
+PASS	places en: HTTP 200 with final URL on staging origin	
+PASS	places en: robots noindex	
+PASS	places en: canonical on staging origin and correct route	
+PASS	places en: hreflang tr on staging origin and correct route	
+PASS	places en: hreflang en on staging origin and correct route	
+PASS	places en: card equals own subpage hero	
+PASS	places en: thematic cover places.webp	
+PASS	places en: first-HTML slogan	
+PASS	places en: no /hmt-test in HTML links or resource URLs	
+PASS	holiday_planner en: HTTP 200 with final URL on staging origin	
+PASS	holiday_planner en: robots noindex	
+PASS	holiday_planner en: canonical on staging origin and correct route	
+PASS	holiday_planner en: hreflang tr on staging origin and correct route	
+PASS	holiday_planner en: hreflang en on staging origin and correct route	
+PASS	holiday_planner en: card equals own subpage hero	
+PASS	holiday_planner en: thematic cover holiday_planner.webp	
+PASS	holiday_planner en: first-HTML slogan	
+PASS	holiday_planner en: no /hmt-test in HTML links or resource URLs	
+PASS	events en: HTTP 200 with final URL on staging origin	
+PASS	events en: robots noindex	
+PASS	events en: canonical on staging origin and correct route	
+PASS	events en: hreflang tr on staging origin and correct route	
+PASS	events en: hreflang en on staging origin and correct route	
+PASS	events en: card equals own subpage hero	
+PASS	events en: first-HTML slogan	
+PASS	events en: no /hmt-test in HTML links or resource URLs	
+PASS	restaurants en: HTTP 200 with final URL on staging origin	
+PASS	restaurants en: robots noindex	
+PASS	restaurants en: canonical on staging origin and correct route	
+PASS	restaurants en: hreflang tr on staging origin and correct route	
+PASS	restaurants en: hreflang en on staging origin and correct route	
+PASS	restaurants en: card equals own subpage hero	
+PASS	restaurants en: thematic cover hmt-zonguldak-temsili-turk-mutfagi-karisik-izgara-pexels-1536x1024.jpg	
+PASS	restaurants en: first-HTML slogan	
+PASS	restaurants en: no /hmt-test in HTML links or resource URLs	
+PASS	accommodation en: HTTP 200 with final URL on staging origin	
+PASS	accommodation en: robots noindex	
+PASS	accommodation en: canonical on staging origin and correct route	
+PASS	accommodation en: hreflang tr on staging origin and correct route	
+PASS	accommodation en: hreflang en on staging origin and correct route	
+PASS	accommodation en: card equals own subpage hero	
+PASS	accommodation en: thematic cover zonguldak-konaklama-kapagi-karadeniz-otel-terasi.png	
+PASS	accommodation en: first-HTML slogan	
+PASS	accommodation en: no /hmt-test in HTML links or resource URLs	
+PASS	beaches en: HTTP 200 with final URL on staging origin	
+PASS	beaches en: robots noindex	
+PASS	beaches en: canonical on staging origin and correct route	
+PASS	beaches en: hreflang tr on staging origin and correct route	
+PASS	beaches en: hreflang en on staging origin and correct route	
+PASS	beaches en: card equals own subpage hero	
+PASS	beaches en: first-HTML slogan	
+PASS	beaches en: no /hmt-test in HTML links or resource URLs	
+PASS	transport en: HTTP 200 with final URL on staging origin	
+PASS	transport en: robots noindex	
+PASS	transport en: canonical on staging origin and correct route	
+PASS	transport en: hreflang tr on staging origin and correct route	
+PASS	transport en: hreflang en on staging origin and correct route	
+PASS	transport en: card equals own subpage hero	
+PASS	transport en: thematic cover hmt-zonguldak-kent-sahil-pexels.jpg	
+PASS	transport en: first-HTML slogan	
+PASS	transport en: no /hmt-test in HTML links or resource URLs	
+PASS	history en: HTTP 200 with final URL on staging origin	
+PASS	history en: robots noindex	
+PASS	history en: canonical on staging origin and correct route	
+PASS	history en: hreflang tr on staging origin and correct route	
+PASS	history en: hreflang en on staging origin and correct route	
+PASS	history en: card equals own subpage hero	
+PASS	history en: first-HTML slogan	
+PASS	history en: no /hmt-test in HTML links or resource URLs	
+PASS	shopping en: HTTP 200 with final URL on staging origin	
+PASS	shopping en: robots noindex	
+PASS	shopping en: canonical on staging origin and correct route	
+PASS	shopping en: hreflang tr on staging origin and correct route	
+PASS	shopping en: hreflang en on staging origin and correct route	
+PASS	shopping en: card equals own subpage hero	
+PASS	shopping en: thematic cover hmt-zonguldak-shopping-giris-kullanici-pexels-37077190.jpg	
+PASS	shopping en: first-HTML slogan	
+PASS	shopping en: no /hmt-test in HTML links or resource URLs	
+PASS	education en: HTTP 200 with final URL on staging origin	
+PASS	education en: robots noindex	
+PASS	education en: canonical on staging origin and correct route	
+PASS	education en: hreflang tr on staging origin and correct route	
+PASS	education en: hreflang en on staging origin and correct route	
+PASS	education en: card equals own subpage hero	
+PASS	education en: first-HTML slogan	
+PASS	education en: no /hmt-test in HTML links or resource URLs	
+PASS	health en: HTTP 200 with final URL on staging origin	
+PASS	health en: robots noindex	
+PASS	health en: canonical on staging origin and correct route	
+PASS	health en: hreflang tr on staging origin and correct route	
+PASS	health en: hreflang en on staging origin and correct route	
+PASS	health en: card equals own subpage hero	
+PASS	health en: thematic cover hmt-zonguldak-medikal-hero.jpg	
+PASS	health en: health topic shell	
+PASS	health en: health one cover	
+PASS	health en: first-HTML slogan	
+PASS	health en: no /hmt-test in HTML links or resource URLs	
+PASS	economy en: HTTP 200 with final URL on staging origin	
+PASS	economy en: robots noindex	
+PASS	economy en: canonical on staging origin and correct route	
+PASS	economy en: hreflang tr on staging origin and correct route	
+PASS	economy en: hreflang en on staging origin and correct route	
+PASS	economy en: card equals own subpage hero	
+PASS	economy en: thematic cover economy.webp	
+PASS	economy en: first-HTML slogan	
+PASS	economy en: no /hmt-test in HTML links or resource URLs	
+PASS	municipality en: HTTP 200 with final URL on staging origin	
+PASS	municipality en: robots noindex	
+PASS	municipality en: canonical on staging origin and correct route	
+PASS	municipality en: hreflang tr on staging origin and correct route	
+PASS	municipality en: hreflang en on staging origin and correct route	
+PASS	municipality en: card equals own subpage hero	
+PASS	municipality en: first-HTML slogan	
+PASS	municipality en: no /hmt-test in HTML links or resource URLs	
+PASS	sports en: HTTP 200 with final URL on staging origin	
+PASS	sports en: robots noindex	
+PASS	sports en: canonical on staging origin and correct route	
+PASS	sports en: hreflang tr on staging origin and correct route	
+PASS	sports en: hreflang en on staging origin and correct route	
+PASS	sports en: card equals own subpage hero	
+PASS	sports en: first-HTML slogan	
+PASS	sports en: no /hmt-test in HTML links or resource URLs	
+PASS	about en: HTTP 200 with final URL on staging origin	
+PASS	about en: robots noindex	
+PASS	about en: canonical on staging origin and correct route	
+PASS	about en: hreflang tr on staging origin and correct route	
+PASS	about en: hreflang en on staging origin and correct route	
+PASS	about en: card equals own subpage hero	
+PASS	about en: first-HTML slogan	
+PASS	about en: no /hmt-test in HTML links or resource URLs	
+PASS	health medical en: HTTP 200 with final URL on staging origin	
+PASS	health medical en: robots noindex	
+PASS	health medical en: canonical on staging origin and correct route	
+PASS	health medical en: hreflang tr on staging origin and correct route	
+PASS	health medical en: hreflang en on staging origin and correct route	
+PASS	health medical en: health topic shell	
+PASS	health medical en: health one cover	
+PASS	health pharmacies en: HTTP 200 with final URL on staging origin	
+PASS	health pharmacies en: robots noindex	
+PASS	health pharmacies en: canonical on staging origin and correct route	
+PASS	health pharmacies en: hreflang tr on staging origin and correct route	
+PASS	health pharmacies en: hreflang en on staging origin and correct route	
+PASS	health pharmacies en: health topic shell	
+PASS	health pharmacies en: health one cover	
+PASS	health private_clinics en: HTTP 200 with final URL on staging origin	
+PASS	health private_clinics en: robots noindex	
+PASS	health private_clinics en: canonical on staging origin and correct route	
+PASS	health private_clinics en: hreflang tr on staging origin and correct route	
+PASS	health private_clinics en: hreflang en on staging origin and correct route	
+PASS	health private_clinics en: health topic shell	
+PASS	health private_clinics en: health one cover	
+PASS	health dentistry en: HTTP 200 with final URL on staging origin	
+PASS	health dentistry en: robots noindex	
+PASS	health dentistry en: canonical on staging origin and correct route	
+PASS	health dentistry en: hreflang tr on staging origin and correct route	
+PASS	health dentistry en: hreflang en on staging origin and correct route	
+PASS	health dentistry en: health topic shell	
+PASS	health dentistry en: health one cover	
+PASS	health psychology en: HTTP 200 with final URL on staging origin	
+PASS	health psychology en: robots noindex	
+PASS	health psychology en: canonical on staging origin and correct route	
+PASS	health psychology en: hreflang tr on staging origin and correct route	
+PASS	health psychology en: hreflang en on staging origin and correct route	
+PASS	health psychology en: health topic shell	
+PASS	health psychology en: health one cover	
+PASS	health opticians en: HTTP 200 with final URL on staging origin	
+PASS	health opticians en: robots noindex	
+PASS	health opticians en: canonical on staging origin and correct route	
+PASS	health opticians en: hreflang tr on staging origin and correct route	
+PASS	health opticians en: hreflang en on staging origin and correct route	
+PASS	health opticians en: health topic shell	
+PASS	health opticians en: health one cover	
+PASS	health hearing_aids en: HTTP 200 with final URL on staging origin	
+PASS	health hearing_aids en: robots noindex	
+PASS	health hearing_aids en: canonical on staging origin and correct route	
+PASS	health hearing_aids en: hreflang tr on staging origin and correct route	
+PASS	health hearing_aids en: hreflang en on staging origin and correct route	
+PASS	health hearing_aids en: health topic shell	
+PASS	health hearing_aids en: health one cover	
+SUMMARY	run	RESULT checks=374 required=374 passed=374 failed=0 not_tested=0 skipped=0 requests=46

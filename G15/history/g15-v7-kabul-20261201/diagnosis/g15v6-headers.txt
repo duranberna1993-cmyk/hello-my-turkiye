@@ -1,0 +1,12 @@
+HTTP/2 200 
+date: Tue, 01 Dec 2026 11:52:18 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding
+vary: accept, content-type
+permissions-policy: private-state-token-redemption=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com"), private-state-token-issuance=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com")
+link: <https://staging.hellomyturkiye.com/wp-json/>; rel="https://api.w.org/"
+link: <https://staging.hellomyturkiye.com/wp-json/wp/v2/pages/6984>; rel="alternate"; title="JSON"; type="application/json"
+link: <https://staging.hellomyturkiye.com/?p=6984>; rel=shortlink
+server: gws
+alt-svc: clear
+
