@@ -79,30 +79,50 @@ for (const topic of TOPICS) {
   check(`${topic}: no noindex injected`, !/noindex/i.test(tr) && !/noindex/i.test(en));
 }
 
-// Homepage 15 topic cards must use the same cover as the rendered subpage header.
+// Homepage 15 topic cards must use the exact cover of their own subpage header.
 {
-  const guideCoverIds = {
+  const homeTopics = ['places','holiday_planner','events','restaurants','accommodation','beaches','transport','history','shopping','education','health','economy','municipality','sports','about'];
+  const photoCovers = {
     history: 9685, beaches: 9577, education: 9676, sports: 9790,
     municipality: 9658, events: 9439, about: 9658,
   };
+  const thematicCovers = {
+    places: 'places.webp', holiday_planner: 'holiday_planner.webp',
+    restaurants: 'restaurants.webp', accommodation: 'accommodation.webp',
+    transport: 'transport.webp', shopping: 'shopping.webp',
+    economy: 'economy.webp', health: 'medical.webp',
+  };
+  const pathOf = (url) => { try { return new URL(url).pathname; } catch (e) { return url; } };
+  const firstHeaderImage = (html) => {
+    const hero = html.match(/<(?:header|section|div)\b[^>]*\bclass="[^"]*\b(?:hmtip__hero|hmts-hero|hmta-hero|hmtedu2-hero|hmtmotion__cover)\b[^"]*"[^>]*>/i);
+    if (hero) {
+      const image = html.slice(hero.index).match(/<img\b[^>]*\bsrc="([^"]+)"/i);
+      if (image) return image[1];
+    }
+    return '';
+  };
   for (const lang of ['tr', 'en']) {
     const home = (await render({ lang, topic: 'home', mode: 'province' })).html;
-    const covers = [...home.matchAll(/<img class="hmtip__cardcover" src="([^"]+)"/g)].map((m) => m[1]);
-    check(`home ${lang}: 15 card covers`, covers.length === 15, `n=${covers.length}`);
-    const used = new Set(covers.map((url) => url.split('/').pop()));
-    for (const [topic, id] of Object.entries(guideCoverIds)) {
-      check(`home ${lang}: ${topic} uses guide cover #${id}`, used.has(`test-media-${id}.jpg`),
-        [...used].join(','));
-    }
-    check(`home ${lang}: health keeps medical artwork`, used.has('medical.webp'), [...used].join(','));
-    for (const topic of ['places', 'holiday_planner', 'restaurants', 'accommodation', 'transport', 'shopping', 'economy']) {
-      check(`home ${lang}: ${topic} keeps thematic artwork`, used.has(`${topic}.webp`), [...used].join(','));
+    const cards = new Map([...home.matchAll(/<article class="hmtip__card" id="hmtip-topic-([a-z_]+)"[\s\S]*?<img class="hmtip__cardcover" src="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+    check(`home ${lang}: 15 card covers`, cards.size === 15, `n=${cards.size}`);
+    for (const topic of homeTopics) {
+      const card = cards.get(topic) || '';
+      const header = firstHeaderImage((await render({ lang, topic })).html);
+      check(`home ${lang}: ${topic} card matches own header`, !!card && !!header && pathOf(card) === pathOf(header),
+        `card=${card} header=${header}`);
+      if (photoCovers[topic]) {
+        check(`home ${lang}: ${topic} uses guide photo #${photoCovers[topic]}`,
+          card.split('/').pop() === `test-media-${photoCovers[topic]}.jpg`, card);
+      } else {
+        check(`home ${lang}: ${topic} uses thematic ${thematicCovers[topic]}`,
+          card.split('/').pop() === thematicCovers[topic], card);
+      }
     }
   }
 }
 
-// Health children keep their existing routes, images and shared topic shell.
-for (const topic of ['health', 'pharmacies', 'private_clinics', 'dentistry', 'psychology', 'opticians', 'hearing_aids']) {
+// Health main guide and all seven sub-topics keep their routes, images and shell.
+for (const topic of ['health', 'medical', 'pharmacies', 'private_clinics', 'dentistry', 'psychology', 'opticians', 'hearing_aids']) {
   for (const lang of ['tr', 'en']) {
     const html = (await render({ lang, topic })).html;
     const hero = (html.match(/<header class="hmtip__hero[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/) || [])[1] || '';
