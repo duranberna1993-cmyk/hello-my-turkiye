@@ -1,0 +1,6 @@
+hmt-design-center/data/beaches/zonguldak-en.json
+hmt-events-editorial-only/assets/events-en-server.html
+hmt-events-editorial-only/assets/events-first-five-server.html
+hmt-zonguldak-egitim-editorial/education-en.html
+hmt-zonguldak-egitim/content-en.json
+hmt-zonguldak-tarih-veri/icerik-en.json

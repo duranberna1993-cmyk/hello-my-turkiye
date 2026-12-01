@@ -14,7 +14,11 @@ V5 is a separate candidate tree based on V4. It preserves V4 and original source
 ## Verification
 
 - V5 static G15 test: 35/35.
-- Eight-guide TR/EN parity: 372/372.
+- Eight-guide TR/EN parity: 406/406, including per-card homepage/subpage cover
+  equality and all eight health topics.
 - Approved TR/EN data: 160/160.
 - Offline original-CSS Chromium: 72 checks, 0 failed, 0 horizontal overflow.
+- Full candidate diff package: 37 files (31 modified + 6 added), safe
+  install/rollback repeatedly tested in a temp tree, read-only staging
+  verifier exercised against a local full-page mock (208/208).
 - Real WordPress and staging acceptance: NOT_PERFORMED.
