@@ -2,7 +2,7 @@
 
 ## Scope and corrected expectations
 
-- Use `REVIEW-FIXES.patch` against `build-g16a-candidate.php` before building. This is a narrow correction patch, not a plugin patch.
+- Do not run `git apply` on `REVIEW-FIXES.patch`: it is a non-standard historical diff and cannot be applied. Its corrections are already incorporated in `build-g16a-candidate.php` (marker grep verified); use the builder as-is.
 - The font stack is `Tienne` with generic `serif` fallback; there is no Georgia fallback or page-ID selector in generated claim CSS.
 - English claim-page resolution must be a published WordPress page and a reciprocal Polylang translation (`TR -> EN` and `EN -> TR`). If the EN translation is missing, unpaired, or unpublished, the link safely falls back to the configured published TR claim page. Never send visitors to a draft.
 - Claim detail section title, explanatory copy, and `aria-label` are localized. Applicant receipt email subject/body use the selected form language. Administrator email recipient, subject/body, and delivery mechanism remain unchanged.
@@ -20,5 +20,5 @@ A Draft EN page can be previewed by an authorized editor, but guest links, norma
 ## Regression proof requirements
 
 - For the original Turkish form, compare the pre/post server-rendered Turkish labels, validation requirements, field `name`/`value` pairs, nonce action, claim ID, eligibility, pending locks, verified-owner state, rate cap, and success behavior. The localized renderer must preserve the Turkish copy/behavior while adding EN strings.
-- Verify exact original bytes of both functions containing masked source lines 145 and 165 with the builder's guard; never reconstruct or modify those functions. This has not been run in this environment.
-- PHP lint, builder execution, WordPress/Polylang integration, email delivery, browser viewport and no-overflow tests remain NOT RUN until the source hash gate and controlled staging procedure are completed.
+- Byte preservation of both functions containing original source lines 145 and 165 was verified twice: by the builder's hash gate during generation and by an independent byte comparison (see `candidate/DEGERLENDIRME-KANITLARI.txt`). The functions must never be reconstructed or modified.
+- Builder execution, PHP lint (original and candidate), protected-function byte checks, source/candidate diff and the secret scan are DONE locally (2026-12-01). WordPress/Polylang integration, email delivery, browser viewport and no-overflow tests remain NOT RUN until the controlled staging procedure below is completed.
