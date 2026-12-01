@@ -2,6 +2,12 @@
 
 **Kural: TR başvuru sayfası (ID 9229, slug `isletme-sahiplen-basvuru`) değiştirilmez.** Eklenti `hmt_claim_page_id` seçeneğini (9229) okur; EN çözümlemesi yalnız Polylang çevirisi üzerinden yapılır. Bu kılavuzdaki işlemler sayfa içeriklerine dokunmaz; yalnız yeni EN sayfası ve çeviri ilişkisi oluşturur.
 
+**Kapsam ve güvenlik sınırı (inceleme bulgusu 9):**
+- Yalnız **staging** (`staging.hellomyturkiye.com`); canlı siteye hiçbir adım uygulanmaz.
+- İşlemler WP yönetim panelindedir: sayfa oluşturma, taslak/yayın durumu ve Polylang çeviri ilişkisi. **Veritabanına doğrudan müdahale, wp-config değişikliği, WP-CLI, eklenti dosyası düzenlemesi yapılmaz.**
+- Staging DB kapsamı korunur: yalnız yeni 1 EN sayfası ve 9229 ile arasındaki çeviri ilişkisi eklenir; başka kayıt/seçenek değiştirilmez.
+- EN sayfası da staging'in tema düzeyindeki `nofollow, noindex` kuralını miras alır; hiçbir önbellek başlığı üretilmemelidir. Bu ikisi §3'te gerçek GET yanıtından doğrulanır.
+
 Bu adım kurulumdan SONRA, ayrı bir adım olarak uygulanır. Her alt adımın sonunda doğrulaması vardır.
 
 ## 1. EN sayfası oluşturma (WP Yönetim Paneli)
@@ -29,9 +35,12 @@ Doğrulama (editörde):
 1. EN sayfasını **Yayımla**.
 2. Oturum KAPALI bir tarayıcıda (anonim):
    - Zonguldak EN katalog kartlarındaki bağlantı: `Claim this business →` ve hedef EN başvuru URL'i (`/claim-your-business/` veya seçtiğiniz slug) ve `?listing_id=N`.
-   - EN başvuru sayfası formu İngilizce; gizli alan `claim_language=en`.
-   - TR kartlar ve TR form etkilenmemiş olmalı (`İşletmeni Sahiplen`, `claim_language=tr`).
-3. `staging-verify.sh --claim-en <EN URL>` çıktısında `claim-en` satırları PASS.
+   - EN başvuru sayfası formu İngilizce; gizli alan `claim_language=en` **yalnız oturumlu kullanıcıda** görünür (anonimde form yerine giriş kapısı render edilir — bu beklenen davranıştır; oturumlu doğrulama: KABUL-TESTLERI.md B6).
+   - TR kartlar ve TR form etkilenmemiş olmalı (`İşletmeni Sahiplen`, oturumlu formda `claim_language=tr`).
+3. `staging-verify.sh --claim-en '<EN URL>'` çıktısında:
+   - `claim-en` satırları PASS; EN başvuru URL'i geçerli `listing_id` taşımalı (URL'de yoksa betik gerçek restoran `listing_id`'sini ekler ve bunu BİLGİ olarak yazar),
+   - anonim yanıtta `claim_language` alanı YOK ve `redirect_to` `listing_id` koruyor,
+   - EN sayfada `noindex` aktif, tam sayfa önbellek başlığı yok, son kaynak staging.
 
 **Kontrollü pencere notu (PATCH-AND-TESTS.md ile uyumlu):** staging erişim koruması doğrulanamıyorsa EN sayfası geçici yayınlama yerine Taslakta bırakılır; anonim EN rota testleri BLOCKED işaretlenir, oturumlu önizleme ile yetinilir.
 

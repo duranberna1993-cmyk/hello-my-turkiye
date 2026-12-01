@@ -268,7 +268,7 @@ final class HMT_Listing_Claims_100 {
         $id=isset($_POST['listing_id'])?absint($_POST['listing_id']):0;
         $nonce=isset($_POST['hmt_claim_nonce'])?sanitize_text_field(wp_unslash($_POST['hmt_claim_nonce'])):'';
         if (!self::is_eligible($id) || !wp_verify_nonce($nonce,'hmt_claim_submit_'.$id)) { wp_die(self::text($lang,'Doğrulama başarısız.','Verification failed.'), '', 403); }
-        if (self::verified_user($id) || self::pending_for_listing($id)) { wp_die('İşletme sahipliği zaten doğrulanmış veya incelemede.', '', 409); }
+        if (self::verified_user($id) || self::pending_for_listing($id)) { wp_die(self::text($lang,'İşletme sahipliği zaten doğrulanmış veya incelemede.','Business ownership is already verified or under review.'), '', 409); }
         $uid=get_current_user_id();
         $relation=isset($_POST['relation'])?sanitize_key(wp_unslash($_POST['relation'])):'';
         $phone=isset($_POST['phone'])?sanitize_text_field(wp_unslash($_POST['phone'])):'';
@@ -280,15 +280,15 @@ final class HMT_Listing_Claims_100 {
         $rate=(array)get_user_meta($uid, '_hmt_claim_submission_times', true);
         $now=time();
         $rate=array_values(array_filter(array_map('intval',$rate),static function($ts)use($now){return $ts>($now-86400)&&$ts<=$now;}));
-        if (count($rate)>=5) { wp_die('Günlük başvuru sınırına ulaşıldı.', '', 429); }
+        if (count($rate)>=5) { wp_die(self::text($lang,'Günlük başvuru sınırına ulaşıldı.','Daily application limit reached.'), '', 429); }
         $claim=wp_insert_post(array('post_type'=>self::CPT,'post_status'=>'private','post_author'=>$uid,'post_title'=>'Sahiplenme talebi – '.get_the_title($id).' – '.current_time('mysql')),true);
-        if (is_wp_error($claim) || !$claim) { wp_die('Başvuru kaydedilemedi.', '', 500); }
+        if (is_wp_error($claim) || !$claim) { wp_die(self::text($lang,'Başvuru kaydedilemedi.','The application could not be saved.'), '', 500); }
         foreach (array('_hmt_claim_listing_id'=>$id,'_hmt_claim_user_id'=>$uid,'_hmt_claim_status'=>'pending','_hmt_claim_relation'=>$relation,'_hmt_claim_phone'=>$phone,'_hmt_claim_evidence'=>$evidence) as $key=>$value) {
             update_post_meta($claim,$key,$value);
         }
         if (!add_post_meta($id, '_hmt_claim_pending_request_id', (int)$claim, true)) {
             wp_delete_post($claim, true);
-            wp_die('Bu işletmenin sahiplenme başvurusu zaten inceleniyor.', '', 409);
+            wp_die(self::text($lang,'Bu işletmenin sahiplenme başvurusu zaten inceleniyor.','A claim application for this business is already under review.'), '', 409);
         }
         $rate[]=$now;
         update_user_meta($uid, '_hmt_claim_submission_times', $rate);

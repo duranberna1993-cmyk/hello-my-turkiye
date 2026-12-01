@@ -165,6 +165,37 @@ $newRedirect = <<<'PATCH'
 self::page_url($id,$lang)
 PATCH;
 g16a_once($submitBody, $oldRedirect, $newRedirect, 'language-aware success redirect');
+// User-facing submit() error messages after language resolution: keep the legacy
+// Turkish copy verbatim and complete the English counterpart. The two protocol
+// gates before language resolution (test-site 403, non-POST 405) stay Turkish.
+$oldDup409 = <<<'PATCH'
+wp_die('İşletme sahipliği zaten doğrulanmış veya incelemede.', '', 409);
+PATCH;
+$newDup409 = <<<'PATCH'
+wp_die(self::text($lang,'İşletme sahipliği zaten doğrulanmış veya incelemede.','Business ownership is already verified or under review.'), '', 409);
+PATCH;
+g16a_once($submitBody, $oldDup409, $newDup409, 'localized duplicate/verified 409 message');
+$oldRate429 = <<<'PATCH'
+wp_die('Günlük başvuru sınırına ulaşıldı.', '', 429);
+PATCH;
+$newRate429 = <<<'PATCH'
+wp_die(self::text($lang,'Günlük başvuru sınırına ulaşıldı.','Daily application limit reached.'), '', 429);
+PATCH;
+g16a_once($submitBody, $oldRate429, $newRate429, 'localized rate-limit 429 message');
+$oldSave500 = <<<'PATCH'
+wp_die('Başvuru kaydedilemedi.', '', 500);
+PATCH;
+$newSave500 = <<<'PATCH'
+wp_die(self::text($lang,'Başvuru kaydedilemedi.','The application could not be saved.'), '', 500);
+PATCH;
+g16a_once($submitBody, $oldSave500, $newSave500, 'localized save-failure 500 message');
+$oldRace409 = <<<'PATCH'
+wp_die('Bu işletmenin sahiplenme başvurusu zaten inceleniyor.', '', 409);
+PATCH;
+$newRace409 = <<<'PATCH'
+wp_die(self::text($lang,'Bu işletmenin sahiplenme başvurusu zaten inceleniyor.','A claim application for this business is already under review.'), '', 409);
+PATCH;
+g16a_once($submitBody, $oldRace409, $newRace409, 'localized pending-race 409 message');
 $source = substr_replace($source, $submitBody, $submitStart, $submitEnd - $submitStart);
 
 // Literal nowdoc fragments prevent the patch builder from interpolating PHP
@@ -259,5 +290,9 @@ pll_get_post_language($en, 'slug') === 'en'
 CHECK;
 if (strpos($source, $publishedGuard) === false || strpos($source, $languageGuard) === false) g16a_fail('Published reciprocal English translation guard missing.');
 if (strpos($source, 'Your application for ') === false || strpos($source, 'Business ownership') === false) g16a_fail('Localized applicant email/detail text missing.');
+if (strpos($source, 'Business ownership is already verified or under review.') === false
+    || strpos($source, 'Daily application limit reached.') === false
+    || strpos($source, 'The application could not be saved.') === false
+    || strpos($source, 'A claim application for this business is already under review.') === false) g16a_fail('Localized submit error messages missing.');
 if (file_put_contents($output, $source, LOCK_EX) === false) g16a_fail('Could not write candidate.');
 echo "Candidate written (original untouched).\nSource SHA-256: ".G16A_SOURCE_SHA256."\nCandidate SHA-256: ".hash_file('sha256',$output)."\nProtected functions byte checks: PASS\nNext: run php -l and the acceptance matrix.\n";

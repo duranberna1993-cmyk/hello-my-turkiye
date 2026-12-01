@@ -1,38 +1,102 @@
-G16-A aday üretim ve doğrulama kanıtları — 1 Aralık 2026
-=========================================================
+G16-A ADAY DEĞERLENDİRME KANITLARI — v2 (2026-12-01, inceleme düzeltmeleri sonrası)
+=====================================================================================
 
-Girdi
-- ZIP: /Users/suki/Downloads/HMT-G16A-ORIGINAL.zip
-  SHA-256 fecb4a897ede0726c6fad8cc2b50de3d6834d5baa46ecb9a31529e7ef19b64ef
-- İçindeki dosya: original.php (40621 bayt, maske işareti YOK, v1.1.0)
+Bu dosya yalnız DEĞİŞEN bileşenler (aday PHP + builder + fark raporu) için yapılan
+denetimlerin kanıtıdır. Değişmeyen bileşen testleri (G15 374 testi, önceki taban
+koşuları) bilinçli olarak tekrarlanmamıştır.
+
+1) HASH SÖZLEŞMESİ
+------------------
+Orijinal sunucu dosyası (input; depoda YOK — politika):
   SHA-256 e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5
-  = operator cPanel sunucu doğrulaması = builder sözleşmesi (birebir)
-- Builder: dal origin/dev/hmt-g16a-claim-en:G16A/build-g16a-candidate.php
-  SHA-256 146cd7adc46042ecedb8d38b9c974edb5789b582bab38824629b6246491ecfdb
-- Çalıştırma: php-wasm 8.3 (yerel, /tmp/g16a-orig/build-candidate.mjs); sunucuya kurulum YOK
+  (40.621 bayt; cPanel ve HMT-G16A-ORIGINAL.zip içinden iki kez doğrulandı)
 
-Çıktı
-- Aday: /tmp/g16a-orig/candidate.php (45064 bayt)
-  SHA-256 dbce5b5c7ed8e16245ad01a4ce2563ed6b1bde9d4999185d6ca6e1a75307cc7a
-  (builder kendi çıktısı ile host tarafı bağımsız shasum birebir aynı)
-- Fark raporu: /tmp/g16a-orig/G16A-KAYNAK-ADAY-FARK.patch
-  290 satır; +95 / −106 satır; 7 hunk (62, 95, 175, 205, 282, 407, 470 satırlarında başlar)
-  Korumalı bölge hunk içermez (aşağıdaki bayt kanıtıyla ayrıca teyitli)
+Builder (input hash kapılı, fail-closed):
+  G16A/build-g16a-candidate.php
+  SHA-256 455e4e9c8372e8dd014e3ff259d60f943446dd554e8d0387de79d82f42b3033b
 
-Doğrulamalar
-- PHP lint (php-wasm 8.3 token_get_all TOKEN_PARSE):
-  original.php → No syntax errors detected
-  candidate.php → No syntax errors detected
-- Korumalı fonksiyon gövdeleri (bağımsız python bayt karşılaştırması):
-  strict_new_topic_en_claim_route: 1466 bayt, byte_equal=True, SHA-256 cda2e2e92f3d88866e78e477fcb69cba85ec3a8d3de838361c6977c2722c6fa7
-  english_catalog_pilot: 1637 bayt, byte_equal=True, SHA-256 a80d0a2c2ffa5a12d17c5b51e3790a3b7c2d6fd247d231957728a1e58a667093
-  (sözleşmedeki 145/165. satırlar bu iki fonksiyondadır: post_password kontrolleri original.php:145/165)
-- Yasak kalıntı: Georgia / page-id-9229 / MASKELENDI → 0 eşleşme
-- Beklenen işaretler: claim_language(2), hmt_claim_link_for_listing(2), Tienne(7),
-  "Claim this business"(2), "İşletmeni Sahiplen"(4), pll_get_post_language(8) → hepsi mevcut
-- Gizli bilgi taraması (original + candidate + diff):
-  e-posta 0, telefon 0, IPv4 0, TC kimlik deseni 0, base64 blob 0;
-  tek 'password' eşleşmesi post_password (WP API alanı, korumalı fonksiyon içi, orijinalde de mevcut)
+Aday (yeni; v1 dbce5b5c… yerine geçer — inceleme bulgusu 7):
+  G16A/candidate/hmt-isletme-sahiplenme.php
+  SHA-256 023e310d2c06cad15acea0a5f7224782ff31e71b032b80f4d9dabb7ae7dffdf3 (45.332 bayt)
 
-Aday GitHub'a gönderme (ONAY BEKLIYOR): G16A/candidate/ altına candidate.php + fark raporu +
-kanıt notu eklenip dev/hmt-g16a-claim-en dalına normal push yapılacak. Sunucuya kurulum yok.
+Fark raporu (orijinal → yeni aday):
+  G16A/candidate/G16A-KAYNAK-ADAY-FARK.patch
+  SHA-256 55346e83e169c6a7b84c7d42e760756754caea90fc44f87cd266e75bb037f2c7
+  308 satır, +101/−111, 7 hunk; hiçbiri korumalı bölgelerde değil.
+
+Staging .htaccess (dokunulmaz; kurulum paketi hash kapısıyla korur):
+  SHA-256 53fc17e8347fd5cfc733fc6f33b0d0e3723e3dd0db0bed7d6ad0e99b0df0f35e
+
+2) ÜRETİM VE YENİDEN ÜRETİLEBİLİRLİK
+-------------------------------------
+Builder php-wasm 8.3 (PhpNode) üzerinde iki kez ayrı çalıştırıldı; iki çıktı
+byte-identical: 023e310d… (cmp -s temiz). Orijinal hash kapısı: input e700e0d9…;
+kapı tutmazsa hiçbir çıktı yazılmaz (fail-closed davranışı daha önce gerçek
+çalıştırmayla kanıtlanmıştı; kapı kodu değişmedi).
+
+3) PHP LINT
+-----------
+php -l (php-wasm 8.3): "No syntax errors detected in candidate-v2.php" — temiz.
+(Orijinal lint daha önce yapıldı ve dosya değişmedi; tekrar edilmedi.)
+
+4) KORUMALI İKİ FONKSİYON — BYTE-IDENTICAL
+------------------------------------------
+Builder içi kapı (hash_equals) PASS + bağımsız Python region-hash karşılaştırması:
+  strict_new_topic_en_claim_route : 1.466 bayt, cda2e2e92f3d8886… → AYNI
+  english_catalog_pilot           : 1.634 bayt, a80d0a2c2ffa5a12… → AYNI
+Bu fonksiyonlar orijinal 145 ve 165. satırları içerir; yeniden kurulmadı, düzenlenmedi.
+
+5) İNCELEME DÜZELTMESİ — submit() KULLANICI MESAJLARI (bulgu 7)
+---------------------------------------------------------------
+Gerçek kapsam (orijinal submit() içindeki 8 wp_die mesajı):
+  403 'Test sitesi dışında çalışmaz.'  → dil çözümlemesi ÖNCESİ kurulum kapısı; Türkçe bırakıldı (staging'de erişilemez)
+  405 'Geçersiz yöntem.'               → dil çözümlemesi ÖNCESİ protokol kapısı; Türkçe bırakıldı (GET'te claim_language yok → TR varsayılan)
+  403 'Doğrulama başarısız.'           → v1'de zaten iki dilli (self::text) — değişmedi
+  409 'İşletme sahipliği zaten…'       → YENİ: self::text($lang, TR, EN)
+  422 'Lütfen geçerli ilişki…'         → v1'de zaten iki dilli — değişmedi
+  429 'Günlük başvuru sınırına…'       → YENİ: self::text($lang, TR, EN)
+  500 'Başvuru kaydedilemedi.'         → YENİ: self::text($lang, TR, EN)
+  409 'Bu işletmenin… zaten inceleniyor.' → YENİ: self::text($lang, TR, EN)
+
+Türkçe metinler birebir korundu; yalnız EN karşılıkları eklendi. Dört yeni
+yerelleştirilmiş wp_die satırının her biri adayda tam 1 kez geçer (x1 doğrulandı).
+Alan adları, doğrulama sırası, nonce, rate cap, pending lock, kayıt yazımı ve
+wp_mail çağrıları değişmedi.
+
+6) GÖNDERİM GÜVENLİK SIRASI (değişmedi; yeni adayda yeniden doğrulandı)
+-----------------------------------------------------------------------
+submit() içinde 409 (zaten doğrulanmış/incelemede) wp_mail'den ÖNCE:
+  409-duplicate ofseti 969 < ilk wp_mail ofseti 3384 → SIRA KORUNUYOR.
+Ret yolları (auth_redirect / 403 / 409 / 422 / 429) kayıt ve e-posta ÜRETMEZ;
+e-postalar yalnız kayıt oluşturulduktan sonra gönderilir.
+
+7) GİZLİ BİLGİ TARAMASI (yeni aday)
+-----------------------------------
+email: 0 · IPv4: 0 · telefon: 0 · API anahtarı/token: 0 · secret ataması: 0
+'password' eşleşmesi: 2 → yalnız WordPress post_password API alanı (satır 169 ve
+189), orijinalden değişmeden. Temiz.
+
+8) KAPSAM DIŞI BIRAKILANLAR (bilinçli)
+--------------------------------------
+- administrator e-posta alıcısı/konusu/gövdesi ve değerlendirme akışı: değişmedi.
+- decide()/revoke()/admin_page() yönetici mesajları: yönetici arayüzü Türkçe kalır.
+- G15 374 testi ve önceki taban koşuları: tekrar edilmedi.
+- Sunucu kurulumu: YAPILMADI.
+
+9) STAGING-VERIFY v2 TABAN KOŞUSU (yalnız GET; kurulum ÖNCESİ)
+--------------------------------------------------------------
+`staging-verify.sh` v2, gerçek staging'e karşı iki kez çalıştırıldı (yalnız
+anonim GET; istekler arası >=5 sn; benzersiz mktemp çalışma dizini):
+  RESULT attempted=108 passed=108 failed=0 not_tested=20 (her iki koşu)
+  - 0 FAIL: tüm sayfalar HTTP 200, son kaynak staging, noindex aktif, tam
+    sayfa önbellek başlığı yok, bağlantı dili doğru; claim-tr anonim giriş
+    kapısı ve redirect_to/listing_id PASS (listing_id 9153).
+  - 20 NOT_TESTED yalnız bu macOS makinesinde PHP CLI bulunmadığı içindir
+    (kart çıkarımı + parite + PHP bilgisi). Kart bazlı denetimler çıkarıcının
+    gerçek staging HTML örnekleriyle ayrı doğrulamasında geçti:
+    restoranlar TR/EN 20/20 kart; sıra, kart kimliği, listing_id, rozet ve
+    detay hedefi birebir; fotoğraf farkı 5 kart (mevcut TR uploads / EN plugin
+    görsel asimmetrisi) — BİLGİ, kurulum kapsamı dışı.
+  - cPanel'de PHP 8.3 mevcut olduğundan kabul koşusunda NOT_TESTED beklenmez;
+    yine de parite satırları PASS/FAIL/BİLGİ olarak rapora yazılır.
+
