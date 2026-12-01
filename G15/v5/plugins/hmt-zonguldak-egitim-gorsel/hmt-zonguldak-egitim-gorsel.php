@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: HMT Zonguldak Eğitim — Üç Fotoğraf Eşleştirme
- * Description: Yalnızca Zonguldak test Eğitim görünümünde üç özel görseli mevcut şablona dokunmadan değiştirir. Kapatılınca eski görseller geri gelir.
- * Version: 1.0.4
+ * Description: Yalnızca Zonguldak test Eğitim görünümünde iki özel görseli mevcut şablona dokunmadan değiştirir. Kapatılınca eski görseller geri gelir.
+ * Version: 1.0.5
  * Author: Hello My Türkiye
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) { exit; }
 
 /**
  * This is isolated to the specific Zonguldak education query on the test site.
- * We replace only the three exact original media URLs (including metadata references).
+ * We replace only the two exact original media URLs (including metadata references).
  * We do not change DB content, images on disk, or any other topics.
  */
 function hmt_edu_three_photos_is_target() {
@@ -25,10 +25,13 @@ function hmt_edu_three_photos_is_target() {
 }
 
 function hmt_edu_three_photos_swap_output($html) {
-    if (!is_string($html) || strpos($html, 'hmt-zonguldak-egitim-hero-8617741.jpg') === false) { return $html; }
+    if (!is_string($html)
+        || (strpos($html, 'hmt-zonguldak-egitim-preschool-8617967.jpg') === false
+            && strpos($html, 'hmt-zonguldak-egitim-secondary-8617940.jpg') === false)) { return $html; }
 
+    // The approved TR cover (egitim-hero-8617741.jpg) is the reference identity for both
+    // languages, so the hero is never swapped here any more.
     $swaps = array(
-       'hmt-zonguldak-egitim-hero-8617741.jpg' => 'hmt-zonguldak-education-banner-beun.jpeg',
        'hmt-zonguldak-egitim-preschool-8617967.jpg' => 'hmt-zonguldak-education-child.webp',
        'hmt-zonguldak-egitim-secondary-8617940.jpg' => 'hmt-zonguldak-education-classroom.jpeg',
     );
@@ -36,14 +39,11 @@ function hmt_edu_three_photos_swap_output($html) {
         $html = str_replace($from, $to, $html);
     }
     // Alt texts apply only to this topic's known image labels.
-    $html = str_replace('Gerçek sınıf ortamında öğretmen ve öğrenciler', 'Zonguldak kıyısındaki üniversite yerleşkesi ve Karadeniz manzarası', $html);
     $html = str_replace('Sınıfta öğretmenleriyle birlikte öğrenen ilkokul öğrencileri', 'Sınıfta defterine yazı yazan küçük öğrenci', $html);
     $html = str_replace('Ortaöğretim öğrencilerinin ders dinlediği sınıf ortamı', 'Sınıfta öğretmeniyle birlikte ders yapan öğrenciler', $html);
-    $html = str_replace('Zonguldak eğitim rehberi için gerçek sınıf fotoğrafı', 'Zonguldak kıyısındaki üniversite yerleşkesi ve Karadeniz manzarası', $html);
 
     // Correct intrinsic dimensions to match actual uploaded files and avoid visual distortion.
     $dimensions = array(
-      'hmt-zonguldak-education-banner-beun.jpeg' => array(1600, 1200),
       'hmt-zonguldak-education-child.webp' => array(1536, 1024),
       'hmt-zonguldak-education-classroom.jpeg' => array(664, 354),
     );

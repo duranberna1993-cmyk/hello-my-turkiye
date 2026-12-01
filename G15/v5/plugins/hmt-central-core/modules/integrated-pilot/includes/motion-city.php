@@ -158,7 +158,39 @@ final class HMT_IP_Motion_City {
                 return $url;
             }
         }
+        // The EN restaurants header has no editorial owner, so it renders the approved
+        // identity itself. TR restaurants and the other approved topics keep the hero
+        // their Design Center editorial already renders at this same identity.
+        if ($topic === 'restaurants' && $lang === 'en') {
+            $approved = self::approved_cover($city, $topic, $lang);
+            if ($approved !== '') {
+                return $approved;
+            }
+        }
         return $fallback;
+    }
+
+    /** Single approved cover identity per topic, shared by cards and editorial heroes. */
+    public static function approved_cover($city, $topic, $lang) {
+        if ($city !== 'zonguldak' || !in_array($lang, array('tr', 'en'), true)) {
+            return '';
+        }
+        $approved = array(
+            'restaurants'=>array(9540, '1536x1536'),
+            'accommodation'=>array(9555, 'full'),
+            'transport'=>array(9585, 'full'),
+            'shopping'=>array(9821, 'full'),
+            'health'=>array(9134, 'full'),
+        );
+        if (!isset($approved[$topic])) {
+            return '';
+        }
+        list($id, $size) = $approved[$topic];
+        if (!wp_attachment_is_image($id)) {
+            return '';
+        }
+        $url = wp_get_attachment_image_url($id, $size);
+        return is_string($url) && $url !== '' ? $url : '';
     }
 
     /** Optional business provider, strictly scoped to the requested city/topic/language. */

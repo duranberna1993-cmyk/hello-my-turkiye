@@ -230,6 +230,12 @@ function is_wp_error($t) { return $t instanceof WP_Error; }
 /* ---------------- media ---------------- */
 function wp_attachment_is_image($id) { return (int) $id > 0; }
 function wp_get_attachment_image_url($id, $size = 'thumbnail') {
+    // Opt-in approved-media fixture reproduces real uploaded filenames per size.
+    if ((int) $id > 0 && !empty($GLOBALS['hmt_stub_approved_media'][$id])) {
+        $files = $GLOBALS['hmt_stub_approved_media'][$id];
+        $file = $files[$size] ?? $files['full'];
+        return home_url('/wp-content/uploads/2026/11/' . $file);
+    }
     // Opt-in size awareness reproduces WP derivative URLs; default off keeps legacy tests unchanged.
     if ((int) $id > 0 && !empty($GLOBALS['hmt_stub_size_aware']) && $size !== 'full') {
         return home_url('/wp-content/uploads/test-media-' . (int) $id . '-' . preg_replace('/[^a-z0-9_-]/i', '', (string) $size) . '.jpg');

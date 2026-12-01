@@ -28,12 +28,17 @@ final class HMT_Integrated_Pilot_020 {
         HMT_IP_Topic_Pages::boot();
         add_filter('the_content', array(__CLASS__, 'topic_route_content'), 8);
         add_filter('get_canonical_url', array(__CLASS__, 'topic_route_canonical'));
-        // ThinkRank and the guide SEO layers emit canonical at 9999; the shared
-        // route value must win last so hmt_konu survives every producer.
-        add_filter('rank_math/frontend/canonical', array(__CLASS__, 'topic_route_canonical'), PHP_INT_MAX);
+        // The extended SEO behavior (last-word canonical, ThinkRank, hreflang) is
+        // confined to the verified central staging gate; live keeps the V5 contract.
+        $staging_seo = self::staging_seo();
+        add_filter('rank_math/frontend/canonical', array(__CLASS__, 'topic_route_canonical'), $staging_seo ? PHP_INT_MAX : 20);
         add_filter('wpseo_canonical', array(__CLASS__, 'topic_route_canonical'), 20);
-        add_filter('thinkrank_canonical_url', array(__CLASS__, 'topic_route_canonical'), PHP_INT_MAX);
-        add_filter('pll_rel_hreflang_attributes', array(__CLASS__, 'topic_route_hreflang'), PHP_INT_MAX);
+        if ($staging_seo) {
+            // ThinkRank and the guide SEO layers emit canonical at 9999; the shared
+            // route value must win last so hmt_konu survives every producer.
+            add_filter('thinkrank_canonical_url', array(__CLASS__, 'topic_route_canonical'), PHP_INT_MAX);
+            add_filter('pll_rel_hreflang_attributes', array(__CLASS__, 'topic_route_hreflang'), PHP_INT_MAX);
+        }
         add_filter('document_title_parts', array(__CLASS__, 'topic_route_title_parts'), 30);
         add_filter('rank_math/frontend/title', array(__CLASS__, 'topic_route_title'), 30);
         add_filter('wpseo_title', array(__CLASS__, 'topic_route_title'), 30);
@@ -326,6 +331,15 @@ final class HMT_Integrated_Pilot_020 {
         return self::resolve_topic_route(false);
     }
 
+    private static function staging_seo() {
+        static $enabled = null;
+        if ($enabled === null) {
+            $enabled = class_exists('HMT_Central_Core') && is_callable(array('HMT_Central_Core', 'staging_base_url'))
+                && is_string(HMT_Central_Core::staging_base_url());
+        }
+        return $enabled;
+    }
+
     private static function resolve_topic_route($require_content) {
         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || is_preview() || !is_singular('page')) { return null; }
         static $routes = array();
@@ -361,7 +375,7 @@ final class HMT_Integrated_Pilot_020 {
     }
 
     public static function topic_route_canonical($url) {
-        $route = self::seo_route();
+        $route = self::staging_seo() ? self::seo_route() : self::routed_topic();
         return $route ? add_query_arg('hmt_konu', $route['topic'], get_permalink($route['root'])) : $url;
     }
 
@@ -730,7 +744,11 @@ final class HMT_Integrated_Pilot_020 {
             }
             list($tag, $cta) = self::card_labels($key, $lang);
             $anchor = $zonguldak_guide ? ' id="hmtip-topic-' . esc_attr($key) . '"' : '';
-            $cover = $zonguldak_guide ? HMT_IP_Motion_City::topic_hero_url($city, $key, $lang) : '';
+            $cover = '';
+            if ($zonguldak_guide) {
+                $cover = HMT_IP_Motion_City::approved_cover($city, $key, $lang);
+                if ($cover === '') { $cover = HMT_IP_Motion_City::topic_hero_url($city, $key, $lang); }
+            }
             echo '<article class="hmtip__card"' . $anchor . '>';
             if ($cover) { echo '<img class="hmtip__cardcover" src="' . esc_url($cover) . '" alt="" loading="lazy" decoding="async">'; }
             echo '<div class="hmtip__cardhead"><span class="hmtip__cardtag">'
