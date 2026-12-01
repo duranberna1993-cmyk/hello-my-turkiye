@@ -113,11 +113,18 @@ function get_permalink($id = 0) {
 }
 function add_query_arg($k, $v = null, $url = null) {
     if (is_array($k)) { $args = $k; $url = $v; } else { $args = array($k => $v); }
-    $url = $url ?: '';
-    $sep = strpos($url, '?') === false ? '?' : '&';
+    $url = (string) ($url ?: '');
+    $frag = '';
+    $hash = strpos($url, '#');
+    if ($hash !== false) { $frag = substr($url, $hash); $url = substr($url, 0, $hash); }
+    $parts = explode('?', $url, 2);
+    $q = array();
+    if (isset($parts[1])) { parse_str($parts[1], $q); }
+    // WP semantics: an existing key is replaced, never duplicated.
+    foreach ($args as $key => $val) { $q[$key] = $val; }
     $pairs = array();
-    foreach ($args as $key => $val) { $pairs[] = rawurlencode($key) . '=' . rawurlencode((string) $val); }
-    return $url . $sep . implode('&', $pairs);
+    foreach ($q as $key => $val) { $pairs[] = rawurlencode((string) $key) . '=' . rawurlencode((string) $val); }
+    return $parts[0] . ($pairs ? '?' . implode('&', $pairs) : '') . $frag;
 }
 function remove_query_arg($k, $url = null) { return $url; }
 function trailingslashit($s) { return rtrim((string) $s, '/') . '/'; }
@@ -223,6 +230,10 @@ function is_wp_error($t) { return $t instanceof WP_Error; }
 /* ---------------- media ---------------- */
 function wp_attachment_is_image($id) { return (int) $id > 0; }
 function wp_get_attachment_image_url($id, $size = 'thumbnail') {
+    // Opt-in size awareness reproduces WP derivative URLs; default off keeps legacy tests unchanged.
+    if ((int) $id > 0 && !empty($GLOBALS['hmt_stub_size_aware']) && $size !== 'full') {
+        return home_url('/wp-content/uploads/test-media-' . (int) $id . '-' . preg_replace('/[^a-z0-9_-]/i', '', (string) $size) . '.jpg');
+    }
     return (int) $id > 0 ? home_url('/wp-content/uploads/test-media-' . (int) $id . '.jpg') : '';
 }
 function wp_get_attachment_image($id, $size = 'thumbnail', $icon = false, $attr = '') {

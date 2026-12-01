@@ -28,8 +28,12 @@ final class HMT_Integrated_Pilot_020 {
         HMT_IP_Topic_Pages::boot();
         add_filter('the_content', array(__CLASS__, 'topic_route_content'), 8);
         add_filter('get_canonical_url', array(__CLASS__, 'topic_route_canonical'));
-        add_filter('rank_math/frontend/canonical', array(__CLASS__, 'topic_route_canonical'), 20);
+        // ThinkRank and the guide SEO layers emit canonical at 9999; the shared
+        // route value must win last so hmt_konu survives every producer.
+        add_filter('rank_math/frontend/canonical', array(__CLASS__, 'topic_route_canonical'), PHP_INT_MAX);
         add_filter('wpseo_canonical', array(__CLASS__, 'topic_route_canonical'), 20);
+        add_filter('thinkrank_canonical_url', array(__CLASS__, 'topic_route_canonical'), PHP_INT_MAX);
+        add_filter('pll_rel_hreflang_attributes', array(__CLASS__, 'topic_route_hreflang'), PHP_INT_MAX);
         add_filter('document_title_parts', array(__CLASS__, 'topic_route_title_parts'), 30);
         add_filter('rank_math/frontend/title', array(__CLASS__, 'topic_route_title'), 30);
         add_filter('wpseo_title', array(__CLASS__, 'topic_route_title'), 30);
@@ -313,10 +317,19 @@ final class HMT_Integrated_Pilot_020 {
     }
 
     private static function routed_topic() {
+        return self::resolve_topic_route(true);
+    }
+
+    /** SEO alternates/canonical apply to every verified topic route, even when
+     * the pool content is not editorially verified (satellites still render it). */
+    private static function seo_route() {
+        return self::resolve_topic_route(false);
+    }
+
+    private static function resolve_topic_route($require_content) {
         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || is_preview() || !is_singular('page')) { return null; }
-        static $route = false;
-        if ($route !== false) { return $route; }
-        $route = null;
+        static $routes = array();
+        if (array_key_exists($require_content, $routes)) { return $routes[$require_content]; }
         // G15: normalize route key exactly like topic_shortcode()/topic_data(); scope check == content lookup.
         $key = sanitize_key(wp_unslash($_GET['hmt_konu']));
         $topics = array_column(self::topics(), null, 'key');
@@ -329,11 +342,14 @@ final class HMT_Integrated_Pilot_020 {
         if (!$city || !self::province($city) || !self::province_route_root($city, $lang)) { return null; }
         $content = (string) get_post_field('post_content', $root);
         if (!has_shortcode($content, 'hmt_integrated_province')) { return null; }
-        $bridge = self::bridge();
-        $data = $bridge ? self::topic_data($bridge, $city, $key, $lang, false) : null;
-        if (!is_array($data) || empty($data['content'])) { return null; }
+        if ($require_content) {
+            $bridge = self::bridge();
+            $data = $bridge ? self::topic_data($bridge, $city, $key, $lang, false) : null;
+            if (!is_array($data) || empty($data['content'])) { return null; }
+        }
         $route = array('root'=>$root, 'city'=>$city, 'topic'=>$key, 'lang'=>$lang,
             'title'=>self::topic_name($topics, $key, $lang) . ' · ' . self::province_label(self::province($city), $city));
+        $routes[$require_content] = $route;
         return $route;
     }
 
@@ -345,8 +361,19 @@ final class HMT_Integrated_Pilot_020 {
     }
 
     public static function topic_route_canonical($url) {
-        $route = self::routed_topic();
+        $route = self::seo_route();
         return $route ? add_query_arg('hmt_konu', $route['topic'], get_permalink($route['root'])) : $url;
+    }
+
+    public static function topic_route_hreflang($links) {
+        $route = self::seo_route();
+        if (!$route || !is_array($links)) { return $links; }
+        foreach ($links as $code => $url) {
+            if (is_string($url) && (preg_match('/^(tr|en)(?:-|$)/i', $code) || $code === 'x-default')) {
+                $links[$code] = add_query_arg('hmt_konu', $route['topic'], $url);
+            }
+        }
+        return $links;
     }
 
     public static function topic_route_title_parts($parts) {

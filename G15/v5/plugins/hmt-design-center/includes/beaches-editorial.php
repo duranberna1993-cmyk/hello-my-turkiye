@@ -253,7 +253,13 @@ function hmt_dc_beaches_rewrite($content) {
     $hero_alt=hmt_g15_lang()==='en'
         ?'Green cliffs and a sea view along the Black Sea coast of Zonguldak'
         :'Zonguldak Karadeniz kıyısında yemyeşil kayalıklar ve deniz manzarası';
-    $photo=hmt_dc_beaches_img($d['hero']['image_id'],$hero_alt,true);
+    // The homepage card and this hero must resolve the SAME central cover source;
+    // a separate 'large' call produced a different WP size of the same photo.
+    $central_hero = class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City','topic_hero_url'))
+        ? HMT_IP_Motion_City::topic_hero_url('zonguldak','beaches',hmt_g15_lang(),'') : '';
+    $photo = is_string($central_hero) && $central_hero !== ''
+        ? '<img src="'.esc_url($central_hero).'" class="hmt-beach-photo" alt="'.esc_attr($hero_alt).'" decoding="async" loading="eager" fetchpriority="high">'
+        : hmt_dc_beaches_img($d['hero']['image_id'],$hero_alt,true);
     if($photo==='')return $content;
     $newHead=preg_replace('~<img\b[^>]*>~u',$photo,$newHead,1,$imgcount);
     if($imgcount!==1)return $content;

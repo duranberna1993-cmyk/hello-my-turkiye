@@ -4,7 +4,11 @@ final class HMT_Registry_Topic_SEO {
     private static $observed = array();
 
     public static function register_staging_topic_output(): void {
-        if (untrailingslashit(home_url()) !== 'https://hellomyturkiye.com/hmt-test'
+        // Use the central staging gate (DB + request host + home/siteurl) so both
+        // verified staging origins share one SEO behaviour; fail closed elsewhere.
+        $staging = class_exists('HMT_Central_Core') && is_callable(array('HMT_Central_Core', 'staging_base_url'))
+            ? HMT_Central_Core::staging_base_url() : null;
+        if (!is_string($staging) || untrailingslashit(home_url()) !== untrailingslashit($staging)
             || !is_singular('page') || is_preview() || is_feed() || is_paged()
             || ($_GET && array_keys($_GET) !== array('hmt_konu'))) {
             return;
