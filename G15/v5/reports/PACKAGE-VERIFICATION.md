@@ -22,7 +22,7 @@ Yeni dosyalar:
 
 - Dizin: `G15/archives/HMT-G15-V5-FULL-DIFF-20261201/`
 - Zip: `G15/archives/HMT-G15-V5-FULL-DIFF-20261201.zip`
-- Zip SHA-256: `b744c3fcc777492c3178fbf9d796ce12f499c175a91c3b773291396ee71999d2`
+- Zip SHA-256: `911f634b4f6ec86562b4a81d5fbea79fa18c95ced71db7236c9a7bd059478140`
 - `files/install/plugins`: 37 dosya
 - `files/rollback/plugins`: 31 dosya
 - `SHA256-BEFORE.txt`: 31 satır
@@ -30,50 +30,61 @@ Yeni dosyalar:
 - `SHA256-PAYLOAD.txt`: 37 satır, zip açımında doğrulandı
 - `NEW-FILES.txt`: 6 satır
 
-## Test sonuçları
+ZIP yeniden oluşturulduktan sonra açılan pakette 37/37 payload hash'i,
+31/31 rollback hash'i ve üç betiğin `sh -n` sözdizimi doğrulandı.
+
+## Sabit üretim yolları
+
+- Canlı kök: `/home/hellomyt/public_html` — reddedilir.
+- Staging kökü: `/home/hellomyt/public_html/hmt-test`.
+- Eklenti dizini: `/home/hellomyt/public_html/hmt-test/wp-content/plugins`.
+- Yedek kökü: `/home/hellomyt/hmt-g15-backups` — `public_html` tamamen dışında.
+
+## Bu turda çalıştırılan güvenlik testleri
+
+Yerel `/tmp` fixture'ı 31 özgün dosyayı içerir; PHP sözdizimi için PHP 8.3
+`php-wasm` sarmalayıcısı kullanıldı. Gerçek staging'e veya sunucuya bağlanılmadı.
 
 | Test | Sonuç |
 |---|---|
-| `node tests/v5-g15-test.mjs` | 35/35 PASS |
-| `node tests/parity-test.mjs` | 406/406 PASS |
-| `node tests/browser-real-css.mjs` | 72/72 PASS, 0 yatay taşma |
-| Zip payload hash | PASS |
-| Install dry-run | PASS, 583 dosya korundu |
-| Install | 589 dosya, 37 AFTER hash PASS |
-| Full candidate manifest | 589/589 PASS |
-| Rollback | 583 dosya, 31 BEFORE hash PASS |
-| Yeni dosyaların silinmesi | 6/6 PASS |
-| Staging verifier (yerel sentetik tam sayfa) | 208/208 PASS |
-
-Parity testi artık ana sayfadaki 15 kartın her birini kendi alt sayfasının
-gerçek kapak görseliyle yol bazında karşılaştırır; 7 fotoğraf kartı ve 8 tematik
-kart ayrı ayrı doğrulanır. Sağlık testi `health` + `medical` + altı alt konu
-olmak üzere sekiz sayfayı kapsar.
+| `sh -n install.sh rollback.sh staging-verify.sh` | PASS |
+| ZIP açımı: 37 payload + 31 rollback hash | PASS |
+| Install dry-run: preflight + 19 PHP lint | PASS, yazma yok |
+| Install: 37/37 AFTER hash | PASS |
+| Rollback: 31/31 BEFORE hash + 6/6 yeni dosya silindi | PASS |
+| 10. dosyadan sonra hata enjeksiyonu | Otomatik rollback görünür; 31/31 BEFORE geri geldi; çıkış 7 |
+| Rollback zorla başarısız | Çıkış 9 + `AUTOMATIC ROLLBACK FAILED` + `INSTALLATION IS INCOMPLETE` |
+| Staging verifier yerel sentetik mock | 374/374 PASS |
+| `noindex` eksik | 46 zorunlu kontrol FAIL, çıkış 1 |
+| Canonical eksik | 46 zorunlu kontrol FAIL, çıkış 1 |
+| `hreflang="en"` eksik | 46 zorunlu kontrol FAIL, çıkış 1 |
+| Canonical canlı alan adında | 46 zorunlu kontrol FAIL, çıkış 1 |
+| Canlı/farklı alt alan adı, yol, kimlik, `http` taban URL | İstek yapılmadan reddedildi |
 
 ## Negatif güvenlik testleri
 
-Aşağıdaki durumlarda betikler sıfır yazma ile reddetti:
+Aşağıdaki durumlarda betikler yazma yapmadan reddetti:
 
-- Sunucudaki BEFORE hash'i uyuşmuyor.
-- Yeni eklenecek dosya sunucuda zaten var.
-- Yedek dizini web kökü içinde.
-- Sunucuda hedef dosya eksik.
-- Paket payload hash'i bozuk.
-- Rollback sırasında yeni dosya değiştirilmiş.
-- Rollback sırasında hedef dosya BEFORE/AFTER dışında.
-- Rollback yedeğinde dosya eksik.
-- `--plugins` yolu `<web-root>/wp-content/plugins` değil.
-
-Canlı görünen `public_html/hellomyturkiye.com` yolu da reddedildi; `staging`
-veya `hmt-test` içeren yol origin kontrolünü geçti, ardından boş ağaçta
-preflight ile durdu.
+- Canlı web kökü.
+- `public_html` içinde yedek yolu.
+- Yedek kökünün kendisini yedek yolu olarak vermek.
+- Mevcut yedeğin üzerine yazma denemesi.
+- Hedef dosya sembolik bağlantısı ve `plugins` dışına çıkan sembolik üst dizin.
+- PHP 8.3 olmayan sürüm ve bozuk PHP 8.3 sözdizimi; ikincisinde yedek dahi
+  oluşturulmadı.
+- Rollback'te canlı kök, yedek kökü dışı, hedef sembolik bağlantısı ve kurcalanmış
+  yedek.
+- `/tmp` altında üç seviyeli eksik yedek dizini (`hmt-g15-backups/a/b/c`)
+  ara dizinler korunarak oluşturuldu; kurulum ve rollback başarılı oldu.
 
 ## Sınırlar
 
 - Gerçek sunucuya kurulum yapılmadı.
 - Canlı site, staging HTTP, Polylang veritabanı ve Directorist işletme/katalog
-  kabulü NOT_PERFORMED.
+  kabulü **NOT_PERFORMED**.
 - 73 işletme ve 12 katalog verisi değiştirilmedi.
 - `staging-verify.sh` yalnızca GET yapar; gerçek staging'de çalıştırılmadı.
-  Yerel testte tam sayfa başlık etiketleri sentetik olarak eklendi; gerçek
-  canonical/hreflang değerleri staging çalıştırmasında okunacaktır.
+  Yerel testte tam sayfa başlık etiketleri sentetik olarak üretildi; gerçek
+  canonical/hreflang/noindex değerleri staging çalıştırmasında okunacaktır.
+- 406 parite ve 72 Chromium testi bu turda **tekrarlanmadı**; kaynak paketi kabul
+  edilmişti ve yalnızca değişen güvenlik betikleri hedefli test edildi.

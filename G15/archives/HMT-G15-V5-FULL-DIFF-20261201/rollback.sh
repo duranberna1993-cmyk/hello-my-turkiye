@@ -1,26 +1,37 @@
 #!/bin/sh
 # HMT-G15 V5 safe rollback for the 37-file candidate diff.
 #
-# Restores the 31 modified files from the backup created by install.sh and
-# removes the 6 files that install.sh added (only after verifying the installed
-# hash). Every backup and server hash is checked before any write.
+# Restores the 31 modified files from a verified backup created by install.sh
+# and removes the 6 files that install.sh added. Every backup and server hash
+# is checked before any write; symlinks escaping the staging tree are rejected.
+#
+# Production paths are fixed:
+#   web root     /home/hellomyt/public_html/hmt-test
+#   live root    /home/hellomyt/public_html
+#   backup root  /home/hellomyt/hmt-g15-backups
 #
 # Usage:
-#   sh rollback.sh --web-root DIR --plugins DIR --backup DIR [--dry-run] [--yes]
+#   sh rollback.sh --web-root /home/hellomyt/public_html/hmt-test \
+#     --plugins /home/hellomyt/public_html/hmt-test/wp-content/plugins \
+#     --backup /home/hellomyt/hmt-g15-backups/<stamp> [--dry-run] [--yes]
 set -eu
 
 PKG_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 SAY_PREFIX='[hmt-g15-rollback]'
+KNOWN_LIVE_ROOT=/home/hellomyt/public_html
+KNOWN_STAGING_ROOT=$KNOWN_LIVE_ROOT/hmt-test
+KNOWN_BACKUP_ROOT=/home/hellomyt/hmt-g15-backups
+
 say() { echo "$SAY_PREFIX $*"; }
 err() { echo "$SAY_PREFIX ERROR: $*" >&2; }
 usage() {
   cat <<'EOF'
 Usage: sh rollback.sh --web-root DIR --plugins DIR --backup DIR [--dry-run] [--yes]
 
-  --web-root DIR  WordPress web root used by install.sh.
-  --plugins DIR   wp-content/plugins directory to restore.
-  --backup DIR    Backup directory created by install.sh (outside the web root).
-  --dry-run       Run all checks, write nothing.
+  --web-root DIR  Must resolve to /home/hellomyt/public_html/hmt-test.
+  --plugins DIR   Must resolve to <web-root>/wp-content/plugins.
+  --backup DIR    Existing backup under /home/hellomyt/hmt-g15-backups.
+  --dry-run       Run all checks; write nothing.
   --yes           Do not ask for interactive confirmation.
 EOF
 }
@@ -31,10 +42,18 @@ sha() {
   else shasum -a 256 "$1" | awk '{print $1}'; fi
 }
 canon() { (CDPATH= cd -- "$1" && pwd -P); }
-canon_parent() {
+canon_target() {
   p=$1
-  while [ ! -d "$p" ]; do p=$(dirname -- "$p"); done
-  (CDPATH= cd -- "$p" && pwd -P)
+  case "$p" in /*) : ;; *) p=$(pwd -P)/$p ;; esac
+  suffix=''
+  while [ ! -e "$p" ] && [ ! -L "$p" ]; do
+    [ "$p" != / ] || break
+    suffix="/$(basename -- "$p")$suffix"
+    p=$(dirname -- "$p")
+  done
+  [ -e "$p" ] || [ -L "$p" ] || return 1
+  base=$(canon "$p") || return 1
+  printf '%s%s\n' "$base" "$suffix"
 }
 safe_rel() {
   case "$1" in ''|/*|*'..'*) return 1 ;; esac
@@ -56,6 +75,24 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+TEST_MODE=0
+EXPECTED_LIVE_ROOT=$KNOWN_LIVE_ROOT
+EXPECTED_STAGING_ROOT=$KNOWN_STAGING_ROOT
+EXPECTED_BACKUP_ROOT=$KNOWN_BACKUP_ROOT
+if [ "${HMT_G15_TEST_MODE:-0}" = 1 ]; then
+  [ -n "${HMT_G15_TEST_ROOT:-}" ] || { err 'HMT_G15_TEST_ROOT is required in test mode'; exit 2; }
+  TEST_ROOT=$(canon "$HMT_G15_TEST_ROOT") || { err 'test root is not usable'; exit 2; }
+  case "$TEST_ROOT" in
+    /tmp/*|/private/tmp/*) : ;;
+    *) err "test root must be under /tmp: $TEST_ROOT"; exit 3 ;;
+  esac
+  EXPECTED_LIVE_ROOT=$TEST_ROOT/public_html
+  EXPECTED_STAGING_ROOT=$EXPECTED_LIVE_ROOT/hmt-test
+  EXPECTED_BACKUP_ROOT=$TEST_ROOT/hmt-g15-backups
+  TEST_MODE=1
+  say "TEST MODE roots: live=$EXPECTED_LIVE_ROOT staging=$EXPECTED_STAGING_ROOT backup=$EXPECTED_BACKUP_ROOT"
+fi
+
 [ -n "$WEB_ROOT" ] || { err '--web-root is required'; exit 2; }
 [ -n "$PLUGINS" ] || { err '--plugins is required'; exit 2; }
 [ -n "$BACKUP" ] || { err '--backup is required'; exit 2; }
@@ -63,15 +100,34 @@ done
 [ -d "$PLUGINS" ] || { err "plugins directory not found: $PLUGINS"; exit 2; }
 [ -d "$BACKUP" ] || { err "backup directory not found: $BACKUP"; exit 2; }
 
-WEB_ROOT=$(canon "$WEB_ROOT")
-PLUGINS=$(canon "$PLUGINS")
-BACKUP=$(canon "$BACKUP")
-EXPECTED_PLUGINS="$WEB_ROOT/wp-content/plugins"
-[ "$PLUGINS" = "$EXPECTED_PLUGINS" ] || {
-  err "--plugins must resolve to $EXPECTED_PLUGINS (got $PLUGINS)"; exit 3;
+WEB_ROOT=$(canon "$WEB_ROOT") || { err 'cannot canonicalize web root'; exit 3; }
+[ "$WEB_ROOT" = "$EXPECTED_LIVE_ROOT" ] && { err "REFUSED: live root is not a staging root: $WEB_ROOT"; exit 3; }
+case "$WEB_ROOT/" in
+  "$EXPECTED_LIVE_ROOT"/*) : ;;
+  *) err "REFUSED: web root is outside $EXPECTED_LIVE_ROOT: $WEB_ROOT"; exit 3 ;;
+esac
+[ "$WEB_ROOT" = "$EXPECTED_STAGING_ROOT" ] || {
+  err "REFUSED: web root must resolve exactly to $EXPECTED_STAGING_ROOT (got $WEB_ROOT)"; exit 3;
 }
+
+PLUGINS=$(canon "$PLUGINS") || { err 'cannot canonicalize plugins directory'; exit 3; }
+[ "$PLUGINS" = "$WEB_ROOT/wp-content/plugins" ] || {
+  err "REFUSED: plugins must resolve exactly to $WEB_ROOT/wp-content/plugins (got $PLUGINS)"; exit 3;
+}
+
+BACKUP_ROOT=$(canon "$EXPECTED_BACKUP_ROOT") || { err "backup root not found: $EXPECTED_BACKUP_ROOT"; exit 4; }
+case "$BACKUP_ROOT/" in
+  "$EXPECTED_LIVE_ROOT"/*) err "REFUSED: backup root is inside the live root: $BACKUP_ROOT"; exit 4 ;;
+esac
+[ ! -L "$BACKUP" ] || { err "REFUSED: backup path is a symlink: $BACKUP"; exit 4; }
+BACKUP=$(canon "$BACKUP") || { err 'cannot canonicalize backup path'; exit 4; }
 case "$BACKUP/" in
-  "$WEB_ROOT"/*) err "backup must be OUTSIDE the web root: $BACKUP"; exit 4 ;;
+  "$BACKUP_ROOT"/*) : ;;
+  *) err "REFUSED: backup must be under $BACKUP_ROOT: $BACKUP"; exit 4 ;;
+esac
+[ "$BACKUP" != "$BACKUP_ROOT" ] || { err 'REFUSED: backup path equals backup root'; exit 4; }
+case "$BACKUP/" in
+  "$EXPECTED_LIVE_ROOT"/*) err "REFUSED: backup is inside the live root: $BACKUP"; exit 4 ;;
 esac
 
 META="$BACKUP/BACKUP-META.txt"
@@ -97,13 +153,14 @@ NEW_COUNT=$(grep -v '^[[:space:]]*$' "$NEW" | wc -l | tr -d ' ')
 
 BAD=$(mktemp); trap 'rm -f "$BAD"' EXIT; : > "$BAD"
 
-# 1) Backup integrity: 31 original copies must match BEFORE.
+# 1) Backup integrity: 31 original copies must match BEFORE, without symlinks.
 while IFS= read -r entry; do
   [ -n "$entry" ] || continue
   want=${entry%% *}
   rel=${entry#*  }
   safe_rel "$rel" || { echo "unsafe backup path: $rel" >> "$BAD"; continue; }
   src="$RESTORE/$rel"
+  if [ -L "$src" ]; then echo "backup file is a symlink: $rel" >> "$BAD"; continue; fi
   if [ ! -f "$src" ]; then echo "backup file missing: $rel" >> "$BAD"; continue; fi
   got=$(sha "$src")
   [ "$got" = "$want" ] || echo "backup hash mismatch: $rel want=$want got=$got" >> "$BAD"
@@ -118,7 +175,10 @@ while IFS= read -r entry; do
   new=$(awk -v f="$rel" '$2==f {print $1; exit}' "$AFTER")
   [ -n "$new" ] || { echo "no AFTER hash for $rel" >> "$BAD"; continue; }
   dst="$PLUGINS/$rel"
+  if [ -L "$dst" ]; then echo "target is a symlink: $rel" >> "$BAD"; continue; fi
   if [ ! -f "$dst" ]; then echo "server file missing: $rel" >> "$BAD"; continue; fi
+  parent=$(canon "$(dirname -- "$dst")") || { echo "target parent is not usable: $rel" >> "$BAD"; continue; }
+  case "$parent/" in "$PLUGINS/"*) : ;; *) echo "target escapes plugins: $rel -> $parent" >> "$BAD";; esac
   got=$(sha "$dst")
   if [ "$got" != "$old" ] && [ "$got" != "$new" ]; then
     echo "server hash is neither BEFORE nor AFTER: $rel got=$got" >> "$BAD"
@@ -130,9 +190,12 @@ while IFS= read -r rel; do
   [ -n "$rel" ] || continue
   safe_rel "$rel" || { echo "unsafe new path: $rel" >> "$BAD"; continue; }
   dst="$PLUGINS/$rel"
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
+  if [ -L "$dst" ]; then echo "added path is a symlink: $rel" >> "$BAD"; continue; fi
+  if [ -e "$dst" ]; then
     want=$(awk -v f="$rel" '$2==f {print $1; exit}' "$AFTER")
     [ -n "$want" ] || { echo "no AFTER hash for new file $rel" >> "$BAD"; continue; }
+    parent=$(canon "$(dirname -- "$dst")") || { echo "added parent is not usable: $rel" >> "$BAD"; continue; }
+    case "$parent/" in "$PLUGINS/"*) : ;; *) echo "added path escapes plugins: $rel -> $parent" >> "$BAD";; esac
     got=$(sha "$dst")
     [ "$got" = "$want" ] || echo "added file was modified since install: $rel got=$got" >> "$BAD"
   fi
@@ -143,7 +206,7 @@ if [ -s "$BAD" ]; then
   sed 's/^/  - /' "$BAD" >&2
   exit 5
 fi
-say 'PREFLIGHT OK — backup hashes and server state verified.'
+say 'PREFLIGHT OK — backup hashes, exact paths, symlink containment and server state verified.'
 
 if [ "$DRY_RUN" = 1 ]; then say 'DRY-RUN only; no file was written or removed.'; exit 0; fi
 if [ "$YES" != 1 ]; then
@@ -152,14 +215,14 @@ if [ "$YES" != 1 ]; then
   [ "$answer" = yes ] || { echo 'aborted'; exit 1; }
 fi
 
-# Restore the 31 modified files from the external backup.
+# Restore the 31 modified files from the verified external backup.
 while IFS= read -r entry; do
   [ -n "$entry" ] || continue
   rel=${entry#*  }
   src="$RESTORE/$rel"; dst="$PLUGINS/$rel"
-  mkdir -p "$(dirname -- "$dst")"
+  mkdir -p "$(dirname -- "$dst")" || { err "cannot create restore directory: $rel"; exit 7; }
   tmp="$dst.hmt-g15-rb.$$"
-  cp "$src" "$tmp" && mv "$tmp" "$dst" || { err "restore failed: $rel"; exit 7; }
+  cp "$src" "$tmp" && mv "$tmp" "$dst" || { rm -f "$tmp"; err "restore failed: $rel"; exit 7; }
 done < "$BEFORE"
 
 # Remove only the six files that this package added.

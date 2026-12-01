@@ -37,7 +37,7 @@
 
 - `G15/archives/HMT-G15-V5-FULL-DIFF-20261201/`: 31 modified + 6 added,
   0 deleted; original 583, V5 589 files. Zip SHA-256:
-  `b744c3fcc777492c3178fbf9d796ce12f499c175a91c3b773291396ee71999d2`.
+  `911f634b4f6ec86562b4a81d5fbea79fa18c95ced71db7236c9a7bd059478140`.
 - `SHA256-BEFORE.txt` (31), `SHA256-AFTER.txt` (37), `SHA256-PAYLOAD.txt` (37),
   `NEW-FILES.txt` (6), `CHANGED-FILES.tsv`, `files/install`, `files/rollback`.
 - `install.sh` refuses to write unless all 31 server BEFORE hashes match, all
@@ -51,7 +51,8 @@
   missing server file, tampered payload, modified rollback target, missing
   backup file) were all rejected with no writes.
 - `staging-verify.sh` is read-only and was exercised against a local synthetic
-  full-page mock: 208/208 checks PASS.
+  full-page mock: 374/374 mandatory checks PASS, including noindex, canonical,
+  hreflang and exact staging host.
 
 These are offline PHP-WASM/Playwright and temp-directory script checks. Live
 WordPress, staging HTTP, Polylang database and Directorist business/catalog

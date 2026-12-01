@@ -19,6 +19,6 @@ V5 is a separate candidate tree based on V4. It preserves V4 and original source
 - Approved TR/EN data: 160/160.
 - Offline original-CSS Chromium: 72 checks, 0 failed, 0 horizontal overflow.
 - Full candidate diff package: 37 files (31 modified + 6 added), safe
-  install/rollback repeatedly tested in a temp tree, read-only staging
-  verifier exercised against a local full-page mock (208/208).
+  install/rollback tested in a temp tree, read-only staging verifier exercised
+  against a local full-page mock (374/374, mandatory noindex/canonical/hreflang).
 - Real WordPress and staging acceptance: NOT_PERFORMED.

@@ -22,21 +22,46 @@ Bu paket `G15/original` ile `G15/v5` arasındaki **37 dosyalık** doğrulanmış
 | `rollback.sh` | 31 dosyayı geri koyan, 6 yeni dosyayı silen geri dönüş |
 | `staging-verify.sh` | Salt okunur staging kabul doğrulayıcı |
 
+## Sabit üretim yolları
+
+| Amaç | Kesin yol |
+|---|---|
+| Canlı kök (reddedilir) | `/home/hellomyt/public_html` |
+| Staging web kökü | `/home/hellomyt/public_html/hmt-test` |
+| Eklenti dizini | `/home/hellomyt/public_html/hmt-test/wp-content/plugins` |
+| Yedek kökü | `/home/hellomyt/hmt-g15-backups` |
+
+`install.sh` ve `rollback.sh` bu yolları sabit bilir. Web kökü kanonikleştirildikten
+sonra **tam olarak** staging köküne eşit olmalıdır; canlı kök ve sembolik bağlantıyla
+staging ağacının dışına çıkan hedefler reddedilir. Yedekler `public_html` içinde
+olamaz; yedek yolu `/home/hellomyt/hmt-g15-backups` altında kalmalıdır.
+
 ## Güvenlik kuralları (betikler zorunlu kılar)
 
 - Kurulumdan **önce** 31 dosyanın sunucudaki SHA-256 değeri `SHA256-BEFORE.txt`
   ile birebir eşleşmelidir. Tek fark varsa **hiçbir dosya yazılmaz**.
 - 6 yeni dosyanın sunucuda **bulunmaması** gerekir; varsa kurulum reddedilir.
-- Yedek dizini web kökünün **dışında** olmalıdır; içerideyse reddedilir.
-- Paket 37 dosyasının hash'i hem kurulum öncesi hem sonrası doğrulanır.
+- Hedef dosya veya üst dizini sembolik bağlantıyla `wp-content/plugins` dışına
+  çıkıyorsa kurulum ve rollback reddeder.
+- Yedek kökü ve yedek dizini `public_html` dışında olmalıdır. Mevcut yedeğin
+  üzerine **asla** yazılmaz; yedek yeni bir dizin olarak oluşturulur.
+- Yedek oluşturulduktan sonra 31 yedek dosyasının hash'i, web köküne herhangi bir
+  yazma yapılmadan önce doğrulanır.
+- Paket 37 dosyasının hash'i preflight'ta, her dosya yazıldıktan hemen sonra ve
+  kurulum sonunda tekrar doğrulanır.
 - Yalnızca listelenen dosyalar tek tek `cp + mv` ile yazılır; eklenti klasörü
   toptan değiştirilmez veya silinmez.
 - `--plugins` tam olarak `<web-root>/wp-content/plugins` olmalıdır.
-- Canlı görünen (`public_html/hellomyturkiye.com`) ve `staging`/`hmt-test`
-  içermeyen web kökü reddedilir.
+- Değişen/yeni PHP dosyaları kurulum öncesi **PHP 8.3** `-l` sözdizimi kontrolünden
+  geçer. PHP 8.3 değilse kurulum reddedilir. WP-CLI kullanılmaz.
+- Kurulum ortasında yazma veya hash hatası olursa doğrulanmış yedekten otomatik
+  rollback başlar. Otomatik rollback başarısız olursa bu **gizlenmez**; çıkış kodu
+  `9` ve "INSTALLATION IS INCOMPLETE" mesajı verilir.
 - Ağ, SSH, veritabanı, `wp-config.php` veya gizli bilgi erişimi yoktur.
-- Rollback öncesi yedek hash'leri ve sunucu durumu doğrulanır; 6 yeni dosya
-  yalnızca kurulum sonrası hash'i hâlâ eşleşiyorsa silinir.
+- Rollback öncesi yedek hash'leri, hedef yollar ve sunucu durumu doğrulanır; 6 yeni
+  dosya yalnızca kurulum sonrası hash'i hâlâ eşleşiyorsa silinir.
+- Eksik ara dizinli yedek yolu (`/home/hellomyt/hmt-g15-backups/a/b/c` gibi)
+  kanonikleştirilirken ara bileşenler kaybolmaz; tüm ara dizinler oluşturulur.
 
 ## Kurulum (yalnızca staging)
 
@@ -51,80 +76,110 @@ shasum -a 256 HMT-G15-V5-FULL-DIFF-20261201.zip
 cd HMT-G15-V5-FULL-DIFF-20261201
 (cd files/install/plugins && sha256sum -c ../../../SHA256-PAYLOAD.txt)
 
-# 3) Yazmadan tüm sunucu hash'lerini doğrula
+# 3) Yazmadan tüm sunucu hash'lerini ve PHP 8.3 sözdizimini doğrula
 sh install.sh \
-  --web-root /srv/staging.example.com \
-  --plugins /srv/staging.example.com/wp-content/plugins \
-  --backup /srv/hmt-g15-backups/20261201T120000Z \
+  --web-root /home/hellomyt/public_html/hmt-test \
+  --plugins /home/hellomyt/public_html/hmt-test/wp-content/plugins \
+  --backup /home/hellomyt/hmt-g15-backups/20261201T120000Z \
+  --php-bin "$(command -v php8.3)" \
   --dry-run
 
 # 4) Kurulum (önizleme temizse)
 sh install.sh \
-  --web-root /srv/staging.example.com \
-  --plugins /srv/staging.example.com/wp-content/plugins \
-  --backup /srv/hmt-g15-backups/20261201T120000Z \
+  --web-root /home/hellomyt/public_html/hmt-test \
+  --plugins /home/hellomyt/public_html/hmt-test/wp-content/plugins \
+  --backup /home/hellomyt/hmt-g15-backups/20261201T120000Z \
+  --php-bin "$(command -v php8.3)" \
   --yes
 ```
 
-`--backup` verilmezse web kökünün kardeşinde `hmt-g15-backups/<UTC-stamp>`
-oluşturulur. Yine de açık ve web kökü dışında bir yol vermek önerilir.
+`--backup` verilmezse `/home/hellomyt/hmt-g15-backups/<UTC-stamp>` kullanılır.
+Yedek yolu mevcutsa kurulum yazma yapmadan reddedilir; yeni bir zaman damgası
+seçin. Başarılı kurulumun son satırları yedek yolunu ve rollback komutunu yazar.
 
 ## Geri dönüş
 
 ```sh
 sh rollback.sh \
-  --web-root /srv/staging.example.com \
-  --plugins /srv/staging.example.com/wp-content/plugins \
-  --backup /srv/hmt-g15-backups/20261201T120000Z \
+  --web-root /home/hellomyt/public_html/hmt-test \
+  --plugins /home/hellomyt/public_html/hmt-test/wp-content/plugins \
+  --backup /home/hellomyt/hmt-g15-backups/20261201T120000Z \
   --yes
 ```
 
 Rollback 31 özgün dosyayı yedekten geri koyar, 6 yeni dosyayı siler ve
-`SHA256-BEFORE.txt` hash'lerini yeniden doğrular.
+`SHA256-BEFORE.txt` hash'lerini yeniden doğrular. Kurulum sırasında hata olursa
+`install.sh` bu rollback'i otomatik çağırır; rollback de başarısız olursa çıkış
+kodu `9` ile bunu açıkça bildirir.
 
 ## Gerçek staging kabulü (salt okunur)
 
 ```sh
 # Sunucudaki 37 dosyanın hash'i (kurulum sonrası)
-cd /srv/staging.example.com/wp-content/plugins
-sha256sum -c /srv/HMT-G15-V5-FULL-DIFF-20261201/SHA256-AFTER.txt
+cd /home/hellomyt/public_html/hmt-test/wp-content/plugins
+sha256sum -c /path/to/HMT-G15-V5-FULL-DIFF-20261201/SHA256-AFTER.txt
 
-# HTTP + TR/EN + canonical/hreflang + 15 kart/alt sayfa kapağı + sağlık 8 sayfa
-HMT_BASIC_AUTH='user:pass' sh staging-verify.sh https://staging.example.com
+# HTTP + noindex + doğru staging alan adı + canonical + hreflang + 15 kart/alt
+# sayfa kapağı + sağlık 8 sayfa
+HMT_BASIC_AUTH='user:pass' sh staging-verify.sh https://staging.hellomyturkiye.com
 ```
 
 `staging-verify.sh` yalnızca GET yapar; yazma, giriş veya yapılandırma değişikliği
-yoktur. Basic auth gerekmiyorsa değişkeni boş bırakın.
+yoktur. Taban URL **tam olarak** `https://staging.hellomyturkiye.com` olmalıdır;
+canlı alan adı, farklı alt alan adı, kimlik bilgisi, yol, sorgu veya fragment
+reddedilir. Basic auth gerekmiyorsa değişkeni boş bırakın.
+
+Zorunlu kabul koşulları (her sayfada):
+
+- HTTP 200
+- `robots` meta içinde `noindex`
+- `canonical` bağlantısı tam staging origin'inde ve doğru TR/EN rotasında
+- `hreflang="tr"` ve `hreflang="en"` bağlantılarının ikisi de tam staging
+  origin'inde, doğru dil rotasında ve `hmt_konu` değerini koruyor
+
+Zorunlu bir kontrol atlanırsa PASS verilmez. Betik toplam **374** zorunlu kontrol
+çalıştırır; sayı tutmazsa veya herhangi biri başarısızsa çıkış kodu `1` olur.
 
 Tek tek salt okunur kontroller:
 
 ```sh
-BASE=https://staging.example.com
+BASE=https://staging.hellomyturkiye.com
 curl -sS -o /tmp/hmt-home.html -w '%{http_code}\n' "$BASE/sehirler/zonguldak/"
 curl -sS -o /tmp/hmt-sports.html -w '%{http_code}\n' "$BASE/sehirler/zonguldak/?hmt_konu=sports"
 curl -sS -o /tmp/hmt-sports-en.html -w '%{http_code}\n' "$BASE/en/cities/zonguldak/?hmt_konu=sports"
 grep -o '<link[^>]*rel="canonical"[^>]*>' /tmp/hmt-sports.html
 grep -o '<link[^>]*hreflang="[a-z]*"[^>]*>' /tmp/hmt-sports-en.html
-grep -o 'hreflang="[a-z]*"' /tmp/hmt-sports.html | sort -u
+grep -o '<meta[^>]*name="robots"[^>]*>' /tmp/hmt-sports.html
 grep -o 'hmtip__cardcover[^>]*src="[^"]*"' /tmp/hmt-home.html | head -20
-grep -o '<meta[^>]*name="robots"[^>]*>' /tmp/hmt-sports.html   # staging politikası: incele, otomatik silme
 ```
 
-## Yerel doğrulama kanıtı (bu paket için gerçekten çalıştırıldı)
+## Yerel güvenlik testi kanıtı (bu paket için gerçekten çalıştırıldı)
 
-- `v5/tests/v5-g15-test.mjs`: **35/35 PASS**
-- `v5/tests/parity-test.mjs`: **406/406 PASS**; her ana sayfa kartı kendi alt
-  sayfa kapağıyla yol bazında birebir karşılaştırıldı, 8 tematik görsel ve
-  sağlık ana rehberi + 7 alt konu doğrulandı.
-- `v5/tests/browser-real-css.mjs`: **72/72**, 0 yatay taşma; 320/390/768/1440.
-- Paket betikleri `/tmp` altında özgün 583 dosyalık ağaçla:
-  - `install.sh --dry-run`: yazma yok, 583 dosya korundu.
-  - `install.sh`: **589 dosya**, 37 AFTER hash OK, tam ağaç 589/589 OK.
-  - `rollback.sh`: **583 dosya**, 31 BEFORE hash OK, 6 yeni dosya silindi.
-  - Negatif testler: sunucu BEFORE farkı, yeni dosya çakışması, yedek web kökü
-    içinde, eksik sunucu dosyası, bozuk paket, bozuk rollback hedefi ve eksik
-    yedek dosyası **reddedildi; hiçbiri yazma yapmadı**.
-- `staging-verify.sh`: yerel sentetik tam-sayfa mock'unda **208/208 PASS**.
+- `sh -n install.sh rollback.sh staging-verify.sh`: **OK**.
+- `/tmp` altında 31 özgün dosyalık staging fixture'ı, PHP 8.3 lint sarmalayıcısı:
+  - `install.sh --dry-run`: preflight OK, **yazma yok**.
+  - `install.sh`: **37/37 AFTER hash OK**.
+  - `rollback.sh`: **31/31 BEFORE hash OK**, 6 yeni dosya silindi.
+  - Kurulum ortasında 10. dosyadan sonra hata enjeksiyonu: otomatik rollback
+    görünür şekilde çalıştı, **31/31 BEFORE hash** geri geldi, 6 yeni dosya
+    kaldırıldı, çıkış kodu `7`.
+  - Rollback betiği zorla başarısız yapıldığında: çıkış kodu `9`,
+    "AUTOMATIC ROLLBACK FAILED" ve "INSTALLATION IS INCOMPLETE" mesajı verildi.
+- Negatif testler (hepsi yazma yapmadan reddetti):
+  - canlı kök; `public_html` içindeki yedek; yedek kökünün kendisi; mevcut yedek;
+  - hedef dosya sembolik bağlantısı; `plugins` dışına çıkan sembolik üst dizin;
+  - PHP 8.3 olmayan sürüm; bozuk PHP sözdizimi (yedek oluşturulmadı);
+  - rollback'te canlı kök, yedek kökü dışı, hedef sembolik bağlantısı ve
+    kurcalanmış yedek.
+  - Üç seviyeli eksik yedek dizini (`hmt-g15-backups/a/b/c`) korunarak oluşturuldu
+    ve rollback başarılı oldu.
+- `staging-verify.sh` yerel sentetik mock: **374/374 PASS**. `noindex`, canonical,
+  `hreflang="en"` ve canlı alan adlı canonical senaryolarının her biri **46**
+  zorunlu kontrolü başarısız saydı ve çıkış kodu `1` verdi. Canlı alan adı,
+  farklı alt alan adı, yol, kimlik bilgisi ve `http` taban URL'leri istek
+  yapılmadan reddedildi.
+- **406 parite ve 72 Chromium testi bu turda tekrarlanmadı** (kaynak paketi kabul
+  edilmişti; yalnızca değişen güvenlik betikleri hedefli test edildi).
 
 ## Gerçek ortam durumu
 
