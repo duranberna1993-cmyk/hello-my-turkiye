@@ -33,8 +33,15 @@ function hmta_photo($url,$alt,$kind='',$caption='',$cls=''){
  }
  return '<figure class="hmta-photo '.esc_attr($cls).'"><img src="'.esc_url($url).'" loading="lazy" decoding="async" alt="'.esc_attr($alt).'" width="1400" height="840">'.($caption?'<figcaption>'.esc_html($caption).'</figcaption>':'').$notice.'</figure>';
 }
+function hmta_central_cover($cover, $lang){
+ if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
+  $hero=HMT_IP_Motion_City::topic_hero_url('zonguldak','about',$lang,'');
+  if (is_string($hero) && $hero !== '') {return $hero;}
+ }
+ return $cover;
+}
 function hmta_hero(){
- $cover=hmta_media_url('hmt-zonguldak-ulasim-gercek-37291183.jpg');
+ $cover=hmta_central_cover(hmta_media_url('hmt-zonguldak-ulasim-gercek-37291183.jpg'),'tr');
  return '<section class="hmta-hero" aria-label="Zonguldak hakkında giriş"><img src="'.esc_url($cover).'" alt="Zonguldak şehir merkezi, liman ve Karadeniz kıyısı panoraması" width="1920" height="1280" fetchpriority="high" loading="eager" decoding="async"><span class="hmta-shade" aria-hidden="true"></span><div class="hmta-hero__text"><span class="hmta-hero__tag">HELLO MY TÜRKİYE · 67 ZONGULDAK</span><h2>Zonguldak Hakkında: Kara Elmasın Karadeniz Şehri</h2><p>Bir yanda taşkömürü havzasının güçlü hafızası, diğer yanda denize açılan yeşil yamaçlar… Zonguldak’ın geçmişini, sekiz ilçesini, yerel kültürünü ve kent yaşamını tanıyın.</p><nav class="hmta-actions" aria-label="Zonguldak hakkında hızlı erişim">'.hmta_link('Şehrin hikâyesi','#hmta-tarih','hmta-button').hmta_link('İlçeler','#hmtip-district-guide','hmta-button hmta-button--light').hmta_link('Yerel kültür','#hmta-kultur','hmta-button').'</nav></div></section>';
 }
 function hmta_intro(){
@@ -102,7 +109,7 @@ function hmta_faq(){
  return $out.'</div></section>';
 }
 function hmta_english_hero(){
- $cover=hmta_media_url('hmt-zonguldak-ulasim-gercek-37291183.jpg');
+ $cover=hmta_central_cover(hmta_media_url('hmt-zonguldak-ulasim-gercek-37291183.jpg'),'en');
  return '<section class="hmta-hero" aria-label="Introduction to Zonguldak"><img src="'.esc_url($cover).'" alt="Panoramic view of Zonguldak city centre, harbour and Black Sea coast" width="1920" height="1280" fetchpriority="high" loading="eager" decoding="async"><span class="hmta-shade" aria-hidden="true"></span><div class="hmta-hero__text"><span class="hmta-hero__tag">HELLO MY TÜRKİYE · 67 ZONGULDAK</span><h2>About Zonguldak: The Black Sea City of Coal</h2><p>Mining heritage, green hills opening to the sea, eight distinct districts and a living local culture: explore the history, landscape and everyday life of Zonguldak.</p><nav class="hmta-actions" aria-label="Quick links about Zonguldak">'.hmta_link('The city’s story','#hmta-tarih','hmta-button').hmta_link('Districts','#hmta-ilceler','hmta-button hmta-button--light').hmta_link('Local culture','#hmta-kultur','hmta-button').'</nav></div></section>';
 }
 function hmta_english_intro(){

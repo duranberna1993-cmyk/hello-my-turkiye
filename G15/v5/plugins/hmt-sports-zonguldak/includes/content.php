@@ -33,8 +33,15 @@ function hmts_photo_info($kind){
  return '<details class="hmts-photo-info"><summary aria-label="'.($en?'Image source information':'Görsel kaynak bilgisi').'" title="'.($en?'Image information':'Görsel bilgisi').'">'.$icon.'</summary><div class="hmts-photo-info-pop">'.$body.'</div></details>';
 }
 function hmts_media_url($file){return content_url('/uploads/2026/11/'.$file);}
+function hmts_central_cover($img, $lang){
+ if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
+  $hero=HMT_IP_Motion_City::topic_hero_url('zonguldak','sports',$lang,'');
+  if (is_string($hero) && $hero !== '') {return $hero;}
+ }
+ return $img;
+}
 function hmts_hero(){
- $img=hmts_media_url('hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg');
+ $img=hmts_central_cover(hmts_media_url('hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg'),'tr');
  return '<section class="hmts-hero" aria-label="Zonguldak spor rehberi giriş">'
   .'<img class="hmts-hero-img" src="'.esc_url($img).'" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high" alt="Atletizm pistinde koşan sporcu; Zonguldak tesisi olmayan temsilî fotoğraf">'
   .'<div class="hmts-hero-shade" aria-hidden="true"></div><div class="hmts-hero-text"><span class="hmts-eyebrow">HELLO MY TÜRKİYE · ZONGULDAK SPOR</span>'
@@ -171,7 +178,7 @@ function hmts_districts(){
  return $out.'</div></section>';
 }
 function hmts_english_guide(){
- $img=hmts_media_url('hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg');
+ $img=hmts_central_cover(hmts_media_url('hmt-spor-kapak-atletizm-pexels-bohdan-hyrovych.jpg'),'en');
  $out='<section class="hmts-hero" aria-label="Zonguldak sports guide introduction"><img class="hmts-hero-img" src="'.esc_url($img).'" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high" alt="Runner on an athletics track; illustrative photograph, not a Zonguldak facility"><div class="hmts-hero-shade" aria-hidden="true"></div><div class="hmts-hero-text"><span class="hmts-eyebrow">HELLO MY TÜRKİYE · ZONGULDAK SPORTS</span><h2>Get Active in Zonguldak</h2><p>Looking for a course for your child, a facility for yourself or match information for your team? Explore Zonguldak’s sports halls, free training programmes, clubs and Black Sea activities through the relevant official organisations.</p><nav class="hmts-hero-actions" aria-label="Sports guide quick links">'.hmts_link('Sports courses','#kurslar','hmts-btn').hmts_link('Sports facilities','#tesisler','hmts-btn hmts-btn--light').hmts_link('Matches and fixtures','#fikstur','hmts-btn').hmts_link('Quick applications','#basvurular','hmts-btn hmts-btn--light').'</nav></div></section>';
  $branches=[
   ['ball','Football','Explore youth teams, amateur clubs and local pitches.','#hmts-kulupler','Football clubs'],

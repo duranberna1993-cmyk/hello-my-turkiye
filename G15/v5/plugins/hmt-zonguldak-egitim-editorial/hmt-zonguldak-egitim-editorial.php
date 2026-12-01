@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HMT Zonguldak Eğitim — Editoryal İçerik Katmanı
  * Description: Zonguldak Türkçe ve İngilizce eğitim görünümündeki editoryal içerikleri yerinde yeniler. Mevcut merkezi banner HTML'sini ve eğitim görünümü dışındaki bütün sayfaları korur. Devre dışı bırakılarak eski görünüme dönülebilir.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: Hello My Türkiye
  * Requires PHP: 7.4
  */
@@ -53,6 +53,19 @@ function hmtedu2_rewrite_html($html){
         static function($match){return hmt_g15_canonical(sanitize_key($match[1]));},
         $replacement
     );
+    // Keep the editorial cover identical to the homepage card and the central
+    // verified topic cover, including any Design Center media selection.
+    if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
+        $hero=HMT_IP_Motion_City::topic_hero_url('zonguldak','education',$english?'en':'tr','');
+        if (is_string($hero) && $hero !== '') {
+            $replacement=preg_replace_callback(
+                '~(<img\b[^>]*\bclass="hmtedu2-hero-image"[^>]*\bsrc=")[^"]*"~i',
+                static function($match) use ($hero) { return $match[1] . esc_url($hero) . '"'; },
+                $replacement,
+                1
+            );
+        }
+    }
     $updated=substr_replace($html,$replacement,$open,strlen($existing));
     // Education-only: remove the legacy Core topic cover so the new editorial
     // cover is the sole visible page heading. This changes no database content.
@@ -71,8 +84,8 @@ add_action('template_redirect',function(){
 },0);
 add_action('wp_enqueue_scripts',function(){
     if(!hmtedu2_is_target()){return;}
-    wp_enqueue_style('hmtedu2-editorial',plugins_url('assets/education.css',__FILE__),array(),'1.3.0');
-    wp_enqueue_script('hmtedu2-editorial',plugins_url('assets/education.js',__FILE__),array(),'1.3.0',true);
+    wp_enqueue_style('hmtedu2-editorial',plugins_url('assets/education.css',__FILE__),array(),'1.3.1');
+    wp_enqueue_script('hmtedu2-editorial',plugins_url('assets/education.js',__FILE__),array(),'1.3.1',true);
 },99);
 function hmtedu2_english(){
     return function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
