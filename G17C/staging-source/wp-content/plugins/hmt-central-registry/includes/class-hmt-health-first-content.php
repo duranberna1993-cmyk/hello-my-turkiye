@@ -29,13 +29,10 @@ final class HMT_Registry_Health_First_Content {
             if (!self::en_scope($topic, false) || !defined('RANK_MATH_VERSION')) {
                 return;
             }
-            $rank_math = self::registered_action('rank_math/head', 'RankMath\\OpenGraph\\Facebook', 'output_tags');
-            $thinkrank = self::registered_action('wp_head', 'ThinkRank\\Frontend\\SEO_Manager', 'output_open_graph_tags');
-            if ($rank_math && $thinkrank) {
-                // Rank Math already publishes the verified EN topic metadata.
-                // Keep ThinkRank's other head callbacks, including Schema and Twitter.
-                $rank_math_owns_graph = remove_action('wp_head', $thinkrank[1], $thinkrank[0]);
-            }
+            // Rank Math already publishes the verified EN topic metadata.
+            // The other ThinkRank head callbacks retain Schema and Twitter.
+            $rank_math_owns_graph = class_exists('HMT_Registry_Zonguldak_En_Images')
+                && HMT_Registry_Zonguldak_En_Images::retain_rank_math_open_graph();
         }, 50);
 
         add_filter('rank_math/opengraph/facebook/og_locale', static function ($locale) use ($topic, $matches, &$rank_math_owns_graph) {
@@ -170,23 +167,6 @@ final class HMT_Registry_Health_First_Content {
             'width' => $image[1],
             'height' => $image[2],
         ) : array();
-    }
-
-    private static function registered_action(string $hook, string $class, string $method): ?array {
-        global $wp_filter;
-        if (!isset($wp_filter[$hook]) || !($wp_filter[$hook] instanceof WP_Hook)) {
-            return null;
-        }
-        foreach ($wp_filter[$hook]->callbacks as $priority => $callbacks) {
-            foreach ($callbacks as $entry) {
-                $callback = $entry['function'];
-                if (is_array($callback) && is_object($callback[0])
-                    && is_a($callback[0], $class) && $callback[1] === $method) {
-                    return array($priority, $callback);
-                }
-            }
-        }
-        return null;
     }
 
     /** Shared guard for both paths; the TR path still calls the plugin target as before. */
