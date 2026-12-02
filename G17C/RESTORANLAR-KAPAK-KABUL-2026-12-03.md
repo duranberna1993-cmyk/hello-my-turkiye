@@ -56,3 +56,10 @@ Devam noktası: Tasarım Merkezi kapağının sosyal ve Schema sağlayıcıları
 | `hmt-design-center/includes/beaches-editorial.php` | `122f07f362bca708354d6fde54ce2d716a2bd94c4d817223dab804219f6b221a` | `/home/hellomyt/HMT-G17C-PLAJ-OG.p6qyna9o` |
 | `hmt-design-center/includes/restaurants-editorial.php` | `ea8877b0fea48c52a6cd0e7606ac7ea246c92b4ab566671f1e8382691e5c7889` | `/home/hellomyt/HMT-G17C-REST-MEDYA.9m7sogj2` |
 | `hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php` | `d3dff1f21b7b3ab4014e5d0744616e2b34632936474727fd7f324c02fafdd77e` | `/home/hellomyt/HMT-G17C-ANA-SECURE-OG.mrrallhm` |
+
+## Banner ve sahiplenme kabulü
+
+- Yedi Sağlık alt konusunun rehber kartları TR/EN aynı `listing_id` sırasını kullanıyor. Medikal 6/6 ve diğer altı konuda 3/3 aynı işletme kartı gözlendi. Her kartta en fazla bir sahiplenme bağlantısı var. Önceki toplam farkı, bannerlarda TR’ye `listing_id` eklenmemesinden kaynaklanıyordu.
+- Merkezî Banner’ın mevcut üreticisi, doğrulanmış Zonguldak kapsamındaki TR bağlantılarında işletme kimliğini taşıyor. EN, Polylang’ın doğrulanmış `/en/claim-your-business/` sayfasını kullanıyor. 44 ilk HTML görünümünün **21/21 banner sahiplenme çifti** aynı sırada ve diline uygun hedefte eşleşti. Bir çiftte banner sahiplenme bağlantısı bulunmuyor.
+- Gerçek Chrome’da Medikal TR ve EN üst bannerından Karaelmas Medikal formuna geçildi. İki form da 9193 numaralı işletmeye açıldı. Başvuru gönderilmedi. İşletme durumu, işletme kayıtları ve fotoğraflarına yazılmadı.
+- Tam kaynak `G17C/staging-source/wp-content/plugins/hmt-central-banner/hmt-central-banner.php`, SHA-256 `600dd81b9a3d99817db008e7f0779b977306099cf74e4f056e59721a58855986`, geri dönüş dizini `/home/hellomyt/HMT-G17C-BANNER-SAHIPLENME.j7ph4r5a`.
