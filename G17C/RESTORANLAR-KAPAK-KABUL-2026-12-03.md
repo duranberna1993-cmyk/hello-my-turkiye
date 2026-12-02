@@ -12,7 +12,7 @@ Kaynak kaydı: 9c0e77d7b74ea1535cb1bea9ed46e980181841b5
 | --- | --- |
 | `hmt-design-center/hmt-design-center.php` | `730b7dcec71fc9e5c96f57bc134a42612c64ba9ad252116f73a388104225ad9e` |
 | `hmt-central-core/modules/integrated-pilot/includes/motion-city.php` | `c21e249104c29b610a3c2a1cd21fa964e271120686b42f22be7b4a8b2099cc51` |
-| `hmt-design-center/includes/restaurants-editorial.php` | `d7b20c951ed4ea7e3458c3f7a64a880cfccbf21b6171c70d595540b8740daa24` |
+| `hmt-design-center/includes/restaurants-editorial.php` | `ea8877b0fea48c52a6cd0e7606ac7ea246c92b4ab566671f1e8382691e5c7889` |
 | `hmt-design-center/data/restaurants/zonguldak.en.json` | `a00f94bba177d80538cba18981260d1eb6ebc1b332a062afcac3655727b1d006` |
 
 Geri dönüş: `/home/hellomyt/HMT-G17C-KAPAK.ej06mrrs` son üç PHP değişikliğinden önceki kaynakları, `/home/hellomyt/HMT-G17C-REST-ESLESIM.qrjbs4e6` ortak Restoranlar şablonundan önceki PHP kaynağını içeriyor. İngilizce JSON, ortak Restoranlar şablonuyla eklenmiştir.
@@ -34,8 +34,8 @@ Devam noktası: Tasarım Merkezi kapağının sosyal ve Schema sağlayıcıları
 | Tam kaynak dosyası | SHA-256 | Geri dönüş dizini |
 | --- | --- | --- |
 | `hmt-design-center/includes/accommodation-editorial.php` | `bd4b9a4f0faec0cf8ade0b24027718a04bfa9cb77d2515379c74a2d26beeadb8` | `/home/hellomyt/HMT-G17C-KONAKLAMA-PLAJ.fq3r9f03` |
-| `hmt-design-center/includes/beaches-editorial.php` | `0bfc2250be287dde6cd49635bdb15f532a017b076f20cc2bedbd1f37afdf5b41` | Aynı dizin |
-| `hmt-central-registry/includes/class-hmt-health-first-content.php` | `4085334f2cc189839ef51ddb87b269f2ddfa1529e4da49d17e398fcdef12c469` | `/home/hellomyt/HMT-G17C-SAGLIK-LOCALE.3xqab5i2` (dil değişikliği) ve `/home/hellomyt/HMT-G17C-SAGLIK-KAPAK.3ah4niw6` (kapak değişikliği) |
+| `hmt-design-center/includes/beaches-editorial.php` | `122f07f362bca708354d6fde54ce2d716a2bd94c4d817223dab804219f6b221a` | Aynı dizin |
+| `hmt-central-registry/includes/class-hmt-health-first-content.php` | `5b2a7140eadd45fc5be0435184e7366da91181e138bbabb5bba12a32b6f56472` | `/home/hellomyt/HMT-G17C-SAGLIK-LOCALE.3xqab5i2` (dil değişikliği) ve `/home/hellomyt/HMT-G17C-SAGLIK-KAPAK.3ah4niw6` (kapak değişikliği) |
 
 ## Sağlık ailesi SEO ve geri alınabilir fotoğraf kabulü
 
@@ -43,3 +43,16 @@ Devam noktası: Tasarım Merkezi kapağının sosyal ve Schema sağlayıcıları
 - Sağlık TR ve EN’de geçici Tasarım Merkezi seçimi kapak, OG, secure OG, Twitter ve ilgili Schema alanına birlikte yansıdı. Tek seferlik ayar tam olarak geri alındı. Onaylı görsel ve aynı çıkış zinciri yeniden gözlendi. Yedi alt konunun **14/14** TR/EN ilk HTML testinde görünen onaylı kapak, üç paylaşım etiketi ve ilgili Schema görüntüsü eşleşti. Sağlık ana konusunu bu testle birlikte sayınca **16/16** doğrulandı.
 - İlgili PHP dosyalarının kaynaklarının tamamı `G17C/staging-source/wp-content/plugins/` altında. Geri dönüş dizinleri `/home/hellomyt/HMT-G17C-SAGLIK-MEDYA-SEO.vsmdi1re` ve `/home/hellomyt/HMT-G17C-SAGLIK-TR-MEDYA.gsblnqwd`. Tüm etkilenen kaynaklar staging’de PHP lint kontrolünden geçti.
 - Devam noktası: Sağlık dışındaki konularda ve ana sayfa kartlarında fotoğraf ve metadata sahipliği, kalan 44–49 yönetim raporlarının işlev karşılaştırması, 44 görünümün bütün işlevleri ve 390/1440 anonim gerçek tarayıcı kabulü. Sağlık ailesindeki liste ve sahiplenme eşitliği de açık. İlk HTML bağlantı sayıları EN ve TR arasında farklı ve gerçek işlev kabulü bu sayılara dayanmaz.
+
+## Ana sayfa, Restoranlar ve Plajlar fotoğraf kabulü
+
+- Ana sayfa, Restoranlar ve Plajlar’ın TR ve EN ilk HTML’lerinde geçici Tasarım Merkezi seçimi görünen kapak, tek OG, tek secure OG, tek Twitter ve ilgili Schema görselini birlikte güncelledi. Ayarlar veritabanından tamamen geri alındı. Altı görünümde onaylı fotoğraflar ve etiket eşleşmesi yeniden gözlendi. Ana sayfa kapak testine konu kartlarının kabulü dahil değildir.
+- Gezilecek Yerler, Restoranlar, Konaklama, Ulaşım, Alışveriş ve Eğitim’in TR/EN görünümü tek doğrulanmış Open Graph yayıncısına geçti. Ekonomi, Belediyecilik, Spor ve Hakkında’daki yinelenen dil etiketi mevcut Rank Math etiket filtresiyle giderildi. Değişen grupta **20/20** ilk HTML’de konu URL’si, tek başlık, tek doğru dil, tek OG görseli ve ThinkRank Twitter kontrolü geçti. Aynı yayın sahibi Sağlık EN’de kullanıldı. Sağlık EN ve altı EN konunun ortak kaynağa geçişinde **14/14** kabul geçti.
+- Anonim Chrome, 1363 px: Sağlık TR’de zorunlu olmayan çerezler reddedildi, Asistan açıldı ve ilçe kartı genişledi. Dil bağlantısı aynı Sağlık görünümünün EN sürümüne geçti. EN arama kutusundan Zonguldak araması 10 sonuç gösterdi. Bu tarayıcı 390/1440 px ayarını sunmadı. Bu ölçüm, gereken kesin genişliklerin kabulü yerine kullanılmadı.
+
+| Kaynak | SHA-256 | Geri dönüş dizini |
+| --- | --- | --- |
+| `hmt-central-registry/includes/class-hmt-zonguldak-en-images.php` | `2f8ec0adb15c5add9d058a79623cb926516c2c33297ddcf5e08cc2b2cc994b49` | `/home/hellomyt/HMT-G17C-PLAJ-OG.p6qyna9o`; önceki sahiplik adımları `/home/hellomyt/HMT-G17C-TR-OG.x01aa66m` ve `/home/hellomyt/HMT-G17C-EN-OG.r62oyd7f` |
+| `hmt-design-center/includes/beaches-editorial.php` | `122f07f362bca708354d6fde54ce2d716a2bd94c4d817223dab804219f6b221a` | `/home/hellomyt/HMT-G17C-PLAJ-OG.p6qyna9o` |
+| `hmt-design-center/includes/restaurants-editorial.php` | `ea8877b0fea48c52a6cd0e7606ac7ea246c92b4ab566671f1e8382691e5c7889` | `/home/hellomyt/HMT-G17C-REST-MEDYA.9m7sogj2` |
+| `hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php` | `d3dff1f21b7b3ab4014e5d0744616e2b34632936474727fd7f324c02fafdd77e` | `/home/hellomyt/HMT-G17C-ANA-SECURE-OG.mrrallhm` |
