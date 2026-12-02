@@ -1,0 +1,125 @@
+# KAYNAK PROVENANS
+# Eklenti: hmt-directorist-konu-senkronu, header Version: 1.3.2
+# Kaynak: ~/Downloads/HMT-G11-G14-ADAY-V3.1.zip -> HMT-G11-G14-ADAY-V3.1/aday/wp-content/plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php (759 satir)
+# SHA-256: a51e701d787d4bd856981a3b0215836d85183cd7fca9143dcc07d6ff699a1c00
+# Es kopyalar: original 66fc0b865bdab07d… (26312 B), G11-G14 aday a4ad8ee24c8b1049… (26696 B) — ucunde de 'is_page(1918)' korumasi var (tarihsel)
+# Not: includes/all-businesses-zonguldak.php arsivde YOK (artimli paket) — sunucuda mevcut (TR sayfa calisiyor); salt-okuma kopya istenecek
+
+# --- boot() satir 27-36 (kancalar + kisa kod kaydi) ---
+    public static function boot() {
+        // HMT's virtual topic route is rendered during the_content priority 8.
+        // The accommodation grid is replaced before the design-center rewrite
+        // (3501) so the new cards receive the same editorial layout, filters
+        // and short basic-card labels as the cards they replace.
+        add_filter('the_content', array(__CLASS__, 'replace_accommodation_cards'), 3000);
+        add_filter('the_content', array(__CLASS__, 'replace_topic_cards'), 9999);
+        add_filter('template_include', array(__CLASS__, 'special_listing_template'), 9999);
+        add_action('template_redirect', array(__CLASS__, 'redirect_basic_listing'), 9);
+        add_shortcode('hmt_zonguldak_isletme_rehberi', array(__CLASS__, 'render_all_businesses'));
+
+# --- render_all_businesses BASLANGICI satir 688-694 (KOK NEDEN) ---
+    public static function render_all_businesses($atts=array()) {
+        if (!self::test_installation() || !is_page(1918)) { return ''; }
+        if (!post_type_exists('at_biz_dir') || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
+            return '<p>İşletme rehberi şu anda erişilebilir değil.</p>';
+        }
+        $root=get_term_by('slug','zonguldak','at_biz_dir-location');
+        if (!$root || is_wp_error($root)) { return '<p>Zonguldak işletmeleri henüz yüklenmedi.</p>'; }
+
+# --- liste sorgusu + TR sabitler satir 696-704, 710-728 ---
+            'post_type'=>'at_biz_dir','post_status'=>'publish','posts_per_page'=>250,
+            'no_found_rows'=>true,'suppress_filters'=>false,
+            'tax_query'=>array(array('taxonomy'=>'at_biz_dir-location','field'=>'term_id','terms'=>array((int)$root->term_id),'include_children'=>true))
+        ));
+        if (!is_array($posts)) { $posts=array(); }
+        usort($posts,static function($a,$b){return self::legacy_number($a)<=>self::legacy_number($b);});
+        $items=array();
+        $categories=array(
+          'restaurants'=>'Restoranlar','accommodation'=>'Konaklama','medical'=>'Medikal',
+        foreach($posts as $p) {
+            if (!preg_match('/^hmt-zng-[0-9]{3}-/',(string)$p->post_name)) { continue; }
+            $terms=wp_get_post_terms((int)$p->ID,'at_biz_dir-category');
+            if (!is_array($terms) || is_wp_error($terms)) { continue; }
+            $slugs=wp_list_pluck($terms,'slug');
+            $topic='';
+            foreach(self::TOPICS as $k=>$cfg) {if(in_array($cfg['cat'],$slugs,true)) {$topic=$k;break;}}
+            if ($topic==='') { continue; }
+            $r=self::record($p,$topic,'zonguldak');
+            $district=($r['district']==='Ereğli'?'Karadeniz Ereğli':$r['district']);
+            if($district!=='') {$districts[$district]=true;}
+            ob_start();
+            HMT_Zonguldak_Listing_Tier_300::render_card($r,$topic,'tr', $topic==='restaurants'?self::food_kind($r['category']):'');
+            $card=(string)ob_get_clean();
+            $card=str_replace('İşletmemi sahiplen','İşletmeni Sahiplen',$card);
+            if (function_exists('hmt_claim_link_for_listing')) {
+                $claim_url=add_query_arg('listing_id',(int)$p->ID,home_url('/isletme-sahiplen-basvuru/'));
+                $card=preg_replace('~<a class="hmtfood__claim" href="[^"]*">.*?</a>~s','<a class="hmtfood__claim" href="'.esc_url($claim_url).'">İşletmeni Sahiplen →</a>',$card,1);
+            }
+
+# --- eklentinin kendi karşılıklı-çift deseni (satir 121-141, katalog kaynak dili) ---
+        if (in_array($topic,array('accommodation','shopping','transport','economy'),true) && !self::strict_new_topic_route($topic)) { return ''; }
+        $path = wp_parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+        $id = (int)get_queried_object_id();
+        if ((!in_array($topic,array('accommodation','shopping','transport','economy'),true) && $path !== HMT_Central_Core::staging_base_path() . '/en/cities/zonguldak/') || $id !== 6985
+            || pll_get_post_language($id, 'slug') !== 'en' || (int)pll_get_post($id, 'tr') !== 6984
+            || (int)pll_get_post(6984, 'en') !== $id) { return ''; }
+        // The hearing-aids pilot is public EN only. Do not extend the restaurant preview policy.
+        if ($topic === 'hearing_aids' && (is_admin() || is_preview() || is_feed() || is_embed()
+            || !is_singular('page') || !is_main_query() || isset($_GET['hmt_dir_preview'])
+            || pll_get_post_language(6984, 'slug') !== 'tr')) { return ''; }
+        // GÖREV 05 — Medikal/Optikler verified EN keep the same public-EN-only strictness as Hearing; no preview policy change.
+        if (in_array($topic, array('medical', 'opticians', 'psychology', 'pharmacies', 'private_clinics', 'dentistry', 'accommodation', 'shopping', 'transport', 'economy'), true) && (is_admin() || is_preview() || is_feed() || is_embed()
+            || !is_singular('page') || !is_main_query() || isset($_GET['hmt_dir_preview'])
+            || pll_get_post_language(6984, 'slug') !== 'tr')) { return ''; }
+        if (in_array($topic,array('accommodation','shopping','transport','economy'),true)) {
+            $page=get_post(6985);
+            if (!$page || $page->post_type!=='page' || $page->post_status!=='publish' || $page->post_password!=='') return '';
+        }
+        // Both guides refer to the same physical businesses in the published source catalogue.
+        // The renderer still receives EN for labels and links. Only this query uses the source language.
+        return 'tr';
+
+# --- terim cozumu deseni satir 143-158 ---
+    private static function directorist_posts($city,$topic,$preview=false) {
+        if (!isset(self::TOPICS[$topic])) { return array(); }
+        $source_language = self::catalog_source_language($city,$topic,$preview);
+        $term = static function ($slug,$taxonomy) use ($source_language) {
+            if ($source_language === '') {
+                return get_term_by('slug',$slug,$taxonomy);
+            }
+            // Resolve term identities in the same verified source language as the posts.
+            // The current EN language can otherwise hide both source taxonomies.
+            $matches = get_terms(array(
+                'taxonomy'=>$taxonomy,'slug'=>$slug,'lang'=>$source_language,
+                'hide_empty'=>false,'number'=>2,
+            ));
+            return is_array($matches) && count($matches)===1 && $matches[0] instanceof WP_Term
+                ? $matches[0] : false;
+        };
+# G16-A v3 (kurulu dc5d61ef…) satir // Future 81-province templates share the translated claim-page resolver.
+# G16-A v3 (kurulu dc5d61ef…) satir if (!function_exists('hmt_claim_link_for_listing')) {
+# G16-A v3 (kurulu dc5d61ef…) satir     function hmt_claim_link_for_listing($listing_id, $language = 'tr') {
+# G16-A v3 (kurulu dc5d61ef…) satir         $id = (int)$listing_id; $lang = $language === 'en' ? 'en' : 'tr';
+# G16-A v3 (kurulu dc5d61ef…) satir         if ($id <= 0 || get_post_type($id) !== 'at_biz_dir' || get_post_status($id) !== 'publish') { return ''; }
+# G16-A v3 (kurulu dc5d61ef…) satir         if ((int)get_post_meta($id, '_hmt_claim_verified_user_id', true) > 0) {
+# G16-A v3 (kurulu dc5d61ef…) satir             return '<span class="hmt-claim-verified">'.esc_html($lang === 'en' ? 'Verified business owner' : 'İşletme sahibi doğrulandı').'</span>';
+# G16-A v3 (kurulu dc5d61ef…) satir         }
+# G16-A v3 (kurulu dc5d61ef…) satir         $url = HMT_Listing_Claims_100::page_url($id, $lang);
+# G16-A v3 (kurulu dc5d61ef…) satir         return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.esc_html($lang === 'en' ? 'Claim this business' : 'İşletmeni Sahiplen').' &rarr;</a>';
+# G16-A v3 (kurulu dc5d61ef…) satir     }
+# G16-A v3 (kurulu dc5d61ef…) satir }
+# G16-A v3 (kurulu dc5d61ef…) satir 472-483 — dil-duyarli claim yardimcisi:
+// Future 81-province templates share the translated claim-page resolver.
+if (!function_exists('hmt_claim_link_for_listing')) {
+    function hmt_claim_link_for_listing($listing_id, $language = 'tr') {
+        $id = (int)$listing_id; $lang = $language === 'en' ? 'en' : 'tr';
+        if ($id <= 0 || get_post_type($id) !== 'at_biz_dir' || get_post_status($id) !== 'publish') { return ''; }
+        if ((int)get_post_meta($id, '_hmt_claim_verified_user_id', true) > 0) {
+            return '<span class="hmt-claim-verified">'.esc_html($lang === 'en' ? 'Verified business owner' : 'İşletme sahibi doğrulandı').'</span>';
+        }
+        $url = HMT_Listing_Claims_100::page_url($id, $lang);
+        return '<a class="hmtfood__claim" href="'.esc_url($url).'">'.esc_html($lang === 'en' ? 'Claim this business' : 'İşletmeni Sahiplen').' &rarr;</a>';
+    }
+}
+
+# Canli cikti kaniti (2026-12-02 GET): 1918 gövdesinde hmtfood__ x617 (bu renderer ciktisi), directorist-listing x2; 1924 gövdesinde hmtfood x1, directorist-listing x19 (standart Directorist — farkli uretici).
