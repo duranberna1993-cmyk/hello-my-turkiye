@@ -1,0 +1,235 @@
+--- a/hmt-directorist-konu-senkronu.php
++++ b/hmt-directorist-konu-senkronu.php
+@@ -2,7 +2,7 @@
+ /**
+  * Plugin Name: HMT Directorist Konu Rehberi Köprüsü
+  * Description: Zonguldak'ın mevcut HTML/CSS işletme kartlarını yalnızca yayımlanmış Directorist kayıtlarından besler. Bannerlara, Tatil Planlayıcıya ve core dosyalarına dokunmaz.
+- * Version: 1.3.2
++ * Version: 1.3.3
+  * Requires PHP: 7.4
+  * Author: Hello My Türkiye
+  */
+@@ -33,6 +33,7 @@
+         add_filter('the_content', array(__CLASS__, 'replace_topic_cards'), 9999);
+         add_filter('template_include', array(__CLASS__, 'special_listing_template'), 9999);
+         add_action('template_redirect', array(__CLASS__, 'redirect_basic_listing'), 9);
++        add_filter('body_class', array(__CLASS__, 'directory_body_class'), 20);
+         add_shortcode('hmt_zonguldak_isletme_rehberi', array(__CLASS__, 'render_all_businesses'));
+     }
+     private static function test_installation() {
+@@ -691,28 +692,117 @@
+     }
+     // Zonguldak design on the central directory screen: replaces the native
+     // single-result Directorist frontend, NOT its records or its management UI.
+-    // Only active on the /hmt-test/ installation and page ID 1918.
+-    public static function render_all_businesses($atts=array()) {
+-        if (!self::test_installation() || !is_page(1918)) { return ''; }
+-        if (!post_type_exists('at_biz_dir') || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
+-            return '<p>İşletme rehberi şu anda erişilebilir değil.</p>';
++    // 'tr' = the physical TR directory page 1918 (behaviour unchanged).
++    // 'en' = only a verified reciprocal Polylang English pairing that is
++    // published and password-free. Drafts, unpaired and unrelated pages render
++    // nothing, so no other page can obtain catalogue output by accident.
++    public static function directory_language() {
++        if (!self::test_installation()) { return ''; }
++        if (is_page(1918)) { return 'tr'; }
++        if (!function_exists('pll_get_post') || !function_exists('pll_get_post_language')) { return ''; }
++        $en=(int)pll_get_post(1918,'en');
++        if ($en<=0 || !is_page($en)) { return ''; }
++        if (pll_get_post_language($en,'slug')!=='en'
++            || (int)pll_get_post($en,'tr')!==1918
++            || (int)pll_get_post(1918,'en')!==$en) { return ''; }
++        $page=get_post($en);
++        if (!$page || $page->post_type!=='page' || $page->post_status!=='publish' || $page->post_password!=='') { return ''; }
++        return 'en';
++    }
++    // Page-frame parity for the EN directory: the styled body rules in
++    // assets/all-businesses-zonguldak.css were scoped to body.page-id-1918 only.
++    public static function directory_body_class($classes) {
++        if (self::directory_language()!=='') { $classes[]='hmt-directory-page'; }
++        return $classes;
++    }
++    private static function directory_i18n($lang) {
++        if ($lang==='en') {
++            return array(
++                'lang'=>'en',
++                'breadcrumb_url'=>home_url('/en/cities/zonguldak/'),
++                'breadcrumb_city'=>'Zonguldak',
++                'breadcrumb_current'=>'Business Directory',
++                'kicker'=>'ZONGULDAK / LOCAL LIFE',
++                'h1'=>'Zonguldak Business Directory',
++                'intro'=>'Discover Zonguldak businesses by category and district, from restaurants and accommodation to health services and shopping.',
++                'count_suffix'=>' published businesses',
++                'filter_aria'=>'Business search and filtering',
++                'search_label'=>'Search businesses',
++                'search_placeholder'=>'Search by business name or service',
++                'category_label'=>'Category',
++                'category_all'=>'All categories',
++                'district_label'=>'District',
++                'district_all'=>'All districts',
++                'reset'=>'Clear Filters',
++                'section_title'=>'Explore businesses',
++                'visible_suffix'=>' businesses',
++                'empty'=>'No businesses match this search. You can change the category or district filter.',
++                'notice'=>'Business information may change. Contact the business directly before your visit. Basic directory entries have no detailed profile; enhanced profiles show a “View Details” link.',
++            );
+         }
+-        $root=get_term_by('slug','zonguldak','at_biz_dir-location');
+-        if (!$root || is_wp_error($root)) { return '<p>Zonguldak işletmeleri henüz yüklenmedi.</p>'; }
+-        $posts=get_posts(array(
++        return array(
++            'lang'=>'tr',
++            'breadcrumb_url'=>home_url('/sehirler/zonguldak/'),
++            'breadcrumb_city'=>'Zonguldak',
++            'breadcrumb_current'=>'İşletme Rehberi',
++            'kicker'=>'ZONGULDAK / YEREL YAŞAM',
++            'h1'=>'Zonguldak İşletme Rehberi',
++            'intro'=>'Restoranlardan konaklamaya, sağlık hizmetlerinden alışverişe Zonguldak’taki işletmeleri kategori ve ilçeye göre keşfedin.',
++            'count_suffix'=>' yayımlanmış işletme',
++            'filter_aria'=>'İşletme arama ve filtreleme',
++            'search_label'=>'İşletme ara',
++            'search_placeholder'=>'İşletme adı veya hizmet ara',
++            'category_label'=>'Kategori',
++            'category_all'=>'Tüm kategoriler',
++            'district_label'=>'İlçe',
++            'district_all'=>'Tüm ilçeler',
++            'reset'=>'Filtreleri Temizle',
++            'section_title'=>'İşletmeleri keşfedin',
++            'visible_suffix'=>' işletme',
++            'empty'=>'Bu aramayla eşleşen işletme bulunamadı. Kategori veya ilçe filtresini değiştirebilirsiniz.',
++            'notice'=>'İşletme bilgilerinde değişiklik olabilir. Ziyaret etmeden önce doğrudan işletmeyle iletişime geçin. Temel rehber kayıtlarında ayrıntılı profil bulunmaz; geliştirilmiş profillerde “İşletme Detayı” bağlantısı gösterilir.',
++        );
++    }
++    public static function render_all_businesses($atts=array()) {
++        $lang=self::directory_language();
++        if ($lang==='') { return ''; }
++        if (!post_type_exists('at_biz_dir') || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
++            return $lang==='en' ? '<p>The business directory is currently unavailable.</p>' : '<p>İşletme rehberi şu anda erişilebilir değil.</p>';
++        }
++        if ($lang==='tr') {
++            $root=get_term_by('slug','zonguldak','at_biz_dir-location');
++        } else {
++            // Resolve the root location in the source language; the current EN
++            // language can otherwise hide the term (same pattern as the topic renderer).
++            $root_matches=get_terms(array('taxonomy'=>'at_biz_dir-location','slug'=>'zonguldak','lang'=>'tr','hide_empty'=>false,'number'=>2));
++            $root=(is_array($root_matches) && count($root_matches)===1 && $root_matches[0] instanceof WP_Term) ? $root_matches[0] : false;
++        }
++        if (!$root || is_wp_error($root)) { return $lang==='en' ? '<p>Zonguldak businesses have not been loaded yet.</p>' : '<p>Zonguldak işletmeleri henüz yüklenmedi.</p>'; }
++        $query=array(
+             'post_type'=>'at_biz_dir','post_status'=>'publish','posts_per_page'=>250,
+             'no_found_rows'=>true,'suppress_filters'=>false,
+             'tax_query'=>array(array('taxonomy'=>'at_biz_dir-location','field'=>'term_id','terms'=>array((int)$root->term_id),'include_children'=>true))
+-        ));
++        );
++        if ($lang==='en') { $query['lang']='tr'; }
++        $posts=get_posts($query);
+         if (!is_array($posts)) { $posts=array(); }
+         usort($posts,static function($a,$b){return self::legacy_number($a)<=>self::legacy_number($b);});
+         $items=array();
+-        $categories=array(
+-          'restaurants'=>'Restoranlar','accommodation'=>'Konaklama','medical'=>'Medikal',
+-          'pharmacies'=>'Eczaneler','private_clinics'=>'Özel Klinikler','dentistry'=>'Diş Sağlığı',
+-          'psychology'=>'Psikoloji','opticians'=>'Optikler','hearing_aids'=>'İşitme Cihazları',
+-          'transport'=>'Ulaşım','shopping'=>'Alışveriş','economy'=>'Ekonomi & OSB'
+-        );
++        if ($lang==='en') {
++            $categories=array(
++              'restaurants'=>'Restaurants','accommodation'=>'Accommodation','medical'=>'Medical',
++              'pharmacies'=>'Pharmacies','private_clinics'=>'Private Clinics','dentistry'=>'Dentistry',
++              'psychology'=>'Psychology','opticians'=>'Opticians','hearing_aids'=>'Hearing Aids',
++              'transport'=>'Transport','shopping'=>'Shopping','economy'=>'Economy'
++            );
++        } else {
++            $categories=array(
++              'restaurants'=>'Restoranlar','accommodation'=>'Konaklama','medical'=>'Medikal',
++              'pharmacies'=>'Eczaneler','private_clinics'=>'Özel Klinikler','dentistry'=>'Diş Sağlığı',
++              'psychology'=>'Psikoloji','opticians'=>'Optikler','hearing_aids'=>'İşitme Cihazları',
++              'transport'=>'Ulaşım','shopping'=>'Alışveriş','economy'=>'Ekonomi & OSB'
++            );
++        }
+         $districts=array();
+         foreach($posts as $p) {
+             if (!preg_match('/^hmt-zng-[0-9]{3}-/',(string)$p->post_name)) { continue; }
+@@ -726,23 +816,33 @@
+             $district=($r['district']==='Ereğli'?'Karadeniz Ereğli':$r['district']);
+             if($district!=='') {$districts[$district]=true;}
+             ob_start();
+-            HMT_Zonguldak_Listing_Tier_300::render_card($r,$topic,'tr', $topic==='restaurants'?self::food_kind($r['category']):'');
++            HMT_Zonguldak_Listing_Tier_300::render_card($r,$topic,$lang, $topic==='restaurants'?self::food_kind($r['category']):'');
+             $card=(string)ob_get_clean();
+-            $card=str_replace('İşletmemi sahiplen','İşletmeni Sahiplen',$card);
++            if ($lang==='tr') { $card=str_replace('İşletmemi sahiplen','İşletmeni Sahiplen',$card); }
+             if (function_exists('hmt_claim_link_for_listing')) {
+-                $claim_url=add_query_arg('listing_id',(int)$p->ID,home_url('/isletme-sahiplen-basvuru/'));
+-                $card=preg_replace('~<a class="hmtfood__claim" href="[^"]*">.*?</a>~s','<a class="hmtfood__claim" href="'.esc_url($claim_url).'">İşletmeni Sahiplen →</a>',$card,1);
++                if ($lang==='en') {
++                    // Verified G16-A language-aware contract: returns the full
++                    // claim anchor (or the verified-owner span) for the listing.
++                    $claim=hmt_claim_link_for_listing((int)$p->ID,'en');
++                    if (is_string($claim) && $claim!=='') {
++                        $card=preg_replace('~<a class="hmtfood__claim" href="[^"]*">.*?</a>~s',$claim,$card,1);
++                    }
++                } else {
++                    $claim_url=add_query_arg('listing_id',(int)$p->ID,home_url('/isletme-sahiplen-basvuru/'));
++                    $card=preg_replace('~<a class="hmtfood__claim" href="[^"]*">.*?</a>~s','<a class="hmtfood__claim" href="'.esc_url($claim_url).'">İşletmeni Sahiplen →</a>',$card,1);
++                }
+             }
+             if (strpos($card,'hmtfood__card--enhanced')!==false) {
+                 $link=get_permalink((int)$p->ID);
+                 if ($link && strpos($card,'hmtfood__actions')!==false) {
+-                    $card=preg_replace('~(<div class="hmtfood__actions">)~','$1<a class="hmtfood__action--detail" href="'.esc_url($link).'">İşletme Detayı</a>',$card,1);
++                    $card=preg_replace('~(<div class="hmtfood__actions">)~','$1<a class="hmtfood__action--detail" href="'.esc_url($link).'">'.($lang==='en'?'View Details':'İşletme Detayı').'</a>',$card,1);
+                 }
+             }
+             $items[]=array('topic'=>$topic,'category'=>$categories[$topic],
+                 'district'=>$district,'title'=>(string)$r['title'],'card'=>$card);
+         }
+         ksort($districts,SORT_LOCALE_STRING);
++        $i18n=self::directory_i18n($lang);
+         ob_start();
+         include plugin_dir_path(__FILE__).'includes/all-businesses-zonguldak.php';
+         return (string)ob_get_clean();
+--- a/includes/all-businesses-zonguldak.php
++++ b/includes/all-businesses-zonguldak.php
+@@ -1,21 +1,21 @@
+ <?php
+-/** Scoped HMT styled combined directory for /hmt-test/tum-listelemeler/. */
++/** Scoped HMT styled combined directory for the Zonguldak business directory (TR/EN). */
+ if(!defined('ABSPATH')){exit;}
+ $css_file=plugin_dir_path(__DIR__).'assets/all-businesses-zonguldak.css';
+ $js_file=plugin_dir_path(__DIR__).'assets/all-businesses-zonguldak.js';
+ ?>
+ <style id="hmt-all-businesses-zonguldak-css"><?php if(is_readable($css_file)){echo file_get_contents($css_file);} ?></style>
+-<div id="hmt-zonguldak-isletmeler" class="hmt-all-businesses hmtfood" lang="tr">
+- <div class="hmt-all-breadcrumb"><a href="<?php echo esc_url(home_url('/sehirler/zonguldak/')); ?>">Zonguldak</a> <span>›</span><span>İşletme Rehberi</span></div>
+- <header class="hmt-all-hero"><span class="hmt-all-kicker">ZONGULDAK / YEREL YAŞAM</span><h1>Zonguldak İşletme Rehberi</h1><p>Restoranlardan konaklamaya, sağlık hizmetlerinden alışverişe Zonguldak’taki işletmeleri kategori ve ilçeye göre keşfedin.</p><div class="hmt-all-count"><?php echo count($items); ?> yayımlanmış işletme</div></header>
+- <section class="hmt-all-filter" aria-label="İşletme arama ve filtreleme"><div class="hmt-all-filtergrid"><label>İşletme ara<input id="hmt-all-search" type="search" placeholder="İşletme adı veya hizmet ara" autocomplete="off"></label><label>Kategori<select id="hmt-all-category"><option value="">Tüm kategoriler</option><?php foreach($categories as $slug=>$name): ?><option value="<?php echo esc_attr($slug); ?>"><?php echo esc_html($name); ?></option><?php endforeach; ?></select></label><label>İlçe<select id="hmt-all-district"><option value="">Tüm ilçeler</option><?php foreach(array_keys($districts) as $district): ?><option value="<?php echo esc_attr($district); ?>"><?php echo esc_html($district); ?></option><?php endforeach; ?></select></label><button id="hmt-all-reset" type="button">Filtreleri Temizle</button></div></section>
+- <div class="hmt-all-sectiontitle"><h2>İşletmeleri keşfedin</h2><span id="hmt-all-visible" aria-live="polite"><?php echo count($items); ?> işletme</span></div>
++<div id="hmt-zonguldak-isletmeler" class="hmt-all-businesses hmtfood" lang="<?php echo esc_attr($i18n['lang']); ?>">
++ <div class="hmt-all-breadcrumb"><a href="<?php echo esc_url($i18n['breadcrumb_url']); ?>"><?php echo esc_html($i18n['breadcrumb_city']); ?></a> <span>›</span><span><?php echo esc_html($i18n['breadcrumb_current']); ?></span></div>
++ <header class="hmt-all-hero"><span class="hmt-all-kicker"><?php echo esc_html($i18n['kicker']); ?></span><h1><?php echo esc_html($i18n['h1']); ?></h1><p><?php echo esc_html($i18n['intro']); ?></p><div class="hmt-all-count"><?php echo count($items); ?><?php echo esc_html($i18n['count_suffix']); ?></div></header>
++ <section class="hmt-all-filter" aria-label="<?php echo esc_attr($i18n['filter_aria']); ?>"><div class="hmt-all-filtergrid"><label><?php echo esc_html($i18n['search_label']); ?><input id="hmt-all-search" type="search" placeholder="<?php echo esc_attr($i18n['search_placeholder']); ?>" autocomplete="off"></label><label><?php echo esc_html($i18n['category_label']); ?><select id="hmt-all-category"><option value=""><?php echo esc_html($i18n['category_all']); ?></option><?php foreach($categories as $slug=>$name): ?><option value="<?php echo esc_attr($slug); ?>"><?php echo esc_html($name); ?></option><?php endforeach; ?></select></label><label><?php echo esc_html($i18n['district_label']); ?><select id="hmt-all-district"><option value=""><?php echo esc_html($i18n['district_all']); ?></option><?php foreach(array_keys($districts) as $district): ?><option value="<?php echo esc_attr($district); ?>"><?php echo esc_html($district); ?></option><?php endforeach; ?></select></label><button id="hmt-all-reset" type="button"><?php echo esc_html($i18n['reset']); ?></button></div></section>
++ <div class="hmt-all-sectiontitle"><h2><?php echo esc_html($i18n['section_title']); ?></h2><span id="hmt-all-visible" aria-live="polite"><?php echo count($items); ?><?php echo esc_html($i18n['visible_suffix']); ?></span></div>
+  <div class="hmt-all-grid" id="hmt-all-grid">
+   <?php foreach($items as $item): ?>
+     <div class="hmt-all-item" data-name="<?php echo esc_attr($item['title'].' '.$item['category'].' '.$item['district']); ?>" data-topic="<?php echo esc_attr($item['topic']); ?>" data-district="<?php echo esc_attr($item['district']); ?>"><?php echo $item['card']; ?></div>
+   <?php endforeach; ?>
+  </div>
+- <p class="hmt-all-empty" id="hmt-all-empty" hidden>Bu aramayla eşleşen işletme bulunamadı. Kategori veya ilçe filtresini değiştirebilirsiniz.</p>
+- <p class="hmt-all-notice">İşletme bilgilerinde değişiklik olabilir. Ziyaret etmeden önce doğrudan işletmeyle iletişime geçin. Temel rehber kayıtlarında ayrıntılı profil bulunmaz; geliştirilmiş profillerde “İşletme Detayı” bağlantısı gösterilir.</p>
++ <p class="hmt-all-empty" id="hmt-all-empty" hidden><?php echo esc_html($i18n['empty']); ?></p>
++ <p class="hmt-all-notice"><?php echo esc_html($i18n['notice']); ?></p>
+ </div>
+ <script id="hmt-all-businesses-zonguldak-js"><?php if(is_readable($js_file)){echo file_get_contents($js_file);} ?></script>
+--- a/assets/all-businesses-zonguldak.css
++++ b/assets/all-businesses-zonguldak.css
+@@ -1,3 +1,4 @@
+ body.page-id-1918 .entry-header .entry-title{display:none}body.page-id-1918 .site-content{background:#f7f3eb}body.page-id-1918 .site-content .ast-container{max-width:1250px}
+ .hmt-all-businesses{--hmtred:#a71724;--hmtink:#2b2321;color:var(--hmtink);background:#f7f3eb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:clamp(14px,3vw,32px);max-width:1240px;margin:auto}.hmt-all-businesses *{box-sizing:border-box}.hmt-all-businesses a:focus-visible,.hmt-all-businesses button:focus-visible,.hmt-all-businesses input:focus-visible,.hmt-all-businesses select:focus-visible{outline:3px solid #bc333d;outline-offset:2px}.hmt-all-breadcrumb{font-size:.83rem;font-weight:750;color:#6c5555;margin-bottom:16px}.hmt-all-breadcrumb a{color:var(--hmtred)}.hmt-all-breadcrumb span{margin:0 4px}.hmt-all-hero{border-radius:17px;background:linear-gradient(120deg,#391d28,#8c1d2c);color:#fffaf2;padding:clamp(23px,4vw,47px);margin:0 0 19px}.hmt-all-kicker{font-size:.74rem;font-weight:850;letter-spacing:.17em;color:#f9e5da}.hmt-all-hero h1{font:600 clamp(30px,4.4vw,55px)/1.05 Georgia,serif;color:#fffaf2;margin:10px 0 12px}.hmt-all-hero p{max-width:730px;color:#f9e5da;line-height:1.62}.hmt-all-count{display:inline-block;border:1px solid #dcbcb6;color:#fff4e9;border-radius:50px;padding:7px 12px;font-size:.79rem;font-weight:800;margin-top:8px}.hmt-all-filter{background:#fffaf2;border:1px solid #dfcac1;border-radius:17px;box-shadow:0 12px 30px #46251f12;padding:19px 18px;margin-bottom:27px}.hmt-all-filtergrid{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:11px;align-items:end}.hmt-all-filtergrid label{font-size:.84rem;color:#463637;font-weight:800;display:grid;gap:7px}.hmt-all-filtergrid input,.hmt-all-filtergrid select{border:1px solid #d5c2b5;background:#fffdfa;color:#2b2321;border-radius:7px;min-height:45px;padding:8px 11px;font-size:.91rem;min-width:0;width:100%}.hmt-all-filtergrid button{background:#a71724;color:#fff;border:0;border-radius:7px;min-height:45px;padding:9px 16px;font-weight:800;cursor:pointer}.hmt-all-sectiontitle{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 15px}.hmt-all-sectiontitle h2{font:600 clamp(24px,3vw,35px)/1.15 Georgia,serif;margin:0;color:#2b2321}.hmt-all-sectiontitle span{color:#86555a;font-size:.9rem}.hmt-all-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:stretch}.hmt-all-item[hidden]{display:none!important}.hmt-all-item{min-width:0;display:flex}.hmt-all-item .hmtfood__card{width:100%;background:#fffcf8;border:1px solid #e1cfc5;border-radius:15px;overflow:hidden;min-width:0;display:flex;flex-direction:column;box-shadow:0 6px 15px #3216190b}.hmt-all-item .hmtfood__card-media{position:relative}.hmt-all-item .hmtfood__card-media img{width:100%;height:195px;object-fit:cover;display:block}.hmt-all-item .hmtfood__card-body{padding:16px 17px;display:flex;flex-direction:column;flex:1;gap:5px}.hmt-all-item .hmtfood__card h3{font:600 21px/1.2 Georgia,serif;color:#2a2020;margin:2px 0}.hmt-all-item .hmtfood__meta{color:#a71724;font-weight:750;font-size:13px;margin:4px 0}.hmt-all-item .hmtfood__address,.hmt-all-item .hmtfood__phone{font-size:14px;color:#554443;line-height:1.5;margin:1px 0}.hmt-all-item .hmtfood__listing-label{display:inline-block;align-self:flex-start;background:#f4ede4;color:#775157;border:1px solid #e5d6ca;padding:4px 8px;border-radius:50px;font-size:11px;font-weight:800;letter-spacing:.02em}.hmt-all-item .hmtfood__actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:11px}.hmt-all-item .hmtfood__actions a{display:inline-flex;align-items:center;justify-content:center;min-height:39px;border-radius:7px;background:#f6ebe6;border:1px solid #e6d1c7;padding:7px 10px;font-size:12px;font-weight:800;text-decoration:none;color:#6b252c}.hmt-all-item .hmtfood__actions a.hmtfood__action--primary{background:#a71724;color:#fff;border-color:#a71724}.hmt-all-item .hmtfood__claim{color:#9d1927;font-weight:850;font-size:12px;display:inline-block;margin-top:9px}.hmt-all-item .hmtfood__upgrade-hint{font-size:12px;color:#73615e;line-height:1.45;margin:3px 0}.hmt-all-item .hmtfood__card--basic{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:13px;align-content:start;box-shadow:0 3px 10px #29141c0e}.hmt-all-item .hmtfood__card--basic .hmtfood__card-media{width:78px;height:78px;border-radius:10px;overflow:hidden}.hmt-all-item .hmtfood__card--basic .hmtfood__card-media img{width:100%;height:100%;object-fit:cover}.hmt-all-item .hmtfood__card--basic .hmtfood__card-body{padding:0;gap:5px;min-width:0}.hmt-all-item .hmtfood__card--basic h3{font-size:18px}.hmt-all-item .hmtfood__ribbon{position:absolute;top:8px;left:8px;background:#a71724;color:white;border-radius:20px;font-size:11px;padding:4px 8px}.hmt-all-empty{padding:27px 20px;background:#fffaf2;border-radius:12px;border:1px solid #dfcac1}.hmt-all-notice{font-size:.84rem;color:#6d5955;margin-top:22px;line-height:1.7}
+ @media(max-width:980px){.hmt-all-filtergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hmt-all-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.hmt-all-filtergrid,.hmt-all-grid{grid-template-columns:1fr}.hmt-all-sectiontitle{align-items:start;flex-direction:column}.hmt-all-hero{padding:27px 20px}.hmt-all-businesses{padding:11px}.hmt-all-item .hmtfood__card-media img{height:180px}}
++body.hmt-directory-page .entry-header .entry-title{display:none}body.hmt-directory-page .site-content{background:#f7f3eb}body.hmt-directory-page .site-content .ast-container{max-width:1250px}
+--- a/assets/all-businesses-zonguldak.js
++++ b/assets/all-businesses-zonguldak.js
+@@ -1 +1 @@
+-(function(){"use strict";var root=document.getElementById("hmt-zonguldak-isletmeler");if(!root)return;var search=root.querySelector("#hmt-all-search"),category=root.querySelector("#hmt-all-category"),district=root.querySelector("#hmt-all-district"),reset=root.querySelector("#hmt-all-reset"),count=root.querySelector("#hmt-all-visible"),empty=root.querySelector("#hmt-all-empty"),items=Array.prototype.slice.call(root.querySelectorAll(".hmt-all-item"));function normalize(x){return String(x||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function apply(){var q=normalize(search.value.trim()),c=category.value,d=district.value,n=0;items.forEach(function(item){var yes=(!q||normalize(item.dataset.name).includes(q))&&(!c||item.dataset.topic===c)&&(!d||item.dataset.district===d);item.hidden=!yes;if(yes)n++});count.textContent=n+" işletme";empty.hidden=n!==0}search.addEventListener("input",apply);category.addEventListener("change",apply);district.addEventListener("change",apply);reset.addEventListener("click",function(){search.value="";category.value="";district.value="";apply();search.focus()});})();
++(function(){"use strict";var root=document.getElementById("hmt-zonguldak-isletmeler");if(!root)return;var search=root.querySelector("#hmt-all-search"),category=root.querySelector("#hmt-all-category"),district=root.querySelector("#hmt-all-district"),reset=root.querySelector("#hmt-all-reset"),count=root.querySelector("#hmt-all-visible"),empty=root.querySelector("#hmt-all-empty"),items=Array.prototype.slice.call(root.querySelectorAll(".hmt-all-item"));function normalize(x){return String(x||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function apply(){var q=normalize(search.value.trim()),c=category.value,d=district.value,n=0;items.forEach(function(item){var yes=(!q||normalize(item.dataset.name).includes(q))&&(!c||item.dataset.topic===c)&&(!d||item.dataset.district===d);item.hidden=!yes;if(yes)n++});count.textContent=n+(root.getAttribute("lang")==="en"?" businesses":" işletme");empty.hidden=n!==0}search.addEventListener("input",apply);category.addEventListener("change",apply);district.addEventListener("change",apply);reset.addEventListener("click",function(){search.value="";category.value="";district.value="";apply();search.focus()});})();
