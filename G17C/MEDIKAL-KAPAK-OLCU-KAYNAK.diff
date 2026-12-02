@@ -1,0 +1,27 @@
+Zonguldak staging • 2 Aralık 2026
+
+Medikal iki dilde ortak CSS sürümünü alıyor ve fotoğraf mevcut çerçeveyi dolduruyor. Oturum açık Chrome: 390 px’de TR 609 / EN 563 px (metin yüksekliği), 1440 px’de her iki dil 669 px. Dört ölçümde fotoğraf yükleniyor ve yatay taşma yok. Anonim ilk HTML kabulü önceki Medikal ve paylaşım commitlerinde.
+Yedek: /home/hellomyt/HMT-G17C-MEDIKAL-OLCU.f2lwvf_4
+
+Kalan kabul: diğer konu kapaklarının Tasarım Merkezi bağlantısı, Snippets ve eski kayıt bağımlılıkları, kalan sayfa işlevleri ve anonim 390/1440 tarayıcı ölçüleri. G18 açılmadı.
+
+--- a/wp-content/plugins/hmt-medical-zonguldak/assets/medical.css
++++ b/wp-content/plugins/hmt-medical-zonguldak/assets/medical.css
+@@ -618,2 +618,3 @@
+     object-fit:cover!important;
++  height:100%!important;
+     filter:none!important;
+--- a/wp-content/plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php
++++ b/wp-content/plugins/hmt-medical-zonguldak/hmt-medical-zonguldak.php
+@@ -20,3 +20,3 @@
+     $base = plugin_dir_url( __FILE__ );
+-    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.7' );
++    wp_enqueue_style( 'hmt-medical-zonguldak', $base . 'assets/medical.css', array(), '1.2.7-cover' );
+     wp_enqueue_script( 'hmt-medical-zonguldak', $base . 'assets/medical.js', array(), '1.2.7', true );
+--- a/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
++++ b/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+@@ -16,3 +16,3 @@
+         'health' => array('handle' => 'hmt-health-zonguldak', 'plugin' => 'hmt-health-zonguldak', 'file' => 'health.css', 'version' => '1.1.1'),
+-        'medical' => array('handle' => 'hmt-medical-zonguldak', 'plugin' => 'hmt-medical-zonguldak', 'file' => 'medical.css', 'version' => '1.2.7'),
++        'medical' => array('handle' => 'hmt-medical-zonguldak', 'plugin' => 'hmt-medical-zonguldak', 'file' => 'medical.css', 'version' => '1.2.7-cover'),
+         'pharmacies' => array('handle' => 'hmt-pharmacies-zonguldak', 'plugin' => 'hmt-pharmacies-zonguldak', 'file' => 'pharmacies.css', 'version' => '1.0.7'),
