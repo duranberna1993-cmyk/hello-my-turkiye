@@ -1,0 +1,26 @@
+# G17 salt-okunur GET günlüğü — 2026-12-02, staging.hellomyturkiye.com
+# UA: HMT-G17-read-only-reviewer/1.0 — istekler arasi >=5 sn; hicbir form/post yok.
+
+--- İstek listesi (curl -L, son URL):
+1  GET /isletme-sahiplen-basvuru/                      -> 200 (ayni URL, lang=tr-TR)
+2  GET /en/isletme-sahiplen-basvuru/                  -> 200 (yönlendirme: /isletme-sahiplen-basvuru/)
+3  GET /en/tum-listelemeler/                          -> 200 (yönlendirme: /tum-listelemeler/, lang=tr-TR)
+4  GET /en/cities/zonguldak/?hmt_konu=beaches         -> 200 (lang=en-US, description=2)
+5  GET /sehirler/zonguldak/?hmt_konu=places           -> 200 (lang=tr-TR)
+6  GET /en/cities/zonguldak/?hmt_konu=places          -> 200 (lang=en-US)
+7  GET /sehirler/zonguldak/?hmt_konu=events           -> 200 (lang=tr-TR)
+8  GET /en/cities/zonguldak/?hmt_konu=events          -> 200 (lang=en-US)
+9  GET /isletme-sahiplen-basvuru/?lang=en             -> 200 (lang=tr-TR — dil degismedi)
+10 GET /en/cities/zonguldak/?hmt_konu=restaurants    -> 200 (lang=en-US; claim href=/en/claim-your-business/?listing_id=…)
+11 GET /en/claim-your-business/                       -> 200 (lang=en-US; v3 select; rehber href=/tum-listelemeler/ TR)
+12 GET /tum-listelemeler-2/                           -> 200 (lang=tr-TR, baslik "Tüm Listelemeler")
+13 GET /sitemap_index.xml                             -> 200
+14 GET /sitemap-pages{,-2,-3,-4,-5}.xml               -> 200
+
+--- Ana bulgu çıkarımları:
+A) claim-notr: data-hmt-claim-state=select var; CTA "İşletme Rehberine Git"; href=/tum-listelemeler/; eski tanitim /hmt-test/... yok (0).
+B) claim-en-real: lang=en-US; state=select; CTA "Go to the Business Directory"; href=https://staging.hellomyturkiye.com/tum-listelemeler/ (TR sayfa).
+C) restaurants-en-fresh kart claim hrefleri: https://staging.hellomyturkiye.com/en/claim-your-business/?listing_id=9153... (EN dogru).
+D) dir2: lang=tr-TR, <title>Tüm Listelemeler</title>; EN icerik isiareti yok (Claim this business=0).
+E) beaches-en: description meta=2; uretici: ThinkRank SEO Meta Description + Rank Math (ayni metin).
+F) places/events TR-EN style farklari: TR-only = hmt-footer-bridge-css, hmt-places-ornament-v2, hmt-places-two-notes-style; EN ciktisinda 0.

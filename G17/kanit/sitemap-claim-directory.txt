@@ -1,0 +1,4 @@
+<loc>https://staging.hellomyturkiye.com/en/claim-your-business/</loc>
+<loc>https://staging.hellomyturkiye.com/isletme-sahiplen-basvuru/</loc>
+<loc>https://staging.hellomyturkiye.com/tum-listelemeler-2/</loc>
+<loc>https://staging.hellomyturkiye.com/tum-listelemeler/</loc>
