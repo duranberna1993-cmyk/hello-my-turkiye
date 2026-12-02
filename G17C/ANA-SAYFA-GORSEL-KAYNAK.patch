@@ -1,0 +1,66 @@
+Zonguldak staging · 2 Aralık 2026
+
+Bu kaynak farkı V3 üzerine staging’de uygulandı. Özgün ana sayfa stil dosyası HTTP 403 dönüyordu. hmth-home-preview.css dosya erişimi 0600 → 0644 ve HTTP 200 olarak doğrulandı.
+Yedek: /home/hellomyt/HMT-ZONGULDAK-GORSEL.8teitzgw
+Oturum açık Chrome, TR/EN, 390/1440: beyaz başlık, yatay taşma yok, 15 konu alt bannerın hemen üstünde. Mobil profil fotoğrafı iki dilde 369 × 225. Masaüstü profil fotoğrafı 426 px genişliğinde, yükseklik TR 392 / EN 287.
+Devam: anonim görsel kabul, konu ve sağlık şablonlarının oturuma göre yönlendirilmesi, etkin snippet bağımlılıkları, ortak fotoğraflar ve SEO tekrarları. G18 başlamadı.
+
+--- a/wp-content/plugins/hmt-central-core/modules/integrated-pilot/assets/motion-city.css
++++ b/wp-content/plugins/hmt-central-core/modules/integrated-pilot/assets/motion-city.css
+@@ -49,5 +49,5 @@
+   object-fit: cover;
+ }
+-.hmtip--motion .hmtmotion__cover h2 {
++.hmtip--motion .hmtmotion__cover :is(h2,.hmth-hero-title) {
+   font: 600 clamp(2.7rem, 10vw, 8rem)/.98 Georgia, serif;
+   letter-spacing: -.06em;
+--- a/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php
++++ b/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php
+@@ -8,5 +8,5 @@
+ 
+     public static function assets() {
+-        wp_register_style('hmt-motion-city', self::url('motion-city.css'), array('hmt-integrated-pilot'), '1.3.3');
++        wp_register_style('hmt-motion-city', self::url('motion-city.css'), array('hmt-integrated-pilot'), '1.3.3-layout');
+         wp_register_script('hmt-motion-city', self::url('motion-city.js'), array(), '1.0.0', true);
+         if (!is_singular('page')) { return; }
+--- a/wp-content/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css
++++ b/wp-content/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css
+@@ -7,6 +7,6 @@
+ body.hmth-home-live .hmtip--motion .hmtmotion__cover::before,body.hmth-home-live .hmtip--motion .hmtmotion__cover::after{display:none!important;content:none!important;background:none!important}
+ body.hmth-home-live .hmtip--motion .hmtmotion__covertext{position:relative;z-index:2;max-width:750px;padding:31px 36px;background:linear-gradient(92deg,rgba(13,20,26,.55),rgba(13,20,26,.16) 87%,transparent);border-radius:18px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+-body.hmth-home-live .hmtip--motion .hmtmotion__covertext :is(h2,p,.hmtip__eyebrow){color:#fff!important;opacity:1!important}
+-body.hmth-home-live .hmtip--motion .hmtmotion__covertext h2{font-family:'Tienne',Georgia,serif!important;letter-spacing:-.03em!important}
++body.hmth-home-live .hmtip--motion .hmtmotion__covertext :is(h2,.hmth-hero-title,p,.hmtip__eyebrow){color:#fff!important;opacity:1!important}
++body.hmth-home-live .hmtip--motion .hmtmotion__covertext :is(h2,.hmth-hero-title){font-family:'Tienne',Georgia,serif!important;letter-spacing:-.03em!important}
+ /* Relocated native middle & bottom banners: framed, motif-rich and dense. Existing ad cards untouched. */
+ body.hmth-home-live .hmtip--motion :is(.hmtcb-zone--middle,.hmtcb-zone--bottom){position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;max-width:1260px!important;width:calc(100% - 28px)!important;margin:16px auto!important;padding:19px!important;border:1px solid #b56b7b!important;border-radius:20px!important;background:#a3263a!important;background-image:repeating-linear-gradient(136deg,rgba(255,255,255,.045) 0 1px,transparent 1px 19px)!important;box-shadow:var(--hmth-shadow)!important}
+@@ -68,5 +68,5 @@
+ body.hmth-home-live .hmtip--motion .hmtmotion__covertext{max-width:790px!important;background:linear-gradient(108deg,rgba(96,26,48,.78),rgba(96,26,48,.38) 79%,rgba(96,26,48,.22))!important;border:1px solid rgba(255,242,245,.35)!important;box-shadow:0 12px 36px rgba(23,8,19,.19)!important;backdrop-filter:blur(1.5px);padding:28px 34px!important}
+ body.hmth-home-live .hmtip--motion .hmtmotion__covertext .hmtip__eyebrow{display:inline-flex!important;max-width:100%;border:1px solid rgba(255,246,248,.55);background:rgba(115,20,49,.62)!important;color:#fff7f3!important;border-radius:8px;padding:8px 13px!important;letter-spacing:.13em!important;font:800 11px/1.25 'Tienne',Georgia,serif!important;box-shadow:0 5px 14px rgba(22,4,12,.16)}
+-body.hmth-home-live .hmtip--motion .hmtmotion__covertext h2{font-family:'Tienne',Georgia,serif!important;color:#fff!important;font-size:clamp(2.8rem,6vw,5rem)!important;line-height:1.11!important;letter-spacing:-.036em!important;margin:12px 0 10px!important}
++body.hmth-home-live .hmtip--motion .hmtmotion__covertext :is(h2,.hmth-hero-title){font-family:'Tienne',Georgia,serif!important;color:#fff!important;font-size:clamp(2.8rem,6vw,5rem)!important;line-height:1.11!important;letter-spacing:-.036em!important;margin:12px 0 10px!important}
+ body.hmth-home-live .hmtip--motion .hmtmotion__covertext p{font:500 clamp(14px,1.22vw,17px)/1.73 'Tienne',Georgia,serif!important;color:#fff9f6!important;margin:0 0 16px!important;max-width:720px}
+ body.hmth-home-live .hmtip--motion .hmtmotion__covertext .hmtmotion__button{background:#a3263a!important;border:1px solid #dca4b0!important;color:#fff!important;border-radius:9px!important;font-family:'Tienne',Georgia,serif!important;font-weight:800!important}
+--- a/wp-content/plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php
++++ b/wp-content/plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php
+@@ -45,5 +45,5 @@
+ }
+ add_action('wp_enqueue_scripts', function(){
+-    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5-acceptance');
++    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5-layout');
+ }, 999);
+ /** Find one complete HTML element. DOM is not rewritten, so shortcodes, custom scripts and attributes remain intact. */
+@@ -169,8 +169,12 @@
+     }
+     // Keep 15 topic cards, routes and eight native districts intact; move the existing bottom banner to last position.
++    $topic_id = 'id="hmtip-topics"';
++    $topics = hmth_find($html, 'section', $topic_id) ?: hmth_find($html, 'div', $topic_id);
++    if (!$topics) return $original;
++    $html = substr_replace($html, '', $topics['start'], $topics['end'] - $topics['start']);
+     $html=str_replace($bottom['text'],'',$html);
+     if (!preg_match('~<footer\s+class=["\'][^"\']*\bhmtmotion__footer\b[^"\']*["\']~i',$html,$footerMatch,PREG_OFFSET_CAPTURE)) return $original;
+     $at=$footerMatch[0][1];
+-    $html=substr($html,0,$at)."\n".hmth_faq($lang)."\n".$bottom['text']."\n".substr($html,$at);
++    $html=substr($html,0,$at)."\n".hmth_faq($lang)."\n".$topics["text"]."\n".$bottom['text']."\n".substr($html,$at);
+     // Correct top-nav "Yerel işletmeler" shortcut to the relocated existing banner.
+     $html=str_replace('href="#hmtip-services"','href="#hmtip-home-showcase"',$html);
