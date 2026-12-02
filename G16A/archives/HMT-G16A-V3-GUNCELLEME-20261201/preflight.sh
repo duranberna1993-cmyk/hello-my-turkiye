@@ -90,7 +90,7 @@ CACHEHIT=$(printf '%s\n' "$RESP" | grep -iE '^(etag|x-gws-cache|x-litespeed-cach
 say "OK 4/6 staging normal URL GET: HTTP 200, tam sayfa önbellek başlığı yok."
 
 [ -x "$PHP_BIN" ] || fail "PHP 8.3 CLI yok veya çalıştırılamaz: $PHP_BIN — lint zorunludur."
-PHP_VER=$("$PHP_BIN" -r 'echo PHP_MAJOR_VERSION.*100+PHP_MINOR_VERSION;' 2>/dev/null) || fail "PHP sürümü okunamadı: $PHP_BIN"
+PHP_VER=$("$PHP_BIN" -r 'echo PHP_MAJOR_VERSION*100+PHP_MINOR_VERSION;' 2>/dev/null) || fail "PHP sürümü okunamadı: $PHP_BIN"
 [ "$PHP_VER" = "803" ] || fail "PHP 8.3 bekleniyordu; $PHP_BIN sürüm kodu: $PHP_VER"
 "$PHP_BIN" -l "$PAYLOAD" >/dev/null 2>&1 || fail "Payload PHP sözdizimi hatası (php -l): $PAYLOAD"
 say "OK 5/6 payload php -l temiz ($PHP_BIN, PHP 8.3)."

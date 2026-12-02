@@ -1,6 +1,6 @@
 # G16-A implementation packet — candidate verified (v2, review corrections)
 
-**Status: CANDIDATE v2 INSTALLED ON STAGING (operator); v3 claim-selection-screen UPDATE GENERATED & VERIFIED (2026-12-01), NOT installed. No production site, `main`, or other work branch changed.**
+**Status: CANDIDATE v3 INSTALLED ON STAGING (2026-12-02, operator; SHA-256 `dc5d61ef…`, backup `hmt-g16a-preflight.20261201T205228Z`; see `KABUL-KAYDI-V3-20261202.md`). No production site, `main`, or other work branch changed.**
 
 - Original server file (operator-provided; hash verified twice — server side via cPanel and inside `HMT-G16A-ORIGINAL.zip`): SHA-256 `e700e0d9ceb574b2b998679783f8fe220afe81bce89008461181fa66d7eae0c5`. The original file itself is **not committed** to this repository by policy.
 - Builder: `G16A/build-g16a-candidate.php` (bytes `455e4e9c8372e8dd014e3ff259d60f943446dd554e8d0387de79d82f42b3033b`). The `REVIEW-FIXES.patch` content is already incorporated in this builder; that patch file is historical and `git apply` does not apply to it. v2 adds the localized 409/429/500 submit() messages (review finding 7).

@@ -102,7 +102,7 @@ else
 fi
 
 [ -x "$PHP_BIN" ] || fail "PHP 8.3 CLI yok veya çalıştırılamaz: $PHP_BIN — lint zorunludur."
-PHP_VER=$("$PHP_BIN" -r 'echo PHP_MAJOR_VERSION.*100+PHP_MINOR_VERSION;' 2>/dev/null) || fail "PHP sürümü okunamadı: $PHP_BIN"
+PHP_VER=$("$PHP_BIN" -r 'echo PHP_MAJOR_VERSION*100+PHP_MINOR_VERSION;' 2>/dev/null) || fail "PHP sürümü okunamadı: $PHP_BIN"
 [ "$PHP_VER" = "803" ] || fail "PHP 8.3 bekleniyordu; $PHP_BIN sürüm kodu: $PHP_VER"
 "$PHP_BIN" -l "$PAYLOAD" >/dev/null 2>&1 || fail "Payload PHP sözdizimi hatası."
 say "OK 4/6 payload php -l temiz ($PHP_BIN)."
