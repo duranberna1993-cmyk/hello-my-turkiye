@@ -1,0 +1,154 @@
+Zonguldak staging • 2 Aralık 2026
+
+44 anonim rota HTTP 200. Başlangıç taramasında 271 CSS/JS/OG kaynak adresi, 7 adet 403. events-hero-seo.css ve history.css için 0600 → 0644 uygulandı, ikisi de HTTP 200 doğrulandı. Etkinlikler’in eski beş DOM betiği kaldırıldı ve her iki dilin ilk HTML’sinde bu URL’lerin çıkmadığı görüldü. Özgün TR giriş metni mevcut PHP’ye taşındı. TR/EN ilk yanıtta üç özgün bölüm grubu, onaylı kapak, üst ve alt banner birer kez mevcut. Tarih TR/EN 15 özgün bölüm. Ana sayfa TR/EN, oturum açık Chrome, beş ortak görsel 390 px’de 369×225 ve 1440 px’de 426×285. Yatay taşma yok.
+
+Geri dönüş kaynakları
+/home/hellomyt/HMT-G17C-PROFIL.5t46636q
+/home/hellomyt/HMT-G17C-ETKINLIK.lb1x8md6
+/home/hellomyt/HMT-G17C-KABUL.t1MoUxeL/css-modes.tsv
+
+--- a/wp-content/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css
++++ b/wp-content/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css
+@@ -90 +90 @@
+-body.hmth-home-live .hmtip--motion .hmth-story-photo{position:relative;margin:0!important;min-width:0;overflow:hidden;background:#ece0df;min-height:285px;isolation:isolate}
++body.hmth-home-live .hmtip--motion .hmth-story-photo{position:relative;margin:0!important;min-width:0;overflow:hidden;background:#ece0df;min-height:285px;isolation:isolate;width:100%;aspect-ratio:3/2;align-self:center}
+--- a/wp-content/plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php
++++ b/wp-content/plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php
+@@ -47 +47 @@
+-    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5-layout');
++    if (hmth_target()) wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.0.5-layout-2');
+--- a/wp-content/plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
++++ b/wp-content/plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
+@@ -33,23 +33,8 @@
+     if (!hmt_events_intro_only_scope()) { return; }
+     wp_enqueue_style('hmt-events-intro-zng', plugin_dir_url(__FILE__).'assets/events-intro.css', array(), '0.6.6');
+-    wp_enqueue_script('hmt-events-intro-zng', plugin_dir_url(__FILE__).'assets/events-intro.js', array(), '0.6.6', true);
+     wp_enqueue_style('hmt-events-sections-zng', plugin_dir_url(__FILE__).'assets/events-sections.css', array('hmt-events-intro-zng'), '0.6.6');
+-    wp_enqueue_script('hmt-events-sections-zng', plugin_dir_url(__FILE__).'assets/events-sections.js', array('hmt-events-intro-zng'), '0.6.6', true);
+     wp_enqueue_style('hmt-events-next-zng', plugin_dir_url(__FILE__).'assets/events-next-five.css', array('hmt-events-sections-zng'), '0.6.6');
+-    wp_enqueue_script('hmt-events-next-zng', plugin_dir_url(__FILE__).'assets/events-next-five.js', array('hmt-events-sections-zng'), '0.6.6', true);
+     wp_enqueue_style('hmt-events-hero-zng', plugin_dir_url(__FILE__).'assets/events-hero-seo.css', array('hmt-events-intro-zng'), '0.6.6');
+-    wp_enqueue_script('hmt-events-hero-zng', plugin_dir_url(__FILE__).'assets/events-hero-seo.js', array(), '0.6.6', true);
+-    wp_add_inline_script('hmt-events-hero-zng', 'window.hmtEventsMedia=' . wp_json_encode(array(
+-        'hero'=>content_url('/uploads/2026/11/hmt-events-pixabay-festival.jpg'),
+-        'thumbnail'=>content_url('/uploads/2026/11/hmt-events-pixabay-festival-768x512.jpg'),
+-    ), JSON_UNESCAPED_SLASHES) . ';', 'before');
+     wp_enqueue_style('hmt-events-last-zng', plugin_dir_url(__FILE__).'assets/events-last-two.css', array('hmt-events-next-zng'), '0.6.6');
+-    wp_enqueue_script('hmt-events-last-zng', plugin_dir_url(__FILE__).'assets/events-last-two.js', array('hmt-events-next-zng'), '0.6.6', true);
+-    wp_add_inline_script('hmt-events-intro-zng', 'window.HMTEventsConfig=' . wp_json_encode(array(
+-        'isEventsRoute'=>hmt_events_intro_only_scope(),
+-        'lang'=>hmt_g15_lang(),
+-        'root'=>hmt_g15_root_url(),
+-        'uploads'=>trailingslashit(content_url('/uploads/2026/11/')),
+-    ), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . ';', 'before');
+ }, 100);
+ 
+@@ -218,4 +203,31 @@
+     $content = str_replace('Rehberi oku ↓', $en?'Explore Zonguldak events ↓':'Zonguldak etkinlik rehberini keşfet ↓', $content);
+     $content = str_replace('Read the guide ↓', $en?'Explore Zonguldak events ↓':'Rehberi oku ↓', $content);
++    if (!$en && strpos($content, 'id="hmt-events-editorial-intro"') === false) {
++        $cover = strpos($content, 'hmtmotion__cover');
++        $close = $cover !== false ? strpos($content, '</header>', $cover) : false;
++        if ($close !== false) {
++            $intro = <<<'HMT_EVENTS_INTRO'
++<section id="hmt-events-editorial-intro" aria-label="Zonguldak etkinlik ve deneyim rehberi" data-hmt-motif-version="0.2.0">
++  <div class="hmt-e-motif-surface">
++    <div class="hmt-e-motif-mark hmt-e-motif-mark--tl" aria-hidden="true"></div>
++    <div class="hmt-e-motif-mark hmt-e-motif-mark--br" aria-hidden="true"></div>
++    <div class="hmt-e-motif-ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
++    <div class="hmt-e-eyebrow"><span class="hmt-e-eyebrow-symbol" aria-hidden="true">✦</span> ŞEHRİN RİTMİNİ KEŞFET · ZONGULDAK</div>
++  <h2>Zonguldak'ta Etkinlikler, Festivaller ve Deneyimler</h2>
++  <p class="hmt-e-lead">Zonguldak'ta bir gününüzü konserle tamamlayabilir, bir hafta sonunu yerel festivallere ayırabilir, başka bir gün maden kültürünün izinden giderek şehri bambaşka bir açıdan tanıyabilirsiniz. Karadeniz Ereğli'nin sahil yaşamından Devrek'in baston ustalarına, Filyos'un tarihî kıyılarından Gümeli'nin ormanlarına kadar her ilçe kendi hikâyesini sunar.</p>
++  <p class="hmt-e-context">Kültür ve sanata meraklıysanız tiyatro, konser, sergi ve söyleşilere; yerel yaşamı tanımak istiyorsanız geleneksel şenliklere, yöresel lezzetlere ve el sanatlarına göz atabilirsiniz. Çocuklu aileler müze ve yaşa uygun atölyeleri, doğaseverler ise mevsime göre sahil yürüyüşlerini, mağara ve yayla keşiflerini değerlendirebilir. Zonguldak'ta yaşayanlar için de hafta sonunu farklılaştıracak pek çok seçenek vardır.</p>
++  <p class="hmt-e-context">Bu rehber, yıl boyunca tanıyabileceğiniz deneyimleri belirli tarihlerde düzenlenen etkinliklerden ayrı sunar. Böylece ziyaretiniz sırasında bir festival olmasa bile ilginize, bulunduğunuz ilçeye ve zamanınıza uygun bir keşif bulabilirsiniz.</p>
++    <div class="hmt-e-motif-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
++  </div>
++  <div class="hmt-e-grid">
++    <div class="hmt-e-panel"><span class="hmt-e-tag">KÜLTÜR · SANAT · ŞEHİR YAŞAMI</span><h3>Kültür ve Sanatla Zonguldak</h3><p>Zonguldak merkezde ve Karadeniz Ereğli'de düzenlenen konserler, tiyatro gösterileri, sergiler ve kültür buluşmaları şehir yaşamının canlı parçalarıdır. Bir akşam tiyatro izlemek, yerel sanatçıları dinlemek veya bir sergiyle Zonguldak'ın farklı yüzünü tanımak istiyorsanız kültür merkezi ve belediye programları iyi bir başlangıçtır. Etkinlik kartlarında tarih, mekân, yaş aralığı ve katılım koşulları doğrulandıkça yer alır; hangi programın size uygun olduğunu kolayca seçebilirsiniz.</p></div>
++    <div class="hmt-e-panel"><span class="hmt-e-tag">FESTİVAL · DOĞA · YEREL DENEYİM</span><h3>Şehrin Festivallerinden Doğa Deneyimlerine</h3><p>Devrek Baston ve Kültür Festivali ile Karadeniz Ereğli'nin kültür-sanat buluşmaları, Zonguldak'ın yerel kimliğini tanımanın keyifli yollarıdır. Festivallerin dışında Devrek'te geleneksel baston işçiliğini, merkezde madencilik mirasını, Filyos'ta antik dönem izlerini ve uygun hava koşullarında yayla ile kıyı rotalarını keşfedebilirsiniz. Günübirlik gelenler için kısa şehir deneyimleri, tatilciler için farklı ilçelere yayılan seçenekler ve yerel halk için yeniden keşfedilecek duraklar bir aradadır.</p></div>
++  </div>
++  <p class="hmt-e-foot">Festival ve gösteri programları yıllara göre değişebilir. Güncel tarih, bilet, yaş sınırı ve erişilebilirlik bilgileri doğrulanmış etkinlik kayıtlarında gösterilir; henüz ilan edilmemiş programlar yaklaşan etkinlik olarak sunulmaz.</p>
++</section>
++HMT_EVENTS_INTRO;
++            $content = substr_replace($content, $intro, $close + strlen('</header>'), 0);
++        }
++    }
+     return $content;
+ }, 35);
+--- a/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
++++ b/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
+@@ -283,5 +283,5 @@
+             ($topic==='home' && self::en_home_scope())
+             || ($topic==='hearing_aids' && self::en_hearing_scope())
+-            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && self::en_medical_opticians_scope($topic))
++            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && self::en_medical_opticians_scope($topic))
+         );
+         $strings=self::strings($en ? 'en' : 'tr');
+@@ -557,5 +557,5 @@
+      */
+     private static function strict_new_topic_en_route($topic) {
+-        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true)
++        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true)
+             || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
+         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || $_GET['hmt_konu']!==$topic
+@@ -578,6 +578,6 @@
+     private static function en_medical_opticians_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -599,5 +599,5 @@
+         if ($en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -612,6 +612,6 @@
+     private static function en_medical_opticians_enqueue_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -628,5 +628,5 @@
+         if ($current<=0 || $tr<=0 || $en<=0 || $current!==$en || $current===$tr || $en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -638,5 +638,5 @@
+     }
+     private static function inject_en_catalog($content,$topic) {
+-        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true)) return $content;
++        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true)) return $content;
+         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
+         $top=self::render(self::EN_HEARING_PROVINCE,$topic,'top','en');
+@@ -652,5 +652,5 @@
+         $work=self::swap_legacy_section($work,'hmtfood__featured',$top,$hasTop);
+         $work=self::swap_legacy_section($work,'hmtfood__secondary-showcase',$bottom,$hasBottom);
+-        if (!$hasTop && in_array($topic,array('education','municipality'),true)) {
++        if (!$hasTop && in_array($topic,array('education','municipality','events'),true)) {
+             // The original editorial templates inspect this banner outside the common guide.
+             $cover = strpos($work,'hmtmotion__cover');
+@@ -886,5 +886,5 @@
+             return self::inject_en_dentistry($content);
+         }
+-        foreach (array('accommodation','shopping','transport','economy','education','municipality') as $catalog_topic) {
++        foreach (array('accommodation','shopping','transport','economy','education','municipality','events') as $catalog_topic) {
+             if (self::en_medical_opticians_scope($catalog_topic)) {
+                 return self::inject_en_catalog($content,$catalog_topic);
+@@ -942,5 +942,6 @@
+             || self::en_medical_opticians_enqueue_scope('economy')
+             || self::en_medical_opticians_enqueue_scope('education')
+-            || self::en_medical_opticians_enqueue_scope('municipality')) {
++            || self::en_medical_opticians_enqueue_scope('municipality')
++            || self::en_medical_opticians_enqueue_scope('events')) {
+             wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
+             // Server-side insertion supplies exact placement; no browser moving script.
