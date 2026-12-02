@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Zonguldak",
+      "url": "https://staging.hellomyturkiye.com/en/cities/zonguldak/",
+      "datePublished": "2026-11-14T17:22:51+03:00",
+      "dateModified": "2026-11-18T19:04:11+03:00",
+      "description": "Türkiye'nin en popüler gezilecek yerleri, konaklama tesisleri, otelleri ve şehir rehberleri hakkında aradığınız tüm güncel detaylar burada.",
+      "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/#thinkrank-webpage",
+      "breadcrumb": {
+        "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/#thinkrank-breadcrumb"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Hello My Türkiye",
+      "url": "https://hellomyturkiye.com/hmt-test",
+      "description": "Türkiye’nin 81 ilini keşfedin! Gezilecek yerler, en iyi oteller, restoranlar, etkinlikler ve seyahat rotaları ile tatilinizi kolayca planlayın.",
+      "logo": "https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg",
+      "@id": "https://staging.hellomyturkiye.com/#thinkrank-organization"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://staging.hellomyturkiye.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cities",
+          "item": "https://staging.hellomyturkiye.com/en/cities/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Zonguldak",
+          "item": "https://staging.hellomyturkiye.com/en/cities/zonguldak/"
+        }
+      ],
+      "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/#thinkrank-breadcrumb"
+    }
+  ]
+}

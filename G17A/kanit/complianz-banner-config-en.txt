@@ -1,0 +1,9 @@
+# Complianz konfigurasyonu — beaches EN (kanit/body-beaches-en.html satir 4554)
+
+var complianz = {"prefix":"cmplz_","debug":"","user_banner_id":"1","set_cookies":[],"block_ajax_content":"","banner_version":"19506","version":"7.5.7","store_consent":"","do_not_track_enabled":"1","consenttype":"optin","region":"eu","geoip":"","dismiss_timeout":"","disable_cookiebanner":"","soft_cookiewall":"","dismiss_on_scroll":"","cookie_expiry":"365","url":"https://staging.hellomyturkiye.com/wp-json/complianz/v1/","locale":"lang=en&locale=en_US","set_cookies_on_root":"","cookie_domain":"","current_policy_id":"24","cookie_path":"/","categories":{"statistics":"statistics","marketing":"marketing"},"tcf_active":"","placeholdertext":"Click to accept {category} cookies and enable this content","css_file":"https://staging.hellomyturkiye.com/wp-content/uploads/complianz/css/banner-1-optin.css?v=19506","page_links":{"eu":{"cookie-statement":{"title":"","url":"https://staging.hellomyturkiye.com/en/cities/zonguldak/"},"privacy-statement":{"title":"Privacy Statement","url":"https://hellomyturkiye.com/hmt-test/privacy-policy/"}}},"tm_categories":"","forceEnableStats":"","preview":"","clean_cookies":"","aria_label":"Click to accept {category} cookies and enable this content","iapi_nav":"fallback","is_cookiepolicy_page":""};
+//# sourceURL=cmplz-cookiebanner-js-extra
+
+
+# EN sayfalarda basilan bant etiketleri (TR metin): Kabul et, Reddet, Tercihleri goruntule, Tercihleri kaydet, Izinleri yonet
+# TR sayfadaki ayni etiketler (dir-tr 1918): Kabul et, Reddet, Tercihleri goruntule x2, Izinleri yonet
+# css: uploads/complianz/css/banner-1-optin.css?v=19506 ; eklenti surumu 7.5.7 ; banner_version 19506 ; banner_id 1 (optin, region eu)

@@ -1,0 +1,58 @@
+{
+  "sorgular": {
+    "slug=tum-listelemeler": [
+      {
+        "id": 1918,
+        "slug": "tum-listelemeler",
+        "status": "publish",
+        "link": "https://staging.hellomyturkiye.com/tum-listelemeler/",
+        "title": {
+          "rendered": "İşletme Rehberi"
+        }
+      }
+    ],
+    "slug=tum-listelemeler-2": [
+      {
+        "id": 1924,
+        "slug": "tum-listelemeler-2",
+        "status": "publish",
+        "link": "https://staging.hellomyturkiye.com/tum-listelemeler-2/",
+        "title": {
+          "rendered": "Tüm Listelemeler"
+        }
+      }
+    ],
+    "slug=claim-your-business": [
+      {
+        "id": 9904,
+        "slug": "claim-your-business",
+        "status": "publish",
+        "link": "https://staging.hellomyturkiye.com/en/claim-your-business/",
+        "title": {
+          "rendered": "Claim Your Business"
+        }
+      }
+    ],
+    "search=listelemeler": [
+      {
+        "id": 1924,
+        "slug": "tum-listelemeler-2",
+        "status": "publish",
+        "link": "https://staging.hellomyturkiye.com/tum-listelemeler-2/",
+        "title": {
+          "rendered": "Tüm Listelemeler"
+        }
+      },
+      {
+        "id": 1200,
+        "slug": "hakkimizda",
+        "status": "publish",
+        "link": "https://staging.hellomyturkiye.com/hakkimizda/",
+        "title": {
+          "rendered": "Hakkımızda"
+        }
+      }
+    ]
+  },
+  "not": "2026-12-02 salt-okuma GET; Polylang lang/translations alanlari REST ciktisinda yayinlanmiyor (bos); eslesme kaniti hreflang ile."
+}

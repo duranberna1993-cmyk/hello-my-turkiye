@@ -1,0 +1,13 @@
+# G17-A salt-okuma GET günlüğü — 2026-12-02, staging.hellomyturkiye.com
+# UA: HMT-G17A-read-only-reviewer/1.0 — istekler arası >=6 sn; hiçbir form/post yok; sunucu/DB değişikliği yok.
+# Amaç: G17 raporundaki S6/S7/S9/S10 için ayar-hazırlık kanıtı. Başarılı kabul testleri tekrar edilmedi.
+
+ 1 GET /wp-json/                                                     -> 200  (REST açık; ad alanları: pll/v1, angie/v1, thinkrank/v1, complianz/v1, rankmath/v1, directorist/v2 ...)
+ 2 GET /wp-json/wp/v2/pages?slug=tum-listelemeler                    -> 200  (id=1918, başlık "İşletme Rehberi", publish)
+ 3 GET /wp-json/wp/v2/pages?slug=tum-listelemeler-2                  -> 200  (id=1924, başlık "Tüm Listelemeler", publish)
+ 4 GET /wp-json/wp/v2/pages?slug=claim-your-business                 -> 200  (id=9904, "Claim Your Business", publish)
+ 5 GET /wp-json/wp/v2/pages?search=listelemeler                      -> 200  (yalnız 1924 + hakkimizda-1200; EN rehber yok)
+ 6 GET /tum-listelemeler/                                            -> 200  (page-id-1918; hreflang YOK; ThinkRank tek description; Directorist aktif; Complianz TR etiketler)
+ 7 GET /sehirler/zonguldak/?hmt_konu=dentistry                       -> 200  (page-id-6984; 11 tıklanabilir /hmt-test izi)
+ 8 GET /en/cities/zonguldak/?hmt_konu=dentistry                      -> 200  (page-id-6985; 0 tıklanabilir /hmt-test izi)
+ 9 GET /en/business-directory/                                       -> 404  (slug boş — önerilen EN rehber slug'ı kullanılabilir)

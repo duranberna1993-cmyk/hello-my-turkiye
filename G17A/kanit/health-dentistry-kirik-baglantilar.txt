@@ -1,0 +1,16 @@
+# S10 gercek kirik izler — hmt_konu=dentistry (2026-12-02 GET)
+# TR /sehirler/zonguldak/?hmt_konu=dentistry (page-id-6984): 11 tiklanabilir iz
+  https://hellomyturkiye.com/hmt-test/iletisim/
+  https://hellomyturkiye.com/hmt-test/listeleme-ekle/
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=health
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=hearing_aids
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=medical
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=opticians
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=pharmacies
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=private_clinics
+  https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=psychology
+  https://hellomyturkiye.com/hmt-test/sign-in-2/
+  https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/hmt-zonguldak-dis-sagligi-hero-pexels-karola-g-6627716.jpg
+# EN /en/cities/zonguldak/?hmt_konu=dentistry (page-id-6985): 0 tiklanabilir iz
+# uretici isaretleri: class="hmt-dental-related-card", hmt-dental-art--shield|heart|pill|file|family|monitor|hearing
+# JSON-LD/JS config metinsel izleri (tiklanabilir degil) ayrica her iki sayfada: rank-math-schema (4 logo + 1 sameAs), thinkrank-schema (2), cmplz-js (1)

@@ -1,0 +1,45 @@
+=== body-beaches-en.html
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg
+  [complianz-js] key=? url=https://hellomyturkiye.com/hmt-test/privacy-policy/
+=== body-claim-en-real.html
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg
+  [complianz-js] key=? url=https://hellomyturkiye.com/hmt-test/privacy-policy/
+=== body-claim-notr.html
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg
+  [complianz-js] key=? url=https://hellomyturkiye.com/hmt-test/privacy-policy/
+=== body-dir2.html
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg
+  [complianz-js] key=? url=https://hellomyturkiye.com/hmt-test/privacy-policy/
+=== body-restaurants-en-fresh.html
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg
+  [rank-math-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test
+  [thinkrank-schema] key=? url=https://hellomyturkiye.com/hmt-test/wp-content/plugins/thinkrank/assets/images/default-logo.jpg
+  [complianz-js] key=? url=https://hellomyturkiye.com/hmt-test/privacy-policy/

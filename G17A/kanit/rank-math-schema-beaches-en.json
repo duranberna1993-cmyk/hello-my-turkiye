@@ -1,0 +1,143 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Person",
+        "Organization"
+      ],
+      "@id": "https://staging.hellomyturkiye.com/#person",
+      "name": "Hello My Türkiye",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://staging.hellomyturkiye.com/#logo",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg",
+        "contentUrl": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg",
+        "caption": "Hello My Türkiye",
+        "inLanguage": "en-US",
+        "width": "1408",
+        "height": "768"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://staging.hellomyturkiye.com/#logo",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg",
+        "contentUrl": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Unknown-1.jpeg",
+        "caption": "Hello My Türkiye",
+        "inLanguage": "en-US",
+        "width": "1408",
+        "height": "768"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://staging.hellomyturkiye.com/#website",
+      "url": "https://staging.hellomyturkiye.com/en",
+      "name": "Hello My Türkiye",
+      "alternateName": "Hello My Turkiye",
+      "publisher": {
+        "@id": "https://staging.hellomyturkiye.com/#person"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/Unknown-1.jpeg",
+      "url": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/Unknown-1.jpeg",
+      "width": "1408",
+      "height": "768",
+      "caption": "Unknown 1",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": "1",
+          "item": {
+            "@id": "https://staging.hellomyturkiye.com/en",
+            "name": "Ana Sayfa"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": "2",
+          "item": {
+            "@id": "https://staging.hellomyturkiye.com/en/cities/",
+            "name": "Cities"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": "3",
+          "item": {
+            "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/",
+            "name": "Zonguldak"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#webpage",
+      "url": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches",
+      "name": "Zonguldak Beaches and Coast Guide | 12 Shores, Transport and Tips",
+      "datePublished": "2026-11-14T17:22:51+03:00",
+      "dateModified": "2026-11-18T19:04:11+03:00",
+      "isPartOf": {
+        "@id": "https://staging.hellomyturkiye.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/Unknown-1.jpeg"
+      },
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://staging.hellomyturkiye.com/en/author/birolduran/",
+      "name": "Birol Duran",
+      "url": "https://staging.hellomyturkiye.com/en/author/birolduran/",
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://secure.gravatar.com/avatar/e5dcd5bdadf018f8e3b291db9dec7c9ecf0958981df18592011fc5ee87008c39?s=96&amp;d=mm&amp;r=g",
+        "url": "https://secure.gravatar.com/avatar/e5dcd5bdadf018f8e3b291db9dec7c9ecf0958981df18592011fc5ee87008c39?s=96&amp;d=mm&amp;r=g",
+        "caption": "Birol Duran",
+        "inLanguage": "en-US"
+      },
+      "sameAs": [
+        "https://hellomyturkiye.com/hmt-test"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Zonguldak Beaches and Coast Guide | 12 Shores, Transport and Tips",
+      "datePublished": "2026-11-14T17:22:51+03:00",
+      "dateModified": "2026-11-18T19:04:11+03:00",
+      "author": {
+        "@id": "https://staging.hellomyturkiye.com/en/author/birolduran/",
+        "name": "Birol Duran"
+      },
+      "publisher": {
+        "@id": "https://staging.hellomyturkiye.com/#person"
+      },
+      "description": "A guide to Zonguldak beaches and shores, including Kapuz, Filyos, Türkali, Ilıksu, Değirmenağzı, Barış, Erdemir and Köseağzı. Photos, beach facilities, transport and parking.",
+      "name": "Zonguldak Beaches and Coast Guide | 12 Shores, Transport and Tips",
+      "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#richSnippet",
+      "isPartOf": {
+        "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#webpage"
+      },
+      "image": {
+        "@id": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/Unknown-1.jpeg"
+      },
+      "inLanguage": "en-US",
+      "mainEntityOfPage": {
+        "@id": "https://staging.hellomyturkiye.com/en/cities/zonguldak/?hmt_konu=beaches#webpage"
+      }
+    }
+  ]
+}

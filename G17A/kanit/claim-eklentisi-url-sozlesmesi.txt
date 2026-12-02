@@ -1,0 +1,37 @@
+# Kurulu G16-A v3 (SHA-256 dc5d61ef7c967ccf1bc5ae6d9a549c92ee4e6a28daa83df4355e219046d924a6) satir 65-94 — URL cozum sozlesmesi
+        add_action('admin_post_hmt_claim_revoke', array(__CLASS__, 'revoke'));
+        add_action('admin_menu', array(__CLASS__, 'register_admin'));
+        add_filter('the_content', array(__CLASS__, 'add_claim_links'), 10001);
+        add_action('wp_head', array(__CLASS__, 'styles'));
+    }
+    private static function current_language() {
+        return function_exists('pll_current_language') && pll_current_language('slug') === 'en' ? 'en' : 'tr';
+    }
+    private static function text($lang, $tr, $en) { return $lang === 'en' ? $en : $tr; }
+    private static function translated_page_id($source_id, $lang) {
+        $source_id = (int)$source_id;
+        if (!$source_id || get_post_type($source_id) !== 'page' || get_post_status($source_id) !== 'publish') { return 0; }
+        if ($lang === 'en' && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
+            $en = (int)pll_get_post($source_id, 'en');
+            if ($en && get_post_type($en) === 'page' && get_post_status($en) === 'publish'
+                && pll_get_post_language($source_id, 'slug') === 'tr'
+                && pll_get_post_language($en, 'slug') === 'en'
+                && (int)pll_get_post($en, 'tr') === $source_id) { return $en; }
+        }
+        return $source_id;
+    }
+    public static function page_url($listing_id = 0, $lang = 'tr') {
+        $lang = $lang === 'en' ? 'en' : 'tr';
+        $id = self::translated_page_id((int)get_option('hmt_claim_page_id'), $lang);
+        $url = $id ? get_permalink($id) : home_url('/'.self::PAGE_SLUG.'/');
+        return $listing_id ? add_query_arg('listing_id', (int)$listing_id, $url) : $url;
+    }
+    private static function site_page_url($slug, $lang, $fallback) {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if ($page && $page->post_type === 'page') {
+            $id = self::translated_page_id((int)$page->ID, $lang);
+            if ($id) { return get_permalink($id); }
+        }
+        return home_url($fallback);
+    }
+    private static function is_eligible($listing_id) {
