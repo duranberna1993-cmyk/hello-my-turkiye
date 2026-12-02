@@ -6,8 +6,8 @@ $root = '/home/hellomyt/public_html/hmt-test';
 $backupParent = '/home/hellomyt/hmt-g15-backups';
 $backup = $argv[1] ?? '';
 $editMode = $argv[2] ?? 'styles';
-if (!in_array($editMode, ['styles', 'health', 'images'], true)) {
-    throw new RuntimeException('Use styles, health or images mode.');
+if (!in_array($editMode, ['styles', 'health', 'images', 'topic-cards'], true)) {
+    throw new RuntimeException('Use styles, health, images or topic-cards mode.');
 }
 if (realpath(getcwd()) !== $root || !str_starts_with($backup, $backupParent . '/g17b-')
     || realpath($backupParent) !== $backupParent || realpath($backup) !== $backup
@@ -75,6 +75,22 @@ if ($editMode === 'images') {
     ];
 }
 
+if ($editMode === 'topic-cards') {
+    $files = [
+        'plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php' => [
+            '61c856f1b28126fde68ab972431473670c397a7e3e2af988b062c175e86e71e2',
+            <<<'OLD'
+$cover = HMT_IP_Motion_City::approved_cover($city, $key, $lang);
+                            if ($cover === '') { $cover = HMT_IP_Motion_City::topic_hero_url($city, $key, $lang); }
+OLD,
+            <<<'NEW'
+$cover = HMT_IP_Motion_City::topic_hero_url($city, $key, $lang);
+                            if ($cover === '') { $cover = HMT_IP_Motion_City::approved_cover($city, $key, $lang); }
+NEW,
+        ],
+    ];
+}
+
 $candidates = [];
 $installed = [];
 try {
@@ -87,7 +103,7 @@ try {
         }
         $source = file_get_contents($file);
         // Existing source indentation can be spaces or tabs. Keep its first line and match exactly one gate.
-        $lines = explode("\n    ", $before, 2);
+        $lines = preg_split('/\n[\t ]+/', $before, 2);
         if (count($lines) === 2 && !str_contains($source, $before)) {
             $pattern = '~' . preg_quote($lines[0], '~') . '\n[\t ]+' . preg_quote($lines[1], '~') . '~';
             $candidate = preg_replace_callback($pattern, static fn () => $after, $source, -1, $count);
