@@ -7,7 +7,7 @@ final class HMT_Registry_Zonguldak_En_Images {
 
     public static function register(): void {
         add_action('template_redirect', static function () {
-            if (self::in_verified_topic_scope(array('places', 'restaurants', 'accommodation', 'transport', 'shopping', 'education'))) {
+            if (self::in_verified_topic_scope(array('places', 'restaurants', 'accommodation', 'beaches', 'transport', 'shopping', 'education'))) {
                 self::retain_rank_math_open_graph();
             }
         }, 50);
@@ -66,6 +66,11 @@ final class HMT_Registry_Zonguldak_En_Images {
         $expected = $lang === 'en' ? self::PAGE : self::SITE . '/sehirler/zonguldak/';
         return $id > 0 && $id === HMT_Registry::verified_page_id('zonguldak', $lang)
             && get_permalink($id) === $expected;
+    }
+
+    public static function rank_math_publishes_social(string $network): bool {
+        $class = 'RankMath\\OpenGraph\\' . ucfirst($network);
+        return self::registered_action('rank_math/head', $class, 'output_tags') !== null;
     }
 
     public static function retain_rank_math_open_graph(): bool {
