@@ -1,0 +1,55 @@
+Zonguldak staging • 2 Aralık 2026
+
+Restoranlar, Ulaşım ve Medikal TR artık mevcut Merkezî Kayıt manifestindeki EN ile ortak paylaşım görselini kullanıyor. Anonim ilk HTML 6/6: OG ve Twitter görseli birer tane, aynı konu için iki dilde aynı URL; görünür hero ve canonical önceki doğrulanmış değerlerinde. PHP 8.3 lint ve JSON doğrulaması geçti.
+Yedek: /home/hellomyt/HMT-G17C-SOSYAL-KAPAK.32u3gpyi
+
+--- a/wp-content/plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php
++++ b/wp-content/plugins/hmt-central-registry/includes/class-hmt-zonguldak-en-images.php
+@@ -10,5 +10,3 @@
+             if (untrailingslashit(home_url()) !== self::SITE || !is_page()
+-                || is_preview() || is_feed() || is_embed()
+-                || get_queried_object_id() !== HMT_Registry::verified_page_id('zonguldak', 'en')
+-                || get_permalink(get_queried_object_id()) !== self::PAGE) {
++                || is_preview() || is_feed() || is_embed()) {
+                 return;
+@@ -22,3 +20,11 @@
+ 
+-            ob_start(static function ($html, $phase) use ($pages, $topic) {
++            $page = $pages[$topic];
++            $share_overrides = $page['share']['tr'] ?? null;
++            $is_tr_share = is_array($share_overrides) && function_exists('hmt_g15_is_target')
++                && hmt_g15_is_target($topic, 'tr');
++            if (!$is_tr_share && (get_queried_object_id() !== HMT_Registry::verified_page_id('zonguldak', 'en')
++                || get_permalink(get_queried_object_id()) !== self::PAGE)) {
++                return;
++            }
++            ob_start(static function ($html, $phase) use ($page, $is_tr_share, $share_overrides) {
+                 if (!($phase & PHP_OUTPUT_HANDLER_FINAL) || http_response_code() >= 300) {
+@@ -26,3 +32,6 @@
+                 }
+-                return self::apply($html, $pages[$topic]);
++                if ($is_tr_share) {
++                    return self::replace_social_image($html, array_replace($page['share'], $share_overrides));
++                }
++                return self::apply($html, $page);
+             });
+--- a/wp-content/plugins/hmt-central-registry/data/zonguldak-en-images.json
++++ b/wp-content/plugins/hmt-central-registry/data/zonguldak-en-images.json
+@@ -168,3 +168,4 @@
+       "width": 2560,
+-      "height": 1707
++      "height": 1707,
++      "tr": {"alt": "Zonguldak restoran rehberi için temsili karışık ızgara fotoğrafı"}
+     }
+@@ -290,3 +291,4 @@
+       "width": 1800,
+-      "height": 1200
++      "height": 1200,
++      "tr": {"alt": "Zonguldak kent merkezi ve Karadeniz kıyısı"}
+     }
+@@ -434,3 +436,4 @@
+       "width": 1000,
+-      "height": 625
++      "height": 625,
++      "tr": {"from": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp", "alt": "Zonguldak medikal rehberi kapak görseli"}
+     }
