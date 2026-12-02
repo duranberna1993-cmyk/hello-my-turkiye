@@ -312,8 +312,15 @@ add_action('wp_head',function(){
     if(!hmt_dc_beaches_target())return;
     $d=hmt_dc_beaches_data();$url=hmt_dc_beaches_social_cover_url($d);
     if(!$url)return;
-    echo '<meta property="og:image" content="'.esc_url($url).'">' . "\n";
-    echo '<meta name="twitter:image" content="'.esc_url($url).'">' . "\n";
+    if (!class_exists('HMT_Registry_Zonguldak_En_Images')
+        || !HMT_Registry_Zonguldak_En_Images::rank_math_publishes_social('facebook')) {
+        echo '<meta property="og:image" content="'.esc_url($url).'">' . "\n";
+        echo '<meta property="og:image:secure_url" content="'.esc_url($url).'">' . "\n";
+    }
+    if (!class_exists('HMT_Registry_Zonguldak_En_Images')
+        || !HMT_Registry_Zonguldak_En_Images::rank_math_publishes_social('twitter')) {
+        echo '<meta name="twitter:image" content="'.esc_url($url).'">' . "\n";
+    }
     $items=[];
     foreach(array_merge($d['featured'],$d['more'],$d['additional']['cards']??array()) as $i=>$card) $items[]=array('@type'=>'ListItem','position'=>$i+1,'name'=>$card['title']);
     $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','name'=>$d['seo']['title'],'description'=>$d['seo']['description'],'url'=>hmt_g15_canonical('beaches'),'image'=>$url,'inLanguage'=>hmt_g15_lang()==='en'?'en':'tr-TR','about'=>array('@type'=>'Place','name'=>'Zonguldak, Türkiye'),'mainEntity'=>array('@type'=>'ItemList','itemListElement'=>$items));
