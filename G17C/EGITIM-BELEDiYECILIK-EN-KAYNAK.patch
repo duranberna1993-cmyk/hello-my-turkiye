@@ -1,0 +1,91 @@
+Zonguldak staging · 2 Aralık 2026
+
+Eğitim ve Belediyecilik EN için doğrulanmış mevcut banner kapsamı genişletildi. Üst banner özgün şablonların beklediği yerde, ortak rehber dışında üretiliyor.
+Yedek: /home/hellomyt/HMT-ZONGULDAK-EN-BANNER.8xbh8ec5
+Uygulanan SHA-256: fce19a0268a3f6075f6cbfe6323a3cea3a0707d6d3ef2006e171a038d71ae370
+Anonim ilk HTML, TR/EN: özgün kapak mevcut, üst/alt banner mevcut, canonical/açıklama/OG görsel etiketi birer adet. PHP 8.3 lint geçti.
+
+--- a/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
++++ b/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
+@@ -283,5 +283,5 @@
+             ($topic==='home' && self::en_home_scope())
+             || ($topic==='hearing_aids' && self::en_hearing_scope())
+-            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy'),true) && self::en_medical_opticians_scope($topic))
++            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && self::en_medical_opticians_scope($topic))
+         );
+         $strings=self::strings($en ? 'en' : 'tr');
+@@ -557,5 +557,5 @@
+      */
+     private static function strict_new_topic_en_route($topic) {
+-        if (!in_array($topic,array('accommodation','shopping','transport','economy'),true)
++        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true)
+             || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
+         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || $_GET['hmt_konu']!==$topic
+@@ -578,6 +578,6 @@
+     private static function en_medical_opticians_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -599,5 +599,5 @@
+         if ($en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -612,6 +612,6 @@
+     private static function en_medical_opticians_enqueue_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -628,5 +628,5 @@
+         if ($current<=0 || $tr<=0 || $en<=0 || $current!==$en || $current===$tr || $en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -638,5 +638,5 @@
+     }
+     private static function inject_en_catalog($content,$topic) {
+-        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy'),true)) return $content;
++        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality'),true)) return $content;
+         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
+         $top=self::render(self::EN_HEARING_PROVINCE,$topic,'top','en');
+@@ -652,4 +652,12 @@
+         $work=self::swap_legacy_section($work,'hmtfood__featured',$top,$hasTop);
+         $work=self::swap_legacy_section($work,'hmtfood__secondary-showcase',$bottom,$hasBottom);
++        if (!$hasTop && in_array($topic,array('education','municipality'),true)) {
++            // The original editorial templates inspect this banner outside the common guide.
++            $cover = strpos($work,'hmtmotion__cover');
++            $close = $cover !== false ? strpos($work,'</header>',$cover) : false;
++            if ($close === false) return $content;
++            $work = substr_replace($work,$top,$close + strlen('</header>'),0);
++            $hasTop = true;
++        }
+         if (!$hasTop) {
+             if (preg_match('~<section\b[^>]*\bid=["\']hmtip-topic-guide["\'][^>]*>~i',$work,$m,PREG_OFFSET_CAPTURE)) {
+@@ -878,5 +886,5 @@
+             return self::inject_en_dentistry($content);
+         }
+-        foreach (array('accommodation','shopping','transport','economy') as $catalog_topic) {
++        foreach (array('accommodation','shopping','transport','economy','education','municipality') as $catalog_topic) {
+             if (self::en_medical_opticians_scope($catalog_topic)) {
+                 return self::inject_en_catalog($content,$catalog_topic);
+@@ -932,5 +940,7 @@
+             || self::en_medical_opticians_enqueue_scope('shopping')
+             || self::en_medical_opticians_enqueue_scope('transport')
+-            || self::en_medical_opticians_enqueue_scope('economy')) {
++            || self::en_medical_opticians_enqueue_scope('economy')
++            || self::en_medical_opticians_enqueue_scope('education')
++            || self::en_medical_opticians_enqueue_scope('municipality')) {
+             wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
+             // Server-side insertion supplies exact placement; no browser moving script.
