@@ -1,0 +1,77 @@
+Zonguldak staging • 2 Aralık 2026
+
+Tarih TR/EN, oturum açık Chrome 390/1440: 15 özgün bölüm, iki banner, yatay taşma yok. Her iki dilde kapak 293/620 px. Yedek /home/hellomyt/HMT-G17C-TARIH.yyrmqbpl.
+
+İlk HTML taramasında kapsam içi 44 rota 200. 270 yerel görsel adresi HTTP 200. Kalan kabul: anonim Chrome’da tam ölçü matrisi, diğer alt sayfaların karşılaştırmalı tasarım ve işlev testi, Tasarım Merkezi’nde konu fotoğraflarının birleştirilmesi ve eski kayıtların bağımlılıklarının doğrulanması. Restoranlar, Ulaşım ve Medikal’de TR/EN OG görsel URL farkı araştırılacak. Tam kabul verilmedi.
+
+--- a/wp-content/plugins/hmt-zonguldak-tarih-veri/assets/history.css
++++ b/wp-content/plugins/hmt-zonguldak-tarih-veri/assets/history.css
+@@ -6,3 +6,3 @@
+ .hmt-zk-history .hmtmotion__cover::after { content:""; z-index:1; position:absolute; top:22px; right:24px; width:94px; height:94px; opacity:.55; pointer-events:none; background: url('../../hmt-design-center/assets/topic-motifs/hourglass.svg') center/contain no-repeat; filter:grayscale(1) brightness(2); }
+-.hmt-zk-history .hmtmotion__cover > img { width:100%; height:100%; object-fit:cover; object-position:center 45%; filter:brightness(.76) contrast(1.06); }
++.hmt-zk-history .hmtmotion__cover > img { position:absolute; inset:0; width:100%; height:100%!important; object-fit:cover; object-position:center 45%; filter:brightness(.76) contrast(1.06); }
+ .hmt-zk-history .hmtmotion__covertext { position:relative; z-index:2; }
+--- a/wp-content/plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php
++++ b/wp-content/plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php
+@@ -105,3 +105,3 @@
+             plugins_url('assets/history.css', __FILE__),
+-            [], '1.1.1'
++            [], '1.1.1-size-2'
+         );
+--- a/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
++++ b/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
+@@ -284,3 +284,3 @@
+             || ($topic==='hearing_aids' && self::en_hearing_scope())
+-            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && self::en_medical_opticians_scope($topic))
++            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && self::en_medical_opticians_scope($topic))
+         );
+@@ -558,3 +558,3 @@
+     private static function strict_new_topic_en_route($topic) {
+-        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true)
++        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true)
+             || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
+@@ -579,4 +579,4 @@
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+@@ -600,3 +600,3 @@
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+@@ -613,4 +613,4 @@
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+@@ -629,3 +629,3 @@
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+@@ -639,3 +639,3 @@
+     private static function inject_en_catalog($content,$topic) {
+-        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events'),true)) return $content;
++        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return $content;
+         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
+@@ -653,3 +653,3 @@
+         $work=self::swap_legacy_section($work,'hmtfood__secondary-showcase',$bottom,$hasBottom);
+-        if (!$hasTop && in_array($topic,array('education','municipality','events'),true)) {
++        if (!$hasTop && in_array($topic,array('education','municipality','events','history'),true)) {
+             // The original editorial templates inspect this banner outside the common guide.
+@@ -887,3 +887,3 @@
+         }
+-        foreach (array('accommodation','shopping','transport','economy','education','municipality','events') as $catalog_topic) {
++        foreach (array('accommodation','shopping','transport','economy','education','municipality','events','history') as $catalog_topic) {
+             if (self::en_medical_opticians_scope($catalog_topic)) {
+@@ -944,3 +944,4 @@
+             || self::en_medical_opticians_enqueue_scope('municipality')
+-            || self::en_medical_opticians_enqueue_scope('events')) {
++            || self::en_medical_opticians_enqueue_scope('events')
++            || self::en_medical_opticians_enqueue_scope('history')) {
+             wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
