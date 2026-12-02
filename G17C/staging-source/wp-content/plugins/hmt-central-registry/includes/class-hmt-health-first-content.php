@@ -24,10 +24,22 @@ final class HMT_Registry_Health_First_Content {
     );
 
     public static function register(string $topic, callable $matches, string $source, string $script): void {
-        // Both SEO providers publish og:locale on these verified guide routes.
-        // Keep ThinkRank's Polylang-aware locale through Rank Math's per-tag hook.
-        add_filter('rank_math/opengraph/facebook/og_locale', static function ($locale) use ($topic, $matches) {
-            if (!self::guard(false, false) || (!$matches() && !self::en_scope($topic, false))
+        $rank_math_owns_graph = false;
+        add_action('template_redirect', static function () use ($topic, &$rank_math_owns_graph) {
+            if (!self::en_scope($topic, false) || !defined('RANK_MATH_VERSION')) {
+                return;
+            }
+            $rank_math = self::registered_action('rank_math/head', 'RankMath\\OpenGraph\\Facebook', 'output_tags');
+            $thinkrank = self::registered_action('wp_head', 'ThinkRank\\Frontend\\SEO_Manager', 'output_open_graph_tags');
+            if ($rank_math && $thinkrank) {
+                // Rank Math already publishes the verified EN topic metadata.
+                // Keep ThinkRank's other head callbacks, including Schema and Twitter.
+                $rank_math_owns_graph = remove_action('wp_head', $thinkrank[1], $thinkrank[0]);
+            }
+        }, 50);
+
+        add_filter('rank_math/opengraph/facebook/og_locale', static function ($locale) use ($topic, $matches, &$rank_math_owns_graph) {
+            if ($rank_math_owns_graph || !self::guard(false, false) || (!$matches() && !self::en_scope($topic, false))
                 || !class_exists('ThinkRank\\SEO\\Content_Type_Settings')
                 || !\ThinkRank\SEO\Content_Type_Settings::is_enabled_for_current(
                     \ThinkRank\SEO\Content_Type_Settings::FEATURE_OPEN_GRAPH, true
@@ -104,6 +116,23 @@ final class HMT_Registry_Health_First_Content {
             }
             return $updated;
         }, PHP_INT_MAX);
+    }
+
+    private static function registered_action(string $hook, string $class, string $method): ?array {
+        global $wp_filter;
+        if (!isset($wp_filter[$hook]) || !($wp_filter[$hook] instanceof WP_Hook)) {
+            return null;
+        }
+        foreach ($wp_filter[$hook]->callbacks as $priority => $callbacks) {
+            foreach ($callbacks as $entry) {
+                $callback = $entry['function'];
+                if (is_array($callback) && is_object($callback[0])
+                    && is_a($callback[0], $class) && $callback[1] === $method) {
+                    return array($priority, $callback);
+                }
+            }
+        }
+        return null;
     }
 
     /** Shared guard for both paths; the TR path still calls the plugin target as before. */
