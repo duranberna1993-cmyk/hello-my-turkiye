@@ -55,13 +55,8 @@ final class HMT_Registry_Health_First_Content {
             if ($social_cover !== null) {
                 return $social_cover;
             }
-            $social_cover = '';
-            $path = self::source_path($source, $topic, 'en');
-            $layout = $path === null ? null : self::load_layout($path, $topic, 'en');
-            if ($layout !== null) {
-                $photo = self::cover($topic, 'en') ?: ($layout[$topic === 'health' ? 'photo' : 'hero'] ?? array());
-                $social_cover = esc_url_raw((string) ($photo['src'] ?? ''), array('https'));
-            }
+            $photo = self::cover_or_layout($topic, 'en', $source);
+            $social_cover = esc_url_raw((string) ($photo['src'] ?? ''), array('https'));
             return $social_cover;
         };
         foreach (array('facebook', 'twitter') as $network) {
@@ -146,6 +141,18 @@ final class HMT_Registry_Health_First_Content {
             }
             return $updated;
         }, PHP_INT_MAX);
+    }
+
+    public static function cover_or_layout(string $topic, string $lang, string $source): array {
+        if (!self::guard(false, false)) {
+            return array();
+        }
+        $path = self::source_path($source, $topic, $lang);
+        $layout = $path === null ? null : self::load_layout($path, $topic, $lang);
+        if ($layout === null) {
+            return array();
+        }
+        return self::cover($topic, $lang) ?: ($layout[$topic === 'health' ? 'photo' : 'hero'] ?? array());
     }
 
     public static function cover(string $topic, string $lang): array {
