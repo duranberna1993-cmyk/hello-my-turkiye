@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: HMT Zonguldak G17-B staging styles
- * Version: 1.0.0
+ * Version: 1.0.1
  */
 
 if (!defined('ABSPATH')
@@ -14,10 +14,10 @@ if (!defined('ABSPATH')
     return;
 }
 
-/** The shared staging layer covers Zonguldak and its two directory pages. */
+/** The shared staging layer covers Zonguldak, its directory and ownership pages. */
 function hmt_g17b_scope(): bool
 {
-    return is_page([6984, 6985, 1918, 9913]);
+    return is_page([6984, 6985, 1918, 9913, 9229, 9904]);
 }
 
 add_action('wp_enqueue_scripts', static function () {
@@ -61,9 +61,12 @@ add_action('wp_head', static function () {
 .hmtip :is(button,input,select,textarea):not([class*="icon"]),
 .hmt-all-businesses :is(h1,h2,h3,h4,h5,h6,p,label,button,input,select,textarea):not([class*="icon"]),
 .hmtmotion__footer :is(a,p,small),
-.hmt-all-businesses .hmtfood__card {
+.hmt-all-businesses .hmtfood__card,
+.site-main .entry-title,
+.hmt-claim-wrap :is(h1,h2,h3,p,label,button,input,select,textarea):not([class*="icon"]) {
     font-family: Tienne, serif !important;
 }
+.site-main .entry-title { font-weight: 700 !important; }
 html:has(.cmplz-cookiebanner.cmplz-show) #hmt-chat-launch {
     top: max(84px, calc(env(safe-area-inset-top) + 72px));
     bottom: auto;
