@@ -194,6 +194,52 @@ function hmt_dc_food_balanced_div($html, $offset) {
     return false;
 }
 
+function hmt_dc_restaurants_cover_data(array $hero, $lang) {
+    $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'restaurants', $lang);
+    if (hmt_dc_media_is_usable($selected)) {
+        $image = wp_get_attachment_image_src($selected, 'full');
+        if ($image) {
+            return array('image' => $image, 'alt' => trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true)));
+        }
+    }
+    return array(
+        'image' => wp_get_attachment_image_src(absint($hero['image_id'] ?? 9132), '1536x1536'),
+        'alt' => $hero['alt'] ?? 'Türk mutfağından ızgara çeşitleri ve lavaşla hazırlanan sofra',
+    );
+}
+
+function hmt_dc_restaurants_share_image($initial) {
+    if (!function_exists('hmt_g15_is_target') || !hmt_g15_is_target('restaurants')) {
+        return $initial;
+    }
+    $lang = hmt_dc_restaurants_design_language();
+    $data = $lang ? hmt_dc_restaurants_city_data('zonguldak', $lang) : null;
+    if (empty($data['hero'])) {
+        return $initial;
+    }
+    $cover = hmt_dc_restaurants_cover_data($data['hero'], $lang);
+    return $cover['image'][0] ?? $initial;
+}
+
+foreach (array('facebook','twitter') as $network) {
+    add_filter('rank_math/opengraph/' . $network . '/image', 'hmt_dc_restaurants_share_image', 9999);
+}
+
+add_filter('rank_math/json_ld', static function ($graph) {
+    $cover = hmt_dc_restaurants_share_image('');
+    if (!is_array($graph) || $cover === '' || !function_exists('hmt_g15_canonical')) {
+        return $graph;
+    }
+    $url = hmt_g15_canonical('restaurants');
+    foreach ($graph as $key => $node) {
+        if (is_array($node) && ($node['url'] ?? '') === $url
+            && in_array('WebPage', (array) ($node['@type'] ?? ''), true)) {
+            $graph[$key]['primaryImageOfPage'] = array('@type' => 'ImageObject', 'url' => $cover);
+        }
+    }
+    return $graph;
+}, 9999);
+
 function hmt_dc_restaurants_rewrite($content, $lang = 'tr') {
     if (!is_string($content) || strpos($content, 'hmt-dc-food-design-v1') !== false) { return $content; }
     $data = hmt_dc_restaurants_city_data('zonguldak', $lang);
@@ -227,15 +273,9 @@ function hmt_dc_restaurants_rewrite($content, $lang = 'tr') {
     if (strpos($newhead, '<a class="hmtmotion__button" href="#hmtip-topic-guide">') === false) { return $content; }
     $newhead = preg_replace('~<a class="hmtmotion__button" href="#hmtip-topic-guide">.*?</a>~s',
         '<a class="hmtmotion__button" href="#hmtfood-list">' . esc_html($hero['cta']) . ' <span aria-hidden="true">↓</span></a>', $newhead, 1);
-    $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'restaurants', $lang);
-    $hero_alt = $hero['alt'] ?? 'Türk mutfağından ızgara çeşitleri ve lavaşla hazırlanan sofra';
-    if ($selected > 0 && hmt_dc_media_is_usable($selected)) {
-        $image = wp_get_attachment_image_src($selected, 'full');
-        $selected_alt = trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true));
-        $hero_alt = $selected_alt;
-    } else {
-        $image = wp_get_attachment_image_src(absint($hero['image_id'] ?? 9132), '1536x1536');
-    }
+    $photo = hmt_dc_restaurants_cover_data($hero, $lang);
+    $image = $photo['image'];
+    $hero_alt = $photo['alt'];
     if ($image) {
         $image_tag = sprintf('<img src="%s" alt="%s" fetchpriority="high" decoding="async" width="%d" height="%d">',
             esc_url($image[0]), esc_attr($hero_alt), $image[1], $image[2]);
