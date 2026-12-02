@@ -1,0 +1,12 @@
+diff --git a/wp-content/plugins/hmt-shopping-native-bridge/hmt-shopping-native-bridge.php b/wp-content/plugins/hmt-shopping-native-bridge/hmt-shopping-native-bridge.php
+--- a/wp-content/plugins/hmt-shopping-native-bridge/hmt-shopping-native-bridge.php
++++ b/wp-content/plugins/hmt-shopping-native-bridge/hmt-shopping-native-bridge.php
+@@ -262 +262,4 @@
+-    if ($en && (substr_count($next,'class="hmtshop-chapter ')!==13
++    // WordPress can include JavaScript templates in the signed-in toolbar.
++    // Validate rendered shopping content without counting client-side template tokens.
++    $visibleNext = $en ? preg_replace('~<!--.*?-->|<(script|style|template)\b[^>]*>.*?</\1\s*>~is', '', $next) : '';
++    if ($en && (!is_string($visibleNext) || substr_count($next,'class="hmtshop-chapter ')!==13
+@@ -270 +273 @@
+-        || preg_match('~{{[\s\S]*?}}~',$next))) return $content;
++        || preg_match('~{{[\s\S]*?}}~',$visibleNext))) return $content;
