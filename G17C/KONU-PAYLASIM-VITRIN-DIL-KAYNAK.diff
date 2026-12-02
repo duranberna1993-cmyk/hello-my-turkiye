@@ -1,0 +1,157 @@
+Zonguldak staging • 2 Aralık 2026
+
+Tarih, Alışveriş ve Gezilecek Yerler TR/EN için OG, secure OG ve Twitter görselleri onaylı sayfa kapağıyla eşleşti. Gezilecek Yerler mevcut tematik kapak dosyası kullanıldı. Şehri Tanıyın, Gezilecek Yerler, Plajlar, Spor ve Restoranlar’da iki dilin üst/alt üçer işletme seçkisi eşleşti. Çift og:locale gözlenen 38 rotada tek doğru değer doğrulandı (12 + 26). 44 rotanın bağlantı ve görsel adresi çıkarımında eski /hmt-test adresine giden bağlantı veya img kaynağı yok. Oturum açık Chrome: Restoranlar EN ve Gezilecek Yerler EN, 390/1440 px, iki üçlü banner ve yatay taşma yok.
+
+Restoranlar gövdesi hâlâ ayrı. Tasarım Merkezi’nin özgün editoryal üreticisi TR’de, İngilizce içerik mevcut katalog üreticisinde. Tam kabul verilmedi.
+Yedek: /home/hellomyt/HMT-G17C-VITRIN-SEO.8_kt77e1
+
+--- a/wp-content/plugins/hmt-central-registry/data/zonguldak-en-images.json
++++ b/wp-content/plugins/hmt-central-registry/data/zonguldak-en-images.json
+@@ -52,5 +52,15 @@
+         "match_alt": "Representative category artwork"
+       }
+-    ]
++    ],
++    "share": {
++      "from": "uploads/2026/10/Unknown-1.jpeg",
++      "to": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/places.webp",
++      "alt": "Thematic illustration for the Zonguldak places-to-visit guide",
++      "width": 1440,
++      "height": 760,
++      "tr": {
++        "alt": "Zonguldak gezilecek yerler rehberi için tematik kapak görseli"
++      }
++    }
+   },
+   "events": {
+@@ -329,5 +339,6 @@
+       "old_id": 1364,
+       "width": 1920,
+-      "height": 1275
++      "height": 1275,
++      "tr": {"alt": "Zonguldak Madenciler Anıtı"}
+     }
+   },
+@@ -375,5 +386,6 @@
+       "old_id": 1364,
+       "width": 2048,
+-      "height": 1149
++      "height": 1149,
++      "tr": {"alt": "Zonguldak alışveriş rehberi kapak fotoğrafı"}
+     }
+   },
+--- a/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
++++ b/wp-content/plugins/hmt-central-banner/hmt-central-banner.php
+@@ -283,5 +283,5 @@
+             ($topic==='home' && self::en_home_scope())
+             || ($topic==='hearing_aids' && self::en_hearing_scope())
+-            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && self::en_medical_opticians_scope($topic))
++            || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && self::en_medical_opticians_scope($topic))
+         );
+         $strings=self::strings($en ? 'en' : 'tr');
+@@ -557,5 +557,5 @@
+      */
+     private static function strict_new_topic_en_route($topic) {
+-        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true)
++        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)
+             || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
+         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || $_GET['hmt_konu']!==$topic
+@@ -578,6 +578,6 @@
+     private static function en_medical_opticians_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -599,5 +599,5 @@
+         if ($en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -612,6 +612,6 @@
+     private static function en_medical_opticians_enqueue_scope($topic) {
+         $topic=sanitize_key($topic);
+-        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return false;
+-        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true) && !self::strict_new_topic_en_route($topic)) return false;
++        if (!in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) return false;
++        if (in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && !self::strict_new_topic_en_route($topic)) return false;
+         if (!class_exists('HMT_Registry') || !class_exists('HMT_Central_Core')) return false;
+         if (function_exists('is_admin') && is_admin()) return false;
+@@ -628,5 +628,5 @@
+         if ($current<=0 || $tr<=0 || $en<=0 || $current!==$en || $current===$tr || $en!==self::EN_HEARING_PAGE_ID) return false;
+         if (!function_exists('pll_get_post_language') || pll_get_post_language($current,'slug')!=='en') return false;
+-        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history'),true) && (!function_exists('pll_get_post') || $tr!==6984
++        if (in_array($topic,array('psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && (!function_exists('pll_get_post') || $tr!==6984
+             || pll_get_post_language($tr,'slug')!=='tr' || (int)pll_get_post($tr,'en')!==$en
+             || (int)pll_get_post($en,'tr')!==$tr)) return false;
+@@ -638,5 +638,5 @@
+     }
+     private static function inject_en_catalog($content,$topic) {
+-        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history'),true)) return $content;
++        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) return $content;
+         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
+         $top=self::render(self::EN_HEARING_PROVINCE,$topic,'top','en');
+@@ -652,5 +652,5 @@
+         $work=self::swap_legacy_section($work,'hmtfood__featured',$top,$hasTop);
+         $work=self::swap_legacy_section($work,'hmtfood__secondary-showcase',$bottom,$hasBottom);
+-        if (!$hasTop && in_array($topic,array('education','municipality','events','history'),true)) {
++        if (!$hasTop && in_array($topic,array('education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) {
+             // The original editorial templates inspect this banner outside the common guide.
+             $cover = strpos($work,'hmtmotion__cover');
+@@ -886,5 +886,5 @@
+             return self::inject_en_dentistry($content);
+         }
+-        foreach (array('accommodation','shopping','transport','economy','education','municipality','events','history') as $catalog_topic) {
++        foreach (array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants') as $catalog_topic) {
+             if (self::en_medical_opticians_scope($catalog_topic)) {
+                 return self::inject_en_catalog($content,$catalog_topic);
+@@ -944,5 +944,10 @@
+             || self::en_medical_opticians_enqueue_scope('municipality')
+             || self::en_medical_opticians_enqueue_scope('events')
+-            || self::en_medical_opticians_enqueue_scope('history')) {
++            || self::en_medical_opticians_enqueue_scope('history')
++            || self::en_medical_opticians_enqueue_scope('places')
++            || self::en_medical_opticians_enqueue_scope('beaches')
++            || self::en_medical_opticians_enqueue_scope('sports')
++            || self::en_medical_opticians_enqueue_scope('about')
++            || self::en_medical_opticians_enqueue_scope('restaurants')) {
+             wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
+             // Server-side insertion supplies exact placement; no browser moving script.
+--- a/wp-content/plugins/thinkrank/includes/frontend/class-seo-manager.php
++++ b/wp-content/plugins/thinkrank/includes/frontend/class-seo-manager.php
+@@ -2014,4 +2014,13 @@
+                 || \hmt_g15_is_target(['health', 'medical', 'pharmacies', 'private_clinics', 'dentistry', 'psychology', 'opticians', 'hearing_aids'], 'en'))) {
+             unset($og_tags['og:title'], $og_tags['og:url']);
++        }
++
++        if (defined('RANK_MATH_VERSION') && function_exists('hmt_g15_is_target')
++            && \hmt_g15_is_target(['shopping', 'places', 'restaurants', 'about', 'beaches', 'sports',
++                'accommodation', 'transport', 'education', 'health',
++                'economy', 'municipality', 'medical', 'pharmacies',
++                'private_clinics', 'dentistry', 'psychology', 'opticians',
++                'hearing_aids'])) {
++            unset($og_tags['og:locale']);
+         }
+ 
+--- a/wp-content/plugins/hmt-design-center/includes/restaurants-editorial.php
++++ b/wp-content/plugins/hmt-design-center/includes/restaurants-editorial.php
+@@ -351,5 +351,6 @@
+  */
+ function hmt_dc_restaurant_banner_correct_rows($rows) {
+-    if (!hmt_dc_restaurants_target() || !is_array($rows)) { return $rows; }
++    if ((!hmt_dc_restaurants_target()
++        && !(function_exists('hmt_g15_is_target') && hmt_g15_is_target('restaurants', 'en'))) || !is_array($rows)) { return $rows; }
+     foreach ($rows as $i => $row) {
+         if (is_array($row) && absint($row['id'] ?? 0) === 9174) {
+@@ -361,5 +362,6 @@
+ add_filter('option_hmtcb_v13_group_zonguldak_restaurants_bottom', 'hmt_dc_restaurant_banner_correct_rows', 20);
+ add_filter('default_option_hmtcb_v13_group_zonguldak_restaurants_bottom', function ($default) {
+-    if (!hmt_dc_restaurants_target() || $default !== null) { return $default; }
++    if ((!hmt_dc_restaurants_target()
++        && !(function_exists('hmt_g15_is_target') && hmt_g15_is_target('restaurants', 'en'))) || $default !== null) { return $default; }
+     return array_map(static function($id) {
+         return array('id'=>$id, 'type'=>'curated', 'verified'=>false, 'start'=>'', 'end'=>'');
