@@ -386,6 +386,29 @@ final class HMT_Directorist_Topic_Bridge_100 {
         return $tr;
     }
     /**
+     * Same source-language resolution (location_terms_tr pattern) for any
+     * taxonomy. EN directory card loops must describe records with the TR
+     * terms of the TR source record, never with request-language terms.
+     */
+    private static function source_terms_tr($post_id, $taxonomy) {
+        if (!function_exists('get_terms')) { return array(); }
+        $terms = get_terms(array(
+            'taxonomy' => $taxonomy,
+            'object_ids' => array((int)$post_id),
+            'lang' => 'tr',
+            'hide_empty' => false,
+        ));
+        if (is_array($terms) && $terms) { return $terms; }
+        $terms = wp_get_post_terms((int)$post_id, $taxonomy);
+        if (!is_array($terms) || is_wp_error($terms)) { return array(); }
+        if (!function_exists('pll_get_term_language')) { return $terms; }
+        $tr = array();
+        foreach ($terms as $term) {
+            if (pll_get_term_language((int)$term->term_id) === 'tr') { $tr[] = $term; }
+        }
+        return $tr;
+    }
+    /**
      * The published TR source records of the accommodation guide. The source
      * language is fixed and verified in the query itself; the request language
      * only decides the wording of the card labels.
@@ -703,6 +726,7 @@ final class HMT_Directorist_Topic_Bridge_100 {
         $en=(int)pll_get_post(1918,'en');
         if ($en<=0 || !is_page($en)) { return ''; }
         if (pll_get_post_language($en,'slug')!=='en'
+            || pll_get_post_language(1918,'slug')!=='tr'
             || (int)pll_get_post($en,'tr')!==1918
             || (int)pll_get_post(1918,'en')!==$en) { return ''; }
         $page=get_post($en);
@@ -806,13 +830,22 @@ final class HMT_Directorist_Topic_Bridge_100 {
         $districts=array();
         foreach($posts as $p) {
             if (!preg_match('/^hmt-zng-[0-9]{3}-/',(string)$p->post_name)) { continue; }
-            $terms=wp_get_post_terms((int)$p->ID,'at_biz_dir-category');
+            if ($lang==='en') {
+                // EN directory: category and district must be read from the TR
+                // source record in the source language (location_terms_tr pattern),
+                // not from whatever language context this request runs in.
+                $terms=self::source_terms_tr((int)$p->ID,'at_biz_dir-category');
+            } else {
+                $terms=wp_get_post_terms((int)$p->ID,'at_biz_dir-category');
+            }
             if (!is_array($terms) || is_wp_error($terms)) { continue; }
             $slugs=wp_list_pluck($terms,'slug');
             $topic='';
             foreach(self::TOPICS as $k=>$cfg) {if(in_array($cfg['cat'],$slugs,true)) {$topic=$k;break;}}
             if ($topic==='') { continue; }
-            $r=self::record($p,$topic,'zonguldak');
+            $r=($lang==='en')
+                ? self::record($p,$topic,'zonguldak',self::location_terms_tr((int)$p->ID))
+                : self::record($p,$topic,'zonguldak');
             $district=($r['district']==='Ereğli'?'Karadeniz Ereğli':$r['district']);
             if($district!=='') {$districts[$district]=true;}
             ob_start();
