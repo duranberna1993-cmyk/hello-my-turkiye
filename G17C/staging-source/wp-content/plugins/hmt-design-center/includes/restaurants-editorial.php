@@ -227,14 +227,20 @@ function hmt_dc_restaurants_rewrite($content, $lang = 'tr') {
     if (strpos($newhead, '<a class="hmtmotion__button" href="#hmtip-topic-guide">') === false) { return $content; }
     $newhead = preg_replace('~<a class="hmtmotion__button" href="#hmtip-topic-guide">.*?</a>~s',
         '<a class="hmtmotion__button" href="#hmtfood-list">' . esc_html($hero['cta']) . ' <span aria-hidden="true">↓</span></a>', $newhead, 1);
-    // Only an existing, explicitly identified WordPress media item, not a business claim.
-    $image_id = absint($hero['image_id'] ?? 9132);
-    if (wp_attachment_is_image($image_id)) {
-        $img_url = wp_get_attachment_image_url($image_id, '1536x1536');
-        if (is_string($img_url) && $img_url !== '') {
-            $newhead = preg_replace('~<img\s+src="[^"]+"\s+alt=""\s+fetchpriority="high"\s+decoding="async"\s*>~',
-                '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($hero['alt'] ?? 'Türk mutfağından ızgara çeşitleri ve lavaşla hazırlanan sofra') . '" fetchpriority="high" decoding="async" width="1536" height="1024">', $newhead, 1);
-        }
+    $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'restaurants', $lang);
+    $hero_alt = $hero['alt'] ?? 'Türk mutfağından ızgara çeşitleri ve lavaşla hazırlanan sofra';
+    if ($selected > 0 && hmt_dc_media_is_usable($selected)) {
+        $image = wp_get_attachment_image_src($selected, 'full');
+        $selected_alt = trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true));
+        $hero_alt = $selected_alt;
+    } else {
+        $image = wp_get_attachment_image_src(absint($hero['image_id'] ?? 9132), '1536x1536');
+    }
+    if ($image) {
+        $image_tag = sprintf('<img src="%s" alt="%s" fetchpriority="high" decoding="async" width="%d" height="%d">',
+            esc_url($image[0]), esc_attr($hero_alt), $image[1], $image[2]);
+        $newhead = preg_replace_callback('~<img\s+src="[^"]+"\s+alt=""\s+fetchpriority="high"\s+decoding="async"\s*>~',
+            static function () use ($image_tag) { return $image_tag; }, $newhead, 1);
     }
     // Existing business stories, banner placeholders and Directorist links never change.
     $story_at = strpos($content, $gastronomy_token);
