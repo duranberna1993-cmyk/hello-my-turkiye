@@ -7,14 +7,22 @@ final class HMT_Registry_Zonguldak_En_Images {
 
     public static function register(): void {
         add_action('template_redirect', static function () {
-            if (untrailingslashit(home_url()) !== self::SITE || !function_exists('hmt_g15_is_target')
-                || !hmt_g15_is_target(array('places', 'restaurants', 'accommodation', 'transport', 'shopping', 'education'), 'en')
-                || get_queried_object_id() !== HMT_Registry::verified_page_id('zonguldak', 'en')
-                || get_permalink(get_queried_object_id()) !== self::PAGE) {
-                return;
+            if (self::in_verified_topic_scope(array('places', 'restaurants', 'accommodation', 'transport', 'shopping', 'education'))) {
+                self::retain_rank_math_open_graph();
             }
-            self::retain_rank_math_open_graph();
         }, 50);
+
+        add_filter('rank_math/opengraph/facebook/og_locale', static function ($locale) {
+            if (self::in_verified_topic_scope(array('economy', 'municipality', 'sports', 'about'))
+                && self::registered_action('wp_head', 'ThinkRank\\Frontend\\SEO_Manager', 'output_open_graph_tags')
+                && class_exists('ThinkRank\\SEO\\Content_Type_Settings')
+                && \ThinkRank\SEO\Content_Type_Settings::is_enabled_for_current(
+                    \ThinkRank\SEO\Content_Type_Settings::FEATURE_OPEN_GRAPH, true
+                )) {
+                return '';
+            }
+            return $locale;
+        }, 9999);
 
         add_action('template_redirect', static function () {
             if (untrailingslashit(home_url()) !== self::SITE || !is_page()
@@ -46,6 +54,18 @@ final class HMT_Registry_Zonguldak_En_Images {
                 return self::apply($html, $page);
             });
         }, -101);
+    }
+
+    private static function in_verified_topic_scope(array $topics): bool {
+        if (untrailingslashit(home_url()) !== self::SITE || !function_exists('hmt_g15_is_target')
+            || !hmt_g15_is_target($topics)) {
+            return false;
+        }
+        $lang = hmt_g15_lang();
+        $id = (int) get_queried_object_id();
+        $expected = $lang === 'en' ? self::PAGE : self::SITE . '/sehirler/zonguldak/';
+        return $id > 0 && $id === HMT_Registry::verified_page_id('zonguldak', $lang)
+            && get_permalink($id) === $expected;
     }
 
     public static function retain_rank_math_open_graph(): bool {
