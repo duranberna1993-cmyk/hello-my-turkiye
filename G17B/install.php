@@ -6,8 +6,8 @@ $root = '/home/hellomyt/public_html/hmt-test';
 $backupParent = '/home/hellomyt/hmt-g15-backups';
 $backup = $argv[1] ?? '';
 $editMode = $argv[2] ?? 'styles';
-if (!in_array($editMode, ['styles', 'health', 'images', 'topic-cards'], true)) {
-    throw new RuntimeException('Use styles, health, images or topic-cards mode.');
+if (!in_array($editMode, ['styles', 'health', 'images', 'topic-cards', 'active-motifs'], true)) {
+    throw new RuntimeException('Use styles, health, images, topic-cards or active-motifs mode.');
 }
 if (realpath(getcwd()) !== $root || !str_starts_with($backup, $backupParent . '/g17b-')
     || realpath($backupParent) !== $backupParent || realpath($backup) !== $backup
@@ -29,12 +29,12 @@ $files = [
         "add_action('wp_head', static function(){\n    " . $footerGate,
         "add_action('wp_head', static function(){\n    if (!hmt_footer_bridge_target() && !($en)) return;",
     ],
-    'plugins/hmt-places-ornament/hmt-places-ornament.php' => [
+    'plugins/hmt-design-center/legacy/ornament.php' => [
         'f1bc11c3f70e8be18e607795c90c79e2d82f4e629220f62711b7945df92167b1',
         "add_action('wp_head', function(){\n    " . $ornamentGate,
         "add_action('wp_head', function(){\n    if (!hmt_places_ornament_route() && !($enPlaces)) return;",
     ],
-    'plugins/hmt-places-two-notes/hmt-places-two-notes.php' => [
+    'plugins/hmt-design-center/legacy/editorial.php' => [
         '0958118ef079617065fb81f78b540d80eebf17a3c2a289b4cf83dfec6c9c58c4',
         "add_action('wp_head', function () {\n    " . $notesGate,
         "add_action('wp_head', function () {\n    if (!hmt_places_two_notes_is_target() && !($enPlaces)) { return; }",
@@ -45,6 +45,10 @@ $files = [
         'font-family:Tienne,serif',
     ],
 ];
+
+if ($editMode === 'active-motifs') {
+    $files = array_filter($files, static fn ($path) => str_contains($path, '/hmt-design-center/legacy/'), ARRAY_FILTER_USE_KEY);
+}
 
 if ($editMode === 'health') {
     $files = [];
