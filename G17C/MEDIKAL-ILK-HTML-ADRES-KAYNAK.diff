@@ -1,0 +1,92 @@
+Zonguldak staging • 2 Aralık 2026
+
+Medikal TR veri dosyasındaki 11 sabit eski adres, EN’in kullandığı mevcut adres çözümleyicisine bağlandı. Eski kapak CSS zorlaması ve devre dışı istemci müdahalesi çıkarıldı. Anonim ilk HTML’de TR/EN ortak görünür kapak ve OG doğrulandı, eski adres ve çözümlenmemiş site değeri yok. TR’de yedi sağlık yönlendirmesi ve iki işletme işlem adresi staging’e gidiyor. PHP lint ve JSON doğrulaması geçti.
+
+Yedek: /home/hellomyt/HMT-G17C-MEDIKAL-ADRES.77bbzpf8
+Kalan: diğer konu kapaklarının Tasarım Merkezi bağlantısı, eski kayıtların bağımlılık denetimi, kapsamın tamamında işlev ve anonim 390/1440 tarayıcı kabulü. G18 açılmadı.
+
+--- a/wp-content/plugins/hmt-medical-zonguldak/first-render.json
++++ b/wp-content/plugins/hmt-medical-zonguldak/first-render.json
+@@ -6,3 +6,3 @@
+     "eyebrow": "ZONGULDAK · SAĞLIK VE MEDİKAL",
+-    "src": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg",
++    "src": "{{site}}wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg",
+     "alt": "Mavi medikal teknoloji simgeleriyle Zonguldak Medikal Rehberi"
+@@ -88,3 +88,3 @@
+       "id": "hmt-medical-related-guides",
+-      "html": "<header class=\"hmt-medical-related__heading\"><span class=\"hmt-medical-eyebrow\">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık rehberleri</h2><p>Medikal ürün arayışınızı tamamlayan Zonguldak sağlık başlıklarına hızlıca geçin.</p></header><nav class=\"hmt-medical-related__grid\" aria-label=\"İlgili Zonguldak sağlık rehberleri\"><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=health\"><strong>Sağlık</strong><span>Hastaneler, aile hekimliği, randevu ve kamu sağlık hizmetlerine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=pharmacies\"><strong>Eczaneler</strong><span>Eczane adreslerini inceleyin ve güncel nöbetçi bilgisi için resmî listeye geçin.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=private_clinics\"><strong>Özel Klinikler</strong><span>Özel hastane ve kliniklerin iletişim bilgileriyle başvuru koşullarını keşfedin.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry\"><strong>Diş Sağlığı</strong><span>Ağız ve diş muayenesi, tedavi süreçleri ve sağlık kuruluşları rehberine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=psychology\"><strong>Psikoloji</strong><span>Psikolojik destek, görüşme türleri ve uzman seçimiyle ilgili rehberi inceleyin.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=opticians\"><strong>Optikler</strong><span>Gözlük camı, çerçeve ve optik işletmelerinin konum bilgilerini karşılaştırın.</span></a><a class=\"hmt-medical-related__item\" href=\"https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=hearing_aids\"><strong>İşitme Cihazları</strong><span>İşitme cihazı merkezleri, uygulama ve satış sonrası destek rehberini açın.</span></a></nav>"
++      "html": "<header class=\"hmt-medical-related__heading\"><span class=\"hmt-medical-eyebrow\">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık rehberleri</h2><p>Medikal ürün arayışınızı tamamlayan Zonguldak sağlık başlıklarına hızlıca geçin.</p></header><nav class=\"hmt-medical-related__grid\" aria-label=\"İlgili Zonguldak sağlık rehberleri\"><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=health\"><strong>Sağlık</strong><span>Hastaneler, aile hekimliği, randevu ve kamu sağlık hizmetlerine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=pharmacies\"><strong>Eczaneler</strong><span>Eczane adreslerini inceleyin ve güncel nöbetçi bilgisi için resmî listeye geçin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=private_clinics\"><strong>Özel Klinikler</strong><span>Özel hastane ve kliniklerin iletişim bilgileriyle başvuru koşullarını keşfedin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=dentistry\"><strong>Diş Sağlığı</strong><span>Ağız ve diş muayenesi, tedavi süreçleri ve sağlık kuruluşları rehberine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=psychology\"><strong>Psikoloji</strong><span>Psikolojik destek, görüşme türleri ve uzman seçimiyle ilgili rehberi inceleyin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=opticians\"><strong>Optikler</strong><span>Gözlük camı, çerçeve ve optik işletmelerinin konum bilgilerini karşılaştırın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{site}}sehirler/zonguldak/?hmt_konu=hearing_aids\"><strong>İşitme Cihazları</strong><span>İşitme cihazı merkezleri, uygulama ve satış sonrası destek rehberini açın.</span></a></nav>"
+     },
+@@ -93,3 +93,3 @@
+       "id": "hmt-medical-business-register",
+-      "html": "<div class=\"hmt-medical-register__text\"><span class=\"hmt-medical-eyebrow\">ZONGULDAK · İŞLETMELER İÇİN</span><h2>İşletmeniz rehberde yerini alsın</h2><p>Medikal işletmenizi ücretsiz ekleyin veya mevcut işletme kartınızı sahiplenmek için başvurun. Başvurular yönetici kontrolünden geçer.</p></div><div class=\"hmt-medical-register__actions\"><a class=\"hmt-medical-register__primary\" href=\"https://hellomyturkiye.com/hmt-test/listeleme-ekle/\">İşletmeni Ücretsiz Ekle</a><a href=\"https://hellomyturkiye.com/hmt-test/isletme-sahiplen-basvuru/\">Mevcut Kaydı Sahiplen</a></div>"
++      "html": "<div class=\"hmt-medical-register__text\"><span class=\"hmt-medical-eyebrow\">ZONGULDAK · İŞLETMELER İÇİN</span><h2>İşletmeniz rehberde yerini alsın</h2><p>Medikal işletmenizi ücretsiz ekleyin veya mevcut işletme kartınızı sahiplenmek için başvurun. Başvurular yönetici kontrolünden geçer.</p></div><div class=\"hmt-medical-register__actions\"><a class=\"hmt-medical-register__primary\" href=\"{{site}}listeleme-ekle/\">İşletmeni Ücretsiz Ekle</a><a href=\"{{site}}isletme-sahiplen-basvuru/\">Mevcut Kaydı Sahiplen</a></div>"
+     },
+@@ -102,3 +102,3 @@
+   ],
+-  "registration_url": "https://hellomyturkiye.com/hmt-test/listeleme-ekle/",
++  "registration_url": "{{site}}listeleme-ekle/",
+   "neutral_listing_ids": [
+--- a/wp-content/plugins/hmt-medical-live-fix/hmt-medical-live-fix.php
++++ b/wp-content/plugins/hmt-medical-live-fix/hmt-medical-live-fix.php
+@@ -37,3 +37,2 @@
+     filter:none!important;
+-    content:url('https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg')!important;
+ }
+@@ -48,47 +47,4 @@
+ CSS;
+-    $script = <<<'JS'
+-(function(){
+- 'use strict';
+- if(location.pathname.replace(/\/+$/,'/') !== '/hmt-test/sehirler/zonguldak/' || new URLSearchParams(location.search).get('hmt_konu') !== 'medical') return;
+- var coverUrl = 'https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg';
+- function fixMedical(){
+-    var root = document.querySelector('.hmtip--topic');
+-    if(!root || !document.body.classList.contains('hmt-zng-medical-v2'))return false;
+-    var cover = root.querySelector('.hmt-medical-cover-v2');
+-    if(cover){
+-      var hero = cover.querySelector('img');
+-      if(hero){
+-        hero.removeAttribute('srcset'); hero.removeAttribute('data-srcset'); hero.removeAttribute('sizes');
+-        hero.setAttribute('data-src', coverUrl); hero.setAttribute('src', coverUrl);
+-        hero.setAttribute('alt','Mavi medikal teknoloji simgeleriyle Zonguldak Medikal Rehberi');
+-      }
+-    }
+-    var labels = [
+-      ['hacettepe medikal','ÜCRETLİ TANITIM'],
+-      ['ereğli medikal','AYLIK TANITIM'],
+-      ['kardeşler tıbbi malzeme','ÜCRETLİ TANITIM']
+-    ];
+-    root.querySelectorAll('.hmtfood__card').forEach(function(card){
+-       var title = card.querySelector('h3, h4, .hmtfood__card-title, .hmtfood__name');
+-       var tag = card.querySelector('.hmtfood__listing-label');
+-       if(!title || !tag)return;
+-       var name = title.textContent.replace(/\s+/g,' ').trim().toLocaleLowerCase('tr-TR');
+-       labels.forEach(function(rule){if(name.includes(rule[0])){
+-         tag.textContent = rule[1];tag.setAttribute('aria-label',rule[1]);
+-       }});
+-    });
+-    return !!cover && root.querySelectorAll('.hmt-medical-related__item > strong').length === 7;
+- }
+- var tries=0;
+- function run(){
+-   if(fixMedical())return;
+-   if(++tries<12){window.setTimeout(run,300);}
+- }
+- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});
+- else run();
+-})();
+-JS;
+     // Injected after original medical CSS and JS, and only on target view.
+     wp_add_inline_style('hmt-medical-zonguldak', $style);
+-    wp_add_inline_script('hmt-medical-zonguldak', $script, 'after');
+ }, 999);
+--- a/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
++++ b/wp-content/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+@@ -171,4 +171,4 @@
+         $json = self::replace_links($json, $lang, $topic);
+-        // Preserve the original TR replacement order byte-for-byte; health TR used it, others did not.
+-        if ($lang === 'en' || $topic === 'health') {
++        // TR Health and Medical use the same site placeholder as the EN templates.
++        if ($lang === 'en' || in_array($topic, array('health', 'medical'), true)) {
+             $site = esc_url(trailingslashit(home_url('/')));
