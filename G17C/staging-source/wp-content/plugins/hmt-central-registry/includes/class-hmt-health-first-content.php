@@ -49,6 +49,44 @@ final class HMT_Registry_Health_First_Content {
             return '';
         }, 9999);
 
+        // The same existing layout supplies the native EN share and Schema image.
+        $social_cover = null;
+        $resolve_social_cover = static function () use ($topic, $source, &$social_cover): string {
+            if ($social_cover !== null) {
+                return $social_cover;
+            }
+            $social_cover = '';
+            $path = self::source_path($source, $topic, 'en');
+            $layout = $path === null ? null : self::load_layout($path, $topic, 'en');
+            if ($layout !== null) {
+                $photo = self::cover($topic, 'en') ?: ($layout[$topic === 'health' ? 'photo' : 'hero'] ?? array());
+                $social_cover = esc_url_raw((string) ($photo['src'] ?? ''), array('https'));
+            }
+            return $social_cover;
+        };
+        foreach (array('facebook', 'twitter') as $network) {
+            add_filter('rank_math/opengraph/' . $network . '/image', static function ($url) use ($topic, $resolve_social_cover) {
+                return self::en_scope($topic, false) ? ($resolve_social_cover() ?: $url) : $url;
+            }, 9999);
+        }
+        add_filter('rank_math/json_ld', static function ($graph) use ($topic, $resolve_social_cover) {
+            if (!is_array($graph) || !self::en_scope($topic, false) || !function_exists('hmt_g15_canonical')) {
+                return $graph;
+            }
+            $cover = $resolve_social_cover();
+            if ($cover === '') {
+                return $graph;
+            }
+            $canonical = hmt_g15_canonical($topic, 'en');
+            foreach ($graph as $key => $node) {
+                if (is_array($node) && ($node['url'] ?? '') === $canonical
+                    && in_array('WebPage', (array) ($node['@type'] ?? ''), true)) {
+                    $graph[$key]['primaryImageOfPage'] = array('@type' => 'ImageObject', 'url' => $cover);
+                }
+            }
+            return $graph;
+        }, 9999);
+
         // EN CSS is opt-in: it is queued only after the EN JSON and scope pass.
         add_action('wp_enqueue_scripts', static function () use ($topic, $source) {
             // Outside the loop get_the_ID() is not a reliable page identity; use queried object only.
@@ -92,16 +130,8 @@ final class HMT_Registry_Health_First_Content {
                 return $html;
             }
             $photo_key = $topic === 'health' ? 'photo' : 'hero';
-            $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', $topic, $lang);
-            if (isset($layout[$photo_key]) && is_array($layout[$photo_key])
-                && $selected > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($selected)) {
-                $image = wp_get_attachment_image_src($selected, 'full');
-                if ($image) {
-                    $layout[$photo_key]['src'] = $image[0];
-                    $layout[$photo_key]['alt'] = (string) get_post_meta($selected, '_wp_attachment_image_alt', true);
-                    $layout[$photo_key]['width'] = $image[1];
-                    $layout[$photo_key]['height'] = $image[2];
-                }
+            if (isset($layout[$photo_key]) && is_array($layout[$photo_key])) {
+                $layout[$photo_key] = array_replace($layout[$photo_key], self::cover($topic, $lang));
             }
             $updated = self::render($html, $topic, $layout, $lang);
             if ($updated === $html) {
@@ -116,6 +146,23 @@ final class HMT_Registry_Health_First_Content {
             }
             return $updated;
         }, PHP_INT_MAX);
+    }
+
+    public static function cover(string $topic, string $lang): array {
+        if (!in_array($topic, self::TOPICS, true) || !self::guard(false, false)) {
+            return array();
+        }
+        $id = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', $topic, $lang);
+        if ($id <= 0 || !class_exists('HMT_IP_Motion_City') || !HMT_IP_Motion_City::public_image_attachment($id)) {
+            return array();
+        }
+        $image = wp_get_attachment_image_src($id, 'full');
+        return $image ? array(
+            'src' => $image[0],
+            'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
+            'width' => $image[1],
+            'height' => $image[2],
+        ) : array();
     }
 
     private static function registered_action(string $hook, string $class, string $method): ?array {
