@@ -24,6 +24,19 @@ final class HMT_Registry_Health_First_Content {
     );
 
     public static function register(string $topic, callable $matches, string $source, string $script): void {
+        // Both SEO providers publish og:locale on these verified guide routes.
+        // Keep ThinkRank's Polylang-aware locale through Rank Math's per-tag hook.
+        add_filter('rank_math/opengraph/facebook/og_locale', static function ($locale) use ($topic, $matches) {
+            if (!self::guard(false, false) || (!$matches() && !self::en_scope($topic, false))
+                || !class_exists('ThinkRank\\SEO\\Content_Type_Settings')
+                || !\ThinkRank\SEO\Content_Type_Settings::is_enabled_for_current(
+                    \ThinkRank\SEO\Content_Type_Settings::FEATURE_OPEN_GRAPH, true
+                )) {
+                return $locale;
+            }
+            return '';
+        }, 9999);
+
         // EN CSS is opt-in: it is queued only after the EN JSON and scope pass.
         add_action('wp_enqueue_scripts', static function () use ($topic, $source) {
             // Outside the loop get_the_ID() is not a reliable page identity; use queried object only.
