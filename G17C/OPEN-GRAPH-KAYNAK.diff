@@ -1,0 +1,19 @@
+Zonguldak staging • 2 Aralık 2026
+
+Rank Math ile birlikte aynı başlık ve URL’yi basan ThinkRank üreticisi, yalnız doğrulanan Zonguldak staging rotaları için düzeltildi. Anonim ilk HTML 20/20, og:title ve og:url birer adet. ThinkRank’in diğer Open Graph alanları ve Schema korunuyor. PHP 8.3 lint geçti.
+Yedek: /home/hellomyt/HMT-G17C-OPEN-GRAPH.6cgpbc6a
+
+--- a/wp-content/plugins/thinkrank/includes/frontend/class-seo-manager.php
++++ b/wp-content/plugins/thinkrank/includes/frontend/class-seo-manager.php
+@@ -2008,4 +2008,11 @@
+ 
+         $og_tags = self::drop_foreign_article_tags($og_tags);
++
++        // HMT's verified staging routes already publish these fields through Rank Math.
++        if (defined('RANK_MATH_VERSION') && function_exists('hmt_g15_is_target')
++            && (\hmt_g15_is_target(['places', 'restaurants', 'accommodation', 'beaches', 'transport', 'shopping'])
++                || \hmt_g15_is_target(['health', 'medical', 'pharmacies', 'private_clinics', 'dentistry', 'psychology', 'opticians', 'hearing_aids'], 'en'))) {
++            unset($og_tags['og:title'], $og_tags['og:url']);
++        }
+ 
+         echo "<!-- ThinkRank SEO Open Graph Tags (Enhanced) -->\n";
