@@ -2,7 +2,9 @@ Zonguldak staging • 2 Aralık 2026
 
 Tarih TR/EN, oturum açık Chrome 390/1440: 15 özgün bölüm, iki banner, yatay taşma yok. Her iki dilde kapak 293/620 px. Yedek /home/hellomyt/HMT-G17C-TARIH.yyrmqbpl.
 
-İlk HTML taramasında kapsam içi 44 rota 200. 270 yerel görsel adresi HTTP 200. Kalan kabul: anonim Chrome’da tam ölçü matrisi, diğer alt sayfaların karşılaştırmalı tasarım ve işlev testi, Tasarım Merkezi’nde konu fotoğraflarının birleştirilmesi ve eski kayıtların bağımlılıklarının doğrulanması. Restoranlar, Ulaşım ve Medikal’de TR/EN OG görsel URL farkı araştırılacak. Tam kabul verilmedi.
+Anonim Chrome 1363 px: Etkinlikler ve Tarih TR/EN dört görünümde yatay taşma yok, iki banner mevcut. Etkinlikler kapağı iki dilde 613 px, Tarih kapağı 620 px.
+
+İlk HTML taramasında kapsam içi 44 rota 200. 270 yerel görsel adresi HTTP 200. Kalan kabul: anonim Chrome’da 390/1440 ölçü matrisi, diğer alt sayfaların karşılaştırmalı tasarım ve işlev testi, Tasarım Merkezi’nde konu fotoğraflarının birleştirilmesi ve eski kayıtların bağımlılıklarının doğrulanması. Restoranlar, Ulaşım ve Medikal’de TR/EN OG görsel URL farkı araştırılacak. Tam kabul verilmedi.
 
 --- a/wp-content/plugins/hmt-zonguldak-tarih-veri/assets/history.css
 +++ b/wp-content/plugins/hmt-zonguldak-tarih-veri/assets/history.css
