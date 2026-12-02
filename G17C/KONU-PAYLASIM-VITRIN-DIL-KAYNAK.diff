@@ -2,7 +2,7 @@ Zonguldak staging • 2 Aralık 2026
 
 Tarih, Alışveriş ve Gezilecek Yerler TR/EN için OG, secure OG ve Twitter görselleri onaylı sayfa kapağıyla eşleşti. Gezilecek Yerler mevcut tematik kapak dosyası kullanıldı. Şehri Tanıyın, Gezilecek Yerler, Plajlar, Spor ve Restoranlar’da iki dilin üst/alt üçer işletme seçkisi eşleşti. Çift og:locale gözlenen 38 rotada tek doğru değer doğrulandı (12 + 26). 44 rotanın bağlantı ve görsel adresi çıkarımında eski /hmt-test adresine giden bağlantı veya img kaynağı yok. Oturum açık Chrome: Restoranlar EN ve Gezilecek Yerler EN, 390/1440 px, iki üçlü banner ve yatay taşma yok.
 
-Restoranlar gövdesi hâlâ ayrı. Tasarım Merkezi’nin özgün editoryal üreticisi TR’de, İngilizce içerik mevcut katalog üreticisinde. Tam kabul verilmedi.
+Restoranlar gövdesi hâlâ ayrı. Tasarım Merkezi’nin özgün editoryal üreticisi TR’de, İngilizce içerik mevcut katalog üreticisinde. Özgün editoryal işleyicinin sayfa koşulu #6984. Tasarım Merkezi’nde kaydedilmiş özel konu kapak seçimi yok; tüm özel üreticilerin ortak kapak seçimine bağlanması açık. Eski 44–49 kayıtları arasında metinsel çapraz referanslar bulundu, işlevsel bağımlılık kanıtlanmadan kapatılmadı. 44 rota işaret taraması işletme ve site işlevlerinin uçtan uca kabulü kapsamına alınmadı. Anonim 390/1440 ölçü matrisi açık. Tam kabul verilmedi.
 Yedek: /home/hellomyt/HMT-G17C-VITRIN-SEO.8_kt77e1
 
 --- a/wp-content/plugins/hmt-central-registry/data/zonguldak-en-images.json
