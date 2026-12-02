@@ -1,0 +1,43 @@
+Zonguldak staging • 2 Aralık 2026
+
+Etkinlikler TR/EN kapağının özgün CSS sınıfları ilk HTML’de mevcut. İç kapsayıcı ikinci kez kapak boyutunu almıyor. Oturum açık Chrome’da 390/1440 px, iki dilde yatay taşma yok, üç içerik grubu ve iki banner mevcut. 1440 px’de kapak yüksekliği iki dilde 621 px. 390 px’de TR 522, EN 503 px.
+Yedekler: /home/hellomyt/HMT-G17C-ETKINLIK-KAPAK.2nr42tc6 ve /home/hellomyt/HMT-G17C-ETKINLIK-OLCU.058xb4sf
+
+--- a/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php
++++ b/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php
+@@ -95,7 +95,9 @@
+             <?php self::languages($city, $lang, $root, $topic); ?>
+         </div>
+-        <header class="hmtip__hero hmtmotion__cover">
++        <?php $events_cover = $city === 'zonguldak' && $topic === 'events' && !$preview
++            && function_exists('hmt_g15_is_target') && hmt_g15_is_target('events'); ?>
++        <header class="hmtip__hero hmtmotion__cover<?php if ($events_cover) { echo ' hmt-events-hero-premium'; } ?>">
+             <?php if ($hero) : ?>
+-                <img src="<?php echo esc_url($hero); ?>" alt="" fetchpriority="high" decoding="async">
++                <img<?php if ($events_cover) { echo ' id="hmt-events-hero-photo" class="hmt-events-hero-photo"'; } ?> src="<?php echo esc_url($hero); ?>" alt="" fetchpriority="high" decoding="async">
+             <?php endif; ?>
+             <div class="hmtmotion__covertext">
+--- a/wp-content/plugins/hmt-events-editorial-only/assets/events-hero-seo.css
++++ b/wp-content/plugins/hmt-events-editorial-only/assets/events-hero-seo.css
+@@ -2,3 +2,3 @@
+ .hmt-events-hero-premium,
+-:where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow){
++:where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow):not(.hmt-events-hero-premium .hmtmotion__covertext){
+   position:relative!important;isolation:isolate!important;overflow:hidden!important;
+@@ -13,3 +13,3 @@
+ .hmt-events-hero-premium *,
+-:where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow) * {box-sizing:border-box}
++:where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow):not(.hmt-events-hero-premium .hmtmotion__covertext) * {box-sizing:border-box}
+ .hmt-events-hero-premium .hmt-events-hero-photo{
+@@ -82,3 +82,3 @@
+  .hmt-events-hero-premium,
+- :where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow){
++ :where(.hmtip,.hmtmotion) :is(section,div,header):has(> .hmt-events-hero-eyebrow):not(.hmt-events-hero-premium .hmtmotion__covertext){
+   padding:34px 22px!important;min-height:490px!important;
+--- a/wp-content/plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
++++ b/wp-content/plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
+@@ -36,3 +36,3 @@
+     wp_enqueue_style('hmt-events-next-zng', plugin_dir_url(__FILE__).'assets/events-next-five.css', array('hmt-events-sections-zng'), '0.6.6');
+-    wp_enqueue_style('hmt-events-hero-zng', plugin_dir_url(__FILE__).'assets/events-hero-seo.css', array('hmt-events-intro-zng'), '0.6.6');
++    wp_enqueue_style('hmt-events-hero-zng', plugin_dir_url(__FILE__).'assets/events-hero-seo.css', array('hmt-events-intro-zng'), '0.6.7');
+     wp_enqueue_style('hmt-events-last-zng', plugin_dir_url(__FILE__).'assets/events-last-two.css', array('hmt-events-next-zng'), '0.6.6');
