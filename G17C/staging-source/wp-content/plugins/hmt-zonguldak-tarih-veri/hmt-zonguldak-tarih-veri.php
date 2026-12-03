@@ -103,7 +103,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         wp_enqueue_style(
             'hmt-zonguldak-history-unique',
             plugins_url('assets/history.css', __FILE__),
-            [], '1.1.1-size-4'
+            [], '1.1.1-size-5'
         );
     }
 
