@@ -176,10 +176,8 @@ final class HMT_IP_Motion_City {
                 return $url;
             }
         }
-        // The EN restaurants header has no editorial owner, so it renders the approved
-        // identity itself. TR restaurants and the other approved topics keep the hero
-        // their Design Center editorial already renders at this same identity.
-        if ($topic === 'restaurants' && $lang === 'en') {
+        // The shared restaurant editorial uses the same approved cover in both languages.
+        if ($topic === 'restaurants') {
             $approved = self::approved_cover($city, $topic, $lang);
             if ($approved !== '') {
                 return $approved;
