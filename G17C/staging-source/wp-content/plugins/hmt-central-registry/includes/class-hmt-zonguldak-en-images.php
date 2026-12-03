@@ -181,10 +181,9 @@ final class HMT_Registry_Zonguldak_En_Images {
     }
 
     private static function apply_selected_cover(string $html, string $topic, array $cover): string {
-        $hero_classes = array('shopping' => 'hmt-shop-native-photo', 'sports' => 'hmts-hero-img');
-        if (isset($hero_classes[$topic])) {
+        if ($topic === 'sports') {
             $hero = new WP_HTML_Tag_Processor($html);
-            if ($hero->next_tag(array('tag_name' => 'IMG', 'class_name' => $hero_classes[$topic]))) {
+            if ($hero->next_tag(array('tag_name' => 'IMG', 'class_name' => 'hmts-hero-img'))) {
                 $old = $hero->get_attribute('src');
                 self::update_cover_tag($hero, $cover);
                 $html = $hero->get_updated_html();
