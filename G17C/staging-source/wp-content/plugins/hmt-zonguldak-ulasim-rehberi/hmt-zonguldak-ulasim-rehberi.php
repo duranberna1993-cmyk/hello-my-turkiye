@@ -68,7 +68,7 @@ final class HMT_Transport_Beach_Parity {
                 wp_enqueue_script('hmt-transport-beach-deck',plugins_url('assets/beaches-photo-deck.js',$root),array(),HMT_DC_VERSION,true);
         }
         wp_enqueue_style('hmt-transport-parity',plugins_url('assets/transport.css',__FILE__),array('hmt-transport-beach-reference'),self::VERSION);
-        wp_enqueue_script('hmt-transport-parity',plugins_url('assets/transport.js',__FILE__),array(),self::VERSION,true);
+        wp_enqueue_script('hmt-transport-parity',plugins_url('assets/transport.js',__FILE__),array(),self::VERSION.'-search-1',true);
     }
     private static function data(){
         $p=plugin_dir_path(__FILE__).'content'.(self::is_en()?'.en':'').'.json';
@@ -283,7 +283,7 @@ final class HMT_Transport_Beach_Parity {
     private static function booking_form(){
         $en=self::is_en();ob_start(); ?>
         <section class="hmt-transport-booking" id="hmtz-bilet"><span class="hmt-beach-kicker"><?php echo esc_html($en?'BILET.COM · AFFILIATE LINK':'BİLET.COM · ORTAKLIK BAĞLANTISI'); ?></span><h2><?php echo esc_html($en?'Find a Coach Ticket for Your Journey':'Otobüs Biletini Yolculuğunuza Göre Arayın'); ?></h2>
-          <p><?php echo esc_html($en?'Choose your departure, destination and travel date here first. Because no verified Bilet.com affiliate connection accepting date and route parameters was available, you may need to enter the same details again on Bilet.com.':'Önce nereden hareket edeceğinizi, nereye gideceğinizi ve tarihinizi Hello My Türkiye\'de belirleyin. Bilet.com\'un tarih ve güzergâh parametrelerini kabul eden doğrulanmış bir ortaklık API bağlantısı bulunmadığı için aynı bilgileri Bilet.com\'da tekrar girmeniz gerekebilir.'); ?></p>
+          <p><?php echo esc_html($en?'Choose your departure, destination and travel date to open the matching Bilet.com search. For a stop outside the suggestions, use the direct link.':'Bilet.com\'da seçtiğiniz güzergâh ve tarihle sefer aramak için kalkış ve varış noktalarını seçin. Önerilerde bulunmayan duraklar için doğrudan bağlantıyı kullanın.'); ?></p>
           <form id="hmtz-bilet-form" class="hmt-transport-booking-form" novalidate>
             <label><?php echo esc_html($en?'Departure point':'Kalkış noktası'); ?><input id="hmtz-from" name="from" type="text" list="hmtz-cities" placeholder="<?php echo esc_attr($en?'e.g. Istanbul':'Ör. İstanbul'); ?>" maxlength="70" required></label>
             <label><?php echo esc_html($en?'Destination':'Varış noktası'); ?><input id="hmtz-to" name="to" type="text" list="hmtz-cities" value="Zonguldak" maxlength="70" required></label>
