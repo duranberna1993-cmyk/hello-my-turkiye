@@ -783,7 +783,8 @@ final class HMT_Registry_Health_First_Content {
         self::add_class($bottom, 'hmt-medical-bottom-banner');
         $after = $more->nextSibling;
         foreach ($layout['after'] as $section) {
-            $shell->insertBefore(self::section($document, $section, $nodes), $after);
+            $anchor = is_array($section) && ($section['id'] ?? '') === 'hmt-medical-faq' ? $more : $after;
+            $shell->insertBefore(self::section($document, $section, $nodes), $anchor);
         }
         return true;
     }
