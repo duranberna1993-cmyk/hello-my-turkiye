@@ -168,7 +168,7 @@ final class HMT_IP_Motion_City {
         // header. Other topics keep their thematic artwork.
         $guide_ids = array(
             'history'=>9685, 'beaches'=>9577, 'education'=>9676,
-            'sports'=>9790, 'municipality'=>9658, 'events'=>9439, 'about'=>9658,
+            'sports'=>9790, 'economy'=>9759, 'municipality'=>9658, 'events'=>9439, 'about'=>9658,
         );
         if (isset($guide_ids[$topic]) && wp_attachment_is_image($guide_ids[$topic])) {
             $url = wp_get_attachment_image_url($guide_ids[$topic], 'full');
