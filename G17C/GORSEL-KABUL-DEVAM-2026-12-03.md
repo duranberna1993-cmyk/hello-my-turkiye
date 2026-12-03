@@ -124,3 +124,30 @@ Başlangıç `8247d4104a06e47dd4e76d0bde97823c62f91ffc`. Kullanıcı mevcut Zong
 Yedek `/home/hellomyt/HMT-G17C-PLANLAYICI.m25d0r_v/` dizininde. Dört kaynak eklentiye göre aynı göreli yollarda yedeklendi. Bu yedek Ulaşım'da çalıştığı doğrulanan arama sürümünü içerir. Planlayıcı geri dönüşü için bu dizindeki dört dosyayı yalnız staging `wp-content/plugins/` altındaki karşılıklarına geri yükle. Üç PHP dosyası sözdizimi kontrolünden geçti. Planlayıcı kaynak commit'leri `0805a14b56969b7b28d7ed8b12005d77e1340a9e`, `794cbe376fe25a775dadc7a16540be58cc5e3750`, `95ab2f1f38dbcb027e917ad13582c7b211a821b6`, `3e8d5acf2aca53be37b794a905ff59496a76c8d8`.
 
 Nihai durum. Tatil Planlayıcı'nın hedefli teknik kabulü tamamlandı. Kullanıcının Planlayıcı görsel onayı ve 44–49 raporlarının tam eşdeğerlik kanıtı açık. G18'e ve diğer illere geçilmedi.
+
+
+## Tatil Planlayıcı EN · Türkçe yerleşim eşitliği
+
+Başlangıç `901033e758455f846a63f20d17346156da6e9970`. Yalnız staging Zonguldak Tatil Planlayıcı EN rotası etkinleştirildi. Tasarım Merkezi'nin mevcut Türkçe yerleşim üreticisi, aynı stillerle EN'e uygulandı. Ekran sırası kapak, beş numaralı seyahat rehberi ve iki rota kartı, planlama formu, üst işletme vitrini, GetYourGuide/Bilet.com, ilçeler, 15 rehber konusu, alt işletme vitrini ve footer. Sloganlar **Get to know the city · Plan your route** ve **Explore the districts**.
+
+Chrome'da 1280 px'de iki tam sayfa görünümü kapaktan footer'a karşılaştırıldı. Türkçe referans, değişiklik öncesi ve sonrası aynı bölüm sırasını ve ölçüleri verdi. İki dilde üç sütunlu üst ve alt vitrinler, aynı işletme sırası ve aynı altı fotoğraf görüldü. Kaydırma sonrası altı fotoğraf iki dilde de doğal boyutla yüklendi. Ana kapak 560 px, kapak başlığı 128 px, açıklama 20 px. Rehber ve rota ızgaralarının genişliği 1153 px, planlama alanı 1191 px, ilçe bölümünün iç boşluğu 38 px, footer iç boşluğu 64 px. İki dilde 8 plan tercihi, 1–30 gün, 8 ilçe ve 15 SVG rehber ikonu korundu. Metin sarımından kaynaklanan yükseklik farkları var.
+
+| Vitrin | Sırayla işletme kimlikleri |
+| --- | --- |
+| Üst | 9172, 9217, 9174 |
+| Alt | 9173, 9166, 9155 |
+
+Altı sahiplenme bağlantısı `/en/claim-your-business/` ve doğru `listing_id` değerini kullanıyor. Altı mevcut Directorist kaydının Polylang'da İngilizce karşılığı yok. `?lang=en` denemesi Dedeman detayını Türkçe döndürdü. Bu yüzden detay bağlantıları doğru özgün kayda `hreflang=tr` ile gidiyor ve üretici yayımlanmış karşılıklı EN çeviri bulunduğunda onu tercih ediyor. Kapsam dışında yeni işletme sayfası açılmadı.
+
+Mevcut Footer Bridge, yalnız bu EN rotada karşılıklı Polylang eşlemesi doğrulanan **Privacy Policy, Cookie Policy, Terms and Conditions, About us** ve **Contact** bağlantılarını aynı yerleşime ekliyor. Genel footer tasarımı korundu. Planlama motoru, rota ve bütçe hesapları, ortak Bilet.com kodu, affiliate bağlantıları ve 15 konulu rehber kaynakları bu değişiklikte düzenlenmedi. Başarılı işlem testleri tekrarlanmadı.
+
+Yedek `/home/hellomyt/HMT-G17C-PLANLAYICI-EN.bvfbbij0/`. Geri dönüşte dört kaynak, yedekteki göreli yollarıyla yalnız staging `wp-content/plugins/` altına geri yüklenir. Üç PHP dosyası sözdizimi kontrolünden geçti.
+
+| Kaynak | GitHub commit | Kurulu SHA-256 |
+| --- | --- | --- |
+| `hmt-design-center/hmt-design-center.php` | `231c48f478c89b60c308b1f4f87fe61d0e2edd54` | `13600ecd8890481db8d2997eaee098e23a592fd1cebc93b7720a43c08a4dfc8a` |
+| `hmt-design-center/assets/center.css` | `a120a92df5ce9ce723d95d9a45368abd2b345b38` | `aabd031378fdd1ea7277a229a37dd397a00db06540e575ec96d9ea753c619937` |
+| `hmt-central-banner/hmt-central-banner.php` | `8ff3250872c7cdbb8978bf10562c699897abea69` | `9b10ab785523b91707eada9e0a56da15da8ad7ff76a53b6bfeb837bd71037b67` |
+| `hmt-footer-bridge/hmt-footer-bridge.php` | `d057c7e880d478b867477ff502b6202b40fe671a` | `1fbfe8065e800f2c5157a792c52ab58e295c98b1ac8a1b21dfdbfd943f41c9b4` |
+
+Canlı siteye, diğer konu sayfalarına ve Türkçe Planlayıcı'ya değişiklik uygulanmadı. Nihai görsel onay kullanıcıya ait.
