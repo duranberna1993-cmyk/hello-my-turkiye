@@ -34,6 +34,7 @@ add_filter('body_class',function($classes){
         $classes[]='hmt-dc-active';
         $classes[]='hmt-zonguldak-wide-design';
         $classes[]='hmt-tienne-font-preview';
+        if (hmt_dc_holiday_en_route()) $classes[]='hmt-dc-holiday-en';
     }
     return $classes;
 },30);
@@ -453,7 +454,11 @@ function hmt_dc_holiday_replace_once($subject, $old, $new = '') {
     if (!is_string($old) || $old === '' || substr_count($subject, $old) !== 1) return false;
     return str_replace($old, $new, $subject);
 }
-function hmt_dc_holiday_layout($content) {
+function hmt_dc_holiday_en_route() {
+    return function_exists('hmtzhb_is_target_route') && function_exists('hmtzhb_staging_language')
+        && hmtzhb_is_target_route() && hmtzhb_staging_language() === 'en';
+}
+function hmt_dc_holiday_layout($content, $en = false) {
     if (!is_string($content) || strpos($content, '<!-- hmt-dc-holiday-layout-v1 -->') !== false
         || strpos($content, 'data-hmt-zonguldak-planner="1"') === false
         || substr_count($content, 'id="hmtip-topic-guide"') !== 1
@@ -464,6 +469,10 @@ function hmt_dc_holiday_layout($content) {
     $guide_open = '<section class="hmtip__topicbody hmtmotion__topicbody" id="hmtip-topic-guide">';
     $guide_at = strpos($content, $guide_open);
     $title = '<h2 class="hmtip__sectiontitle">Tatil Planlayıcı · Zonguldak</h2>';
+    if ($en && $guide_at !== false
+        && preg_match('~^\s*(<h2\b[^>]*>Holiday Planner · Zonguldak</h2>)~u', substr($content, $guide_at + strlen($guide_open)), $heading)) {
+        $title = $heading[1];
+    }
     $title_at = $guide_at !== false ? strpos($content, $title, $guide_at) : false;
     $planner_at = strpos($content, '<section class="hmtz-planner" data-hmt-zonguldak-planner="1"');
     $banner_at = strpos($content, '<div class="hmtcb-topic-placement" data-hmtcb-topic="holiday_planner" data-hmtcb-placement="top">');
@@ -480,7 +489,7 @@ function hmt_dc_holiday_layout($content) {
         $planner .= $noscript[0];
         $form_after += strlen($noscript[0]);
     }
-    $first_at = strpos($content, '<p>PLANLAMAYA BAŞLAMADAN:', $form_after);
+    $first_at = strpos($content, $en ? '<p>BEFORE PLANNING:' : '<p>PLANLAMAYA BAŞLAMADAN:', $form_after);
     if ($first_at === false || $first_at - $form_after > 3000) return $content;
     $prefixes = array(
         'PLANLAMAYA BAŞLAMADAN:',
@@ -493,6 +502,10 @@ function hmt_dc_holiday_layout($content) {
         'Planlamaya başlamadan','1 günlük merkez odaklı örnek','2–3 günlük seçenek',
         'Doğa ve aile','Konaklama ve yemek'
     );
+    if ($en) {
+        $prefixes = array('BEFORE PLANNING:', 'ONE DAY IN CENTRAL ZONGULDAK:', 'TWO OR THREE DAYS:', 'NATURE AND FAMILIES:', 'STAYS AND FOOD:');
+        $labels = array('Before you plan', 'One day in central Zonguldak', 'A two- or three-day trip', 'Nature and families', 'Stays and food');
+    }
     $cursor = $first_at;
     $tips = '';
     foreach ($prefixes as $i => $prefix) {
@@ -501,12 +514,13 @@ function hmt_dc_holiday_layout($content) {
         $detail = trim(substr($m[1], strlen($prefix)));
         if ($detail === '') return $content;
         $tips .= '<article class="hmt-dc-holiday-tip"><span class="hmt-dc-holiday-tip-no">0' . ($i + 1)
-            . ' / SEYAHAT REHBERİ</span><h3>' . htmlspecialchars($labels[$i], ENT_QUOTES, 'UTF-8')
+            . ($en ? ' / TRAVEL GUIDE' : ' / SEYAHAT REHBERİ') . '</span><h3>' . htmlspecialchars($labels[$i], ENT_QUOTES, 'UTF-8')
             . '</h3><p>' . $detail . '</p></article>';
         $cursor += strlen($m[0]);
     }
     $routes = '';
-    $route_titles = array('Bir günü dolu ama rahat geçirin','İkinci günü ilçelere ayırın');
+    $route_titles = $en ? array('Build an unhurried day', 'Save the second day for a district')
+        : array('Bir günü dolu ama rahat geçirin','İkinci günü ilçelere ayırın');
     foreach ($route_titles as $i => $expected_title) {
         $open = '<section class="hmtmotion__topic-section" id="hmtip-guide-section-' . $i . '">';
         if (substr($content, $cursor, strlen($open)) !== $open) {
@@ -522,9 +536,11 @@ function hmt_dc_holiday_layout($content) {
     if (substr_count($content, $original_editorial) !== 1) return $content;
     $intro = '<!-- hmt-dc-holiday-layout-v1 -->'
         . '<section class="hmt-dc-holiday-editorial" aria-labelledby="hmt-dc-holiday-guide-title">'
-        . '<span class="hmt-dc-holiday-kicker">ŞEHRİ TANI · ROTANI BELİRLE</span>'
-        . '<h2 class="hmtip__sectiontitle" id="hmt-dc-holiday-guide-title">Tatil Planlayıcı · Zonguldak</h2>'
-        . '<p class="hmt-dc-holiday-lead">Zonguldak’ta bir günlük geziden uzun bir tatil rotasına kadar, önce yolculuğunuzun temel kararlarını belirleyin.</p>'
+        . '<span class="hmt-dc-holiday-kicker">' . ($en ? 'GET TO KNOW THE CITY · PLAN YOUR ROUTE' : 'ŞEHRİ TANI · ROTANI BELİRLE') . '</span>'
+        . '<h2 class="hmtip__sectiontitle" id="hmt-dc-holiday-guide-title">' . ($en ? 'Holiday Planner · Zonguldak' : 'Tatil Planlayıcı · Zonguldak') . '</h2>'
+        . '<p class="hmt-dc-holiday-lead">' . ($en
+            ? 'From a day trip to a longer stay, start with the key decisions for your visit to Zonguldak.'
+            : 'Zonguldak’ta bir günlük geziden uzun bir tatil rotasına kadar, önce yolculuğunuzun temel kararlarını belirleyin.') . '</p>'
         . '<div class="hmt-dc-holiday-tips">' . $tips . '</div>'
         . '<div class="hmt-dc-holiday-route-grid">' . $routes . '</div>'
         . '</section>';
@@ -546,15 +562,16 @@ function hmt_dc_holiday_layout($content) {
     // visible editorial eyebrow. No district card or button is touched.
     $district_open = '<section id="hmtip-district-guide" class="hmtmotion__district-guide" aria-labelledby="hmt-district-title">';
     if (substr_count($content, $district_open) === 1) {
-        $content = str_replace($district_open, $district_open . '<span class="hmt-dc-holiday-kicker">İLÇELERİ KEŞFET</span>', $content);
+        $content = str_replace($district_open, $district_open . '<span class="hmt-dc-holiday-kicker">' . ($en ? 'EXPLORE THE DISTRICTS' : 'İLÇELERİ KEŞFET') . '</span>', $content);
     }
     return $content;
 }
 add_filter('the_content', function ($content) {
-    if (!hmt_dc_enabled() || is_admin() || !is_page(6984)
+    $en = hmt_dc_holiday_en_route();
+    if (!hmt_dc_enabled() || is_admin() || (!is_page(6984) && !$en)
         || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
         || wp_unslash($_GET['hmt_konu']) !== 'holiday_planner') return $content;
-    $changed = hmt_dc_holiday_layout($content);
+    $changed = hmt_dc_holiday_layout($content, $en);
     return is_string($changed) ? $changed : $content;
 }, 3000);
 
