@@ -68,6 +68,12 @@ final class HMT_Transport_Beach_Parity {
                 wp_enqueue_script('hmt-transport-beach-deck',plugins_url('assets/beaches-photo-deck.js',$root),array(),HMT_DC_VERSION,true);
         }
         wp_enqueue_style('hmt-transport-parity',plugins_url('assets/transport.css',__FILE__),array('hmt-transport-beach-reference'),self::VERSION);
+        self::booking_assets();
+    }
+    public static function booking_assets(bool $include_style = false): void {
+        if ($include_style) {
+            wp_enqueue_style('hmt-transport-parity', plugins_url('assets/transport.css', __FILE__), array(), self::VERSION);
+        }
         wp_enqueue_script('hmt-transport-parity',plugins_url('assets/transport.js',__FILE__),array(),self::VERSION.'-search-1',true);
     }
     private static function data(){
@@ -280,8 +286,8 @@ final class HMT_Transport_Beach_Parity {
         foreach((array)$x['paras'] as $p)$out.='<p>'.esc_html($p).'</p>';
         return $out.'<div class="hmt-beach-card-actions">'.self::links($x['links']).'</div></article>';
     }
-    private static function booking_form(){
-        $en=self::is_en();ob_start(); ?>
+    public static function booking_form(?bool $en = null){
+        $en=$en ?? self::is_en();ob_start(); ?>
         <section class="hmt-transport-booking" id="hmtz-bilet"><span class="hmt-beach-kicker"><?php echo esc_html($en?'BILET.COM · AFFILIATE LINK':'BİLET.COM · ORTAKLIK BAĞLANTISI'); ?></span><h2><?php echo esc_html($en?'Find a Coach Ticket for Your Journey':'Otobüs Biletini Yolculuğunuza Göre Arayın'); ?></h2>
           <p><?php echo esc_html($en?'Choose your departure, destination and travel date to open the matching Bilet.com search. For a stop outside the suggestions, use the direct link.':'Bilet.com\'da seçtiğiniz güzergâh ve tarihle sefer aramak için kalkış ve varış noktalarını seçin. Önerilerde bulunmayan duraklar için doğrudan bağlantıyı kullanın.'); ?></p>
           <form id="hmtz-bilet-form" class="hmt-transport-booking-form" novalidate>
