@@ -44,3 +44,21 @@ Nihai durum: kullanıcı görsel onayı bekliyor. Çalışma kapsamı Zonguldak 
 Ek staging geri dönüş dizinleri `/home/hellomyt/` altında: `HMT-G17C-ETKINLIK-EN-GIRIS.6i7amtvs`, `HMT-G17C-KART-FOTO.d4u5usno`, `HMT-G17C-ULASIM-KAPAK.hv6xsubg`, `HMT-G17C-ETKINLIK-SCHEMA.9_xo4wa3`, `HMT-G17C-TARIH-FOTO-SEO.pgpnrfkk`. Fotoğraf denemesi kanıtları `HMT-G17C-FOTO-DENETIM.fbwxxz2e`, `HMT-G17C-FOTO-TEKRAR.2fg6m89a`, `HMT-G17C-ETKINLIK-SECIM.bvetq_2g`, `HMT-G17C-TARIH-SECIM.s_rnwkks` dizinlerinde.
 
 Teknik devam noktası, yukarıdaki beş konu çiftinin fotoğraf üreticileridir. Kullanıcı görsel onayı bekleniyor.
+
+## Teknik devam kaydı · 3 Aralık 2026
+
+Başlangıç `3b2721ec1019d6a982cbc2568aef69ced665eb12`. Sadece staging alanında mevcut Merkezî Kayıt fotoğraf kaynağı güncellendi. Kaynak commit’i `7b75979867315c660443609acc8b1e8e6d868e7d`. Spor ve Hakkında TR/EN kapakları seçimi izledi. Alışveriş, Spor, Hakkında, Gezilecek Yerler ve Eğitim TR/EN için OG, Twitter ve Schema seçimi izledi. PHP sözdizimi kontrolü geçti.
+
+| Ölçüm | Hedefli tekrar | Kümülatif |
+| --- | --- | --- |
+| Görünür kapak | 4/6 | 42/44 |
+| OG | 10/10 | 44/44 |
+| Twitter | 10/10 | 44/44 |
+| Schema | 10/10 | 44/44 |
+| Fotoğraflı kart | Bu tur çalıştırılmadı | Önceki 6/6 |
+
+Fotoğraf tablosu, staging'in anonim ve sertifikası doğrulanan HTTPS yanıt HTML'ini ölçer. Görsel tarayıcı kabulü olarak sayılmaz. Önceki nottaki 390 ve 1440 px Chromium ölçümleri doğrulanmış HTTPS yanıtlarının aktarımıyla yapıldı. Bu tur aynı yöntemle denenen Alışveriş sahiplenme tıklamaları (TR/EN) ve Ulaşım sayfa açılışları (TR/EN) zaman aşımına uğradı. Gerçek sahiplenme akışı ve bilet formu gönderimi için işlev kabulü açık. Bu değişikliklerin doğrudan Chrome görsel ölçümü ayrıca açık. Bu tur sertifika güveni değiştirilmedi.
+
+Geçici fotoğraf seçiminde 9660 numaralı medya kullanıldı. Sonrasında Tasarım Merkezi seçimi önceki değerine birebir döndü. Doğrulama ve seçenek yedeği staging üzerinde `/home/hellomyt/HMT-G17C-BES-KONU-SECIM.j0aljq4n/{results.json,option.json}`. Değişen kayıt kaynağının önceki sürümü `/home/hellomyt/HMT-G17C-BES-KONU-FOTO.wjvyjldz/class-hmt-zonguldak-en-images.php`. Kurulu SHA-256 `2d4e7ec4995b3aa2e7ca5c2626cb4d7ceca5943d06d5a3839b8e8d33fc19ab55`.
+
+Kesin devam noktası: Alışveriş’in mevcut `hmt-shopping-native-bridge.php` dosyasındaki `hmt_shop_native_rewrite()` kapağı sabit 9821 numaralı medyayla yeniden oluşturuyor. Geçerli Tasarım Merkezi seçimini mevcut kapak üreticisine bağla. Seçim olmadığında 9821 varsayılanını ve referans tasarımı koru. Merkezî Kayıt kaynağındaki Alışveriş kapak denemesini kaldırıp paylaşım verisi bağlantısını koru. Yalnız açık iki Alışveriş kapağını tekrar ölç ve geçici seçimi geri yükle. 44–49 kayıtları eşdeğerlik ispatlanana kadar mevcut durumda. Nihai görsel kabul kullanıcıya ait.
