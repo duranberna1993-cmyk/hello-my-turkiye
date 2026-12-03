@@ -34,6 +34,8 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         add_filter('rank_math/opengraph/twitter/og_title', [__CLASS__, 'seo_title'], 999);
         add_filter('rank_math/opengraph/twitter/og_description', [__CLASS__, 'seo_description'], 999);
         add_filter('rank_math/opengraph/twitter/og_image', [__CLASS__, 'seo_image'], 999);
+        add_filter('rank_math/opengraph/twitter/image', [__CLASS__, 'seo_image'], 999);
+        add_filter('rank_math/json_ld', [__CLASS__, 'seo_graph'], 999999);
     }
 
     private static function target(): bool {
@@ -331,6 +333,22 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
     }
     public static function seo_canonical($value) {
         return self::target() ? add_query_arg('hmt_konu', 'history', hmt_g15_root_url()) : $value;
+    }
+    public static function seo_graph($graph) {
+        if (!self::target() || !is_array($graph)) { return $graph; }
+        $id = self::hero_media_id(hmt_g15_lang());
+        if ($id === self::HERO_MEDIA_ID) { return $graph; }
+        $media = wp_get_attachment_image_src($id, 'full');
+        if (!$media) { return $graph; }
+        $image = ['@type' => 'ImageObject', 'url' => $media[0], 'width' => $media[1], 'height' => $media[2]];
+        foreach ($graph as &$entry) {
+            if (!is_array($entry)) { continue; }
+            $types = (array) ($entry['@type'] ?? []);
+            if (array_intersect($types, ['WebPage', 'CollectionPage'])) { $entry['primaryImageOfPage'] = $image; }
+            if (array_intersect($types, ['Article', 'BlogPosting'])) { $entry['image'] = $image; }
+        }
+        unset($entry);
+        return $graph;
     }
     public static function seo_image($value) {
         if (!self::target()) { return $value; }
