@@ -131,6 +131,7 @@ function hmt_events_cover() {
                 'width' => $media[1],
                 'height' => $media[2],
                 'srcset' => wp_get_attachment_image_srcset($selected, 'full') ?: '',
+                'selected' => true,
                 'alt' => $alt !== '' ? $alt : ($lang === 'en' ? 'Events in Zonguldak' : 'Zonguldak etkinlikleri'),
             );
         }
@@ -148,6 +149,20 @@ function hmt_events_cover() {
 function hmt_events_seo_image() {
     return hmt_events_cover()['url'];
 }
+add_filter('rank_math/json_ld', function ($graph) {
+    if (!hmt_events_intro_only_scope() || !is_array($graph)) { return $graph; }
+    $cover = hmt_events_cover();
+    if (empty($cover['selected'])) { return $graph; }
+    $image = array('@type' => 'ImageObject', 'url' => $cover['url'], 'width' => $cover['width'], 'height' => $cover['height']);
+    foreach ($graph as &$entry) {
+        if (!is_array($entry)) { continue; }
+        $types = (array) ($entry['@type'] ?? array());
+        if (array_intersect($types, array('WebPage', 'CollectionPage'))) { $entry['primaryImageOfPage'] = $image; }
+        if (array_intersect($types, array('Article', 'BlogPosting'))) { $entry['image'] = $image; }
+    }
+    unset($entry);
+    return $graph;
+}, 999999);
 function hmt_events_seo_focus() {
     return hmt_g15_lang()==='en'
         ? 'Zonguldak events, Zonguldak festivals, Zonguldak concerts, Zonguldak theatre'
