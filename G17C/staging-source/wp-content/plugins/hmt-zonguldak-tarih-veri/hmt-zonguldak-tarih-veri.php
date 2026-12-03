@@ -90,11 +90,20 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         return $current;
     }
 
+    private static function hero_media_id($lang) {
+        $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'history', $lang);
+        if ($selected > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($selected)) {
+            return $selected;
+        }
+        return self::HERO_MEDIA_ID;
+    }
+
     public static function hero($profile, $city, $lang) {
-        if (!self::target() || $city !== 'zonguldak' || !in_array($lang,['tr','en'],true) ||
-            !wp_attachment_is_image(self::HERO_MEDIA_ID)) { return $profile; }
+        if (!self::target() || $city !== 'zonguldak' || !in_array($lang,['tr','en'],true)) { return $profile; }
+        $image_id = self::hero_media_id($lang);
+        if (!wp_attachment_is_image($image_id)) { return $profile; }
         if (!is_array($profile)) { $profile = []; }
-        $profile['image_id'] = self::HERO_MEDIA_ID;
+        $profile['image_id'] = $image_id;
         return $profile;
     }
 
@@ -230,11 +239,19 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             '<section class="hmtip hmtip--motion hmtip--topic hmt-zk-history" lang="' . $lang . '">',
             $html
         );
-        $hero = wp_get_attachment_image_url(self::HERO_MEDIA_ID, 'full');
+        $hero_id = self::hero_media_id($lang);
+        $hero = wp_get_attachment_image_url($hero_id, 'full');
         if ($hero) {
-            $hero_alt = $en
-                ? 'Zonguldak Miners’ Monument, commemorating the city’s hard-coal heritage'
-                : 'Zonguldak Madenciler Anıtı; kentteki taşkömürü madenciliğinin tarihî mirası';
+            if ($hero_id === self::HERO_MEDIA_ID) {
+                $hero_alt = $en
+                    ? 'Zonguldak Miners’ Monument, commemorating the city’s hard-coal heritage'
+                    : 'Zonguldak Madenciler Anıtı; kentteki taşkömürü madenciliğinin tarihî mirası';
+            } else {
+                $hero_alt = trim((string) get_post_meta($hero_id, '_wp_attachment_image_alt', true));
+                if ($hero_alt === '') {
+                    $hero_alt = $en ? 'Zonguldak history and culture' : 'Zonguldak tarihi ve kültürü';
+                }
+            }
             $new_img = '<img src="' . esc_url($hero) . '" alt="' . esc_attr($hero_alt) . '" fetchpriority="high" decoding="async">';
             $html = preg_replace_callback(
                 '~(<header class="hmtip__hero hmtmotion__cover">\s*)<img\b[^>]*>~s',
@@ -317,7 +334,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
     }
     public static function seo_image($value) {
         if (!self::target()) { return $value; }
-        $url = wp_get_attachment_image_url(self::HERO_MEDIA_ID, 'full');
+        $url = wp_get_attachment_image_url(self::hero_media_id(hmt_g15_lang()), 'full');
         return $url ?: $value;
     }
 }
