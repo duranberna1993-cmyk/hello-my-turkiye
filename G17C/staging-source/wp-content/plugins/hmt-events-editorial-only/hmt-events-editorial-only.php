@@ -111,8 +111,34 @@ function hmt_events_seo_description() {
 function hmt_events_seo_url() {
     return hmt_g15_canonical('events');
 }
+function hmt_events_cover() {
+    $lang = hmt_g15_lang() === 'en' ? 'en' : 'tr';
+    $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'events', $lang);
+    if ($selected > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($selected)) {
+        $media = wp_get_attachment_image_src($selected, 'full');
+        if ($media) {
+            $alt = trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true));
+            return array(
+                'url' => $media[0],
+                'width' => $media[1],
+                'height' => $media[2],
+                'srcset' => wp_get_attachment_image_srcset($selected, 'full') ?: '',
+                'alt' => $alt !== '' ? $alt : ($lang === 'en' ? 'Events in Zonguldak' : 'Zonguldak etkinlikleri'),
+            );
+        }
+    }
+
+    $url = content_url('/uploads/2026/11/hmt-events-pixabay-festival.jpg');
+    return array(
+        'url' => $url,
+        'width' => 1280,
+        'height' => 853,
+        'srcset' => content_url('/uploads/2026/11/hmt-events-pixabay-festival-768x512.jpg') . ' 768w, ' . $url . ' 1280w',
+        'alt' => $lang === 'en' ? 'A live concert stage and audience; illustrative event image' : 'Canlı konser sahnesi ve izleyiciler; temsili etkinlik görseli',
+    );
+}
 function hmt_events_seo_image() {
-    return content_url('/uploads/2026/11/hmt-events-pixabay-festival.jpg');
+    return hmt_events_cover()['url'];
 }
 function hmt_events_seo_focus() {
     return hmt_g15_lang()==='en'
@@ -214,12 +240,13 @@ add_filter('the_content', function($content) {
     // Actual HTML image with natural dimensions and a responsive srcset.
     // The browser script moves the image into the hero if the shortcode wraps the city badge.
     if (strpos($content, 'id="hmt-events-hero-photo"') === false) {
+        $cover = hmt_events_cover();
+        $responsive = $cover['srcset'] !== ''
+            ? 'srcset="' . esc_attr($cover['srcset']) . '" sizes="(max-width:760px) 100vw, 1200px" ' : '';
         $img = '<img id="hmt-events-hero-photo" class="hmt-events-hero-photo" '
-             . 'src="' . esc_url(hmt_events_seo_image()) . '" '
-             . 'srcset="' . esc_url(content_url('/uploads/2026/11/hmt-events-pixabay-festival-768x512.jpg')) . ' 768w, '
-             . esc_url(content_url('/uploads/2026/11/hmt-events-pixabay-festival.jpg')) . ' 1280w" '
-             . 'sizes="(max-width:760px) 100vw, 1200px" width="1280" height="853" '
-             . 'alt="' . esc_attr($en?'A live concert stage and audience; illustrative event image':'Canlı konser sahnesi ve izleyiciler; temsili etkinlik görseli') . '" '
+             . 'src="' . esc_url($cover['url']) . '" ' . $responsive
+             . 'width="' . (int) $cover['width'] . '" height="' . (int) $cover['height'] . '" '
+             . 'alt="' . esc_attr($cover['alt']) . '" '
              . 'loading="eager" decoding="async" fetchpriority="high">';
         $content = preg_replace('~(<span\b[^>]*\bhmt-events-hero-city-pill\b[^>]*>)~iu', $img . '$1', $content, 1);
     }
@@ -257,9 +284,10 @@ HMT_EVENTS_INTRO;
 
 add_action('wp_head', function () {
     if (!hmt_events_intro_only_scope()) { return; }
-    echo '<link rel="preload" as="image" href="' . esc_url(hmt_events_seo_image()) . '" imagesrcset="'
-      . esc_url(content_url('/uploads/2026/11/hmt-events-pixabay-festival-768x512.jpg')) . ' 768w, '
-      . esc_url(hmt_events_seo_image()) . ' 1280w" imagesizes="(max-width:760px) 100vw, 1200px" fetchpriority="high">' . "\n";
+    $cover = hmt_events_cover();
+    $responsive = $cover['srcset'] !== ''
+        ? ' imagesrcset="' . esc_attr($cover['srcset']) . '" imagesizes="(max-width:760px) 100vw, 1200px"' : '';
+    echo '<link rel="preload" as="image" href="' . esc_url($cover['url']) . '"' . $responsive . ' fetchpriority="high">' . "\n";
 }, 3);
 
 
