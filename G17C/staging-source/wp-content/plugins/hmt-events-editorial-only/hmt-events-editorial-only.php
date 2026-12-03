@@ -63,7 +63,8 @@ add_filter('the_content', function ($content) {
     if (!hmt_events_intro_only_scope() || !is_main_query() || !in_the_loop()) { return $content; }
     if (hmt_g15_lang() === 'en') {
         $file = plugin_dir_path(__FILE__) . 'assets/events-en-server.html';
-        if (!is_readable($file) || strpos($content, 'id="hmt-events-en-server"') !== false) {
+        if (!is_readable($file) || strpos($content, 'id="hmt-events-editorial-intro"') !== false
+            || strpos($content, 'id="hmt-events-en-server"') !== false) {
             return $content;
         }
         $html = file_get_contents($file);
@@ -75,7 +76,14 @@ add_filter('the_content', function ($content) {
             return $content . "\n" . $html;
         }
         $start = $match[0][1];
-        $content .= "\n" . substr($html, 0, $start);
+        $intro = substr($html, 0, $start);
+        $cover = strpos($content, 'hmtmotion__cover');
+        $close = $cover !== false ? strpos($content, '</header>', $cover) : false;
+        if ($close !== false) {
+            $content = substr_replace($content, $intro, $close + strlen('</header>'), 0);
+        } else {
+            $content .= "\n" . $intro;
+        }
         return hmt_events_insert_before_district($content, substr($html, $start));
     }
 
