@@ -62,3 +62,36 @@ Fotoğraf tablosu, staging'in anonim ve sertifikası doğrulanan HTTPS yanıt HT
 Geçici fotoğraf seçiminde 9660 numaralı medya kullanıldı. Sonrasında Tasarım Merkezi seçimi önceki değerine birebir döndü. Doğrulama ve seçenek yedeği staging üzerinde `/home/hellomyt/HMT-G17C-BES-KONU-SECIM.j0aljq4n/{results.json,option.json}`. Değişen kayıt kaynağının önceki sürümü `/home/hellomyt/HMT-G17C-BES-KONU-FOTO.wjvyjldz/class-hmt-zonguldak-en-images.php`. Kurulu SHA-256 `2d4e7ec4995b3aa2e7ca5c2626cb4d7ceca5943d06d5a3839b8e8d33fc19ab55`.
 
 Kesin devam noktası: Alışveriş’in mevcut `hmt-shopping-native-bridge.php` dosyasındaki `hmt_shop_native_rewrite()` kapağı sabit 9821 numaralı medyayla yeniden oluşturuyor. Geçerli Tasarım Merkezi seçimini mevcut kapak üreticisine bağla. Seçim olmadığında 9821 varsayılanını ve referans tasarımı koru. Merkezî Kayıt kaynağındaki Alışveriş kapak denemesini kaldırıp paylaşım verisi bağlantısını koru. Yalnız açık iki Alışveriş kapağını tekrar ölç ve geçici seçimi geri yükle. 44–49 kayıtları eşdeğerlik ispatlanana kadar mevcut durumda. Nihai görsel kabul kullanıcıya ait.
+
+
+## Kesintisiz devam · Alışveriş ve tarayıcı kabulü
+
+Başlangıç `8b54b2275f2fefe0d9fd3448fc52d11878a190fb`. Staging'de Alışveriş'in mevcut `hmt_shop_native_rewrite()` üreticisi Tasarım Merkezi'nin geçerli fotoğraf seçimini kullanıyor. Varsayılan medya 9821. Kapak şablonu, CSS, içerik ve kartlar aynı. Merkezî Kayıt'ın ikinci Alışveriş kapak müdahalesi kaldırıldı, OG/Twitter/Schema üretimi korundu. PHP sözdizimi kontrolleri geçti.
+
+| Staging denetimi | Sonuç |
+| --- | --- |
+| Alışveriş TR/EN seçim | 9660 numaralı medya **2/2** görünür kapakta |
+| Alışveriş TR/EN geri yükleme | Seçenek değeri birebir geri yüklendi, varsayılan 9821 **2/2** |
+| Toplam merkezî kapak | **44/44** (önceki 42 + bu tur 2) |
+| OG, Twitter, Schema, kartlar | Önceki **44/44** (her paylaşım ölçümü) ve **6/6** (kart). Başarılı ölçümler tekrarlanmadı. |
+
+İki yeni kapak ölçümü ve varsayılan doğrulaması sertifika doğrulaması açık anonim HTTPS ilk HTML'inde yapıldı. Sunucu kanıtı ve seçenek yedeği `/home/hellomyt/HMT-G17C-ALISVERIS-SECIM.fax14n1r/{results.json,option.json}`.
+
+**Doğrudan tarayıcı gözlemleri**
+
+- Oturum açık yerel Chrome, 1280 px. Alışveriş TR/EN onaylı kapak resmi yüklenmiş, doğal genişlik 1280 px, çizilen yükseklik 614 px. Her iki dilde Devrek Bastonevi ve Hediyelik Eşya kartındaki düğme tıklandı. `listing_id=9220` ile doğru işletmenin yerelleştirilmiş başvuru formu açıldı. Form doldurulmadı ve gönderilmedi.
+- Ayrı anonim Chrome. Alışveriş TR/EN varsayılan kapak ve başlıkları görüldü. Aynı iki kart tıklaması doğru işletmeyi ve TR/EN oturum açma uyarısını açtı. Oturum bağlantısının dönüş hedefi seçilen işletmenin `listing_id=9220` değerini korudu.
+- Ulaşım TR/EN, oturum açık yerel Chrome, 1280 px. Boş gönderim iki dilde yerelleştirilmiş zorunlu alan uyarısı verdi. İstanbul → Zonguldak ve formun izin verdiği ilk tarih girilince mevcut Bilet.com ortaklık bağlantısı yeni sekmede açıldı. Şehir ve tarih aramaya taşınmadı. Sekme açıldığı hâlde engellenmiş olabileceği uyarısı gösterildi. `hmt-zonguldak-ulasim-rehberi/assets/transport.js` sabit ana sayfa bağlantısını açıyor ve `noopener,noreferrer` çağrısının dönüş değerini engel ölçütü olarak kullanıyor. Doğrudan sefer arama kabulü açık. Rezervasyon, ödeme veya sahiplenme başvurusu gönderilmedi.
+- Önceki 390 ve 1440 px toplu Chromium kanıtı doğrulanmış HTTPS yanıtlarının aktarımıyla üretildi. Bu tur katılan doğrudan tarayıcı kontrolleri ayrı kaydedildi. 390/1440 px doğrudan tarayıcı kabulü açık. Sertifika güveni değiştirilmedi.
+
+**Eski yönetim kaynakları**
+
+44–47'nin her biri ayrı il şablonu yönetim sayfası kaydediyor. 48 ve 49 ayrı eşleştirme işlevleri yayımlıyor (`hmt_page_mapping_v1_get_province`, `hmt_page_mapping_v111_get_province`). Staging'de Core, Merkezî Kayıt ve Tasarım Merkezi etkin. Bu merkezlerin kaynaklarında söz konusu işlev adlarına doğrudan çağrı bulunmadı. Ayrı yönetim sayfalarının ve raporların mevcut merkezlerde tam işlev eşdeğerliği kanıtlanmadı. 44–49 etkin kaldı.
+
+**Kaynak ve geri dönüş**
+
+- Alışveriş kaynağı commit'i `4a6c51dbc3bea02ce29d8796f132268cca64c952`, kurulu SHA-256 `899e823da235f4e7b6b2ef5c4df2588b494ec6bd05584ef6fa96ee5fee763614`.
+- Merkezî Kayıt commit'i `beff8297856c21777d05e9d3f306ecfe31a506c2`, kurulu SHA-256 `db0625a53b109f07410c90d09f49d12095b4c2d5c18b22de712bb6f281422d4a`.
+- Önceki iki dosya `/home/hellomyt/HMT-G17C-ALISVERIS-KAPAK.mcxwm_v_/` altında aynı dosya adlarıyla duruyor. Geri dönüşte her dosya staging'deki kendi eklenti yoluna geri kopyalanır. Fotoğraf geçici seçimi zaten geri yüklendi.
+
+**Kesin devam noktası.** Ulaşım için Bilet.com'un rota, tarih ve ortaklık kodunu birlikte kabul ettiği bağlantıyı doğrula. Sonra mevcut Ulaşım üreticisinde aktarımı ve yanlış sekme uyarısını düzeltip yalnız ilgili TR/EN akışını tekrar sına. 44–49 için mevcut merkezlerin ekran ve rapor çıktılarını eski ekranların çıktılarıyla işlev bazında eşleştir. Gerekli işlevi devretmeden kayıt kapatma. Doğrudan 390/1440 px kabulünün açık ölçümleri ve kullanıcı görsel onayı bekliyor.
