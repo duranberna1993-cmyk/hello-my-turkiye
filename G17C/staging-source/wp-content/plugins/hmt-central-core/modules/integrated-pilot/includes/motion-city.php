@@ -368,10 +368,15 @@ final class HMT_IP_Motion_City {
             if (count($selection) === 3) { break; }
         }
         if ($root_url && $selection) {
+            $art = self::url('zonguldak-hmt-original/' . $selected_topic . '.webp');
+            $cover_id = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $selected_topic, $lang);
+            if ($cover_id > 0 && self::public_image_attachment($cover_id)) {
+                $selected_art = wp_get_attachment_image_url($cover_id, 'full');
+                if ($selected_art) { $art = $selected_art; }
+            }
             echo '<div class="hmtmotion__editorial-grid">';
             foreach ($selection as $candidate) {
                 $url = add_query_arg('hmt_konu', $selected_topic, $root_url) . '#hmt-zng-' . sanitize_html_class($candidate['id']);
-                $art = self::url('zonguldak-hmt-original/' . $selected_topic . '.webp');
                 $name = sanitize_text_field((string) ($candidate['title'] ?? ''));
                 $district = sanitize_text_field((string) ($candidate['district'] ?? ''));
                 if ($name === '') { continue; }
