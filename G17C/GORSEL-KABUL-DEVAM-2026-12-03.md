@@ -3,7 +3,7 @@
 Staging: https://staging.hellomyturkiye.com  
 Dal: `dev/hmt-g17-zonguldak-referans`  
 Bu turun kaynak başlangıcı: `f06e71993c35399ebaaa8f965333c6e8a85ad8e0`  
-Uygulanan kaynakların son kaydı: `c465f77227440b91a9dd6d304e18e154770f08d6`
+Uygulanan kaynakların son kaydı: `64af0d7ac56efd8e57957c1299465116e9f3a01e`
 
 ## Staging’e uygulanan ve Chrome’da kontrol edilen değişiklikler
 
@@ -23,7 +23,7 @@ Uygulanan kaynakların son kaydı: `c465f77227440b91a9dd6d304e18e154770f08d6`
 - Staging’de 38 numaralı eski yönetim kaydı kapalı. 44–49 etkin. Özellikle 48–49 ayrı sayfa eşleştirme ve yönetim raporları içeriyor. Mevcut merkezlerle işlev eşdeğerliği doğrulanana kadar bunların yönetim ekranları korunacak.
 - Çekirdek kapak çözümleyicisinin mevcut Tasarım Merkezi seçimi, geçici PHP filtre denemesinde 44/44 dil ve konu birleşiminde doğrulandı. Deneme seçenek kaydına yazmadı. Restoranlar çekirdek varsayılanı iki dilde aynı 9540 kapağa bağlandı. Ekonomi, Etkinlikler ve Tarih’in görünen kapak ve ilgili paylaşım üreticileri mevcut Tasarım Merkezi seçimini okuyor. Ekonomi TR/EN için varsayılan Erdemir kapağı, OG ve Schema Chrome’da eşleşti. Geçici seçimle iki dilde gerçek 1920 × 1280 ölçüsü ve metadata zinciri doğrulandı. Etkinlikler ve Tarih’te seçim denemesi olumlu. Chrome EN’de Etkinlikler 5+5+2 sırasını, Tarih ise 64 px kapağı ve 325/290 px çerçeve ile fotoğraf eşitliğini korudu.
 - Restoranlar EN’de yeni stil kapsamından sonra Çaycuma filtresi 20 → 3, All 3 → 20 sonucu verdi. Ana sayfanın mevcut 15 rehber bağlantısı fotoğraf kartı yerine ikonlu kısayol olarak üretiliyor.
-- Anonim 390 ve 1440 px Chrome kabulü ve 44 görünümün tam işlev kabulü açık. Bağlı Chrome’daki geçerli ölçüm 1280 px’de kaldı. Çekirdek dışındaki her editoryal görünümün merkezî seçimi gerçek tarayıcıda izlediği tam kapsamda doğrulanmadı.
+- Bu maddenin güncel tarayıcı ve işlev sonuçları aşağıdaki son denetimde yer alıyor.
 - Eğitim’de geri yüklenen iki fotoğraf G15 V7 kaydıyla doğrulanmıştır. Başka bir bölümün eski fotoğrafını değiştirmek için onaylı medya eşlemesi gerekiyor.
 
 ## Geri dönüş
@@ -31,3 +31,16 @@ Uygulanan kaynakların son kaydı: `c465f77227440b91a9dd6d304e18e154770f08d6`
 Tam değişen kaynaklar `G17C/staging-source/wp-content/plugins/` altında. Sunucu geri dönüş dizinleri `/home/hellomyt/` altında: `HMT-G17C-MEDIKAL-SSS.2ozlkfi7`, `HMT-G17C-ETKINLIKLER.cr91jbhp`, `HMT-G17C-KAPAK-TARIH.0tlmew4y`, `HMT-G17C-RESTORAN-BICIM.3c5os9nv`, `HMT-G17C-EGITIM-FOTO.7cwbhp_0`, `HMT-G17C-BELEDIYE-KAPAK.d1tzy3o_`, `HMT-G17C-EKONOMI-KAPSAM.16_zl18l`, `HMT-G17C-KART-FOTO-ORAN.t4e64zem`. Belediyecilik geri dönüş dizini önceki Tasarım Merkezi seçenek değerini içerir. Son kapak bağlantıları için geri dönüşler `HMT-G17C-RESTORAN-ORTAK-KAPAK.dliau_qe`, `HMT-G17C-EKONOMI-MERKEZI-KAPAK.0d7q8rfc` ve `HMT-G17C-ETKINLIK-TARIH-KAPAK.xzn7i3q9`.
 
 Nihai durum: kullanıcı görsel onayı bekliyor. Çalışma kapsamı Zonguldak staging.
+
+## Son denetim
+
+- Etkinlikler EN’de slogan, başlık ve açıklama mevcut motifli şablonda Türkçe girişin konumuna alındı. İki ilk HTML’de giriş üst vitrin ile konu gövdesi arasında. Türkçe girişin bayt karşılaştırması aynı. Deneyimlerin sırası 5 + 5 + 2 ve ardından ilçe rehberi.
+- 44 görünüm anonim Chromium’da 390 ve 1440 px’de açıldı. 88/88 yanıt 200, beklenen genişlikte ve yatay belge taşması olmadan ölçüldü. 390 px’de 32 akordeon açma ve daha önce açık olan 22 filtre işlemi doğrulandı. 356 sahiplenme bağlantısı örneğinde staging alan adı ve sayısal işletme kimliği geçerli. Haricî işlem gönderilmedi. Önceden kabul edilen Restoranlar filtresi yeniden çalıştırılmadı.
+- Anonim Chromium testleri, çalışma ortamının doğruladığı HTTPS yanıtlarını kullanarak yapıldı. Otomatik inceleme kalıcı tarayıcı sertifika güveni değişikliğini reddetti. Geçici yerel sertifika girdisi kaldırıldı. Yeniden sınanan filtrelerde aynı staging JavaScript dosyasının önbelleğe alınmış, HTTPS ile doğrulanmış kopyası kullanıldı.
+- Tasarım Merkezi seçimi 44 ilk HTML’de denetlendi. Seçim, görünür kapakta **38/44**, OG’de **34/44**, Twitter’da **34/44**, Schema’da **34/44** ve fotoğraf kullanan ana sayfa kartlarında **6/6** doğrulandı. Toplam, yalnız değişen Ulaşım, Etkinlikler, Tarih ve ana sayfa üreticilerinin hedefli tekrarlarıyla güncellendi.
+- Açık medya kaynakları **Alışveriş, Spor ve Hakkında** için kapak ve paylaşım verileri. **Gezilecek Yerler ve Eğitim** için OG, Twitter ve Schema. Geçici seçimlerin tamamı önceki WordPress seçenek değeriyle birebir geri yüklendi.
+- 44–49 numaralı Snippets kayıtlarının çalıştığı yönetim menüleri ve işlevleri incelendi. İl şablonu sürümleri ayrı yönetim rotaları kaydediyor. 48 ve 49 ayrı eşleştirme ve raporlama işlevleri yayımlıyor. Etkin Merkezî Kayıt ve Tasarım Merkezi ile tam eşdeğerlik kanıtı bulunmadığından bu altı kayıt etkin kaldı.
+
+Ek staging geri dönüş dizinleri `/home/hellomyt/` altında: `HMT-G17C-ETKINLIK-EN-GIRIS.6i7amtvs`, `HMT-G17C-KART-FOTO.d4u5usno`, `HMT-G17C-ULASIM-KAPAK.hv6xsubg`, `HMT-G17C-ETKINLIK-SCHEMA.9_xo4wa3`, `HMT-G17C-TARIH-FOTO-SEO.pgpnrfkk`. Fotoğraf denemesi kanıtları `HMT-G17C-FOTO-DENETIM.fbwxxz2e`, `HMT-G17C-FOTO-TEKRAR.2fg6m89a`, `HMT-G17C-ETKINLIK-SECIM.bvetq_2g`, `HMT-G17C-TARIH-SECIM.s_rnwkks` dizinlerinde.
+
+Teknik devam noktası, yukarıdaki beş konu çiftinin fotoğraf üreticileridir. Kullanıcı görsel onayı bekleniyor.
