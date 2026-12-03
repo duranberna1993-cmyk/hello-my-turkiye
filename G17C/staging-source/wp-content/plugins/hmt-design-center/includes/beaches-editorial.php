@@ -328,7 +328,7 @@ add_action('wp_head',function(){
 },99);
 add_action('wp_enqueue_scripts',function(){
     if(!hmt_dc_beaches_target())return;
-    wp_enqueue_style('hmt-dc-beaches-editorial',plugins_url('assets/beaches-editorial.css',HMT_DC_DIR.'hmt-design-center.php'),array(),HMT_DC_VERSION);
+    wp_enqueue_style('hmt-dc-beaches-editorial',plugins_url('assets/beaches-editorial.css',HMT_DC_DIR.'hmt-design-center.php'),array(),HMT_DC_VERSION.'-cover-1');
     wp_enqueue_script('hmt-dc-beaches-deck',plugins_url('assets/beaches-photo-deck.js',HMT_DC_DIR.'hmt-design-center.php'),array(),HMT_DC_VERSION,true);
     // Bottom showcase: use the real user-provided business photos bundled with this release when available.
     $banner_photos=array(
