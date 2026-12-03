@@ -95,3 +95,32 @@ Başlangıç `8b54b2275f2fefe0d9fd3448fc52d11878a190fb`. Staging'de Alışveriş
 - Önceki iki dosya `/home/hellomyt/HMT-G17C-ALISVERIS-KAPAK.mcxwm_v_/` altında aynı dosya adlarıyla duruyor. Geri dönüşte her dosya staging'deki kendi eklenti yoluna geri kopyalanır. Fotoğraf geçici seçimi zaten geri yüklendi.
 
 **Kesin devam noktası.** Ulaşım için Bilet.com'un rota, tarih ve ortaklık kodunu birlikte kabul ettiği bağlantıyı doğrula. Sonra mevcut Ulaşım üreticisinde aktarımı ve yanlış sekme uyarısını düzeltip yalnız ilgili TR/EN akışını tekrar sına. 44–49 için mevcut merkezlerin ekran ve rapor çıktılarını eski ekranların çıktılarıyla işlev bazında eşleştir. Gerekli işlevi devretmeden kayıt kapatma. Doğrudan 390/1440 px kabulünün açık ölçümleri ve kullanıcı görsel onayı bekliyor.
+
+
+## Kullanıcı görsel onayı ve Tatil Planlayıcı
+
+Başlangıç `8247d4104a06e47dd4e76d0bde97823c62f91ffc`. Kullanıcı mevcut Zonguldak tasarımlarını ve önceki taşma/footer durumunu onayladı. Bu başlıklar yeniden açılmadı. Tatil Planlayıcı'da yalnızca merkezî keşif bölümü, bilet formu ve EN planlayıcı eşitliği düzenlendi. Çalışma staging ile sınırlı.
+
+- Ulaşım TR/EN önceki doğrudan Chrome testinde gerçek Bilet.com sefer ekranını açtı. Bilet.com'un kendi formunun gönderdiği `nereden`, `nereden_name`, `nereye`, `nereye_name` ve `tarih` alanları kullanıldı. Tarih `GG.AA.YYYY`. Mevcut `referrer` eklendiğinde arama ekranı rotayı ve tarihi gösterdi, HTTPS yanıtı `affiliate` çerezi üretti. Parametresiz kontrol yanıtında bu çerez yoktu. Açılan sekme için yanlış engellendi uyarısı kaldırıldı. Ulaşım JS commit'i `d5b1c30c8a3f6d4adc241c0de7d07f205f0a3f7f`, ilk PHP commit'i `8247d4104a06e47dd4e76d0bde97823c62f91ffc`. Bu çalışmanın ilk geri dönüş dizini `/home/hellomyt/HMT-G17C-BILET-ARAMA.pgff_ead`.
+- Planlayıcı TR/EN, mevcut Merkezî Kayıt üreticisinden aynı sırayla 15 ikonlu konu ve doğru dil rotalarını aldı. Ulaşım ile aynı bilet formu ve JavaScript'i kullanıyor. Chrome'da TR Karadeniz Ereğli → Zonguldak ve EN İstanbul → Zonguldak için 4 Aralık 2026 tarihli sefer araması ortaklık koduyla açıldı. Rezervasyon veya ödeme yapılmadı.
+- EN'de eksik olan planlama formu TR ile aynı şablona, aynı tercih değerlerine ve aynı yerel rota motoruna bağlandı. Çeviri sonuç üretiminin sunum kısmında. JS karşılaştırmasında eski ve yeni TR çıktı 1/4/30 gün ve iki tercih kümesinde **6/6 bayt eşitliğinde**. EN aynı gün sayılarını üretti. Chrome'da TR 4 gün ve EN 30 gün plan üretimi, bütçe notu ve sonuç başlığı doğrulandı. Özgün rota verisi, stil dosyası ve kapak varlıkları düzenlenmedi. GetYourGuide bağlantısı korundu.
+- Doğrudan Chrome'da Planlayıcı TR/EN değişen üç alan 390 ve 1440 px'de ölçüldü. Dört görünümün her birinde ana planlama formu (9 kontrol), bilet formu (4 kontrol) ve 15 konulu keşif bölümü görüntülendi. Üç kapsayıcının da `clientWidth` ve `scrollWidth` değerleri eşitti. Bu kayıt hedefli Planlayıcı kabulüdür. Önceki 44/44 fotoğraf ve paylaşım ölçümleri, 6/6 görsel kart ve diğer başarılı işlev testleri yeniden çalıştırılmadı.
+
+### Eski yönetim ekranları
+
+| Kayıt | Staging'de görülen ayrı rapor işlevi |
+| --- | --- |
+| 44 | Core il ve konu kataloğu ile teknik modül durumu |
+| 45 | İl/sayfa adayları, alt sayfa ilişkisi ve EN çeviri durumu |
+| 46 | Sabit köklere göre sayfa envanteri ve üst sayfa zinciri |
+| 47 | Sabit konu eşlemeleriyle içerik uzunluğu, kısa kod, şablon ve SEO alanları |
+| 48 | Sayfa keşfi ve konu adayları için eski `get_province` sözleşmesi |
+| 49 | İki dilde doğrulanan kökler, menü kanıtı ve manuel envanter için genişletilmiş sözleşme |
+
+44–49 aktif kayıtlarında seçili yazma API'leri için çağrı görülmedi. 48 ve 49 Zonguldak için ayrı veri şemaları üretti. Mevcut Merkezî Kayıt il/konu/dil ve sağlayıcıları sunuyor. Ayrı yönetim raporlarının mevcut Core, Tasarım Merkezi ve Merkezî Kayıt ile tam eşdeğerliği kanıtlanmadı. Kayıtlar kapatılmadı. Sadeleştirme için devam noktası, rapor bazında eşdeğer ekran ve çıktı kanıtıdır.
+
+### Planlayıcı geri dönüşü
+
+Yedek `/home/hellomyt/HMT-G17C-PLANLAYICI.m25d0r_v/` dizininde. Dört kaynak eklentiye göre aynı göreli yollarda yedeklendi. Bu yedek Ulaşım'da çalıştığı doğrulanan arama sürümünü içerir. Planlayıcı geri dönüşü için bu dizindeki dört dosyayı yalnız staging `wp-content/plugins/` altındaki karşılıklarına geri yükle. Üç PHP dosyası sözdizimi kontrolünden geçti. Planlayıcı kaynak commit'leri `0805a14b56969b7b28d7ed8b12005d77e1340a9e`, `794cbe376fe25a775dadc7a16540be58cc5e3750`, `95ab2f1f38dbcb027e917ad13582c7b211a821b6`, `3e8d5acf2aca53be37b794a905ff59496a76c8d8`.
+
+Nihai durum. Tatil Planlayıcı'nın hedefli teknik kabulü tamamlandı. Kullanıcının Planlayıcı görsel onayı ve 44–49 raporlarının tam eşdeğerlik kanıtı açık. G18'e ve diğer illere geçilmedi.
