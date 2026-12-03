@@ -282,6 +282,7 @@ final class HMT_Central_Banner_Pilot {
         $en = ($lang==='en') && $province==='zonguldak' && (
             ($topic==='home' && self::en_home_scope())
             || ($topic==='hearing_aids' && self::en_hearing_scope())
+            || ($topic==='holiday_planner' && self::strict_new_topic_en_route($topic))
             || (in_array($topic,array('medical','opticians','psychology','pharmacies','private_clinics','dentistry','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true) && self::en_medical_opticians_scope($topic))
         );
         $with_listing_id = $province==='zonguldak' && (
@@ -315,8 +316,11 @@ final class HMT_Central_Banner_Pilot {
             }
             $category=self::terms($id,'at_biz_dir-category');
             $district=self::terms($id,'at_biz_dir-location');
-            if ($en && in_array($topic,array('home','accommodation','shopping','transport','economy'),true)) $district=self::district_en($district);
+            if ($en && in_array($topic,array('home','accommodation','shopping','transport','economy','holiday_planner'),true)) $district=self::district_en($district);
             $display_category=$en ? self::category_en($category,$strings['type_fallback']) : ($category?$category:$strings['type_fallback']);
+            if ($en && $topic==='holiday_planner') {
+                $display_category = strtr($display_category, array('Konaklama'=>'Accommodation','Ulaşım'=>'Transport','Restoranlar'=>'Restaurants'));
+            }
             if ($en && $topic==='home') {
                 $home_categories=array('Özel Klinikler'=>'Private Clinics','Özel Hastaneler'=>'Private Hospitals','Ekonomi & OSB'=>'Economy & Industrial Zones','Eczaneler'=>'Pharmacies','Ulaşım'=>'Transport','Konaklama'=>'Accommodation','Restoranlar'=>'Restaurants');
                 $display_category=strtr($display_category,$home_categories);
@@ -354,7 +358,20 @@ final class HMT_Central_Banner_Pilot {
             $out.='<div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($display_category).'</p><h3>'.esc_html(get_the_title($id)).'</h3>';
             if ($district) $out.='<p class="hmtcb-location">'.esc_html($district).'</p>';
 
-            $out.='<div class="hmtcb-actions"><a class="hmtcb-link" href="'.esc_url(get_permalink($id)).'">'.esc_html($strings['view_business']).'</a>';
+            $detail = get_permalink($id);
+            $detail_language = '';
+            if ($en && $topic==='holiday_planner') {
+                $translated_id = (int) pll_get_post($id, 'en');
+                $translated = $translated_id ? get_post($translated_id) : null;
+                if ($translated && $translated->post_type === 'at_biz_dir' && $translated->post_status === 'publish'
+                    && $translated->post_password === '' && pll_get_post_language($translated_id, 'slug') === 'en'
+                    && (int) pll_get_post($translated_id, 'tr') === $id) {
+                    $detail = get_permalink($translated_id);
+                } elseif (pll_get_post_language($id, 'slug') === 'tr') {
+                    $detail_language = ' hreflang="tr"';
+                }
+            }
+            $out.='<div class="hmtcb-actions"><a class="hmtcb-link" href="'.esc_url($detail).'"'.$detail_language.'>'.esc_html($strings['view_business']).'</a>';
             $out.=self::claim_link($id,$en ? 'en' : 'tr',$strings['claim_business'],$with_listing_id).'</div></div></article>';
         }
         $out.='</div></section>';
@@ -568,7 +585,7 @@ final class HMT_Central_Banner_Pilot {
      * Hearing scope is untouched.
      */
     private static function strict_new_topic_en_route($topic) {
-        if (!in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)
+        if (!in_array($topic,array('holiday_planner','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)
             || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || $_GET['hmt_konu']!==$topic
             || (function_exists('is_admin') && is_admin()) || wp_doing_ajax()
@@ -649,7 +666,7 @@ final class HMT_Central_Banner_Pilot {
             && ($context['topic'] ?? '')===$topic && ($context['lang'] ?? '')==='en';
     }
     private static function inject_en_catalog($content,$topic) {
-        if (!is_string($content) || $content==='' || !in_array($topic,array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) return $content;
+        if (!is_string($content) || $content==='' || !in_array($topic,array('holiday_planner','accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) return $content;
         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
         $top=self::render(self::EN_HEARING_PROVINCE,$topic,'top','en');
         $bottom=self::render(self::EN_HEARING_PROVINCE,$topic,'bottom','en');
@@ -663,7 +680,7 @@ final class HMT_Central_Banner_Pilot {
         $hasTop=false;$hasBottom=false;
         $work=self::swap_legacy_section($work,'hmtfood__featured',$top,$hasTop);
         $work=self::swap_legacy_section($work,'hmtfood__secondary-showcase',$bottom,$hasBottom);
-        if (!$hasTop && in_array($topic,array('education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) {
+        if (!$hasTop && in_array($topic,array('holiday_planner','education','municipality','events','history','places','beaches','sports','about','restaurants'),true)) {
             // The original editorial templates inspect this banner outside the common guide.
             $cover = strpos($work,'hmtmotion__cover');
             $close = $cover !== false ? strpos($work,'</header>',$cover) : false;
@@ -897,6 +914,9 @@ final class HMT_Central_Banner_Pilot {
         if (self::en_medical_opticians_scope('dentistry')) {
             return self::inject_en_dentistry($content);
         }
+        if (self::strict_new_topic_en_route('holiday_planner')) {
+            return self::inject_en_catalog($content, 'holiday_planner');
+        }
         foreach (array('accommodation','shopping','transport','economy','education','municipality','events','history','places','beaches','sports','about','restaurants') as $catalog_topic) {
             if (self::en_medical_opticians_scope($catalog_topic)) {
                 return self::inject_en_catalog($content,$catalog_topic);
@@ -960,7 +980,8 @@ final class HMT_Central_Banner_Pilot {
             || self::en_medical_opticians_enqueue_scope('beaches')
             || self::en_medical_opticians_enqueue_scope('sports')
             || self::en_medical_opticians_enqueue_scope('about')
-            || self::en_medical_opticians_enqueue_scope('restaurants')) {
+            || self::en_medical_opticians_enqueue_scope('restaurants')
+            || self::strict_new_topic_en_route('holiday_planner')) {
             wp_enqueue_style('hmtcb-pilot',plugins_url('assets/banner.css',__FILE__),array(),self::VERSION);
             // Server-side insertion supplies exact placement; no browser moving script.
         }
