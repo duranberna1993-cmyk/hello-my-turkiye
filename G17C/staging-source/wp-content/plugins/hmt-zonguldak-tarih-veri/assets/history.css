@@ -25,8 +25,7 @@
 .hmt-zk-history .hmt-zk-history__chapter--photo:nth-of-type(2n){grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);}
 .hmt-zk-history .hmt-zk-history__chapter--photo > h3,.hmt-zk-history .hmt-zk-history__chapter--photo > p,.hmt-zk-history .hmt-zk-history__chapter--photo > .hmt-zk-history__actions{grid-column:1;}
 .hmt-zk-history .hmt-zk-history__image {grid-column:2;grid-row:1 / span 8;align-self:start;margin:0;overflow:hidden;border-radius:12px 12px 0 12px;position:relative;background:#ddcfc0;box-shadow:0 12px 24px rgba(48,34,29,.13);}
-.hmt-zk-history .hmt-zk-history__image img {display:block;width:100%;height:auto;transition:transform .55s ease;}
-.hmt-zk-history .hmt-zk-history__image:hover img {transform:scale(1.035);}
+.hmt-zk-history .hmt-zk-history__image img {display:block;width:100%;height:auto;}
 .hmt-zk-history .hmt-zk-history__image figcaption {background:linear-gradient(0deg,rgba(32,20,24,.85),transparent);color:#fff;padding:30px 17px 12px;position:absolute;bottom:0;left:0;right:0;font-size:.74rem;line-height:1.5;}
 .hmt-zk-history .hmt-zk-history__chapter--photo:nth-of-type(2n) .hmt-zk-history__image {grid-column:1;}
 .hmt-zk-history .hmt-zk-history__chapter--photo:nth-of-type(2n) > h3,.hmt-zk-history .hmt-zk-history__chapter--photo:nth-of-type(2n) > p,.hmt-zk-history .hmt-zk-history__chapter--photo:nth-of-type(2n) > .hmt-zk-history__actions {grid-column:2;}
