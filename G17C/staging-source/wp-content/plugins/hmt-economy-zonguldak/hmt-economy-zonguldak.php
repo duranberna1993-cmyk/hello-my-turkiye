@@ -33,15 +33,40 @@ function hmt_econ_route_language() {
 function hmt_econ_is_target() { return hmt_econ_route_language()!==false; }
 function hmt_econ_is_en() { return hmt_econ_route_language()==='en'; }
 function hmt_econ_page_id() { return hmt_econ_is_en()?6985:6984; }
+function hmt_econ_cover($lang) {
+    $en = $lang === 'en';
+    $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, 'zonguldak', 'economy', $lang);
+    if ($selected > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($selected)) {
+        $media = wp_get_attachment_image_src($selected, 'full');
+        if ($media) {
+            $alt = trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true));
+            return array(
+                'url' => $media[0],
+                'width' => $media[1],
+                'height' => $media[2],
+                'alt' => $alt !== '' ? $alt : ($en ? 'Zonguldak industry and economy' : 'Zonguldak sanayisi ve ekonomisi'),
+                'is_default' => false,
+            );
+        }
+    }
+    return array(
+        'url' => content_url('/uploads/2026/11/hmt-zonguldak-ekonomi-erdemir-gercek-fotograf-scaled.jpg'),
+        'width' => 2560,
+        'height' => 1702,
+        'alt' => $en ? 'Real photograph of the Erdemir iron and steel production facility in Karadeniz Ereğli' : 'Karadeniz Ereğli Erdemir demir çelik üretim tesisinin gerçek fotoğrafı',
+        'is_default' => true,
+    );
+}
 function hmt_econ_settings() {
     $en=hmt_econ_is_en();
+    $cover = hmt_econ_cover($en ? 'en' : 'tr');
     return array(
         'title' => $en?'Zonguldak Economy & OSB | Industry, Companies and Investment':'Zonguldak Ekonomi & OSB | Sanayi, Fabrikalar ve Yatırım',
         'description' => $en?'Zonguldak’s economy, OSBs, Erdemir, TTK, Filyos Port, industrial employment and official data across eight districts, companies and investment links.':'Zonguldak ekonomisi, OSB’ler, Erdemir, TTK, Filyos Limanı, sanayi istihdamı ve resmî veriler. 8 ilçe, fabrika ve yatırım bağlantıları.',
         'social' => $en?'Explore Zonguldak’s industrial economy: Erdemir, TTK, Çaycuma and Ereğli OSBs, Filyos, industrial employment and official figures.':'Zonguldak’ın sanayi ekonomisini keşfedin: Erdemir, TTK, Çaycuma ve Ereğli OSB, Filyos, sanayi istihdamı ve resmî rakamlar.',
         'url' => add_query_arg('hmt_konu','economy',get_permalink(hmt_econ_page_id())),
-        'cover' => content_url('/uploads/2026/11/hmt-zonguldak-ekonomi-erdemir-gercek-fotograf-scaled.jpg'),
-        'image_alt' => $en?'Real industrial photograph of the Erdemir facilities in Karadeniz Ereğli':'Karadeniz Ereğli Erdemir tesisleri, gerçek sanayi fotoğrafı',
+        'cover' => $cover['url'],
+        'image_alt' => $cover['is_default'] ? ($en?'Real industrial photograph of the Erdemir facilities in Karadeniz Ereğli':'Karadeniz Ereğli Erdemir tesisleri, gerçek sanayi fotoğrafı') : $cover['alt'],
     );
 }
 add_filter('body_class', function($classes) { if (hmt_econ_is_target()) { $classes[]='hmt-econ-premium'; } return $classes; });
