@@ -397,7 +397,7 @@ add_action('wp_enqueue_scripts', function() {
     if (hmt_dc_restaurants_design_language() === '') { return; }
     wp_enqueue_style('hmt-dc-restaurant-editorial',
         plugins_url('assets/restaurant-editorial.css', HMT_DC_DIR . 'hmt-design-center.php'),
-        array(), HMT_DC_VERSION);
+        array(), HMT_DC_VERSION.'-parity-1');
 }, 1100);
 
 
@@ -411,7 +411,7 @@ add_action('wp_enqueue_scripts', function () {
         'hmt-dc-restaurants-ornaments',
         plugins_url('assets/restaurant-ornaments.css', HMT_DC_DIR . 'hmt-design-center.php'),
         array('hmt-dc-restaurant-editorial'),
-        HMT_DC_VERSION
+        HMT_DC_VERSION.'-parity-1'
     );
 }, 1200);
 
