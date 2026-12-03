@@ -24,6 +24,7 @@ final class HMT_Transport_Beach_Parity {
         add_filter('rank_math/opengraph/twitter/description',array(__CLASS__,'seo_description'),999999);
         add_filter('get_canonical_url',array(__CLASS__,'seo_canonical'),999999);
         add_filter('document_title_parts',array(__CLASS__,'seo_title_parts'),999999);
+        add_filter('rank_math/json_ld',array(__CLASS__,'seo_graph'),999999);
         add_action('wp_head',array(__CLASS__,'head_start'),-999999);
         add_action('wp_head',array(__CLASS__,'head_finish'),999999);
     }
@@ -144,8 +145,18 @@ final class HMT_Transport_Beach_Parity {
         if(preg_match('~{{[\s\S]*?}}~',$new))return $content;
         return $new;
     }
+    private static function selected_cover(){
+        $lang=self::is_en()?'en':'tr';
+        $id=(int)apply_filters('hmt_integrated_topic_hero_image_id',0,'zonguldak','transport',$lang);
+        if($id<=0 || !class_exists('HMT_IP_Motion_City') || !HMT_IP_Motion_City::public_image_attachment($id))return array();
+        $media=wp_get_attachment_image_src($id,'full');
+        if(!$media)return array();
+        $alt=trim((string)get_post_meta($id,'_wp_attachment_image_alt',true));
+        return array('url'=>$media[0],'width'=>$media[1],'height'=>$media[2],'alt'=>$alt!==''?$alt:($lang==='en'?'Transport in Zonguldak':'Zonguldak ulaşım rehberi'));
+    }
     private static function hero($hero){
-        $en=self::is_en();$img=self::photos()[9];
+        $en=self::is_en();$img=self::photos()[9];$selected=self::selected_cover();
+        if($selected)$img=array($selected['url'],$selected['alt'],$selected['alt']);
         $hero=str_replace('<header class="hmtip__hero hmtmotion__cover">','<header class="hmtip__hero hmtmotion__cover hmt-dc-beach-hero hmt-transport-hero">',$hero);
         $oldTitle=$en?'Transport':'Ulaşım';
         if(!preg_match('~<h2>\s*'.preg_quote($oldTitle,'~').'\s*</h2>~u',$hero))return false;
@@ -311,6 +322,15 @@ final class HMT_Transport_Beach_Parity {
     public static function seo_description($old){return self::target()?(self::is_en()?'Zonguldak transport guide: coach terminal, Çaycuma Airport, trains, ZonKart, city transport, taxis, districts and the Bilet.com affiliate link.':'Zonguldak ulaşım rehberi: Otogar, Çaycuma Havalimanı, tren, ZonKart, şehir içi ulaşım, taksi, ilçeler ve Bilet.com ortaklık bağlantısı.'):$old;}
     public static function seo_canonical($old){return self::target()?add_query_arg('hmt_konu','transport',get_permalink(self::page_id())):$old;}
     public static function seo_title_parts($parts){if(self::target())$parts['title']=self::seo_title('');return $parts;}
+    public static function seo_graph($graph){
+        if(!self::target() || !is_array($graph) || !($cover=self::selected_cover()))return $graph;
+        foreach($graph as &$entry){
+            if(!is_array($entry) || !array_intersect((array)($entry['@type']??array()),array('WebPage','CollectionPage','Article')))continue;
+            $entry['primaryImageOfPage']=array('@type'=>'ImageObject','url'=>$cover['url'],'width'=>$cover['width'],'height'=>$cover['height']);
+        }
+        unset($entry);
+        return $graph;
+    }
     public static function head_start(){if(!self::target()||self::$head_level!==null)return;self::$head_level=ob_get_level();ob_start();}
     public static function head_finish(){if(self::$head_level===null||ob_get_level()!==self::$head_level+1){self::$head_level=null;return;}
         $h=(string)ob_get_clean();self::$head_level=null;$seen_desc=false;$seen_can=false;
@@ -318,6 +338,17 @@ final class HMT_Transport_Beach_Parity {
         $h=preg_replace_callback('~<link\b[^>]*>~i',function($m)use(&$seen_can){if(!preg_match('~\brel\s*=\s*([\'\"])canonical\1~i',$m[0]))return $m[0];if($seen_can)return '';$seen_can=true;return '<link rel="canonical" href="'.esc_url(self::seo_canonical('')).'">';},$h);
         if(!$seen_desc)$h.='<meta name="description" content="'.esc_attr(self::seo_description('')).'">';
         if(!$seen_can)$h.='<link rel="canonical" href="'.esc_url(self::seo_canonical('')).'">';
+        $cover=self::selected_cover();
+        if($cover && class_exists('WP_HTML_Tag_Processor')){
+            $tags=new WP_HTML_Tag_Processor($h);
+            $values=array('og:image'=>$cover['url'],'og:image:secure_url'=>$cover['url'],'twitter:image'=>$cover['url'],
+                'og:image:width'=>$cover['width'],'og:image:height'=>$cover['height'],'og:image:alt'=>$cover['alt']);
+            while($tags->next_tag('META')){
+                $name=$tags->get_attribute('property')??$tags->get_attribute('name');
+                if(is_string($name) && isset($values[$name]))$tags->set_attribute('content',(string)$values[$name]);
+            }
+            $h=$tags->get_updated_html();
+        }
         echo $h;
     }
 }
