@@ -58,7 +58,8 @@ add_action('wp_enqueue_scripts',function(){if(!hmt_shell_id())return;
  if(is_readable($master))wp_add_inline_style('hmt-shared-shell',file_get_contents($master));
  wp_enqueue_script('hmt-shared-ornament',plugin_dir_url(__FILE__).'assets/ornament.js',array(),HMT_SHELL_VERSION,true);
  if (HMT_Shell_Cities::language(hmt_shell_id())) {
-   wp_enqueue_style('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.css',array('hmt-shared-shell'),'1.0.1');
+   wp_enqueue_style('hmt-shared-cities-panels',plugins_url('assets/restaurant-ornaments.css', WP_PLUGIN_DIR.'/hmt-design-center/hmt-design-center.php'),array('hmt-shared-shell'),'1.0.1-cities');
+   wp_enqueue_style('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.css',array('hmt-shared-cities-panels'),'1.1.0');
    wp_enqueue_script('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.js',array(),'1.0.0',true);
  }
  $settings=function_exists('hmt_dc_settings')?(array)hmt_dc_settings():array();
@@ -127,15 +128,15 @@ function hmt_shell_seed_seo(): void {
 }
 register_activation_hook(__FILE__,'hmt_shell_seed_seo');
 add_action('init','hmt_shell_seed_seo',98);
-add_filter('rank_math/frontend/title',function($value){$s=hmt_shell_current_seo();return $s?$s['title']:$value;},110);
-add_filter('pre_get_document_title',function($value){$s=hmt_shell_current_seo();return $s?$s['title']:$value;},110);
-add_filter('rank_math/frontend/description',function($value){$s=hmt_shell_current_seo();return $s?$s['description']:$value;},110);
+add_filter('rank_math/frontend/title',function($value){$s=hmt_shell_current_seo();return $s?$s['title']:HMT_Shell_Cities::seo($value,'seo_title');},110);
+add_filter('pre_get_document_title',function($value){$s=hmt_shell_current_seo();return $s?$s['title']:HMT_Shell_Cities::seo($value,'seo_title');},110);
+add_filter('rank_math/frontend/description',function($value){$s=hmt_shell_current_seo();return $s?$s['description']:HMT_Shell_Cities::seo($value,'meta_description');},110);
 add_filter('rank_math/frontend/canonical',function($value){$id=hmt_shell_id();return $id&&!HMT_Shell_Cities::language($id)?get_permalink($id):$value;},110);
 foreach(array('facebook/og_title','twitter/twitter_title') as $suffix){
- add_filter('rank_math/opengraph/'.$suffix,function($value){$s=hmt_shell_current_seo();return $s?$s['title']:$value;},110);
+ add_filter('rank_math/opengraph/'.$suffix,function($value){$s=hmt_shell_current_seo();return $s?$s['title']:HMT_Shell_Cities::seo($value,'seo_title');},110);
 }
 foreach(array('facebook/og_description','twitter/twitter_description') as $suffix){
- add_filter('rank_math/opengraph/'.$suffix,function($value){$s=hmt_shell_current_seo();return $s?$s['description']:$value;},110);
+ add_filter('rank_math/opengraph/'.$suffix,function($value){$s=hmt_shell_current_seo();return $s?$s['description']:HMT_Shell_Cities::seo($value,'meta_description');},110);
 }
 // Other SEO plugins may print stale descriptions; for legal pages only, remove
 // duplicate HTML meta descriptions after their original filters have run.
