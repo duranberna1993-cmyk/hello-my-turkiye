@@ -321,7 +321,14 @@ final class HMT_Central_Banner_Pilot {
             $slot=self::placement_label($i,$en ? 'en' : 'tr');
             $post=$id?get_post($id):null;
             if (!$post || $post->post_type!=='at_biz_dir' || $post->post_status!=='publish') {
-                $out.='<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>'.esc_html($strings['empty_title']).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url(self::empty_contact_url($en ? 'en' : 'tr')).'">'.esc_html($strings['empty_link']).'</a></div></article>';
+                $empty_url=self::empty_contact_url($en ? 'en' : 'tr');
+                $empty_label=$strings['empty_link'];
+                if ($national_lang && $i === 0 && class_exists('HMT_IP_Motion_City')) {
+                    $business=HMT_IP_Motion_City::business_pages($national_lang);
+                    $empty_url=$business['add']['url'];
+                    $empty_label=$business['add']['label'];
+                }
+                $out.='<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>'.esc_html($strings['empty_title']).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
                 continue;
             }
             $category=self::terms($id,'at_biz_dir-category');
