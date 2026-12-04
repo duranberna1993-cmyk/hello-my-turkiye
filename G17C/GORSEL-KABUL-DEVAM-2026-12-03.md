@@ -153,21 +153,42 @@ Yedek `/home/hellomyt/HMT-G17C-PLANLAYICI-EN.bvfbbij0/`. Geri dönüşte dört k
 Canlı siteye, diğer konu sayfalarına ve Türkçe Planlayıcı'ya değişiklik uygulanmadı. Nihai görsel onay kullanıcıya ait.
 
 
-## Eski yönetim kayıtları · 4 Aralık 2026 devam noktası
+## Eski yönetim kayıtları · staging devri · 4 Aralık 2026
 
-Çalışma dizini `/home/hellomyt/HMT-G17C-DEVIR-7ca6ab02/`. Terminalde görülen önceki devir çıktısı:
+`106f321ff34b5b1f7fb0292d112ad87219198818` kaydından devam edildi. 44–47'nin devre dışı durumu ve önceki devir kanıtları staging'de doğrulandı. Bu dört devir tekrarlanmadı. 48 ve 49 ayrı ayrı aynı Merkezî Kayıt eklentisine devredildi. İlk denemelerde raporlar 35 ve 150 saniyelik sınırları aştı. 600 saniyelik sınırla iki devir tamamlandı. Son staging veritabanı okumalarında 44–49 devre dışı. Altı eski kayıt geri dönüş için yerinde duruyor.
 
-| Kayıt | Önceki işlem | Rapor özeti |
+| Eski kayıt | Merkezî Kayıt'taki kurulu kaynak | Kurulu SHA-256 |
 | --- | --- | --- |
-| 44 Province Template 1.1 | MIGRATED, mevcut Merkezî Kayıt | `c200d30061fe4ad4…` |
-| 45 Province Template 1.2 | MIGRATED, mevcut Merkezî Kayıt | `23fb03f3458db3a3…` |
-| 46 Province Template 1.3 | MIGRATED, mevcut Merkezî Kayıt | `76c57a8bfc8abd40…` |
-| 47 Province Template 1.4 | MIGRATED, mevcut Merkezî Kayıt | `c28da9bd982dafbd…` |
-| 48 Page Mapping 1.0 | İlk referans raporu 35 saniyede tamamlanmadı | Eşdeğerlik açık |
-| 49 Page Mapping 1.2 | Önceki süreç zaman aşımından sonra RETAINED bildirdi | Eşdeğerlik açık |
+| 44 Province Template 1.1 | [province-template-11.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/province-template-11.php) | `5b63f697fd9555806e1a91f9cc80187d2ba731cef9f794bc72ffb60988e3fea7` |
+| 45 Province Template 1.2 | [province-template-12.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/province-template-12.php) | `81bfe136edca8d95e6f1711b1a0b704af756c7d244aad8253b1edf17de2ce3bb` |
+| 46 Province Template 1.3 | [province-template-13.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/province-template-13.php) | `7284b9eb3a661e9055798f245591aa49a104d46db449b2192d2850eab6dbe856` |
+| 47 Province Template 1.4 | [province-template-14.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/province-template-14.php) | `8630ed2815fec5904cf8c74fea5130f019e0e555474c6c04c4a768be9b36d28b` |
+| 48 Page Mapping 1.0 | [page-mapping-10.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/page-mapping-10.php) | `2e5664af13000635067181eb70eaa03b1a8440ef32b59a1601b91ce86e00aa8f` |
+| 49 Page Mapping 1.2.6 | [page-mapping-12.php](staging-source/wp-content/plugins/hmt-central-registry/includes/mapping-reports/page-mapping-12.php) | `970d542e9e0ca20e7963992142f0af441eddfa4c118dbd6bea777b43817e1077` |
 
-Önceki oturum her kayıt için `snippet-<id>.json` tam satır yedeği ve `hmt-central-registry.php` başlangıç kopyası aldı. Devredilmiş rapor dosyaları Merkezî Kayıt `includes/mapping-reports/` altında. Tamamlanan 44–47'nin prova ve sonrası çıktıları `proof-<id>.json` kayıtlarıyla doğrulanmalı. Başarılı devir işlemlerini tekrarlama.
+[Merkezî Kayıt başlangıç dosyasının](staging-source/wp-content/plugins/hmt-central-registry/hmt-central-registry.php) kurulu SHA-256 değeri `1cf563980d0f8e627e3fa18da3cf5c5c35c4e95bb9c60322382dc85b30aabb37`. Yükleyici yalnız staging'de çalışır ve aynı sınıf etkin eski kayıttan zaten yüklenmişse dosyayı ikinci kez yüklemez. Altı kurulu rapor dosyası, PHP açılış satırı eklendikten sonra özgün Snippet kaynağıyla bayt düzeyinde eşleşir.
 
-4 Aralık'ta cPanel mevcut Terminal bağlantısına HTTP 401 (geçersiz oturum güvenlik belirteci) döndürdü. Yeni giriş ekranı erişilebilir. Önceki işlem çıktısı gözlendi. Güncel veritabanı durumu ve kurulu dosya hash'leri henüz tekrar okunamadı. Bu oturumda staging'de yazma yapılmadı. Merkezî Kayıt giriş dosyası ve kurulu rapor kaynakları henüz bu GitHub dalına alınmadı.
+### Hedefli test kanıtı
 
-Kesin devam noktası. Yeni cPanel oturumunda önce `state.php <id> read`, `proof-*.json` ve kurulu PHP dosyalarını karşılaştır. Özellikle 49'un prova, etkinlik ve geri dönüş aşamalarını kayıtla doğrula. Sonra sadece 48 ve 49 için WordPress komutlarının süre sınırını uygun biçimde düzenleyerek önce eski sonuç, tek işlemde prova ve ardından sıralı devir yap. Eşdeğerliği kanıtlanmayan eski kayıt etkin kalır. Tam kaynak, test kanıtları ve kayıt bazında geri dönüş bilgilerini aynı dala ekle. Onaylanmış Zonguldak TR/EN ve Tatil Planlayıcı koruma altında.
+PHP CLI, gerçek staging WordPress yönetim menüsünü ve ilgili rapor kancasını yönetici yetkisiyle çalıştırdı. Eski kaynakla alınan referans, tek işlemdeki Merkezî Kayıt provası ve devre dışı bırakma sonrasında yeni WordPress sürecinden alınan çıktı eşleşti. Rapor özeti uzun zaman damgaları normalize edildikten sonra hesaplandı. 44–47 için mevcut `proof-<id>.json` kanıtları okundu. 48 ve 49 için yeni kanıt üretildi.
+
+| Kayıt | Rapor bayt sayısı | Her üç aşamanın rapor SHA-256 değeri |
+| --- | ---: | --- |
+| 44 | 12753 | `c200d30061fe4ad42db2d20fc44dd3040c2ccc8aaea37a2606222d417528a57f` |
+| 45 | 24905 | `23fb03f3458db3a370d707776ebbc69d2f749453a49951a8866c1813a87f600a` |
+| 46 | 40298 | `76c57a8bfc8abd40a05067e9ea4745b03c535d0230e260ad4896789377e710fd` |
+| 47 | 29837 | `c28da9bd982dafbdd487549aaf61a816a4e7327cf6f672a11e091ba3121e52d8` |
+| 48 | 7646 | `d2a05258a03e1461cd7e18803b0549cf224854c68f019f67230d05617b750fd2` |
+| 49 | 54716 | `d8e870eac4dec675e5983b74dfe7947244379148b6922eac52ce9ff16d434fdc` |
+
+- Core kataloğu her aşamada 81 il ve 21 teknik konu kaydı verdi. Zonguldak sayfa kimlikleri TR 6984, EN 6985 ve karşılıklı Polylang eşleşmeleri aynı kaldı.
+- 48'in Zonguldak API çıktısı `077010f50afc9acfb9c7fdb6f8e752a4f7baf7e599cbc5caa30a52c4cffa7cf6`, 49'unki `af92dda31cb7a35d843a7f3fa27f85c2db6a052b70b5113c2407cd6f6a04f54c`. 49'un 32 illik manuel eşleştirme envanteri `d56497430dc669bea3b8dda0d96f98425c98b0c9b69f88389a52bbacfa61761b` değerini her aşamada verdi.
+- Bu devirde değişiklik yönetim raporları ve eski kayıtların etkinlik durumuyla sınırlıydı. Onaylı Zonguldak TR/EN tasarımları ve Tatil Planlayıcı'nın sayfa kaynaklarına müdahale edilmedi. Önceden tamamlanmış görsel kabul testleri tekrarlanmadı.
+
+### Kayıt bazında geri dönüş
+
+Staging çalışma dizini `/home/hellomyt/HMT-G17C-DEVIR-7ca6ab02/`. Her kaydın tam başlangıç satırı ve ayarları `snippet-<id>.json`, rapor karşılaştırması `proof-<id>.json` dosyasında. Merkezî Kayıt başlangıç dosyasının devir öncesi yedeği aynı dizinde `hmt-central-registry.php`, SHA-256 `801afebc4302e98cc2b458b8c94804f7fe095e2d92e66f333d66555a90e18661`.
+
+Tek kayıt geri alınacaksa tablodaki karşılık gelen PHP dosyası staging `includes/mapping-reports/` dizininden çalışma dizinine taşınır. Çalışma dizininde `/opt/cpanel/ea-php83/root/usr/bin/php state.php <id> on` ile yalnız ilgili eski kayıt etkinleştirilir. Komut başarısız olursa taşınan PHP dosyası hemen geri konur. Başarılı etkinleştirmeden sonra aynı PHP ile `report.php <id>` çalıştırılır ve `proof-<id>.json` içindeki `before` özetiyle karşılaştırılır. Diğer beş kaydın kaynağı ve etkinlik durumu korunur.
+
+G17C eski yönetim kayıtları devri staging'de tamamlandı. Canlı siteye, diğer illere veya G18'e geçilmedi.
