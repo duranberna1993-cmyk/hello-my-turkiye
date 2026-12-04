@@ -10,7 +10,7 @@ final class HMT_Registry_Topic_SEO {
             ? HMT_Central_Core::staging_base_url() : null;
         if (!is_string($staging) || untrailingslashit(home_url()) !== untrailingslashit($staging)
             || !is_singular('page') || is_preview() || is_feed() || is_paged()
-            || ($_GET && array_keys($_GET) !== array('hmt_konu'))) {
+            || !self::supported_query($_GET)) {
             return;
         }
         $topic = $_GET['hmt_konu'] ?? '';
@@ -87,6 +87,25 @@ final class HMT_Registry_Topic_SEO {
         add_action('wp_head', static function () use ($id, $check_exact_match) {
             self::remove_duplicate_description($id, $check_exact_match);
         }, 0);
+    }
+
+    private static function supported_query(array $query): bool {
+        if (!$query) {
+            return true;
+        }
+        if (!isset($query['hmt_konu']) || !is_string($query['hmt_konu'])) {
+            return false;
+        }
+        $tracking = array('utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content');
+        foreach ($query as $key => $value) {
+            if ($key === 'hmt_konu') {
+                continue;
+            }
+            if (!in_array($key, $tracking, true) || !is_string($value)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static function remove_duplicate_description(int $id, bool $check_exact_match): void {
