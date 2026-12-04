@@ -9,7 +9,7 @@
 
 - Önceki yerel PHP 8.3.36 sözdizimi kontrolleri ve örnek veriyle iki dilde 15/15 yapı kontrolü yeniden çalıştırılmadı. İkinci kontrol tek H1, 7 bölge, 12 destinasyon, 9 rota, 4 mevsim, 6 ulaşım kartı, ortak arama ve harita yerleşimini kapsadı.
 - Temsilî kartların kaldırılmasından sonra yalnız değişen banner PHP dosyası PHP 8.3.36 ile yeniden ayrıştırıldı ve geçti.
-- Staging kurulumu ve doğrudan Chrome kabulü tamamlandı. Kullanıcı görsel onayı bekleniyor.
+- Staging kurulumu ve doğrudan Chrome kabulü tamamlandı. Kullanıcı görsel onayı 5 Aralık 2026 tarihinde verildi.
 - Staging erişimi sağlandığında adayın yedi dosyasından mevcut olanları önce sunucunun özel yedek dizinine kopyala ve hashlerini doğrula. Yeni `hmt-shared-design-shell/data/cities-content.json` dosyasının başlangıçta bulunup bulunmadığını kaydet. Geri dönüşte yedek dosyaları geri yükle ve başlangıçta bulunmayan dosyayı özel yedek klasörüne taşı. Kurulum sadece doğrulanmış staging eklenti kökünde yapılmalı.
 
 ## Ayrı bekleyen doğrulamalar
@@ -48,7 +48,7 @@ Staging kaynak kaydı `beb3b1be883b8cff9c08f3321cfbcafaaa7fd7b6`. Önceki kurulu
 - Son sunucu hash kontrolü 5/5. Değişen PHP dosyaları staging sözdizimi denetiminden geçti. Şehirler’e özel CSS önbellek anahtarı dosya zamanı ile güncelleniyor.
 - Gerçek Chrome TR/EN, 1440/768/390 px. Düzen 3/2/1 sütun. Altı ilgi kartı, 12 tatil tarzı, 8 medeniyet kartı, 3 görselli doğa kartı ve korunan kuş gözlemi notu, 9 numaralı rota, 7 yerel yaşam, 9 ürün, 10 pratik seyahat ve 8 istatistik kartı. Her dilde 81 bordo bölge düğmesi, iki üçlü ve açıkça etiketli örnek işletme vitrini, iki mevcut sponsorlu ulaşım bağlantısı gözlendi. Aynı 64 yeni kart/vitrin görsel öğesi iki dilde eşleşti. Mevcut arşivden doğrulanabilen tek yerel görsel tekrar kullanımı ve diğer alanlarda mevcut tematik çizimler. Yatay taşma görülmedi. Bölüm aralıkları 48 px masaüstü, 25 px tablet/mobil. Mobil rota ve masaüstü bölge kartları ekran görüntüsüyle incelendi.
 - İstatistiklerin mevcut kaynakları `TÜİK 53899`, İçişleri Bakanlığı Valilikler ve Kaymakamlıklar ve UNESCO Türkiye Dünya Mirası sayfası. 922 değeri ilçe kaymakamlığı etiketiyle gösterildi. Yeni doğrulanmamış fotoğraf eklenmedi. Mevcut fotoğraflar korundu. Gerçek işletme ataması bulunmayan yuvalardaki örnekler Directorist kaydı veya sponsor statüsü oluşturmaz.
-- [Şehirler TR](https://staging.hellomyturkiye.com/sehirler/) ve [Cities EN](https://staging.hellomyturkiye.com/en/cities/) Chrome’da açık. Kullanıcı görsel onayı bekleniyor.
+- [Şehirler TR](https://staging.hellomyturkiye.com/sehirler/) ve [Cities EN](https://staging.hellomyturkiye.com/en/cities/) Chrome’da açık bırakıldı. Kullanıcı görsel onayı kaydedildi.
 
 ```text
 8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9  hmt-shared-design-shell/includes/cities.php
@@ -57,3 +57,16 @@ Staging kaynak kaydı `beb3b1be883b8cff9c08f3321cfbcafaaa7fd7b6`. Önceki kurulu
 54725bc875f157e91d3727dc35dc384974e6343491a4d4e72046f57b9996f3e9  hmt-central-banner/hmt-central-banner.php
 dd51d50041afd60b5a3a4ab13bf01e3201e3951a3638f0e2fedebb9423825f4d  hmt-shared-design-shell/hmt-shared-design-shell.php
 ```
+
+
+## Kullanıcı görsel onayı · 5 Aralık 2026
+
+- Kabul referansı `8cb19e08ffa8f6b34653b06958066560f5bcbc44`. Kullanıcı Şehirler TR/EN sayfalarının mevcut genel tasarımını, süslemelerini, konu başlıklarını ve içerik yerleşimini onayladı. Onaylanan staging tasarımı korunacak.
+- Banner tasarımları daha sonra tüm site için merkezî olarak düzenlenecek.
+
+### Yayın öncesi açık işler
+
+- **Editoryal bilgiler.** Yerel gezi ayrıntılarını, etkinlik ve mevsimsel hasat tarihlerini, ziyaret ve ulaşım koşullarını güncel resmî kaynaklarla doğrula.
+- **Fotoğraflar.** Kalan görsellerin konu ve destinasyon eşleşmesini, kullanım haklarını ve gerekiyorsa kaynak atfını doğrula.
+
+Bu kayıt yalnız kullanıcı görsel onayını ve kalan işleri belgeler. Canlı yayın onayı verilmedi.
