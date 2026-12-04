@@ -1,0 +1,328 @@
+/* HMT Design Center v1.1.6 — real ornamental motifs, not thicker borders.
+   Zonguldak TR restaurants only; original server-rendered Core cards untouched.
+   The existing Places design provides the visual vocabulary: Tienne,
+   wine/burgundy and parchment, floral spirals and decorative corner stamps. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero),
+body.hmt-cities-active.hmt-dc-active .hmt-cities-view {
+  --hmt-ornament-gold:#b58d5a;--hmt-ornament-wine:#8f2b43;
+  --hmt-ornament-flourish:url('ornaments/flourish.svg');
+}
+/* Large themed medalions + scrollwork under each editorial section title. */
+body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading{
+ position:relative;isolation:isolate;box-sizing:border-box;min-height:108px;
+ padding:19px 20px 30px 118px!important;margin-bottom:29px!important;
+ border:1px solid rgba(150,88,74,.23)!important;border-radius:13px!important;
+ background:linear-gradient(110deg,#f5ebdf 0%,#fffbf5 80%)!important;
+ box-shadow:0 7px 23px rgba(62,33,36,.065);
+}
+body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::before{
+ content:"";position:absolute;left:20px;top:50%;transform:translateY(-57%);
+ width:76px;height:76px;pointer-events:none;
+ background:var(--hmt-cities-medallion,url('ornaments/sofra.svg')) center/contain no-repeat;
+ filter:drop-shadow(0 4px 7px rgba(73,35,34,.13));
+}
+body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::after{
+ content:"";position:absolute;bottom:10px;left:116px;right:22px;height:19px;
+ background:var(--hmt-ornament-flourish) left center/auto 18px no-repeat;
+ pointer-events:none;opacity:.9;
+}
+body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading .hmt-dc-food-kicker{
+ color:#8a2b41!important;border:0!important;letter-spacing:.15em;
+ padding:0;margin:0 0 7px!important;font-size:12px!important;
+}
+body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading h2{
+ color:#302028!important;font-family:'Tienne',Georgia,serif!important;
+ font-size:clamp(23px,3.25vw,42px)!important;font-weight:700!important;
+ line-height:1.19!important;margin:0!important;text-wrap:balance;
+}
+/* Different section = different drawn motif; one centralized icon library. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-editorial .hmt-dc-food-heading::before{
+ background-image:url('ornaments/sofra.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-notes .hmt-dc-food-heading::before{
+ background-image:url('ornaments/compass.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-routes .hmt-dc-food-heading::before{
+ background-image:url('ornaments/route.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-district-narrative .hmt-dc-food-heading::before{
+ background-image:url('ornaments/district.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-faq .hmt-dc-food-heading::before{
+ background-image:url('ornaments/rosette.svg');
+}
+/* Media story: three topics get three different illustrated seals. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading{
+ position:relative;min-height:90px;padding:9px 10px 18px 92px!important;
+ border-bottom:0!important;margin-bottom:23px!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading::before{
+ content:"";position:absolute;left:5px;top:0;width:72px;height:72px;
+ background:url('ornaments/tea.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading::after{
+ content:"";position:absolute;left:92px;bottom:0;width:min(420px,calc(100% - 100px));height:18px;
+ background:var(--hmt-ornament-flourish) left/auto 18px no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene figcaption{
+ position:relative;padding:17px 18px 24px 68px!important;min-height:129px;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene figcaption::before{
+ content:"";position:absolute;top:15px;left:14px;width:42px;height:42px;
+ background:url('ornaments/tea.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene:nth-child(2) figcaption::before{
+ background-image:url('ornaments/pide.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene:nth-child(3) figcaption::before{
+ background-image:url('ornaments/fish.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene figcaption strong{
+ font-size:clamp(17px,1.5vw,20px)!important;font-weight:700!important;
+ color:#482637!important;
+}
+/* Nine regional food cards, nine individual emblems, with a second floral curl. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty{
+ position:relative;isolation:isolate;padding-right:72px!important;
+ border-left:2px solid rgba(143,43,67,.36)!important;
+ border-top:1px solid #dec7b8!important;border-radius:13px!important;
+ box-shadow:0 7px 22px rgba(53,26,31,.065)!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty::after{
+ content:""!important;position:absolute;right:10px;top:14px;width:55px;height:55px;
+ background:url('ornaments/soup.svg') center/contain no-repeat;
+ color:transparent!important;opacity:1!important;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty::before{
+ content:"";position:absolute;right:11px;bottom:11px;width:65px;height:22px;
+ background:var(--hmt-ornament-flourish) center/auto 19px no-repeat;
+ opacity:.64;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(2)::after{background-image:url('ornaments/wheat.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(3)::after{background-image:url('ornaments/leaf.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(4)::after{background-image:url('ornaments/herb.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(5)::after{background-image:url('ornaments/bread.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(6)::after{background-image:url('ornaments/baklava.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(7)::after{background-image:url('ornaments/milk.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(8)::after{background-image:url('ornaments/pide.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty:nth-child(9)::after{background-image:url('ornaments/fish.svg')}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty h3{
+ font-size:clamp(19px,1.85vw,24px)!important;color:#36222b!important;
+}
+/* Mining-city culinary story: lantern medallion and vine dividers. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-culture{
+ position:relative;isolation:isolate;padding-right:clamp(26px,9vw,128px)!important;
+ border-left:3px solid #8f2b43!important;
+ background:linear-gradient(105deg,#f0e5d9,#f8f1e8)!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-culture::before{
+ content:"";position:absolute;right:17px;top:15px;width:73px;height:73px;
+ background:url('ornaments/lantern.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-culture::after{
+ content:"";position:absolute;right:15px;bottom:12px;width:96px;height:20px;
+ background:var(--hmt-ornament-flourish) center/auto 18px no-repeat;pointer-events:none;
+}
+/* The existing Core directory uses its own heading; ornament, don't replace it. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head{
+ position:relative;box-sizing:border-box;min-height:104px;
+ padding:19px 20px 28px 113px!important;
+ background:linear-gradient(100deg,#f2e7dc,#fbf8f1)!important;
+ border:1px solid #d8bdac!important;border-radius:13px!important;
+ margin-bottom:20px!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head::before{
+ content:"";position:absolute;left:19px;top:14px;width:76px;height:76px;
+ background:url('ornaments/market.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head::after{
+ content:"";position:absolute;bottom:5px;left:113px;right:24px;height:18px;
+ background:var(--hmt-ornament-flourish) left/auto 18px no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head h2{
+ font-family:'Tienne',Georgia,serif!important;color:#34242c!important;
+ font-size:clamp(24px,3vw,39px)!important;margin:0 0 7px!important;
+}
+/* Existing filter remains fully clickable; add floral curls outside button area. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__filter{
+ position:relative;isolation:isolate;border-top:1px solid #d9c6b9!important;
+ border-left:2px solid rgba(143,43,67,.34)!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__filter::after{
+ content:"";position:absolute;top:10px;right:12px;width:32px;height:32px;
+ background:url('ornaments/rosette.svg') center/contain no-repeat;
+ opacity:.55;pointer-events:none;z-index:0;
+}
+/* Native cards, 20 entries: original markup, links and JS remain unchanged. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic :is(.hmtfood__card,.hmtfood__featured-card,.hmtcb-card){
+ position:relative;isolation:isolate;
+ border-top:1px solid #dec7b8!important;
+ border-left:2px solid rgba(143,43,67,.37)!important;
+ border-radius:13px!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic :is(.hmtfood__card,.hmtfood__featured-card,.hmtcb-card)::after{
+ content:"";position:absolute;bottom:9px;right:9px;width:37px;height:37px;
+ background:url('ornaments/rosette.svg') center/contain no-repeat;
+ opacity:.35;pointer-events:none;z-index:0;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic :is(.hmtfood__card,.hmtfood__featured-card,.hmtcb-card):nth-child(3n+2)::after{
+ background-image:url('ornaments/wheat.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic :is(.hmtfood__card,.hmtfood__featured-card,.hmtcb-card):nth-child(3n)::after{
+ background-image:url('ornaments/tea.svg');
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic :is(.hmtfood__card,.hmtfood__featured-card,.hmtcb-card) :is(a,button,input){
+ position:relative;z-index:1;
+}
+/* The two unchanged HMT central showcases also receive ornaments. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head{
+ position:relative;padding-left:80px!important;min-height:65px;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head::before{
+ content:"";position:absolute;left:8px;top:0;width:61px;height:61px;
+ background:url('ornaments/rosette.svg') center/contain no-repeat;
+ pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head::after{
+ content:"";position:absolute;bottom:0;left:82px;right:10px;height:13px;
+ background:var(--hmt-ornament-flourish) left/auto 13px no-repeat;
+ pointer-events:none;
+}
+/* Same flower work for the native district filters (not a new district page). */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2{
+ position:relative;min-height:64px;padding:13px 0 23px 85px!important;
+ font-family:'Tienne',Georgia,serif!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2::before{
+ content:"";position:absolute;left:0;top:0;width:67px;height:67px;
+ background:url('ornaments/district.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2::after{
+ content:"";position:absolute;left:85px;bottom:0;right:15px;height:16px;
+ background:var(--hmt-ornament-flourish) left/auto 16px no-repeat;pointer-events:none;
+}
+/* Registration CTAs: a dedicated storefront emblem, like a wax seal. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-business-cta{
+ position:relative;isolation:isolate;padding-right:clamp(26px,11vw,142px)!important;
+ border-left:3px solid var(--hmt-ornament-wine)!important;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-business-cta::before{
+ content:"";position:absolute;right:20px;top:18px;width:82px;height:82px;
+ background:url('ornaments/join.svg') center/contain no-repeat;pointer-events:none;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-business-cta::after{
+ content:"";position:absolute;right:24px;bottom:14px;width:88px;height:19px;
+ background:var(--hmt-ornament-flourish) center/auto 18px no-repeat;pointer-events:none;
+}
+/* Decorative golden crest on the hero image, not a blunt outlined corner. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-hero::after{
+ content:""!important;border:0!important;border-radius:0!important;
+ background:url('ornaments/crest-gold.svg') center/contain no-repeat!important;
+ width:clamp(70px,9vw,130px)!important;height:clamp(70px,9vw,130px)!important;
+ right:clamp(17px,4vw,68px)!important;top:clamp(17px,3vw,46px)!important;
+ opacity:.89!important;pointer-events:none;
+}
+/* Small screens: decorations stack before headings; no overlapping text. */
+@media(max-width:720px){
+ body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading{
+  padding:73px 17px 24px!important;min-height:0;
+ }
+ body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::before{
+  width:55px;height:55px;left:15px;top:9px;transform:none;
+ }
+ body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::after{
+  left:18px;right:17px;bottom:5px;height:14px;background-size:auto 14px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading{
+  padding:70px 0 20px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading::before{
+  width:56px;height:56px;left:1px;top:3px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading::after{left:0;width:100%;}
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head{
+  padding:72px 18px 22px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head::before{
+  width:55px;height:55px;left:17px;top:10px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__list .hmtfood__section-head::after{left:18px;right:15px;height:13px;}
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty{padding-right:60px!important;}
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-specialty::after{width:44px;height:44px;right:8px;top:13px;}
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-culture{
+  padding-right:25px!important;padding-top:95px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-culture::before{
+  width:66px;height:66px;left:21px;right:auto;top:14px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-business-cta{
+  padding-top:107px!important;padding-right:18px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-business-cta::before{
+  left:18px;right:auto;top:15px;width:68px;height:68px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2{
+  min-height:0;padding:74px 0 18px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2::before{
+  top:0;left:0;width:58px;height:58px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtfood__districts > h2::after{
+  left:0;height:13px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head{
+  padding-left:0!important;padding-top:65px!important;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head::before{
+  top:0;left:0;width:55px;height:55px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmtcb-zone-head::after{
+  left:0;right:0;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene figcaption{padding-left:58px!important;}
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene figcaption::before{
+  left:12px;width:36px;height:36px;
+ }
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-hero::after{
+  width:60px!important;height:60px!important;right:16px!important;top:14px!important;
+ }
+}
+
+/* v1.1.7 — only Zonguldak restaurants: keep the upper medallion,
+ * but remove the lower decorative flourish overlapping its description. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+.hmtcb-zone-head::after {
+  content:none!important; display:none!important; background:none!important;
+}
+/* Existing Core filters moved directly before the directory heading in PHP.
+ * Preserve all filter controls and avoid their overlapping the card heading. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+.hmtfood > .hmtfood__filter {
+  width:min(100%,1260px)!important;box-sizing:border-box!important;
+  margin:clamp(20px,3vw,34px) auto 14px!important;
+  padding:clamp(16px,2.2vw,25px)!important;
+  clear:both;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+.hmtfood > .hmtfood__filter .hmtfood__pills {
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+/* Center the original partner/affiliate panel, changing neither affiliate link. */
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+.hmtfood > .hmtfood__partners {
+  width:min(100%,1260px)!important;max-width:1260px!important;
+  box-sizing:border-box!important;
+  margin:clamp(24px,3vw,40px) auto!important;
+  padding:clamp(16px,2.6vw,26px)!important;
+  clear:both;
+}
+body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+.hmtfood__partners > .hmtfood__section-head {
+  margin-left:auto!important;margin-right:auto!important;
+}
+@media(max-width:700px){
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+ .hmtfood > .hmtfood__partners,
+ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic:has(.hmt-dc-food-hero)
+ .hmtfood > .hmtfood__filter {width:100%!important;max-width:100%!important;}
+}
