@@ -17,11 +17,51 @@
           "Uçak ve otobüs biletlerine de buradan ulaşabilirsiniz."
         ],
         "stats_title": "Rakamlarla Türkiye",
-        "stats": [
-          "• 7 coğrafi bölge · 81 il · 922 ilçe kaymakamlığı · 4 mevsim · ∞ keşif",
-          "• 86.092.168 kişi — TÜİK, 31 Aralık 2025.",
-          "• Yaklaşık 783 bin km² yüzölçümü.",
-          "• 22 UNESCO Dünya Mirası alanı."
+        "stat_cards": [
+          {
+            "value": "7",
+            "label": "Coğrafi bölge",
+            "visual": "district"
+          },
+          {
+            "value": "81",
+            "label": "İl",
+            "visual": "compass",
+            "url": "https://www.icisleri.gov.tr/valilikler"
+          },
+          {
+            "value": "922",
+            "label": "İlçe kaymakamlığı",
+            "visual": "rosette",
+            "url": "https://www.icisleri.gov.tr/valilikler"
+          },
+          {
+            "value": "86.092.168",
+            "label": "Nüfus · TÜİK, 31 Aralık 2025",
+            "visual": "market",
+            "url": "https://veriportali.tuik.gov.tr/tr/press/53899/metadata"
+          },
+          {
+            "value": "≈783.000 km²",
+            "label": "Yüzölçümü",
+            "visual": "route"
+          },
+          {
+            "value": "22",
+            "label": "UNESCO Dünya Mirası alanı",
+            "visual": "lantern",
+            "url": "https://whc.unesco.org/en/statesparties/tr"
+          },
+          {
+            "value": "4",
+            "label": "Mevsim",
+            "visual": "leaf"
+          },
+          {
+            "value": "∞",
+            "label": "Keşif",
+            "visual": "flourish"
+          }
         ]
       },
       {
@@ -201,30 +241,248 @@
         "cards": [
           {
             "title": "Altı alanda öne çıkan iller",
-            "body": [
-              "• Gezi: İstanbul · Antalya · Nevşehir · Muğla · İzmir. Tarih, kıyı ve doğayı bir arada sunan çok yönlü destinasyonlar.",
-              "• Yeme-içme: Gaziantep · Hatay · İstanbul · Bursa · Adana. Köklü mutfak gelenekleriyle bilinen şehirler.",
-              "• Kültür: İstanbul · Konya · Edirne · Mardin · Şanlıurfa. Tarih ve kültür katmanlarıyla öne çıkan şehirler.",
-              "• Doğa: Artvin · Rize · Muğla · Antalya · Isparta · Düzce · Bolu. Milli parklar ve doğa yürüyüşü rotaları.",
-              "• Spor: Erzurum · Kayseri · Bursa · Rize · Antalya. Kayak, dağcılık ve su sporları.",
-              "• Kamp ve etkinlik: Muğla · Antalya · İzmir · Balıkesir · Çanakkale. Kamp ve festival rotaları."
+            "entries": [
+              {
+                "title": "Gezi",
+                "body": [
+                  "İstanbul · Antalya · Nevşehir · Muğla · İzmir. Tarih, kıyı ve doğayı bir arada sunan çok yönlü destinasyonlar."
+                ],
+                "province_slugs": [
+                  "istanbul",
+                  "antalya",
+                  "nevsehir",
+                  "mugla",
+                  "izmir"
+                ],
+                "visual": "route"
+              },
+              {
+                "title": "Yeme-içme",
+                "body": [
+                  "Gaziantep · Hatay · İstanbul · Bursa · Adana. Köklü mutfak gelenekleriyle bilinen şehirler."
+                ],
+                "province_slugs": [
+                  "gaziantep",
+                  "hatay",
+                  "istanbul",
+                  "bursa",
+                  "adana"
+                ],
+                "visual": "sofra"
+              },
+              {
+                "title": "Kültür",
+                "body": [
+                  "İstanbul · Konya · Edirne · Mardin · Şanlıurfa. Tarih ve kültür katmanlarıyla öne çıkan şehirler."
+                ],
+                "province_slugs": [
+                  "istanbul",
+                  "konya",
+                  "edirne",
+                  "mardin",
+                  "sanliurfa"
+                ],
+                "visual": "rosette"
+              },
+              {
+                "title": "Doğa",
+                "body": [
+                  "Artvin · Rize · Muğla · Antalya · Isparta · Düzce · Bolu. Milli parklar ve doğa yürüyüşü rotaları."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "rize",
+                  "mugla",
+                  "antalya",
+                  "isparta",
+                  "duzce",
+                  "bolu"
+                ],
+                "visual": "leaf"
+              },
+              {
+                "title": "Spor",
+                "body": [
+                  "Erzurum · Kayseri · Bursa · Rize · Antalya. Kayak, dağcılık ve su sporları."
+                ],
+                "province_slugs": [
+                  "erzurum",
+                  "kayseri",
+                  "bursa",
+                  "rize",
+                  "antalya"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Kamp ve etkinlik",
+                "body": [
+                  "Muğla · Antalya · İzmir · Balıkesir · Çanakkale. Kamp ve festival rotaları."
+                ],
+                "province_slugs": [
+                  "mugla",
+                  "antalya",
+                  "izmir",
+                  "balikesir",
+                  "canakkale"
+                ],
+                "visual": "lantern"
+              }
             ]
           },
           {
             "title": "On iki tatil tarzı",
-            "body": [
-              "• Aile tatili: Eskişehir'de Porsuk kıyısı ve Sazova Parkı, Yalova'da termal ve doğa yürüyüşü, Bolu'da göller ve ormanlar. Çocuklu geziler için yürünebilir merkezler ve açık alanlar öne çıkar.",
-              "• Çocuklarla kültür gezisi: Eskişehir'in Odunpazarı evleri ve müzeleri, Çanakkale'de Troya ve Gelibolu, Gaziantep'te mozaik müzesi. Müzeleri kısa tutup aralara park, yemek ve oyun molaları koyun.",
-              "• Romantik kaçamaklar: Amasya'da Yeşilırmak boyunca Yalıboyu evleri, Safranbolu'nun konak otelleri, Kapadokya'da vadi gün batımları.",
-              "• Sakin sahiller: Datça'nın uzun yarımadası, Akyaka'nın Gökova kıyısı ve Azmak'ı, Akçakoca'nın Karadeniz plajları. Yüksek sezon dışında daha dingin.",
-              "• Kamp ve karavan: Kastamonu ve Bolu'nun orman alanları, Artvin'in yaylaları. Yalnızca izinli ve düzenli alanlarda kamp yapın (bkz. Sorumlu Seyahat bölümü).",
-              "• Gastronomi: Gaziantep, Hatay, Adana, Bursa, Edirne. Sofra bölümünde şehir şehir ayrıntı var.",
-              "• Macera: Artvin'de Çoruh Nehri'nde rafting, Antalya'da Köprülü Kanyon'da rafting, Ölüdeniz'de yamaç paraşütü, Kaçkar Dağları'nda yürüyüş. Etkinlik firmalarının lisanslı ve sigortalı olduğundan emin olun.",
-              "• Kış sporları: Sarıkamış (Kars), Palandöken (Erzurum), Erciyes (Kayseri), Uludağ (Bursa), Kartalkaya (Bolu). Kar durumu ve tesis çalışma tarihleri yıldan yıla değişir.",
-              "• Termal turizm: Afyonkarahisar, Yalova, Bursa'nın Çekirge semti, Ankara'nın Kızılcahamam ilçesi. Sağlık sorununuz varsa uzmana danışın.",
-              "• Ekonomik seyahat: Yüksek sezon dışında planlayın, şehirler arası otobüs ve esnaf lokantalarından yararlanın. Eskişehir, Amasya ve Kastamonu gibi görece sakin şehirler iyi başlangıçlardır.",
-              "• Erişilebilir seyahat: Düz zeminli merkezler ve tramvay hatları olan şehirler (örneğin Eskişehir) iyi başlangıç olabilir; ancak tarihî dokuda kaldırım ve merdivenler zorlayıcıdır. Her mekân için ayrıca kontrol edin.",
-              "• Doğa tatili: Artvin, Bolu, Düzce, Kastamonu ve Sarıkamış: ormanlar, göller, yaylalar. Mevsim seçimi bu bölümde belirleyicidir (bkz. Mevsimler)."
+            "entries": [
+              {
+                "title": "Aile tatili",
+                "body": [
+                  "Eskişehir'de Porsuk kıyısı ve Sazova Parkı, Yalova'da termal ve doğa yürüyüşü, Bolu'da göller ve ormanlar. Çocuklu geziler için yürünebilir merkezler ve açık alanlar öne çıkar."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "yalova",
+                  "bolu"
+                ],
+                "visual": "compass"
+              },
+              {
+                "title": "Çocuklarla kültür gezisi",
+                "body": [
+                  "Eskişehir'in Odunpazarı evleri ve müzeleri, Çanakkale'de Troya ve Gelibolu, Gaziantep'te mozaik müzesi. Müzeleri kısa tutup aralara park, yemek ve oyun molaları koyun."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "canakkale",
+                  "gaziantep"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Romantik kaçamaklar",
+                "body": [
+                  "Amasya'da Yeşilırmak boyunca Yalıboyu evleri, Safranbolu'nun konak otelleri, Kapadokya'da vadi gün batımları."
+                ],
+                "province_slugs": [
+                  "amasya",
+                  "karabuk",
+                  "nevsehir"
+                ],
+                "visual": "rosette",
+                "photo": 9
+              },
+              {
+                "title": "Sakin sahiller",
+                "body": [
+                  "Datça'nın uzun yarımadası, Akyaka'nın Gökova kıyısı ve Azmak'ı, Akçakoca'nın Karadeniz plajları. Yüksek sezon dışında daha dingin."
+                ],
+                "province_slugs": [
+                  "mugla",
+                  "duzce"
+                ],
+                "visual": "fish"
+              },
+              {
+                "title": "Kamp ve karavan",
+                "body": [
+                  "Kastamonu ve Bolu'nun orman alanları, Artvin'in yaylaları. Yalnızca izinli ve düzenli alanlarda kamp yapın (bkz. Sorumlu Seyahat bölümü)."
+                ],
+                "province_slugs": [
+                  "kastamonu",
+                  "bolu",
+                  "artvin"
+                ],
+                "visual": "lantern"
+              },
+              {
+                "title": "Gastronomi",
+                "body": [
+                  "Gaziantep, Hatay, Adana, Bursa, Edirne. Sofra bölümünde şehir şehir ayrıntı var."
+                ],
+                "province_slugs": [
+                  "gaziantep",
+                  "hatay",
+                  "adana",
+                  "bursa",
+                  "edirne"
+                ],
+                "visual": "sofra"
+              },
+              {
+                "title": "Macera",
+                "body": [
+                  "Artvin'de Çoruh Nehri'nde rafting, Antalya'da Köprülü Kanyon'da rafting, Ölüdeniz'de yamaç paraşütü, Kaçkar Dağları'nda yürüyüş. Etkinlik firmalarının lisanslı ve sigortalı olduğundan emin olun."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "antalya",
+                  "mugla",
+                  "rize"
+                ],
+                "visual": "route"
+              },
+              {
+                "title": "Kış sporları",
+                "body": [
+                  "Sarıkamış (Kars), Palandöken (Erzurum), Erciyes (Kayseri), Uludağ (Bursa), Kartalkaya (Bolu). Kar durumu ve tesis çalışma tarihleri yıldan yıla değişir."
+                ],
+                "province_slugs": [
+                  "kars",
+                  "erzurum",
+                  "kayseri",
+                  "bursa",
+                  "bolu"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Termal turizm",
+                "body": [
+                  "Afyonkarahisar, Yalova, Bursa'nın Çekirge semti, Ankara'nın Kızılcahamam ilçesi. Sağlık sorununuz varsa uzmana danışın."
+                ],
+                "province_slugs": [
+                  "afyonkarahisar",
+                  "yalova",
+                  "bursa",
+                  "ankara"
+                ],
+                "visual": "leaf"
+              },
+              {
+                "title": "Ekonomik seyahat",
+                "body": [
+                  "Yüksek sezon dışında planlayın, şehirler arası otobüs ve esnaf lokantalarından yararlanın. Eskişehir, Amasya ve Kastamonu gibi görece sakin şehirler iyi başlangıçlardır."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "amasya",
+                  "kastamonu"
+                ],
+                "visual": "market"
+              },
+              {
+                "title": "Erişilebilir seyahat",
+                "body": [
+                  "Düz zeminli merkezler ve tramvay hatları olan şehirler (örneğin Eskişehir) iyi başlangıç olabilir; ancak tarihî dokuda kaldırım ve merdivenler zorlayıcıdır. Her mekân için ayrıca kontrol edin."
+                ],
+                "province_slugs": [
+                  "eskisehir"
+                ],
+                "visual": "compass"
+              },
+              {
+                "title": "Doğa tatili",
+                "body": [
+                  "Artvin, Bolu, Düzce, Kastamonu ve Sarıkamış: ormanlar, göller, yaylalar. Mevsim seçimi bu bölümde belirleyicidir (bkz. Mevsimler)."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "bolu",
+                  "duzce",
+                  "kastamonu",
+                  "kars"
+                ],
+                "visual": "herb"
+              }
             ]
           }
         ],
@@ -349,49 +607,100 @@
             "title": "Taş Devri'nin tapınakları — Göbeklitepe ve Çatalhöyük",
             "body": [
               "Şanlıurfa'daki Göbeklitepe, yaklaşık on bir bin yıl öncesine uzanan anıtsal taş dikilitaşlarıyla yerleşik hayata geçişin tarihini yeniden tartıştıran alanlardan biridir (UNESCO, 2018). Konya'daki Çatalhöyük, evleri bitişik düzende ve girişleri çatıdan olan bir Neolitik yerleşimdir (UNESCO, 2012). Malatya'daki Arslantepe ise Anadolu'da erken devlet yapılanmasının izlerini taşır (UNESCO, 2021). Ziyaret notu: Göbeklitepe'yi gezmeden önce Şanlıurfa Arkeoloji ve Mozaik Müzesi'ni görmek bağlam kazandırır."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "sanliurfa",
+              "konya",
+              "malatya"
             ]
           },
           {
             "title": "Hititler — Hattuşa (Çorum)",
             "body": [
               "Hitit Krallığı'nın başkenti Hattuşa'da surlar, Aslanlı Kapı, Kral Kapısı ve Yazılıkaya kaya tapınağı bulunur (UNESCO, 1986). Çorum'daki Boğazkale ziyareti için en az yarım gün ayırın; Alacahöyük ve Sungurlu çevresiyle birleştirilebilir."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "corum"
             ]
           },
           {
             "title": "Frigler ve Lidyalılar — Gordion ve Sardes",
             "body": [
               "Ankara'nın Polatlı ilçesindeki Gordion, Frig Krallığı'nın başkentidir ve Kral Midas efsanesiyle anılır (UNESCO, 2023). Manisa'da Salihli çevresindeki Sardes ise Lidya'nın başkenti, Bin Tepe tümülüsleri de Lidya krallarının mezar alanıdır (UNESCO, 2025). Uşak Arkeoloji Müzesi'ni de rotanıza ekleyerek Lidya mirasını daha yakından tanıyabilirsiniz."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "ankara",
+              "manisa",
+              "usak"
             ]
           },
           {
             "title": "Urartular — Van ve çevresi",
             "body": [
               "Van Kalesi (Tuşpa) ve Çavuştepe, Urartu uygarlığının yüksek dağ coğrafyasındaki izlerini gösterir. Bugünkü yapısı büyük ölçüde 1643 yılına tarihlenen Hoşap Kalesi ise bölgenin daha sonraki tarih katmanlarını tamamlar. Van Gölü bölümüne (kart 05) bağlanan bu rota bahar ve sonbaharda en rahatıdır."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "van"
             ]
           },
           {
             "title": "Helenistik ve Roma dünyası — Bergama, Afrodisias, Troya",
             "body": [
               "İzmir'in Bergama ilçesindeki Pergamon (UNESCO, 2014), Aydın'daki Afrodisias (2017) ve Çanakkale'deki Troya (1998) antik dünyanın heykel, tıp, mimari ve destan geleneğini bir arada anlatır. Efes kartıyla birleştirildiğinde Ege'de bir antik kent hattı oluşur (bkz. Rotalar)."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "izmir",
+              "aydin",
+              "canakkale"
             ]
           },
           {
             "title": "Bizans ve Ermeni Krallıkları — Ani, Trabzon, Akdamar",
             "body": [
               "Kars'taki Ani Harabeleri Orta Çağ'da Ermeni Bagratuni krallığının başkentiydi, sonra Selçuklu ve diğer dönemlerin izlerini de taşır; 2016'da UNESCO listesine girdi. Trabzon'da Ayasofya, İstanbul'da Ayasofya ve Kariye, Van'da Akdamar bu katmanı tamamlar."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "kars",
+              "trabzon",
+              "istanbul",
+              "van"
             ]
           },
           {
             "title": "Selçuklu dünyası — Divriği, Konya, ahşap camiler",
             "body": [
               "Sivas'ın Divriği ilçesindeki Ulu Camii ve Darüşşifası, 1228-29'da Mengücek Beyliği döneminde yapılmış, taş süslemesiyle ünlüdür (UNESCO, 1985). Konya Beyşehir'deki Eşrefoğlu Camii, Afyonkarahisar Ulu Camii, Eskişehir Sivrihisar Ulu Camii, Ankara Arslanhane Camii ve Kastamonu Mahmud Bey Camii \"Anadolu'nun Ortaçağ Ahşap Hipostil Camileri\" başlığıyla 2023'te listeye girdi. Ziyaret notu: Bu yapıların çoğu halen ibadete açıktır; ibadet saatlerinde sessiz davranın."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "sivas",
+              "konya",
+              "afyonkarahisar",
+              "eskisehir",
+              "ankara",
+              "kastamonu"
             ]
           },
           {
             "title": "Osmanlı ve Cumhuriyet",
             "body": [
               "Edirne'de Mimar Sinan'ın Selimiye Camii (UNESCO, 2011), Bursa ve Cumalıkızık (2014) Osmanlı'nın kuruluş dönemini, Safranbolu'nun konakları geleneksel şehir yaşamını gösterir. Diyarbakır Surları ve Hevsel Bahçeleri (2015) ise farklı medeniyetlerin şekillendirdiği çok katmanlı bir kültürel peyzajdır. Cumhuriyet döneminin izi için Ankara'da Anıtkabir ile Anadolu Medeniyetleri Müzesi'ni birlikte planlayın."
-            ]
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "edirne",
+              "bursa",
+              "karabuk",
+              "diyarbakir",
+              "ankara"
+            ],
+            "photo": 9
           }
         ],
         "tail": []
@@ -410,6 +719,13 @@
               "• İğneada Longoz Ormanları (Kırklareli): Karadeniz kıyısında sel ovası ormanları, göller ve kumullar. Kuş gözlemi için uygundur. İlkbahar ve sonbahar ideal; yazın sivrisinek olabilir.",
               "• Küre Dağları Milli Parkı (Kastamonu, Bartın): Derin kanyonlar, mağaralar ve ormanlar. Horma Kanyonu'nun düzenlenmiş yürüyüş güzergâhı ve Valla Kanyonu'nun seyir noktaları bölgeyi tanımak için seçenekler sunar; yalnızca açık ve izinli güzergâhları kullanın.",
               "• Yedigöller Milli Parkı (Bolu): Sonbahar renkleriyle ünlü. Kış aylarında ulaşım kapanabilir; gitmeden önce yol durumuna bakın."
+            ],
+            "visual": "herb",
+            "province_slugs": [
+              "kirklareli",
+              "kastamonu",
+              "bartin",
+              "bolu"
             ]
           },
           {
@@ -420,6 +736,15 @@
               "• Hazar Gölü (Elazığ): Kendi çevresinde yürüyüş ve gün batımı için sakin bir duraktır.",
               "• Munzur Vadisi Milli Parkı (Tunceli): Dağ, kaynak suyu ve endemik bitki örtüsüyle bilinir; ulaşım ve konaklama seçeneklerini önceden planlayın.",
               "• Kadırga Yaylası (Gümüşhane, Trabzon sınır çevresi): Doğu Karadeniz'in yayla kültürünü yaşatan şenlikleriyle tanınır; etkinlik ve yol bilgilerini önceden kontrol edin."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "artvin",
+              "ardahan",
+              "elazig",
+              "tunceli",
+              "gumushane",
+              "trabzon"
             ]
           },
           {
@@ -427,13 +752,28 @@
             "body": [
               "• Girlevik Şelalesi (Erzincan) ve Tortum Şelalesi (Erzurum): Yaz başında su en güçlüdür.",
               "• Karaca Mağarası (Gümüşhane), Ballıca Mağarası (Tokat), İnsuyu Mağarası (Burdur): Sıcak aylarda serin bir mola. Mağaralarda sabit yürüyüş yolları dışına çıkmayın."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "erzincan",
+              "erzurum",
+              "gumushane",
+              "tokat",
+              "burdur"
             ]
           },
           {
             "title": "Kuş gözlem alanları",
             "body": [
               "• Kızılırmak Deltası (Samsun), Gediz Deltası (İzmir), Sultan Sazlığı (Kayseri): Göç dönemlerinde (ilkbahar ve sonbahar) çok sayıda su kuşu görülebilir. Gözlem alanlarında sessiz olun, dürbün ve sabırla gidin."
-            ]
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "samsun",
+              "izmir",
+              "kayseri"
+            ],
+            "note": true
           }
         ],
         "tail": [
@@ -451,55 +791,176 @@
           {
             "title": "Trakya ve Çanakkale: Longozdan Boğaz'a (4-5 gün)",
             "body": [
-              "İğneada Longoz Ormanları → Kırklareli (Dupnisa Mağarası, hardaliye) → Edirne (Selimiye, tava ciğer) → Tekirdağ (Şarköy-Mürefte bağ yolları) → Çanakkale (Troya, Gelibolu). Neden: Orman, mimari, şarap-bağ kültürü ve tarih; kalabalık İstanbul rotasının dışında."
+              "Neden: Orman, mimari, şarap-bağ kültürü ve tarih; kalabalık İstanbul rotasının dışında."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "kirklareli",
+              "edirne",
+              "tekirdag",
+              "canakkale"
+            ],
+            "stops": [
+              "İğneada Longoz Ormanları",
+              "Kırklareli (Dupnisa Mağarası, hardaliye)",
+              "Edirne (Selimiye, tava ciğer)",
+              "Tekirdağ (Şarköy-Mürefte bağ yolları)",
+              "Çanakkale (Troya, Gelibolu)"
             ]
           },
           {
             "title": "Batı Karadeniz: Kıyıdan Safranbolu'ya (4 gün)",
             "body": [
-              "Akçakoca (kahvaltı, Melengücceği Tatlısı, sahil) → Zonguldak (madencilik mirası) → Amasra (Bartın) → Safranbolu (konak, çarşı, safranlı zerde). Neden: Karadeniz kıyı yaşamı, madencilik tarihi, balıkçı kasabaları ve Osmanlı dönemi kent dokusu aynı yolculukta buluşur."
+              "Neden: Karadeniz kıyı yaşamı, madencilik tarihi, balıkçı kasabaları ve Osmanlı dönemi kent dokusu aynı yolculukta buluşur."
+            ],
+            "visual": "compass",
+            "province_slugs": [
+              "duzce",
+              "zonguldak",
+              "bartin",
+              "karabuk"
+            ],
+            "photo": 9,
+            "stops": [
+              "Akçakoca (kahvaltı, Melengücceği Tatlısı, sahil)",
+              "Zonguldak (madencilik mirası)",
+              "Amasra (Bartın)",
+              "Safranbolu (konak, çarşı, safranlı zerde)"
             ]
           },
           {
             "title": "Kuzey Anadolu: Bolu'dan Sinop'a (5-6 gün)",
             "body": [
-              "Bolu (Yedigöller, Mudurnu, Mengen aşçıları) → Safranbolu → Kastamonu (Küre Dağları, Taşköprü sarımsağı, Pompeiopolis) → Sinop (tarihî cezaevi, İnceburun, cevizli mantı). Neden: Orman, mutfak ve yarımada bir arada."
+              "Neden: Orman, mutfak ve yarımada bir arada."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "bolu",
+              "karabuk",
+              "kastamonu",
+              "sinop"
+            ],
+            "photo": 9,
+            "stops": [
+              "Bolu (Yedigöller, Mudurnu, Mengen aşçıları)",
+              "Safranbolu",
+              "Kastamonu (Küre Dağları, Taşköprü sarımsağı, Pompeiopolis)",
+              "Sinop (tarihî cezaevi, İnceburun, cevizli mantı)"
             ]
           },
           {
             "title": "Doğu Karadeniz: Sümela'dan Çoruh'a (5 gün)",
             "body": [
-              "Trabzon (Sümela, Uzungöl) → Rize (çay bahçeleri, Ayder, Pokut) → Artvin (Borçka Karagöl, Çoruh Vadisi). Neden: Yaylalar, çay, yeşil vadiler. Yol ve sis koşullarını izleyin."
+              "Neden: Yaylalar, çay, yeşil vadiler. Yol ve sis koşullarını izleyin."
+            ],
+            "visual": "tea",
+            "province_slugs": [
+              "trabzon",
+              "rize",
+              "artvin"
+            ],
+            "photo": 7,
+            "stops": [
+              "Trabzon (Sümela, Uzungöl)",
+              "Rize (çay bahçeleri, Ayder, Pokut)",
+              "Artvin (Borçka Karagöl, Çoruh Vadisi)"
             ]
           },
           {
             "title": "Ege: Antik Kentler Hattı (5-6 gün)",
             "body": [
-              "Bergama (Pergamon) → Manisa (Sardes, Bin Tepe) → Selçuk (Efes) → Aydın (Afrodisias) → Denizli (Pamukkale, Hierapolis). Neden: Helenistik, Lidya, Roma ve Bizans izlerini sırayla görmek; yazın erken saatleri seçin."
+              "Neden: Helenistik, Lidya, Roma ve Bizans izlerini sırayla görmek; yazın erken saatleri seçin."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "izmir",
+              "manisa",
+              "aydin",
+              "denizli"
+            ],
+            "photo": 2,
+            "stops": [
+              "Bergama (Pergamon)",
+              "Manisa (Sardes, Bin Tepe)",
+              "Selçuk (Efes)",
+              "Aydın (Afrodisias)",
+              "Denizli (Pamukkale, Hierapolis)"
             ]
           },
           {
             "title": "İç Anadolu: Frig İzleri ve Ahşap Camiler (5 gün)",
             "body": [
-              "Ankara (Arslanhane Camii, Anadolu Medeniyetleri Müzesi, Gordion) → Eskişehir (Sivrihisar Ulu Camii, Odunpazarı) → Afyonkarahisar (Ulu Camii, termal) → Konya (Beyşehir Eşrefoğlu Camii, Çatalhöyük). Neden: UNESCO listesindeki ahşap camiler ve Neolitikten Selçuklu'ya uzanan bir hat."
+              "Neden: UNESCO listesindeki ahşap camiler ve Neolitikten Selçuklu'ya uzanan bir hat."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "ankara",
+              "eskisehir",
+              "afyonkarahisar",
+              "konya"
+            ],
+            "stops": [
+              "Ankara (Arslanhane Camii, Anadolu Medeniyetleri Müzesi, Gordion)",
+              "Eskişehir (Sivrihisar Ulu Camii, Odunpazarı)",
+              "Afyonkarahisar (Ulu Camii, termal)",
+              "Konya (Beyşehir Eşrefoğlu Camii, Çatalhöyük)"
             ]
           },
           {
             "title": "Güneydoğu: Taş Şehirler ve Sofralar (6 gün)",
             "body": [
-              "Gaziantep (mutfak, Bakırcılar Çarşısı, Zeugma mozaikleri) → Şanlıurfa (Göbeklitepe, Balıklıgöl, Harran) → Mardin (taş sokaklar, Uzun Çarşı) → Diyarbakır (Surlar, Hevsel Bahçeleri). Nemrut için Şanlıurfa'dan Adıyaman'a bir ek gün ayırın. Neden: Mimari, tarih ve gastronomi bir arada; sıcak aylarda gün ortası açık hava planlamayın."
+              "Neden: Mimari, tarih ve gastronomi bir arada; sıcak aylarda gün ortası açık hava planlamayın."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "gaziantep",
+              "sanliurfa",
+              "mardin",
+              "diyarbakir",
+              "adiyaman"
+            ],
+            "photo": 5,
+            "stops": [
+              "Gaziantep (mutfak, Bakırcılar Çarşısı, Zeugma mozaikleri)",
+              "Şanlıurfa (Göbeklitepe, Balıklıgöl, Harran)",
+              "Mardin (taş sokaklar, Uzun Çarşı)",
+              "Diyarbakır (Surlar, Hevsel Bahçeleri). Nemrut için Şanlıurfa'dan Adıyaman'a bir ek gün ayırın"
             ]
           },
           {
             "title": "Doğu: Ani'den Van'a (6-7 gün)",
             "body": [
-              "Kars (Ani, kaşar) → Erzurum (kayak sezonunda Palandöken, cağ kebabı) → Van (Akdamar, Van kahvaltısı, Van Kalesi). Neden: Geniş mesafeler ve yüksek bir coğrafya; kış başlangıcında yollar ve seferler değişebilir. Tren seçeneklerini TCDD'den kontrol edin."
+              "Neden: Geniş mesafeler ve yüksek bir coğrafya; kış başlangıcında yollar ve seferler değişebilir. Tren seçeneklerini TCDD'den kontrol edin."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "kars",
+              "erzurum",
+              "van"
+            ],
+            "stops": [
+              "Kars (Ani, kaşar)",
+              "Erzurum (kayak sezonunda Palandöken, cağ kebabı)",
+              "Van (Akdamar, Van kahvaltısı, Van Kalesi)"
             ]
           },
           {
             "title": "Kapadokya'yı Yavaş Gezmek (3-4 gün)",
             "body": [
-              "Göreme ve Zelve (vadiler) → Derinkuyu veya Kaymaklı (yeraltı şehri) → Aksaray (Ihlara Vadisi) → Kayseri (Soğanlı Vadisi, mantı, pastırma). Neden: Tek bir balon fotoğrafının ötesinde bölgeyi tanımak."
+              "Neden: Tek bir balon fotoğrafının ötesinde bölgeyi tanımak."
+            ],
+            "visual": "compass",
+            "province_slugs": [
+              "nevsehir",
+              "aksaray",
+              "kayseri"
+            ],
+            "photo": 1,
+            "stops": [
+              "Göreme ve Zelve (vadiler)",
+              "Derinkuyu veya Kaymaklı (yeraltı şehri)",
+              "Aksaray (Ihlara Vadisi)",
+              "Kayseri (Soğanlı Vadisi, mantı, pastırma)"
             ]
           }
         ],
@@ -635,43 +1096,77 @@
             "title": "Rize'de çay kültürü",
             "body": [
               "Rize'nin yamaçlı çay bahçeleri, çay toplama mevsiminde (bahar ve yaz) hareketlenir. Bir çay fabrikasını ziyaret etmek, bir çay evinde ince belli bardakta demli çay içmek, yöre halkıyla sohbet etmek yolculuğun ritmini yavaşlatır. Çay mevsimini ve fabrika ziyaret imkânlarını yerelden öğrenin."
+            ],
+            "visual": "tea",
+            "province_slugs": [
+              "rize"
             ]
           },
           {
             "title": "Avanos'ta çömlekçilik",
             "body": [
               "Nevşehir'in Avanos ilçesi, Kızılırmak'ın taşıdığı kırmızı kil ile yapılan çömlekçilik geleneğiyle bilinir. Atölyelerde çark başında bir şeyler denemek, işi öğrenmek ve usta ile konuşmak mümkündür. Satın alırken ürünün el yapımı olup olmadığını sorun."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "nevsehir"
             ]
           },
           {
             "title": "Zonguldak'ta madencilik mirası",
             "body": [
               "Zonguldak, ülkenin taş kömürü havzasıyla özdeşleşmiş bir şehir; madenci kültürü, ocakların hikâyesi ve bu mirası anlatan mekânlar kentin kimliğini oluşturur. Kömür madenciliğinin şehre izini yerel müzeler, anma alanları ve sohbetler üzerinden okuyabilirsiniz; saygılı bir dil ve sorular tercih edin."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "zonguldak"
             ]
           },
           {
             "title": "Tarihî çarşılar",
             "body": [
               "Safranbolu Arasta Çarşısı, Gaziantep Bakırcılar Çarşısı, Mardin Uzun Çarşı, Bursa Koza Han çevresi, Kayseri Kapalı Çarşı ve Eskişehir Odunpazarı gibi alanlarda alışverişten çok ustalara ve ürünlere bakmak, tarihi hanlarda soluklanmak ve küçük işletmelerden alışveriş yapmak deneyimin bir parçasıdır."
-            ]
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "karabuk",
+              "gaziantep",
+              "mardin",
+              "bursa",
+              "kayseri",
+              "eskisehir"
+            ],
+            "photo": 9
           },
           {
             "title": "Köy pazarları ve semt pazarları",
             "body": [
               "Kuruldukları günlerde şehir ve köy pazarları mevsiminin ürünlerini gösterir. Satıcılara ürünün nereden geldiğini sorun; kendi üretimlerini anlatmaktan memnun olurlar."
-            ]
+            ],
+            "visual": "herb"
           },
           {
             "title": "Geleneksel zanaatlar",
             "body": [
               "Kütahya çinisi, Mardin telkâri, Gaziantep bakırcılığı, Safranbolu ve çevresinde bakır ve ahşap işleri, Devrek'te baston, Hereke halıcılığı ve Avanos çömleği şehirlerin kimliğini taşıyan el sanatlarıdır. Atölyeleri ziyaret etmeden önce çalışma saatlerini öğrenin."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "kutahya",
+              "mardin",
+              "gaziantep",
+              "karabuk",
+              "zonguldak",
+              "kocaeli",
+              "nevsehir"
             ]
           },
           {
             "title": "Yerel fırınlar ve esnaf lokantaları",
             "body": [
               "Sabah taze ekmek kokusu, öğlen günün yemeği ve akşam ocak başı sohbeti. Menüde yazan yemek yerine \"bugün ne var?\" diye sormak çoğu zaman en güzel yemeğe götürür."
-            ]
+            ],
+            "visual": "sofra"
           }
         ],
         "tail": [
@@ -690,54 +1185,95 @@
             "title": "Safranbolu Safranı (Karabük)",
             "body": [
               "Safran çiçeği ekim-kasım aylarında elle toplanır. Safranbolu safranı AB tescilidir. Zerde, lokum ve yemeklerde kullanılır. Küçük miktarlı kutularda ve güvenilir yerel işletmelerden alın."
+            ],
+            "visual": "herb",
+            "province_slugs": [
+              "karabuk"
             ]
           },
           {
             "title": "Taşköprü Sarımsağı (Kastamonu)",
             "body": [
               "Beyaz kabuklu, kendine özgü keskinliğiyle ayırt edilir; AB tescillidir. Hasadı yazın ortasıdır. Baş hâlinde veya örgülü demetler hâlinde satılabilir."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "kastamonu"
             ]
           },
           {
             "title": "Ezine Peyniri (Çanakkale)",
             "body": [
               "Salamurada olgunlaşan, koyun, keçi ve inek sütü karışımıyla yapılan bir peynirdir; AB tescillidir. Kahvaltıda ve meze sofrasında kullanılır."
+            ],
+            "visual": "milk",
+            "province_slugs": [
+              "canakkale"
             ]
           },
           {
             "title": "Malatya Kayısısı (Malatya)",
             "body": [
               "Temmuzdaki hasat döneminde taze, sonrasında kurutulmuş olarak bulunur; AB tescillidir. Kuru kayısı seyahat için uygundur."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "malatya"
             ]
           },
           {
             "title": "Giresun Tombul Fındığı (Giresun)",
             "body": [
               "Ağustos hasadından sonra şehrin fındık kültürü ve işlenmiş ürünleri tezgâhlarda görülür; AB tescillidir."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "giresun"
             ]
           },
           {
             "title": "Milas Zeytinyağı (Muğla)",
             "body": [
               "Zeytin hasadı kasım-ocak aylarındadır; AB tescillidir. Cam şişede ve üretici etiketli olanları tercih edin."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "mugla"
             ]
           },
           {
             "title": "Bingöl Balı (Bingöl)",
             "body": [
               "Bingöl yaylalarının çiçek örtüsüne dayanan bal, 2024'te AB tescili aldı. Üretici, mühür ve etiket bilgisine dikkat edin."
+            ],
+            "visual": "sofra",
+            "province_slugs": [
+              "bingol"
             ]
           },
           {
             "title": "Devrek Bastonu (Zonguldak)",
             "body": [
               "Devrek ilçesinin ağaç ustalarıyla özdeşleşmiş, yöreye özgü bir el sanatı. 2005 yılında 71 tescil numarasıyla coğrafi işaret olarak kaydedilen Devrek Bastonu, ustaların ahşaba verdiği biçim ve işçilikle tanınır."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "zonguldak"
             ]
           },
           {
             "title": "Daha fazlası",
             "body": [
               "Antep baklavası, Aydın inciri, Antakya künefesi, Manisa Mesir Macunu, Gemlik zeytini, Bursa şeftalisi, Isparta gülyağı gibi ürünler de yöresel üretimi tanımak için güzel başlangıçlardır."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "gaziantep",
+              "aydin",
+              "hatay",
+              "manisa",
+              "bursa",
+              "isparta"
             ]
           }
         ],
@@ -758,61 +1294,121 @@
             "body": [
               "• Pasaport ve vize: Vize gereksinimi uyruğa göre değişir. Bazı ülkelerin vatandaşları vizeden muaftır; bazıları evisa.gov.tr üzerinden e-Vize alabilir; bazıları ise dış temsilcilik başvurusu yapmalıdır. Genel olarak vize veya vize muafiyetiyle kalış 180 gün içinde 90 günü aşamaz; uyruğunuza göre daha kısa süreler veya istisnalar olabilir. Kural olarak pasaportunuz girişte izin verilen kalış süresinden en az 60 gün daha uzun geçerliliğe sahip olmalıdır; resmî istisnaları kontrol edin. Resmî bilgi: T.C. Dışişleri Bakanlığı ve evisa.gov.tr.",
               "• Türk vatandaşları şehirler arası seyahatte kimlik kartını yanlarında bulundurmalıdır."
+            ],
+            "visual": "compass",
+            "official": [
+              [
+                "Vize bilgileri",
+                "https://www.mfa.gov.tr/vize-genel-bilgileri.tr.mfa"
+              ],
+              [
+                "e-Visa",
+                "https://www.evisa.gov.tr/"
+              ]
             ]
           },
           {
             "title": "Para ve ödeme",
             "body": [
               "Para birimi Türk lirasıdır. Şehir merkezlerinde kartla ödeme yaygındır; küçük esnaf, köy pazarı, dolmuş ve yayla işletmelerinde nakit gerekebilir. Kur ve ATM komisyonları değişebileceğinden anlık bilgi için bankanıza bakın."
-            ]
+            ],
+            "visual": "compass"
           },
           {
             "title": "İnternet, SIM ve eSIM",
             "body": [
               "Şehir merkezlerinde mobil kapsama iyidir; yüksek dağ, orman ve yayla bölgelerinde zayıflayabilir. Yurt dışından getirilen telefonların Türkiye'de kayıtsız kullanım süresi ve kayıt koşulları için BTK ve e-Devlet duyurularını kontrol edin. Seyahat için yerel SIM veya eSIM seçeneklerini operatör mağazaları ve havalimanı bayilerinde inceleyin."
+            ],
+            "visual": "lantern",
+            "official": [
+              [
+                "BTK",
+                "https://tuketici.btk.gov.tr/merkezi-cihaz-kayit-sistemi"
+              ],
+              [
+                "e-Devlet",
+                "https://www.turkiye.gov.tr/"
+              ]
             ]
           },
           {
             "title": "Şehir içi ulaşım",
             "body": [
               "İstanbul'da İstanbulkart, Ankara, İzmir, Bursa ve diğer şehirlerde kendi ulaşım kartları geçerlidir; kartlar şehirler arasında ortak olmayabilir. Büyük şehirlerde metro, tramvay ve vapur; küçük şehirlerde dolmuş ve taksi önemlidir. Taksi için taksimetre kullanılmasını isteyin."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "istanbul",
+              "ankara",
+              "izmir",
+              "bursa"
             ]
           },
           {
             "title": "Araç kiralama ve HGS",
             "body": [
               "Araç kiralamak için geçerli ehliyet ve kredi kartı genellikle gerekir; yaş ve depozito koşulları şirketten şirkete değişir. Otoyollarda ve bazı köprülerde geçişler HGS ile otomatik yapılır; kiralık araçta HGS'nin nasıl işlendiğini kiralama şirketine sorun. Yol koşulları dağlık ve kışın Doğu Anadolu ve Karadeniz yaylalarında zorlayıcı olabilir; kış lastiği ve zincir yükümlülükleri araç türüne ve döneme göre değişir."
+            ],
+            "visual": "route",
+            "official": [
+              [
+                "HGS",
+                "https://www.kgm.gov.tr/sayfalar/kgm/sitetr/otoyollar/hgs.aspx"
+              ]
             ]
           },
           {
             "title": "Elektrik prizleri",
             "body": [
               "Türkiye'de 230 V ve 50 Hz kullanılır; fiş tipi C ve F (Avrupa tipi). Fişlerinize göre adaptör taşıyın."
-            ]
+            ],
+            "visual": "lantern"
           },
           {
             "title": "Resmî tatiller ve bayramlar",
             "body": [
               "1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos ve 29 Ekim sabit tarihli resmî tatillerdir; Cumhuriyet Bayramı 28 Ekim öğleden sonra başlar. Ramazan ve Kurban Bayramları ay takvimine göre her yıl yaklaşık on bir gün öne kayar ve resmî tatil süreleri uzayabilir. Bu dönemlerde otobüs, uçak ve konaklama çok önceden dolar; resmî takvimi kontrol edin."
+            ],
+            "visual": "rosette",
+            "official": [
+              [
+                "Resmî tatiller",
+                "https://mevzuat.adalet.gov.tr/mevzuat/104952"
+              ]
             ]
           },
           {
             "title": "Sağlık ve acil durumlar",
             "body": [
               "Sağlık, güvenlik, orman yangınları dahil yangın ve diğer acil durumlarda 112'yi arayın. Şehirlerde nöbetçi eczaneler vardır. Seyahat sağlık sigortası yaptırın; kronik ilacınız varsa yanınızda bulundurun. İçme suyunun uygunluğunu bulunduğunuz yerdeki güncel yerel bilgilere göre değerlendirin."
+            ],
+            "visual": "compass",
+            "official": [
+              [
+                "112",
+                "https://112.gov.tr/"
+              ]
             ]
           },
           {
             "title": "Müze ve ören yeri ziyaretleri",
             "body": [
               "MüzeKart'ın hangi müzelerde geçerli olduğunu, süresini ve ücretlerini muze.gov.tr üzerinden kontrol edin. Kapadokya, Efes, Hierapolis gibi alanlarda bazı bölümler ayrı bilet gerektirebilir."
+            ],
+            "visual": "district",
+            "official": [
+              [
+                "MüzeKart",
+                "https://muze.gov.tr/urun-detay?CatalogNo=KRT-MZA01-08-008"
+              ]
             ]
           },
           {
             "title": "Yerel gelenekler",
             "body": [
               "Camilere girerken ayakkabılar çıkarılır, omuzlar ve dizler örtülür; kadın ziyaretçiler başlarını örter; yanınızda ince bir başörtüsü bulundurmak yararlı olabilir. Konuk çağrılmak, çay veya kahve ikramı kabul etmek ve sohbet etmek yaygın nezakettir. Ramazan'da gündüz oruç tutan insanlara saygı gösterin."
-            ]
+            ],
+            "visual": "tea"
           }
         ],
         "transport_title": "Ulaşım, Biletler ve Seyahat Kaynakları",
@@ -913,11 +1509,51 @@
           "Flight and bus tickets are also available from here."
         ],
         "stats_title": "Türkiye in numbers",
-        "stats": [
-          "• 7 geographical regions · 81 provinces · 922 district governorships · 4 seasons · endless discoveries",
-          "• 86,092,168 residents (TurkStat Address-Based Population Registration System, 31 December 2025).",
-          "• About 783,000 km².",
-          "• 22 UNESCO World Heritage Sites."
+        "stat_cards": [
+          {
+            "value": "7",
+            "label": "Geographical regions",
+            "visual": "district"
+          },
+          {
+            "value": "81",
+            "label": "Provinces",
+            "visual": "compass",
+            "url": "https://www.icisleri.gov.tr/valilikler"
+          },
+          {
+            "value": "922",
+            "label": "District governorates",
+            "visual": "rosette",
+            "url": "https://www.icisleri.gov.tr/valilikler"
+          },
+          {
+            "value": "86,092,168",
+            "label": "Population · TurkStat, 31 December 2025",
+            "visual": "market",
+            "url": "https://data.tuik.gov.tr/Bulten/Index?p=Address-Based-Population-Registration-System-Results-2025-53899&dil=2"
+          },
+          {
+            "value": "≈783,000 km²",
+            "label": "Surface area",
+            "visual": "route"
+          },
+          {
+            "value": "22",
+            "label": "UNESCO World Heritage Sites",
+            "visual": "lantern",
+            "url": "https://whc.unesco.org/en/statesparties/tr"
+          },
+          {
+            "value": "4",
+            "label": "Seasons",
+            "visual": "leaf"
+          },
+          {
+            "value": "∞",
+            "label": "Discoveries",
+            "visual": "flourish"
+          }
         ]
       },
       {
@@ -1097,30 +1733,248 @@
         "cards": [
           {
             "title": "Provinces that stand out in six fields",
-            "body": [
-              "• Sightseeing: Istanbul · Antalya · Nevşehir · Muğla · Izmir. Versatile destinations that combine history, coast and nature.",
-              "• Food and drink: Gaziantep · Hatay · Istanbul · Bursa · Adana. Cities known for deep-rooted culinary traditions.",
-              "• Culture: Istanbul · Konya · Edirne · Mardin · Şanlıurfa. Cities with layered history and culture.",
-              "• Nature: Artvin · Rize · Muğla · Antalya · Isparta · Düzce · Bolu. National parks and hiking routes.",
-              "• Sport: Erzurum · Kayseri · Bursa · Rize · Antalya. Skiing, mountaineering and water sports.",
-              "• Camping and events: Muğla · Antalya · Izmir · Balıkesir · Çanakkale. Camping and festival routes."
+            "entries": [
+              {
+                "title": "Sightseeing",
+                "body": [
+                  "Istanbul · Antalya · Nevşehir · Muğla · Izmir. Versatile destinations that combine history, coast and nature."
+                ],
+                "province_slugs": [
+                  "istanbul",
+                  "antalya",
+                  "nevsehir",
+                  "mugla",
+                  "izmir"
+                ],
+                "visual": "route"
+              },
+              {
+                "title": "Food and drink",
+                "body": [
+                  "Gaziantep · Hatay · Istanbul · Bursa · Adana. Cities known for deep-rooted culinary traditions."
+                ],
+                "province_slugs": [
+                  "gaziantep",
+                  "hatay",
+                  "istanbul",
+                  "bursa",
+                  "adana"
+                ],
+                "visual": "sofra"
+              },
+              {
+                "title": "Culture",
+                "body": [
+                  "Istanbul · Konya · Edirne · Mardin · Şanlıurfa. Cities with layered history and culture."
+                ],
+                "province_slugs": [
+                  "istanbul",
+                  "konya",
+                  "edirne",
+                  "mardin",
+                  "sanliurfa"
+                ],
+                "visual": "rosette"
+              },
+              {
+                "title": "Nature",
+                "body": [
+                  "Artvin · Rize · Muğla · Antalya · Isparta · Düzce · Bolu. National parks and hiking routes."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "rize",
+                  "mugla",
+                  "antalya",
+                  "isparta",
+                  "duzce",
+                  "bolu"
+                ],
+                "visual": "leaf"
+              },
+              {
+                "title": "Sport",
+                "body": [
+                  "Erzurum · Kayseri · Bursa · Rize · Antalya. Skiing, mountaineering and water sports."
+                ],
+                "province_slugs": [
+                  "erzurum",
+                  "kayseri",
+                  "bursa",
+                  "rize",
+                  "antalya"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Camping and events",
+                "body": [
+                  "Muğla · Antalya · Izmir · Balıkesir · Çanakkale. Camping and festival routes."
+                ],
+                "province_slugs": [
+                  "mugla",
+                  "antalya",
+                  "izmir",
+                  "balikesir",
+                  "canakkale"
+                ],
+                "visual": "lantern"
+              }
             ]
           },
           {
             "title": "Twelve holiday styles",
-            "body": [
-              "• Family holiday: Riverside paths and Sazova Park in Eskişehir, thermal springs and walks in Yalova, lakes and forests in Bolu. Walkable centres and open spaces suit trips with children.",
-              "• Culture trip with children: Odunpazarı houses and museums in Eskişehir, Troy and Gallipoli in Çanakkale, the mosaic museum in Gaziantep. Keep museum visits short with park, meal and play breaks in between.",
-              "• Romantic getaways: The Yalıboyu houses along the Yeşilırmak in Amasya, Safranbolu's mansion hotels, sunsets over Cappadocia's valleys.",
-              "• Quiet beaches: Datça's long peninsula, Akyaka on the Gulf of Gökova and its Azmak stream, Akçakoca's Black Sea beaches. Calmer outside peak season.",
-              "• Camping and caravan: The forests of Kastamonu and Bolu, the highlands of Artvin. Camp only in permitted, designated areas (see Responsible Travel).",
-              "• Gastronomy: Gaziantep, Hatay, Adana, Bursa, Edirne. See the Table section for city-by-city detail.",
-              "• Adventure: Rafting on the Çoruh in Artvin, rafting in Köprülü Canyon in Antalya, paragliding at Ölüdeniz, trekking in the Kaçkar Mountains. Make sure activity operators are licensed and insured.",
-              "• Winter sports: Sarıkamış (Kars), Palandöken (Erzurum), Erciyes (Kayseri), Uludağ (Bursa), Kartalkaya (Bolu). Snow conditions and opening dates vary by year.",
-              "• Thermal tourism: Afyonkarahisar, Yalova, Bursa's Çekirge district, Kızılcahamam near Ankara. Consult a professional if you have a health condition.",
-              "• Budget travel: Travel outside peak season, use intercity buses and tradesmen's restaurants. Relatively quiet cities such as Eskişehir, Amasya and Kastamonu are good starting points.",
-              "• Accessible travel: Cities with flat centres and tram lines (Eskişehir, for example) can be a good start, but pavements and steps in historic districts can be difficult. Always check each venue separately.",
-              "• Nature holiday: Artvin, Bolu, Düzce, Kastamonu and Sarıkamış: forests, lakes and highland pastures. Season is decisive here (see Seasons)."
+            "entries": [
+              {
+                "title": "Family holiday",
+                "body": [
+                  "Riverside paths and Sazova Park in Eskişehir, thermal springs and walks in Yalova, lakes and forests in Bolu. Walkable centres and open spaces suit trips with children."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "yalova",
+                  "bolu"
+                ],
+                "visual": "compass"
+              },
+              {
+                "title": "Culture trip with children",
+                "body": [
+                  "Odunpazarı houses and museums in Eskişehir, Troy and Gallipoli in Çanakkale, the mosaic museum in Gaziantep. Keep museum visits short with park, meal and play breaks in between."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "canakkale",
+                  "gaziantep"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Romantic getaways",
+                "body": [
+                  "The Yalıboyu houses along the Yeşilırmak in Amasya, Safranbolu's mansion hotels, sunsets over Cappadocia's valleys."
+                ],
+                "province_slugs": [
+                  "amasya",
+                  "karabuk",
+                  "nevsehir"
+                ],
+                "visual": "rosette",
+                "photo": 9
+              },
+              {
+                "title": "Quiet beaches",
+                "body": [
+                  "Datça's long peninsula, Akyaka on the Gulf of Gökova and its Azmak stream, Akçakoca's Black Sea beaches. Calmer outside peak season."
+                ],
+                "province_slugs": [
+                  "mugla",
+                  "duzce"
+                ],
+                "visual": "fish"
+              },
+              {
+                "title": "Camping and caravan",
+                "body": [
+                  "The forests of Kastamonu and Bolu, the highlands of Artvin. Camp only in permitted, designated areas (see Responsible Travel)."
+                ],
+                "province_slugs": [
+                  "kastamonu",
+                  "bolu",
+                  "artvin"
+                ],
+                "visual": "lantern"
+              },
+              {
+                "title": "Gastronomy",
+                "body": [
+                  "Gaziantep, Hatay, Adana, Bursa, Edirne. See the Table section for city-by-city detail."
+                ],
+                "province_slugs": [
+                  "gaziantep",
+                  "hatay",
+                  "adana",
+                  "bursa",
+                  "edirne"
+                ],
+                "visual": "sofra"
+              },
+              {
+                "title": "Adventure",
+                "body": [
+                  "Rafting on the Çoruh in Artvin, rafting in Köprülü Canyon in Antalya, paragliding at Ölüdeniz, trekking in the Kaçkar Mountains. Make sure activity operators are licensed and insured."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "antalya",
+                  "mugla",
+                  "rize"
+                ],
+                "visual": "route"
+              },
+              {
+                "title": "Winter sports",
+                "body": [
+                  "Sarıkamış (Kars), Palandöken (Erzurum), Erciyes (Kayseri), Uludağ (Bursa), Kartalkaya (Bolu). Snow conditions and opening dates vary by year."
+                ],
+                "province_slugs": [
+                  "kars",
+                  "erzurum",
+                  "kayseri",
+                  "bursa",
+                  "bolu"
+                ],
+                "visual": "district"
+              },
+              {
+                "title": "Thermal tourism",
+                "body": [
+                  "Afyonkarahisar, Yalova, Bursa's Çekirge district, Kızılcahamam near Ankara. Consult a professional if you have a health condition."
+                ],
+                "province_slugs": [
+                  "afyonkarahisar",
+                  "yalova",
+                  "bursa",
+                  "ankara"
+                ],
+                "visual": "leaf"
+              },
+              {
+                "title": "Budget travel",
+                "body": [
+                  "Travel outside peak season, use intercity buses and tradesmen's restaurants. Relatively quiet cities such as Eskişehir, Amasya and Kastamonu are good starting points."
+                ],
+                "province_slugs": [
+                  "eskisehir",
+                  "amasya",
+                  "kastamonu"
+                ],
+                "visual": "market"
+              },
+              {
+                "title": "Accessible travel",
+                "body": [
+                  "Cities with flat centres and tram lines (Eskişehir, for example) can be a good start, but pavements and steps in historic districts can be difficult. Always check each venue separately."
+                ],
+                "province_slugs": [
+                  "eskisehir"
+                ],
+                "visual": "compass"
+              },
+              {
+                "title": "Nature holiday",
+                "body": [
+                  "Artvin, Bolu, Düzce, Kastamonu and Sarıkamış: forests, lakes and highland pastures. Season is decisive here (see Seasons)."
+                ],
+                "province_slugs": [
+                  "artvin",
+                  "bolu",
+                  "duzce",
+                  "kastamonu",
+                  "kars"
+                ],
+                "visual": "herb"
+              }
             ]
           }
         ],
@@ -1245,49 +2099,100 @@
             "title": "Temples of the Stone Age — Göbekli Tepe and Çatalhöyük",
             "body": [
               "Göbekli Tepe in Şanlıurfa, with monumental stone pillars about eleven thousand years old, has reopened the debate on the beginnings of settled life (UNESCO, 2018). Çatalhöyük in Konya is a Neolithic settlement of joined houses entered from the roof (UNESCO, 2012). Arslantepe in Malatya carries traces of early state organisation in Anatolia (UNESCO, 2021). Visit note: Seeing the Şanlıurfa Archaeology and Mosaic Museum before Göbekli Tepe gives helpful context."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "sanliurfa",
+              "konya",
+              "malatya"
             ]
           },
           {
             "title": "The Hittites — Hattusa (Çorum)",
             "body": [
               "Hattusa, capital of the Hittite Kingdom, has city walls, the Lion Gate, the King's Gate and the Yazılıkaya rock sanctuary (UNESCO, 1986). Allow at least half a day at Boğazkale in Çorum; it combines with Alacahöyük and the Sungurlu area."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "corum"
             ]
           },
           {
             "title": "Phrygians and Lydians — Gordion and Sardis",
             "body": [
               "Gordion, in the Polatlı district of Ankara, was the Phrygian capital and is linked to the legend of King Midas (UNESCO, 2023). Sardis near Salihli in Manisa was the capital of Lydia, and the Bin Tepe tumuli are the burial ground of Lydian kings (UNESCO, 2025). The Uşak Archaeology Museum offers another way to explore Lydia's heritage."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "ankara",
+              "manisa",
+              "usak"
             ]
           },
           {
             "title": "The Urartians — Van and surroundings",
             "body": [
               "Van Fortress (Tushpa) and Çavuştepe show how the Urartian state adapted to a high mountain landscape. Hoşap Castle, whose present structure largely dates to 1643, reveals a later chapter in the region's history. This route connects to the Lake Van card (05) and is most comfortable in spring and autumn."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "van"
             ]
           },
           {
             "title": "Hellenistic and Roman worlds — Pergamon, Aphrodisias, Troy",
             "body": [
               "Pergamon in Bergama, Izmir (UNESCO, 2014), Aphrodisias in Aydın (2017) and Troy in Çanakkale (1998) together tell of antiquity's sculpture, medicine, architecture and epic tradition. With the Ephesus card they form an ancient-cities line in the Aegean (see Routes)."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "izmir",
+              "aydin",
+              "canakkale"
             ]
           },
           {
             "title": "Byzantine and Armenian kingdoms — Ani, Trabzon, Akdamar",
             "body": [
               "The ruins of Ani in Kars were the capital of the medieval Bagratid Armenian kingdom and also carry traces of Seljuk and later periods; they were inscribed in 2016. Hagia Sophia in Trabzon, Hagia Sophia and Chora in Istanbul and Akdamar in Van complete this layer."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "kars",
+              "trabzon",
+              "istanbul",
+              "van"
             ]
           },
           {
             "title": "The Seljuk world — Divriği, Konya, wooden mosques",
             "body": [
               "The Great Mosque and Hospital of Divriği in Sivas province, built in 1228-29 under the Mengujekid dynasty, is famed for its stone carving (UNESCO, 1985). The Eşrefoğlu Mosque in Beyşehir (Konya), Afyonkarahisar Great Mosque, Sivrihisar Great Mosque (Eskişehir), Arslanhane Mosque (Ankara) and Mahmud Bey Mosque (Kastamonu) were inscribed in 2023 as the Wooden Hypostyle Mosques of Medieval Anatolia. Visit note: Most are still in use for worship; keep quiet during prayer times."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "sivas",
+              "konya",
+              "afyonkarahisar",
+              "eskisehir",
+              "ankara",
+              "kastamonu"
             ]
           },
           {
             "title": "Ottoman and Republican eras",
             "body": [
               "Selimiye Mosque by Mimar Sinan in Edirne (UNESCO, 2011), Bursa and Cumalıkızık (2014) tell the story of the Ottoman state's beginnings, while Safranbolu's mansions reflect traditional urban life. Diyarbakır Fortress and Hevsel Gardens (2015) form a cultural landscape shaped by many civilisations. For the Republican era, plan Anıtkabir and the Museum of Anatolian Civilizations in Ankara together."
-            ]
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "edirne",
+              "bursa",
+              "karabuk",
+              "diyarbakir",
+              "ankara"
+            ],
+            "photo": 9
           }
         ],
         "tail": []
@@ -1306,6 +2211,13 @@
               "• İğneada Floodplain Forests (Kırklareli): Floodplain forests, lakes and dunes on the Black Sea coast, good for bird-watching. Spring and autumn are ideal; mosquitoes can be a nuisance in summer.",
               "• Küre Mountains National Park (Kastamonu, Bartın): Deep canyons, caves and forests. The managed Horma Canyon walkway and Valla Canyon viewpoints offer different ways to discover the area. Use only open, authorised routes.",
               "• Yedigöller National Park (Bolu): Famous for autumn colours. The road can close in winter; check road status before you go."
+            ],
+            "visual": "herb",
+            "province_slugs": [
+              "kirklareli",
+              "kastamonu",
+              "bartin",
+              "bolu"
             ]
           },
           {
@@ -1316,6 +2228,15 @@
               "• Lake Hazar (Elazığ): A quiet stop for walking and sunset around the shore.",
               "• Munzur Valley National Park (Tunceli): Known for mountains, spring water and endemic plants; plan transport and accommodation in advance.",
               "• Kadırga Plateau (Gümüşhane, near the Trabzon border): Known for festivals that keep the eastern Black Sea highland culture alive; check local event dates and access."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "artvin",
+              "ardahan",
+              "elazig",
+              "tunceli",
+              "gumushane",
+              "trabzon"
             ]
           },
           {
@@ -1323,13 +2244,28 @@
             "body": [
               "• Girlevik Waterfall (Erzincan) and Tortum Waterfall (Erzurum): Water is strongest in early summer.",
               "• Karaca Cave (Gümüşhane), Ballıca Cave (Tokat), İnsuyu Cave (Burdur): A cool break in hot months. Stay on the fixed paths in caves."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "erzincan",
+              "erzurum",
+              "gumushane",
+              "tokat",
+              "burdur"
             ]
           },
           {
             "title": "Bird-watching",
             "body": [
               "• Kızılırmak Delta (Samsun), Gediz Delta (Izmir), Sultan Marshes (Kayseri): Many waterbirds can be seen during migration (spring and autumn). Keep quiet, and bring binoculars and patience."
-            ]
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "samsun",
+              "izmir",
+              "kayseri"
+            ],
+            "note": true
           }
         ],
         "tail": [
@@ -1347,55 +2283,176 @@
           {
             "title": "Thrace and Çanakkale: From Floodplain to Strait (4-5 days)",
             "body": [
-              "İğneada Floodplain Forests → Kırklareli (Dupnisa Cave, hardaliye) → Edirne (Selimiye, tava ciğer) → Tekirdağ (Şarköy-Mürefte wine roads) → Çanakkale (Troy, Gallipoli). Why: Forest, architecture, vineyard culture and history, away from the crowded Istanbul circuit."
+              "Why: Forest, architecture, vineyard culture and history, away from the crowded Istanbul circuit."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "kirklareli",
+              "edirne",
+              "tekirdag",
+              "canakkale"
+            ],
+            "stops": [
+              "İğneada Floodplain Forests",
+              "Kırklareli (Dupnisa Cave, hardaliye)",
+              "Edirne (Selimiye, tava ciğer)",
+              "Tekirdağ (Şarköy-Mürefte wine roads)",
+              "Çanakkale (Troy, Gallipoli)"
             ]
           },
           {
             "title": "Western Black Sea: From the Coast to Safranbolu (4 days)",
             "body": [
-              "Akçakoca (breakfast, Melengücceği Tatlısı, seafront) → Zonguldak (mining heritage) → Amasra (Bartın) → Safranbolu (mansions, market, saffron zerde). Why: Coastal life, mining heritage, fishing towns and Ottoman-era architecture meet in one journey."
+              "Why: Coastal life, mining heritage, fishing towns and Ottoman-era architecture meet in one journey."
+            ],
+            "visual": "compass",
+            "province_slugs": [
+              "duzce",
+              "zonguldak",
+              "bartin",
+              "karabuk"
+            ],
+            "photo": 9,
+            "stops": [
+              "Akçakoca (breakfast, Melengücceği Tatlısı, seafront)",
+              "Zonguldak (mining heritage)",
+              "Amasra (Bartın)",
+              "Safranbolu (mansions, market, saffron zerde)"
             ]
           },
           {
             "title": "Northern Anatolia: Bolu to Sinop (5-6 days)",
             "body": [
-              "Bolu (Yedigöller, Mudurnu, the cooks of Mengen) → Safranbolu → Kastamonu (Küre Mountains, Taşköprü garlic, Pompeiopolis) → Sinop (historic prison, İnceburun, walnut mantı). Why: Forest, food and a peninsula in one trip."
+              "Why: Forest, food and a peninsula in one trip."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "bolu",
+              "karabuk",
+              "kastamonu",
+              "sinop"
+            ],
+            "photo": 9,
+            "stops": [
+              "Bolu (Yedigöller, Mudurnu, the cooks of Mengen)",
+              "Safranbolu",
+              "Kastamonu (Küre Mountains, Taşköprü garlic, Pompeiopolis)",
+              "Sinop (historic prison, İnceburun, walnut mantı)"
             ]
           },
           {
             "title": "Eastern Black Sea: Sümela to the Çoruh (5 days)",
             "body": [
-              "Trabzon (Sümela, Uzungöl) → Rize (tea gardens, Ayder, Pokut) → Artvin (Borçka Karagöl, Çoruh Valley). Why: Highlands, tea, green valleys. Watch road and fog conditions."
+              "Why: Highlands, tea, green valleys. Watch road and fog conditions."
+            ],
+            "visual": "tea",
+            "province_slugs": [
+              "trabzon",
+              "rize",
+              "artvin"
+            ],
+            "photo": 7,
+            "stops": [
+              "Trabzon (Sümela, Uzungöl)",
+              "Rize (tea gardens, Ayder, Pokut)",
+              "Artvin (Borçka Karagöl, Çoruh Valley)"
             ]
           },
           {
             "title": "Aegean: A Line of Ancient Cities (5-6 days)",
             "body": [
-              "Bergama (Pergamon) → Manisa (Sardis, Bin Tepe) → Selçuk (Ephesus) → Aydın (Aphrodisias) → Denizli (Pamukkale, Hierapolis). Why: Seeing Hellenistic, Lydian, Roman and Byzantine traces in sequence; choose early hours in summer."
+              "Why: Seeing Hellenistic, Lydian, Roman and Byzantine traces in sequence; choose early hours in summer."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "izmir",
+              "manisa",
+              "aydin",
+              "denizli"
+            ],
+            "photo": 2,
+            "stops": [
+              "Bergama (Pergamon)",
+              "Manisa (Sardis, Bin Tepe)",
+              "Selçuk (Ephesus)",
+              "Aydın (Aphrodisias)",
+              "Denizli (Pamukkale, Hierapolis)"
             ]
           },
           {
             "title": "Central Anatolia: Phrygian Traces and Wooden Mosques (5 days)",
             "body": [
-              "Ankara (Arslanhane Mosque, Museum of Anatolian Civilizations, Gordion) → Eskişehir (Sivrihisar Great Mosque, Odunpazarı) → Afyonkarahisar (Great Mosque, thermal springs) → Konya (Eşrefoğlu Mosque in Beyşehir, Çatalhöyük). Why: UNESCO-listed wooden mosques and a line running from the Neolithic to the Seljuks."
+              "Why: UNESCO-listed wooden mosques and a line running from the Neolithic to the Seljuks."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "ankara",
+              "eskisehir",
+              "afyonkarahisar",
+              "konya"
+            ],
+            "stops": [
+              "Ankara (Arslanhane Mosque, Museum of Anatolian Civilizations, Gordion)",
+              "Eskişehir (Sivrihisar Great Mosque, Odunpazarı)",
+              "Afyonkarahisar (Great Mosque, thermal springs)",
+              "Konya (Eşrefoğlu Mosque in Beyşehir, Çatalhöyük)"
             ]
           },
           {
             "title": "Southeast: Stone Cities and Tables (6 days)",
             "body": [
-              "Gaziantep (cuisine, Coppersmiths' Bazaar, Zeugma mosaics) → Şanlıurfa (Göbekli Tepe, Balıklıgöl, Harran) → Mardin (stone streets, Long Bazaar) → Diyarbakır (city walls, Hevsel Gardens). Add a day for Nemrut from Şanlıurfa to Adıyaman. Why: Architecture, history and gastronomy together; do not plan outdoor midday sightseeing in hot months."
+              "Why: Architecture, history and gastronomy together; do not plan outdoor midday sightseeing in hot months."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "gaziantep",
+              "sanliurfa",
+              "mardin",
+              "diyarbakir",
+              "adiyaman"
+            ],
+            "photo": 5,
+            "stops": [
+              "Gaziantep (cuisine, Coppersmiths' Bazaar, Zeugma mosaics)",
+              "Şanlıurfa (Göbekli Tepe, Balıklıgöl, Harran)",
+              "Mardin (stone streets, Long Bazaar)",
+              "Diyarbakır (city walls, Hevsel Gardens). Add a day for Nemrut from Şanlıurfa to Adıyaman"
             ]
           },
           {
             "title": "East: Ani to Van (6-7 days)",
             "body": [
-              "Kars (Ani, kaşar cheese) → Erzurum (Palandöken in ski season, cağ kebab) → Van (Akdamar, Van breakfast, Van Fortress). Why: Wide distances and a high landscape; roads and services can change at the start of winter. Check train options with TCDD."
+              "Why: Wide distances and a high landscape; roads and services can change at the start of winter. Check train options with TCDD."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "kars",
+              "erzurum",
+              "van"
+            ],
+            "stops": [
+              "Kars (Ani, kaşar cheese)",
+              "Erzurum (Palandöken in ski season, cağ kebab)",
+              "Van (Akdamar, Van breakfast, Van Fortress)"
             ]
           },
           {
             "title": "Slow Cappadocia (3-4 days)",
             "body": [
-              "Göreme and Zelve (valleys) → Derinkuyu or Kaymaklı (underground city) → Aksaray (Ihlara Valley) → Kayseri (Soğanlı Valley, mantı, pastırma). Why: To know the region beyond a single balloon photograph."
+              "Why: To know the region beyond a single balloon photograph."
+            ],
+            "visual": "compass",
+            "province_slugs": [
+              "nevsehir",
+              "aksaray",
+              "kayseri"
+            ],
+            "photo": 1,
+            "stops": [
+              "Göreme and Zelve (valleys)",
+              "Derinkuyu or Kaymaklı (underground city)",
+              "Aksaray (Ihlara Valley)",
+              "Kayseri (Soğanlı Valley, mantı, pastırma)"
             ]
           }
         ],
@@ -1531,43 +2588,77 @@
             "title": "Tea culture in Rize",
             "body": [
               "Rize's terraced tea gardens come alive in the picking seasons (spring and summer). Visiting a tea factory, drinking strong tea in a narrow-waisted glass at a tea house, chatting with locals: all of it slows the rhythm of a journey. Ask locally about the picking season and factory visits."
+            ],
+            "visual": "tea",
+            "province_slugs": [
+              "rize"
             ]
           },
           {
             "title": "Pottery in Avanos",
             "body": [
               "The Avanos district of Nevşehir is known for pottery made from the red clay carried by the Kızılırmak. In workshops you can try the wheel, learn about the craft and talk with the master. When buying, ask whether the piece is handmade."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "nevsehir"
             ]
           },
           {
             "title": "Mining heritage in Zonguldak",
             "body": [
               "Zonguldak is a city tied to the country's hard-coal basin; miners' culture, the story of the pits and the places that tell it form its identity. Read the legacy of coal in the city through local museums, memorials and conversation, with respectful questions."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "zonguldak"
             ]
           },
           {
             "title": "Historic bazaars",
             "body": [
               "In the Arasta Bazaar of Safranbolu, the Coppersmiths' Bazaar of Gaziantep, Mardin's Long Bazaar, the Koza Han area of Bursa, the Covered Bazaar of Kayseri and Eskişehir's Odunpazarı, looking at craftspeople and goods, resting in historic inns and buying from small businesses are part of the experience."
-            ]
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "karabuk",
+              "gaziantep",
+              "mardin",
+              "bursa",
+              "kayseri",
+              "eskisehir"
+            ],
+            "photo": 9
           },
           {
             "title": "Village and neighbourhood markets",
             "body": [
               "On market days, town and village markets show the produce of the season. Ask sellers where a product comes from; they are happy to talk about their own work."
-            ]
+            ],
+            "visual": "herb"
           },
           {
             "title": "Traditional crafts",
             "body": [
               "Kütahya tiles, Mardin filigree, Gaziantep coppersmithing, copper and woodwork in and around Safranbolu, walking sticks from Devrek, Hereke carpets and Avanos pottery carry the identity of their cities. Check workshop hours before visiting."
+            ],
+            "visual": "district",
+            "province_slugs": [
+              "kutahya",
+              "mardin",
+              "gaziantep",
+              "karabuk",
+              "zonguldak",
+              "kocaeli",
+              "nevsehir"
             ]
           },
           {
             "title": "Local bakeries and tradesmen's restaurants",
             "body": [
               "The smell of fresh bread in the morning, the dish of the day at noon and talk by the stove in the evening. Asking \"what's good today?\" instead of reading the menu often leads to the best meal."
-            ]
+            ],
+            "visual": "sofra"
           }
         ],
         "tail": [
@@ -1586,54 +2677,95 @@
             "title": "Safranbolu Saffron (Karabük)",
             "body": [
               "Saffron crocus is picked by hand in October-November. Safranbolu saffron is EU-registered. It is used in zerde, lokum and cooking. Buy small boxes from trustworthy local businesses."
+            ],
+            "visual": "herb",
+            "province_slugs": [
+              "karabuk"
             ]
           },
           {
             "title": "Taşköprü Garlic (Kastamonu)",
             "body": [
               "Known for its white skin and distinctive pungency; EU-registered. Harvest is in midsummer. It is sold loose and braided in strings."
+            ],
+            "visual": "rosette",
+            "province_slugs": [
+              "kastamonu"
             ]
           },
           {
             "title": "Ezine Cheese (Çanakkale)",
             "body": [
               "A brined cheese made from a mixture of sheep, goat and cow milk; EU-registered. Used at breakfast and on meze tables."
+            ],
+            "visual": "milk",
+            "province_slugs": [
+              "canakkale"
             ]
           },
           {
             "title": "Malatya Apricots (Malatya)",
             "body": [
               "Fresh in the July harvest and dried afterwards; EU-registered. Dried apricots travel well."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "malatya"
             ]
           },
           {
             "title": "Giresun Tombul Hazelnut (Giresun)",
             "body": [
               "After the August harvest, the city's hazelnut culture and processed products appear on counters; EU-registered."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "giresun"
             ]
           },
           {
             "title": "Milas Olive Oil (Muğla)",
             "body": [
               "Olive harvest runs from November to January; EU-registered. Prefer bottles in glass with the producer named on the label."
+            ],
+            "visual": "leaf",
+            "province_slugs": [
+              "mugla"
             ]
           },
           {
             "title": "Bingöl Honey (Bingöl)",
             "body": [
               "Honey based on the flower cover of Bingöl's highlands, registered in the EU in 2024. Look at producer, seal and label details."
+            ],
+            "visual": "sofra",
+            "province_slugs": [
+              "bingol"
             ]
           },
           {
             "title": "Devrek Walking Sticks (Zonguldak)",
             "body": [
               "A craft tied to the woodworkers of the Devrek district. Registered as a Turkish geographical indication in 2005 (registration no. 71), the Devrek walking stick reflects the skill of local woodworkers."
+            ],
+            "visual": "lantern",
+            "province_slugs": [
+              "zonguldak"
             ]
           },
           {
             "title": "More",
             "body": [
               "Antep baklava, Aydın figs, Antakya künefe, Manisa Mesir paste, Gemlik olives, Bursa peaches and Isparta rose oil are further examples of the country's regional production traditions."
+            ],
+            "visual": "market",
+            "province_slugs": [
+              "gaziantep",
+              "aydin",
+              "hatay",
+              "manisa",
+              "bursa",
+              "isparta"
             ]
           }
         ],
@@ -1654,61 +2786,121 @@
             "body": [
               "• Passport and visa: Visa requirements depend on nationality. Some nationals are visa-exempt; some can obtain an e-Visa at evisa.gov.tr; some must apply at a consulate. In general, stays under a visa or visa exemption cannot exceed 90 days in 180; nationality-specific limits and exceptions apply. As a rule, your passport must be valid on entry for at least 60 days beyond the permitted duration of stay; check official exceptions. Official information: Ministry of Foreign Affairs and evisa.gov.tr.",
               "• Turkish citizens should carry their ID card when travelling between cities."
+            ],
+            "visual": "compass",
+            "official": [
+              [
+                "Visa information",
+                "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa"
+              ],
+              [
+                "e-Visa",
+                "https://www.evisa.gov.tr/"
+              ]
             ]
           },
           {
             "title": "Money and payments",
             "body": [
               "The currency is the Turkish lira. Card payment is widespread in city centres; cash may be needed at small shops, village markets, dolmuş minibuses and highland businesses. Rates and ATM fees can change, so ask your bank for current information."
-            ]
+            ],
+            "visual": "compass"
           },
           {
             "title": "Internet, SIM and eSIM",
             "body": [
               "Mobile coverage is good in city centres and can be weak in high mountains, forests and highlands. Check BTK and e-Devlet for the current registration and permitted unregistered-use rules for phones brought from abroad. Compare local SIM and eSIM options at operator shops and airport dealers."
+            ],
+            "visual": "lantern",
+            "official": [
+              [
+                "BTK",
+                "https://tuketici.btk.gov.tr/merkezi-cihaz-kayit-sistemi"
+              ],
+              [
+                "e-Devlet",
+                "https://www.turkiye.gov.tr/"
+              ]
             ]
           },
           {
             "title": "City transport",
             "body": [
               "Istanbulkart works in Istanbul and other cities have their own transit cards; cards may not be shared between cities. Big cities have metro, tram and ferries; in smaller cities dolmuş and taxis matter. Ask for the taximeter to be used."
+            ],
+            "visual": "route",
+            "province_slugs": [
+              "istanbul",
+              "ankara",
+              "izmir",
+              "bursa"
             ]
           },
           {
             "title": "Car rental and HGS",
             "body": [
               "Renting a car usually requires a valid licence and a credit card; age and deposit conditions vary by company. Tolls on motorways and some bridges are charged automatically with HGS; ask the rental company how HGS is handled. Roads are mountainous and can be demanding in winter in Eastern Anatolia and the Black Sea highlands; winter tyre and chain requirements vary by vehicle type and period."
+            ],
+            "visual": "route",
+            "official": [
+              [
+                "HGS",
+                "https://www.kgm.gov.tr/sayfalar/kgm/sitetr/otoyollar/hgs.aspx"
+              ]
             ]
           },
           {
             "title": "Power sockets",
             "body": [
               "Türkiye uses 230 V and 50 Hz; plug types C and F (European). Bring an adaptor if your plugs differ."
-            ]
+            ],
+            "visual": "lantern"
           },
           {
             "title": "Public holidays",
             "body": [
               "1 January, 23 April, 1 May, 19 May, 15 July, 30 August and 29 October are fixed-date public holidays; Republic Day celebrations and the holiday begin on the afternoon of 28 October. Ramadan and Kurban (Eid al-Adha) holidays follow the lunar calendar, shifting about eleven days earlier each year, and official holidays may be extended. During these periods buses, flights and accommodation fill up well in advance; check the official calendar."
+            ],
+            "visual": "rosette",
+            "official": [
+              [
+                "Public holidays",
+                "https://mevzuat.adalet.gov.tr/mevzuat/104952"
+              ]
             ]
           },
           {
             "title": "Health and emergencies",
             "body": [
               "Call 112, Türkiye's unified emergency number, for medical, security, fire and other emergencies, including forest fires. Cities have duty pharmacies. Take out travel health insurance; carry your regular medicines. Check local information about drinking-water suitability."
+            ],
+            "visual": "compass",
+            "official": [
+              [
+                "112",
+                "https://112.gov.tr/"
+              ]
             ]
           },
           {
             "title": "Museums and sites",
             "body": [
               "Check where MüzeKart is valid, how long it lasts and its price at muze.gov.tr. At places such as Cappadocia, Ephesus and Hierapolis, some sections may need a separate ticket."
+            ],
+            "visual": "district",
+            "official": [
+              [
+                "MüzeKart",
+                "https://muze.gov.tr/urun-detay?CatalogNo=KRT-MZA01-08-008"
+              ]
             ]
           },
           {
             "title": "Local customs",
             "body": [
               "Shoes come off when entering mosques, shoulders and knees are covered; women should cover their heads; carrying a light scarf can be helpful. Being invited as a guest, accepting tea or coffee and making conversation are common courtesy. In Ramadan, be considerate to people fasting during the day."
-            ]
+            ],
+            "visual": "tea"
           }
         ],
         "transport_title": "Transport, Tickets and Travel Resources",
