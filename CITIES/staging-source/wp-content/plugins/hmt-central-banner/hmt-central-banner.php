@@ -328,13 +328,6 @@ final class HMT_Central_Banner_Pilot {
                     $empty_url=$business['add']['url'];
                     $empty_label=$business['add']['label'];
                 }
-                if ($national_lang) {
-                    $names=$en ? array('Independent bookshop & café','Regional kitchen','Small-group travel company')
-                        : array('Bağımsız kitapçı ve kafe','Yöresel mutfak','Küçük gruplarla gezi düzenleyen işletme');
-                    $example=$en ? 'Illustrative example' : 'Temsilî örnek';
-                    $out.='<article class="hmtcb-card hmtcb-card--empty hmtcb-card--example"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty" aria-hidden="true"></div><div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($example).'</p><h3>'.esc_html($names[$i]).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
-                    continue;
-                }
                 $out.='<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>'.esc_html($strings['empty_title']).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
                 continue;
             }
