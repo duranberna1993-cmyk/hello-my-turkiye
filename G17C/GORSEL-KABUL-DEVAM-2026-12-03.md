@@ -192,3 +192,47 @@ Staging çalışma dizini `/home/hellomyt/HMT-G17C-DEVIR-7ca6ab02/`. Her kaydın
 Tek kayıt geri alınacaksa tablodaki karşılık gelen PHP dosyası staging `includes/mapping-reports/` dizininden çalışma dizinine taşınır. Çalışma dizininde `/opt/cpanel/ea-php83/root/usr/bin/php state.php <id> on` ile yalnız ilgili eski kayıt etkinleştirilir. Komut başarısız olursa taşınan PHP dosyası hemen geri konur. Başarılı etkinleştirmeden sonra aynı PHP ile `report.php <id>` çalıştırılır ve `proof-<id>.json` içindeki `before` özetiyle karşılaştırılır. Diğer beş kaydın kaynağı ve etkinlik durumu korunur.
 
 G17C eski yönetim kayıtları devri staging'de tamamlandı. Canlı siteye, diğer illere veya G18'e geçilmedi.
+
+
+## Directorist TR/EN işletme detayları · staging · 4 Aralık 2026
+
+Başlangıç `50ce51fbabc95a0b0c2a9af480994c89df306764`. Staging'deki 73 yayımlanmış Zonguldak işletmesinden detay hakkı olan ve kapsam içindeki 39 kayıt eşlendi. Altı pilot doğrulandıktan sonra 33 eş daha eklendi. 31 ücretsiz/kart kaydı ile kapsam dışındaki üç hastane kaydı (9202, 9203, 9204) önceki kurallarında kaldı.
+
+İngilizce Polylang satırı dil ve URL için var. İş bilgileri, fotoğraf, kategoriler, ilçe, sahiplik ve statü özgün Directorist kaydından okunuyor. Çeviri satırı katalog sorgularında ve yönetim sayaçlarında ayrı işletme sayılmıyor ve bağımsız düzenlemeye kapalı. Bağlantı çözümleyicisi karşılıklı Polylang eşini doğruluyor ve sabit işletme kimliği listesi kullanmıyor. Mevcut merkezi bannerda yalnız EN detay hedefi değişti. Tatil Planlayıcı için mevcut eş seçimi korundu. Türkçe detay şablonunda eklenen görünür dil bağlantısı dışında altı pilotun HTML gövdesi ve CSS'i başlangıçla aynıydı.
+
+| İşletme | Özgün TR | Polylang EN |
+| --- | ---: | ---: |
+| Dedeman Zonguldak | 9172 | 9928 |
+| Topuz Oto Kiralama Rent A Car | 9217 | 9929 |
+| River Mill Park | 9174 | 9930 |
+| Büyük Anadolu Ereğli Oteli | 9173 | 9931 |
+| Filyos Marina Restaurant | 9166 | 9932 |
+| Botanık Park Köy Kahvaltısı & Izgara | 9155 | 9933 |
+
+Kalan 33 eşte her çift özgün TR → Polylang EN sırasındadır.
+
+- `9225 → 9934` · `9224 → 9935` · `9223 → 9936` · `9222 → 9937` · `9221 → 9938` · `9220 → 9939` · `9219 → 9940` · `9218 → 9941`
+- `9216 → 9942` · `9215 → 9943` · `9214 → 9944` · `9213 → 9945` · `9212 → 9946` · `9211 → 9947` · `9210 → 9948` · `9209 → 9949`
+- `9208 → 9950` · `9207 → 9951` · `9206 → 9952` · `9205 → 9953` · `9201 → 9954` · `9200 → 9955` · `9199 → 9956` · `9197 → 9957`
+- `9196 → 9958` · `9195 → 9959` · `9194 → 9960` · `9193 → 9961` · `9176 → 9962` · `9175 → 9963` · `9157 → 9964` · `9156 → 9965`
+- `9153 → 9966`
+
+### Hedefli kabul
+
+- Staging veritabanında 39 karşılıklı dil ilişkisi doğrulandı. Kaynak sahipliği, metinler, ortak alanlar ve taksonomi ilişkileri başlangıç yedeğiyle karşılaştırıldı. Normal görüntülenme sayacı iş verisi karşılaştırmasının dışında tutuldu. Yönetim yayımlanmış işletme sayısı 73, özgün kayıt düzenlenebiliyor ve çeviri satırı kısıtlı.
+- Doğrulanmış HTTPS ile 6 pilot ve 33 sonraki çiftin her dilinde detay şablonu, canonical, hreflang, görünür dil bağlantısı, noindex, ortak fotoğraf ve paylaşım görselleri, durum etiketi ve mevcut sahiplenme bağı doğrulandı. WordPress aynı medya kaydının farklı boyutlarını sunabiliyor. Sahiplenme başvurusu gönderilmedi.
+- Chrome'da Dedeman detay çifti aynı düzen ve yüklenen fotoğrafı gösterdi. Dil bağlantısı iki yönde tıklandı. Normal Restoranlar EN adresinde beş detay EN işletmeye ve bir ücretsiz kart EN rehberdeki ilgili karta gitti. İşletme Rehberi EN HTTPS kontrolünde 39 EN detay ve kapsam dışındaki üç mevcut bağlantı görüldü.
+- Özgün 9172 kaydının telefon alanına WordPress API üzerinden girilen geçici değer TR ve EN HTTPS sayfalarında göründü. Önceki veritabanı durumu ve iki sayfadaki özgün telefon çıktısı geri yüklendi.
+
+| Kurulu kaynak | SHA-256 |
+| --- | --- |
+| [hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php](staging-source/wp-content/plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php) | `ce72591401a5ee721a39198b00f870772753f9dd19855f7deebc693f554476a5` |
+| [hmt-directorist-konu-senkronu/includes/enhanced-detail-template.php](staging-source/wp-content/plugins/hmt-directorist-konu-senkronu/includes/enhanced-detail-template.php) | `c44c6a57d283c208e704a1b9a27a417394b7e1d6057d04217efa497bfc468643` |
+| [hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php](staging-source/wp-content/plugins/hmt-directorist-photo-bridge/hmt-directorist-photo-bridge.php) | `4ee7fa56bbfab927ce158c96687725da63c312e1a1fd0cf07087fe6306f99217` |
+| [hmt-central-banner/hmt-central-banner.php](staging-source/wp-content/plugins/hmt-central-banner/hmt-central-banner.php) | `c826afc45a523fd44c4ed11556c34ae631406108c8d5be206f0debc995566629` |
+
+### Geri dönüş
+
+Özel staging yedeği `/home/hellomyt/HMT-G17C-DIRECTORIST.TFcNGGXB/`. Özgün 73 işletme satırı, meta verisi ve dil/taksonomi ilişkileri `zonguldak-before.json` dosyasında. Dört özgün PHP dosyası aynı dizinde. `translation-pairs.json` yalnız bu çalışmanın eşlerini ve iki adresi kaydeder. `pilot-accepted.json` ve `rollout-http-proof.json` HTTPS kanıtlarını içerir.
+
+Tam geri dönüş için çalışma dizininde `/opt/cpanel/ea-php83/root/usr/bin/php manage-translations.php rollback-rollout` ve ardından aynı betikle `rollback-pilot` çalıştırılır. Betik yalnız kendi çeviri satırlarını çöp kutusuna alır ve özgün Polylang ilişkilerini geri koyar. Ardından yedekteki dört PHP dosyası tablodaki staging eklenti yollarına geri yüklenir. Özgün işletmelerin silinmesi veya yeniden oluşturulması gerekmez. 44–49 yönetim devri, Tatil Planlayıcı, Hastaneler, canlı site ve diğer illerde işlem yapılmadı.
