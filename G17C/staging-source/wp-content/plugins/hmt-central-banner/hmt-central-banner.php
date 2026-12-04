@@ -370,6 +370,18 @@ final class HMT_Central_Banner_Pilot {
                 } elseif (pll_get_post_language($id, 'slug') === 'tr') {
                     $detail_language = ' hreflang="tr"';
                 }
+            } elseif ($en && $topic !== 'hospitals' && class_exists('HMT_Directorist_Topic_Bridge_100')) {
+                $localized = HMT_Directorist_Topic_Bridge_100::listing_url($id, 'en');
+                if ($localized && $localized !== $detail) {
+                    $detail = $localized;
+                } else {
+                    $card = HMT_Directorist_Topic_Bridge_100::basic_listing_destination($id, 'en');
+                    if ($card) {
+                        $detail = $card;
+                    } elseif (function_exists('pll_get_post_language') && pll_get_post_language($id, 'slug') === 'tr') {
+                        $detail_language = ' hreflang="tr"';
+                    }
+                }
             }
             $out.='<div class="hmtcb-actions"><a class="hmtcb-link" href="'.esc_url($detail).'"'.$detail_language.'>'.esc_html($strings['view_business']).'</a>';
             $out.=self::claim_link($id,$en ? 'en' : 'tr',$strings['claim_business'],$with_listing_id).'</div></div></article>';
