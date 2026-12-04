@@ -120,17 +120,69 @@ final class HMT_Shell_Cities {
         foreach ($names as $name) {
             $slug = $slugs[sanitize_title($name)] ?? '';
             $url = self::city_url($slug, $lang);
-            $links[] = $url ? '<a href="' . esc_url($url) . '">' . esc_html($name) . '</a>' : esc_html($name);
+            $links[] = self::province_button($name, $url, $lang);
         }
-        return implode(' · ', $links);
+        return implode('', $links);
     }
 
-    private static function photo(DOMXPath $source, string $card_class, int $index, string $alt): string {
+    private static function province_button(string $name, string $url, string $lang): string {
+        if ($url) {
+            return '<a class="hmt-city-button" href="' . esc_url($url) . '">' . esc_html($name) . '</a>';
+        }
+        return '<span class="hmt-city-button hmt-city-button--unavailable">' . esc_html($name) . '<small>'
+            . ($lang === 'en' ? 'Guide not published' : 'Rehber yayında değil') . '</small></span>';
+    }
+
+    private static function card_links(array $card, string $lang): string {
+        $html = '';
+        $registry = HMT_Registry::catalog()['provinces'];
+        foreach ($card['province_slugs'] ?? array() as $slug) {
+            $name = $registry[$slug][$lang] ?? '';
+            if ($name) { $html .= self::province_button($name, self::city_url($slug, $lang), $lang); }
+        }
+        foreach ($card['official'] ?? array() as list($label, $url)) {
+            $html .= '<a class="hmt-city-button" href="' . esc_url($url) . '">' . esc_html($label) . '</a>';
+        }
+        return $html === '' ? '' : '<div class="hmt-city-links">' . $html . '</div>';
+    }
+
+    private static function ornament(string $name, string $class): string {
+        if (!preg_match('/^[a-z]+$/D', $name)) { return ''; }
+        $asset = 'assets/ornaments/' . $name . '.svg';
+        $plugin = WP_PLUGIN_DIR . '/hmt-design-center/hmt-design-center.php';
+        if (!is_readable(dirname($plugin) . '/' . $asset)) { return ''; }
+        return '<span class="' . esc_attr($class) . '" aria-hidden="true"><img loading="lazy" decoding="async" src="'
+            . esc_url(plugins_url($asset, $plugin)) . '" alt=""></span>';
+    }
+
+    private static function statistics(array $cards): string {
+        $html = '<ul class="hmt-city-stats">';
+        foreach ($cards as $card) {
+            $label = esc_html($card['label']);
+            if (!empty($card['url'])) {
+                $label = '<a href="' . esc_url($card['url']) . '">' . $label . '</a>';
+            }
+            $html .= '<li>' . self::ornament($card['visual'], 'hmt-city-stat-motif')
+                . '<strong>' . esc_html($card['value']) . '</strong><span>' . $label . '</span></li>';
+        }
+        return $html . '</ul>';
+    }
+
+    private static function photo(DOMXPath $source, string $card_class, int $index, string $alt, bool $local_only = false): string {
         $images = $source->query('//*[contains(concat(" ",normalize-space(@class)," "), " '
             . $card_class . ' ")]//img[@src]');
         $image = $images->item($index);
         if (!$image) { return ''; }
-        return '<img loading="lazy" decoding="async" src="' . esc_url($image->getAttribute('src'))
+        $src = $image->getAttribute('src');
+        if ($local_only) {
+            $path = (string) wp_parse_url($src, PHP_URL_PATH);
+            if (wp_parse_url($src, PHP_URL_HOST) !== wp_parse_url(home_url('/'), PHP_URL_HOST)
+                || strpos($path, '/wp-content/uploads/') !== 0 || !is_file(ABSPATH . ltrim($path, '/'))) {
+                return '';
+            }
+            $alt = $image->getAttribute('alt');
+        }
+        return '<img loading="lazy" decoding="async" src="' . esc_url($src)
             . '" alt="' . esc_attr($alt) . '">';
     }
 
@@ -198,6 +250,24 @@ final class HMT_Shell_Cities {
         return $html;
     }
 
+    private static function guide_card(array $card, DOMXPath $media, string $lang, bool $illustrated = true): string {
+        $visual = '';
+        if ($illustrated && isset($card['photo'])) {
+            $visual = self::photo($media, 'ht-place', (int) $card['photo'], '', true);
+        }
+        if ($illustrated) {
+            $visual = '<div class="hmt-city-card-art">' . ($visual ?: self::ornament($card['visual'], 'hmt-city-art-motif')) . '</div>';
+        }
+        $html = '<article class="ht-cat-card hmt-city-guide-card">' . $visual . '<div class="hmt-city-card-body"><h3>'
+            . self::ornament($card['visual'], 'hmt-city-card-motif') . esc_html($card['title']) . '</h3>';
+        if (!empty($card['stops'])) {
+            $html .= '<ol class="hmt-city-stops">';
+            foreach ($card['stops'] as $stop) { $html .= '<li>' . esc_html($stop) . '</li>'; }
+            $html .= '</ol>';
+        }
+        return $html . self::text($card['body']) . self::card_links($card, $lang) . '</div></article>';
+    }
+
     private static function section(array $section, DOMXPath $source, DOMXPath $media, string $lang): string {
         $key = $section['id'];
         $anchors = array('story' => 'at-turkiye', 'regions' => 'at-bolgeler', 'memorable-places' => 'at-yerler',
@@ -211,9 +281,22 @@ final class HMT_Shell_Cities {
             . esc_attr($anchor) . '"><div class="ht-container">'
             . self::heading($section['display_title'] ?? $section['title'], $section['subtitle'] ?? '')
             . '<div class="hmt-cities-intro">' . self::text($section['intro']) . '</div>';
-        if (!empty($section['cards'])) {
+        if ($key === 'travel-styles') {
+            foreach ($section['cards'] as $i => $group) {
+                $html .= '<section class="hmt-city-group"><h3>' . esc_html($group['title'])
+                    . '</h3><div class="ht-cat-grid hmt-city-guide-grid">';
+                foreach ($group['entries'] as $card) { $html .= self::guide_card($card, $media, $lang, $i !== 0); }
+                $html .= '</div></section>';
+            }
+        } elseif (!empty($section['cards'])) {
             $html .= '<div class="' . esc_attr($grid) . '">';
+            $notes = '';
             foreach ($section['cards'] as $i => $card) {
+                if (isset($card['visual'])) {
+                    if (empty($card['note'])) { $html .= self::guide_card($card, $media, $lang); }
+                    else { $notes .= self::guide_card($card, $media, $lang, false); }
+                    continue;
+                }
                 $photo = isset($classes[$key]) ? self::photo($media, $card_class, $i, $card['title']) : '';
                 if ($photo && $key !== 'seasons') {
                     $photo = '<div class="' . esc_attr($card_class) . '-img">' . $photo . '</div>';
@@ -228,23 +311,16 @@ final class HMT_Shell_Cities {
                     }
                 }
                 if (isset($card['provinces'])) {
-                    $html .= '<p class="ht-region-foot">' . esc_html($card['provinces_label']) . ': '
-                        . self::province_links($card['provinces'], $lang) . '</p>';
+                    $html .= '<div class="ht-region-foot"><span>' . esc_html($card['provinces_label'])
+                        . '</span><div class="hmt-city-links">' . self::province_links($card['provinces'], $lang)
+                        . '</div></div>';
                 }
                 $html .= '</div></article>';
             }
-            $html .= '</div>';
+            $html .= '</div>' . $notes;
         }
         if (isset($section['transport_cards'])) {
-            $html .= '<p class="ht-note"><a href="'
-                . ($lang === 'en' ? 'https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa'
-                    : 'https://www.mfa.gov.tr/vize-genel-bilgileri.tr.mfa')
-                . '">' . ($lang === 'en' ? 'Visa information' : 'Vize bilgileri') . '</a> · '
-                . '<a href="https://www.evisa.gov.tr/">e-Visa</a> · '
-                . '<a href="https://tuketici.btk.gov.tr/merkezi-cihaz-kayit-sistemi">BTK</a> · '
-                . '<a href="https://mevzuat.adalet.gov.tr/mevzuat/104952">'
-                . ($lang === 'en' ? 'Public holidays' : 'Resmî tatiller') . '</a></p>'
-                . self::transport($section, $source, $media, $lang);
+            $html .= self::transport($section, $source, $media, $lang);
         }
         return $html . self::text($section['tail'] ?? array()) . '</div></section>';
     }
@@ -320,12 +396,7 @@ final class HMT_Shell_Cities {
 
         $stats = '<div class="ht-container hmt-cities-intro">'
             . self::text($data['sections'][14]['intro']) . self::text($intro['lead'])
-            . '<h2>' . esc_html($intro['stats_title']) . '</h2>' . self::text($intro['stats'])
-            . '<p class="ht-note"><a href="https://veriportali.tuik.gov.tr/tr/press/53899/metadata">'
-            . ($en ? 'TurkStat · 2025 population' : 'TÜİK · 2025 nüfusu')
-            . '</a> · <a href="https://www.icisleri.gov.tr/valilikler">'
-            . ($en ? 'Ministry of Interior · governorates' : 'İçişleri Bakanlığı · valilikler')
-            . '</a> · <a href="https://whc.unesco.org/en/statesparties/tr">UNESCO</a></p></div>';
+            . '<h2>' . esc_html($intro['stats_title']) . '</h2>' . self::statistics($intro['stat_cards']) . '</div>';
         $sections = '';
         foreach (array_slice($data['sections'], 1, -1) as $section) {
             $sections .= self::section($section, $source, $media, $lang);
