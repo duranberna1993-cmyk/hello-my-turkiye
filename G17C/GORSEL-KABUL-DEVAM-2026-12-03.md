@@ -151,3 +151,23 @@ Yedek `/home/hellomyt/HMT-G17C-PLANLAYICI-EN.bvfbbij0/`. Geri dönüşte dört k
 | `hmt-footer-bridge/hmt-footer-bridge.php` | `d057c7e880d478b867477ff502b6202b40fe671a` | `1fbfe8065e800f2c5157a792c52ab58e295c98b1ac8a1b21dfdbfd943f41c9b4` |
 
 Canlı siteye, diğer konu sayfalarına ve Türkçe Planlayıcı'ya değişiklik uygulanmadı. Nihai görsel onay kullanıcıya ait.
+
+
+## Eski yönetim kayıtları · 4 Aralık 2026 devam noktası
+
+Çalışma dizini `/home/hellomyt/HMT-G17C-DEVIR-7ca6ab02/`. Terminalde görülen önceki devir çıktısı:
+
+| Kayıt | Önceki işlem | Rapor özeti |
+| --- | --- | --- |
+| 44 Province Template 1.1 | MIGRATED, mevcut Merkezî Kayıt | `c200d30061fe4ad4…` |
+| 45 Province Template 1.2 | MIGRATED, mevcut Merkezî Kayıt | `23fb03f3458db3a3…` |
+| 46 Province Template 1.3 | MIGRATED, mevcut Merkezî Kayıt | `76c57a8bfc8abd40…` |
+| 47 Province Template 1.4 | MIGRATED, mevcut Merkezî Kayıt | `c28da9bd982dafbd…` |
+| 48 Page Mapping 1.0 | İlk referans raporu 35 saniyede tamamlanmadı | Eşdeğerlik açık |
+| 49 Page Mapping 1.2 | Önceki süreç zaman aşımından sonra RETAINED bildirdi | Eşdeğerlik açık |
+
+Önceki oturum her kayıt için `snippet-<id>.json` tam satır yedeği ve `hmt-central-registry.php` başlangıç kopyası aldı. Devredilmiş rapor dosyaları Merkezî Kayıt `includes/mapping-reports/` altında. Tamamlanan 44–47'nin prova ve sonrası çıktıları `proof-<id>.json` kayıtlarıyla doğrulanmalı. Başarılı devir işlemlerini tekrarlama.
+
+4 Aralık'ta cPanel mevcut Terminal bağlantısına HTTP 401 (geçersiz oturum güvenlik belirteci) döndürdü. Yeni giriş ekranı erişilebilir. Önceki işlem çıktısı gözlendi. Güncel veritabanı durumu ve kurulu dosya hash'leri henüz tekrar okunamadı. Bu oturumda staging'de yazma yapılmadı. Merkezî Kayıt giriş dosyası ve kurulu rapor kaynakları henüz bu GitHub dalına alınmadı.
+
+Kesin devam noktası. Yeni cPanel oturumunda önce `state.php <id> read`, `proof-*.json` ve kurulu PHP dosyalarını karşılaştır. Özellikle 49'un prova, etkinlik ve geri dönüş aşamalarını kayıtla doğrula. Sonra sadece 48 ve 49 için WordPress komutlarının süre sınırını uygun biçimde düzenleyerek önce eski sonuç, tek işlemde prova ve ardından sıralı devir yap. Eşdeğerliği kanıtlanmayan eski kayıt etkin kalır. Tam kaynak, test kanıtları ve kayıt bazında geri dönüş bilgilerini aynı dala ekle. Onaylanmış Zonguldak TR/EN ve Tatil Planlayıcı koruma altında.
