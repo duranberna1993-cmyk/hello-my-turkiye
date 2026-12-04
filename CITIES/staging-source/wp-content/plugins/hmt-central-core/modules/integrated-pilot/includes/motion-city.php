@@ -3,7 +3,9 @@ if (!defined('ABSPATH')) { exit; }
 
 final class HMT_IP_Motion_City {
     public static function city_affiliate_offers(string $city, string $lang): array {
-        if ($city !== 'zonguldak' || !in_array($lang, array('tr', 'en'), true)) {
+        $national = $city === 'turkiye' && class_exists('HMT_Shell_Cities')
+            && HMT_Shell_Cities::language((int) get_queried_object_id()) === $lang;
+        if (($city !== 'zonguldak' && !$national) || !in_array($lang, array('tr', 'en'), true)) {
             return array();
         }
         $en = $lang === 'en';
