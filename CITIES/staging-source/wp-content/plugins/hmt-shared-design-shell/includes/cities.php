@@ -24,93 +24,6 @@ final class HMT_Shell_Cities {
         return $lang;
     }
 
-    private static function languages(string $lang): string {
-        $label = $lang === 'en' ? 'Languages' : 'Diller';
-        $out = '<div class="hmtmotion__languages" aria-label="' . esc_attr($label) . '">';
-        foreach (self::PAGES as $code => $id) {
-            $out .= '<a lang="' . esc_attr($code) . '" hreflang="' . esc_attr($code) . '" href="'
-                . esc_url(get_permalink($id)) . '"' . ($code === $lang ? ' aria-current="page"' : '') . '>'
-                . ($code === 'tr' ? 'Türkçe' : 'English') . '</a>';
-        }
-        return $out . '</div>';
-    }
-
-    private static function brand(string $home): string {
-        return '<a class="hmtmotion__brand" href="' . esc_url($home) . '"><span aria-hidden="true">81</span>'
-            . '<strong>HELLO MY<br>TÜRKİYE</strong></a>';
-    }
-
-    private static function search(string $home, bool $en): string {
-        return '<form action="' . esc_url($home) . '" method="get" role="search" class="hmtmotion__search hmt-cities-search">'
-            . '<label for="hmt-cities-search">' . ($en ? 'Search Türkiye' : 'Türkiye’de ara') . '</label>'
-            . '<div><input type="search" id="hmt-cities-search" name="s" required><button type="submit">'
-            . ($en ? 'Search' : 'Ara') . '</button></div></form>';
-    }
-
-    private static function localized_page(int $id, string $lang): string {
-        $target = $lang === 'en' ? (int) pll_get_post($id, 'en') : $id;
-        if (!$target || get_post_type($target) !== 'page' || get_post_status($target) !== 'publish'
-            || get_post_field('post_password', $target) || pll_get_post_language($target, 'slug') !== $lang
-            || ($lang === 'en' && (int) pll_get_post($target, 'tr') !== $id)) {
-            return '';
-        }
-        return (string) get_permalink($target);
-    }
-
-    private static function header(string $lang, string $home): string {
-        $en = $lang === 'en';
-        $labels = $en
-            ? array('at-sehir-sec' => 'Choose a city', 'at-bolgeler' => 'Regions', 'at-yerler' => 'Places to visit', 'at-rotalar' => 'Travel routes', 'at-harita' => 'Map')
-            : array('at-sehir-sec' => 'Şehir seç', 'at-bolgeler' => 'Bölgeler', 'at-yerler' => 'Gezilecek yerler', 'at-rotalar' => 'Gezi rotaları', 'at-harita' => 'Harita');
-        $nav = '<nav aria-label="' . ($en ? 'Travel guide' : 'Gezi rehberi') . '">';
-        foreach ($labels as $id => $label) {
-            $nav .= '<a href="#' . esc_attr($id) . '">' . esc_html($label) . '</a>';
-        }
-
-        return '<div class="hmt-shell-top"><header class="hmt-shell-motion-chrome hmt-shell-motion-header">'
-            . '<div class="hmtmotion__bar hmt-cities-bar">' . self::brand($home) . $nav . '</nav>'
-            . self::languages($lang) . self::search($home, $en) . '</div></header></div>';
-    }
-
-    private static function footer(string $lang, string $home, string $description): string {
-        $en = $lang === 'en';
-        $quick = array($home => $en ? 'Explore' : 'Keşfet', get_permalink(self::PAGES[$lang]) => $en ? 'Cities' : 'Şehirler');
-        $legal = array();
-        foreach (array(
-            1200 => array('Hakkımızda', 'About us'), 1202 => array('İletişim', 'Contact'),
-            3 => array('Gizlilik Politikası', 'Privacy Policy'), 2412 => array('Çerez Politikası', 'Cookie Policy'),
-            2408 => array('Kullanım Koşulları', 'Terms and Conditions')
-        ) as $id => $labels) {
-            $url = self::localized_page($id, $lang);
-            if ($url && in_array($id, array(1200, 1202), true)) { $quick[$url] = $labels[(int) $en]; }
-            elseif ($url) { $legal[$url] = $labels[(int) $en]; }
-        }
-        $list = static function (array $links): string {
-            $html = '<ul>';
-            foreach ($links as $url => $label) {
-                $html .= '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
-            }
-            return $html . '</ul>';
-        };
-        $links = class_exists('HMT_IP_Motion_City') ? HMT_IP_Motion_City::business_pages($lang) : array();
-        $buttons = '<div class="hmtmotion__buttons">';
-        foreach ($links as $key => $link) {
-            $buttons .= '<a class="hmtmotion__button' . ($key === 'dashboard' ? ' hmtmotion__button--outline' : '')
-                . '" href="' . esc_url($link['url']) . '">' . esc_html($link['label']) . '</a>';
-        }
-        $buttons .= '</div>';
-        return '<div class="hmt-shell-motion-chrome hmt-shell-motion-bottom"><footer class="hmtmotion__footer">'
-            . '<div class="hmtmotion__footergrid"><div>' . self::brand($home) . '<p>' . esc_html($description) . '</p>'
-            . self::languages($lang) . '</div><nav aria-label="' . ($en ? 'Quick links' : 'Hızlı Erişim') . '">'
-            . '<h3>' . ($en ? 'Quick links' : 'Hızlı Erişim') . '</h3>' . $list($quick) . '</nav>'
-            . '<div><h3>' . ($en ? 'For businesses' : 'İşletmeler İçin') . '</h3><p>'
-            . ($en ? 'List your business on Hello My Türkiye and reach visitors exploring Türkiye.'
-                : 'İşletmenizi Hello My Türkiye’ye ekleyin ve Türkiye’yi keşfeden ziyaretçilere ulaşın.')
-            . '</p>' . $buttons . '</div></div><nav aria-label="' . ($en ? 'Legal information' : 'Yasal Bilgiler')
-            . '" class="hmt-cities-legal">' . $list($legal) . '</nav><div class="hmtmotion__footerline">'
-            . ($en ? '81 PROVINCES. ENDLESS DISCOVERY.' : '81 İL. SINIRSIZ KEŞİF.') . '</div></footer></div>';
-    }
-
     private static function city_url(string $slug, string $lang): string {
         if (!preg_match('/^[a-z0-9-]+$/D', $slug)) { return ''; }
         static $cache = array();
@@ -162,7 +75,8 @@ final class HMT_Shell_Cities {
 
     public static function render(int $id, string $lang, string $fallback): string {
         if (!class_exists('DOMDocument') || !class_exists('HMT_Registry')
-            || !class_exists('HMT_Central_Banner_Pilot') || !shortcode_exists('hmt_central_map')) {
+            || !class_exists('HMT_Central_Banner_Pilot') || !class_exists('HMT_IP_Motion_City')
+            || !shortcode_exists('hmt_central_map')) {
             return $fallback;
         }
         $raw = (string) get_post_field('post_content', $id, 'raw');
@@ -223,12 +137,20 @@ final class HMT_Shell_Cities {
         $map = do_shortcode('[hmt_central_map]');
         if (!$top || !$bottom || !$map) { return $fallback; }
         $inner = str_replace('<!--hmt-national-top-->', $top, $inner);
-        $home = (string) pll_home_url($lang);
+        $navigation = $en
+            ? array('at-sehir-sec' => 'Choose a City', 'at-bolgeler' => 'Regions', 'at-mevsimler' => 'Four Seasons', 'at-ulasim' => 'Travel Guide', 'at-harita' => 'Map')
+            : array('at-sehir-sec' => 'Şehir Seç', 'at-bolgeler' => 'Bölgeler', 'at-mevsimler' => 'Dört Mevsim', 'at-ulasim' => 'Seyahat Rehberi', 'at-harita' => 'Harita');
+        ob_start();
+        HMT_IP_Motion_City::header('', '', $lang, '', false, array('root' => $id, 'index_navigation' => $navigation));
+        $header = ob_get_clean();
+        ob_start();
+        HMT_IP_Motion_City::footer('', $lang, false, array(), '', $id, '', $description);
+        $footer = ob_get_clean();
 
         return '<div class="hmt-shell-page hmtip hmtip--motion hmt-cities-view">'
-            . self::header($lang, $home) . '<div id="hmt-shell-main" class="hmt-shell-content hmt-cities-content">'
+            . $header . '<div id="hmt-shell-main" class="hmt-shell-content hmt-cities-content">'
             . $inner . $bottom . '<section id="at-harita" class="ht-section ht-cities-map"><div class="ht-container">'
             . '<h2 class="ht-section-title">' . ($en ? 'Interactive map of Türkiye’s 81 provinces' : 'Türkiye’nin 81 ili interaktif haritası')
-            . '</h2>' . $map . '</div></section></div>' . self::footer($lang, $home, $description) . '</div>';
+            . '</h2>' . $map . '</div></section></div>' . $footer . '</div>';
     }
 }
