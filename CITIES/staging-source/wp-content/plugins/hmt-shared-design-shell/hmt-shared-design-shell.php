@@ -59,7 +59,7 @@ add_action('wp_enqueue_scripts',function(){if(!hmt_shell_id())return;
  wp_enqueue_script('hmt-shared-ornament',plugin_dir_url(__FILE__).'assets/ornament.js',array(),HMT_SHELL_VERSION,true);
  if (HMT_Shell_Cities::language(hmt_shell_id())) {
    wp_enqueue_style('hmt-shared-cities-panels',plugins_url('assets/restaurant-ornaments.css', WP_PLUGIN_DIR.'/hmt-design-center/hmt-design-center.php'),array('hmt-shared-shell'),'1.0.1-cities');
-   wp_enqueue_style('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.css',array('hmt-shared-cities-panels'),'1.1.0');
+   wp_enqueue_style('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.css',array('hmt-shared-cities-panels'),(string) filemtime(__DIR__.'/assets/cities.css'));
    wp_enqueue_script('hmt-shared-cities',plugin_dir_url(__FILE__).'assets/cities.js',array(),'1.0.0',true);
  }
  $settings=function_exists('hmt_dc_settings')?(array)hmt_dc_settings():array();
