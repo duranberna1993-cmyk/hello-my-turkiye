@@ -236,3 +236,22 @@ Kalan 33 eşte her çift özgün TR → Polylang EN sırasındadır.
 Özel staging yedeği `/home/hellomyt/HMT-G17C-DIRECTORIST.TFcNGGXB/`. Özgün 73 işletme satırı, meta verisi ve dil/taksonomi ilişkileri `zonguldak-before.json` dosyasında. Dört özgün PHP dosyası aynı dizinde. `translation-pairs.json` yalnız bu çalışmanın eşlerini ve iki adresi kaydeder. `pilot-accepted.json` ve `rollout-http-proof.json` HTTPS kanıtlarını içerir.
 
 Tam geri dönüş için çalışma dizininde `/opt/cpanel/ea-php83/root/usr/bin/php manage-translations.php rollback-rollout` ve ardından aynı betikle `rollback-pilot` çalıştırılır. Betik yalnız kendi çeviri satırlarını çöp kutusuna alır ve özgün Polylang ilişkilerini geri koyar. Ardından yedekteki dört PHP dosyası tablodaki staging eklenti yollarına geri yüklenir. Özgün işletmelerin silinmesi veya yeniden oluşturulması gerekmez. 44–49 yönetim devri, Tatil Planlayıcı, Hastaneler, canlı site ve diğer illerde işlem yapılmadı.
+
+
+## G17C son teknik kabul · staging · 4 Aralık 2026
+
+Başlangıç `0166802cea186fbf8aa93a5bbf62273a70c7509c`. Kullanıcının görsel onayı, Tatil Planlayıcı, sağa kayma ve footer yerleşimi, 44/44 kapak ve paylaşım görseli, 6/6 kart fotoğrafı, Bilet.com rota/tarih/affiliate, 44–49 yönetim devri ve 39 Directorist detayı önceki kanıtlarla kapalı. 73 özgün işletme için önceki kanıt geçerli. Bu testler yeniden çalıştırılmadı.
+
+| Yeni kontrol | Doğrudan Chrome kanıtı |
+| --- | --- |
+| 390 px | İngilizce il ana sayfasından Türkçe dil bağlantısı doğru sayfayı açtı. `Türkiye’de ara` kutusundan Zonguldak sorgusu Türkçe sonuç verdi. Gezilecek Yerler TR canonical ve karşılıklı hreflang doğru. Footer İletişim bağlantısı Türkçe sayfayı açtı. |
+| 1440 px | Gezilecek Yerler'de TR/EN dil geçişi konu parametresini korudu. Konu menüsünden il ana sayfasına dönüldü. EN arama İngilizce sonuç verdi. EN İşletme Ekle bağlantısı İngilizce `Add Listing` formunu açtı. |
+| İlçe ve dış hedefler | Merkez EN ve Kozlu TR kartları tıklamayla açıldı. Yol tarifi hedefinde ilçe/yer bilgisi korundu. Zonguldak Belediyesi, Karadeniz Ereğli Kaymakamlığı ve Valilik Devrek sayfası Chrome'da açıldı. Son iki resmî sunucu cPanel HTTPS istemcisine 500 döndürdü, bu yüzden çalışan adresler mevcut kaldı. |
+
+Tarayıcı oturumu açıktı ve Chrome staging'den doğrudan yüklendi. Ayrı anonim HTTPS ölçümünde örnek şehir listeleri, iletişim, işletme ekleme, yasal bağlantılar ve Google Maps hedefi açıldı. İl ana sayfası TR/EN bağlantı örneklerinde canlı site alan adına veya eski `/hmt-test` yoluna giden bağlantı görülmedi. Mevcut sahiplenme tıklamaları önceki kabul ile kapalı. Bu çalışmada hiçbir form başvurusu, rezervasyon veya ödeme gönderilmedi.
+
+**Giderilen hata.** ThinkRank bazı konu sayfalarının WebPage kaydında il ana sayfasının adresini ve düğüm kimliklerini yayımlıyordu. Mevcut [Merkezî Kayıt SEO kaynağı](staging-source/wp-content/plugins/hmt-central-registry/includes/class-hmt-topic-seo.php), konu canonical'ını ve dili bu WebPage düğümüne, konu kimliğini de ilgili WebPage/BreadcrumbList referanslarına uyguluyor. ThinkRank kendi kimlik ad alanını filtreden sonra ekliyor. Önceki AssertionError'da ek test parametresi mevcut kapsam koşulundan çıkıyordu. Son doğrulama yalnız gerçek `hmt_konu` parametresiyle çalıştırıldı. Anonim HTTPS **4/4** geçti (Gezilecek Yerler ve Etkinlikler TR/EN). Chrome'da aynı düzeltme Gezilecek Yerler TR 390 px ve EN 1440 px'de doğrulandı. Kapak ve paylaşım görseli üreticilerine, sayfa tasarımlarına ve Tatil Planlayıcı'ya müdahale edilmedi.
+
+**Açık veya sınırlı kanıt.** Seyahat Merkezi'nin mevcut özel önizlemesi açıldı. Önizleme Zonguldak için doğrulanmış ortaklık bağlantısı sunmadığından bu ekrandan sağlayıcıya geçiş kabul edilmedi. Ayrı bir tanıtım başvurusu akışı doğrulanmadı. İngilizce footer'ın İşletme Girişi bağlantısı mevcut ortak Türkçe girişe ulaşıyor ve Polylang'da kayıtlı bir EN eşi yok. Oturum açık Chrome'da Elementor Angie zaman aşımı görüldü. Test edilen arama ve navigasyon çalıştı. Yukarıdaki sonuçlar bütün 44 görünüm için yeni bir ağ veya tarayıcı matrisi değildir.
+
+**Geri dönüş.** `/home/hellomyt/HMT-G17C-SON-KABUL.PQ0EeDiH/original.php` kaynağının SHA-256 değeri `6d31562d9357ba40204b1f463f11f182ab388a5368dd3649752c7741203e7479`. Geri dönüşte bu dosya yalnız staging `wp-content/plugins/hmt-central-registry/includes/class-hmt-topic-seo.php` yoluna geri konur. Kurulu dosyanın PHP sözdizimi geçerli, SHA-256 değeri `e7236ffcd02c83bd1cdbbdf96031ad48255f5f0e6ee9cb8f06a3d3cda008b0cb`. G18'e geçilmedi.
