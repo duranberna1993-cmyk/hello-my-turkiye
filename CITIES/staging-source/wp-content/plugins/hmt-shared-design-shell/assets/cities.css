@@ -176,12 +176,8 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view [data-cities-section="food"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/sofra.svg'); }
 .hmt-cities-view [data-cities-section="local-life"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/tea.svg'); }
 .hmt-cities-view [data-cities-section="local-products"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/wheat.svg'); }
-.hmt-cities-view .hmtcb-card--example .hmtcb-media--empty {
-    background-image: var(--hmt-cities-medallion);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: auto min(62%, 6.5rem);
-}
-.hmt-cities-view .hmtcb-card--example:nth-child(2) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/sofra.svg'); }
-.hmt-cities-view .hmtcb-card--example:nth-child(3) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/route.svg'); }
 .hmt-cities-view .hmtmotion__search button { cursor: pointer; min-width: max-content; }
+
+body.hmt-cities-active.hmt-dc-active .hmt-cities-view .hmt-dc-food-heading::before {
+    background-image: var(--hmt-cities-medallion, url('../../hmt-design-center/assets/ornaments/sofra.svg'));
+}
