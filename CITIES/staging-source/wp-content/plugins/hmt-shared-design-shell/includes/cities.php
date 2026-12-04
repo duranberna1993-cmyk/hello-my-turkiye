@@ -318,7 +318,8 @@ final class HMT_Shell_Cities {
         $footer = ob_get_clean();
         if ($en) { $footer = str_replace('81 PROVINCES. ENDLESS DISCOVERY.', $intro['eyebrow'], $footer); }
 
-        $stats = '<div class="ht-container hmt-cities-intro">' . self::text($intro['lead'])
+        $stats = '<div class="ht-container hmt-cities-intro">'
+            . self::text($data['sections'][14]['intro']) . self::text($intro['lead'])
             . '<h2>' . esc_html($intro['stats_title']) . '</h2>' . self::text($intro['stats'])
             . '<p class="ht-note"><a href="https://veriportali.tuik.gov.tr/tr/press/53899/metadata">'
             . ($en ? 'TurkStat · 2025 population' : 'TÜİK · 2025 nüfusu')
