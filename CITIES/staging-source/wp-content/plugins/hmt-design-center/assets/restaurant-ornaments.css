@@ -8,29 +8,29 @@ body.hmt-cities-active.hmt-dc-active .hmt-cities-view {
   --hmt-ornament-flourish:url('ornaments/flourish.svg');
 }
 /* Large themed medalions + scrollwork under each editorial section title. */
-body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading{
+:is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading{
  position:relative;isolation:isolate;box-sizing:border-box;min-height:108px;
  padding:19px 20px 30px 118px!important;margin-bottom:29px!important;
  border:1px solid rgba(150,88,74,.23)!important;border-radius:13px!important;
  background:linear-gradient(110deg,#f5ebdf 0%,#fffbf5 80%)!important;
  box-shadow:0 7px 23px rgba(62,33,36,.065);
 }
-body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::before{
+:is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading::before{
  content:"";position:absolute;left:20px;top:50%;transform:translateY(-57%);
  width:76px;height:76px;pointer-events:none;
- background:var(--hmt-cities-medallion,url('ornaments/sofra.svg')) center/contain no-repeat;
+ background:url('ornaments/sofra.svg') center/contain no-repeat;
  filter:drop-shadow(0 4px 7px rgba(73,35,34,.13));
 }
-body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::after{
+:is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading::after{
  content:"";position:absolute;bottom:10px;left:116px;right:22px;height:19px;
  background:var(--hmt-ornament-flourish) left center/auto 18px no-repeat;
  pointer-events:none;opacity:.9;
 }
-body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading .hmt-dc-food-kicker{
+:is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading .hmt-dc-food-kicker{
  color:#8a2b41!important;border:0!important;letter-spacing:.15em;
  padding:0;margin:0 0 7px!important;font-size:12px!important;
 }
-body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading h2{
+:is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading h2{
  color:#302028!important;font-family:'Tienne',Georgia,serif!important;
  font-size:clamp(23px,3.25vw,42px)!important;font-weight:700!important;
  line-height:1.19!important;margin:0!important;text-wrap:balance;
@@ -224,13 +224,13 @@ body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-he
 }
 /* Small screens: decorations stack before headings; no overlapping text. */
 @media(max-width:720px){
- body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading{
+ :is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading{
   padding:73px 17px 24px!important;min-height:0;
  }
- body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::before{
+ :is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading::before{
   width:55px;height:55px;left:15px;top:9px;transform:none;
  }
- body:is(.page-id-6984,.page-id-6985,.hmt-cities-active).hmt-dc-active :is(.hmtip--topic,.hmt-cities-view) .hmt-dc-food-heading::after{
+ :is(body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic, body.hmt-cities-active.hmt-dc-active .hmt-cities-view) .hmt-dc-food-heading::after{
   left:18px;right:17px;bottom:5px;height:14px;background-size:auto 14px;
  }
  body:is(.page-id-6984,.page-id-6985).hmt-dc-active .hmtip--topic .hmt-dc-food-scene-heading{
