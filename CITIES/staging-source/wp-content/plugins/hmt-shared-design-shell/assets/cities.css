@@ -8,7 +8,7 @@ body.hmt-cities-active #primary > .ast-article-single { margin: 0; padding: 0; w
 body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view {
     --cities-paper: #FFF8F4;
-    --cities-accent: #A3263A;
+    --cities-accent: var(--hmt-dc-accent, #A3263A);
     --cities-wine: #421c28;
     --cities-ink: #33232a;
     --cities-muted: #64545a;
@@ -26,7 +26,7 @@ body.hmt-cities-active .entry-content { overflow: visible; }
     position: relative;
     display: grid;
     align-items: end;
-    min-height: clamp(27rem, 49vw, 38.5rem);
+    min-height: max(36rem, 100svh);
     overflow: hidden;
     isolation: isolate;
     color: #fff;
@@ -66,35 +66,8 @@ body.hmt-cities-active .entry-content { overflow: visible; }
     font-weight: 700;
     margin: 0 0 .75rem;
 }
-.hmt-cities-view .ht-section-title::before {
-    content: "";
-    display: block;
-    width: 4.5rem;
-    height: 1.35rem;
-    margin-bottom: .6rem;
-    background: url('../../hmt-design-center/assets/ornaments/flourish.svg') left center / contain no-repeat;
-    pointer-events: none;
-}
 .hmt-cities-view :is(.ht-section-subtitle,.ht-note,.ht-picker-message) { color: var(--cities-muted); }
 .hmt-cities-view .ht-section-subtitle { max-width: 72ch; margin-bottom: 1.6rem; }
-.hmt-cities-view :is(.ht-feature-text, .ht-intro-text, .ht-city-picker)::before {
-    content: "";
-    display: block;
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: .55rem;
-    background: url('../../hmt-design-center/assets/ornaments/compass.svg') center / contain no-repeat;
-    pointer-events: none;
-}
-.hmt-cities-view :is(.ht-region-text, .ht-place-body, .ht-season-body, .ht-transport-body)::after {
-    content: "";
-    display: block;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin: .55rem 0 0 auto;
-    background: url('../../hmt-design-center/assets/ornaments/rosette.svg') center / contain no-repeat;
-    pointer-events: none;
-}
 .hmt-cities-view .ht-city-picker { padding: clamp(1rem, 3.4vw, 2.5rem); border: 1px solid var(--cities-line); border-radius: 15px; background: #fffdf9; }
 .hmt-cities-view .ht-picker-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
 .hmt-cities-view .ht-picker-controls select { width: 100%; min-width: 0; padding: .5rem .65rem; min-height: 2.8rem; border: 1px solid #bd999f; border-radius: 7px; background: #fff; color: var(--cities-ink); font: inherit; }
@@ -149,7 +122,7 @@ body.hmt-cities-active .entry-content { overflow: visible; }
     overflow-wrap: anywhere;
 }
 .hmt-cities-view .ht-transport-links { display: flex; flex-wrap: wrap; gap: .42rem; }
-.hmt-cities-view .ht-final-cta { text-align: center; background: var(--cities-wine); color: var(--cities-paper); padding-inline: 1rem; }
+.hmt-cities-view .ht-final-cta { text-align: center; background: var(--hmt-dc-accent, #A3263A); color: var(--cities-paper); padding-inline: 1rem; }
 .hmt-cities-view .ht-final-cta :is(h2,p) { color: var(--cities-paper); max-width: 62ch; margin-inline: auto; }
 .hmt-cities-view .ht-final-cta h2 { font-size: clamp(1.5rem, 3.1vw, 2.6rem); margin-bottom: .65rem; }
 .hmt-cities-view .hmtcb-zone { margin-block: clamp(1.8rem, 4vw, 3rem); }
@@ -160,9 +133,55 @@ body.hmt-cities-active .entry-content { overflow: visible; }
     .hmt-cities-view :is(.ht-regions,.ht-editorial-grid,.ht-transport-grid,.ht-cat-grid,.ht-seasons) { grid-template-columns: repeat(2,minmax(0, 1fr)); }
 }
 @media (max-width: 550px) {
-    .hmt-cities-view .ht-hero { min-height: 27rem; }
+    .hmt-cities-view .ht-hero { min-height: 100svh; }
     .hmt-cities-view .ht-hero-overlay { background: linear-gradient(90deg, rgba(29,14,25,.83), rgba(29,14,25,.48)), linear-gradient(0deg, rgba(29,14,25,.66), transparent); }
     .hmt-cities-view :is(.ht-intro,.ht-feature,.ht-picker-controls,.ht-regions,.ht-editorial-grid,.ht-transport-grid,.ht-cat-grid,.ht-seasons) { grid-template-columns: minmax(0, 1fr); }
     .hmt-cities-view .ht-stats-bar { grid-template-columns: repeat(2,minmax(0, 1fr)); }
     .hmt-cities-view :is(.ht-intro-img,.ht-feature-img,.ht-intro-img img,.ht-feature-img img) { min-height: 11rem; }
 }
+
+/* The shared Design Center sheet supplies the restaurant panel and its responsive scales. */
+.hmt-cities-view .hmt-dc-food-heading p {
+    max-width: 72ch;
+    margin: .55rem 0 0;
+    color: var(--cities-muted);
+}
+.hmt-cities-view .hmt-cities-intro {
+    border-inline-start: var(--hmt-dc-border, 5px) solid var(--cities-accent);
+    border-radius: var(--hmt-dc-radius, 13px);
+    background: var(--cities-paper);
+    box-shadow: var(--hmt-dc-shadow, 0 7px 23px rgba(62,33,36,.065));
+    padding: clamp(1rem, 2.8vw, 2rem);
+    margin-block-end: 1.6rem;
+}
+.hmt-cities-view .ht-cat-body { min-width: 0; }
+.hmt-cities-view .hmt-cities-editorial :is(.ht-cat-body,.ht-region-text,.ht-place-body,.ht-season-body,.ht-transport-body) > h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    overflow-wrap: anywhere;
+}
+.hmt-cities-view .hmt-cities-editorial :is(.ht-cat-body,.ht-region-text,.ht-place-body,.ht-season-body,.ht-transport-body) > h3::before {
+    content: "";
+    flex: 0 0 1.9rem;
+    height: 1.9rem;
+    background: var(--hmt-cities-medallion) center / contain no-repeat;
+    pointer-events: none;
+}
+.hmt-cities-view :is(.hmt-cities-editorial,.hmtcb-zone) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/compass.svg'); }
+.hmt-cities-view [data-cities-section="regions"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/district.svg'); }
+.hmt-cities-view [data-cities-section="civilizations"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/rosette.svg'); }
+.hmt-cities-view :is([data-cities-section="nature"],[data-cities-section="seasons"],[data-cities-section="responsible-travel"]) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/leaf.svg'); }
+.hmt-cities-view :is([data-cities-section="routes"],[data-cities-section="travel-guide"]) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/route.svg'); }
+.hmt-cities-view [data-cities-section="food"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/sofra.svg'); }
+.hmt-cities-view [data-cities-section="local-life"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/tea.svg'); }
+.hmt-cities-view [data-cities-section="local-products"] { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/wheat.svg'); }
+.hmt-cities-view .hmtcb-card--example .hmtcb-media--empty {
+    background-image: var(--hmt-cities-medallion);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: auto min(62%, 6.5rem);
+}
+.hmt-cities-view .hmtcb-card--example:nth-child(2) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/sofra.svg'); }
+.hmt-cities-view .hmtcb-card--example:nth-child(3) { --hmt-cities-medallion: url('../../hmt-design-center/assets/ornaments/route.svg'); }
+.hmt-cities-view .hmtmotion__search button { cursor: pointer; min-width: max-content; }
