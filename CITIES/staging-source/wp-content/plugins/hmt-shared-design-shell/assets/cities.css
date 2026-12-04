@@ -22,34 +22,6 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view *, .hmt-cities-view *::before, .hmt-cities-view *::after { box-sizing: border-box; }
 .hmt-cities-view :is(h1,h2,h3,h4) { font-family: inherit; font-weight: 700; line-height: 1.18; }
 .hmt-cities-view [id^="at-"] { scroll-margin-top: 42px; }
-.hmt-cities-view .hmt-cities-bar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: .75rem 1.6rem;
-    padding: 1rem max(1rem, calc((100% - 1240px) / 2));
-    background: var(--cities-wine);
-    color: var(--cities-paper);
-}
-.hmt-cities-bar nav { min-width: 0; }
-.hmt-cities-view .hmt-cities-bar nav a { color: var(--cities-paper); text-decoration: none; font-size: .88rem; }
-.hmt-cities-view .hmt-cities-bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hmt-cities-view .hmt-cities-search {
-    grid-column: 2 / span 2;
-    width: min(100%, 27rem);
-    justify-self: end;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    align-items: center;
-    grid-template-columns: auto 1fr;
-    gap: .5rem;
-}
-.hmt-cities-view .hmt-cities-search > div { display: flex; min-width: 0; }
-.hmt-cities-view .hmt-cities-search label { margin: 0; color: var(--cities-paper); font-size: .82rem; }
-.hmt-cities-view .hmt-cities-search input { flex: 1; min-width: 0; padding: .4rem .65rem; border: 1px solid var(--cities-line); border-radius: 6px 0 0 6px; background: var(--cities-paper); }
-.hmt-cities-view .hmt-cities-search button { border: 0; border-radius: 0 6px 6px 0; background: var(--cities-accent); color: #fff; padding: .4rem .9rem; font-weight: 700; }
-
 .hmt-cities-view .ht-hero {
     position: relative;
     display: grid;
@@ -97,13 +69,32 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view .ht-section-title::before {
     content: "";
     display: block;
-    width: 2.6rem;
-    height: 6px;
-    margin-bottom: .65rem;
-    background: repeating-linear-gradient(120deg, var(--cities-accent) 0 2px, transparent 2px 6px);
+    width: 4.5rem;
+    height: 1.35rem;
+    margin-bottom: .6rem;
+    background: url('../../hmt-design-center/assets/ornaments/flourish.svg') left center / contain no-repeat;
+    pointer-events: none;
 }
 .hmt-cities-view :is(.ht-section-subtitle,.ht-note,.ht-picker-message) { color: var(--cities-muted); }
 .hmt-cities-view .ht-section-subtitle { max-width: 72ch; margin-bottom: 1.6rem; }
+.hmt-cities-view :is(.ht-feature-text, .ht-intro-text, .ht-city-picker)::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: .55rem;
+    background: url('../../hmt-design-center/assets/ornaments/compass.svg') center / contain no-repeat;
+    pointer-events: none;
+}
+.hmt-cities-view :is(.ht-region-text, .ht-place-body, .ht-season-body, .ht-transport-body)::after {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: .55rem 0 0 auto;
+    background: url('../../hmt-design-center/assets/ornaments/rosette.svg') center / contain no-repeat;
+    pointer-events: none;
+}
 .hmt-cities-view .ht-city-picker { padding: clamp(1rem, 3.4vw, 2.5rem); border: 1px solid var(--cities-line); border-radius: 15px; background: #fffdf9; }
 .hmt-cities-view .ht-picker-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
 .hmt-cities-view .ht-picker-controls select { width: 100%; min-width: 0; padding: .5rem .65rem; min-height: 2.8rem; border: 1px solid #bd999f; border-radius: 7px; background: #fff; color: var(--cities-ink); font: inherit; }
@@ -163,22 +154,12 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view .ht-final-cta h2 { font-size: clamp(1.5rem, 3.1vw, 2.6rem); margin-bottom: .65rem; }
 .hmt-cities-view .hmtcb-zone { margin-block: clamp(1.8rem, 4vw, 3rem); }
 .hmt-cities-view .ht-cities-map iframe { max-width: 100%; width: 100%; display: block; border-radius: 12px; }
-.hmt-cities-view .hmt-cities-legal { padding-inline: 1rem; }
-.hmt-cities-view .hmt-cities-legal ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; gap: .4rem 1rem; margin: .75rem auto; padding: 0; }
 .hmt-cities-view :focus-visible { outline: 3px solid #b1733c; outline-offset: 3px; }
 
 @media (max-width: 980px) {
-    .hmt-cities-view .hmt-cities-bar { grid-template-columns: 1fr auto; gap: .7rem; }
-    .hmt-cities-view .hmt-cities-bar > nav { grid-row: 2; grid-column: 1 / -1; }
-    .hmt-cities-view .hmt-cities-search { grid-column: 1 / -1; justify-self: start; }
     .hmt-cities-view :is(.ht-regions,.ht-editorial-grid,.ht-transport-grid,.ht-cat-grid,.ht-seasons) { grid-template-columns: repeat(2,minmax(0, 1fr)); }
 }
 @media (max-width: 550px) {
-    .hmt-cities-view .hmt-cities-bar { padding-inline: .75rem; }
-    .hmt-cities-view .hmt-cities-bar nav { gap: .35rem .85rem; }
-    .hmt-cities-view .hmt-cities-bar nav a { font-size: .79rem; }
-    .hmt-cities-view .hmt-cities-bar .hmtmotion__languages { flex-wrap: wrap; justify-content: end; }
-    .hmt-cities-view .hmt-cities-search { grid-template-columns: minmax(0, 1fr); gap: .24rem; }
     .hmt-cities-view .ht-hero { min-height: 27rem; }
     .hmt-cities-view .ht-hero-overlay { background: linear-gradient(90deg, rgba(29,14,25,.83), rgba(29,14,25,.48)), linear-gradient(0deg, rgba(29,14,25,.66), transparent); }
     .hmt-cities-view :is(.ht-intro,.ht-feature,.ht-picker-controls,.ht-regions,.ht-editorial-grid,.ht-transport-grid,.ht-cat-grid,.ht-seasons) { grid-template-columns: minmax(0, 1fr); }
