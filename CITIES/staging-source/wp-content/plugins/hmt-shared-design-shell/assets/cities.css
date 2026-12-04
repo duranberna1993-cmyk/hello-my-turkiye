@@ -56,7 +56,7 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view .ht-btn-hero-secondary { background: var(--cities-paper); border-color: var(--cities-paper); color: var(--cities-wine); }
 .hmt-cities-view :is(.ht-btn,.ht-btn-hero-primary,.ht-btn-hero-secondary):hover { filter: brightness(.92); }
 
-.hmt-cities-view :is(.ht-section,.ht-cat-section,.ht-final-cta) { padding: clamp(2.45rem, 5.5vw, 5rem) 0; }
+.hmt-cities-view :is(.ht-section,.ht-cat-section,.ht-final-cta) { padding: clamp(.85rem, 1.65vw, 1.65rem) 0; }
 .hmt-cities-view :is(.ht-section-soft,.ht-cities-route) { background: #f9eeea; }
 .hmt-cities-view :is(.ht-container,.ht-cat-section,.hmtcb-zone) { width: min(100% - 2rem, 1240px); margin-inline: auto; }
 .hmt-cities-view .ht-section-title {
@@ -125,7 +125,7 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 .hmt-cities-view .ht-final-cta { text-align: center; background: var(--hmt-dc-accent, #A3263A); color: var(--cities-paper); padding-inline: 1rem; }
 .hmt-cities-view .ht-final-cta :is(h2,p) { color: var(--cities-paper); max-width: 62ch; margin-inline: auto; }
 .hmt-cities-view .ht-final-cta h2 { font-size: clamp(1.5rem, 3.1vw, 2.6rem); margin-bottom: .65rem; }
-.hmt-cities-view .hmtcb-zone { margin-block: clamp(1.8rem, 4vw, 3rem); }
+.hmt-cities-view .hmtcb-zone { margin-block: clamp(.85rem, 1.65vw, 1.65rem); }
 .hmt-cities-view .ht-cities-map iframe { max-width: 100%; width: 100%; display: block; border-radius: 12px; }
 .hmt-cities-view :focus-visible { outline: 3px solid #b1733c; outline-offset: 3px; }
 
@@ -151,8 +151,8 @@ body.hmt-cities-active .entry-content { overflow: visible; }
     border-radius: var(--hmt-dc-radius, 13px);
     background: var(--cities-paper);
     box-shadow: var(--hmt-dc-shadow, 0 7px 23px rgba(62,33,36,.065));
-    padding: clamp(1rem, 2.8vw, 2rem);
-    margin-block-end: 1.6rem;
+    padding: clamp(.9rem, 1.55vw, 1.35rem);
+    margin-block-end: 1rem;
 }
 .hmt-cities-view .ht-cat-body { min-width: 0; }
 .hmt-cities-view .hmt-cities-editorial :is(.ht-cat-body,.ht-region-text,.ht-place-body,.ht-season-body,.ht-transport-body) > h3 {
@@ -181,3 +181,48 @@ body.hmt-cities-active .entry-content { overflow: visible; }
 body.hmt-cities-active.hmt-dc-active .hmt-cities-view .hmt-dc-food-heading::before {
     background-image: var(--hmt-cities-medallion, url('../../hmt-design-center/assets/ornaments/sofra.svg'));
 }
+
+/* Compact editorial sections, scoped to the two Cities pages. */
+body.hmt-cities-active .hmt-cities-view .hmt-dc-food-heading { margin-bottom: .95rem !important; }
+.hmt-cities-view .hmt-cities-intro > :last-child,
+.hmt-cities-view .hmt-city-card-body > :last-child { margin-bottom: 0; }
+.hmt-cities-view [data-cities-section] .ht-container > :last-child { margin-block-end: 0; }
+.hmt-cities-view [data-cities-section] :is(.ht-cat-grid,.ht-regions,.ht-seasons,.ht-editorial-grid,.ht-transport-grid) { align-items: start; }
+.hmt-cities-view .hmt-city-group + .hmt-city-group { margin-top: 1.25rem; }
+.hmt-cities-view .hmt-city-group > h3 { margin: 0 0 .75rem; color: var(--cities-wine); font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.hmt-cities-view .hmt-city-guide-card { padding: 0; }
+.hmt-cities-view .hmt-city-card-body { padding: clamp(.85rem, 1.5vw, 1.18rem); }
+.hmt-cities-view .hmt-city-guide-card h3 { display: flex; align-items: center; gap: .5rem; margin-top: 0; }
+.hmt-cities-view .hmt-city-card-motif { display: block; flex: 0 0 1.8rem; width: 1.8rem; line-height: 0; }
+.hmt-cities-view .hmt-city-stops { margin: .65rem 0 .85rem; padding-inline-start: 1.45rem; }
+.hmt-cities-view .hmt-city-stops li { margin-block: .22rem; }
+.hmt-cities-view .hmt-city-stops li::marker { color: #A3263A; font-weight: 700; }
+.hmt-cities-view .ht-container > .hmt-city-guide-card { margin-top: .9rem; }
+.hmt-cities-view .hmt-city-card-art { height: clamp(5.4rem, 10.5vw, 8.75rem); overflow: hidden; display: grid; place-items: center; background: radial-gradient(ellipse at center, #fffdf7 4%, #f6e6d7 100%); border-bottom: 1px solid var(--cities-line); }
+.hmt-cities-view .hmt-city-card-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hmt-cities-view .hmt-city-art-motif, .hmt-cities-view .hmt-city-stat-motif { display: block; line-height: 0; }
+.hmt-cities-view .hmt-city-art-motif img { width: clamp(3.6rem, 7vw, 5.4rem); max-height: 5.4rem; }
+.hmt-cities-view .hmt-city-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.hmt-cities-view .ht-region-foot { padding-top: .45rem; }
+.hmt-cities-view :is(.hmt-city-button,.ht-sp-link,.ht-transport-links a,.hmtcb-link,.ht-btn,.ht-btn-hero-primary,.ht-btn-hero-secondary) {
+    display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    min-height: 2.3rem; max-width: 100%; padding: .32rem .65rem !important;
+    border: 1px solid #A3263A !important; border-radius: 6px !important;
+    background: #A3263A !important; color: #fff !important;
+    font: 700 .83rem/1.35 Tienne, Georgia, serif !important; text-decoration: none !important;
+    overflow-wrap: anywhere;
+}
+.hmt-cities-view :is(.hmt-city-button,.ht-sp-link,.ht-transport-links a,.hmtcb-link,.ht-btn):focus-visible { outline: 2px solid var(--cities-wine); outline-offset: 2px; }
+.hmt-cities-view a.hmt-city-button:hover { background: #822034 !important; }
+.hmt-cities-view .hmt-city-button--unavailable { opacity: .84; gap: .15rem .35rem; }
+.hmt-cities-view .hmt-city-button--unavailable small { font-size: .68rem; }
+.hmt-cities-view .ht-final-cta :is(.ht-btn,.ht-btn-hero-secondary) { border-color: #fff !important; }
+.hmt-cities-view ul.hmt-city-stats { margin: .85rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .65rem; text-align: center; }
+.hmt-cities-view .hmt-city-stats li { min-width: 0; margin: 0; padding: .65rem .45rem; border: 1px solid var(--cities-line); border-radius: 12px; background: #fffdf7; }
+.hmt-cities-view .hmt-city-stats strong { display: block; color: #A3263A; font-size: clamp(1.2rem, 2.8vw, 2.4rem); line-height: 1.2; overflow-wrap: anywhere; }
+.hmt-cities-view .hmt-city-stats a { color: var(--cities-wine); }
+.hmt-cities-view .hmt-city-stat-motif img { width: 2.1rem; margin-bottom: .3rem; }
+.hmt-cities-view .hmtcb-card--sample .hmtcb-media { display: grid; place-items: center; background: radial-gradient(ellipse, #fffaf0, #edd6bf); }
+.hmt-cities-view .hmtcb-card--sample .hmtcb-media img { width: 5.3rem !important; height: 5.3rem !important; object-fit: contain !important; background: transparent; }
+.hmt-cities-view .hmtcb-card--sample .hmtcb-badge { background: #A3263A; color: #fff; }
+@media (max-width: 760px) { .hmt-cities-view ul.hmt-city-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
