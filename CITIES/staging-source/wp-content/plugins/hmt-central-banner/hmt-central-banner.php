@@ -328,6 +328,16 @@ final class HMT_Central_Banner_Pilot {
                     $empty_url=$business['add']['url'];
                     $empty_label=$business['add']['label'];
                 }
+                if ($national_lang) {
+                    $names=$en ? array('Independent café and bookshop','Regional kitchen','Small-group travel studio')
+                        : array('Bağımsız kafe ve kitapçı','Yöresel mutfak','Küçük grup gezi atölyesi');
+                    $sample=$en ? 'SAMPLE BUSINESS' : 'ÖRNEK İŞLETME';
+                    $copy=$en ? 'Illustrative listing. This space is available.' : 'Örnek tanıtım kartı. Bu alan başvuruya açıktır.';
+                    $motifs=array('tea','sofra','route');
+                    $illustration=plugins_url('assets/ornaments/'.$motifs[$i].'.svg',WP_PLUGIN_DIR.'/hmt-design-center/hmt-design-center.php');
+                    $out.='<article class="hmtcb-card hmtcb-card--empty hmtcb-card--sample"><span class="hmtcb-badge">'.esc_html($sample).'</span><div class="hmtcb-media"><img loading="lazy" decoding="async" alt="" src="'.esc_url($illustration).'"></div><div class="hmtcb-body"><h3>'.esc_html($names[$i]).'</h3><p>'.esc_html($copy).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
+                    continue;
+                }
                 $out.='<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>'.esc_html($strings['empty_title']).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
                 continue;
             }
