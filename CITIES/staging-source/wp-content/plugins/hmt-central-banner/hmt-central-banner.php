@@ -307,7 +307,7 @@ final class HMT_Central_Banner_Pilot {
         $titles=array('middle'=>$strings['title_middle'],'bottom'=>$strings['title_bottom']);
         $title=($topic==='home' && $province==='zonguldak') ? (isset($titles[$position])?$titles[$position]:$strings['title_local']) : $strings['title_local'];
         $out='<section class="hmtcb-zone hmtcb-zone--'.esc_attr($position).'" data-hmtcb-position="'.esc_attr($position).'" aria-label="'.esc_attr($title).'">';
-        $out.='<div class="hmtcb-zone-head"><span>'.esc_html($strings['kicker']).'</span><h2>'.esc_html($title).'</h2><p>'.esc_html($strings['intro']).'</p></div><div class="hmtcb-grid">';
+        $out.='<div class="hmtcb-zone-head'.($national_lang?' hmt-dc-food-heading':'').'"><span>'.esc_html($strings['kicker']).'</span><h2>'.esc_html($title).'</h2><p>'.esc_html($strings['intro']).'</p></div><div class="hmtcb-grid">';
         foreach($rows as $i=>$row) {
             $id=absint(isset($row['id'])?$row['id']:0);
             $kind=$i===1?'sponsor':($i===2?'monthly':'curated');
@@ -327,6 +327,13 @@ final class HMT_Central_Banner_Pilot {
                     $business=HMT_IP_Motion_City::business_pages($national_lang);
                     $empty_url=$business['add']['url'];
                     $empty_label=$business['add']['label'];
+                }
+                if ($national_lang) {
+                    $names=$en ? array('Independent bookshop & café','Regional kitchen','Small-group travel company')
+                        : array('Bağımsız kitapçı ve kafe','Yöresel mutfak','Küçük gruplarla gezi düzenleyen işletme');
+                    $example=$en ? 'Illustrative example' : 'Temsilî örnek';
+                    $out.='<article class="hmtcb-card hmtcb-card--empty hmtcb-card--example"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty" aria-hidden="true"></div><div class="hmtcb-body"><p class="hmtcb-type">'.esc_html($example).'</p><h3>'.esc_html($names[$i]).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
+                    continue;
                 }
                 $out.='<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">'.esc_html($slot).'</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>'.esc_html($strings['empty_title']).'</h3><p>'.esc_html($strings['empty_text']).'</p><a class="hmtcb-link" href="'.esc_url($empty_url).'">'.esc_html($empty_label).'</a></div></article>';
                 continue;
