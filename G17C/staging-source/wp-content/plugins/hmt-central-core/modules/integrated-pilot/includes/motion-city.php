@@ -2,6 +2,19 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class HMT_IP_Motion_City {
+    public static function city_affiliate_offers(string $city, string $lang): array {
+        if ($city !== 'zonguldak' || !in_array($lang, array('tr', 'en'), true)) {
+            return array();
+        }
+        $en = $lang === 'en';
+        return array(
+            array('title'=>'Bilet.com', 'url'=>'https://www.bilet.com/?referrer=B69AC2F93', 'topic'=>'transport',
+                'text'=>$en ? 'Explore transport tickets' : 'Otobüs, ulaşım ve bilet seçeneklerini incele'),
+            array('title'=>'GetYourGuide', 'url'=>'https://www.getyourguide.com/?partner_id=5XYKUXC', 'topic'=>'events',
+                'text'=>$en ? 'Discover tours and activities' : 'Tur, gezi ve deneyimlere göz at'),
+        );
+    }
+
     public static function boot() {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'assets'));
     }
@@ -389,12 +402,7 @@ final class HMT_IP_Motion_City {
         }
         echo '<h3 class="hmtmotion__banner-title">' . esc_html($en ? 'Plan your next experience' : 'Yolculuğunu planla') . '</h3>';
         echo '<div class="hmtmotion__affiliate-banners">';
-        $offers = array(
-            array('title'=>'Bilet.com', 'url'=>'https://www.bilet.com/?referrer=B69AC2F93', 'topic'=>'transport',
-                'text'=>$en ? 'Explore transport tickets' : 'Otobüs, ulaşım ve bilet seçeneklerini incele'),
-            array('title'=>'GetYourGuide', 'url'=>'https://www.getyourguide.com/?partner_id=5XYKUXC', 'topic'=>'events',
-                'text'=>$en ? 'Discover tours and activities' : 'Tur, gezi ve deneyimlere göz at'),
-        );
+        $offers = self::city_affiliate_offers('zonguldak', $en ? 'en' : 'tr');
         foreach ($offers as $offer) {
             echo '<a class="hmtmotion__affiliate-banner" href="' . esc_url($offer['url']) . '" rel="sponsored nofollow noopener noreferrer" target="_blank">';
             echo '<span class="hmtmotion__affiliate-picture" style="background-image:url(' . esc_url(self::url('zonguldak-hmt-original/' . $offer['topic'] . '.webp')) . ')"></span>';
@@ -549,6 +557,22 @@ final class HMT_IP_Motion_City {
                 }
             }
             if ($url === '') { $url = home_url('/' . $route['fallback']); }
+            if ($key === 'dashboard' && $en && !is_user_logged_in()
+                && !in_array($_GET['hmt_konu'] ?? '', array('holiday_planner', 'hospitals'), true)
+                && class_exists('HMT_Central_Core') && HMT_Central_Core::staging_base_path() !== null
+                && function_exists('pll_get_post')) {
+                $login = get_page_by_path('sign-in-2', OBJECT, 'page');
+                $id = $login ? (int) pll_get_post($login->ID, 'en') : 0;
+                $english_login = $id ? get_post($id) : null;
+                if ($english_login && $english_login->post_type === 'page' && $english_login->post_status === 'publish'
+                    && $english_login->post_password === '' && pll_get_post_language($id, 'slug') === 'en'
+                    && (int) pll_get_post($id, 'tr') === (int) $login->ID) {
+                    $english_url = get_permalink($id);
+                    if (is_string($english_url) && strpos($english_url, trailingslashit(home_url('/'))) === 0) {
+                        $url = $english_url;
+                    }
+                }
+            }
             // Optional central route override for future 81-province rollout.
             $url = apply_filters('hmt_ip_business_action_url', $url, $key, $lang);
             if (!is_string($url) || $url === '') {
