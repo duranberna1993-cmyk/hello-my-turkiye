@@ -255,3 +255,29 @@ Tarayıcı oturumu açıktı ve Chrome staging'den doğrudan yüklendi. Ayrı an
 **Açık veya sınırlı kanıt.** Seyahat Merkezi'nin mevcut özel önizlemesi açıldı. Önizleme Zonguldak için doğrulanmış ortaklık bağlantısı sunmadığından bu ekrandan sağlayıcıya geçiş kabul edilmedi. Ayrı bir tanıtım başvurusu akışı doğrulanmadı. İngilizce footer'ın İşletme Girişi bağlantısı mevcut ortak Türkçe girişe ulaşıyor ve Polylang'da kayıtlı bir EN eşi yok. Oturum açık Chrome'da Elementor Angie zaman aşımı görüldü. Test edilen arama ve navigasyon çalıştı. Yukarıdaki sonuçlar bütün 44 görünüm için yeni bir ağ veya tarayıcı matrisi değildir.
 
 **Geri dönüş.** `/home/hellomyt/HMT-G17C-SON-KABUL.PQ0EeDiH/original.php` kaynağının SHA-256 değeri `6d31562d9357ba40204b1f463f11f182ab388a5368dd3649752c7741203e7479`. Geri dönüşte bu dosya yalnız staging `wp-content/plugins/hmt-central-registry/includes/class-hmt-topic-seo.php` yoluna geri konur. Kurulu dosyanın PHP sözdizimi geçerli, SHA-256 değeri `e7236ffcd02c83bd1cdbbdf96031ad48255f5f0e6ee9cb8f06a3d3cda008b0cb`. G18'e geçilmedi.
+
+
+## G17C kalan işlevler · staging · 4 Aralık 2026
+
+Başlangıç `b28806ab421735c456a153f0eca0fd70b997bba0`. Önceki geçerli kabuller esas alındı. Onaylı tasarımlar, Tatil Planlayıcı, Hastaneler, 73 işletme, 39 iki dilli detay, 44–49 yönetim devri ve Asistan kaynakları çalışma dışında kaldı.
+
+| İşlev | Staging kanıtı |
+| --- | --- |
+| İngilizce İşletme Girişi | WordPress sayfa **9967**, TR **1934** ile karşılıklı Polylang eşi. İki giriş sayfası da aynı `[directorist_signin_signup]` kısa koduyla oturum açma ve kayıt formu üretti. Anonim Chrome dışı HTTPS'de EN `/en/business-login/` için `en-US`, TR `/sign-in-2/` için `tr-TR` görüldü. EN ana sayfa, Ekonomi, Alışveriş ve Restoranlar'daki giriş bağlantıları EN eşini kullandı. Oturum açık Chrome, EN girişte `Go to Dashboard` hedefi olarak mevcut `/kontrol-paneli/` adresini gösterdi ve aynı oturumla bu panel doğrudan açıldı. Otomatik tıklama testinde WordPress yönetim çubuğundaki sayfa düzenleme hedefi açıldı. Panel düğmesinin tıklaması bu nedenle kabul edilmiş sayılmadı. Yeni parola gönderimi veya üyelik işlemi yapılmadı. |
+| Seyahat Merkezi | Merkezî köprü TR/EN ulaşım ve etkinlik sorgularında sıfır teklif ve boş izin listesi döndürüyordu. Mevcut iki onaylı ana sayfa kaydı Central Core'da ortak kaynaktan okunuyor. Özel önizleme, izin filtresi yapılandırılmadığında yalnız bu ikisini kendi sağlayıcı doğrulamasından geçiriyor. Yönetici Chrome oturumunda Bilet.com `referrer` ve GetYourGuide `partner_id` bağlantıları görüldü. Anonim istek 404 döndürdü. Sayfa **9903** özel kaldı. |
+| Sponsor ve tanıtım | Mevcut bağlamsal sponsor/tanıtım çağrısının kaynak hedefi TR `/iletisim/` ve EN `/en/contact-us/`. İki hedef de anonim HTTPS'de 200 döndürdü. Her hedefte doğru HTML dili ve bir mevcut Contact Form 7 formu görüldü. Ayrı sponsor formu veya başvuru gönderimi doğrulanmadı. |
+| SEO | Yalnız skaler standart UTM parametreleri mevcut konu kapsamına eklendi. Gezilecek Yerler ve Etkinlikler'in eski başarılı örnekleri, Tatil Planlayıcı ve Hastaneler tekrar taranmadı. **36 yeni görünüm ve 2 Alışveriş UTM örneği, 38/38**. Canonical ve iki dil adresi konuya döndü. Çıktıda bulunan Rank Math ve ThinkRank sayfa düğümlerinde adres veya dil çelişkisi görülmedi. Ölçüm anonim HTTPS ile yapıldı. |
+
+### Kurulu kaynaklar ve geri dönüş
+
+Özel staging dizini `/home/hellomyt/HMT-G17C-ISLEV.coULkgvl/`. Yedekler ve öncesi/sonrası SHA-256 değerleri:
+
+| Kurulu kaynak | Özgün dosya | Özgün SHA-256 | Kurulu SHA-256 |
+| --- | --- | --- | --- |
+| [hmt-central-registry/includes/class-hmt-topic-seo.php](staging-source/wp-content/plugins/hmt-central-registry/includes/class-hmt-topic-seo.php) | `seo-before.php` | `e7236ffcd02c83bd1cdbbdf96031ad48255f5f0e6ee9cb8f06a3d3cda008b0cb` | `3b15fbb8bf1ce49887e075079191fb159b7f79174be01a9f335286b630907328` |
+| [hmt-central-core/modules/integrated-pilot/includes/motion-city.php](staging-source/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php) | `motion-before.php` | `e6453bd1796a8e49f38bbd9c6eda3b2b4f6f2cd04698e317ea92abe54904f503` | `5fe2853d71ebd4fc7f032946c91ef1c10c5e2a30a086eb986932509ed54a9a0e` |
+| [hmt-travel-hub/includes/class-hmt-travel-hub.php](staging-source/wp-content/plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php) | `travel-before.php` | `8cb450bfa30e119408538a6cefff0e6b23b2021a02c633279d2b315b20f85054` | `b21dd9e7c999c95a90c1116e9deb5d8faa13dd632a58c2d1d491299c3da32e84` |
+
+Geri dönüşte özgün PHP dosyaları yalnız staging `wp-content/plugins/` altındaki listedeki karşılıklarına yüklenir. Login geri dönüşünde `login-before.json` içindeki önceki ilişki doğrulanır, yalnız 9967 yayından alınır ve 1934'ün önceki Polylang eşlemesi geri konur. Özgün giriş, hesaplar ve 1929 numaralı panel üzerinde yazma gerekmez. `seo-https.json` kanıt SHA-256 `868ce50311cda863d533c985c727f047db4da354e5a423551fb9555eb4233647`. `login-before.json` SHA-256 `f9714ce7ab11a29b2cf20d30213bec22189131af72839d6fede1d4a18fab0a7d`. Üç kurulu PHP dosyası lint kontrolünden geçti.
+
+Canlı siteye veya G18'e geçilmedi.
