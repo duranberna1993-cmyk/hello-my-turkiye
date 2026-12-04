@@ -9,13 +9,23 @@
 
 - Önceki yerel PHP 8.3.36 sözdizimi kontrolleri ve örnek veriyle iki dilde 15/15 yapı kontrolü yeniden çalıştırılmadı. İkinci kontrol tek H1, 7 bölge, 12 destinasyon, 9 rota, 4 mevsim, 6 ulaşım kartı, ortak arama ve harita yerleşimini kapsadı.
 - Temsilî kartların kaldırılmasından sonra yalnız değişen banner PHP dosyası PHP 8.3.36 ile yeniden ayrıştırıldı ve geçti.
-- Yedekleme, staging kurulumu ve 320/390/768/1440 px gerçek Chrome kabulü bu adayda henüz yapılmadı. Bağlı Chrome mevcut cPanel sekmesini listelemiyor. Bu aşamaya kadar sunucuda değişiklik yapılmadı.
+- Staging kurulumu ve doğrudan Chrome kabulü tamamlandı. Kullanıcı görsel onayı bekleniyor.
 - Staging erişimi sağlandığında adayın yedi dosyasından mevcut olanları önce sunucunun özel yedek dizinine kopyala ve hashlerini doğrula. Yeni `hmt-shared-design-shell/data/cities-content.json` dosyasının başlangıçta bulunup bulunmadığını kaydet. Geri dönüşte yedek dosyaları geri yükle ve başlangıçta bulunmayan dosyayı özel yedek klasörüne taşı. Kurulum sadece doğrulanmış staging eklenti kökünde yapılmalı.
 
 ## Ayrı bekleyen doğrulamalar
 
 - Editoryal: Yerel gezi ayrıntıları, mevsimsel hasat ve etkinlik tarihleri, ziyaret ve ulaşım koşulları. Resmî UNESCO, Kültür Portalı, BTK, Dışişleri ve mevzuat kaynakları üzerinden yapılan hedefli kontroller tüm metin için tam doğrulama sayılmadı.
 - Fotoğraflar: Aday, mevcut onaylı fotoğrafları kullanır. Yeni bölümlere eklenecek fotoğrafların konu eşleşmesi ve kullanım hakları ayrıca doğrulanacak.
+
+## Staging kurulumu ve Chrome kabulü
+
+- Kaynak aday `bbbefa1aeacc81b031b486532850fa378892cfad`. Staging WordPress ortamı doğrulandı. Mevcut altı dosyanın hash'leri önceki kayıtla eşleşti. Yeni JSON hedefinin önceki sürümde bulunmadığı doğrulandı.
+- Geri dönüş dizini `/home/hellomyt/HMT-CITIES-FINAL.8QcChB9Z/`. Özgün dosyalar eklentiye göre aynı göreli yollarla `before/` altında. `sha256.json` önceki ve yeni değerleri, `install.log` kurulum sonucunu içeriyor. PHP staging lint 4/4. Kurulumdan sonra aşağıdaki yedi SHA-256 değeri 7/7 eşleşti.
+- Geri dönüş gerekirse yalnız `/home/hellomyt/public_html/hmt-test/wp-content/plugins/` altında `before/` dosyalarını göreli yollarında atomik olarak geri yükle. Yeni `hmt-shared-design-shell/data/cities-content.json` dosyasını yedek dizinine taşı. `sha256.json` içindeki önceki değerleri doğrula. Veritabanı geri yüklemesi gerekmiyor.
+- Chrome 320/390/768/1440 px, TR/EN toplam sekiz görünüm. Belge genişlikleri sırasıyla 305/375/753/1425 px ve aynı değerlerde kaydırma genişliği. Her iki dilde 13 editoryal bölüm aynı sırada, 30 mevcut fotoğraf adresi aynı, 7 bölge, 12 destinasyon, 4 mevsim, 6 ulaşım kartı, 9 rota. Kalan editoryal ve görsel lisans doğrulamaları yukarıda ayrı tutuluyor.
+- Chrome'da ortak menü bölüm hedefleri, footer araması, Tienne, bordo #A3263A, krem başlık panelleri, işlemeli madalyon ve arabesk ayırıcılar gözlendi. 1440 px TR gastronomi paneli ve 390 px EN bölge paneli ekran görüntüsüyle incelendi. Başlık ölçümlerinde taşma görülmedi.
+- Ara ve Search gerçek düğme tıklamaları Ankara için sırasıyla `/?s=Ankara` ve `/en/?s=Ankara` adreslerine ulaştı. 81'er benzersiz seçici hedefi staging ve ilgili dil kapsamıyla eşleşti. EN Business Login `/en/business-login/` adresini gösterdi. Her dilde üst ve alt üçlü boş vitrin ve ardından mevcut harita ile footer gözlendi. İki harita da 81/81 yükledi. Staging noindex iki sayfada mevcut.
+- [Şehirler TR](https://staging.hellomyturkiye.com/sehirler/) ve [Cities EN](https://staging.hellomyturkiye.com/en/cities/) Chrome'da açıldı. Son sekme sabitleme isteğini Chrome eklentisi güncelleme uyarısıyla reddetti. Canlı ortama işlem yapılmadı.
 
 ## Aday SHA-256
 
