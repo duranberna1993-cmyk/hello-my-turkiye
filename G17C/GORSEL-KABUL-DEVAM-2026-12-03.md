@@ -281,3 +281,59 @@ Başlangıç `b28806ab421735c456a153f0eca0fd70b997bba0`. Önceki geçerli kabull
 Geri dönüşte özgün PHP dosyaları yalnız staging `wp-content/plugins/` altındaki listedeki karşılıklarına yüklenir. Login geri dönüşünde `login-before.json` içindeki önceki ilişki doğrulanır, yalnız 9967 yayından alınır ve 1934'ün önceki Polylang eşlemesi geri konur. Özgün giriş, hesaplar ve 1929 numaralı panel üzerinde yazma gerekmez. `seo-https.json` kanıt SHA-256 `868ce50311cda863d533c985c727f047db4da354e5a423551fb9555eb4233647`. `login-before.json` SHA-256 `f9714ce7ab11a29b2cf20d30213bec22189131af72839d6fede1d4a18fab0a7d`. Üç kurulu PHP dosyası lint kontrolünden geçti.
 
 Canlı siteye veya G18'e geçilmedi.
+
+
+## G17C nihai kapanış · Zonguldak staging · 4 Aralık 2026
+
+Başlangıç `2ea20fcee8393d77b46cd4fad0d78414b515914e`. Zonguldak'ın TR/EN referans tasarımı, Tatil Planlayıcı, menü, arama, footer, 44/44 merkezî kapak ve paylaşım görseli, 6/6 ana sayfa kart fotoğrafı, 38/38 son SEO kontrolü ve Bilet.com önceki kabul kayıtlarıyla sabitlendi. 73 özgün işletme, 39 TR/EN detay eşi ve 44–49 yönetim devri önceki kanıtlarla kapalı. Seyahat Merkezi 9903 özel önizleme, mevcut sponsor/tanıtım TR/EN iletişim formları üzerinden çalışıyor. Bu kabuller tekrarlanmadı.
+
+### Son giriş kabulü
+
+İngilizce giriş 9967 ve Türkçe giriş 1934 aynı Directorist kısa kodunu, mevcut WordPress oturumunu ve 1929 numaralı kontrol panelini kullanıyor. İngilizce sayfada oturum açıkken WordPress yönetim çubuğu **Go to Dashboard** düğmesinin tıklama merkezini örtüyordu. Chrome'da tıklama hedefi önce yönetim çubuğundaki düzenleme bağlantısıydı. Yalnız 9967'nin oturum açık bildirimine, yönetim çubuğu yüksekliği kadar üst boşluk eklendi. Ardından düğmenin üst sınırı 47 px, çubuğun yüksekliği 32 px olarak ölçüldü. Chrome'da düğmeye fiziksel tıklama `/kontrol-paneli/` adresini, açık oturumu ve Directorist panelini gösterdi.
+
+Staging kullanıcı adlarında veya görünen adlarında test/QA, deneme, demo veya pilot işaretiyle yapılan kontrol sıfır aday verdi. Ayrı bir yetkili test hesabı doğrulanamadığı için yeni kimlik bilgileriyle oturum açma ve işletme rolüne özgü TR/EN yetki kabulü açık. Tıklama, mevcut açık yönetici oturumunda doğrulandı. Hesap ve rol kayıtlarına yazılmadı.
+
+### Kurulu merkezî bileşenler
+
+Staging etkin eklenti envanteri ve sunucu ölçümünde WordPress **7.1.5**, PHP CLI **8.3.37**, Astra **4.14.1**.
+
+| Bileşen | Kurulu sürüm |
+| --- | --- |
+| Central Core | 5.3.5 |
+| Merkezî Kayıt ve devredilen Page Mapping raporları | 0.4.17 |
+| Tasarım Merkezi | 1.6.1 |
+| Ortak tasarım kabuğu | 1.3.0 |
+| Merkezî Banner | 0.4.4 |
+| Banner Planlayıcı | 0.1.1 |
+| Directorist | 8.12.4 |
+| Directorist Konu Köprüsü | 1.3.4 |
+| Directorist Fotoğraf Bağlayıcı | 0.2.5 |
+| İşletme Sahiplenme | 1.1.0 |
+| Polylang | 3.9.2 |
+| Rank Math | 1.0.283 |
+| ThinkRank | 2.25.1 |
+| SEO Kaynak Denetimi | 0.2.8 |
+| Seyahat Merkezi | 0.9.1 |
+| Tatil Planlayıcı Köprüsü | 1.0.0 |
+| Ulaşım Rehberi | 2.2.3 |
+| Zonguldak Ana Sayfa Köprüsü | 1.0.5 |
+| Footer Bridge | 0.1.4 |
+| İletişim Editoryal | 1.0.2 |
+
+### Kurulu kaynak kanıtı
+
+| Sahnede okunan dosya | SHA-256 |
+| --- | --- |
+| [hmt-central-core/modules/integrated-pilot/includes/motion-city.php](staging-source/wp-content/plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php) | `5fe2853d71ebd4fc7f032946c91ef1c10c5e2a30a086eb986932509ed54a9a0e` |
+| [hmt-central-registry/hmt-central-registry.php](staging-source/wp-content/plugins/hmt-central-registry/hmt-central-registry.php) | `1cf563980d0f8e627e3fa18da3cf5c5c35c4e95bb9c60322382dc85b30aabb37` |
+| [hmt-central-registry/includes/class-hmt-topic-seo.php](staging-source/wp-content/plugins/hmt-central-registry/includes/class-hmt-topic-seo.php) | `3b15fbb8bf1ce49887e075079191fb159b7f79174be01a9f335286b630907328` |
+| [hmt-central-banner/hmt-central-banner.php](staging-source/wp-content/plugins/hmt-central-banner/hmt-central-banner.php) | `c826afc45a523fd44c4ed11556c34ae631406108c8d5be206f0debc995566629` |
+| [hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php](staging-source/wp-content/plugins/hmt-directorist-konu-senkronu/hmt-directorist-konu-senkronu.php) | `ce72591401a5ee721a39198b00f870772753f9dd19855f7deebc693f554476a5` |
+| [hmt-travel-hub/includes/class-hmt-travel-hub.php](staging-source/wp-content/plugins/hmt-travel-hub/includes/class-hmt-travel-hub.php) | `b21dd9e7c999c95a90c1116e9deb5d8faa13dd632a58c2d1d491299c3da32e84` |
+| [Business Login WordPress içeriği](staging-source/wp-content/pages/business-login.html) | `a1c11b360dc2abbfce7ed0a568b36515ef35a1eb8d8fc76a5e0718099cdfe9fe` |
+
+### Geri dönüş
+
+Son tıklama düzeltmesini geri almak için staging'de 9967 numaralı sayfanın yalnız `post_content` alanına `/home/hellomyt/HMT-G17C-KAPANIS.NAnAQoUT/business-login.before.html` dosyası aynen yüklenir. Özgün SHA-256 `bf8c6e14ddc6c941084fb46443cf456745981e2a333fea062039b49995c58dd7`. Dosyanın geçerli sürümü aynı dizinde `business-login.after.html`. Böylece dil eşleşmesi, kullanıcılar, yetkiler ve ortak panel korunur. İngilizce girişin tamamı, SEO, Seyahat Merkezi, Directorist, Planlayıcı ve yönetim devri için önceki bölümlerdeki ayrı yedek ve geri dönüş adımları geçerli.
+
+G17C staging kapanış noktası bu kayıttır. Ayrı QA hesabı gerektiren kanıt yukarıda açık bırakıldı. Şehirler, Bartın, canlı site ve Asistan kaynaklarında işlem yapılmadı. G18 başlatılmadı.
