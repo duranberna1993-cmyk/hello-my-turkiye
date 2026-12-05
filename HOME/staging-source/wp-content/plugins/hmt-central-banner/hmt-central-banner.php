@@ -516,12 +516,19 @@ final class HMT_Central_Banner_Pilot {
         }
         $rows=array_slice($base_rows,0,3);
         if ($national_home_monthly) {
-            $monthly = $rows[2] ?? array();
-            if (!empty($monthly['verified']) && !self::campaign_active('monthly', true, $monthly['start'] ?? '', $monthly['end'] ?? '')) {
-                $monthly = array();
+            $monthly_rows = array();
+            // Reserve the existing monthly assignment before filling sample placements.
+            foreach (array(2,1,0) as $index) {
+                $row = $rows[$index] ?? array();
+                $id = absint($row['id'] ?? 0);
+                $active = $index === 2 && self::campaign_active('monthly', !empty($row['verified']), $row['start'] ?? '', $row['end'] ?? '');
+                if (!$id || isset($monthly_rows[$id]) || (!$active && (!$examples || !empty($row['verified'])))) continue;
+                $post = get_post($id);
+                if (!$post || $post->post_type !== 'at_biz_dir' || $post->post_status !== 'publish' || !empty($post->post_password)) continue;
+                $monthly_rows[$id] = $row;
+                if (count($monthly_rows) === 2) break;
             }
-            if (!$examples && empty($monthly['verified'])) $monthly = array();
-            $rows = array(2 => $monthly);
+            $rows = array_pad(array_values($monthly_rows),3,array());
         } elseif ($national_lang) $rows=array_pad($rows,3,array());
         if (!$rows) return '';
         // Localized EN output is produced only inside the verified, narrow EN scopes; TR output is unchanged.
@@ -552,6 +559,11 @@ final class HMT_Central_Banner_Pilot {
         $out='<section class="hmtcb-zone hmtcb-zone--'.esc_attr($position).($visual?' hmtcb-visual-v04':'').($national_home_monthly?' hmt-home-monthly':'').'" data-hmtcb-position="'.esc_attr($position).'" aria-label="'.esc_attr($title).'"'.($visual?' style="'.esc_attr(self::visual_style()).'"':'').'>';
         $out.='<div class="hmtcb-zone-head'.($national_lang?' hmt-dc-food-heading':'').'">'.($visual?self::visual_art('medallion'):'').'<span>'.esc_html($strings['kicker']).'</span><h2>'.esc_html($title).'</h2><p>'.esc_html($strings['intro']).'</p></div><div class="hmtcb-grid">';
         foreach($rows as $i=>$row) {
+            if ($national_home_monthly && empty($row['id'])) {
+                $out .= self::monthly_invite($en);
+                continue;
+            }
+            if ($national_home_monthly) $i = 2;
             $id=absint(isset($row['id'])?$row['id']:0);
             $kind=$i===1?'sponsor':($i===2?'monthly':'curated');
             $verified=!empty($row['verified']);
@@ -668,6 +680,20 @@ final class HMT_Central_Banner_Pilot {
         }
         $out.='</div></section>';
         return $out;
+    }
+    private static function monthly_invite($en) {
+        $badge = $en ? 'MONTHLY SPONSOR' : 'AYLIK SPONSOR';
+        $title = $en ? 'Would You Like to Be Featured Here?' : 'Burada Olmak İster misiniz?';
+        $description = $en ? 'Promote your business across Türkiye and reach new visitors.'
+            : 'İşletmenizi Türkiye genelinde tanıtın ve yeni ziyaretçilere ulaşın.';
+        $label = $en ? 'Become a Sponsor' : 'Sponsor Ol';
+        $url = self::empty_contact_url($en ? 'en' : 'tr');
+        return '<article class="hmtcb-card hmtcb-kind-monthly hmt-home-sponsor-invite">'
+            . '<div class="hmtcb-tag-stack"><span class="hmtcb-badge">'.esc_html($badge).'</span></div>'
+            . '<div class="hmtcb-media hmtcb-media--empty" aria-hidden="true">'.self::visual_art('curated').'</div>'
+            . '<div class="hmtcb-body">'.self::visual_art('flourish').'<h3>'.esc_html($title).'</h3>'
+            . '<p>'.esc_html($description).'</p><div class="hmtcb-actions"><a class="hmtcb-link hmtcb-primary" href="'
+            . esc_url($url).'">'.esc_html($label).'</a></div></div></article>';
     }
     // Verified EN contact page (registered EN 1535); TR keeps the original /iletisim/ target.
     const EN_CONTACT_PAGE_ID = 1535;

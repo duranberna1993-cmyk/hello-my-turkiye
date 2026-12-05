@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) { exit; }
 
 final class HMT_Shell_Home {
     private const IDS = array('tr'=>377,'en'=>1498);
-    private const ORDER = array('hero','welcome','upper','discovery','map','featured','regions','seasons','heritage','travel','assistant','about','lower','closing');
+    private const ORDER = array('hero','welcome','discovery','upper','map','featured','regions','seasons','heritage','travel','assistant','about','lower','closing');
     private const DISCOVERY = array(
         'weekend'=>array('at-rotalar','route'), 'nature'=>array('at-nature','leaf'),
         'culture'=>array('at-civilizations','district'), 'food'=>array('at-food','sofra'),
@@ -222,6 +222,8 @@ final class HMT_Shell_Home {
             if ($next) array_splice($order,(int) array_search($next[0],$order,true),0,array($key));
             else $order[]=$key;
         }
+        $order = array_values(array_diff($order,array('upper')));
+        array_splice($order,(int) array_search('discovery',$order,true)+1,0,array('upper'));
         return $order;
     }
 
