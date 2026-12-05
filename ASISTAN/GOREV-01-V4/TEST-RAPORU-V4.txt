@@ -1,0 +1,60 @@
+HMT ASISTAN - GOREV 01 V4
+GERCEK TEST RAPORU
+Tarih: 05.12.2026
+Model: DeepSeek V4.1 Flash Free
+Kapsam: Yalnizca /Users/suki/HMT-ASISTAN-GUNCEL-KAYNAKLAR/aday-gorev01-v4
+Sunucu ve GitHub: Dokunulmadi.
+
+1. TEMEL HASH'LER
+Ozgün hmt-asistan-sohbet.php : 679683ebb4cb48b66f44dbde315893353722b41493601dd07ab265984aedc27c
+Ozgün local-services.php    : 0d147982a0df0bb56447c4f2b7dc37cf73c6f4d0eedfa69871b3ad6a2db482d2
+(stage-00-baseline yedekleriyle birebir ayni)
+
+2. SON DOSYALAR
+hmt-asistan-sohbet/hmt-asistan-sohbet.php : 29f85e60b334e2c9a342c4e16dc3aba9d4d9f43b43b6a5824d6f6c6fddc83f2b
+hmt-asistan-sohbet/local-services.php    : 0d147982a0df0bb56447c4f2b7dc37cf73c6f4d0eedfa69871b3ad6a2db482d2
+
+3. PHP-WASM ORTAMI
+PHP 8.3.37; mbstring=yes, json=yes, pcre=yes, intl=no.
+Sozdizimi komutu:
+  node run-php.mjs <proje> -l hmt-asistan-sohbet/hmt-asistan-sohbet.php
+Islev testi komutu:
+  node run-php.mjs <proje> .tests/<test>.php
+
+4. ASAMA TESTLERI (gercek calistirma)
+A - detect_language()                 : 13/13 PASS
+B - yapilandirilmis PHP/JS baglami    : 33/33 PHP + 6/6 JS PASS
+C - seyahat tarihi dogrulama          : 15/15 PASS
+D - bekleyen hizmet cozumleme         : 24/24 PASS
+E - Bilet.com rezervasyon baglantisi  : 33/33 PASS
+Smoke / regresyon                     : 4/4 PASS
+Toplam PHP testi: 122/122 PASS
+Toplam JS testi : 6/6 PASS
+Manuel kod incelemesi PASS olarak sayilmamistir; tum sonuclar PHP-WASM/Node calistirmasindan alinmistir.
+
+5. ZIP PAKETI DOGRULAMASI
+ZIP'ten cikarilan gercek dosyalarla:
+  shasum -a 256 -c hmt-asistan-sohbet/SHA256SUMS  -> iki dosya OK
+  PHP lint                                          -> No syntax errors detected
+  Tum PHP testleri                                  -> 122/122 PASS
+  JS istemci testi                                  -> 6/6 PASS
+
+6. 273. SATIR NOTU
+Ozgün adayin 273. satirindaki su ifade birebir korunmustur:
+  $last=self::last_user($clean);$service=self::service_intent($message);
+A-E sirasinda message() ustune yardimci fonksiyonlar eklendigi icin son dosyada bu ifade 414. satirdadir. Metin ve islev degismemistir.
+
+7. BASARILI ASAMA YEDEKLERI
+backups/stage-a-language/hmt-asistan-sohbet.php : 5594a33ac1b70b6c1cfeb8efac51bfde29ada0fc31ef958f638b71e1fbca943a
+backups/stage-b-context/hmt-asistan-sohbet.php  : 090efc2faac7671539c664cd960c16eaa9579701b74e53b41b871fbc9da3db5b
+backups/stage-c-date/hmt-asistan-sohbet.php     : 04f212cc6dbbb4d8adf7470442872cf2ea866ca7f2a0fba77b203a7917d7ea2b
+backups/stage-d-pending/hmt-asistan-sohbet.php  : db2fd1b96078721f2508915f5bc777848e60bced5ff18fa3cafd0965c6e99cb8
+backups/stage-e-booking/hmt-asistan-sohbet.php  : 29f85e60b334e2c9a342c4e16dc3aba9d4d9f43b43b6a5824d6f6c6fddc83f2b
+
+8. DEGISIKLIK KAPSAMI
+- A: detect_language() eklendi; message() icinde $message atamasindan hemen sonra cagriliyor.
+- B: origin_city, destination_city, travel_date, pending_service, lang alanli yapilandirilmis baglam; PHP dogrulama ve JS istemci kaliciligi tamamlandi.
+- C: GG.AA.YYYY ve YYYY-MM-DD icin gercek takvim kontrolu; gecmis tarih reddi.
+- D: resolve_pending_service() yalnizca hemen onceki kullanici mesajini ve guncel rota/tarih bilgisini kullanir; ilgisiz konu gecislerinde devam etmez.
+- E: Bilet.com otobus arama URL'si; desteklenen durak adlari, tarih=GG.AA.YYYY ve kayitli referrer kullanilir; ayni kalkis/varis reddedilir.
+- local-services.php degistirilmedi.
