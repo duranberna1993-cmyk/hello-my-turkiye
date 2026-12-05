@@ -1,0 +1,11 @@
+--- hmt-asistan-sohbet.php
++++ hmt-asistan-sohbet.php
+@@ -244,7 +244,7 @@
+  }
+  // Continue a previous booking intent only when this turn supplies a route or a valid date.
+  static function resolve_pending_service($message,$history,$ctx,$past_date=false){
+-  if(self::service_intent($message)!==null)return null;
++  if(self::service_intent($message)!==null||self::wants_business_details($message))return null;
+   $last=self::last_user($history);
+   if($last==='')return null;
+   $previous=self::service_intent($last);
