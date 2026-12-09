@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "economy",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Ekonomisi ve Endüstri Mirası",
+        "summary": "Madencilik ve endüstri mirası Zonguldak’ın ekonomik kimliğinin önemli parçalarıdır.",
+        "content": "Zonguldak’ın taşkömürü ve madencilik geçmişi, ilin sanayi ve çalışma kültürünün şekillenmesinde belirleyici olmuştur. İl Kültür ve Turizm Müdürlüğünün duyurusuna göre Zonguldak Maden Müzesi Avrupa Endüstri Mirası Rotası ağına üye olmuştur. Bu içerik tarihsel ekonomik kimliği anlatır; güncel istihdam, üretim veya yatırım rakamı iddia etmez.",
+        "sources": [
+          "https://www.erdemir.com.tr/kurumsal/kurumsal-alt-sayfa",
+          "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Üretim alanlarını ayrı inceleyin",
+            "paragraphs": [
+              "Zonguldak’ta madencilik, Ereğli’de sanayi ve Filyos çevresindeki yatırımlar şehir ekonomisini farklı açılardan anlamaya yardımcı olur. İş görüşmesi veya saha ziyareti planlıyorsanız işletmenin merkez adresi ile tesis adresini ayrı kontrol edin."
+            ]
+          },
+          {
+            "heading": "İş ve yatırım araştırması",
+            "paragraphs": [
+              "Organize sanayi bölgesi araştırırken parsel, altyapı, başvuru koşulları ve ulaşım bilgilerini ilgili OSB yönetimi ya da resmî yatırım biriminden isteyin. Karşılaştırma yaparken hem tedarik ve sevkiyat rotasını hem de çalışanların günlük ulaşımını hesaba katın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Zonguldak Economy and Industrial Heritage",
+        "summary": "Coal mining and industrial heritage are central to Zonguldak’s economic identity.",
+        "content": "Zonguldak’s coal-mining history has strongly shaped its industrial and working culture. The provincial Directorate of Culture and Tourism reports that the Zonguldak Mining Museum joined the European Route of Industrial Heritage network. This overview describes the province’s historical economic identity and does not claim current employment, production or investment figures.",
+        "sources": [
+          "https://www.erdemir.com.tr/kurumsal/kurumsal-alt-sayfa",
+          "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Look at each production area on its own",
+            "paragraphs": [
+              "Mining in Zonguldak, industry in Ereğli and investment around Filyos show different sides of the provincial economy. If you are planning a business meeting or site visit, check the site address separately from the company’s registered office."
+            ]
+          },
+          {
+            "heading": "Researching work or investment",
+            "paragraphs": [
+              "When looking at an organised industrial zone, ask its administration or the official investment office about plots, infrastructure, application conditions and connections. Compare freight and supplier routes as well as employees’ daily travel."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

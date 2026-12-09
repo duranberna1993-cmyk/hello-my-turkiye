@@ -1,0 +1,628 @@
+{
+    "meta": {
+        "city_slug": "bartin",
+        "city_name": {
+            "tr": "Bartın",
+            "en": "Bartın"
+        },
+        "topic": "about",
+        "languages": [
+            "tr",
+            "en"
+        ]
+    },
+    "section_A_hero": {
+        "eyebrow": {
+            "tr": "HELLO MY TÜRKİYE · 74 BARTIN",
+            "en": "HELLO MY TÜRKİYE · 74 BARTIN"
+        },
+        "title": {
+            "tr": "Bartın Hakkında: Irmak, Kale ve Ormanın Şehri",
+            "en": "About Bartın: City of River, Fortress and Forest"
+        },
+        "description": {
+            "tr": "Bir yanda kent merkezinden Karadeniz’e ulaşan Bartın Irmağı, diğer yanda Amasra Kalesi, Küre Dağları ve ahşap tekne geleneği… Bartın’ın kimliğini, dört ilçesini, yerel kültürünü ve şehir yaşamını tanıyın.",
+            "en": "From the Bartın River winding through the city to Amasra Fortress, the Küre Mountains and wooden boatbuilding heritage, explore Bartın’s identity, four districts, local culture and everyday life."
+        },
+        "background_photo": {
+            "url": "https://visitbartin.com/assets/upload/fotograflar/bartin-irmagi-1.jpg",
+            "alt": {
+                "tr": "Bartın Irmağı ve tarihî Kemerköprü çevresinden kent görünümü",
+                "en": "City view of the Bartın River and historic Kemerköprü bridge"
+            }
+        },
+        "actions": [
+            {
+                "label": {
+                    "tr": "Şehrin hikâyesi",
+                    "en": "The city’s story"
+                },
+                "href": "#hmta-tarih",
+                "variant": ""
+            },
+            {
+                "label": {
+                    "tr": "İlçeler",
+                    "en": "Districts"
+                },
+                "href": "#hmta-ilceler",
+                "variant": "light"
+            },
+            {
+                "label": {
+                    "tr": "Yerel kültür",
+                    "en": "Local culture"
+                },
+                "href": "#hmta-kultur",
+                "variant": ""
+            }
+        ]
+    },
+    "section_intro": {
+        "kicker": {
+            "tr": "BARTIN’I TANIYIN",
+            "en": "DISCOVER BARTIN"
+        },
+        "title": {
+            "tr": "Irmağın Mirası, Ormanın Nefesi",
+            "en": "A River’s Legacy, a Breath of Forest"
+        },
+        "description": {
+            "tr": "Türkiye’nin Batı Karadeniz kıyısındaki bu şehir; ırmak kıyısı yerleşimi, tarihî konakları, koyları ve zengin orman dokusuyla sakin ve köklü bir karakter taşır.",
+            "en": "On Türkiye’s western Black Sea coast, Bartın blends riverside settlement, historic timber houses, coastal coves and lush mountain forests."
+        },
+        "facts": [
+            {
+                "value": "74",
+                "label": {
+                    "tr": "İl plaka kodu",
+                    "en": "Vehicle registration code"
+                }
+            },
+            {
+                "value": "4",
+                "label": {
+                    "tr": "Merkez dâhil ilçe",
+                    "en": "Districts, including the centre"
+                }
+            },
+            {
+                "value": "1991",
+                "label": {
+                    "tr": "İl oluş yılı (28 Ağustos)",
+                    "en": "Year it became a province (28 Aug)"
+                }
+            },
+            {
+                "value": "206.663",
+                "label": {
+                    "tr": "2025 TÜİK il nüfusu",
+                    "en": "2025 TurkStat provincial population"
+                }
+            }
+        ],
+        "feature": {
+            "kicker": {
+                "tr": "KENTİN İKİ YÜZÜ",
+                "en": "TWO SIDES OF THE CITY"
+            },
+            "title": {
+                "tr": "Irmak kenti, kıyı şehri",
+                "en": "A river town and a coastal province"
+            },
+            "paragraphs": [
+                {
+                    "tr": "Bartın’ı anlamak için yalnızca Amasra kıyılarına ya da kent merkezine bakmak yetmez. Kocaçay ve Kocanaz Çayı’nın birleşmesiyle oluşan Bartın Irmağı, tarih boyunca ticareti, tersaneleri ve yerleşim dokusunu şekillendirmiştir.",
+                    "en": "Bartın is shaped both by its Black Sea coves and by the Bartın River, formed where Kocaçay and Kocanaz streams meet, long guiding local trade, shipyards and neighbourhoods."
+                },
+                {
+                    "tr": "Ziyaret için hazırlık yapıyorsanız tarih ve kültür rehberinden müzeleri, gezi rehberinden doğal alanları inceleyebilir; ulaşım ve konaklama bağlantılarından planınızı tamamlayabilirsiniz.",
+                    "en": "Planning a visit? Browse the history guide for heritage sites, the places guide for natural landmarks, and the transport and accommodation guides to complete your itinerary."
+                }
+            ],
+            "link_label": {
+                "tr": "Tarih ve kültür rehberi",
+                "en": "History and culture guide"
+            },
+            "link_url": "?hmt_konu=history",
+            "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Bart%C4%B1n_45.JPG",
+            "photo_alt": {
+                "tr": "Bartın şehir merkezi ve yerleşim dokusundan görünüm (Wikimedia Commons)",
+                "en": "View of Bartın city centre and urban fabric (Wikimedia Commons)"
+            }
+        }
+    },
+    "section_history": {
+        "kicker": {
+            "tr": "YÜZYILLARIN İZİ",
+            "en": "LAYERS OF HISTORY"
+        },
+        "title": {
+            "tr": "Parthenios’tan Türkiye’nin 74. İline",
+            "en": "From Ancient Parthenios to Türkiye’s 74th Province"
+        },
+        "description": {
+            "tr": "Bartın’ın hikâyesi antik Parthenios Irmağı ve Amastris kıyılarından Osmanlı dönemi pazar kentine, oradan Cumhuriyet’in 74. iline uzanır.",
+            "en": "Bartın’s story stretches from ancient Parthenios and Amastris to an Ottoman market town and the Republic’s 74th province."
+        },
+        "events": [
+            {
+                "period": {
+                    "tr": "ANTİK ÇAĞ",
+                    "en": "ANCIENT PERIOD"
+                },
+                "title": {
+                    "tr": "Parthenios ve Sesamos / Amastris",
+                    "en": "Parthenios and Sesamos / Amastris"
+                },
+                "description": {
+                    "tr": "Bartın adı, antik dönemde bölgeyi sulayan Parthenios Irmağı ile ilişkilendirilir. Amasra’daki Sesamos (Amastris) ve Kurucaşile’deki Kromna kıyının köklü yerleşimlerindendir.",
+                    "en": "Bartın’s name is linked to the ancient Parthenios River, while Sesamos (Amastris) in Amasra and Kromna in Kurucaşile mark the coast’s ancient roots."
+                }
+            },
+            {
+                "period": "1460",
+                "title": {
+                    "tr": "Amasra ve Osmanlı dönemi",
+                    "en": "Amasra and the Ottoman era"
+                },
+                "description": {
+                    "tr": "1460’ta Fatih Sultan Mehmet döneminde Osmanlı yönetimine katılan Amasra ve çevresi, sonraki yüzyıllarda kereste ticareti ve gemi yapımıyla gelişti.",
+                    "en": "Brought under Ottoman rule in 1460 under Mehmed II, Amasra and its hinterland grew through timber trade and shipbuilding."
+                }
+            },
+            {
+                "period": "1867–1876",
+                "title": {
+                    "tr": "İlçe ve belediye kuruluşu",
+                    "en": "District and municipal foundation"
+                },
+                "description": {
+                    "tr": "Osmanlı döneminde bölgesel bir pazar yeri olarak öne çıkan Bartın’da 1867’de ilçe teşkilatı, 1876’da belediye teşkilatı kuruldu.",
+                    "en": "Growing as a regional market town, Bartın gained district administration in 1867 and a municipality in 1876."
+                }
+            },
+            {
+                "period": {
+                    "tr": "28 AĞUSTOS 1991",
+                    "en": "28 AUGUST 1991"
+                },
+                "title": {
+                    "tr": "Türkiye’nin 74. ili",
+                    "en": "Türkiye’s 74th province"
+                },
+                "description": {
+                    "tr": "Cumhuriyet döneminde Zonguldak’a bağlı bir ilçe olan Bartın, 28 Ağustos 1991 tarihli 3760 sayılı Kanunla il statüsü kazandı.",
+                    "en": "Previously a district of Zonguldak, Bartın became Türkiye’s 74th province on 28 August 1991 under Law No. 3760."
+                }
+            }
+        ],
+        "feature": {
+            "kicker": {
+                "tr": "TARİHÎ MİMARİ VE ZANAAT",
+                "en": "HISTORIC ARCHITECTURE & CRAFT"
+            },
+            "title": {
+                "tr": "Tarihî Bartın evleri ve Amasra Kalesi",
+                "en": "Historic Bartın houses and Amasra Fortress"
+            },
+            "paragraphs": [
+                {
+                    "tr": "Kent merkezindeki ahşap ağırlıklı tarihî Bartın evleri geleneksel sivil mimariyi yansıtırken, Boztepe ve Zindan kalelerinin birleştiği Amasra Kalesi UNESCO Dünya Mirası Geçici Listesi’nde Ceneviz ticaret ağı kaleleri arasında yer alır.",
+                    "en": "Timber-framed historic Bartın houses reflect traditional civil architecture, while Amasra Fortress—linking Boztepe and Zindan citadels—is listed on UNESCO’s Tentative List among Genoese trade-route fortresses."
+                },
+                {
+                    "tr": "Amasra Müzesi ve Bartın Kent Müzesi, bölgenin arkeolojik ve etnografik birikimini yakından görmek için en iyi başlangıç noktalarıdır.",
+                    "en": "Amasra Museum and Bartın City Museum offer strong starting points for exploring the province’s archaeological and ethnographic heritage."
+                }
+            ],
+            "link_label": {
+                "tr": "Mirası ve müzeleri keşfet",
+                "en": "Explore heritage and museums"
+            },
+            "link_url": "?hmt_konu=history",
+            "photo_url": "https://visitbartin.com/assets/upload/fotograflar/bartin-kent-muzesi-2.jpg",
+            "photo_alt": {
+                "tr": "Bartın Kent Müzesi tarihî binası (Visit Bartın)",
+                "en": "Historic building of the Bartın City Museum (Visit Bartın)"
+            }
+        }
+    },
+    "section_geography": {
+        "kicker": {
+            "tr": "KARADENİZ’İN COĞRAFYASI",
+            "en": "THE BLACK SEA LANDSCAPE"
+        },
+        "title": {
+            "tr": "Irmak, Kıyılar ve Küre Dağları",
+            "en": "River, Coasts and the Küre Mountains"
+        },
+        "description": {
+            "tr": "2.330 km² yüzölçümüne sahip Bartın’ın kuzeyi Karadeniz’e açılır; batısında Zonguldak, güneyinde Karabük, doğusunda Kastamonu bulunur.",
+            "en": "Covering 2,330 km², Bartın opens onto the Black Sea to the north and borders Zonguldak to the west, Karabük to the south and Kastamonu to the east."
+        },
+        "cards": [
+            {
+                "icon": "waves",
+                "title": {
+                    "tr": "Irmak ve Kıyılar",
+                    "en": "River and Coasts"
+                },
+                "description": {
+                    "tr": "Bartın Irmağı Karadeniz’e ulaşırken, İnkumu, Amasra, Çakraz ve Güzelcehisar lav sütunları kıyının başlıca doğal noktalarını oluşturur.",
+                    "en": "As the Bartın River meets the Black Sea, İnkumu, Amasra, Çakraz and the Güzelcehisar basalt columns define the coastline."
+                },
+                "url": "?hmt_konu=beaches",
+                "label": {
+                    "tr": "Deniz ve plajlar",
+                    "en": "Coast and beaches"
+                }
+            },
+            {
+                "icon": "leaf",
+                "title": {
+                    "tr": "İklim ve Mevsimler",
+                    "en": "Climate and Seasons"
+                },
+                "description": {
+                    "tr": "Ilıman Karadeniz ikliminde her mevsim yağış görülebilir. Yazın kıyılar hareketlenirken ilkbahar ve sonbahar orman ve yayla yürüyüşleri için uygundur.",
+                    "en": "In the temperate Black Sea climate, rain can occur year-round. Summers draw visitors to the coast, while spring and autumn suit forest trails."
+                },
+                "url": "?hmt_konu=holiday_planner",
+                "label": {
+                    "tr": "Gezi planla",
+                    "en": "Plan a visit"
+                }
+            },
+            {
+                "icon": "cave",
+                "title": {
+                    "tr": "Küre Dağları ve Kanyonlar",
+                    "en": "Küre Mountains and Canyons"
+                },
+                "description": {
+                    "tr": "Bartın ve Kastamonu sınırlarındaki Küre Dağları Milli Parkı; Ulukaya Şelalesi, kanyonlar ve Uluyayla gibi yaylalarıyla zengin bir doğa dokusu sunar.",
+                    "en": "Küre Mountains National Park, shared with Kastamonu, features Ulukaya Waterfall, deep canyons and plateaus such as Uluyayla."
+                },
+                "url": "?hmt_konu=places",
+                "label": {
+                    "tr": "Gezilecek yerler",
+                    "en": "Places to visit"
+                }
+            }
+        ],
+        "photo_strip": [
+            {
+                "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Amasra_K%C3%B6rfez_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+                "photo_alt": {
+                    "tr": "Amasra Körfezi ve yarımada kıyısı görünümü (CC BY-SA 4.0, Kesim00)",
+                    "en": "View of Amasra Bay and the peninsula coastline (CC BY-SA 4.0, Kesim00)"
+                },
+                "photo_caption": {
+                    "tr": "Amasra kıyısı (Wikimedia Commons / Kesim00, CC BY-SA 4.0)",
+                    "en": "Amasra coast (Wikimedia Commons / Kesim00, CC BY-SA 4.0)"
+                }
+            },
+            {
+                "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Guzelcehisar_Basalt_Columns%2C_1%2C_Bartin%2C_T%C3%BCrkiye.jpg",
+                "photo_alt": {
+                    "tr": "Bartın Güzelcehisar lav sütunları ve sahil kesimi (CC BY-SA 4.0, Mattmatttravels)",
+                    "en": "Güzelcehisar basalt columns and coastline in Bartın (CC BY-SA 4.0, Mattmatttravels)"
+                },
+                "photo_caption": {
+                    "tr": "Güzelcehisar lav sütunları (Wikimedia Commons / Mattmatttravels, CC BY-SA 4.0)",
+                    "en": "Güzelcehisar basalt columns (Wikimedia Commons / Mattmatttravels, CC BY-SA 4.0)"
+                }
+            }
+        ]
+    },
+    "section_districts": {
+        "kicker": {
+            "tr": "DÖRT İLÇE · DÖRT KARAKTER",
+            "en": "FOUR DISTRICTS · FOUR CHARACTERS"
+        },
+        "title": {
+            "tr": "Bartın’ın İlçeleri",
+            "en": "Districts of Bartın"
+        },
+        "description": {
+            "tr": "Bartın’ın dört ilçesi ırmak vadisinden tarihî yarımadaya, orman köylerinden ahşap tekne tersanelerine uzanan farklı kimlikler taşır.",
+            "en": "Bartın’s four districts span from the river valley and historic peninsula to forested highlands and wooden boatyards."
+        },
+        "items": [
+            {
+                "name": {
+                    "tr": "Merkez",
+                    "en": "Central"
+                },
+                "description": {
+                    "tr": "Bartın Irmağı, tarihî Bartın evleri, Bartın OSB, üniversite yaşamı, İnkumu ve Güzelcehisar kıyılarıyla ilin idari ve ticari merkezidir.",
+                    "en": "The administrative and commercial hub, home to the Bartın River, historic timber houses, Bartın OSB, university life, İnkumu and Güzelcehisar."
+                }
+            },
+            {
+                "name": {
+                    "tr": "Amasra",
+                    "en": "Amasra"
+                },
+                "description": {
+                    "tr": "Amasra Kalesi, Küçük ve Büyük Liman koyları, Amasra Müzesi, Kuşkayası Yol Anıtı ve deniz ürünleriyle ilin önde gelen kıyı ilçesidir.",
+                    "en": "Renowned coastal district featuring Amasra Fortress, twin harbours, Amasra Museum, Kuşkayası Road Monument and seafood tradition."
+                }
+            },
+            {
+                "name": {
+                    "tr": "Ulus",
+                    "en": "Ulus"
+                },
+                "description": {
+                    "tr": "Küre Dağları Milli Parkı’na açılan kapısı, Ulukaya Şelalesi, yaylaları ile Abdipaşa ve Kumluca beldeleriyle orman ve doğa yaşamının merkezidir.",
+                    "en": "Gateway to Küre Mountains National Park, known for Ulukaya Waterfall, highland plateaus and the towns of Abdipaşa and Kumluca."
+                }
+            },
+            {
+                "name": {
+                    "tr": "Kurucaşile",
+                    "en": "Kurucaşile"
+                },
+                "description": {
+                    "tr": "Tekkeönü ve Kapısuyu koylarındaki geleneksel ahşap tekne ve yat yapımı, antik Kromna izleri ve sakin kıyılarıyla tanınır.",
+                    "en": "Known for traditional wooden boat and yacht building in Tekkeönü and Kapısuyu, ancient Kromna traces and quiet coves."
+                }
+            }
+        ],
+        "use_central": true
+    },
+    "section_culture": {
+        "kicker": {
+            "tr": "ŞEHRİN KENDİNE ÖZGÜ SESİ",
+            "en": "THE CITY’S DISTINCTIVE VOICE"
+        },
+        "title": {
+            "tr": "Kültür, Zanaat ve Sofra",
+            "en": "Culture, Craft and Cuisine"
+        },
+        "description": {
+            "tr": "Geleneksel el sanatları, denizcilik ustalığı ve yöresel mutfak Bartın kültürünü birlikte şekillendirir.",
+            "en": "Traditional handicrafts, maritime craftsmanship and regional cuisine together shape Bartın’s culture."
+        },
+        "feature": {
+            "kicker": {
+                "tr": "YEREL EL SANATLARI",
+                "en": "LOCAL CRAFTS"
+            },
+            "title": {
+                "tr": "Bartın İşi Tel Kırma: Gümüş telle işlenen gelenek",
+                "en": "Bartın Tel Kırma: Silver-thread embroidery"
+            },
+            "paragraphs": [
+                {
+                    "tr": "Bartın İşi Tel Kırma, iplik kullanılmadan özel iğne ve yassı gümüş ya da bakır tel ile işlenen coğrafi işaretli geleneksel bir el sanatıdır.",
+                    "en": "Registered with a geographical indication, Bartın Tel Kırma is a traditional embroidery technique worked without thread, using flat metal wire and a special needle."
+                },
+                {
+                    "tr": "Kent merkezindeki tarihî çarşı ve el sanatları atölyelerinde tel kırma ürünlerini ve yapım tekniklerini yakından görebilirsiniz.",
+                    "en": "Historic bazaar workshops in central Bartın showcase finished pieces and the meticulous handwork behind them."
+                }
+            ],
+            "link_label": {
+                "tr": "Yerel alışveriş rehberi",
+                "en": "Local shopping guide"
+            },
+            "link_url": "?hmt_konu=shopping",
+            "photo_url": "https://www.visitbartin.com/assets/user_files/telkirmaa.jpg",
+            "photo_alt": {
+                "tr": "Coğrafi işaretli Bartın İşi Tel Kırma el sanatı örneği (Visit Bartın)",
+                "en": "Geographically indicated Bartın Tel Kırma silver-thread embroidery (Visit Bartın)"
+            }
+        },
+        "cards": [
+            {
+                "icon": "baston",
+                "title": {
+                    "tr": "Ahşap tekne ustalığı",
+                    "en": "Wooden boatbuilding craft"
+                },
+                "description": {
+                    "tr": "Kurucaşile kıyılarında yüzyıllardır süren ahşap gulet, çektirme ve tekne yapımı Bartın’ın yaşayan denizcilik mirasıdır.",
+                    "en": "Centuries-old wooden boat and gulet building along the Kurucaşile coast remains a living maritime craft."
+                },
+                "url": "?hmt_konu=shopping",
+                "label": {
+                    "tr": "Yerel zanaat ve çarşı",
+                    "en": "Local craft and shops"
+                }
+            },
+            {
+                "icon": "waves",
+                "title": {
+                    "tr": "Bartın mutfağı ve sofrası",
+                    "en": "Bartın cuisine"
+                },
+                "description": {
+                    "tr": "Coğrafi işaretli Bartın Tatlı Böreği ve Yumurtalı Ispıt, Pirinçli Mantı, Pumpum Çorbası ve Amasra salatası yerel mutfağın öne çıkan tatlarıdır.",
+                    "en": "Geographically indicated Bartın Tatlı Böreği and Yumurtalı Ispıt, Pirinçli Mantı, Pumpum Soup and Amasra salad define local dining."
+                },
+                "url": "?hmt_konu=restaurants",
+                "label": {
+                    "tr": "Restoran rehberi",
+                    "en": "Restaurant guide"
+                }
+            }
+        ]
+    },
+    "section_daily": {
+        "kicker": {
+            "tr": "BUGÜNÜN BARTIN’I",
+            "en": "BARTIN TODAY"
+        },
+        "title": {
+            "tr": "Üretim, Eğitim ve Günlük Yaşam",
+            "en": "Work, Education and Everyday Life"
+        },
+        "description": {
+            "tr": "Bartın Üniversitesi’nin kattığı genç dinamizm, OSB ve liman ticareti ile sakin kıyı ve doğa yaşamı şehirde dengeli bir ritim oluşturur.",
+            "en": "Bartın University’s campus energy, OIZ and port trade, and relaxed coastal and forest living create a balanced everyday pace."
+        },
+        "cards": [
+            {
+                "icon": "factory",
+                "title": {
+                    "tr": "Çalışma ve üretim",
+                    "en": "Work and production"
+                },
+                "description": {
+                    "tr": "Bartın OSB, tekstil, ağaç ve mobilya imalatı, Bartın Limanı ve bölgesel destekler hakkında ayrıntılı verilere Ekonomi & OSB rehberinden ulaşın.",
+                    "en": "Explore Bartın OSB, textiles, wood manufacturing, Bartın Port and business institutions in the Economy & OSB guide."
+                },
+                "url": "?hmt_konu=economy",
+                "label": {
+                    "tr": "Ekonomi ve OSB",
+                    "en": "Economy and OSB"
+                }
+            },
+            {
+                "icon": "compass",
+                "title": {
+                    "tr": "Şehirde yaşam ve ulaşım",
+                    "en": "City life and transport"
+                },
+                "description": {
+                    "tr": "İlçeler arası ulaşım, kara yolu bağlantıları ve Çaycuma/Zonguldak Havalimanı erişimi için Ulaşım rehberini kullanın.",
+                    "en": "Use the Transport guide for inter-district travel, road links and nearby airport connections."
+                },
+                "url": "?hmt_konu=transport",
+                "label": {
+                    "tr": "Ulaşım rehberi",
+                    "en": "Transport guide"
+                }
+            }
+        ]
+    },
+    "section_faq": {
+        "kicker": {
+            "tr": "YOLA ÇIKMADAN",
+            "en": "BEFORE YOU GO"
+        },
+        "title": {
+            "tr": "Bartın Hakkında Merak Edilenler",
+            "en": "Frequently Asked Questions About Bartın"
+        },
+        "description": {
+            "tr": "İlk kez ziyaret edeceklerin işine yarayan kısa ve net yanıtlar.",
+            "en": "Brief, practical answers for first-time visitors."
+        },
+        "cards": [
+            {
+                "question": {
+                    "tr": "Bartın ne zaman il oldu ve hangi ile bağlıydı?",
+                    "en": "When did Bartın become a province?"
+                },
+                "answer": {
+                    "tr": "Bartın, 28 Ağustos 1991 tarihli 3760 sayılı Kanunla Zonguldak’tan ayrılarak Türkiye’nin 74. ili olmuştur.",
+                    "en": "Bartın separated from Zonguldak on 28 August 1991 under Law No. 3760 to become Türkiye’s 74th province."
+                }
+            },
+            {
+                "question": {
+                    "tr": "Bartın’ı ilk kez gezecek biri nereden başlamalı?",
+                    "en": "Where should a first-time visitor start?"
+                },
+                "answer": {
+                    "tr": "Kent merkezinde Bartın Irmağı ve tarihî ahşap evlerle başlayıp Amasra Kalesi’ni, ardından Güzelcehisar veya Küre Dağları’nı rotaya eklemek iyi bir başlangıçtır.",
+                    "en": "Start along the Bartın River and historic timber streets in the centre, then continue to Amasra Fortress, Güzelcehisar or the Küre Mountains."
+                }
+            },
+            {
+                "question": {
+                    "tr": "Bartın için kaç gün ayırmak gerekir?",
+                    "en": "How many days should you plan for Bartın?"
+                },
+                "answer": {
+                    "tr": "Merkez ve Amasra için 1–2 gün yeterli olabilir; Kurucaşile kıyıları, Ulukaya Şelalesi ve Küre Dağları’nı eklemek için 3–4 gün ayırmak daha rahattır.",
+                    "en": "1–2 days cover the centre and Amasra, while 3–4 days allow time for Kurucaşile, Ulukaya Waterfall and the Küre Mountains."
+                }
+            },
+            {
+                "question": {
+                    "tr": "Bartın’a hangi mevsimde gidilir?",
+                    "en": "What is the best season to visit Bartın?"
+                },
+                "answer": {
+                    "tr": "Deniz ve plajlar için haziran–eylül arası; orman, şelale ve kültür gezileri için ilkbahar ve sonbahar dönemleri tercih edilir.",
+                    "en": "June to September suits beaches and swimming; spring and autumn are ideal for forests, waterfalls and cultural walks."
+                }
+            }
+        ]
+    },
+    "section_D_local_business_selection_top": {
+        "eyebrow": {
+            "tr": "YEREL İŞLETME SEÇKİSİ",
+            "en": "LOCAL BUSINESS SELECTION"
+        },
+        "title": {
+            "tr": "Bartın Şehir Yaşamından Öne Çıkanlar",
+            "en": "Featured Bartın City Life"
+        },
+        "description": {
+            "tr": "Bartın merkez ve ilçelerinde ziyaretçilerin en sık aradığı yerel işletme alanları.",
+            "en": "Featured local business slots frequently sought by visitors across Bartın."
+        },
+        "cards": [
+            {
+                "ribbon": {
+                    "tr": "KONAKLAMA",
+                    "en": "ACCOMMODATION"
+                },
+                "heading": {
+                    "tr": "Amasra ve Merkez Otelleri",
+                    "en": "Amasra & Central Hotels"
+                },
+                "text": {
+                    "tr": "Butik konaklar, sahil otelleri ve doğa konaklama tesisleri için öne çıkan vitrin alanı.",
+                    "en": "Showcase slot for boutique mansions, coastal hotels and nature stays."
+                },
+                "button": {
+                    "tr": "İletişime Geç",
+                    "en": "Contact Us"
+                }
+            },
+            {
+                "ribbon": {
+                    "tr": "YEME & İÇME",
+                    "en": "DINING"
+                },
+                "heading": {
+                    "tr": "Yöresel Lezzetler",
+                    "en": "Regional Cuisine"
+                },
+                "text": {
+                    "tr": "Deniz ürünleri, Amasra salatası ve Bartın mutfağı sunan restoranlar için vitrin.",
+                    "en": "Featured slot for seafood restaurants and traditional Bartın cuisine."
+                },
+                "button": {
+                    "tr": "İletişime Geç",
+                    "en": "Contact Us"
+                }
+            },
+            {
+                "ribbon": {
+                    "tr": "EL SANATLARI",
+                    "en": "HANDICRAFTS"
+                },
+                "heading": {
+                    "tr": "Tel Kırma ve Hediyelik",
+                    "en": "Tel Kırma & Souvenirs"
+                },
+                "text": {
+                    "tr": "Coğrafi işaretli Bartın İşi Tel Kırma atölyeleri ve yerel ürünler için alan.",
+                    "en": "Featured placement for Bartın Tel Kırma workshops and local artisan shops."
+                },
+                "button": {
+                    "tr": "İletişime Geç",
+                    "en": "Contact Us"
+                }
+            }
+        ]
+    }
+}

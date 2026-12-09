@@ -1,0 +1,432 @@
+{
+  "checks": 42,
+  "issues": [],
+  "samples": [
+    {
+      "topic": "about",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "about",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "accommodation",
+      "lang": "en",
+      "cards": 20,
+      "upper": [
+        "Dedeman Zonguldak",
+        "Büyük Anadolu Ereğli Oteli"
+      ],
+      "lower": [
+        "River Mill Park",
+        "Devrek Otel",
+        "Otel Perla"
+      ]
+    },
+    {
+      "topic": "accommodation",
+      "lang": "tr",
+      "cards": 20,
+      "upper": [
+        "Dedeman Zonguldak",
+        "Büyük Anadolu Ereğli Oteli"
+      ],
+      "lower": [
+        "River Mill Park",
+        "Devrek Otel",
+        "Otel Perla"
+      ]
+    },
+    {
+      "topic": "beaches",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "beaches",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "dentistry",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+        "Armident Ağız ve Diş Sağlığı Polikliniği"
+      ],
+      "lower": [
+        "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+      ]
+    },
+    {
+      "topic": "dentistry",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Aryadent Ağız ve Diş Sağlığı Polikliniği",
+        "Armident Ağız ve Diş Sağlığı Polikliniği"
+      ],
+      "lower": [
+        "M.Y. Dental Ağız ve Diş Sağlığı Polikliniği"
+      ]
+    },
+    {
+      "topic": "economy",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+        "Tatmetal Çelik Sanayi ve Ticaret A.Ş."
+      ],
+      "lower": [
+        "Çanakçılar Şirketler Grubu / Creavit"
+      ]
+    },
+    {
+      "topic": "economy",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Ereğli Demir ve Çelik Fabrikaları (Erdemir)",
+        "Tatmetal Çelik Sanayi ve Ticaret A.Ş."
+      ],
+      "lower": [
+        "Çanakçılar Şirketler Grubu / Creavit"
+      ]
+    },
+    {
+      "topic": "education",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "education",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "events",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "events",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "A Plus İşitme Cihazları Merkezi",
+        "Herkül İşitme Cihazları"
+      ],
+      "lower": [
+        "Ramses İşitme Cihazları"
+      ]
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "A Plus İşitme Cihazları Merkezi",
+        "Herkül İşitme Cihazları"
+      ],
+      "lower": [
+        "Ramses İşitme Cihazları"
+      ]
+    },
+    {
+      "topic": "history",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "history",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "medical",
+      "lang": "en",
+      "cards": 6,
+      "upper": [
+        "Karaelmas Medikal",
+        "Zonguldak Hacettepe Medikal Sağlık Ürünleri"
+      ],
+      "lower": [
+        "Ereğli Medikal",
+        "Çay Karadeniz Medikal",
+        "Kardeşler Tıbbi Malzeme"
+      ]
+    },
+    {
+      "topic": "medical",
+      "lang": "tr",
+      "cards": 6,
+      "upper": [
+        "Karaelmas Medikal",
+        "Zonguldak Hacettepe Medikal Sağlık Ürünleri"
+      ],
+      "lower": [
+        "Ereğli Medikal",
+        "Çay Karadeniz Medikal",
+        "Kardeşler Tıbbi Malzeme"
+      ]
+    },
+    {
+      "topic": "municipality",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "municipality",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "opticians",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Vural Optik",
+        "Zonguldak Karadeniz Optik"
+      ],
+      "lower": [
+        "CCA Optik"
+      ]
+    },
+    {
+      "topic": "opticians",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Vural Optik",
+        "Zonguldak Karadeniz Optik"
+      ],
+      "lower": [
+        "CCA Optik"
+      ]
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Gökmen Eczanesi",
+        "Ada Eczanesi"
+      ],
+      "lower": [
+        "Bizim Eczane"
+      ]
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Gökmen Eczanesi",
+        "Ada Eczanesi"
+      ],
+      "lower": [
+        "Bizim Eczane"
+      ]
+    },
+    {
+      "topic": "places",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "places",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Özel Zonguldak Level Hastanesi",
+        "Özel Ereğli Echomar Hastanesi"
+      ],
+      "lower": [
+        "Özel Ereğli Anadolu Hastanesi"
+      ]
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Özel Zonguldak Level Hastanesi",
+        "Özel Ereğli Echomar Hastanesi"
+      ],
+      "lower": [
+        "Özel Ereğli Anadolu Hastanesi"
+      ]
+    },
+    {
+      "topic": "psychology",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Selda Sefercik Psikolojik Danışmanlık ve Koçluk Merkezi",
+        "Elmas Psikoloji"
+      ],
+      "lower": [
+        "Kibaroğlu Psikolojik Danışmanlık Merkezi"
+      ]
+    },
+    {
+      "topic": "psychology",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Selda Sefercik Psikolojik Danışmanlık ve Koçluk Merkezi",
+        "Elmas Psikoloji"
+      ],
+      "lower": [
+        "Kibaroğlu Psikolojik Danışmanlık Merkezi"
+      ]
+    },
+    {
+      "topic": "restaurants",
+      "lang": "en",
+      "cards": 20,
+      "upper": [
+        "Ali Usta Et Lokantası",
+        "Filyos Marina Restaurant"
+      ],
+      "lower": [
+        "Botanık Park Köy Kahvaltısı & Izgara",
+        "Çatı Cafe",
+        "Çaycuma Köy Sofrası"
+      ]
+    },
+    {
+      "topic": "restaurants",
+      "lang": "tr",
+      "cards": 20,
+      "upper": [
+        "Ali Usta Et Lokantası",
+        "Filyos Marina Restaurant"
+      ],
+      "lower": [
+        "Botanık Park Köy Kahvaltısı & Izgara",
+        "Çatı Cafe",
+        "Çaycuma Köy Sofrası"
+      ]
+    },
+    {
+      "topic": "shopping",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Devrek Bastonevi ve Hediyelik Eşya",
+        "Aynur Abla Yöresel Doğal Organik Ev Ürünleri"
+      ],
+      "lower": [
+        "Hafize Ana Yöresel Ürünler ve Manda Yoğurdu"
+      ]
+    },
+    {
+      "topic": "shopping",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Devrek Bastonevi ve Hediyelik Eşya",
+        "Aynur Abla Yöresel Doğal Organik Ev Ürünleri"
+      ],
+      "lower": [
+        "Hafize Ana Yöresel Ürünler ve Manda Yoğurdu"
+      ]
+    },
+    {
+      "topic": "sports",
+      "lang": "en",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "sports",
+      "lang": "tr",
+      "cards": 0,
+      "upper": [],
+      "lower": []
+    },
+    {
+      "topic": "transport",
+      "lang": "en",
+      "cards": 3,
+      "upper": [
+        "Topuz Oto Kiralama Rent A Car",
+        "Merkez Taksi"
+      ],
+      "lower": [
+        "Gözlem Tur"
+      ]
+    },
+    {
+      "topic": "transport",
+      "lang": "tr",
+      "cards": 3,
+      "upper": [
+        "Topuz Oto Kiralama Rent A Car",
+        "Merkez Taksi"
+      ],
+      "lower": [
+        "Gözlem Tur"
+      ]
+    }
+  ]
+}

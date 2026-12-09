@@ -1,0 +1,385 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "events",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Etkinlikler ve Festivaller",
+        "summary": "Bartın ve ilçelerindeki kültür-sanat festivallerini, geleneksel şenlikleri, doğa yürüyüşlerini ve yıl boyu süren etkinlikleri keşfedin.",
+        "content": "Bartın ve ilçelerindeki kültür-sanat festivallerini, geleneksel şenlikleri, doğa yürüyüşlerini ve yıl boyu süren etkinlikleri keşfedin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-events-001",
+            "heading": "5. Amasra Uluslararası Şehir Festivali",
+            "paragraphs": [
+              "Amasra Belediyesi'nin düzenlediği 5. Amasra Uluslararası Şehir Festivali, 29 Ağustos – 1 Eylül 2026 tarihlerinde Amasra'da gerçekleştirildi. Dört güne yayılan programda konserler, halk oyunları, tiyatro gösterileri, resim sergisi ve söyleşiler yer aldı. Etkinlikler Sefa Park, Boztepe ve sahil şeridindeki alanlarda yapıldı.",
+              "Sefa Park, Boztepe ve sahil şeridi, Amasra"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-002",
+            "heading": "Kültür Sanat ve Çilek Festivali",
+            "paragraphs": [
+              "Bartın Belediyesi'nin geleneksel Kültür Sanat ve Çilek Festivali, 31 Mayıs – 5 Haziran 2025 tarihlerinde Bartın Merkez'de düzenlendi. Cumhuriyet Meydanı, Gazhane Parkı, Belediye Sosyal Tesisleri ve İl Kültür Müdürlüğü Büyük Salon'da süren programda Aydilge ve Güliz Ayla konser verdi; gastronomi şenliği ve çeşitli kültür-sanat etkinlikleri yer aldı. Belediye, 2026 yılında festivali uluslararası kültür-sanat festivali formatına taşıdı.",
+              "Cumhuriyet Meydanı, Gazhane Parkı, Belediye Sosyal Tesisleri ve İl Kültür Müdürlüğü Büyük Salon, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-003",
+            "heading": "28. Bartın Belediyesi Kitap Fuarı",
+            "paragraphs": [
+              "Bartın Belediyesi'nin 150. kuruluş yılı etkinlikleri kapsamında düzenlenen 28. Bartın Belediyesi Kitap Fuarı, 31 Ekim – 8 Kasım 2026 tarihlerinde Bartın Belediye Sosyal Tesisleri'nde kapılarını açtı. Dokuz gün süren fuarda yayınevi stantları, yazarlarla imza günleri, edebiyat söyleşileri, paneller ve atölye çalışmaları düzenlendi. Fuar, kentin en uzun soluklu kitap etkinliği olarak 28. kez kitapseverlerle buluştu.",
+              "Bartın Belediye Sosyal Tesisleri"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-004",
+            "heading": "Doğa Kenti Ulus Lezzet Rotası Festivali",
+            "paragraphs": [
+              "Ulus Belediyesi'nin düzenlediği Doğa Kenti Ulus Lezzet Rotası Festivali, 10–11 Ekim 2026 tarihlerinde Ulus'taki Kadınlar Pazaryeri'nde yapıldı. Programda altı ayrı yarışma kategorisinde yöresel lezzetler değerlendirildi ve dereceye girenlere ödülleri verildi. Festival, ilçenin yöresel mutfağını ve üreticilerini öne çıkardı.",
+              "Kadınlar Pazaryeri, Ulus"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-005",
+            "heading": "24. Geleneksel Ahşap Tekne ve Yat Festivali",
+            "paragraphs": [
+              "Kurucaşile Belediyesi'nin düzenlediği 24. Geleneksel Ahşap Tekne ve Yat Festivali, 1–2 Ağustos 2026 tarihlerinde Kurucaşile Büyük Liman'da gerçekleştirildi; stantlar 31 Temmuz – 4 Ağustos arasında açık kaldı. Programda Ayna konseri, tekne yarışı ve kortej yer aldı. Festival, ilçenin ahşap tekne yapımcılığı geleneğini yaşatan yıllık etkinliklerin başında geliyor.",
+              "Kurucaşile Büyük Liman"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-006",
+            "heading": "16. Uluslararası Bartın Drahna Yöresel Keşkek Festivali",
+            "paragraphs": [
+              "Drahna Çevre Kalkınma Eğitim Kültür ve Dayanışma Derneği'nin düzenlediği 16. Uluslararası Bartın Drahna Yöresel Keşkek Festivali, 25–26 Temmuz 2026 tarihlerinde Ulus'a bağlı Köklü Köyü'ndeki Dağbahçe Festival Alanı'nda yapıldı. İki gün süren etkinlikte keşkek konuklara ikram edildi. Festival, yöre halkını ve gelen misafirleri ortak sofrada buluşturdu.",
+              "Dağbahçe Festival Alanı, Köklü Köyü, Ulus"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-007",
+            "heading": "1. Uluslararası Kültür Sanat Festivali",
+            "paragraphs": [
+              "Bartın Belediyesi, 2026 yılında Çilek Festivali'nin yerine 1. Uluslararası Kültür Sanat Festivali'ni düzenledi. 19–22 Haziran 2026 tarihlerindeki festivalde Zakkum konseri, halk dansları gösterileri ve gastronomi etkinlikleri yer aldı. Program dört gün boyunca Bartın Merkez'de çeşitli etkinliklerle sürdü."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-008",
+            "heading": "11. Bartın Bisiklet Festivali",
+            "paragraphs": [
+              "Bartın Pedaldaşlar Bisiklet Kulübü Derneği'nin 11'incisini düzenlediği Bartın Bisiklet Festivali, 8–11 Ekim 2026 tarihlerinde Ulus merkezli olarak gerçekleştirildi. Ulus Belediyesi'nin desteklediği festivale Türkiye'nin 27 farklı ilinden 97 bisikletli katıldı. Katılımcılar, pedal çevirerek Ulus'un doğal ve kültürel güzelliklerini keşfetti.",
+              "Ulus (festival merkezi)"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-009",
+            "heading": "Türk Sanat Müziği Konseri",
+            "paragraphs": [
+              "Bartın Belediyesi'nin kültür ve sanat etkinlikleri kapsamında düzenlediği Türk Sanat Müziği Konseri, 29 Ocak 2026 Perşembe akşamı saat 19.30'da Bartın İl Kültür Müdürlüğü Büyük Salon'da verildi. Ücretsiz konserin koro şefliğini Nurcihan Kuşoğlu üstlendi. Programda Türk Sanat Müziği'nin seçkin eserleri seslendirildi.",
+              "Bartın İl Kültür Müdürlüğü Büyük Salon"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-010",
+            "heading": "BilimFest Bartın 2026",
+            "paragraphs": [
+              "TÜBİTAK 4007 desteğiyle düzenlenen BilimFest Bartın 2026, 15–17 Ekim 2026 tarihlerinde 09.00–17.00 saatleri arasında Bartın Üniversitesi Kutlubey Yerleşkesi'nde gerçekleştirildi. Sekiz tema altında 69 atölyenin yer aldığı festival, 50 binden fazla ziyaretçi hedefiyle kurgulandı. Etkinlik, bilimi ve teknolojiyi her yaştan katılımcı için erişilebilir kılmayı amaçladı.",
+              "Bartın Üniversitesi Kutlubey Yerleşkesi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-011",
+            "heading": "Ulus Doğa Festivali",
+            "paragraphs": [
+              "Ulus Belediyesi'nin etkinlik takviminde yer alan Ulus Doğa Festivali, ilçede düzenlenen açık hava festivallerinden biridir. Belediyenin yayımladığı takvimde son edisyonlar 8 Ağustos 2022 ve 18 Ağustos 2023 tarihlerinde görünüyor. Etkinliğin yeni dönem tarihi henüz açıklanmadı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-012",
+            "heading": "Sezer Sarıgöz Konseri",
+            "paragraphs": [
+              "Sezer Sarıgöz, 5 Aralık 2026 Cumartesi akşamı saat 21.00'de Bartın Merkez'deki Grand Palace Otel'de sahne alacak. Konserin biletleri 499 TL'den başlayan fiyatlarla Bubilet üzerinden satışta. Etkinlik, Aralık ayında kentte düzenlenecek konser programları arasında yer alıyor.",
+              "Grand Palace Otel, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-013",
+            "heading": "Lumera Trio: Sezen Aksu Şarkıları",
+            "paragraphs": [
+              "Lumera Trio, Sezen Aksu şarkılarından oluşan programıyla 10 Aralık 2026 Perşembe akşamı saat 20.30'da Bartın Kültür Merkezi'nde sahne alacak. Konserin bilet fiyatları 1000 TL'den başlıyor. Etkinlik, Bartın Kültür Merkezi'nin Aralık ayı programında yer alıyor.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-014",
+            "heading": "Palto (tiyatro oyunu)",
+            "paragraphs": [
+              "'Palto' adlı tiyatro oyunu, 13 Aralık 2026 Pazar akşamı saat 20.00'de Bartın Kültür Merkezi'nde sahnelenecek. Oyunun biletleri Bubilet üzerinden 908 TL fiyatla satışta. Etkinlik, kentin Aralık ayındaki tiyatro programının parçası.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-015",
+            "heading": "Mahşer-i Cümbüş (tiyatro oyunu)",
+            "paragraphs": [
+              "'Mahşer-i Cümbüş' adlı tiyatro oyunu, 20 Ocak 2027 Çarşamba akşamı saat 20.00'de Bartın Kültür Merkezi'nde sahnelenecek. Oyunun biletleri Bubilet üzerinden 1120 TL'den başlayan fiyatlarla satışta. Gösterim, Bartın Kültür Merkezi'nin 2027 kış programında yer alıyor.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/amasra-uluslararasi-sehir-festivali/",
+          "https://bartin.bel.tr/kultur-sanat-ve-cilek-festivali-basliyor",
+          "https://www.bartin.info/foto-galeri/cilek-festivali-tarih-oldu-unlu-isimler-bartina-geliyor",
+          "https://www.bartin.bel.tr/28-bartin-belediyesi-kitap-fuari-31-ekimde-kapilarini-aciyor",
+          "https://www.ulus.gov.tr/doga-kenti-ulus-lezzet-rotasi-festivali",
+          "https://www.bartinhergungazetesi.com/24-ahsap-tekne-ve-yat-festivali-basliyor/29224/",
+          "https://festivall.com.tr/uluslararasi-bartin-drahna-yoresel-keskek-festivali",
+          "https://www.ulus.bel.tr/16-uluslararasi-bartin-drahna-yoresel-keskek-festivali-coskuyla-gerceklestirildi/1656/",
+          "https://www.pedaldaslar.org/2026/10/",
+          "https://bartin.bel.tr/turk-sanat-muzigi-konserine-davet",
+          "https://bilimfest.bartin.edu.tr/",
+          "https://www.ulus.bel.tr/etkinlikler/",
+          "https://www.bubilet.com.tr/bartin"
+        ]
+      },
+      "en": {
+        "title": "Bartın Events & Festivals",
+        "summary": "Discover cultural festivals, local celebrations, nature walks and year-round experiences across Bartın and its districts.",
+        "content": "Discover cultural festivals, local celebrations, nature walks and year-round experiences across Bartın and its districts.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-events-001",
+            "heading": "5. Amasra Uluslararası Şehir Festivali",
+            "paragraphs": [
+              "The 5th Amasra International City Festival, organised by Amasra Municipality, took place in Amasra from 29 August to 1 September 2026. The four-day programme featured concerts, folk dance performances, theatre shows, a painting exhibition and talks. Events were held at Sefa Park, Boztepe and venues along the waterfront.",
+              "Sefa Park, Boztepe ve sahil şeridi, Amasra"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-002",
+            "heading": "Kültür Sanat ve Çilek Festivali",
+            "paragraphs": [
+              "Bartın Municipality's traditional Culture, Arts and Strawberry Festival was held in central Bartın from 31 May to 5 June 2025. Aydilge and Güliz Ayla performed during the programme, which ran at Cumhuriyet Square, Gazhane Park, the Municipal Social Facilities and the Provincial Culture Directorate's Grand Hall, alongside a gastronomy fair and other cultural events. In 2026 the municipality replaced it with an international culture and arts festival.",
+              "Cumhuriyet Meydanı, Gazhane Parkı, Belediye Sosyal Tesisleri ve İl Kültür Müdürlüğü Büyük Salon, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-003",
+            "heading": "28. Bartın Belediyesi Kitap Fuarı",
+            "paragraphs": [
+              "Held as part of the municipality's 150th anniversary programme, the 28th Bartın Municipality Book Fair opened at the Bartın Municipal Social Facilities from 31 October to 8 November 2026. Over nine days the fair hosted publisher stands, author signing sessions, literary talks, panels and workshops. It brought book lovers together for the 28th time as the city's longest-running book event.",
+              "Bartın Belediye Sosyal Tesisleri"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-004",
+            "heading": "Doğa Kenti Ulus Lezzet Rotası Festivali",
+            "paragraphs": [
+              "The Nature City Ulus Flavour Route Festival, organised by Ulus Municipality, was held at the Women's Market in Ulus on 10–11 October 2026. Local dishes were judged in six competition categories and prizes were awarded to the winners. The festival highlighted the district's local cuisine and food producers.",
+              "Kadınlar Pazaryeri, Ulus"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-005",
+            "heading": "24. Geleneksel Ahşap Tekne ve Yat Festivali",
+            "paragraphs": [
+              "The 24th Traditional Wooden Boat and Yacht Festival, organised by Kurucaşile Municipality, took place at Kurucaşile's Great Harbour on 1–2 August 2026, with stalls open from 31 July to 4 August. The programme included a concert by Ayna, a boat race and a cortege. The festival is one of the district's main annual events keeping its wooden boat-building tradition alive.",
+              "Kurucaşile Büyük Liman"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-006",
+            "heading": "16. Uluslararası Bartın Drahna Yöresel Keşkek Festivali",
+            "paragraphs": [
+              "The 16th International Bartın Drahna Local Keşkek Festival, organised by the Drahna Environment, Development, Education, Culture and Solidarity Association, was held at the Dağbahçe Festival Area in Köklü village of Ulus on 25–26 July 2026. Over the two days, keşkek was served to guests. The festival brought local residents and visitors together around a shared table.",
+              "Dağbahçe Festival Alanı, Köklü Köyü, Ulus"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-007",
+            "heading": "1. Uluslararası Kültür Sanat Festivali",
+            "paragraphs": [
+              "In 2026 Bartın Municipality replaced its Strawberry Festival with the 1st International Culture and Arts Festival. Held on 19–22 June 2026, the festival featured a Zakkum concert, folk dance performances and gastronomy events. The programme ran for four days with various activities in central Bartın."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-008",
+            "heading": "11. Bartın Bisiklet Festivali",
+            "paragraphs": [
+              "The 11th Bartın Cycling Festival, organised by the Bartın Pedaldaşlar Cycling Club Association, was held with Ulus as its base on 8–11 October 2026. Supported by Ulus Municipality, the festival brought together 97 cyclists from 27 different provinces of Türkiye. Participants explored Ulus's natural and cultural attractions by bike.",
+              "Ulus (festival merkezi)"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-009",
+            "heading": "Türk Sanat Müziği Konseri",
+            "paragraphs": [
+              "The Turkish Classical Music Concert, part of Bartın Municipality's culture and arts programme, was given on Thursday 29 January 2026 at 7:30 pm in the Grand Hall of the Bartın Provincial Culture Directorate. The free concert was conducted by choir master Nurcihan Kuşoğlu. The programme featured selected works of Turkish classical music.",
+              "Bartın İl Kültür Müdürlüğü Büyük Salon"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-010",
+            "heading": "BilimFest Bartın 2026",
+            "paragraphs": [
+              "BilimFest Bartın 2026, supported by the TÜBİTAK 4007 programme, took place at Bartın University's Kutlubey Campus from 15 to 17 October 2026, between 9 am and 5 pm. The festival offered 69 workshops under eight themes and was designed with a target of more than 50,000 visitors. It aimed to make science and technology accessible to participants of all ages.",
+              "Bartın Üniversitesi Kutlubey Yerleşkesi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-011",
+            "heading": "Ulus Doğa Festivali",
+            "paragraphs": [
+              "Listed on Ulus Municipality's events calendar, the Ulus Nature Festival is one of the district's open-air festivals. The municipality's published calendar shows the latest editions on 8 August 2022 and 18 August 2023. A date for the next edition has not yet been announced."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-012",
+            "heading": "Sezer Sarıgöz Konseri",
+            "paragraphs": [
+              "Sezer Sarıgöz will perform at the Grand Palace Hotel in central Bartın on Saturday 5 December 2026 at 9 pm. Tickets for the concert are on sale through Bubilet, starting at 499 TL. The event is among the concerts scheduled in the city in December.",
+              "Grand Palace Otel, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-013",
+            "heading": "Lumera Trio: Sezen Aksu Şarkıları",
+            "paragraphs": [
+              "Lumera Trio will perform a programme of Sezen Aksu songs at the Bartın Culture Centre on Thursday 10 December 2026 at 8:30 pm. Tickets for the concert start at 1000 TL. The event is part of the Bartın Culture Centre's December programme.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-014",
+            "heading": "Palto (tiyatro oyunu)",
+            "paragraphs": [
+              "The stage play 'Palto' (The Overcoat) will be performed at the Bartın Culture Centre on Sunday 13 December 2026 at 8 pm. Tickets are on sale through Bubilet at 908 TL. The event is part of the city's December theatre programme.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-events-015",
+            "heading": "Mahşer-i Cümbüş (tiyatro oyunu)",
+            "paragraphs": [
+              "The stage play 'Mahşer-i Cümbüş' will be performed at the Bartın Culture Centre on Wednesday 20 January 2027 at 8 pm. Tickets are on sale through Bubilet, starting at 1120 TL. The show is part of the Bartın Culture Centre's winter 2027 programme.",
+              "Bartın Kültür Merkezi"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/amasra-uluslararasi-sehir-festivali/",
+          "https://bartin.bel.tr/kultur-sanat-ve-cilek-festivali-basliyor",
+          "https://www.bartin.info/foto-galeri/cilek-festivali-tarih-oldu-unlu-isimler-bartina-geliyor",
+          "https://www.bartin.bel.tr/28-bartin-belediyesi-kitap-fuari-31-ekimde-kapilarini-aciyor",
+          "https://www.ulus.gov.tr/doga-kenti-ulus-lezzet-rotasi-festivali",
+          "https://www.bartinhergungazetesi.com/24-ahsap-tekne-ve-yat-festivali-basliyor/29224/",
+          "https://festivall.com.tr/uluslararasi-bartin-drahna-yoresel-keskek-festivali",
+          "https://www.ulus.bel.tr/16-uluslararasi-bartin-drahna-yoresel-keskek-festivali-coskuyla-gerceklestirildi/1656/",
+          "https://www.pedaldaslar.org/2026/10/",
+          "https://bartin.bel.tr/turk-sanat-muzigi-konserine-davet",
+          "https://bilimfest.bartin.edu.tr/",
+          "https://www.ulus.bel.tr/etkinlikler/",
+          "https://www.bubilet.com.tr/bartin"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

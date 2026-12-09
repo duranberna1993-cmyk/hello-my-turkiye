@@ -1,0 +1,399 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "education",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Eğitim Rehberi",
+        "summary": "Bartın Üniversitesi’nden okul öncesi, ilköğretim, lise, mesleki eğitim, halk eğitimi kursları ve kütüphanelere kadar eğitim olanaklarını inceleyin.",
+        "content": "Bartın Üniversitesi’nden okul öncesi, ilköğretim, lise, mesleki eğitim, halk eğitimi kursları ve kütüphanelere kadar eğitim olanaklarını inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-education-001",
+            "heading": "Bartın Üniversitesi: Birim Yapısına Genel Bakış",
+            "paragraphs": [
+              "Bartın Üniversitesi, kentin yükseköğretim yükünü tek başına taşıyan bir devlet üniversitesi. Üniversitenin ana sayfasında yayımlanan güncel birim listesine göre kurumda dokuz fakülte, bir yüksekokul, dört meslek yüksekokulu ve bir lisansüstü eğitim enstitüsü bulunuyor. Fakülteler Bartın Orman, Eğitim, Fen, İktisadi ve İdari Bilimler, İlahiyat, İnsan ve Toplum Bilimleri, Mühendislik-Mimarlık ve Tasarım, Sağlık Bilimleri ile Spor Bilimleri adlarını taşıyor. Yabancı Diller Yüksekokulu dil eğitimini, dört meslek yüksekokulu ise önlisans programlarını yürütüyor. Bunların yanında Rektörlüğe bağlı Bağımlılıkla Mücadele Ofisi, Ortak Dersler Bölümü ve on beş uygulama ve araştırma merkezi var; merkezler arasında sürekli eğitim, uzaktan eğitim, çocuk eğitimi, okul öncesi eğitim, kariyer planlama ve Türkçe öğretimi birimleri öne çıkıyor. Erasmus, Mevlana ve Farabi koordinatörlükleri de doğrudan rektörlüğe bağlı. İdari yapı daire başkanlıkları üzerinden işliyor; derslik ve laboratuvar altyapısının önemli bölümü Kutlubey Yerleşkesi'nde toplanmış, kütüphane binasındaki konferans salonu etkinliklerin merkezi durumunda. Üniversitenin ana sayfasında duyurduğu sonuçlara göre kurum, THE 2027 dünya sıralamasında 1201-1400 bandında, GreenMetric 2026 sıralamasında 169. sırada yer aldı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-002",
+            "heading": "Fakülteler ve Bölüm Yapısı: İhtisaslaşmaya Göre Şekillenen Kadro",
+            "paragraphs": [
+              "Bartın Üniversitesi'nin dokuz fakültesi, kentin ekonomik profiliyle örtüşen bir dağılım gösteriyor. Orman Fakültesi, Bartın'ın orman ürünleri ağırlıklı sanayisine dönük en eski uzmanlık alanı olarak öne çıkarken Eğitim, Fen, İnsan ve Toplum Bilimleri, İlahiyat ve Spor Bilimleri fakülteleri kentin öğretmen, araştırmacı ve kamu personeli ihtiyacına dönük programlar yürütüyor. Mühendislik, Mimarlık ve Tasarım Fakültesi ile İktisadi ve İdari Bilimler Fakültesi ise son yıllarda lojistik ekseninde büyüdü. Üniversitenin kendi yayımladığı bir habere göre 2018'de Mühendislik Fakültesinde Bilgisayar Mühendisliği ile Elektrik-Elektronik Mühendisliği, İktisadi ve İdari Bilimler Fakültesinde Uluslararası Ticaret ve Lojistik bölümleri; 2019'da ise Fen Fakültesi bünyesinde Matematik ile Bilgisayar Teknolojisi ve Bilişim Sistemleri bölümleri açıldı. Aynı dönemde YÖK'ün 100/2000 doktora bursu kapsamında Sürdürülebilir ve Akıllı Kentler alanında lisansüstü eğitim başlatıldı. Fakültelerin bölüm ve anabilim dalı envanteri ile öğrenci kontenjanları üniversitenin bilgi paketi üzerinden yayımlanıyor; bu rehberde yer verilen bölüm adları yalnızca kurumun kendi duyurularında adı geçenlerle sınırlı. Fakülte dergilerinin bir bölümü DergiPark üzerinden açık erişimle yayımlanıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-003",
+            "heading": "Meslek Yüksekokulları ve Yabancı Diller Yüksekokulu",
+            "paragraphs": [
+              "Bartın Üniversitesi'nde önlisans eğitimi dört meslek yüksekokulu üzerinden yürütülüyor: Bartın Meslek Yüksekokulu, Bartın Sağlık Hizmetleri Meslek Yüksekokulu, Bartın Organize Sanayi Bölgesi Meslek Yüksekokulu ve Ulus Meslek Yüksekokulu. Bu dörtlü yapı, üniversitenin ana sayfasında yayımlanan güncel akademik birim listesinde açıkça yer alıyor. Adlarından da anlaşılacağı gibi okullar farklı işlevleri üstleniyor: merkezdeki Bartın Meslek Yüksekokulu teknik ve sosyal önlisans programlarının ana gövdesini oluştururken Sağlık Hizmetleri Meslek Yüksekokulu sağlık alanına dönük programları topluyor; Organize Sanayi Bölgesi Meslek Yüksekokulu sanayi işletmeleriyle fiziksel yakınlık avantajı sunan bir yapı, Ulus Meslek Yüksekokulu ise ilçe ölçeğinde eğitim veren bir birim olarak öne çıkıyor. Önlisans programlarının tam listesi, kontenjanları ve yerleştirme koşulları üniversitenin öğrenci işleri biriminin yayımladığı program tablosunda ve bilgi paketinde yer alıyor. Lisans düzeyinde dil eğitimi ise tek yüksekokul olan Yabancı Diller Yüksekokulu'nda toplanmış durumda; bu birim hazırlık ve ortak dil derslerini yürütüyor. Bu rehberde meslek yüksekokullarının program envanteri ayrıntılandırılmadı, çünkü kurumun ana sayfası yalnızca okul adlarını listeliyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-004",
+            "heading": "Lisansüstü Eğitim: Tek Enstitü, Beş Program Türü",
+            "paragraphs": [
+              "Bartın Üniversitesi'nde lisansüstü eğitim tek çatı altında, Lisansüstü Eğitim Enstitüsü'nde yürütülüyor. Enstitünün sitesinde yayımlanan form ve mevzuat başlıkları, kurumun aynı anda birden fazla program türünü yönettiğini gösteriyor: doktora, tezli yüksek lisans, tezsiz yüksek lisans, uzaktan öğretim tezsiz yüksek lisans ve bütünleşik yüksek lisans. Bütünleşik program için ayrı bir uygulama esasları metni ve başvuru yapılabilecek program tablosu bulunuyor. Enstitü, anabilim dalları ve programlar sayfası üzerinden başvuru yapılabilecek alanların listesini yayımlıyor; öğrenim süreçleri, öğrenim ücretleri, mezuniyet yol haritası ve doktora yeterlik komitelerine ilişkin sayfalar da aynı çatı altında. Uluslararası öğrenciler için 2026-2027 akademik yılı bahar yarıyılı lisansüstü alım ilanı enstitünün duyuru listesinde yer alıyor. Kurumun son haberlerinden biri Çevre Mühendisliği yüksek lisans programının açıldığını duyuruyor. Enstitü üç dergi yayımlıyor: BUJER, JONAS ve JOMELIPS. Tez yazım kılavuzu, mazeret sınavı esasları ve önceki öğrenmelerin tanınmasına ilişkin belgeler de erişilebilir durumda. Doktora ve yüksek lisans kontenjanları ile giriş koşulları her dönem ayrı ilanla açıklanıyor; bu rehberde program sayısı verilmedi."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-005",
+            "heading": "İl Millî Eğitim Müdürlüğü: Adres, Telefon ve İlin Eğitim Tablosu",
+            "paragraphs": [
+              "Bartın'da örgün eğitimin taşra yönetimi İl Millî Eğitim Müdürlüğü'nde toplanıyor. Müdürlüğün ana sayfasında adres Gölbucağı Mahallesi Gazhane Caddesi No 6/3 Merkez/Bartın olarak, telefonlar ise 0 378 280 74 00 ve 0 378 280 74 23 biçiminde veriliyor. Aynı sayfadaki Sayılarla bölümü il genelindeki tabloyu özetliyor: 130 okul/kurum, 1.709 derslik, 2.104 öğretmen ve 38.689 öğrenci. Bu dört sayı, Aralık 2026'da erişilen ana sayfada yayımlandığı biçimiyle aktarılıyor; yıl belirtilmediği için Millî Eğitim Bakanlığı'nın yıllık resmî istatistikleriyle ayrıca karşılaştırılmalı. Müdürlük, Bakanlığın temel eğitim, ortaöğretim, mesleki ve teknik eğitim, din öğretimi, özel eğitim ve rehberlik, hayat boyu öğrenme ile özel öğretim hizmet birimlerine karşılık gelen şubeler üzerinden ilçelere ve okullara bağlanıyor. Merkez ilçenin yanı sıra Amasra, Kurucaşile ve Ulus ilçelerindeki okul yönetimleri bu yapı içinde koordine ediliyor. Müdürlük, e-Okul ve MEBBİS gibi merkezi sistemlerin il düzeyindeki işleyişinden de sorumlu. Kurumun sitesinde personel telefon rehberi, duyuru ve haber akışı ile kantin ihalesi gibi idari ilanlar düzenli olarak yayımlanıyor; ayrıntılı teşkilat şeması ise ana sayfada yer almıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-006",
+            "heading": "Okul Öncesi Eğitim: Anaokulları ve Üniversitenin Erken Çocukluk Birimi",
+            "paragraphs": [
+              "Bartın'da okul öncesi eğitim iki ayrı hat üzerinden yürüyor. Birinci hat, Millî Eğitim Bakanlığı'na bağlı anaokulları ile ilkokul bünyesindeki anasınıfları; bu kurumların kayıt, öğretmen atama ve denetim işleri İl Millî Eğitim Müdürlüğü üzerinden yürütülüyor. İkinci hat ise Bartın Üniversitesi'nin Okul Öncesi Eğitim Uygulama ve Araştırma Merkezi (OKONMER). Merkez, okul öncesi alanında yönetici ve öğretmenlere yönelik eğitimler ile ailelere yönelik eğitimleri ayrı başlıklar altında programlıyor; 23 Nisan Çocuk Şenliği ve sürdürülebilirlik temelli erken çocukluk eğitimi gibi etkinlikleri duyuru listesinde yer alıyor. Merkezin haber akışında 9. Uluslararası Okul Öncesi Eğitim Kongresi ile kendi yayını olan Kök ve Kanat dergisinin Kültür ve Çocuk sayısı öne çıkıyor. Doğal Abaküs adlı proje de merkezin toplumsal katkı başlığı altında izleniyor. Bu iki hat birbirini tamamlıyor: MEB tarafı zorunlu eğitime geçiş öncesi kurumsal çerçeveyi, üniversite tarafı ise öğretmen eğitimi ve araştırma desteğini sağlıyor. Ancak il genelindeki anaokulu ve anasınıfı sayısı, kayıt oranı ya da sınıf mevcudu gibi göstergeler erişilen resmî sayfalarda açıkça yer almıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-007",
+            "heading": "İlkokul ve Ortaokul: Zorunlu Eğitimin İl Genelindeki Görünümü",
+            "paragraphs": [
+              "Bartın'da ilkokul ve ortaokul kademesi, Türkiye'nin dört yıl ilkokul ve dört yıl ortaokuldan oluşan zorunlu eğitim düzenine göre işliyor. İl Millî Eğitim Müdürlüğü'nün ana sayfasındaki Sayılarla bölümü, il genelinde 130 okul/kurum, 1.709 derslik, 2.104 öğretmen ve 38.689 öğrenci bulunduğunu gösteriyor; bu toplam, okul öncesinden ortaöğretime kadar tüm kademeleri kapsıyor. Müdürlüğün duyuru akışı, ilkokul ve ortaokulların gündelik işleyişine dair somut izler taşıyor: Aralık 2026'da Merkez Çaydüzü İlkokulu, Merkez Atatürk İlkokulu, Merkez Fatih Ortaokulu ve Merkez Necip Fazıl Kısakürek Ortaokulu için kantin ihale ilanları yayımlandı. Bu dört okul, merkez ilçede eğitim veren kurumlar arasında yer alıyor. İlde ilkokul ve ortaokul düzeyinde kaç okul bulunduğuna dair kademe bazlı bir sayı, erişilen sayfada ayrıca verilmiyor; okul adresleri ve iletişim bilgileri Bakanlığın okul arama dizini ile e-Okul sistemi üzerinden sorgulanabiliyor. Veliler için kayıt, nakil ve devamsızlık süreçleri de aynı merkezi sistemler üzerinden yürüyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-008",
+            "heading": "Ortaöğretim ve Liseler: Fen Lisesinden Genel Ortaöğretime",
+            "paragraphs": [
+              "Bartın'da ortaöğretim, merkezi sınavla öğrenci alan fen liselerinden Anadolu liselerine ve mesleki-teknik kurumlara uzanan bir yelpazede örgütleniyor. İlin en bilinen kurumlarından Hasan Sabri Çavuşoğlu Fen Lisesi, kendi tanıtım sayfasında 25 öğretmen, 363 öğrenci ve 12 derslik bildiriyor; okul her yıl 90 öğrenci alıyor. Şiremirçavuş Mahallesi'nde, il merkezine yaklaşık 7 kilometre mesafede bulunan okulun telefonu 0378 228 85 50. Binasında fizik, kimya ve biyoloji laboratuvarları, bir bilgi teknolojileri sınıfı, kütüphane ve yemekhane var; eğitim dili Türkçe, yabancı dil olarak İngilizce ve ikinci yabancı dil olarak Almanca okutuluyor. Okul, TÜBİTAK projeleri ve yurt dışı proje faaliyetlerini başarılar bölümünde duyuruyor. Bu tek okul profili, ilin fen lisesi düzeyindeki kapasitesini göstermesi bakımından örnek; ancak il genelindeki lise sayısı, tür dağılımı ve yerleştirme puanları erişilen resmî sayfalarda toplu olarak yayımlanmıyor. Ortaöğretime geçiş, ülke genelinde olduğu gibi merkezi sınav sonuçları ve yerleştirme takvimine bağlı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-009",
+            "heading": "Mesleki ve Teknik Eğitim: Ortaöğretimden Önlisansa Uzanan Hat",
+            "paragraphs": [
+              "Bartın'da mesleki ve teknik eğitim tek bir kademede değil, birbirine bağlı iki halkada yürüyor. Ortaöğretim halkasında mesleki ve teknik Anadolu liseleri yer alıyor; bu okullar İl Millî Eğitim Müdürlüğü'nün yayımladığı 130 okul/kurum toplamının içinde sayılıyor. Bakanlığın mesleki eğitimi tanıtmak için kurduğu Mesleğim Hayatım portalı, İl Müdürlüğü'nün ana sayfasındaki proje bağlantıları arasında doğrudan yer alıyor; bu da ilin mesleki eğitim tanıtımında merkezi kampanyaya eklemlendiğini gösteriyor. İkinci halka üniversite tarafı: Bartın Organize Sanayi Bölgesi Meslek Yüksekokulu, adıyla sanayi işletmeleriyle kurulan kurumsal bağı işaret ediyor; Bartın Sağlık Hizmetleri Meslek Yüksekokulu ise sağlık alanındaki ara eleman ihtiyacına dönük programları topluyor. Bu iki okul, mesleki eğitimin hem üretim hem sağlık sektörüne bakan yüzünü temsil ediyor. Ancak il genelinde kaç mesleki ve teknik ortaöğretim kurumu bulunduğu, hangi alanlarda eğitim verildiği ve bu okulların döner sermaye üretim kapasitesi erişilen resmî sayfalarda ayrıntılandırılmıyor; okul bazlı program bilgisi için Bakanlığın okul dizini ve üniversitenin bilgi paketi esas alınmalı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-010",
+            "heading": "Bartın Halk Eğitimi Merkezi: Kurslar, Adres ve Tel Kırma Geleneği",
+            "paragraphs": [
+              "Bartın Halk Eğitimi Merkezi, kentte yaygın eğitimin en görünür kurumu. Merkez, Gölbucağı Mahallesi Gazhane Caddesi No 6/1 adresinde, İl Millî Eğitim Müdürlüğü ile aynı cadde üzerinde çalışıyor; telefonu 0378 227 49 38. Kurumun kendi sitesindeki istatistik kutusunda 5 derslik ve 13 öğretmen görünüyor. Kurs programının ağırlığını el sanatları ve dikiş oluşturuyor; sitedeki haber ve duyuru akışında El Sanatları Sergisi ile Dikiş Kursu Sergisi ayrı ayrı duyurulmuş. Bartın'ın imza el sanatı olan tel kırma, halk eğitimi kurslarında yaşatılan teknikler arasında anılıyor; gümüş telin kumaşa kırılarak işlendiği bu tekniğin kurs takvimi dönem dönem yenileniyor. Merkez aynı zamanda açık öğretim lisesi ve açık ortaokul kayıt ile kayıt yenileme işlemlerinin il merkezindeki adresi; 2026-2027 dönemi için bu duyuru sitede yayımlandı. Usta öğretici alımları da kurumun gündeminde: 2026-2027 eğitim öğretim yılı usta öğretici başvuru ilanı ve sıralama sonuçları duyurular arasında. Merkez, sene başı toplantısını usta öğreticilerle birlikte yaparak dönem planlamasını kursiyerlerden önce eğiticilerle paylaşıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-011",
+            "heading": "Bartın Bilim ve Sanat Merkezi: Üstün Yeteneklilerin Okul Dışı Eğitimi",
+            "paragraphs": [
+              "Bartın Bilim ve Sanat Merkezi (BİLSEM), üstün yetenekli öğrencilere örgün eğitimin yanında destek eğitim veren bir Millî Eğitim Bakanlığı kurumu. Merkez, Ağdacı Mahallesi Fakülte Caddesi No 121 adresinde, telefonu 0378 227 34 61. Kendi tanıtım sayfasındaki mevcut durum tablosuna göre 275 öğrenci, 16 öğretmen ve 11 derslik var; ayrıca 10 atölye, iki çok amaçlı salon, fen, kimya, biyoloji ve fizik laboratuvarları, kütüphane ve yemekhane bulunuyor. Eğitim normal öğretim biçiminde ve 15:30-20:05 saatleri arasında yürüyor; bu da derslerin öğrencilerin kendi okulları bittikten sonra yapıldığını gösteriyor. Merkezin vizyonu, hedef kitlesindeki üstün yetenekli öğrencilerin kapasitelerini üst düzeyde kullanmalarını sağlamak; misyonu ise zekâ, yaratıcılık, sanat, liderlik ya da özel akademik alanlarda yaşıtlarına göre yüksek performans gösteren öğrencilere yaşantısal eğitim vermek olarak tanımlanıyor. TÜBİTAK 4006 bilim şenlikleri ile 2204-A ve 2204-B araştırma projeleri yarışmaları kurumun etkinlik ve proje başlıkları arasında. Başarılar listesinde 2011-2012'den 2022-2023'e uzanan bölge dereceleri yer alıyor. Merkeze ulaşım için 07.30-20.00 arasında her yarım saatte bir belediye otobüsü çalışıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-012",
+            "heading": "Öğrenci Yaşamı: Yurt, Burs, Sağlık ve Kampüs Hizmetleri",
+            "paragraphs": [
+              "Bartın Üniversitesi, öğrenci yaşamını tek bir rehber sayfasında toplamak yerine ilgili birimlere dağıtmış durumda. Üniversitenin ana sayfasındaki öğrenci menüsünde barınma başlığı Yurt ve Konaklama adıyla bilgi paketi üzerinden yayımlanıyor; yanında Kütüphane, Yemek Listesi, Burs ve Kredi İşlemleri, Sağlık Hizmetleri, Spor Tesisleri ve Öğrenci Kulüpleri bağlantıları sıralanıyor. Bu yedi başlık, kampüs yaşamının kurumsal olarak hangi hizmetlere ayrıldığını gösteriyor: barınma ve beslenme, maddi destek, sağlık, spor ve sosyal örgütlenme. Sağlık, Kültür ve Spor Daire Başkanlığı açık ve kapalı spor salonlarını, sağlık hizmeti sayfasını ve yemek listesini yürütüyor; kütüphane ayrı bir daire başkanlığı olarak çalışıyor ve Kutlubey Yerleşkesi'ndeki binası konferans salonuyla etkinliklerin de merkezi. Sosyal taraf, öğrenci kulüplerinin etkinlik takviminde görünüyor: tanışma buluşmaları, kültür buluşması ve mülakat teknikleri semineri gibi başlıklar dönem içinde tekrarlanıyor. Kariyer Planlama Uygulama ve Araştırma Merkezi ile düzenlenen Kariyer ve İstihdam Günleri ise 12. kez takvime girmiş durumda. Barınma tarafında kaç yurt, kaç yatak kapasitesi bulunduğu ise erişilen sayfalarda sayı olarak verilmiyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-013",
+            "heading": "Erasmus+ ve Uluslararası Değişim: Üç Kulvar, Tek Koordinatörlük",
+            "paragraphs": [
+              "Bartın Üniversitesi'nin uluslararasılaşma ayağı, doğrudan rektörlüğe bağlı Erasmus Koordinatörlüğü'nde toplanıyor. Koordinatörlüğün sitesinde program üç kulvarda anlatılıyor: AB ülkeleriyle Erasmus+ kapsamında öğrenim, staj ve personel hareketliliği; KA171 ülkeleriyle yürütülen hareketlilik; ve Avrupa Dayanışma Programı. Kurumsal taraf Erasmus Üniversite Beyannamesi, politika beyannamesi, uluslararasılaşma politika belgesi ve uygulama el kitabıyla belgelenmiş durumda. 2026-2027 akademik yılı öğrenim ve staj hareketliliği ilanları 22 Ekim 2026'da yayımlandı; itiraz süreci sonrası nihai sonuçlar 27 Kasım 2026'da açıklandı. Personel hareketliliğinde ders verme ve eğitim alma ilanları ayrı ayrı numaralandırılarak duyuruluyor. Erasmus+ ile kariyer planlamayı birleştiren tanıtım toplantıları da düzenleniyor; 2026'da İskoçya'daki EAIE kongresine katılım haber olarak paylaşıldı. Koordinatörlük yalnız değil: Mevlana, Farabi ve Orhun koordinatörlükleri ile Uluslararası Öğrenci Ofisi aynı yapı içinde bağlantılı, birim koordinatörleri fakülte düzeyinde eşleştirilmiş. Lisansüstü Eğitim Enstitüsü de uluslararası öğrenciler için ayrı alım ilanı yayımlıyor; 2026-2027 bahar yarıyılı ilanı bunlardan biri."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-014",
+            "heading": "YÖK İhtisaslaşması: Akıllı Lojistik ve Bütünleşik Bölge Uygulamaları",
+            "paragraphs": [
+              "Bartın Üniversitesi, Yükseköğretim Kurulu'nun Bölgesel Kalkınma Odaklı Misyon Farklılaşması ve İhtisaslaşma Projesi kapsamında 24 Ocak 2020'de Akıllı Lojistik ve Bütünleşik Bölge Uygulamaları alanında ihtisaslaşma hakkı kazandı. Üniversitenin Kalite Koordinatörlüğü sitesinde yayımlanan habere göre başvuru, YÖK'te yapılan bir toplantıda kamuoyuna tanıtıldı; aynı dönemde Artvin Çoruh, Hitit, Kırklareli ve Yozgat Bozok üniversiteleri de ihtisaslaşan kurumlar arasına girdi. Rektörün açıklamasında gerekçe Filyos Limanı ve Endüstri Bölgesi Projesi'ne dayandırılıyor; 2017'den itibaren yürütülen araştırmaların ve Batı Karadeniz Kalkınma Ajansı'nın 2019 raporunun bu tercihi yönlendirdiği belirtiliyor. İhtisaslaşma alanını besleyen bölümler aynı metinde sıralanıyor: 2018'de Bilgisayar Mühendisliği, Elektrik-Elektronik Mühendisliği ve Uluslararası Ticaret ve Lojistik; 2019'da Matematik ile Bilgisayar Teknolojisi ve Bilişim Sistemleri. Lisansüstü tarafta 100/2000 doktora bursu kapsamında Sürdürülebilir ve Akıllı Kentler alanında eğitim başlatılmış. Rektör, ihtisaslaşmayı bir sonuç değil başlangıç olarak nitelendiriyor. Bu çerçeve, üniversitenin eğitim ve araştırma gündemini kentin lojistik geleceğine bağlayan en güçlü resmî dayanak olarak duruyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-015",
+            "heading": "Yabancı Dil Eğitimi: Yüksekokul, TÖMER ve Okul Düzeyi",
+            "paragraphs": [
+              "Bartın'da yabancı dil eğitimi kurumsal olarak üniversite ile okullar arasında paylaşılmış durumda. Üniversitede dil eğitiminin ana taşıyıcısı Yabancı Diller Yüksekokulu; kurumun tek yüksekokulu olarak hazırlık ve ortak dil derslerini yürütüyor. Yabancı öğrencilere Türkçe öğretimi ise ayrı bir birimde, Türkçe Öğretim Uygulama ve Araştırma Merkezi'nde yürütülüyor. Erasmus ve Farabi gibi değişim programlarına katılan öğrenciler için dil yeterliliği ayrı bir eşik oluşturuyor; Erasmus Koordinatörlüğü bu koşulları her dönem kendi ilanlarında duyuruyor. Ortaöğretimde dil eğitimi okul bazında farklılaşıyor: Hasan Sabri Çavuşoğlu Fen Lisesi İngilizceyi birinci, Almancayı ikinci yabancı dil olarak okutuyor ve dil derslerini fiber internet altyapısıyla destekliyor. Kentte özel dil kursları da bulunuyor; ancak bu rehberde tek tek doğrulanmış kurum adı verilmiyor. Kurs seçerken Millî Eğitim Bakanlığı'na bağlı özel öğretim kurumlarının güncel listesinin esas alınması gerekiyor. Üniversitenin sürekli eğitim merkezinin toplumun dil öğrenme talebine dönük ayrı bir program yürütüp yürütmediği ise erişilen sayfalarda açıkça belirtilmiyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-016",
+            "heading": "Çocuk Üniversitesi ve Çocuklara Dönük Eğitim Etkinlikleri",
+            "paragraphs": [
+              "Bartın Üniversitesi, çocuklara dönük eğitimi ayrı bir başlık olarak kurumsallaştırmış durumda. Ana sayfadaki birim listesinde Çocuk Eğitimi Uygulama ve Araştırma Merkezi ile Bartın Çocuk Üniversitesi adı verilen yapı ayrı ayrı yer alıyor; ikisi de rektörlüğe bağlı çalışıyor. Bu yapıların hedefi, çocukların üniversite ortamıyla erken yaşta tanışması ve bilimsel merakın okul dışı etkinliklerle beslenmesi. Aynı listede yer alan Okul Öncesi Eğitim Uygulama ve Araştırma Merkezi de çocuk odaklı çalışmalarıyla bu hattı tamamlıyor; merkezin duyuruları arasında 23 Nisan Çocuk Şenliği ve çocuk kültürüne ayrılmış Kök ve Kanat dergisi sayısı bulunuyor. Bilim tarafında ise BilimFest Bartın adı iki ayrı kurumun gündemine girmiş: İl Millî Eğitim Müdürlüğü Ekim 2026'da BilimFest Bartın etkinliklerini haber olarak duyurmuş, Lisansüstü Eğitim Enstitüsü de aynı projenin etkinliğini kendi haber akışına taşımış. Bu tablo, çocuk eğitiminin il genelinde hem üniversite hem Millî Eğitim hattında karşılık bulduğunu gösteriyor. Etkinlik takvimleri, yaş grupları ve kontenjan bilgileri ise erişilen sayfalarda ayrıntılı olarak yer almıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-017",
+            "heading": "Uzaktan Eğitim ve Dijital Ders Altyapısı",
+            "paragraphs": [
+              "Bartın Üniversitesi'nde uzaktan eğitim, ayrı bir merkez üzerinden yürütülüyor: Uzaktan Eğitim Uygulama ve Araştırma Merkezi, üniversitenin ana sayfasındaki uygulama ve araştırma merkezleri listesinde yer alıyor ve çevrim içi derslerin teknik altyapısından sorumlu tutuluyor. Kurumsal yapı içinde dijital işler tek merkezle sınırlı değil; dijital dönüşüm, bilgi işlem ve kütüphane hizmetleri ayrı koordinatörlük ve daire başkanlıkları olarak listeleniyor. Lisansüstü tarafta uzaktan öğretim, yüz yüze programların yanında ayrı bir seçenek olarak duruyor; Lisansüstü Eğitim Enstitüsü'nün sayfalarında uzaktan öğretim tezsiz yüksek lisans programları ayrıca duyuruluyor ve başvuru takvimi diğer programlarla birlikte ilan ediliyor. Bu yapı, çalışan öğrenciler ile kent dışında yaşayan adaylar için kampüse gelmeden lisansüstü eğitim alma imkânı anlamına geliyor. Ancak hangi programların uzaktan yürütüldüğü, canlı ders saatleri ve sınav gözetim yöntemleri erişilen ana sayfalarda ayrıntılandırılmıyor; bu bilgiler için enstitü ve merkez sayfalarının dönemlik duyurularının izlenmesi gerekiyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-018",
+            "heading": "Engelsiz Eğitim ve Öğrenci Destek Birimleri",
+            "paragraphs": [
+              "Bartın Üniversitesi'nin ana sayfasındaki birim listesi, engellilik ve öğrenci desteği konusunun tek bir ofise bırakılmadığını gösteriyor. Listedeki Engelsiz Öğrenci Birimi Koordinatörlüğü, engelli öğrencilerin eğitime erişimini kolaylaştırmakla görevli yapı olarak öne çıkıyor; aynı listeye Engelsiz Yaşam Alanı adlı bir birim daha eklenmiş. Akademik destek tarafında Özel Eğitim Uygulama ve Araştırma Merkezi ile Rehberlik ve Psikolojik Danışmanlık Uygulama ve Araştırma Merkezi ayrı ayrı yer alıyor; Bağımlılıkla Mücadele Ofisi ise önleyici çalışmaları üstlenen birim olarak listeleniyor. Bu dağılım, öğrencinin yalnız ders başarısına değil kampüs yaşamına katılımına da kurumsal karşılık verildiğini gösteriyor. Öte yandan erişilen sayfalarda birimlerin personel sayısı, verdiği hizmetin kapsamı, başvuru koşulları ve randevu düzeni gibi ayrıntılar bulunmuyor; engelli adayların kayıt öncesinde ilgili koordinatörlükle doğrudan iletişime geçmesi en sağlıklı yol olarak kalıyor."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.bartin.edu.tr/",
+          "https://lisansustu.bartin.edu.tr/",
+          "https://kalite.bartin.edu.tr/haberler/akilli-lojistik-ve-butunlesik-bolge-uygulamalari-alaninda-universitemiz-ihtisaslasmaya-hak-kazandi..html",
+          "https://bartin.meb.gov.tr/",
+          "https://okonmer.bartin.edu.tr/",
+          "https://bartinfenlisesi.meb.k12.tr/tema/okulumuz_hakkinda.php",
+          "https://bartinhalkegitim.meb.k12.tr/",
+          "https://bartinbilsem.meb.k12.tr/tema/okulumuz_hakkinda.php",
+          "https://erasmus.bartin.edu.tr/"
+        ]
+      },
+      "en": {
+        "title": "Bartın Education Guide",
+        "summary": "Explore education in Bartın from Bartın University to preschools, primary and high schools, vocational training, public courses and libraries.",
+        "content": "Explore education in Bartın from Bartın University to preschools, primary and high schools, vocational training, public courses and libraries.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-education-001",
+            "heading": "Bartın University: An Overview of Its Academic Units",
+            "paragraphs": [
+              "Bartın University is the state university that carries the city's entire higher-education load. According to the current unit list published on its homepage, the institution has nine faculties, one higher school, four vocational schools and one graduate education institute. The faculties are Bartın Forestry, Education, Science, Economics and Administrative Sciences, Theology, Humanities and Social Sciences, Engineering-Architecture and Design, Health Sciences, and Sports Sciences. The School of Foreign Languages handles language teaching, while the four vocational schools run associate-degree programmes. In addition, the Rectorate has a Dependency Prevention Office, a Department of Common Courses and fifteen application and research centres; among them, continuing education, distance education, children's education, preschool education, career planning and Turkish language teaching stand out. The Erasmus, Mevlana and Farabi coordinatorships also report directly to the Rectorate. Administrative work runs through department offices; much of the classroom and laboratory infrastructure is gathered at the Kutlubey Campus, where the conference hall in the library building serves as the hub for events. Results announced on the homepage place the university in the 1201-1400 band of the THE 2027 world rankings and 169th in the GreenMetric 2026 ranking."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-002",
+            "heading": "Faculties and Departments: A Structure Shaped by Specialisation",
+            "paragraphs": [
+              "The nine faculties of Bartın University are distributed in a way that mirrors the city's economic profile. The Faculty of Forestry stands out as the oldest area of expertise tied to Bartın's forest-products industry, while Education, Science, Humanities and Social Sciences, Theology and Sports Sciences run programmes aimed at the city's need for teachers, researchers and public servants. The Faculty of Engineering, Architecture and Design and the Faculty of Economics and Administrative Sciences, meanwhile, have grown around logistics in recent years. According to a news item published by the university, the Department of Computer Engineering and the Department of Electrical and Electronics Engineering were opened within the Faculty of Engineering in 2018, alongside International Trade and Logistics in the Faculty of Economics and Administrative Sciences; in 2019, Mathematics and Computer Technology and Information Systems were added under the Faculty of Science. In the same period, graduate education began in the field of Sustainable and Smart Cities under the Council of Higher Education's 100/2000 doctoral scholarship scheme. The full inventory of departments and student quotas is published through the university's information package; the department names given here are limited to those mentioned in the institution's own announcements. Some faculty journals are published with open access via DergiPark."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-003",
+            "heading": "Vocational Schools and the School of Foreign Languages",
+            "paragraphs": [
+              "Associate-degree education at Bartın University is delivered through four vocational schools: Bartın Vocational School, Bartın Health Services Vocational School, Bartın Organised Industrial Zone Vocational School and Ulus Vocational School. This four-part structure appears clearly in the current list of academic units on the university's homepage. As the names suggest, the schools serve different purposes: the central Bartın Vocational School forms the main body of technical and social associate programmes, the Health Services Vocational School gathers health-related programmes, the Organised Industrial Zone Vocational School offers the advantage of physical proximity to industrial firms, and Ulus Vocational School provides education at district level. The complete list of associate programmes, their quotas and placement conditions are published in the programme table issued by the university's student affairs office and in the information package. Language teaching at degree level is concentrated in the single higher school, the School of Foreign Languages, which runs preparatory and common language courses. This guide does not detail the programme inventory of the vocational schools, because the institution's homepage lists only the names of the schools."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-004",
+            "heading": "Graduate Education: One Institute, Five Programme Types",
+            "paragraphs": [
+              "Graduate education at Bartın University is run under a single roof, the Institute of Graduate Education. The forms and regulations listed on the institute's website show that the body manages several programme types at once: doctorate, master's with thesis, master's without thesis, distance-learning master's without thesis, and integrated master's. The integrated programme has its own set of application principles and a table of eligible programmes. Through its departments and programmes page, the institute publishes the fields open to application; pages on study processes, tuition fees, the graduation roadmap and doctoral proficiency committees sit under the same structure. For international students, the 2026-2027 academic year spring-semester graduate admission announcement appears in the institute's notice list. One of its recent news items announces the opening of a master's programme in Environmental Engineering. The institute publishes three journals: BUJER, JONAS and JOMELIPS. The thesis writing guide, rules for make-up examinations and documents on the recognition of prior learning are also accessible. Doctoral and master's quotas and entry requirements are announced separately each term; this guide gives no total number of programmes."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-005",
+            "heading": "Provincial Directorate of National Education: Address, Phone and the City's Schooling Figures",
+            "paragraphs": [
+              "In Bartın, the provincial administration of formal education is concentrated in the Provincial Directorate of National Education. On the directorate's homepage the address is given as Gölbucağı Mahallesi Gazhane Caddesi No 6/3, Merkez/Bartın, with telephone numbers 0 378 280 74 00 and 0 378 280 74 23. The figures block on the same page summarises the provincial picture: 130 schools and institutions, 1,709 classrooms, 2,104 teachers and 38,689 students. These four numbers are reproduced as published on the homepage accessed in December 2026; because no reference year is stated, they should be cross-checked against the Ministry of National Education's annual official statistics. The directorate links to districts and schools through branches that correspond to the Ministry's service units for basic education, secondary education, vocational and technical education, religious education, special education and guidance, lifelong learning, and private teaching institutions. Alongside the central district, school administrations in Amasra, Kurucaşile and Ulus are coordinated within this structure. The directorate is also responsible for the provincial operation of central systems such as e-Okul and MEBBİS. The website regularly publishes a staff telephone directory, news and announcements, and administrative notices such as school canteen tenders; a detailed organisation chart, however, does not appear on the homepage."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-006",
+            "heading": "Preschool Education: Kindergartens and the University's Early Childhood Centre",
+            "paragraphs": [
+              "Preschool education in Bartın runs along two separate tracks. The first consists of kindergartens attached to the Ministry of National Education and the preschool classes inside primary schools; enrolment, teacher assignment and inspection for these institutions are handled through the Provincial Directorate of National Education. The second track is the Preschool Education Application and Research Centre (OKONMER) at Bartın University. The centre programmes training for administrators and teachers separately from training for families, and its notice list includes events such as the 23 April Children's Festival and sustainability-based early childhood education. Its news feed highlights the 9th International Preschool Education Congress and the Culture and Child issue of its own journal, Kök ve Kanat. A project called Doğal Abaküs is also followed under the centre's social contribution heading. The two tracks complement each other: the Ministry side provides the institutional framework before compulsory schooling, while the university side supplies teacher training and research support. Figures such as the number of kindergartens and preschool classes across the province, enrolment rates or average class size, however, do not appear explicitly on the official pages consulted."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-007",
+            "heading": "Primary and Middle School: Compulsory Education Across the Province",
+            "paragraphs": [
+              "In Bartın, the primary and middle school stage follows Turkey's compulsory education scheme of four years of primary school and four years of middle school. The figures block on the Provincial Directorate of National Education's homepage indicates 130 schools and institutions, 1,709 classrooms, 2,104 teachers and 38,689 students across the province; this total covers every stage from preschool to secondary education. The directorate's announcement feed carries concrete traces of daily operations in primary and middle schools: in December 2026, canteen tender notices were published for Merkez Çaydüzü Primary School, Merkez Atatürk Primary School, Merkez Fatih Middle School and Merkez Necip Fazıl Kısakürek Middle School. These four are among the institutions serving the central district. A stage-by-stage figure for how many primary and middle schools operate in the province is not given separately on the page consulted; school addresses and contact details can be queried through the Ministry's school directory and the e-Okul system. Enrolment, transfer and attendance processes for parents also run through the same central systems."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-008",
+            "heading": "Secondary Education: From the Science High School to General Upper Secondary",
+            "paragraphs": [
+              "Secondary education in Bartın is organised across a spectrum that runs from science high schools admitting students by central examination to Anatolian high schools and vocational-technical institutions. One of the city's best-known institutions, Hasan Sabri Çavuşoğlu Science High School, reports 25 teachers, 363 students and 12 classrooms on its own introductory page; the school admits 90 students each year. Located in Şiremirçavuş district about seven kilometres from the city centre, the school can be reached on 0378 228 85 50. Its building contains physics, chemistry and biology laboratories, an information technology classroom, a library and a canteen; teaching is in Turkish, with English as the foreign language and German as the second foreign language. The school announces its TÜBİTAK projects and international project activities in its achievements section. This single school profile is useful as an example of the city's capacity at science high school level; however, the number of high schools across the province, their distribution by type and their placement scores are not published collectively on the official pages consulted. Transition to secondary education depends, as nationwide, on central examination results and the placement calendar."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-009",
+            "heading": "Vocational and Technical Education: From Upper Secondary to Associate Degrees",
+            "paragraphs": [
+              "Vocational and technical education in Bartın does not sit at a single level but runs through two connected rings. The upper secondary ring consists of vocational and technical Anatolian high schools; these schools are counted within the total of 130 schools and institutions published by the Provincial Directorate of National Education. The Mesleğim Hayatım portal, set up by the Ministry to promote vocational education, appears directly among the project links on the directorate's homepage, which shows that the province is attached to the central promotional campaign. The second ring is on the university side: Bartın Organised Industrial Zone Vocational School signals in its name the institutional tie built with industrial firms, while Bartın Health Services Vocational School gathers programmes aimed at the demand for intermediate health staff. Together the two schools represent the production-facing and health-facing sides of vocational education. The number of vocational and technical upper secondary institutions across the province, the fields in which they teach and their revolving-fund production capacity, however, are not detailed on the official pages consulted; for school-level programme information, the Ministry's school directory and the university's information package should be used as the basis."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-010",
+            "heading": "Bartın Public Education Centre: Courses, Address and the Tel Kırma Tradition",
+            "paragraphs": [
+              "Bartın Public Education Centre is the most visible institution of non-formal education in the city. It operates at Gölbucağı Mahallesi Gazhane Caddesi No 6/1, on the same street as the Provincial Directorate of National Education, and can be reached on 0378 227 49 38. The statistics box on its own website shows five classrooms and thirteen teachers. Handicrafts and sewing make up the bulk of the course programme; the site's news and announcement feed separately publicises a Handicrafts Exhibition and a Sewing Course Exhibition. Tel kırma, Bartın's signature craft, is counted among the techniques kept alive in public education courses; the schedule for this technique, in which silver wire is bent and stitched into cloth, is renewed each term. The centre is also the central-district address for enrolment and re-registration in open upper secondary and open middle school; an announcement for the 2026-2027 term was published on the site. Recruitment of part-time instructors is likewise on the agenda: the 2026-2027 instructor application notice and the ranking results appear among the announcements. The centre holds its start-of-year meeting together with its instructors, sharing the term plan with trainers before it reaches trainees."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-011",
+            "heading": "Bartın Science and Art Centre: Out-of-School Education for Gifted Students",
+            "paragraphs": [
+              "Bartın Science and Art Centre (BİLSEM) is a Ministry of National Education institution providing supplementary education to gifted students alongside their formal schooling. It is located at Ağdacı Mahallesi Fakülte Caddesi No 121 and can be reached on 0378 227 34 61. According to the current-status table on its own introductory page, it has 275 students, 16 teachers and 11 classrooms, plus ten workshops, two multi-purpose halls, science, chemistry, biology and physics laboratories, a library and a canteen. Teaching follows the normal daytime model but runs between 15:30 and 20:05, which shows that classes take place after students finish at their own schools. The centre's vision is to enable gifted students in its target group to use their capacities at the highest level; its mission is defined as giving experiential education to students who perform well above their peers in intelligence, creativity, art, leadership or specific academic fields. TÜBİTAK 4006 science festivals and the 2204-A and 2204-B research project competitions appear among the institution's activities and projects. Its list of achievements includes regional placings stretching from 2011-2012 to 2022-2023. A municipal bus serves the centre every half hour between 07:30 and 20:00."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-012",
+            "heading": "Student Life: Housing, Scholarships, Health and Campus Services",
+            "paragraphs": [
+              "Bartın University spreads student life across the relevant units rather than gathering it on a single guide page. In the student menu on the university's homepage, the housing heading is published as Yurt ve Konaklama through the information package, alongside links to the Library, the daily menu, Scholarship and Loan Procedures, Health Services, Sports Facilities and Student Clubs. These seven headings show how campus life is institutionally divided: accommodation and food, financial support, health, sport and social organisation. The Department of Health, Culture and Sports runs the indoor and outdoor sports halls along with the health service page and the meal list; the library operates as a separate department office, and its building at the Kutlubey Campus, with its conference hall, is also the hub for events. The social side appears in the clubs' event calendar: welcome meetings, a culture gathering and a seminar on interview techniques recur during the term. The Career and Employment Days, organised with the Career Planning Application and Research Centre, have reached their twelfth edition. How many dormitories exist and what bed capacity they offer is not given as a figure on the pages consulted."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-013",
+            "heading": "Erasmus+ and International Exchange: Three Tracks, One Coordinator's Office",
+            "paragraphs": [
+              "Bartın University's internationalisation effort is concentrated in the Erasmus Coordinator's Office, which reports directly to the Rectorate. The office's website describes the programme along three tracks: study, traineeship and staff mobility with EU countries under Erasmus+; mobility with KA171 countries; and the European Solidarity Corps. The institutional side is documented through the Erasmus Charter for Higher Education, a policy statement, an internationalisation policy document and an implementation handbook. The study and traineeship mobility calls for the 2026-2027 academic year were published on 22 October 2026, and the final results after the appeals process were announced on 27 November 2026. Staff mobility calls for teaching and for training are announced separately, each with its own reference number. Information meetings that combine Erasmus+ with career planning are also held; participation in the EAIE congress in Scotland in 2026 was shared as news. The office does not stand alone: the Mevlana, Farabi and Orhun coordinatorships and the International Student Office are linked within the same structure, and departmental coordinators are matched at faculty level. The Institute of Graduate Education also publishes separate admission announcements for international students; the 2026-2027 spring semester call is one of them."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-014",
+            "heading": "YÖK Specialisation: Smart Logistics and Integrated Regional Applications",
+            "paragraphs": [
+              "On 24 January 2020, Bartın University earned the right to specialise in Smart Logistics and Integrated Regional Applications under the Council of Higher Education's Regional Development-Oriented Mission Differentiation and Specialisation Project. According to a news item published on the university's Quality Coordinator's Office website, the application was introduced to the public at a meeting held at the Council; in the same period, Artvin Çoruh, Hitit, Kırklareli and Yozgat Bozok universities also joined the ranks of specialising institutions. In the Rector's statement the rationale rests on the Filyos Port and Industrial Zone Project; research carried out since 2017 and a 2019 report by the Western Black Sea Development Agency are said to have shaped the choice. The departments feeding this area are listed in the same text: Computer Engineering, Electrical and Electronics Engineering and International Trade and Logistics in 2018; Mathematics and Computer Technology and Information Systems in 2019. On the graduate side, teaching began in Sustainable and Smart Cities under the 100/2000 doctoral scholarship scheme. The Rector describes specialisation not as a result but as a beginning. This framework remains the strongest official basis linking the university's teaching and research agenda to the city's logistics future."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-015",
+            "heading": "Foreign Language Teaching: The Language School, TÖMER and Schools",
+            "paragraphs": [
+              "In Bartın, foreign language teaching is institutionally shared between the university and the schools. At the university the main carrier is the School of Foreign Languages, which as the institution's only higher school runs preparatory and common language courses. Teaching Turkish to international students sits in a separate unit, the Turkish Language Teaching Application and Research Centre. For students joining exchange programmes such as Erasmus and Farabi, language proficiency forms a further threshold; the Erasmus Coordinator's Office announces these conditions in its calls each term. In upper secondary education, language teaching varies by school: Hasan Sabri Çavuşoğlu Science High School teaches English as the first foreign language and German as the second, supporting language lessons with a fibre internet connection. Private language courses also exist in the city; this guide, however, does not name individually verified institutions. When choosing a course, the current list of private teaching institutions affiliated with the Ministry of National Education should be taken as the basis. Whether the university's continuing education centre runs a separate programme aimed at the public's demand for language learning is not stated explicitly on the pages consulted."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-016",
+            "heading": "Children's University and Educational Activities for Children",
+            "paragraphs": [
+              "Bartın University has institutionalised education for children as a separate heading. In the unit list on its homepage, the Children's Education Application and Research Centre and the body known as Bartın Children's University appear as distinct entries, both reporting to the Rectorate. Their aim is for children to meet the university environment at an early age and for scientific curiosity to be nourished through out-of-school activities. The Preschool Education Application and Research Centre, also on the same list, completes this line with its child-focused work; its announcements include the 23 April Children's Festival and an issue of the Kök ve Kanat journal devoted to children's culture. On the science side, the name BilimFest Bartın has entered the agenda of two separate institutions: the Provincial Directorate of National Education reported the BilimFest Bartın events as news in October 2026, and the Institute of Graduate Education carried the same project's event in its own news feed. The picture shows that education for children finds a counterpart across the province on both the university and the Ministry of National Education tracks. Event calendars, age groups and quota information, however, are not set out in detail on the pages consulted."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-017",
+            "heading": "Distance Education and the Digital Course Infrastructure",
+            "paragraphs": [
+              "At Bartın University, distance education is run through a dedicated centre: the Distance Education Application and Research Centre appears in the list of application and research centres on the university's homepage and is responsible for the technical infrastructure of online courses. Within the institutional structure, digital work is not confined to a single centre; digital transformation, data processing and library services are listed as separate coordinatorships and department offices. On the graduate side, distance teaching stands as a separate option alongside face-to-face programmes; the Institute of Graduate Education's pages announce distance-taught non-thesis master's programmes separately, and their application calendar is published together with the others. For working students and candidates living outside the city, this means the chance to pursue graduate study without coming to campus. Which programmes are actually delivered at a distance, the live class hours and the examination proctoring arrangements, however, are not detailed on the main pages consulted; for that information the termly announcements of the institute and the centre need to be followed."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-education-018",
+            "heading": "Accessible Education and Student Support Units",
+            "paragraphs": [
+              "The list of units on Bartın University's homepage shows that disability and student support are not left to a single office. The Coordinator's Office for Students with Disabilities stands out as the body tasked with easing access to education for students with disabilities; a further unit named Accessible Living Space has been added to the same list. On the academic support side, the Special Education Application and Research Centre and the Guidance and Psychological Counselling Application and Research Centre appear separately, while the Addiction Prevention Office is listed as the unit responsible for preventive work. This distribution suggests an institutional response not only to academic success but also to participation in campus life. On the other hand, the pages consulted do not contain details such as the units' staffing, the scope of the service provided, application conditions or appointment arrangements; for candidates with disabilities, contacting the relevant coordinator's office directly before enrolment remains the soundest route."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.bartin.edu.tr/",
+          "https://lisansustu.bartin.edu.tr/",
+          "https://kalite.bartin.edu.tr/haberler/akilli-lojistik-ve-butunlesik-bolge-uygulamalari-alaninda-universitemiz-ihtisaslasmaya-hak-kazandi..html",
+          "https://bartin.meb.gov.tr/",
+          "https://okonmer.bartin.edu.tr/",
+          "https://bartinfenlisesi.meb.k12.tr/tema/okulumuz_hakkinda.php",
+          "https://bartinhalkegitim.meb.k12.tr/",
+          "https://bartinbilsem.meb.k12.tr/tema/okulumuz_hakkinda.php",
+          "https://erasmus.bartin.edu.tr/"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

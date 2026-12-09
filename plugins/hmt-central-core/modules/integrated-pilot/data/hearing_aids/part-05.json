@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "hearing_aids",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak İşitme Cihazları ve Uygulama Merkezleri Rehberi",
+        "summary": "İşitme cihazı merkezinin yetkisini ve satış sonrası hizmetlerini randevu öncesinde kontrol edin.",
+        "content": "Zonguldak’ta bir işitme cihazı merkeziyle görüşürken önce işletmenin açık adresini ve işitme cihazı uygulaması için yetki durumunu sorun. Yetkilendirme konusunda Türkiye İlaç ve Tıbbi Cihaz Kurumunun ilgili birimi ile İl Sağlık Müdürlüğünün resmî kanallarını kullanabilirsiniz.\n\nBirden fazla merkezle görüşüyorsanız randevu, uyarlama ve takip koşullarını, cihazın garanti ve servis bilgilerini yazılı isteyin. İlçenizden gidiş dönüşü ve sonraki kontrol ziyaretlerini de hesaba katın.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Ölçüm ve uygulama için hazırlık",
+            "paragraphs": [
+              "Elinizde işitme testi veya hekiminizden rapor varsa ilk görüşmede hangi belgelerin gerekli olduğunu sorun. Cihazı hangi ortamlarda kullanacağınızı anlatın. Uygulama, deneme ve takip süreçlerini işitme merkezinden öğrenin."
+            ]
+          },
+          {
+            "heading": "Sonraki ziyaretleri de düşünün",
+            "paragraphs": [
+              "İlk teslimin yanında ayar, bakım, pil veya şarj donanımı ve servis sürecini sorun. Kontrol randevuları tekrar gerekecekse konuma ulaşımı ve servis için cihazı ne kadar süre bırakmanız gerekebileceğini değerlendirin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Hearing Aid Centres and Services in Zonguldak",
+        "summary": "Check the hearing aid centre’s authorisation and after-sales support before booking.",
+        "content": "When contacting a hearing aid centre in Zonguldak, ask for its address and check its authorisation for fitting services. The national medicines and medical devices agency and the provincial health directorate provide official regulatory information.\n\nWhen comparing centres, ask in writing about appointments, fitting and follow-up, as well as warranty and repairs. Consider travel from your district and how you would return for follow-up visits.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Prepare for a fitting",
+            "paragraphs": [
+              "If you have a hearing test or a clinician’s report, ask which documents the centre needs. Describe the environments where you expect to use the device. Ask how fitting, trials and follow-up are arranged."
+            ]
+          },
+          {
+            "heading": "Think about later visits",
+            "paragraphs": [
+              "As well as the initial delivery, ask about adjustments, maintenance, batteries or charging equipment and servicing. If follow-up visits are expected, consider travel to the centre and how long the device might need to stay there for repairs."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

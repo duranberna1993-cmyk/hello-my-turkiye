@@ -1,0 +1,68 @@
+<?php
+if (!defined('ABSPATH')) { exit; }
+
+final class HMT_IP_Health_Guide {
+    public const TOPICS = array('hospitals','dentistry','pharmacies','private_clinics','opticians','hearing_aids','medical','psychology');
+
+    public static function labels($lang) {
+        return $lang === 'en'
+            ? array('health'=>'Healthcare Guide', 'hospitals'=>'Hospitals')
+            : array('health'=>'Sağlık Rehberi', 'hospitals'=>'Hastaneler');
+    }
+
+    public static function data($city, $key, $lang) {
+        static $pool;
+        if ($pool === null) {
+            $path = dirname(__DIR__) . '/data/health-directory.json';
+            $pool = is_readable($path) ? json_decode(file_get_contents($path), true) : array();
+        }
+        $row = $pool[$city][$key][$lang] ?? null;
+        if (!is_array($row) || ($row['editorial_status'] ?? '') !== 'approved') { return null; }
+        return $row + array('city'=>$city, 'topic'=>$key, 'lang'=>$lang);
+    }
+
+    public static function cards($root, $lang, $rows) {
+        if (!$root || !$rows) { return; }
+        $en = $lang === 'en';
+        echo '<section id="hmtip-health-categories"><h2 class="hmtip__sectiontitle">'
+            . esc_html($en ? 'What are you looking for?' : 'Ne Arıyorsunuz?') . '</h2><div class="hmtip__grid hmtmotion__health-cards">';
+        foreach ($rows as $key => $row) {
+            $url = add_query_arg('hmt_konu', $key, get_permalink($root));
+            echo '<article class="hmtip__card"><div class="hmtip__cardhead"><h3><a href="' . esc_url($url) . '">'
+                . esc_html($row['label']) . '</a></h3></div><p>' . esc_html($row['summary'])
+                . '</p><a class="hmtip__link" href="' . esc_url($url) . '" aria-label="'
+                . esc_attr(($en ? 'Open the guide: ' : 'Rehberi aç: ') . $row['label']) . '">'
+                . esc_html($en ? 'Open the guide' : 'Rehberi aç') . ' →</a></article>';
+        }
+        echo '</div></section>';
+    }
+
+    public static function directory($city, $key, $lang) {
+        $en = $lang === 'en';
+        $links = HMT_IP_Motion_City::business_pages($lang);
+        if ($en) { $links += HMT_IP_Motion_City::business_pages('tr'); }
+        $records = HMT_IP_Integrations_070::businesses(array(), $city, $lang, $key);
+        echo '<section class="hmtmotion__topic-section hmtmotion__health-directory" id="hmtip-health-directory"><h3>'
+            . esc_html($en ? 'Local provider directory' : 'Yerel sağlık ve işletme rehberi') . '</h3>';
+        if ($records) {
+            echo '<ul>';
+            foreach ($records as $record) {
+                echo '<li><a href="' . esc_url($record['url']) . '">' . esc_html($record['title']) . '</a></li>';
+            }
+            echo '</ul>';
+        } else {
+            echo '<p>' . esc_html($en ? 'There are no verified directory entries to show here yet. See the official sources in this guide.'
+                : 'Bu başlıkta gösterilecek doğrulanmış rehber kaydı henüz yok. Kurum bilgileri için sayfadaki resmî kaynaklara bakabilirsiniz.') . '</p>';
+        }
+        if ($links) {
+            echo '<p>' . esc_html($en ? 'Providers can submit or update their public contact, location and service details through the business directory.'
+                : 'Kurum ve işletme sahipleri açık iletişim, konum ve hizmet bilgilerini işletme rehberinden ekleyebilir ve güncelleyebilir.') . '</p><div class="hmtmotion__topic-actions">';
+            foreach ($links as $action => $link) {
+                $label = $action === 'add' ? ($en ? 'Add your business' : 'İşletmeni Ekle') : ($en ? 'Business dashboard' : 'İşletme Girişi');
+                echo '<a href="' . esc_url($link['url']) . '">' . esc_html($label) . ' →</a>';
+            }
+            echo '</div>';
+        }
+        echo '</section>';
+    }
+}

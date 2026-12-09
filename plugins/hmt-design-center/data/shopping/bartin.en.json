@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "province": "bartin",
+  "language": "en",
+  "seo": {
+    "title": "Bartın Shopping Guide | Bazaars, Tel Kırma and Regional Products",
+    "description": "Explore Bartın’s central bazaars, Galla Pazarı, Amasra Çekiciler Bazaar, Bartın Tel Kırma crafts, Kurucaşile wooden boat workshops and local shopping businesses."
+  },
+  "hero": {
+    "kicker": "HELLO MY TÜRKİYE · BARTIN",
+    "title": "Bartın Shopping Guide",
+    "summary": "Vibrant bazaars, tel kırma craftsmanship and Black Sea regional products",
+    "cta_primary": "Discover businesses",
+    "cta_secondary": "Introduce your business"
+  },
+  "intro": {
+    "lead": "Shopping in Bartın brings together centuries-old bazaar life, district handicrafts and local producer markets. Browse shops along Hükümet Caddesi and the historic Galla Pazarı in the centre, discover woodcraft and tel kırma work in Amasra’s Çekiciler Bazaar, and explore Kurucaşile’s traditional wooden boat-building heritage.",
+    "nav": [
+      {
+        "href": "#hmtshop-carsi",
+        "label": "Bazaars and markets"
+      },
+      {
+        "href": "#hmtshop-zanaat",
+        "label": "Handicrafts"
+      },
+      {
+        "href": "#hmtshop-pazar",
+        "label": "Regional products"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "hmtshop-carsi",
+      "kicker": "01 · CITY SHOPPING STOPS",
+      "title": "Historic bazaars, streets and Amasra Çekiciler Bazaar",
+      "paragraphs": [
+        "In central Bartın, Yukarı Çarşı, Hükümet Caddesi, Şadırvan Caddesi, Kemerköprü and Piryancılar form the main shopping streets for everyday goods, clothing, books and gifts.",
+        "In Amasra, the historic Çekiciler Bazaar lines stone lanes with gift shops, carved woodenware and tel kırma stalls."
+      ],
+      "alt": "Traditional bazaar and local product stalls"
+    },
+    {
+      "id": "hmtshop-zanaat",
+      "kicker": "02 · IN THE FOOTSTEPS OF CRAFTSPEOPLE",
+      "title": "Bartın Tel Kırma and traditional handicrafts",
+      "paragraphs": [
+        "Geographically indicated Bartın Tel Kırma is a distinctive embroidery tradition made by working silver or copper wire into fine tulle with a special needle. Shawls, runners, bags and decorative panels can be explored in workshops in the centre and Amasra.",
+        "Hand-carved boxwood and linden spoons, kitchenware and wooden keepsakes in Amasra are another living part of the province’s craft heritage."
+      ],
+      "alt": "Traditional handicraft production"
+    },
+    {
+      "id": "hmtshop-pazar",
+      "kicker": "03 · BLACK SEA BOUNTY",
+      "title": "Galla Pazarı, Covered Market and district markets",
+      "paragraphs": [
+        "The historic Galla Pazarı (women producers’ market) and Bartın Municipality Covered Market on Davut Fırıncıoğlu Caddesi in Kemerköprü are the heart of fresh village dairy, seasonal produce and homemade foods.",
+        "Across the central district, neighbourhood markets operate in Hendekyanı, Cumhuriyet Mahallesi, Toki, Gölbucağı, Elmalık, Kemer and Orduyeri alongside Kozcağız Public Market and Kozcağız Village Market; Amasra Market and Ulus Abdipaşa Market serve their districts."
+      ],
+      "alt": "Local producer market stalls"
+    },
+    {
+      "id": "hmtshop-tekne",
+      "kicker": "04 · KURUCAŞİLE MARITIME HERITAGE",
+      "title": "Ovatekkeönü Wooden Boat and Yacht Workshops",
+      "paragraphs": [
+        "Along the Kurucaşile and Tekkeönü coastline, the Ovatekkeönü Wooden Boat and Yacht Workshops area preserves generations of traditional wooden boat and gulet craftsmanship.",
+        "Because these yards are active production areas, check visiting hours in advance and follow workshop safety guidance."
+      ],
+      "alt": "Traditional woodworking and maritime craft"
+    },
+    {
+      "id": "hmtshop-kitap",
+      "kicker": "05 · BOOKS AND CULTURAL STOPS",
+      "title": "Long-standing bookshops, second-hand books and stationery",
+      "paragraphs": [
+        "Central Bartın’s historic bookshops (dating back to 1925), second-hand book stores and stationery shops in both the centre and Amasra offer local publications alongside everyday school and office supplies."
+      ],
+      "alt": "Shelves of books in a local bookshop"
+    },
+    {
+      "id": "hmtshop-yoresel",
+      "kicker": "06 · GIFTS FROM NATURE AND PANTRY",
+      "title": "Bartın bay leaf, halva, spices and pantry goods",
+      "paragraphs": [
+        "Natural bay leaf products harvested from Bartın’s coastal hills, traditional halva and confectionery, and spices, chestnuts, linden and molasses sold by local herbalists make authentic regional gifts."
+      ],
+      "alt": "Traditional sweets and regional pantry products"
+    },
+    {
+      "id": "hmtshop-ipucu",
+      "kicker": "07 · SMART AND SAFE SHOPPING",
+      "title": "Market days, transport and payment tips",
+      "paragraphs": [
+        "District and neighbourhood market days can change with municipal schedules, so confirm opening days before visiting. Carry some cash for small workshops and market stalls, and check minibus schedules when planning trips between central Bartın, Amasra and Kurucaşile."
+      ],
+      "alt": "Customer paying at a local shop terminal"
+    }
+  ],
+  "directory_heading": "Bartın Shopping Businesses",
+  "cta": {
+    "kicker": "SUPPORT LOCAL BUSINESSES",
+    "title": "Do you have a business in Bartın?",
+    "text": "Add your shop, workshop, bookshop or regional product business to the Hello My Türkiye directory. You can create a basic listing free of charge or claim your existing profile to keep your details up to date.",
+    "button": "Add Your Business Free →"
+  }
+}

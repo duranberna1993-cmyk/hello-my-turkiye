@@ -1,0 +1,107 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "dentistry",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Ağız ve Diş Sağlığı Rehberi",
+        "summary": "Zonguldak merkez ve Karadeniz Ereğli’de kamu ağız ve diş sağlığı birimlerini inceleyin.",
+        "content": "Zonguldak İl Sağlık Müdürlüğünün kamu hastaneleri listesinde Zonguldak Ağız ve Diş Sağlığı Merkezi ile Karadeniz Ereğli Ağız ve Diş Sağlığı Merkezi bulunuyor. Ereğli merkezi için Müdürlük, Mayıs 2026’da Ömerli Mahallesi’ndeki yeni binayı duyurdu. Yol tarifi almadan önce seçtiğiniz kurumun güncel adresini kontrol edin.\n\nKamu randevusu ararken MHRS’de Zonguldak ilini ve uygun kurumu seçin. Çocuk, erişilebilirlik veya özel hizmet ihtiyacı varsa randevu almadan önce ilgili birimin hizmet kapsamını kurumdan öğrenin.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+          "https://zonguldakism.saglik.gov.tr/TR-384610/zonguldak-kdz-eregli-agiz-ve-dis-sagligi-merkezimiz-yeni-binasinda-hizmet-verecek.html",
+          "https://mhrs.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Randevunun kapsamını öğrenin",
+            "paragraphs": [
+              "Rutin kontrol, çocuk diş hekimliği veya başka bir uzmanlık için aradığınız hizmeti baştan belirtin. Kamu randevuları için MHRS, özel kurumlar için doğrudan kurum kanalı üzerinden uygunluk ve konumu kontrol edin."
+            ]
+          },
+          {
+            "heading": "İlk görüşmeye hazırlanırken",
+            "paragraphs": [
+              "Önceki diş filmleriniz veya tedavi belgeleriniz varsa bunları getirmeniz gerekip gerekmediğini sorun. Ücret, kontrol randevusu ve işlemin hangi adreste yapıldığı hakkında kurumdan bilgi alın. Ulaşım ve erişim ihtiyacınızı da randevu alırken iletin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Dental Care Guide for Zonguldak",
+        "summary": "Find public dental services in central Zonguldak and Karadeniz Ereğli.",
+        "content": "The provincial public hospital directory lists public oral and dental health centres in Zonguldak and Karadeniz Ereğli. The directorate announced the Ereğli centre’s move to a new building in Ömerli in May 2026. Check the current address before travelling.\n\nFor a public appointment, select Zonguldak and the relevant institution in MHRS. Contact the centre first if you need a child-focused service, accessible facilities or a particular department.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+          "https://zonguldakism.saglik.gov.tr/TR-384610/zonguldak-kdz-eregli-agiz-ve-dis-sagligi-merkezimiz-yeni-binasinda-hizmet-verecek.html",
+          "https://mhrs.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Find out what the appointment covers",
+            "paragraphs": [
+              "Say whether you need a routine check-up, paediatric dentistry or another specialty. Check availability and location through MHRS for public services or through the provider directly for private care."
+            ]
+          },
+          {
+            "heading": "Prepare for the first visit",
+            "paragraphs": [
+              "Ask whether you should bring previous dental images or treatment records. Check fees, how follow-up is arranged and where the procedure takes place. Mention any travel or accessibility needs when booking."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

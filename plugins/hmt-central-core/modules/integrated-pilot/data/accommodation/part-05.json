@@ -1,0 +1,103 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "accommodation",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Konaklama Rehberi",
+        "summary": "Merkez, Ereğli, Devrek, Çaycuma ve diğer ilçelerde konaklama seçeneklerini resmî tesis envanterinden araştırın.",
+        "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü, turizm işletme belgeli ve basit konaklama belgeli tesisleri ilçe ve türleriyle ayrı listeler halinde yayımlar. Merkezde oteller ve pansiyonlar; Karadeniz Ereğli, Devrek ve Çaycuma gibi ilçelerde farklı konaklama seçenekleri listelenmektedir. Aileler oda kapasitesi, çocuk koşulları ve erişilebilirliği; iş seyahatindeki ziyaretçiler ulaşım ve çalışma olanaklarını; gezginler ise konum ve ulaşımı tesise doğrudan sorarak teyit etmelidir. Listede bulunmak güncel boş oda, fiyat, kalite veya işletmenin açık olduğu anlamına gelmez. Rezervasyon öncesi güncel belge, fiyat, iptal koşulu ve uygunluk kontrol edilmelidir.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Gezi yönünüze göre bölge seçin",
+            "paragraphs": [
+              "Müze, çarşı ve merkezdeki işlerinizi aynı gün tamamlayacaksanız merkezde kalmak işinizi kolaylaştırır. Rotanız Filyos ağırlıklıysa Çaycuma hattındaki, Ereğli’de birkaç durağınız varsa ilçedeki seçeneklere de bakın. Sabah çıkış ve akşam dönüş ulaşımını aynı anda düşünün."
+            ]
+          },
+          {
+            "heading": "Rezervasyondan önce",
+            "paragraphs": [
+              "Araçla gelecekseniz otoparkı, toplu taşıma kullanacaksanız durağa yürüyüşü ve geç saatte varacaksanız giriş imkânını sorun. Aileler için yatak düzeni ve asansör, kısa iş seyahatlerinde fatura ve erken kahvaltı saatleri kararınızı değiştirebilir."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Where to Stay in Zonguldak",
+        "summary": "Use the official accommodation register to explore options across central Zonguldak and its districts.",
+        "content": "The Zonguldak Provincial Directorate of Culture and Tourism publishes separate lists of tourism-certified accommodation and establishments with basic accommodation certificates, including their districts and types. Listings cover hotels and guesthouses in central Zonguldak and options in districts such as Karadeniz Ereğli, Devrek and Çaycuma. Families should confirm room capacity, child policies and accessibility; business visitors should check transport and work facilities; other travellers should verify location and access. A listing does not confirm current availability, rates, quality or opening status. Check certification, prices, cancellation terms and availability directly before booking.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Choose a base for your route",
+            "paragraphs": [
+              "Staying centrally makes sense if you plan to combine the museum, town centre and appointments in a day. Consider the Çaycuma corridor for a Filyos-focused trip and local stays in Ereğli if several stops are there. Think through your morning departure and evening return together."
+            ]
+          },
+          {
+            "heading": "Before booking",
+            "paragraphs": [
+              "Ask about parking, the walk from public transport or late check-in, depending on how you arrive. Bed arrangements and lift access may matter to families. For work trips, confirm invoicing and whether breakfast is available early enough."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

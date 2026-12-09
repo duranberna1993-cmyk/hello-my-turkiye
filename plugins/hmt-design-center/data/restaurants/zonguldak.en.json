@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "province": "zonguldak",
+  "province_name": "Zonguldak",
+  "language": "en",
+  "updated": "2026-11-22",
+  "seo": {
+    "focus_keyword": "Zonguldak restaurants",
+    "title": "Zonguldak Restaurants | Local Food and Places to Eat | Hello My Türkiye",
+    "description": "Explore Zonguldak restaurants, local dishes, breakfasts and fish. Find business listings, food tips and directions across eight districts."
+  },
+  "hero": {
+    "kicker": "THE BLACK DIAMOND CITY’S TABLE · BLACK SEA FLAVOURS",
+    "heading": "Zonguldak Restaurants and Food Guide",
+    "summary": "Discover Zonguldak’s traditional dishes, breakfast and fish spots, and listed restaurants across eight districts in one guide.",
+    "cta": "Explore Zonguldak restaurants",
+    "image_id": 9540,
+    "image_note": "",
+    "alt": "A Turkish table with mixed grilled dishes and flatbread"
+  },
+  "editorial": {
+    "kicker": "A TASTE OF THE CITY",
+    "title": "What to Eat in Zonguldak: Local Dishes and Regional Cuisine",
+    "intro": [
+      "In Zonguldak, the table stretches from the coast into the streets of the mining city. Warm uğmaç soup, the aroma of walnut pastries and fish served in coastal restaurants tell the city’s food story.",
+      "A meal is part of the visit. Sit down after a walk in Fener, a stroll along the Ereğli shore or a visit to Devrek’s market. This guide covers local dishes and restaurants across the districts."
+    ],
+    "culture_title": "The Story of Zonguldak’s Table",
+    "culture": [
+      "Hearty home cooking is central to a cuisine shaped alongside Zonguldak’s mining history. Flour-based uğmaç, cornmeal malay and walnut recipes reflect traditions of work and sharing.",
+      "Fish and pide along the coast, freshly baked walnut pastries in Devrek and buffalo milk products in Çaycuma give each district a distinctive taste. The food is as much a part of the visit as the scenery."
+    ],
+    "specialties": [
+      {
+        "name": "Uğmaç Soup",
+        "category": "Home Cooking",
+        "description": "Small pieces of crumbled flour dough soften in the hot broth. This traditional dish uses simple ingredients and is a staple of Zonguldak home cooking.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Malay",
+        "category": "Regional Dish",
+        "description": "Slow-cooked cornmeal forms a thick base served in different ways with walnuts, butter or molasses. It is one of Zonguldak’s long-established, hearty dishes.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Walnut Dolma",
+        "category": "Regional Recipe",
+        "description": "A filling of bulgur, walnuts and spices distinguishes this dish from other kinds of dolma. Walnuts give the regional recipe its distinctive flavour.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Zılbıt with Eggs",
+        "category": "Wild Greens",
+        "description": "The herb known locally as zılbıt is cooked with eggs in home kitchens. It offers a different taste of Zonguldak for visitors who enjoy dishes made with wild greens.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Devrek Walnut Kömeç",
+        "category": "Geographical Indication",
+        "description": "Walnuts baked between layers of dough give Devrek’s kömeç its distinctive aroma. This geographically indicated pastry is often enjoyed with tea or during a short break.",
+        "source": "turkpatent-komec"
+      },
+      {
+        "name": "Devrek White Baklava",
+        "category": "Geographical Indication",
+        "description": "This geographically indicated dessert is associated with Devrek. Its layers of pastry make it a distinctive choice for visitors interested in traditional sweets.",
+        "source": "turkpatent-baklava"
+      },
+      {
+        "name": "Çaycuma Buffalo Yoghurt",
+        "category": "Geographical Indication",
+        "description": "Made with buffalo milk, this thick yoghurt reflects Çaycuma’s dairy tradition. The geographically indicated product is one of the district’s best-known local foods.",
+        "source": "turkpatent-yogurt"
+      },
+      {
+        "name": "Ereğli’s Pide Tradition",
+        "category": "Bakery Speciality",
+        "description": "The pide ovens of Karadeniz Ereğli are known for thin dough and a variety of fillings. A warm pide makes a good stop during a walk along the coast.",
+        "source": "ktb-atolye"
+      },
+      {
+        "name": "Black Sea Fish",
+        "category": "Seafood",
+        "description": "Fish and coastal life are closely connected in Zonguldak. Seasonal fish, salad and warm bread are the basis of a simple Black Sea meal.",
+        "source": "ktb-atolye"
+      }
+    ],
+    "districts_title": "Where to Eat Across Eight Districts",
+    "districts": [
+      {
+        "name": "Central District",
+        "description": "After visiting the Mining Museum or walking in Fener, stop at a restaurant, café or bakery in the city centre. Lunch near the shore can round out the visit."
+      },
+      {
+        "name": "Karadeniz Ereğli",
+        "description": "Sea air, a waterfront walk and warm pide go well together in Ereğli. Try a fish restaurant near the shore or a bakery in the market district."
+      },
+      {
+        "name": "Çaycuma",
+        "description": "Buffalo milk is a distinctive part of Çaycuma’s food tradition. Combine a trip towards Filyos with a restaurant or breakfast stop in the district."
+      },
+      {
+        "name": "Devrek",
+        "description": "Walnut kömeç and white baklava showcase Devrek’s bakery tradition. A stop around the Walking Stick Market combines shopping with a taste of local food."
+      },
+      {
+        "name": "Kozlu",
+        "description": "A meal near the coast in Kozlu can accompany a trip with sea views. Explore the district’s grills, restaurants and cafés."
+      },
+      {
+        "name": "Kilimli",
+        "description": "Small restaurants and fish meals offer different stops among Kilimli’s coastal neighbourhoods. Take a quiet meal break while exploring the district."
+      },
+      {
+        "name": "Alaplı",
+        "description": "Alaplı brings together coastal air, market restaurants and baked foods. Leave time for pide or fish after a walk along the shore."
+      },
+      {
+        "name": "Gökçebey",
+        "description": "A restaurant stop in the market is one way to get to know Gökçebey. Look for freshly prepared daily dishes and locally run businesses."
+      }
+    ],
+    "tips_title": "Tips for a Good Meal",
+    "tips": [
+      {
+        "title": "Pick a place that suits your day",
+        "text": "A small restaurant or a lively breakfast spot can be part of the trip. Choose somewhere that suits your pace and the people you’re travelling with."
+      },
+      {
+        "title": "Look for regional dishes",
+        "text": "For uğmaç, malay or kömeç, try restaurants serving home cooking and local bakeries. Start by asking what is on the menu that day."
+      },
+      {
+        "title": "Pair a meal with your visit",
+        "text": "Plan a meal near Fener, the Ereğli shore, Filyos or the Devrek market. The directions on the business cards can help you get there."
+      }
+    ],
+    "routes_title": "Zonguldak Food Itineraries",
+    "routes": [
+      {
+        "name": "A short food stop in the centre",
+        "text": "Walk above the Black Sea in Fener and explore the past at the Mining Museum. Finish with a warm lunch at one of the restaurants in the centre."
+      },
+      {
+        "name": "Separate days for Ereğli and Çaycuma",
+        "text": "Set aside one day for the waterfront and pide stops in Ereğli, and another for local products and coastal meals around Çaycuma and Filyos."
+      }
+    ],
+    "faqs_title": "Frequently Asked Questions About Eating in Zonguldak",
+    "faqs": [
+      {
+        "question": "Which traditional dishes is Zonguldak known for?",
+        "answer": "Uğmaç soup, malay, walnut dolma and zılbıt with eggs are traditional home dishes. Devrek walnut kömeç and Çaycuma buffalo yoghurt are examples of local specialities."
+      },
+      {
+        "question": "Where can I look for fish restaurants in Zonguldak?",
+        "answer": "Look at listings in the central district, Ereğli and other coastal areas. Use the fish category together with the district filter to find options."
+      },
+      {
+        "question": "Can I add my restaurant to the guide?",
+        "answer": "You can add your restaurant, café or breakfast business to Hello My Türkiye. If it already has a listing, you can apply to claim it."
+      },
+      {
+        "question": "Where can I try local specialities?",
+        "answer": "Start with restaurants that serve home cooking, local bakeries and food stops in district markets. Ask whether the dish you are looking for is on the menu that day."
+      }
+    ],
+    "scene_title": "Three Food Traditions in Zonguldak",
+    "scene_intro": "Explore three parts of Zonguldak’s food culture, from breakfast tables and baked goods to fish from the Black Sea.",
+    "scene_photos": [
+      {
+        "media_id": 9541,
+        "title": "Breakfast tables",
+        "description": "Baked goods, cheese, tea and local produce are part of breakfast in Zonguldak. Çaycuma buffalo yoghurt is a familiar regional speciality. Use the district filters to explore breakfast spots.",
+        "credit": "Pexels · Vedat Öncelik",
+        "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
+        "alt": "Traditional Turkish breakfast with tea, simit and cheese"
+      },
+      {
+        "media_id": 9542,
+        "title": "Pide and bakery specialities",
+        "description": "Pide is a natural stop on a coastal visit to Karadeniz Ereğli. Devrek is known for pastries such as walnut kömeç. Browse the business guide for pide and baked goods.",
+        "credit": "Pexels · Bianca Jelezniac",
+        "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
+        "alt": "Pide and accompanying dishes on a table"
+      },
+      {
+        "media_id": 9543,
+        "title": "Fish meals",
+        "description": "Fish is part of the region’s coastal food culture. What is available depends on the season and the catch. Explore fish restaurants in the centre and coastal districts.",
+        "credit": "Pixabay · RitaE",
+        "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
+        "alt": "Cooked fish served with lemon and a garnish"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ktb-cuisine",
+      "title": "Zonguldak Mutfak Kültürü – İl Kültür ve Turizm Müdürlüğü",
+      "url": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+    },
+    {
+      "id": "ktb-atolye",
+      "title": "Zonguldak Lezzet Atölyesi – İl Kültür ve Turizm Müdürlüğü",
+      "url": "https://zonguldak.ktb.gov.tr/TR-135210/zonguldak-lezzet-atolyesi.html"
+    },
+    {
+      "id": "turkpatent-komec",
+      "title": "Devrek Cevizli Kömeci – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38414"
+    },
+    {
+      "id": "turkpatent-baklava",
+      "title": "Devrek Beyaz Baklavası – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38415"
+    },
+    {
+      "id": "turkpatent-yogurt",
+      "title": "Çaycuma Manda Yoğurdu – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38480"
+    }
+  ]
+}

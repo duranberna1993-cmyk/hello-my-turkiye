@@ -1,0 +1,312 @@
+<?php
+/** HMT 81-province shared shopping editorial adapter (excludes Zonguldak). */
+if (!defined('ABSPATH')) { exit; }
+
+function hmt_dc_shop_shared_scope() {
+    if (!function_exists('hmt_dc_enabled') || !hmt_dc_enabled() || is_admin() || wp_doing_ajax()
+        || ($_GET['hmt_konu'] ?? null) !== 'shopping' || strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET'
+        || !is_page() || !is_main_query() || is_preview() || is_feed() || is_embed()
+        || !class_exists('HMT_Central_Core') || !class_exists('HMT_Registry')
+        || !function_exists('pll_get_post_language') || !function_exists('pll_get_post')) {
+        return null;
+    }
+    $base = HMT_Central_Core::staging_base_path();
+    if ($base === null || strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')) !== strtolower((string) wp_parse_url(home_url('/'), PHP_URL_HOST))) {
+        return null;
+    }
+    $id = (int) get_queried_object_id();
+    $lang = pll_get_post_language($id, 'slug');
+    if (!in_array($lang, array('tr', 'en'), true) || !$id) {
+        return null;
+    }
+    $tr = $lang === 'tr' ? $id : (int) pll_get_post($id, 'tr');
+    $city = (string) get_post_field('post_name', $tr);
+    if ($city === 'zonguldak' || !preg_match('/^[a-z0-9-]+$/D', $city)) {
+        return null;
+    }
+    $profile = HMT_Registry::province($city);
+    if (!is_array($profile) || ($profile['shared_guide'] ?? false) !== true
+        || (int) HMT_Registry::verified_page_id($city, $lang) !== $id
+        || !HMT_Registry::translation_id($city, $lang)) {
+        return null;
+    }
+    $page = get_post($id);
+    if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish' || $page->post_password !== '') {
+        return null;
+    }
+    $path = rtrim((string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/');
+    $canonical = rtrim((string) wp_parse_url(get_permalink($id), PHP_URL_PATH), '/');
+    if ($path !== $canonical || $canonical === '') {
+        return null;
+    }
+    return array(
+        'city' => $city,
+        'lang' => $lang,
+        'id'   => $id,
+        'name' => (string) ($profile[$lang] ?? $profile['tr'] ?? ucfirst($city)),
+        'tr'   => (string) ($profile['tr'] ?? ucfirst($city)),
+    );
+}
+
+function hmt_dc_shop_data($city, $lang, $city_name, $city_tr) {
+    $dir = HMT_DC_DIR . 'data/shopping/';
+    $suffix = $lang === 'en' ? '.en.json' : '.json';
+    $file = $dir . sanitize_file_name($city) . $suffix;
+    if (!is_readable($file)) {
+        $file = $dir . 'shared' . $suffix;
+    }
+    if (!is_readable($file)) {
+        return null;
+    }
+    $data = json_decode((string) file_get_contents($file), true);
+    if (!is_array($data)) {
+        return null;
+    }
+    $loc = function_exists('hmt_tr_locative') ? hmt_tr_locative($city_tr) : ($city_tr . '’da');
+    $upper = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'upper')
+        ? HMT_Registry::upper($city_name, $lang)
+        : strtoupper($city_name);
+    $replace = static function ($val) use ($city_name, $loc, $upper, &$replace) {
+        if (is_string($val)) {
+            return str_replace(array('{city}', '{city_loc}', '{city_upper}'), array($city_name, $loc, $upper), $val);
+        }
+        if (is_array($val)) {
+            foreach ($val as $k => $v) {
+                $val[$k] = $replace($v);
+            }
+        }
+        return $val;
+    };
+    return $replace($data);
+}
+
+function hmt_dc_shop_hero_url($city, $lang) {
+    if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
+        $u = (string) HMT_IP_Motion_City::topic_hero_url($city, 'shopping', $lang, '');
+        if ($u !== '') {
+            return $u;
+        }
+    }
+    if (class_exists('HMT_Registry')) {
+        $u = (string) HMT_Registry::card_url($city, 'shopping');
+        if ($u !== '') { return $u; }
+        $h = (string) HMT_Registry::card_url($city, 'home');
+        if ($h !== '') { return $h; }
+    }
+    return plugins_url('assets/hmt-neutral-card.svg', WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
+}
+
+function hmt_dc_shop_complete_div($html, $start) {
+    if (!is_string($html) || !is_int($start) || $start < 0) { return ''; }
+    $tail = substr($html, $start);
+    if (!preg_match_all('~</?div\b[^>]*>~i', $tail, $tokens, PREG_OFFSET_CAPTURE)) { return ''; }
+    $depth = 0;
+    foreach ($tokens[0] as $token) {
+        $tag = $token[0];
+        if (stripos($tag, '</div') === 0) {
+            $depth--;
+            if ($depth === 0) { return substr($tail, 0, $token[1] + strlen($tag)); }
+            if ($depth < 0) { return ''; }
+        } else {
+            $depth++;
+        }
+    }
+    return '';
+}
+
+function hmt_dc_shop_relocate_bottom_banner($html) {
+    $match_pattern = '~<div\b(?=[^>]*\bclass=["\'][^"\']*\bhmtcb-topic-placement\b[^"\']*["\'])(?=[^>]*\bdata-hmtcb-topic=["\']shopping["\'])(?=[^>]*\bdata-hmtcb-placement=["\']bottom["\'])[^>]*>~i';
+    if (preg_match_all($match_pattern, $html, $all, PREG_OFFSET_CAPTURE) !== 1) { return $html; }
+    $start = $all[0][0][1];
+    $fragment = hmt_dc_shop_complete_div($html, $start);
+    if ($fragment === '' || strpos($fragment, 'hmtcb-zone--bottom') === false) { return $html; }
+    $guide_pattern = '~<section\b[^>]*(?:\bid=["\']hmtmotion-more-guides["\']|\bclass=["\'][^"\']*\bhmtmotion-more-guides\b[^"\']*["\'])[^>]*>~i';
+    if (preg_match_all($guide_pattern, $html, $guides, PREG_OFFSET_CAPTURE) !== 1) { return $html; }
+    $guide_start = $guides[0][0][1];
+    if ($guide_start > $start) {
+        // Check if bottom banner is already immediately before more-guides (only whitespace between)
+        $between = trim(substr($html, $start + strlen($fragment), $guide_start - ($start + strlen($fragment))));
+        if ($between === '') { return $html; }
+    }
+    $without = substr_replace($html, '', $start, strlen($fragment));
+    if (!preg_match($guide_pattern, $without, $gm, PREG_OFFSET_CAPTURE)) { return $html; }
+    return substr_replace($without, "\n" . $fragment . "\n", $gm[0][1], 0);
+}
+
+function hmt_dc_shop_rewrite($html) {
+    $scope = hmt_dc_shop_shared_scope();
+    if (!$scope || !is_string($html) || stripos($html, '</body>') === false || strpos($html, 'class="hmtshop-guide') !== false) {
+        return $html;
+    }
+    $city = $scope['city'];
+    $lang = $scope['lang'];
+    $en = $lang === 'en';
+    $data = hmt_dc_shop_data($city, $lang, $scope['name'], $scope['tr']);
+    if (!is_array($data) || empty($data['hero']) || empty($data['chapters'])) {
+        return $html;
+    }
+
+    $hero_url = hmt_dc_shop_hero_url($city, $lang);
+    $contact_url = home_url($en ? '/en/contact-us/' : '/iletisim/');
+    $hero = $data['hero'];
+    $hero_html = '<header class="hmtip__hero hmtmotion__cover hmt-shop-native-hero" aria-label="' . esc_attr((string) $hero['title']) . '">'
+        . '<img class="hmt-shop-native-photo" src="' . esc_url($hero_url) . '" alt="' . esc_attr((string) $hero['title']) . '" loading="eager" fetchpriority="high" decoding="async">'
+        . '<div class="hmtmotion__covertext hmt-shop-native-covertext">'
+        . '<span class="hmt-shop-native-kicker">' . esc_html((string) $hero['kicker']) . '</span>'
+        . '<h1>' . esc_html((string) $hero['title']) . '</h1>'
+        . '<p>' . esc_html((string) $hero['summary']) . '</p>'
+        . '<nav class="hmt-shop-native-actions" aria-label="' . esc_attr($en ? 'Shopping guide quick links' : 'Alışveriş rehberi hızlı bağlantıları') . '">'
+        . '<a href="#hmtfood-list">' . esc_html((string) $hero['cta_primary']) . '</a>'
+        . '<a href="' . esc_url($contact_url) . '">' . esc_html((string) $hero['cta_secondary']) . '</a>'
+        . '</nav></div></header>';
+
+    $hero_pat = '~<header\b[^>]*class=["\'][^"\']*\bhmtip__hero\b[^"\']*\bhmtmotion__cover\b[^"\']*["\'][^>]*>.*?</header>~is';
+    if (preg_match_all($hero_pat, $html, $hm) !== 1) {
+        return $html;
+    }
+    $next = preg_replace($hero_pat, $hero_html, $html, 1);
+    if (!is_string($next) || $next === $html) {
+        return $html;
+    }
+
+    // Build opening, editorial chapters, and CTA
+    $intro = $data['intro'] ?? array();
+    $opening = '<section class="hmtshop-guide hmtshop-opening" aria-label="' . esc_attr((string) $hero['title']) . '">';
+    if (!empty($intro['lead'])) {
+        $opening .= '<p>' . esc_html((string) $intro['lead']) . '</p>';
+    }
+    if (!empty($intro['nav']) && is_array($intro['nav'])) {
+        $opening .= '<nav aria-label="' . esc_attr($en ? 'Shopping guide sections' : 'Alışveriş rehberi bölümleri') . '">';
+        foreach ($intro['nav'] as $nv) {
+            if (!empty($nv['href']) && !empty($nv['label'])) {
+                $opening .= '<a href="' . esc_attr((string) $nv['href']) . '">' . esc_html((string) $nv['label']) . '</a>';
+            }
+        }
+        $opening .= '</nav>';
+    }
+    $opening .= '</section>';
+
+    $neutral_svg = plugins_url('assets/hmt-neutral-card.svg', WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
+    $central_imgs = get_option('hmt_dc_topic_images_' . $city, array());
+    $chapter_imgs = (is_array($central_imgs) && isset($central_imgs['shopping_chapters']) && is_array($central_imgs['shopping_chapters']))
+        ? $central_imgs['shopping_chapters']
+        : array();
+
+    $editorial = '<section id="hmt-shopping-editorial" class="hmtshop-guide hmtshop-editorial" aria-label="' . esc_attr($en ? 'Shopping and regional products' : 'Alışveriş ve yöresel ürünler') . '">';
+    foreach ((array) $data['chapters'] as $idx => $ch) {
+        if (!is_array($ch) || empty($ch['title'])) { continue; }
+        $cid = !empty($ch['id']) ? (string) $ch['id'] : ('hmtshop-chapter-' . sprintf('%02d', $idx + 1));
+        $media_id = (int) ($chapter_imgs[$cid] ?? ($ch['media_id'] ?? 0));
+        $alt = (string) ($ch['alt'] ?? $ch['title']);
+        $img = '';
+        $fig_attrs = '';
+        if ($media_id > 0 && wp_attachment_is_image($media_id)) {
+            if (!class_exists('HMT_IP_Motion_City') || !method_exists('HMT_IP_Motion_City', 'public_image_attachment') || HMT_IP_Motion_City::public_image_attachment($media_id)) {
+                $img = wp_get_attachment_image($media_id, 'large', false, array('alt' => $alt, 'loading' => 'lazy', 'decoding' => 'async'));
+            }
+        }
+        if ($img === '') {
+            $fig_attrs = ' class="hmtshop-figure--missing" data-hmt-missing-photo="1"';
+            $img = '<img src="' . esc_url($neutral_svg) . '" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async">';
+        }
+        $editorial .= '<article id="' . esc_attr($cid) . '" class="hmtshop-chapter">';
+        $editorial .= '<div class="hmtshop-copy">';
+        if (!empty($ch['kicker'])) { $editorial .= '<span class="hmtshop-kicker">' . esc_html((string) $ch['kicker']) . '</span>'; }
+        $editorial .= '<h3>' . esc_html((string) $ch['title']) . '</h3>';
+        foreach ((array) ($ch['paragraphs'] ?? array()) as $p) {
+            if (is_string($p) && $p !== '') { $editorial .= '<p>' . esc_html($p) . '</p>'; }
+        }
+        $editorial .= '</div><figure' . $fig_attrs . '>' . $img . '</figure></article>';
+    }
+    $editorial .= '</section>';
+
+    $cta_data = $data['cta'] ?? array();
+    $cta_html = '';
+    if (!empty($cta_data['title'])) {
+        $cta_url = add_query_arg(array('hmt_basvuru' => 'isletme-ekle'), $contact_url);
+        $cta_html = '<section class="hmtshop-guide hmtshop-cta">'
+            . (!empty($cta_data['kicker']) ? '<span class="hmtshop-kicker">' . esc_html((string) $cta_data['kicker']) . '</span>' : '')
+            . '<h3>' . esc_html((string) $cta_data['title']) . '</h3>'
+            . (!empty($cta_data['text']) ? '<p>' . esc_html((string) $cta_data['text']) . '</p>' : '')
+            . '<a class="hmtshop-button" href="' . esc_url($cta_url) . '">' . esc_html((string) ($cta_data['button'] ?? ($en ? 'Add business' : 'İşletmeni ekle'))) . '</a>'
+            . '</section>';
+    }
+
+    // Insert opening + (optional top banner) + editorial right before #hmtip-topic-guide
+    $top_pat = '~<div\b(?=[^>]*\bclass=["\x27][^"\x27]*\bhmtcb-topic-placement\b[^"\x27]*["\x27])(?=[^>]*\bdata-hmtcb-topic=["\x27]shopping["\x27])(?=[^>]*\bdata-hmtcb-placement=["\x27]top["\x27])[^>]*>~i';
+    $top_fragment = '';
+    if (preg_match_all($top_pat, $next, $tm, PREG_OFFSET_CAPTURE) === 1) {
+        $t_start = $tm[0][0][1];
+        $cand_top = hmt_dc_shop_complete_div($next, $t_start);
+        if ($cand_top !== '') {
+            $top_fragment = $cand_top;
+            $next = substr_replace($next, '', $t_start, strlen($cand_top));
+        }
+    }
+    $dir_pat = '~<section\b[^>]*\bid=["\x27]hmtip-topic-guide["\x27][^>]*>~i';
+    if (preg_match($dir_pat, $next, $dm, PREG_OFFSET_CAPTURE)) {
+        $bundle = $opening . "\n" . ($top_fragment !== '' ? $top_fragment . "\n" : '') . $editorial . "\n";
+        $next = substr_replace($next, $bundle, $dm[0][1], 0);
+    } elseif ($top_fragment !== '') {
+        return $html;
+    }
+
+    // Insert CTA right after </section> of #hmtip-topic-guide (before districts / more guides)
+    $list_end_pat = '~(</section>\s*)(?=<section\b[^>]*class=["\'][^"\']*(?:hmtip__districts|hmtmotion-more-guides|hmtcb-topic-placement)[^"\']*["\'])~i';
+    if ($cta_html !== '' && strpos($next, 'id="hmtfood-list"') !== false) {
+        $next = preg_replace('~(<section\b[^>]*\bid=["\']hmtfood-list["\'][^>]*>[\s\S]*?</section>)~i', '$1' . "\n" . $cta_html, $next, 1);
+    }
+
+    // Relocate bottom banner immediately above KEŞFETMEYE DEVAM ET (hmtmotion-more-guides)
+    $next = hmt_dc_shop_relocate_bottom_banner($next);
+
+    // Update directory heading to province-specific title if present
+    if (!empty($data['directory_heading'])) {
+        $old_dir_title = $en ? ('Shopping · ' . $scope['name']) : ('Alışveriş · ' . $scope['name']);
+        $next = str_replace('<h2>' . esc_html($old_dir_title) . '</h2>', '<h2>' . esc_html((string) $data['directory_heading']) . '</h2>', $next);
+    }
+
+    return $next;
+}
+
+add_action('template_redirect', function () {
+    if (hmt_dc_shop_shared_scope()) {
+        ob_start('hmt_dc_shop_rewrite');
+    }
+}, 0);
+
+add_filter('body_class', function ($classes) {
+    if (hmt_dc_shop_shared_scope()) {
+        $classes[] = 'hmt-dc-shop-shared';
+    }
+    return $classes;
+}, 31);
+
+add_action('wp_enqueue_scripts', function () {
+    if (!hmt_dc_shop_shared_scope()) { return; }
+    wp_enqueue_style(
+        'hmt-dc-shopping-editorial',
+        plugins_url('assets/shopping-editorial.css', dirname(__FILE__)),
+        array(),
+        defined('HMT_DC_VERSION') ? HMT_DC_VERSION : '1.0.0'
+    );
+}, 1200);
+
+function hmt_dc_shop_seo($kind, $original) {
+    $scope = hmt_dc_shop_shared_scope();
+    if (!$scope) { return $original; }
+    $data = hmt_dc_shop_data($scope['city'], $scope['lang'], $scope['name'], $scope['tr']);
+    if (!is_array($data) || empty($data['seo'])) { return $original; }
+    if ($kind === 'title' && !empty($data['seo']['title'])) { return (string) $data['seo']['title']; }
+    if ($kind === 'description' && !empty($data['seo']['description'])) { return (string) $data['seo']['description']; }
+    if ($kind === 'image') { return hmt_dc_shop_hero_url($scope['city'], $scope['lang']); }
+    return $original;
+}
+add_filter('rank_math/frontend/title', function ($v) { return hmt_dc_shop_seo('title', $v); }, 10000);
+add_filter('rank_math/frontend/description', function ($v) { return hmt_dc_shop_seo('description', $v); }, 10000);
+add_filter('rank_math/opengraph/facebook/og_title', function ($v) { return hmt_dc_shop_seo('title', $v); }, 10000);
+add_filter('rank_math/opengraph/facebook/og_description', function ($v) { return hmt_dc_shop_seo('description', $v); }, 10000);
+add_filter('rank_math/opengraph/facebook/og_image', function ($v) { return hmt_dc_shop_seo('image', $v); }, 10000);
+add_filter('rank_math/opengraph/twitter/title', function ($v) { return hmt_dc_shop_seo('title', $v); }, 10000);
+add_filter('rank_math/opengraph/twitter/description', function ($v) { return hmt_dc_shop_seo('description', $v); }, 10000);
+add_filter('rank_math/opengraph/twitter/image', function ($v) { return hmt_dc_shop_seo('image', $v); }, 10000);

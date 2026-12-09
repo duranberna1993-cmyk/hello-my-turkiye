@@ -1,0 +1,636 @@
+{
+  "tested_views": 63,
+  "issues": [],
+  "samples": [
+    {
+      "topic": "restaurants",
+      "lang": "tr",
+      "width": 390,
+      "cards": 20,
+      "images": 31,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "restaurants",
+      "lang": "en",
+      "width": 390,
+      "cards": 20,
+      "images": 31,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "restaurants",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 20,
+      "images": 31,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "accommodation",
+      "lang": "tr",
+      "width": 390,
+      "cards": 20,
+      "images": 26,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "accommodation",
+      "lang": "en",
+      "width": 390,
+      "cards": 20,
+      "images": 26,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "accommodation",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 20,
+      "images": 26,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "medical",
+      "lang": "tr",
+      "width": 390,
+      "cards": 6,
+      "images": 12,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "medical",
+      "lang": "en",
+      "width": 390,
+      "cards": 6,
+      "images": 12,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "medical",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 6,
+      "images": 12,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "dentistry",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "dentistry",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "dentistry",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "psychology",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "psychology",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "psychology",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "opticians",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "opticians",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "opticians",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "transport",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "transport",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "transport",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "shopping",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "shopping",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "shopping",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "economy",
+      "lang": "tr",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "economy",
+      "lang": "en",
+      "width": 390,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "economy",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 3,
+      "images": 9,
+      "banners": 0,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "places",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "places",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "places",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "events",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "events",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "events",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "beaches",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "beaches",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "beaches",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "history",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "history",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "history",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "education",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "education",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "education",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "municipality",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "municipality",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "municipality",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "sports",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "sports",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "sports",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "about",
+      "lang": "tr",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "about",
+      "lang": "en",
+      "width": 390,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "topic": "about",
+      "lang": "tr",
+      "width": 1280,
+      "cards": 0,
+      "images": 2,
+      "banners": 2,
+      "overflow": false,
+      "broken": 0
+    }
+  ]
+}

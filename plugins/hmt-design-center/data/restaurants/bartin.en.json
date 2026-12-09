@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "province": "bartin",
+  "province_name": "Bartın",
+  "language": "en",
+  "updated": "2026-12-08",
+  "seo": {
+    "focus_keyword": "Bartın restaurants",
+    "title": "Bartın Restaurants and Food Guide | Hello My Türkiye",
+    "description": "Explore the local food guide and published restaurant listings in Bartın. Compare district options and plan your dining stops."
+  },
+  "hero": {
+    "kicker": "LOCAL TABLES · FOOD CULTURE",
+    "heading": "Bartın Restaurants and Food Guide",
+    "summary": "Discover local dishes, dining stops and published business listings. Confirm menus before visiting.",
+    "cta": "Bartın restaurant guide",
+    "image_id": 9540,
+    "alt": "Illustrative Turkish dining table, not a business photograph"
+  },
+  "sources": [
+    {
+      "id": "mutfak",
+      "title": "Bartın Provincial Directorate of Culture and Tourism / Culture Portal",
+      "url": "https://bartin.ktb.gov.tr/TR-68984/bartin-mutfagi.html"
+    },
+    {
+      "id": "mantı",
+      "title": "Bartın Provincial Directorate of Culture and Tourism / Culture Portal",
+      "url": "https://bartin.ktb.gov.tr/TR-340227/pirincli-bartin-mantisi.html"
+    },
+    {
+      "id": "hafta",
+      "title": "Bartın Provincial Directorate of Culture and Tourism / Culture Portal",
+      "url": "https://bartin.ktb.gov.tr/TR-456428/valimiz-dr-nurtac-arslan-21-27-mayis-tarihleri-arasinda-cesitli-etkinliklerle-kutlanacak-olan-turk-mutfagi-haftasinin-acilis-programina-katildi.html"
+    },
+    {
+      "id": "kofte",
+      "title": "Bartın Provincial Directorate of Culture and Tourism / Culture Portal",
+      "url": "https://bartin.ktb.gov.tr/TR-407976/ilimizin-bir-yoresel-yemegi-daha-cografi-isaret-tescil-belgesi-aldi.html"
+    },
+    {
+      "id": "salata",
+      "title": "Bartın Provincial Directorate of Culture and Tourism / Culture Portal",
+      "url": "https://beta.kulturportali.gov.tr/turkiye/bartin/neyenir/amasra-salatasi"
+    }
+  ],
+  "editorial": {
+    "kicker": "DISCOVER THE CITY’S FLAVOURS",
+    "title": "Bartın Cuisine and Local Food Guide",
+    "intro": [
+      "Bartın’s cuisine combines the Black Sea coast with home-style soups, pastries and local produce. Start with Amasra salad and rice-filled mantı, then explore local eateries.",
+      "Pair a walk through central Bartın and its markets with a lunch stop, or explore the coast around Amasra, Çakraz and İnkumu. Ask about seasonal dishes rather than assuming every menu offers them."
+    ],
+    "culture_kicker": "THE LOCAL TABLE",
+    "culture_title": "Bartın Food Culture",
+    "culture": [
+      "Rice-filled mantı and pumpum soup reflect Bartın’s home-cooking traditions. The provincial culinary programme also features basil gözleme, kaha dessert and Kumluca halva.",
+      "Along the coast, fish and Amasra salad form a familiar pairing; inland, local dishes and markets offer a different way to explore."
+    ],
+    "specialties": [
+      {
+        "name": "Bartın basil gözleme",
+        "category": "Flatbread",
+        "description": "Basil gözleme appears in local culinary showcases. Ask bakeries and home-style eateries which pastries are available that day.",
+        "source": "hafta"
+      },
+      {
+        "name": "Bartın şapşap köfte",
+        "category": "Geographical indication",
+        "description": "This local köfte has been registered as a geographical indication. Look for it on menus offering regional dishes.",
+        "source": "kofte"
+      },
+      {
+        "name": "Kumluca halva",
+        "category": "Sweet",
+        "description": "Walnut and hazelnut versions are featured in regional food events. Ask about this sweet while exploring local products around Ulus and Kumluca.",
+        "source": "hafta"
+      },
+      {
+        "name": "Kaha dessert",
+        "category": "Traditional sweet",
+        "description": "A sweet featured in Bartın’s regional cuisine events. Local bakeries and home-style eateries are places to ask about traditional desserts.",
+        "source": "hafta"
+      },
+      {
+        "name": "Keşkek",
+        "category": "Shared-table dish",
+        "description": "Keşkek is featured in local cuisine events and traditional festivals in the Drahna area. It may not be available on everyday menus.",
+        "source": "hafta"
+      },
+      {
+        "name": "Black Sea fish",
+        "category": "Seafood",
+        "description": "Fish meals can complement a trip along Amasra, Çakraz and İnkumu. Species and prices vary by season; check the menu with the restaurant.",
+        "source": "mutfak"
+      }
+    ],
+    "districts_title": "Bartın District Dining Guide",
+    "districts_kicker": "DISTRICT BY DISTRICT · Bartın",
+    "districts": [
+      {
+        "name": "Central district",
+        "description": "After exploring the market and historic streets, browse central eateries, bakeries and cafés. Listings in İnkumu and Kozcağız belong to the central district filter."
+      },
+      {
+        "name": "Amasra",
+        "description": "Explore coastal dining near the two harbours. For Çakraz, use the Amasra district filter as well."
+      },
+      {
+        "name": "Ulus",
+        "description": "Consider local eateries before or after a nature route around the Küre Mountains. Kumluca and Abdipaşa are included in the Ulus filter."
+      },
+      {
+        "name": "Kurucaşile",
+        "description": "After discovering the harbour and wooden boatbuilding tradition, browse the district’s eateries. Check opening hours outside the main season."
+      }
+    ],
+    "tips_title": "Choosing a Place to Eat",
+    "tips": [
+      {
+        "title": "Atmosphere",
+        "text": "Choose a place that suits your group and schedule."
+      },
+      {
+        "title": "Local dishes",
+        "text": "Ask about the daily menu, ingredients and allergens."
+      },
+      {
+        "title": "Location",
+        "text": "Compare the address and transport options before travelling."
+      }
+    ],
+    "routes_title": "Bartın Food Routes",
+    "routes": [
+      {
+        "name": "Central Bartın market and lunch",
+        "text": "Explore the historic centre and market, then stop at a nearby eatery."
+      },
+      {
+        "name": "Amasra coast and Ulus nature",
+        "text": "Plan separate days for the coastal and inland routes; choose dining stops near your destinations."
+      }
+    ],
+    "faqs_title": "Bartın Dining FAQ",
+    "faqs": [
+      {
+        "question": "Where can I find local dishes?",
+        "answer": "Ask restaurants about the daily menu and regional recipes."
+      },
+      {
+        "question": "How do I filter restaurants?",
+        "answer": "Select a district or a cuisine category. Unspecified cuisines are shown under Other."
+      },
+      {
+        "question": "Can I add my business?",
+        "answer": "Use the free business registration or claim an existing listing."
+      },
+      {
+        "question": "Are prices and menus current?",
+        "answer": "Confirm these directly with the business."
+      }
+    ],
+    "featured_dishes": [
+      {
+        "id": "amasra-salatasi",
+        "title": "Amasra salad",
+        "description": "A colourful Amasra speciality and a favourite accompaniment to fish meals on the Black Sea coast.",
+        "media_id": 0,
+        "alt": "Amasra salad",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/amasra-salatasi",
+        "image_file": "amasra-salatasi.webp"
+      },
+      {
+        "id": "pirincli-bartin-mantisi",
+        "title": "Bartın rice-filled mantı",
+        "description": "Bartın’s distinctive local mantı is a much-loved speciality of the city’s traditional cuisine.",
+        "media_id": 0,
+        "alt": "Bartın rice-filled mantı",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/pirincli-bartin-mantisi---bartin-pirincli-mantisi",
+        "image_file": "pirincli-bartin-mantisi.webp"
+      },
+      {
+        "id": "pumpum-corbasi",
+        "title": "Pumpum soup",
+        "description": "A warming local favourite that reflects Bartın’s home-cooking traditions.",
+        "media_id": 0,
+        "alt": "Pumpum soup",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/pumpum-corbasi",
+        "image_file": "pumpum-corbasi.webp"
+      }
+    ],
+    "featured_dishes_title": "Three Signature Flavours of Bartın",
+    "featured_dishes_intro": "Three distinctive local dishes, from coastal tables to home cooking."
+  }
+}

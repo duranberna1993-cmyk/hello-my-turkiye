@@ -1,0 +1,839 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "accommodation",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Konaklama Rehberi",
+        "summary": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki otel, pansiyon, butik tesis ve doğa konaklama seçeneklerini inceleyin.",
+        "content": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki otel, pansiyon, butik tesis ve doğa konaklama seçeneklerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-accommodation-b001",
+            "heading": "Kum Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b002",
+            "heading": "Sahil Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:82, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b003",
+            "heading": "Amasra Diamond Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu Cad. No:59, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b004",
+            "heading": "Amasra Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Suphi Kalafatoğlu Sok. No:15, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b005",
+            "heading": "Özgün Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Semavi Eyice Sok. No:7, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b006",
+            "heading": "Amasra Grand Asiye Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Cumhuriyet Cad. No:61, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b007",
+            "heading": "Günter Seher Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu Cad. No:57, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b008",
+            "heading": "Seymen Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Selahattin Eyice Cad. Suphi Kalafatoğlu Sok. No:2, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b009",
+            "heading": "Büyük Liman Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:72, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b010",
+            "heading": "Amasra Ceylin Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu No:84, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b011",
+            "heading": "North Door Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:98, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b012",
+            "heading": "Işıkaltın Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Küçük Liman Cad. Çamlık Sok., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b013",
+            "heading": "Ada Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tahir Hoca Cad., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b014",
+            "heading": "Otel Asyam",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Özdemirhan Sok. No:6, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b015",
+            "heading": "Aydoğan Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tabya Sok. No:10, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b016",
+            "heading": "Sardinia Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Küçük Liman Cad. No:20, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b017",
+            "heading": "Hasan Bey Konağı",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleiçi Mah. Camiönü Sok. No:13, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b018",
+            "heading": "Sesamos Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tahirhoca Sok. No:3, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b019",
+            "heading": "Bedesten Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Amiral Celal Eyiceoğlu Cad. No:8, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b020",
+            "heading": "Lodos Aile Pansiyonu",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Yeni Mah. Yeni Cad. No:119, İnkum/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b021",
+            "heading": "İnkum Sunset Hotel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Yeni Mah. 1 Nolu Mesire Yeri No:21, Güzelcehisar Köyü, İnkum/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b022",
+            "heading": "İnkum Alize Home",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b101",
+            "heading": "Sessizler Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Gölbucağı Mahallesi, 555. Sokak No:6, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b102",
+            "heading": "Küre Dağ Evi",
+            "paragraphs": [
+              "Ulus · accommodation · Aşağıçerçi Köyü, Yukarı Mah. No:25, 74600 Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b103",
+            "heading": "Alaaddin Motel",
+            "paragraphs": [
+              "Çakraz (Amasra) · accommodation · Çakraz Tatil Köyü, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b104",
+            "heading": "Fatma Hanım Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Orta Mahallesi, Emel Işık Sk. No:1, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b105",
+            "heading": "Kaf Konak",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Demirciler Mahallesi, Çeşme Yanı Sk. No:3, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b106",
+            "heading": "Ulus Doğa Park Otel",
+            "paragraphs": [
+              "Ulus · accommodation · Mezgeller Mahallesi, Çınar Sk., Kaldırım Cd. No:22/A, 74600 Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b107",
+            "heading": "Boğaziçi Otel Bartın",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Siremirçavuş Mahallesi, Kırıkcı Zeliha Ana Sokak No:3, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b108",
+            "heading": "Utku Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Okulak Mahallesi, Kanlı Irmak Cd. No:26, 74000 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b109",
+            "heading": "Rana Konak",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Kemer Köprü, 155. Cd. No:35 B, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b110",
+            "heading": "Kemikzade Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Köyortası Mahallesi, Giresunlu Sk. No:5, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b111",
+            "heading": "Rustic Pansiyon",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Kırtepe Mahallesi, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b112",
+            "heading": "Villa Park",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Uzunöz Mahallesi, Uzunöz Köyü Yolu, 74110 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b113",
+            "heading": "Pınar Otel Bartın",
+            "paragraphs": [
+              "Çakrazova (Amasra) · accommodation · Merkez Mahallesi, 74300 Çakrazova/Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b114",
+            "heading": "Grand Astra Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b115",
+            "heading": "Sümmeler Konukevi",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b116",
+            "heading": "Baral Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b117",
+            "heading": "Tutku Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Liman İskele Caddesi, 74500 Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b118",
+            "heading": "Elmacı Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Ömerler Mahallesi, A. Fehmi Ağartan Caddesi, 74510 Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b119",
+            "heading": "Aytu Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Yalı Caddesi No:1, Kapısuyu Köyü, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b120",
+            "heading": "Hilal Huzur Otel",
+            "paragraphs": [
+              "Kozcağız · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b121",
+            "heading": "Umut Otel",
+            "paragraphs": [
+              "Çakraz (Amasra) · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b122",
+            "heading": "Milli Park Ev Pansiyonları",
+            "paragraphs": [
+              "Ulus · accommodation"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.bulurum.com/dir/oteller/amasra/",
+          "https://www.gezivalizi.com/amasra-oteller/",
+          "https://www.tatilsepeti.com/bartin-otelleri",
+          "https://www.bulurum.com/dir/oteller/amasra/?page=1",
+          "https://lodospansiyon.com/",
+          "https://www.otelz.com/hotel/inkum-sunset-hotel",
+          "https://www.sessizlerotel.com/",
+          "https://www.kuredagevi.com/",
+          "https://amasra.com.tr/alaaddin-motel-cakraz-tatil-koyu/",
+          "https://www.enuygun.com/otel/detay/fatma-hanim-konagi-28940291/",
+          "https://www.bartin.info/konaklama",
+          "https://www.enuygun.com/otel/detay/kaf-konak-bartin-turkiye-628609/",
+          "https://www.ulusdogaparkotel.com/",
+          "https://www.enuygun.com/otel/detay/bogazici-otel-bartin-1201088/",
+          "https://www.enuygun.com/otel/detay/utku-konagi-91886738/",
+          "https://www.enuygun.com/otel/detay/rana-konak-15483/",
+          "https://www.enuygun.com/otel/detay/kemikzade-konagi-1201513/",
+          "https://www.enuygun.com/otel/detay/rustic-pansiyon-1200816/",
+          "https://www.enuygun.com/otel/detay/villa-park-1/",
+          "https://www.enuygun.com/otel/detay/pinar-otel-bartin-1197338/",
+          "https://www.tatilofisi.com/kurucasile-otelleri.html"
+        ]
+      },
+      "en": {
+        "title": "Bartın Accommodation Guide",
+        "summary": "Browse hotels, guesthouses, boutique stays and nature accommodation across Merkez, Amasra, İnkumu, Çakraz and Ulus.",
+        "content": "Browse hotels, guesthouses, boutique stays and nature accommodation across Merkez, Amasra, İnkumu, Çakraz and Ulus.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-accommodation-b001",
+            "heading": "Kum Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b002",
+            "heading": "Sahil Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:82, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b003",
+            "heading": "Amasra Diamond Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu Cad. No:59, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b004",
+            "heading": "Amasra Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Suphi Kalafatoğlu Sok. No:15, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b005",
+            "heading": "Özgün Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Semavi Eyice Sok. No:7, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b006",
+            "heading": "Amasra Grand Asiye Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Cumhuriyet Cad. No:61, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b007",
+            "heading": "Günter Seher Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu Cad. No:57, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b008",
+            "heading": "Seymen Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Selahattin Eyice Cad. Suphi Kalafatoğlu Sok. No:2, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b009",
+            "heading": "Büyük Liman Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:72, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b010",
+            "heading": "Amasra Ceylin Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleşah Mah. Cide Yolu No:84, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b011",
+            "heading": "North Door Hotel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Turgut Işık Cad. No:98, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b012",
+            "heading": "Işıkaltın Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Küçük Liman Cad. Çamlık Sok., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b013",
+            "heading": "Ada Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tahir Hoca Cad., Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b014",
+            "heading": "Otel Asyam",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Özdemirhan Sok. No:6, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b015",
+            "heading": "Aydoğan Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tabya Sok. No:10, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b016",
+            "heading": "Sardinia Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Küçük Liman Cad. No:20, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b017",
+            "heading": "Hasan Bey Konağı",
+            "paragraphs": [
+              "Amasra · accommodation · Kaleiçi Mah. Camiönü Sok. No:13, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b018",
+            "heading": "Sesamos Butik Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Tahirhoca Sok. No:3, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b019",
+            "heading": "Bedesten Otel",
+            "paragraphs": [
+              "Amasra · accommodation · Kum Mah. Amiral Celal Eyiceoğlu Cad. No:8, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b020",
+            "heading": "Lodos Aile Pansiyonu",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Yeni Mah. Yeni Cad. No:119, İnkum/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b021",
+            "heading": "İnkum Sunset Hotel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Yeni Mah. 1 Nolu Mesire Yeri No:21, Güzelcehisar Köyü, İnkum/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b022",
+            "heading": "İnkum Alize Home",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b101",
+            "heading": "Sessizler Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Gölbucağı Mahallesi, 555. Sokak No:6, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b102",
+            "heading": "Küre Dağ Evi",
+            "paragraphs": [
+              "Ulus · accommodation · Aşağıçerçi Köyü, Yukarı Mah. No:25, 74600 Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b103",
+            "heading": "Alaaddin Motel",
+            "paragraphs": [
+              "Çakraz (Amasra) · accommodation · Çakraz Tatil Köyü, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b104",
+            "heading": "Fatma Hanım Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Orta Mahallesi, Emel Işık Sk. No:1, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b105",
+            "heading": "Kaf Konak",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Demirciler Mahallesi, Çeşme Yanı Sk. No:3, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b106",
+            "heading": "Ulus Doğa Park Otel",
+            "paragraphs": [
+              "Ulus · accommodation · Mezgeller Mahallesi, Çınar Sk., Kaldırım Cd. No:22/A, 74600 Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b107",
+            "heading": "Boğaziçi Otel Bartın",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Siremirçavuş Mahallesi, Kırıkcı Zeliha Ana Sokak No:3, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b108",
+            "heading": "Utku Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Okulak Mahallesi, Kanlı Irmak Cd. No:26, 74000 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b109",
+            "heading": "Rana Konak",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Kemer Köprü, 155. Cd. No:35 B, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b110",
+            "heading": "Kemikzade Konağı",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Köyortası Mahallesi, Giresunlu Sk. No:5, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b111",
+            "heading": "Rustic Pansiyon",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Kırtepe Mahallesi, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b112",
+            "heading": "Villa Park",
+            "paragraphs": [
+              "Bartın Merkez · accommodation · Uzunöz Mahallesi, Uzunöz Köyü Yolu, 74110 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b113",
+            "heading": "Pınar Otel Bartın",
+            "paragraphs": [
+              "Çakrazova (Amasra) · accommodation · Merkez Mahallesi, 74300 Çakrazova/Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b114",
+            "heading": "Grand Astra Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b115",
+            "heading": "Sümmeler Konukevi",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b116",
+            "heading": "Baral Otel",
+            "paragraphs": [
+              "Bartın Merkez · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b117",
+            "heading": "Tutku Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Liman İskele Caddesi, 74500 Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b118",
+            "heading": "Elmacı Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Ömerler Mahallesi, A. Fehmi Ağartan Caddesi, 74510 Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b119",
+            "heading": "Aytu Otel",
+            "paragraphs": [
+              "Kurucaşile · accommodation · Yalı Caddesi No:1, Kapısuyu Köyü, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b120",
+            "heading": "Hilal Huzur Otel",
+            "paragraphs": [
+              "Kozcağız · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b121",
+            "heading": "Umut Otel",
+            "paragraphs": [
+              "Çakraz (Amasra) · accommodation"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-accommodation-b122",
+            "heading": "Milli Park Ev Pansiyonları",
+            "paragraphs": [
+              "Ulus · accommodation"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.bulurum.com/dir/oteller/amasra/",
+          "https://www.gezivalizi.com/amasra-oteller/",
+          "https://www.tatilsepeti.com/bartin-otelleri",
+          "https://www.bulurum.com/dir/oteller/amasra/?page=1",
+          "https://lodospansiyon.com/",
+          "https://www.otelz.com/hotel/inkum-sunset-hotel",
+          "https://www.sessizlerotel.com/",
+          "https://www.kuredagevi.com/",
+          "https://amasra.com.tr/alaaddin-motel-cakraz-tatil-koyu/",
+          "https://www.enuygun.com/otel/detay/fatma-hanim-konagi-28940291/",
+          "https://www.bartin.info/konaklama",
+          "https://www.enuygun.com/otel/detay/kaf-konak-bartin-turkiye-628609/",
+          "https://www.ulusdogaparkotel.com/",
+          "https://www.enuygun.com/otel/detay/bogazici-otel-bartin-1201088/",
+          "https://www.enuygun.com/otel/detay/utku-konagi-91886738/",
+          "https://www.enuygun.com/otel/detay/rana-konak-15483/",
+          "https://www.enuygun.com/otel/detay/kemikzade-konagi-1201513/",
+          "https://www.enuygun.com/otel/detay/rustic-pansiyon-1200816/",
+          "https://www.enuygun.com/otel/detay/villa-park-1/",
+          "https://www.enuygun.com/otel/detay/pinar-otel-bartin-1197338/",
+          "https://www.tatilofisi.com/kurucasile-otelleri.html"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

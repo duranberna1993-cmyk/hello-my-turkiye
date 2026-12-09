@@ -1,0 +1,608 @@
+{
+  "schema": "hmt-education-city-v2",
+  "province": "bartin",
+  "tr": {
+    "eyebrow": "BARTIN  ·  BİLGİNİN İZİNDE",
+    "hero_title": "Bartın Eğitim Rehberi",
+    "hero_lead": "Karadeniz kıyısında bir üniversite şehri, okul öncesinden liseye uzanan okullar ve el emeğiyle buluşan kurslar... Okul seçiminden yurt ve burs başvurusuna uzanan Bartın eğitim yolunu birlikte keşfedin.",
+    "hero_btn_start": "Eğitim Rehberine Başla",
+    "hero_btn_numbers": "Bartın Rakamlarla",
+    "intro_label": "ŞEHRİN EĞİTİM YOL HARİTASI",
+    "intro_title": "Bartın’da Öğrenmek, Keşfetmek ve İlerlemek",
+    "intro_text": "Bir şehirde eğitimi tanımak yalnızca okul adlarını bilmek değildir. Bartın’da hangi ilçede hangi imkânın bulunduğuna, Kutlubey Yerleşkesi’nin günlük yaşama nasıl bağlandığına ve kayıt sırasında hangi kapıyı çalmanız gerektiğine de yakından bakın.",
+    "guide_label": "KONULARA YAKINDAN BAKIN",
+    "guide_title": "Eğitimin Bartın’daki Sekiz Durağı",
+    "guide_lead": "Her durakta o eğitimin Bartın’la bağını, karar verirken bilinmesi gereken ayrıntıları ve doğru başvuru adreslerini bulacaksınız.",
+    "divider_1": "KAMPÜS VE MESLEK YAŞAMI",
+    "divider_2": "HER YAŞTA ÖĞRENME",
+    "official_links": [
+      {
+        "label": "İl Millî Eğitim",
+        "url": "https://bartin.meb.gov.tr/"
+      },
+      {
+        "label": "MEB",
+        "url": "https://www.meb.gov.tr/"
+      },
+      {
+        "label": "Bartın Üniversitesi",
+        "url": "https://www.bartin.edu.tr/"
+      },
+      {
+        "label": "ÖSYM",
+        "url": "https://www.osym.gov.tr/"
+      }
+    ],
+    "sections": [
+      {
+        "slug": "okul-oncesi",
+        "anchor": "hmtedu2-okul-oncesi",
+        "toc_name": "Okul öncesi & ilkokul",
+        "number": "01",
+        "kicker": "01 / EĞİTİMİN İLK YILLARI",
+        "title": "Okul Öncesi ve İlkokul Eğitimi",
+        "lead": "İyi bir başlangıç, çocuğun dünyasına uygun bir okulda yapılır.",
+        "p1": "Bartın’da eğitim yolculuğu Millî Eğitim Bakanlığı’na bağlı anaokulları, ilkokul bünyesindeki anasınıfları ve ilkokullarla başlıyor. Merkez ilçeden Amasra’ya, Ulus’tan Kurucaşile’ye kadar ailelerin ilk sorusu çoğu zaman aynı: Çocuğum kendini nerede güvende hisseder, merakını nerede geliştirebilir? Okulun sınıfları kadar oyun alanlarını, rehberlik yaklaşımını ve günlük ulaşımı da görmek kararı kolaylaştırır.",
+        "p2": "Bartın Üniversitesi bünyesindeki Okul Öncesi Eğitim Uygulama ve Araştırma Merkezi (OKONMER) ile Bartın Çocuk Üniversitesi erken yaşta bilimsel merakı destekleyen etkinlikleriyle bu sürece eşlik ediyor. İlkokul kayıtlarında adrese dayalı yerleştirme ve nakil takvimi e-Okul üzerinden yürütülüyor; ilk görüşmede servis güzergâhını ve tam/yarım gün uygulamasını mutlaka sorun.",
+        "image": "hmt-zonguldak-education-child.webp",
+        "image_alt": "Sınıfta defterine yazı yazan küçük öğrenci",
+        "motif": "book",
+        "variant": "editorial",
+        "actions": [
+          {
+            "label": "Okul ve Kayıt Bilgileri",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "e-Okul İşlemleri",
+            "url": "https://e-okul.meb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "koklu-liseler",
+        "anchor": "hmtedu2-koklu-liseler",
+        "toc_name": "Ortaokul & liseler",
+        "number": "02",
+        "kicker": "02 / KÖKLÜ OKULLARDAN GELECEĞE",
+        "title": "Köklü Liseler, Ortaokullar ve Tercihler",
+        "lead": "Bartın’da ortaokuldan liseye geçişte farklı program seçenekleri bir arada.",
+        "p1": "İlde ortaöğretim, merkezi sınavla öğrenci alan fen lisesinden Anadolu liselerine ve mesleki-teknik kurumlara uzanan bir yelpazede örgütleniyor. Şiremirçavuş Mahallesi’ndeki Hasan Sabri Çavuşoğlu Fen Lisesi; fen laboratuvarları, BT sınıfı, kütüphanesi ve yıllık 90 öğrenci kontenjanıyla öne çıkan kurumlardan. Merkez ilçenin yanı sıra Amasra, Ulus ve Kurucaşile’de de ortaokul ve lise seçenekleri bulunuyor.",
+        "p2": "Liseleri yalnızca önceki yılların taban puanlarına göre sıralamak yeterli değil. Öğretim programını, yabancı dil olanaklarını, laboratuvarları, TÜBİTAK proje çalışmalarını ve öğrencinin her gün kat edeceği yolu birlikte değerlendirin. LGS yerleştirme, yerel yerleştirme ve nakil takvimi her yıl İl Millî Eğitim Müdürlüğü ve MEB kılavuzlarıyla duyurulur.",
+        "image": "hmt-zonguldak-education-classroom.jpeg",
+        "image_alt": "Sınıfta öğretmeniyle birlikte ders yapan öğrenciler",
+        "motif": "pencil",
+        "variant": "heritage",
+        "actions": [
+          {
+            "label": "İl Millî Eğitim",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "MEB Tercih ve Kılavuzlar",
+            "url": "https://www.meb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "universite",
+        "anchor": "hmtedu2-universite",
+        "toc_name": "Üniversite & kampüs",
+        "number": "03",
+        "kicker": "03 / KARADENİZ KIYISINDA AKADEMİ",
+        "title": "Yükseköğretim ve Üniversite Yaşamı",
+        "lead": "Bir bölüm seçmek kadar, yaşayacağınız kampüsü tanımak da önemli.",
+        "p1": "Bartın Üniversitesi (BARÜ), 9 fakültesi, Yabancı Diller Yüksekokulu, 4 meslek yüksekokulu ve Lisansüstü Eğitim Enstitüsü ile kentin bilim ve öğrenci hayatının merkezinde. Orman Fakültesi ilin köklü uzmanlık alanını temsil ederken Eğitim, Fen, İktisadi ve İdari Bilimler, İlahiyat, İnsan ve Toplum Bilimleri, Mühendislik-Mimarlık ve Tasarım, Sağlık Bilimleri ile Spor Bilimleri fakülteleri geniş bir akademik çeşitlilik sunuyor.",
+        "p2": "Derslik ve laboratuvar altyapısının önemli bölümü Kutlubey Yerleşkesi’nde toplanmış durumda; kütüphane, yemek hizmeti, spor tesisleri ve öğrenci kulüpleri kampüs yaşamını şekillendiriyor. Tercih öncesinde bölümünüzün hangi yerleşkede yer aldığını, kulüp ve değişim imkânlarını, KYK yurtları ile özel barınma seçeneklerini ve kampüse ulaşım süresini ayrı ayrı kontrol edin.",
+        "image": "hmt-zonguldak-egitim-university-7972502.jpg",
+        "image_alt": "Üniversite yaşamını anlatan gerçek öğrenci fotoğrafı",
+        "motif": "cap",
+        "variant": "campus",
+        "actions": [
+          {
+            "label": "Bartın Üniversitesi",
+            "url": "https://www.bartin.edu.tr/"
+          },
+          {
+            "label": "KYK Yurt ve Başvurular",
+            "url": "https://kygm.gsb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "mesleki-teknik",
+        "anchor": "hmtedu2-mesleki-teknik",
+        "toc_name": "Mesleki eğitim",
+        "number": "04",
+        "kicker": "04 / ÜRETİMDEN SAĞLIĞA UZMANLIK",
+        "title": "Mesleki ve Teknik Eğitim",
+        "lead": "Atölyeden organize sanayiye, ortaöğretimden önlisansa uzanan meslek hattı.",
+        "p1": "Bartın’da mesleki ve teknik eğitim ortaöğretim ve önlisans kademelerinde birbirini tamamlıyor. Lise düzeyinde mesleki ve teknik Anadolu liseleri uygulamalı beceri kazandırırken, üniversite tarafında Bartın Meslek Yüksekokulu, Bartın Organize Sanayi Bölgesi Meslek Yüksekokulu, Bartın Sağlık Hizmetleri Meslek Yüksekokulu ve Ulus Meslek Yüksekokulu teknik, sağlık ve ilçe ölçeğinde programlar yürütüyor.",
+        "p2": "Okul-sanayi iş birlikleri ve işletmede beceri eğitimi öğrencilerin iş ortamını mezun olmadan tanımasına yardımcı olur; ancak staj yeri ve istihdam hiçbir programda kendiliğinden garanti değildir. Bölüm seçerken okulun fiilen sunduğu atölye ve laboratuvarları, OSB veya sağlık kurumlarıyla bağlantılarını ve mezuniyet sonrası yolları önceden sorun.",
+        "image": "hmt-zonguldak-egitim-vocational-14382529.jpg",
+        "image_alt": "Uygulamalı teknik eğitim atölyesinde çalışan öğrenciler",
+        "motif": "gear",
+        "variant": "industry",
+        "actions": [
+          {
+            "label": "Mesleki Eğitim Duyuruları",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "Mesleğim Hayatım",
+            "url": "https://meslegimhayatim.meb.gov.tr/"
+          },
+          {
+            "label": "BARÜ Meslek Yüksekokulları",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "halk-egitimi",
+        "anchor": "hmtedu2-halk-egitimi",
+        "toc_name": "Halk eğitimi & kurslar",
+        "number": "05",
+        "kicker": "05 / HER YAŞTA YENİ BİR KAPI",
+        "title": "Halk Eğitimi ve Hayat Boyu Öğrenme",
+        "lead": "Öğrenmek okul bitince sona ermiyor; bazen geleneksel bir zanaatla yeniden başlıyor.",
+        "p1": "İl merkezindeki Bartın Halk Eğitimi Merkezi, farklı yaşlardan katılımcılara yeni beceriler kazandırıyor. El sanatları, dikiş ve mesleki gelişim kurslarının yanında Bartın’ın imza el sanatı olan Tel Kırma kursları kültürel mirası yaşatan programlar arasında öne çıkıyor.",
+        "p2": "Merkez aynı zamanda açık öğretim lisesi ve açık ortaokul kayıt ile kayıt yenileme işlemlerinin il merkezindeki adresi. İlginizi çeken bir kursun o dönem gerçekten açık olup olmadığını, uygulama saatlerini, malzeme koşullarını ve program sonunda verilecek belgenin niteliğini e-Yaygın ve merkez duyurularından mutlaka teyit edin.",
+        "image": "hmt-zonguldak-egitim-courses-7983560.jpg",
+        "image_alt": "Bilgisayar kursunda uygulamalı eğitim gören yetişkinler",
+        "motif": "lightbulb",
+        "variant": "craft",
+        "actions": [
+          {
+            "label": "e-Yaygın Kurs Arama",
+            "url": "https://e-yaygin.meb.gov.tr/"
+          },
+          {
+            "label": "Bartın Halk Eğitimi",
+            "url": "https://bartinhalkegitim.meb.k12.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "ozel-egitim",
+        "anchor": "hmtedu2-ozel-egitim",
+        "toc_name": "Özel eğitim & rehberlik",
+        "number": "06",
+        "kicker": "06 / HER ÖĞRENCİYE UYGUN DESTEK",
+        "title": "Özel Eğitim ve Rehberlik",
+        "lead": "İhtiyaç doğru anlaşıldığında eğitim yolu daha anlaşılır hâle gelir.",
+        "p1": "Her öğrencinin öğrenme biçimi, güçlü yönü ve ihtiyaç duyduğu destek farklıdır. Bartın’da okul rehberlik servisleri ile İl Millî Eğitim Müdürlüğü bünyesindeki rehberlik birimleri eğitsel değerlendirme ve yönlendirme süreçlerinde ailelere yol gösterir. İlk adım, yaşanan güçlüğü okul ile paylaşmak ve hangi başvurunun gerektiğini öğrenmektir.",
+        "p2": "Yükseköğretim tarafında Bartın Üniversitesi’nin Engelsiz Öğrenci Birimi Koordinatörlüğü, Engelsiz Yaşam Alanı, Özel Eğitim Uygulama ve Araştırma Merkezi ile Rehberlik ve Psikolojik Danışmanlık Uygulama ve Araştırma Merkezi öğrencilerin kampüs yaşamına katılımını destekler. Kayıt öncesinde ihtiyaç duyulan uyarlamalar için ilgili koordinatörlükle doğrudan iletişime geçmek süreci kolaylaştırır.",
+        "image": "hmt-zonguldak-egitim-special-5212350.jpg",
+        "image_alt": "Öğretmenin öğrencisine bireysel öğrenme desteği sunduğu ders ortamı",
+        "motif": "heart",
+        "variant": "guidance",
+        "actions": [
+          {
+            "label": "MEB Rehberlik Duyuruları",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "BARÜ Öğrenci Desteği",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "sinavlar-burslar",
+        "anchor": "hmtedu2-sinavlar-burslar",
+        "toc_name": "Sınavlar & burslar",
+        "number": "07",
+        "kicker": "07 / TAKVİM, TERCİH VE BARINMA",
+        "title": "Sınavlar, Kayıtlar, Burslar ve Yurtlar",
+        "lead": "Doğru tarihte yapılan başvuru, iyi hazırlanmış bir tercih kadar kıymetli.",
+        "p1": "LGS ile ortaöğretime geçiş, YKS ile üniversiteye yerleşme, okul nakilleri, açık öğretim ve burs başvuruları aynı takvimden yürümüyor. Bu yüzden eski duyurulardaki tarihlere güvenmek yerine her işlemde güncel yılın resmî kılavuzunu açmak gerekiyor. Lise tercihinde okul türü ve kontenjan, üniversite tercihinde program koşulları ve yerleşke bilgisi birlikte okunmalı.",
+        "p2": "Bartın Üniversitesi’ne şehir dışından gelen öğrenciler için yurt ve konaklama, yemek listesi, burs-kredi ve sağlık hizmetleri hazırlığın temel parçalarıdır. KYK yurtları ile özel barınma alternatiflerini değerlendirirken Kutlubey Yerleşkesi’ne ulaşım süresini ve aylık bütçeyi karşılaştırın; burs başvurularında yalnızca ilanı yayımlayan kurumun resmî kanalına güvenin.",
+        "image": "hmt-zonguldak-egitim-exam-37811262.jpg",
+        "image_alt": "Sınıfta sınav hazırlığı yapan öğrenciler",
+        "motif": "calendar",
+        "variant": "admissions",
+        "actions": [
+          {
+            "label": "ÖSYM Başvuruları",
+            "url": "https://www.osym.gov.tr/"
+          },
+          {
+            "label": "MEB Sınav Duyuruları",
+            "url": "https://www.meb.gov.tr/"
+          },
+          {
+            "label": "GSB Yurt Bilgileri",
+            "url": "https://kygm.gsb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "kutuphaneler-bilim",
+        "anchor": "hmtedu2-kutuphaneler-bilim",
+        "toc_name": "Kütüphane & bilim",
+        "number": "08",
+        "kicker": "08 / BİLGİNİN VE MERAKIN İZİNDE",
+        "title": "Kütüphaneler, BİLSEM ve Bilim Atölyeleri",
+        "lead": "Kitap, deney ve üretim; ders dışındaki öğrenmenin de kapılarını açar.",
+        "p1": "Bartın Bilim ve Sanat Merkezi (BİLSEM), okul saatleri dışında atölye ve fen laboratuvarlarıyla özel yetenekli öğrencilere destek eğitim veriyor. TÜBİTAK 4006 bilim şenlikleri ve BilimFest Bartın etkinlikleri ise il genelinde bilimsel merakı destekleyen çalışmalar arasında yer alıyor.",
+        "p2": "Araştırma yapmak, kitap ödünç almak veya sessiz bir çalışma ortamı bulmak isteyenler için Kutlubey Yerleşkesi’ndeki üniversite kütüphanesi ile il ve ilçe halk kütüphaneleri önemli duraklar. Kütüphanelerin üyelik ve çalışma saatleri döneme göre değişebildiğinden özellikle sınav dönemlerinde gitmeden önce güncel saatleri kontrol etmekte yarar var.",
+        "image": "hmt-zonguldak-egitim-library-9572545.jpg",
+        "image_alt": "Kütüphanede birlikte çalışan ve araştırma yapan öğrenciler",
+        "motif": "library",
+        "variant": "library",
+        "actions": [
+          {
+            "label": "Bartın BİLSEM",
+            "url": "https://bartinbilsem.meb.k12.tr/tema/okulumuz_hakkinda.php"
+          },
+          {
+            "label": "BARÜ Kütüphane ve Kampüs",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      }
+    ],
+    "numbers": {
+      "label": "BARTIN’DA EĞİTİM · SAYILARLA",
+      "title": "Eğitim, Kentin Her Köşesinde",
+      "lead": "Bartın İl Millî Eğitim Müdürlüğü resmî ana sayfasında (Aralık 2026 erişimi) yayımlanan il geneli eğitim ağı verilerini tek bakışta görün. Yıl bilgisi ayrıca belirtilmediği için okul, derslik, öğretmen ve öğrenci sayıları aynı dönem içinde değerlendirilmelidir.",
+      "stats": [
+        {
+          "icon": "▣",
+          "value": "130",
+          "label": "Okul ve kurum"
+        },
+        {
+          "icon": "▤",
+          "value": "1.709",
+          "label": "Derslik"
+        },
+        {
+          "icon": "✥",
+          "value": "2.104",
+          "label": "Öğretmen"
+        },
+        {
+          "icon": "✦",
+          "value": "38.689",
+          "label": "Öğrenci"
+        }
+      ],
+      "footnote": "LGS ve YKS başarı oranları her yıl farklı sınav ve ölçütlere bağlıdır. Karşılaştırma yaparken aynı yılın, aynı kapsamın ve aynı ölçütün kullanılmasına dikkat edin.",
+      "cta_label": "Güncel Eğitim Bilgileri",
+      "cta_url": "https://bartin.meb.gov.tr/"
+    },
+    "travel": {
+      "label": "ÖĞRENCİLER VE VELİLER İÇİN",
+      "title": "Okulu Seçerken Şehri de Tanıyın",
+      "lead": "Üniversitenin hangi yerleşkede olduğu, yurttan okula kaç dakikada gidileceği veya bir ilçeden merkeze ulaşım imkânı günlük hayatı belirler. Tercih listenizin yanına ulaşım ve barınma planını da ekleyin.",
+      "transport_label": "Bartın Ulaşım",
+      "accommodation_label": "Konaklama Rehberi"
+    },
+    "faq": [
+      [
+        "Bartın Üniversitesi bölümleri aynı yerleşkede mi?",
+        "Fakülte ve meslek yüksekokullarının yerleşkeleri programlara göre değişebilir; altyapının önemli bölümü Kutlubey Yerleşkesi’nde toplanırken Ulus MYO ilçe ölçeğinde hizmet verir. Tercih ettiğiniz programın açık adresini Bartın Üniversitesi’nin resmî sayfasından kontrol edin."
+      ],
+      [
+        "Bartın’daki okul tercihlerine nereden başlanır?",
+        "Öncelikle okul türünü, kayıt bölgesini ve ulaşım süresini belirleyin. LGS, yerel yerleştirme, nakil ve okul duyurularını Bartın İl Millî Eğitim Müdürlüğü ile MEB’in güncel kılavuzlarından inceleyin."
+      ],
+      [
+        "Bartın Halk Eğitimi kursları her zaman açık mı?",
+        "Hayır. Tel Kırma, dikiş ve mesleki gelişim kursları yeterli katılım, usta öğretici ve dönem takvimine göre açılır. Güncel programı e-Yaygın üzerinden arayıp Bartın Halk Eğitimi Merkezi’nden teyit edin."
+      ],
+      [
+        "BİLSEM ve kütüphanelere nasıl katılabilirim?",
+        "Kütüphanelerde üyelik ve çalışma saatleri kuruma göre değişir. Bartın BİLSEM ise örgün eğitim dışındaki saatlerde belirli tanılama süreçlerinden geçen öğrencilere yönelik program uygular."
+      ]
+    ],
+    "seo": {
+      "title": "Bartın Eğitim Rehberi | Üniversite, Okullar ve Kurslar | Hello My Türkiye",
+      "description": "Bartın eğitim rehberi: Bartın Üniversitesi, liseler, mesleki eğitim, halk eğitim kursları, BİLSEM, kütüphaneler, sınavlar ve yurt bilgileri."
+    }
+  },
+  "en": {
+    "eyebrow": "BARTIN  ·  IN THE FOOTSTEPS OF KNOWLEDGE",
+    "hero_title": "Bartın Education Guide",
+    "hero_lead": "A university city on the Black Sea coast, schools stretching from preschool to upper secondary, and courses meeting local craft... Explore Bartın’s education path together, from choosing a school to applying for housing and scholarships.",
+    "hero_btn_start": "Start the Education Guide",
+    "hero_btn_numbers": "Bartın in Numbers",
+    "intro_label": "THE CITY’S EDUCATION ROADMAP",
+    "intro_title": "Learning, Discovering and Moving Forward in Bartın",
+    "intro_text": "Understanding education in a city means more than knowing school names. Look closely at which district offers which opportunity, how Kutlubey Campus connects to everyday life and which door to knock on during registration.",
+    "guide_label": "LOOK CLOSER AT THE TOPICS",
+    "guide_title": "Eight Stops of Education in Bartın",
+    "guide_lead": "At every stop you will find the subject’s connection with Bartın, the details to know before deciding and the right places to apply.",
+    "divider_1": "CAMPUS AND WORKING LIFE",
+    "divider_2": "LEARNING AT EVERY AGE",
+    "official_links": [
+      {
+        "label": "Provincial Education Directorate",
+        "url": "https://bartin.meb.gov.tr/"
+      },
+      {
+        "label": "Ministry of National Education",
+        "url": "https://www.meb.gov.tr/"
+      },
+      {
+        "label": "Bartın University",
+        "url": "https://www.bartin.edu.tr/"
+      },
+      {
+        "label": "ÖSYM",
+        "url": "https://www.osym.gov.tr/"
+      }
+    ],
+    "sections": [
+      {
+        "slug": "okul-oncesi",
+        "anchor": "hmtedu2-okul-oncesi",
+        "toc_name": "Preschool & primary school",
+        "number": "01",
+        "kicker": "01 / THE FIRST YEARS OF EDUCATION",
+        "title": "Preschool and Primary Education",
+        "lead": "A good start begins at a school that suits the child’s world.",
+        "p1": "Education in Bartın begins with kindergartens and preschool classes attached to the Ministry of National Education, alongside primary schools. From the central district to Amasra, Ulus and Kurucaşile, families often ask the same first question: where will my child feel safe and where can their curiosity grow? Seeing the classrooms together with the playgrounds, guidance approach and daily transport makes this decision easier.",
+        "p2": "Bartın University’s Preschool Education Application and Research Centre (OKONMER) and Bartın Children’s University complement this early stage with child-focused activities. Primary-school enrolment follows address-based placement and transfer calendars via e-Okul; at your first meeting, be sure to ask about school-bus routes and full-day or half-day schedules.",
+        "image": "hmt-zonguldak-education-child.webp",
+        "image_alt": "A young pupil writing in a notebook in class",
+        "motif": "book",
+        "variant": "editorial",
+        "actions": [
+          {
+            "label": "School and Registration Information",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "e-School Services",
+            "url": "https://e-okul.meb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "koklu-liseler",
+        "anchor": "hmtedu2-koklu-liseler",
+        "toc_name": "Middle & high schools",
+        "number": "02",
+        "kicker": "02 / FROM ROOTED SCHOOLS TO THE FUTURE",
+        "title": "Established High Schools, Middle Schools and Preferences",
+        "lead": "Transitioning from middle to high school in Bartın brings diverse programme options together.",
+        "p1": "Secondary education in the province spans from a science high school admitting students by central exam to Anatolian and vocational-technical high schools. Located in Şiremirçavuş, Hasan Sabri Çavuşoğlu Science High School stands out with its science laboratories, IT room, library and annual intake of 90 students. Middle and high school options also serve Amasra, Ulus and Kurucaşile.",
+        "p2": "Ranking high schools solely by previous years’ cut-off scores is not enough. Evaluate the curriculum, foreign-language options, laboratories, TÜBİTAK project work and daily commute together. LGS placement, local placement and transfer calendars are announced each year via the Provincial Education Directorate and Ministry guides.",
+        "image": "hmt-zonguldak-education-classroom.jpeg",
+        "image_alt": "Students taking a lesson with their teacher in class",
+        "motif": "pencil",
+        "variant": "heritage",
+        "actions": [
+          {
+            "label": "Provincial Education Directorate",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "Ministry Guides and Preferences",
+            "url": "https://www.meb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "universite",
+        "anchor": "hmtedu2-universite",
+        "toc_name": "University & campus",
+        "number": "03",
+        "kicker": "03 / ACADEMIA ON THE BLACK SEA COAST",
+        "title": "Higher Education and University Life",
+        "lead": "Knowing the campus you will live on matters as much as choosing a programme.",
+        "p1": "Bartın University (BARÜ) sits at the centre of the city’s academic and student life with nine faculties, a School of Foreign Languages, four vocational schools and a Graduate Education Institute. While the Faculty of Forestry represents the province’s oldest area of expertise, faculties of Education, Science, Economics and Administrative Sciences, Theology, Humanities and Social Sciences, Engineering-Architecture and Design, Health Sciences and Sports Sciences offer broad academic variety.",
+        "p2": "Most classrooms and laboratories are concentrated at Kutlubey Campus, where the library, dining services, sports facilities and student clubs shape campus life. Before applying, check which campus your programme uses, explore club and exchange opportunities, compare KYK dormitories with private housing and factor in daily travel time.",
+        "image": "hmt-zonguldak-egitim-university-7972502.jpg",
+        "image_alt": "Real student photograph illustrating university life",
+        "motif": "cap",
+        "variant": "campus",
+        "actions": [
+          {
+            "label": "Bartın University",
+            "url": "https://www.bartin.edu.tr/"
+          },
+          {
+            "label": "KYK Housing and Applications",
+            "url": "https://kygm.gsb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "mesleki-teknik",
+        "anchor": "hmtedu2-mesleki-teknik",
+        "toc_name": "Vocational education",
+        "number": "04",
+        "kicker": "04 / FROM PRODUCTION TO HEALTHCARE",
+        "title": "Vocational and Technical Education",
+        "lead": "A career-oriented track stretching from school workshops to organised industry and associate degrees.",
+        "p1": "Vocational and technical education in Bartın connects secondary and associate-degree levels. At high school level, Vocational and Technical Anatolian High Schools build applied skills, while on the university side Bartın Vocational School, Bartın Organised Industrial Zone Vocational School, Bartın Health Services Vocational School and Ulus Vocational School run technical, healthcare and district-level programmes.",
+        "p2": "School-industry partnerships and workplace skills training help students see the working environment before graduation, though an internship or job placement is never guaranteed automatically. When choosing a programme, ask about actual workshop equipment, links with the Organised Industrial Zone or healthcare institutions and graduate pathways.",
+        "image": "hmt-zonguldak-egitim-vocational-14382529.jpg",
+        "image_alt": "Students working in an applied technical-training workshop",
+        "motif": "gear",
+        "variant": "industry",
+        "actions": [
+          {
+            "label": "Vocational Education Notices",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "My Profession, My Life",
+            "url": "https://meslegimhayatim.meb.gov.tr/"
+          },
+          {
+            "label": "BARÜ Vocational Schools",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "halk-egitimi",
+        "anchor": "hmtedu2-halk-egitimi",
+        "toc_name": "Public education & courses",
+        "number": "05",
+        "kicker": "05 / A NEW DOOR AT ANY AGE",
+        "title": "Public Education and Lifelong Learning",
+        "lead": "Learning does not end when school does; sometimes it begins anew with a traditional craft.",
+        "p1": "Operating in the city centre, Bartın Public Education Centre helps participants of all ages build new skills. Alongside handicrafts, sewing and professional development courses, Bartın’s signature Tel Kırma silver-wire embroidery courses keep local cultural heritage alive.",
+        "p2": "The centre is also the central-district address for open middle school and open high school registration and renewals. Before applying, confirm on e-Yaygın and with the centre whether your chosen course is open that term, its practical hours, materials requirements and the exact certificate awarded.",
+        "image": "hmt-zonguldak-egitim-courses-7983560.jpg",
+        "image_alt": "Adults taking part in applied training at a computer course",
+        "motif": "lightbulb",
+        "variant": "craft",
+        "actions": [
+          {
+            "label": "e-Yaygın Course Search",
+            "url": "https://e-yaygin.meb.gov.tr/"
+          },
+          {
+            "label": "Bartın Public Education Centre",
+            "url": "https://bartinhalkegitim.meb.k12.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "ozel-egitim",
+        "anchor": "hmtedu2-ozel-egitim",
+        "toc_name": "Special education & guidance",
+        "number": "06",
+        "kicker": "06 / THE RIGHT SUPPORT FOR EVERY STUDENT",
+        "title": "Special Education and Guidance",
+        "lead": "When needs are understood correctly, the educational path becomes clearer.",
+        "p1": "Every student’s learning style, strengths and support needs differ. In Bartın, school counselling services and guidance units under the Provincial Directorate of National Education help families through educational assessment and referral processes. A family’s first step is to share any difficulty with the school and learn which application applies.",
+        "p2": "At university level, Bartın University’s Coordinator’s Office for Students with Disabilities, Accessible Living Space, Special Education Application and Research Centre and Guidance and Psychological Counselling Centre support participation in campus life. Contacting the relevant office directly before enrolment helps arrange timely accommodations.",
+        "image": "hmt-zonguldak-egitim-special-5212350.jpg",
+        "image_alt": "Lesson setting where a teacher provides individual learning support to a student",
+        "motif": "heart",
+        "variant": "guidance",
+        "actions": [
+          {
+            "label": "Ministry Guidance Notices",
+            "url": "https://bartin.meb.gov.tr/"
+          },
+          {
+            "label": "BARÜ Student Support",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "sinavlar-burslar",
+        "anchor": "hmtedu2-sinavlar-burslar",
+        "toc_name": "Exams & scholarships",
+        "number": "07",
+        "kicker": "07 / CALENDAR, PREFERENCES AND HOUSING",
+        "title": "Exams, Registration, Scholarships and Housing",
+        "lead": "An application made on the right date is as valuable as a well-prepared choice.",
+        "p1": "The LGS high-school transition, YKS university placement, school transfers, open education and scholarship applications do not follow the same calendar. Rather than relying on old notices, always open the current official guide for each process. Read school type and capacity together for high-school choices, and programme rules and campus location together for university choices.",
+        "p2": "For students coming to Bartın University from outside the province, housing, meal plans, scholarships and health services are key parts of preparation. When comparing KYK dormitories and private accommodation, check travel time to Kutlubey Campus and monthly costs, and apply for scholarships only through official institutional channels.",
+        "image": "hmt-zonguldak-egitim-exam-37811262.jpg",
+        "image_alt": "Students preparing for an exam in class",
+        "motif": "calendar",
+        "variant": "admissions",
+        "actions": [
+          {
+            "label": "ÖSYM Applications",
+            "url": "https://www.osym.gov.tr/"
+          },
+          {
+            "label": "Ministry Exam Notices",
+            "url": "https://www.meb.gov.tr/"
+          },
+          {
+            "label": "GSB Housing Information",
+            "url": "https://kygm.gsb.gov.tr/"
+          }
+        ]
+      },
+      {
+        "slug": "kutuphaneler-bilim",
+        "anchor": "hmtedu2-kutuphaneler-bilim",
+        "toc_name": "Library & science",
+        "number": "08",
+        "kicker": "08 / IN THE FOOTSTEPS OF KNOWLEDGE AND CURIOSITY",
+        "title": "Libraries, BİLSEM and Science Workshops",
+        "lead": "Books, experiments and making things also open the doors of learning outside lessons.",
+        "p1": "Bartın Science and Art Centre (BİLSEM) provides out-of-school enrichment with workshops and science laboratories for gifted students. TÜBİTAK 4006 science fairs and BilimFest Bartın events further nurture scientific curiosity across the province.",
+        "p2": "For research, book lending or a quiet place to study, the university library at Kutlubey Campus and provincial and district public libraries are key stops. Because membership rules and opening hours can vary by term, check current schedules before visiting—especially during exam periods.",
+        "image": "hmt-zonguldak-egitim-library-9572545.jpg",
+        "image_alt": "Students studying and researching together in a library",
+        "motif": "library",
+        "variant": "library",
+        "actions": [
+          {
+            "label": "Bartın BİLSEM",
+            "url": "https://bartinbilsem.meb.k12.tr/tema/okulumuz_hakkinda.php"
+          },
+          {
+            "label": "BARÜ Library and Campus",
+            "url": "https://www.bartin.edu.tr/"
+          }
+        ]
+      }
+    ],
+    "numbers": {
+      "label": "EDUCATION IN BARTIN · IN NUMBERS",
+      "title": "Education in Every Corner of the City",
+      "lead": "See the province-wide education network figures published on the Bartın Provincial Directorate of National Education’s official homepage (accessed December 2026). Because a separate statistical year is not specified, school, classroom, teacher and student figures should be evaluated within the same period.",
+      "stats": [
+        {
+          "icon": "▣",
+          "value": "130",
+          "label": "Schools and institutions"
+        },
+        {
+          "icon": "▤",
+          "value": "1,709",
+          "label": "Classrooms"
+        },
+        {
+          "icon": "✥",
+          "value": "2,104",
+          "label": "Teachers"
+        },
+        {
+          "icon": "✦",
+          "value": "38,689",
+          "label": "Students"
+        }
+      ],
+      "footnote": "LGS and YKS success rates depend on different exams and criteria each year. When making comparisons, make sure you use the same year, the same scope and the same criterion.",
+      "cta_label": "Current Education Information",
+      "cta_url": "https://bartin.meb.gov.tr/"
+    },
+    "travel": {
+      "label": "FOR STUDENTS AND FAMILIES",
+      "title": "Get to Know the City When Choosing a School",
+      "lead": "Which campus the university uses, how long the commute from dormitory to class takes, or transport between districts all shape daily life. Add a transport and housing plan next to your preference list.",
+      "transport_label": "Bartın Transport",
+      "accommodation_label": "Accommodation Guide"
+    },
+    "faq": [
+      [
+        "Are all Bartın University departments on the same campus?",
+        "Faculties and vocational schools may sit on different campuses; most infrastructure is centred at Kutlubey Campus while Ulus Vocational School serves at district level. Check your programme’s exact address on Bartın University’s official website."
+      ],
+      [
+        "Where should school choices in Bartın begin?",
+        "First determine the school type, registration area and travel time. Review LGS, local placement, transfer and school notices via Bartın Provincial Directorate of National Education and current Ministry guides."
+      ],
+      [
+        "Are Bartın Public Education courses always open?",
+        "No. Tel Kırma, sewing and vocational courses open depending on enrolment, instructors and the term calendar. Search current programmes on e-Yaygın and confirm with Bartın Public Education Centre."
+      ],
+      [
+        "How can I join BİLSEM and libraries?",
+        "Library membership and opening hours vary by institution. Bartın BİLSEM runs after-school programmes for students who complete specific identification processes."
+      ]
+    ],
+    "seo": {
+      "title": "Bartın Education Guide | University, Schools and Courses | Hello My Türkiye",
+      "description": "Bartın education guide: Bartın University, high schools, vocational training, public education courses, BİLSEM, libraries, exams and student housing."
+    }
+  }
+}

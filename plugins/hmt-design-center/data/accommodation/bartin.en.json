@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "province": "bartin",
+  "language": "en",
+  "seo": {
+    "title": "Bartın Accommodation Guide | Hello My Türkiye",
+    "description": "Compare accommodation around Merkez, Amasra, İnkumu, Çakraz and Ulus according to your itinerary."
+  },
+  "hero": {
+    "title": "Bartın Accommodation Guide",
+    "eyebrow": "Bartın · ACCOMMODATION GUIDE",
+    "summary": "Compare accommodation around Merkez, Amasra, İnkumu, Çakraz and Ulus according to your itinerary.",
+    "cta": "Explore accommodation options"
+  },
+  "intro": {
+    "kicker": "GET TO KNOW THE CITY · CHOOSE YOUR STAY",
+    "title": "Where Should You Stay in Bartın?",
+    "lead": "Compare accommodation around Merkez, Amasra, İnkumu, Çakraz and Ulus according to your itinerary.",
+    "cards": [
+      {
+        "motif": "building",
+        "title": "In the city centre",
+        "text": "For Bartın city centre, compare your location with the bazaar, historic houses and city sights."
+      },
+      {
+        "motif": "wave",
+        "title": "A coastal break",
+        "text": "Around Amasra, İnkumu and Çakraz, compare beach access, walking distances and seasonal conditions."
+      },
+      {
+        "motif": "pine",
+        "title": "Close to nature",
+        "text": "For Ulus and the Küre Mountains area, look for a base suitable for nature routes and confirm road conditions and services."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "EACH DISTRICT HAS ITS OWN RHYTHM",
+      "title": "Where to Stay in Bartın",
+      "lead": "Compare districts by your itinerary and transport options.",
+      "cards": [
+        {
+          "motif": "building",
+          "title": "Central district",
+          "text": "Compare travel distances to historic houses, museums and the bazaar, and plan your journey to İnkumu.",
+          "district_slug": "merkez"
+        },
+        {
+          "motif": "wave",
+          "title": "Amasra",
+          "text": "When choosing a location around the harbours, castle and Woodcarvers Bazaar, consider slopes, parking and seasonal crowds.",
+          "district_slug": "amasra"
+        },
+        {
+          "motif": "pine",
+          "title": "Ulus",
+          "text": "For Küre Mountains and Ulukaya routes, confirm distance to trailheads and road conditions.",
+          "district_slug": "ulus"
+        },
+        {
+          "motif": "shell",
+          "title": "Kurucaşile",
+          "text": "For coastal villages and wooden boatbuilding heritage, check location, transport and available stays in advance.",
+          "district_slug": "kurucasile"
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "CHOOSE YOUR STAY STYLE",
+      "title": "Hotel, Guesthouse or Bungalow?",
+      "lead": "These guides help you choose a stay type; they do not imply that every type is available locally.",
+      "cards": [
+        {
+          "motif": "building",
+          "title": "City hotels",
+          "text": "For business or short trips, compare central locations, check-in times and transport."
+        },
+        {
+          "motif": "key",
+          "title": "Boutique hotels and guesthouses",
+          "text": "Ask about room layout, breakfast, shared areas and cancellation terms."
+        },
+        {
+          "motif": "pine",
+          "title": "Bungalows and nature stays",
+          "text": "Confirm heating, road access, safety and seasonal services."
+        },
+        {
+          "motif": "home",
+          "title": "Apartments and family stays",
+          "text": "Check kitchen facilities, bed arrangements, suitability for children and cleaning terms."
+        },
+        {
+          "motif": "tent",
+          "title": "Camping and caravans",
+          "text": "Use only permitted sites; confirm water, electricity, toilets and booking conditions with the operator."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "EXPLORE FROM YOUR BASE",
+      "title": "Turn Your Accommodation into a Travel Route",
+      "lead": "Plan visits from your accommodation base.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "A one-day city break",
+          "text": "Combine historic houses and the bazaar in central Bartın; check walking distances from your accommodation."
+        },
+        {
+          "motif": "wave",
+          "title": "Two days of coastal discovery",
+          "text": "Spread Amasra and the Bartın coast over two days; check beach and weather conditions."
+        },
+        {
+          "motif": "pine",
+          "title": "A slower weekend in nature",
+          "text": "Choose seasonal nature routes around Ulus and confirm trail and transport conditions."
+        }
+      ],
+      "links": [
+        {
+          "topic": "places",
+          "label": "Places to Visit"
+        },
+        {
+          "topic": "holiday_planner",
+          "label": "Holiday Planner"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "home",
+      "kicker": "FOR A COMFORTABLE STAY",
+      "title": "Small Details That Matter in Bartın",
+      "lead": "Compare your needs and conditions before booking.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "A view or the centre?",
+          "text": "Choose the location according to your itinerary and check actual distances on a map."
+        },
+        {
+          "motif": "coffee",
+          "title": "Breakfast and room layout",
+          "text": "Confirm included services, room type and check-in and check-out times."
+        },
+        {
+          "motif": "route",
+          "title": "Arriving by car",
+          "text": "Ask about parking, road access and charges before booking."
+        },
+        {
+          "motif": "home",
+          "title": "Families and longer stays",
+          "text": "Compare extra beds, kitchens, accessibility and cancellation terms against your needs."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "COMMON QUESTIONS",
+      "title": "Frequently Asked Questions About Bartın Accommodation",
+      "lead": "Common questions when planning your stay.",
+      "qa": [
+        {
+          "q": "Where should I stay?",
+          "a": "Choose a district based on your itinerary, transport and budget; compare available listings using the filters."
+        },
+        {
+          "q": "Are prices current?",
+          "a": "Prices and availability vary by dates, room and season. Confirm directly with the business."
+        },
+        {
+          "q": "What should families check?",
+          "a": "Ask in advance about room layout, safety, child policies and transport."
+        },
+        {
+          "q": "How can I check parking and transport?",
+          "a": "Check the location on a map and ask the business whether parking is available."
+        },
+        {
+          "q": "How can I update my business listing?",
+          "a": "Use the claim link on the existing card to apply. Information can be updated following verification."
+        }
+      ]
+    }
+  ],
+  "sources": []
+}

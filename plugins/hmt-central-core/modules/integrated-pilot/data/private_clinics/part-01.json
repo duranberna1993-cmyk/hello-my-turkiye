@@ -1,0 +1,221 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "private_clinics",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Özel Klinikler",
+        "summary": "Bartın’daki özel muayenehane ve kliniklerin iletişim ve konum bilgilerini inceleyin.",
+        "content": "Bartın’daki özel muayenehane ve kliniklerin iletişim ve konum bilgilerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-private-clinics-b001",
+            "heading": "Bartın Özel Yaşam Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kırtepe Mah. Santral Sokak Santral Evleri No: 5/1, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b002",
+            "heading": "Dr. Gülşah Aslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü Mah. Elmalık Sok. Demir Sitesi E Blok No: 11/1 İç Kapı No: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b003",
+            "heading": "Uzm. Dr. Elif Özlem Canazlar Arslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü Mah. 248. Sk. No: 12B, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b004",
+            "heading": "Op. Dr. Adnan Arslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kaymakçı Apt., Gölbucağı, Stadyum Sk. No: 26/26, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b005",
+            "heading": "Op. Dr. Bülent Bayrak Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemerköprü Mah. 883. Sk. Efe Apartmanı (MNG Kargo yanı), Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b006",
+            "heading": "Op. Dr. Bengi Emre Ertuğrul Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kırtepe Mah. Cumhuriyet Cad. Agah Bey İş Hanı Kat: 2, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b007",
+            "heading": "Uzm. Dr. Gülçin Aykanat Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü, Davut Fırıncıoğlu Cd. No: 73 D: 4, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.doktortakvimi.com/klinikler/bartin-ozel-yasam-poliklinigi",
+          "https://www.doktortakvimi.com/klinikler/bartin",
+          "https://healthturkiye.gov.tr/hospital/dr.-gulsah-aslan-muayenehanesi",
+          "https://gulsahaslan.com.tr/",
+          "https://valid.tr/rehber/tabip-ozeli/bartin",
+          "https://doktorasistan.com/hastaneler/il/bartin/merkez",
+          "https://www.doktortakvimi.com/kadin-hastaliklari-ve-dogum/bartin/bartin-merkez",
+          "https://www.doktortakvimi.com/hastaliklar/cilt-hastaliklari/bartin"
+        ]
+      },
+      "en": {
+        "title": "Bartın Private Clinics",
+        "summary": "Browse contact and location details for private clinics in Bartın.",
+        "content": "Browse contact and location details for private clinics in Bartın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-private-clinics-b001",
+            "heading": "Bartın Özel Yaşam Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kırtepe Mah. Santral Sokak Santral Evleri No: 5/1, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b002",
+            "heading": "Dr. Gülşah Aslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü Mah. Elmalık Sok. Demir Sitesi E Blok No: 11/1 İç Kapı No: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b003",
+            "heading": "Uzm. Dr. Elif Özlem Canazlar Arslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü Mah. 248. Sk. No: 12B, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b004",
+            "heading": "Op. Dr. Adnan Arslan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kaymakçı Apt., Gölbucağı, Stadyum Sk. No: 26/26, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b005",
+            "heading": "Op. Dr. Bülent Bayrak Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemerköprü Mah. 883. Sk. Efe Apartmanı (MNG Kargo yanı), Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b006",
+            "heading": "Op. Dr. Bengi Emre Ertuğrul Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kırtepe Mah. Cumhuriyet Cad. Agah Bey İş Hanı Kat: 2, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-private-clinics-b007",
+            "heading": "Uzm. Dr. Gülçin Aykanat Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · private_clinics · Kemer Köprü, Davut Fırıncıoğlu Cd. No: 73 D: 4, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.doktortakvimi.com/klinikler/bartin-ozel-yasam-poliklinigi",
+          "https://www.doktortakvimi.com/klinikler/bartin",
+          "https://healthturkiye.gov.tr/hospital/dr.-gulsah-aslan-muayenehanesi",
+          "https://gulsahaslan.com.tr/",
+          "https://valid.tr/rehber/tabip-ozeli/bartin",
+          "https://doktorasistan.com/hastaneler/il/bartin/merkez",
+          "https://www.doktortakvimi.com/kadin-hastaliklari-ve-dogum/bartin/bartin-merkez",
+          "https://www.doktortakvimi.com/hastaliklar/cilt-hastaliklari/bartin"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

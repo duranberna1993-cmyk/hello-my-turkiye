@@ -1,0 +1,780 @@
+{
+  "schema": 1,
+  "province": "bartin",
+  "tr": {
+    "schema_ready": true,
+    "name": "Bartın",
+    "title": "Bartın Ulaşım Rehberi",
+    "kicker": "IRMAKTAN KARADENİZ’E · BARTIN YOLLARI",
+    "summary": "Otogar, karayolu, en yakın havalimanı ve demiryolu bağlantısı, şehir içi ve ilçe ulaşımı.",
+    "intro": "Bartın’ın ırmak vadisi, kıyı yerleşimleri ve iç kesimdeki ilçeleri farklı ulaşım planları gerektirir. Önce varış noktanızı, ardından gideceğiniz ilçenin bağlantısını belirleyin.",
+    "lead": "Yola çıkmadan önce yol koşullarını, konaklayacağınız noktayı ve dönüş bağlantısını birlikte değerlendirin.",
+    "arrival_title": "Bartın’a Varışın Üç Bağlantısı",
+    "roads_title": "Bartın Yollarına Yakından Bakın",
+    "faq_title": "Bartın Ulaşımı Hakkında Merak Edilenler",
+    "sections": [
+      {
+        "id": "nasil-gidilir",
+        "icon": "🧭",
+        "tag": "YOLCULUĞA BAŞLARKEN",
+        "title": "Bartın’a Nasıl Gidilir?",
+        "paras": [
+          "Bartın’a doğrudan karayolu ve şehirlerarası otobüsle ulaşılır. Uçak veya tren tercih edenler komşu Zonguldak üzerinden karayolu aktarması planlamalıdır."
+        ],
+        "links": [
+          [
+            "Ulaşım rehberi",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "karayolu",
+        "icon": "🚗",
+        "tag": "BÖLGEDEN GİRİŞ",
+        "title": "İstanbul, Ankara ve Komşu İllerden Bartın’a",
+        "paras": [
+          "Batı yönünden Çaycuma–Devrek–Mengen, güneyden Karabük–Safranbolu bağlantıları kullanılabilir. D.010 kıyı yolunu ve D.755 iç kesim bağlantısını planlarken KGM yol durumunu kontrol edin."
+        ],
+        "links": [
+          [
+            "KGM",
+            "https://www.kgm.gov.tr/"
+          ],
+          [
+            "Resmî ulaşım bilgileri",
+            "https://bartin.ktb.gov.tr/TR-68964/ulasim.html"
+          ]
+        ]
+      },
+      {
+        "id": "otogar",
+        "icon": "🚌",
+        "tag": "OTOBÜSLE GELENLERE",
+        "title": "Bartın Şehirlerarası Otobüs Terminali",
+        "paras": [
+          "Terminal, Bartın–Ankara yolu üzerindeki Tuzcular bölgesindedir. Biletinizi alırken varış terminalini ve Amasra, Ulus veya Kurucaşile için devam bağlantısını kontrol edin."
+        ],
+        "links": [
+          [
+            "Bilet.com otobüs biletleri",
+            "https://www.bilet.com/?referrer=B69AC2F93",
+            "affiliate"
+          ],
+          [
+            "Terminal konumu",
+            "https://www.google.com/maps/search/?api=1&query=Bart%C4%B1n%20%C5%9Eehirleraras%C4%B1%20Otob%C3%BCs%20Terminali"
+          ]
+        ]
+      },
+      {
+        "id": "havalimani",
+        "icon": "✈️",
+        "tag": "HAVAYOLU",
+        "title": "En Yakın Havalimanı: Zonguldak Çaycuma",
+        "paras": [
+          "Bartın ilinde havalimanı yoktur. Saltukova’daki Zonguldak Çaycuma Havalimanı’ndan Bartın merkezine ve ilçelere karayoluyla devam edilir. Uçuşa uygun transferi önceden teyit edin."
+        ],
+        "links": [
+          [
+            "Havalimanı",
+            "https://zonguldakhavalimani.com.tr/"
+          ],
+          [
+            "Uçuş takvimi",
+            "https://zonguldakhavalimani.com.tr/seferler/"
+          ]
+        ]
+      },
+      {
+        "id": "tren",
+        "icon": "🚆",
+        "tag": "DEMİRYOLU",
+        "title": "Trenle Gelenler İçin Saltukova Bağlantısı",
+        "paras": [
+          "Bartın’da doğrudan yolcu demiryolu yoktur. Zonguldak–Karabük hattındaki Saltukova istasyonu üzerinden karayolu aktarması planlanabilir. Seferi ve durak bilgisini TCDD’den kontrol edin."
+        ],
+        "links": [
+          [
+            "TCDD e-Bilet",
+            "https://ebilet.tcddtasimacilik.gov.tr/"
+          ],
+          [
+            "Ulaşım bilgileri",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "sehirici",
+        "icon": "🚍",
+        "tag": "KENT İÇİ",
+        "title": "Bartın’da Halk Otobüsleri ve Minibüsler",
+        "paras": [
+          "Kent içinde özel halk otobüsleri hizmet verir. Merkezden kıyı ve ilçe yönlerine ulaşımda güncel kalkış noktası, güzergâh ve dönüş saatini doğrulayın. Belediyenin rayiç listesinden güncel ücret bilgilerine ulaşın."
+        ],
+        "links": [
+          [
+            "Belediye",
+            "https://www.bartin.bel.tr/"
+          ],
+          [
+            "Otobüs rayiç listesi",
+            "https://bartin.bel.tr/otobus-rayic-listesi"
+          ]
+        ]
+      },
+      {
+        "id": "ilceler",
+        "icon": "🧭",
+        "tag": "DÖRT İLÇE",
+        "title": "Bartın İlçelerine Ulaşım",
+        "paras": [
+          "Merkez, Amasra, Ulus ve Kurucaşile farklı güzergâhlar gerektirir. Amasra kıyı ziyaretleri, Ulus ve Abdipaşa iç kesim bağlantıları, Kurucaşile ise doğu sahil hattı için uygun başlangıç noktalarıdır."
+        ],
+        "links": [
+          [
+            "İlçelerimiz",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ]
+        ]
+      },
+      {
+        "id": "taksi",
+        "icon": "🚕",
+        "tag": "DOĞRUDAN ULAŞIM",
+        "title": "Taksi ve Özel Transfer",
+        "paras": [
+          "Geç saatte varışlarda, büyük bagajla veya aktarmasız ulaşımda taksi ve transfer seçeneklerini karşılaştırın. Alınacağınız yeri, varış adresini ve ücretlendirme esasını işletmeye önceden bildirin."
+        ],
+        "links": [
+          [
+            "Ulaşım işletmeleri",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "kiralama",
+        "icon": "🔑",
+        "tag": "ARAÇ KİRALAMA",
+        "title": "Bartın’ı Kendi Temponuzda Keşfedin",
+        "paras": [
+          "Araç kiralama, kıyı koyları ve kırsal alanlara ulaşmayı kolaylaştırabilir. Teslim noktası, sigorta, depozito ve dönüş koşullarını sağlayıcıyla netleştirin."
+        ],
+        "links": [
+          [
+            "Araç kiralama rehberi",
+            "https://www.visitbartin.com/yararli-bilgiler/arac-kiralama"
+          ]
+        ]
+      },
+      {
+        "id": "otopark",
+        "icon": "🅿️",
+        "tag": "YÜRÜYÜŞ VE ERİŞİM",
+        "title": "Otopark, Yürüyüş ve Erişilebilir Ulaşım",
+        "paras": [
+          "Tarihi kent merkezlerinde ve Amasra’nın dar sokaklarında park yeri koşulları değişebilir. Aracı bırakacağınız noktadan hedefinize yürüyüşü ve erişilebilirliği önceden değerlendirin."
+        ],
+        "links": [
+          [
+            "Amasra Belediyesi",
+            "https://www.amasra.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "id": "plaj",
+        "icon": "🌊",
+        "tag": "KIYI BAĞLANTILARI",
+        "title": "İnkumu, Çakraz ve Güzelcehisar’a Ulaşım",
+        "paras": [
+          "İnkumu ve Güzelcehisar merkezden, Çakraz ise Amasra yönünden planlanabilir. Yazın yoğunluk, kışın hava ve yol koşulları değişebilir. Gidiş kadar dönüş yolculuğunu da planlayın."
+        ],
+        "links": [
+          [
+            "Kıyı rehberi",
+            "https://amasra.com.tr/amasra-ulasim/"
+          ]
+        ]
+      },
+      {
+        "id": "gezilecek",
+        "icon": "📍",
+        "tag": "GEZİ NOKTALARI",
+        "title": "Amasra, Ulus ve Kurucaşile Gezi Bağlantıları",
+        "paras": [
+          "Amasra’nın tarihi merkezini yürüyerek, Küre Dağları çevresindeki Ulus rotalarını ise karayolu ile planlayın. Kurucaşile ve Tekkeönü yönüne kıyı yolundan ulaşılır. Bisiklet rotaları için yayımlanan KML dosyalarını inceleyin."
+        ],
+        "links": [
+          [
+            "Bisiklet rotaları",
+            "https://visitbartin.com/sehir-rehberi/bartin-bisiklet-rotalari"
+          ],
+          [
+            "İlçeler",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ]
+        ]
+      },
+      {
+        "id": "hizmet",
+        "icon": "🏙️",
+        "tag": "GÜNLÜK YAŞAM",
+        "title": "Otel, Restoran, Hastane ve Üniversiteye Erişim",
+        "paras": [
+          "Randevu veya konaklama adresinizin hangi ilçede olduğunu kontrol edin. Üniversite kampüsleri ve sağlık tesislerine ulaşımda güncel durak bilgilerini ilgili kurumdan öğrenin."
+        ],
+        "links": [
+          [
+            "Bartın Üniversitesi",
+            "https://www.bartin.edu.tr/"
+          ],
+          [
+            "Belediye",
+            "https://www.bartin.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "id": "liman",
+        "icon": "⚓",
+        "tag": "DENİZ VE TİCARET",
+        "title": "Bartın Limanı ve Amasra Deniz Ulaşımı",
+        "paras": [
+          "Bartın Limanı ticari hizmetler sunar. Amasra’da gezi tekneleri bulunur; bunları düzenli şehirlerarası feribot seferiyle karıştırmayın. Güncel yolcu gemisi programı varsa liman işletmesinden doğrulayın."
+        ],
+        "links": [
+          [
+            "Liman hizmetleri",
+            "https://bartin.bel.tr/liman-hizmet-tarifesi"
+          ],
+          [
+            "Amasra tekne turları",
+            "https://amasra.com.tr/amasra-tekne-turu-fiyatlari-ve-iletisim/"
+          ]
+        ]
+      },
+      {
+        "id": "plan",
+        "icon": "🗓️",
+        "tag": "PLANINIZI KURUN",
+        "title": "Bir, İki veya Üç Gün: Ulaşım Planı",
+        "paras": [
+          "Bir gün için merkez veya Amasra’ya odaklanın. İki günde kıyı duraklarını, üç günde Ulus veya Kurucaşile gibi daha uzak ilçeleri programınıza ekleyin. Güzergâhı mevsime, dönüş seferine ve yol durumuna göre düzenleyin."
+        ],
+        "links": [
+          [
+            "İlçeler",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ],
+          [
+            "KGM",
+            "https://www.kgm.gov.tr/"
+          ]
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "Bartın’a en kolay nasıl gidilir?",
+        "Karayolu ve şehirlerarası otobüs doğrudan ulaşım sağlar; uçak ve tren için komşu Zonguldak’tan aktarma gerekir."
+      ],
+      [
+        "Bartın’da havalimanı var mı?",
+        "Hayır. En yakın seçenek Zonguldak Çaycuma Havalimanı’dır."
+      ],
+      [
+        "Bartın’a trenle gidilebilir mi?",
+        "Doğrudan tren yoktur. Saltukova’da karayoluna aktarma planlanabilir."
+      ],
+      [
+        "Halk otobüsü ücretleri nereden öğrenilir?",
+        "Belediyenin Otobüs Rayiç Listesi güncel tarife için başvuru noktasıdır."
+      ],
+      [
+        "Amasra ve Kurucaşile’ye nasıl ulaşılır?",
+        "Karayolu ve mevcut yerel bağlantılar kullanılır. Kalkış ve dönüş saatlerini hareket öncesi teyit edin."
+      ],
+      [
+        "Bilet.com kutusundaki bilgiler aktarılır mı?",
+        "Desteklenen kalkış, varış ve tarih Bilet.com aramasına aktarılır; ödeme sağlayıcıda yapılır."
+      ]
+    ],
+    "facts": [
+      {
+        "Seçenekler": "Otobüs · özel araç",
+        "Aktarma": "Uçak / tren",
+        "Kontrol": "Güncel sefer",
+        "Dönüş": "Önceden planla"
+      },
+      {
+        "Başlangıç": "İstanbul / Ankara",
+        "Bağlantı": "D.010 · D.755",
+        "Yol durumu": "KGM",
+        "Koşullar": "Yağış ve sis"
+      },
+      {
+        "Terminal": "Bartın Otogarı",
+        "Konum": "Tuzcular",
+        "Aktarma": "İlçelere devam",
+        "Bilet": "İşletmeciye sor"
+      },
+      {
+        "Bölge": "Saltukova / Çaycuma",
+        "İl": "Zonguldak",
+        "Servis": "Uçuşa göre teyit",
+        "Devam": "Karayolu"
+      },
+      {
+        "Hat": "Zonguldak–Karabük",
+        "İstasyon": "Saltukova",
+        "Sefer": "TCDD",
+        "Devam": "Karayolu"
+      },
+      {
+        "Konu": "Halk otobüsü",
+        "Tarife": "Belediye",
+        "Durak": "Güncel hat",
+        "Dönüş": "Teyit et"
+      }
+    ],
+    "tips": [
+      "Halk otobüslerinin güncel hat ve ücret bilgilerini belediyeden öğrenin.",
+      "Tren durağını ve sefer saatini TCDD’den doğrulayın.",
+      "Çaycuma Havalimanı’ndan karayolu bağlantısını önceden planlayın.",
+      "Taksi veya transfer koşullarını işletmeden teyit edin."
+    ],
+    "photos": [
+      {
+        "url": "asset:assets/province-photos/bartin/bartin-evleri.webp",
+        "alt": "Bartın tarihi evleri"
+      },
+      {
+        "url": "asset:assets/province-photos/bartin/kuskayasi.webp",
+        "alt": "Amasra yolundaki Kuşkayası Yol Anıtı"
+      },
+      {
+        "url": "",
+        "alt": ""
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
+        "alt": "Zonguldak Çaycuma Havalimanı terminali"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-tren.jpg",
+        "alt": "Zonguldak bölgesel demiryolu hattındaki tren"
+      },
+      {
+        "url": "",
+        "alt": ""
+      },
+      {
+        "url": "asset:assets/province-photos/bartin/amasra-liman.webp",
+        "alt": "Amasra Küçük Liman"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
+        "alt": "Türkiye’de sarı taksi tabelası"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
+        "alt": "Araç anahtarı teslimi"
+      }
+    ],
+    "hero_photo": {
+      "file": "assets/province-photos/bartin/ulasim-kapak.webp",
+      "alt": "Bartın ulaşım rehberi için otobüs ve ırmak manzarası"
+    }
+  },
+  "en": {
+    "schema_ready": true,
+    "name": "Bartın",
+    "title": "Bartın Transport Guide",
+    "kicker": "FROM THE RIVER TO THE BLACK SEA",
+    "summary": "Coach terminal, road connections, nearby airport and railway, city and district transport.",
+    "intro": "Bartın’s river valley, coastal settlements and inland districts call for different travel plans. Start with your arrival point and then choose the connection to your destination.",
+    "lead": "Consider road conditions, your accommodation location and your return connection before setting out.",
+    "arrival_title": "Three Arrival Connections to Bartın",
+    "roads_title": "A Closer Look at Bartın’s Roads",
+    "faq_title": "Frequently Asked Questions About Bartın Transport",
+    "sections": [
+      {
+        "id": "nasil-gidilir",
+        "icon": "🧭",
+        "tag": "STARTING YOUR JOURNEY",
+        "title": "How to Reach Bartın",
+        "paras": [
+          "Bartın is directly accessible by road and intercity coach. Visitors arriving by air or rail need an onward road connection from neighbouring Zonguldak."
+        ],
+        "links": [
+          [
+            "Transport guide",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "karayolu",
+        "icon": "🚗",
+        "tag": "ARRIVING BY ROAD",
+        "title": "From Istanbul, Ankara and Neighbouring Provinces",
+        "paras": [
+          "Western access is via the Çaycuma–Devrek–Mengen corridor and southern access via Karabük–Safranbolu. Check KGM road conditions for the D.010 coastal route and the D.755 inland connection."
+        ],
+        "links": [
+          [
+            "KGM",
+            "https://www.kgm.gov.tr/"
+          ],
+          [
+            "Official transport information",
+            "https://bartin.ktb.gov.tr/TR-68964/ulasim.html"
+          ]
+        ]
+      },
+      {
+        "id": "otogar",
+        "icon": "🚌",
+        "tag": "ARRIVING BY COACH",
+        "title": "Bartın Intercity Coach Terminal",
+        "paras": [
+          "The terminal is in the Tuzcular area on the Bartın–Ankara road. When booking, check the arrival terminal and onward connections to Amasra, Ulus or Kurucaşile."
+        ],
+        "links": [
+          [
+            "Bilet.com coach tickets",
+            "https://www.bilet.com/?referrer=B69AC2F93",
+            "affiliate"
+          ],
+          [
+            "Terminal location",
+            "https://www.google.com/maps/search/?api=1&query=Bart%C4%B1n%20%C5%9Eehirleraras%C4%B1%20Otob%C3%BCs%20Terminali"
+          ]
+        ]
+      },
+      {
+        "id": "havalimani",
+        "icon": "✈️",
+        "tag": "AIR TRAVEL",
+        "title": "Nearest Airport: Zonguldak Çaycuma",
+        "paras": [
+          "Bartın has no airport. From Zonguldak Çaycuma Airport in Saltukova, continue by road to Bartın and its districts. Confirm a transfer for your flight in advance."
+        ],
+        "links": [
+          [
+            "Airport",
+            "https://zonguldakhavalimani.com.tr/"
+          ],
+          [
+            "Flight schedule",
+            "https://zonguldakhavalimani.com.tr/seferler/"
+          ]
+        ]
+      },
+      {
+        "id": "tren",
+        "icon": "🚆",
+        "tag": "RAIL TRAVEL",
+        "title": "Saltukova Connection for Rail Travellers",
+        "paras": [
+          "Bartın has no direct passenger railway. Plan a road connection from Saltukova station on the Zonguldak–Karabük line. Check the service and stop details with TCDD."
+        ],
+        "links": [
+          [
+            "TCDD e-ticket",
+            "https://ebilet.tcddtasimacilik.gov.tr/"
+          ],
+          [
+            "Travel information",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "sehirici",
+        "icon": "🚍",
+        "tag": "LOCAL TRANSPORT",
+        "title": "Public Buses and Minibuses in Bartın",
+        "paras": [
+          "Private public buses serve the city. For onward travel from the centre to the coast or districts, confirm current stops, routes and return times. Consult the municipality for current fares."
+        ],
+        "links": [
+          [
+            "Municipality",
+            "https://www.bartin.bel.tr/"
+          ],
+          [
+            "Bus fare information",
+            "https://bartin.bel.tr/otobus-rayic-listesi"
+          ]
+        ]
+      },
+      {
+        "id": "ilceler",
+        "icon": "🧭",
+        "tag": "FOUR DISTRICTS",
+        "title": "Getting Around Bartın’s Districts",
+        "paras": [
+          "Central Bartın, Amasra, Ulus and Kurucaşile require different routes. Amasra is a coastal base, Ulus and Abdipaşa are inland connections, and Kurucaşile serves the eastern coast."
+        ],
+        "links": [
+          [
+            "Districts",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ]
+        ]
+      },
+      {
+        "id": "taksi",
+        "icon": "🚕",
+        "tag": "DIRECT TRANSPORT",
+        "title": "Taxis and Private Transfers",
+        "paras": [
+          "Compare taxis and transfers for late arrivals, luggage or direct trips. Confirm pickup, destination and the charging basis before departure."
+        ],
+        "links": [
+          [
+            "Transport businesses",
+            "https://www.visitbartin.com/nasil-gelinir"
+          ]
+        ]
+      },
+      {
+        "id": "kiralama",
+        "icon": "🔑",
+        "tag": "CAR RENTAL",
+        "title": "Explore Bartın at Your Own Pace",
+        "paras": [
+          "A rental car can help reach coastal coves and rural areas. Confirm pickup, insurance, deposit and return arrangements with the provider."
+        ],
+        "links": [
+          [
+            "Car rental directory",
+            "https://www.visitbartin.com/yararli-bilgiler/arac-kiralama"
+          ]
+        ]
+      },
+      {
+        "id": "otopark",
+        "icon": "🅿️",
+        "tag": "WALKING AND ACCESS",
+        "title": "Parking, Walking and Accessible Transport",
+        "paras": [
+          "Parking conditions can vary in historic centres and Amasra’s narrow streets. Plan the walk from your parking point and check accessibility before setting out."
+        ],
+        "links": [
+          [
+            "Amasra Municipality",
+            "https://www.amasra.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "id": "plaj",
+        "icon": "🌊",
+        "tag": "COASTAL CONNECTIONS",
+        "title": "Reaching İnkumu, Çakraz and Güzelcehisar",
+        "paras": [
+          "Plan İnkumu and Güzelcehisar from central Bartın and Çakraz via Amasra. Summer congestion and winter road conditions may vary. Plan your return as well as your outward journey."
+        ],
+        "links": [
+          [
+            "Coast information",
+            "https://amasra.com.tr/amasra-ulasim/"
+          ]
+        ]
+      },
+      {
+        "id": "gezilecek",
+        "icon": "📍",
+        "tag": "PLACES TO VISIT",
+        "title": "Sightseeing Connections in Amasra, Ulus and Kurucaşile",
+        "paras": [
+          "Explore historic Amasra on foot and plan Ulus routes near the Küre Mountains by road. The coastal road serves Kurucaşile and Tekkeönü. Consult published KML files for cycling routes."
+        ],
+        "links": [
+          [
+            "Cycling routes",
+            "https://visitbartin.com/sehir-rehberi/bartin-bisiklet-rotalari"
+          ],
+          [
+            "Districts",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ]
+        ]
+      },
+      {
+        "id": "hizmet",
+        "icon": "🏙️",
+        "tag": "EVERYDAY LIFE",
+        "title": "Access to Hotels, Restaurants, Hospitals and University",
+        "paras": [
+          "Check the district of your appointment or accommodation. Confirm current stops for university campuses and healthcare facilities with the relevant organisation."
+        ],
+        "links": [
+          [
+            "Bartın University",
+            "https://www.bartin.edu.tr/"
+          ],
+          [
+            "Municipality",
+            "https://www.bartin.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "id": "liman",
+        "icon": "⚓",
+        "tag": "SEA AND TRADE",
+        "title": "Bartın Port and Amasra Sea Transport",
+        "paras": [
+          "Bartın Port provides commercial services. Amasra has sightseeing boats; these are not scheduled intercity ferry services. Confirm any current passenger ship programme with the port operator."
+        ],
+        "links": [
+          [
+            "Port services",
+            "https://bartin.bel.tr/liman-hizmet-tarifesi"
+          ],
+          [
+            "Amasra boat tours",
+            "https://amasra.com.tr/amasra-tekne-turu-fiyatlari-ve-iletisim/"
+          ]
+        ]
+      },
+      {
+        "id": "plan",
+        "icon": "🗓️",
+        "tag": "PLAN YOUR JOURNEY",
+        "title": "One, Two or Three Days: Transport Planning",
+        "paras": [
+          "For one day, focus on central Bartın or Amasra. With two days, add coastal stops; with three, consider more distant districts such as Ulus or Kurucaşile. Adapt your route to the season, return services and road conditions."
+        ],
+        "links": [
+          [
+            "Districts",
+            "https://visitbartin.com/sehir-rehberi/ilcelerimiz"
+          ],
+          [
+            "KGM",
+            "https://www.kgm.gov.tr/"
+          ]
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "What is the easiest way to reach Bartın?",
+        "Road and coach provide direct access; air and rail travellers need a connection from Zonguldak."
+      ],
+      [
+        "Does Bartın have an airport?",
+        "No. The nearest option is Zonguldak Çaycuma Airport."
+      ],
+      [
+        "Can I travel to Bartın by train?",
+        "There is no direct railway; plan a road connection from Saltukova."
+      ],
+      [
+        "Where can I check local bus fares?",
+        "Consult the municipality’s published bus fare information."
+      ],
+      [
+        "How can I reach Amasra and Kurucaşile?",
+        "Use road and available local connections; confirm departure and return times in advance."
+      ],
+      [
+        "Does the Bilet.com form transfer my trip details?",
+        "Supported departure, destination and date are passed to Bilet.com; payment is made on the provider’s site."
+      ]
+    ],
+    "facts": [
+      {
+        "Options": "Coach · car",
+        "Connection": "Air / rail",
+        "Check": "Current service",
+        "Return": "Plan ahead"
+      },
+      {
+        "Start": "Istanbul / Ankara",
+        "Road": "D.010 · D.755",
+        "Road status": "KGM",
+        "Conditions": "Rain and fog"
+      },
+      {
+        "Terminal": "Bartın Coach Terminal",
+        "Location": "Tuzcular",
+        "Connection": "Onward districts",
+        "Ticket": "Ask operator"
+      },
+      {
+        "Region": "Saltukova / Çaycuma",
+        "Province": "Zonguldak",
+        "Shuttle": "Confirm for flight",
+        "Onward": "By road"
+      },
+      {
+        "Line": "Zonguldak–Karabük",
+        "Station": "Saltukova",
+        "Service": "TCDD",
+        "Onward": "By road"
+      },
+      {
+        "Service": "Public bus",
+        "Fare": "Municipality",
+        "Stop": "Current route",
+        "Return": "Confirm"
+      }
+    ],
+    "tips": [
+      "Check current municipal bus routes and fares.",
+      "Confirm rail stops and timings with TCDD.",
+      "Plan the road connection from Çaycuma Airport.",
+      "Confirm taxi or transfer conditions with the operator."
+    ],
+    "photos": [
+      {
+        "url": "asset:assets/province-photos/bartin/bartin-evleri.webp",
+        "alt": "Historic houses of Bartın"
+      },
+      {
+        "url": "asset:assets/province-photos/bartin/kuskayasi.webp",
+        "alt": "Kuşkayası roadside monument on the Amasra road"
+      },
+      {
+        "url": "",
+        "alt": ""
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
+        "alt": "Zonguldak Çaycuma Airport terminal"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-tren.jpg",
+        "alt": "Train on the Zonguldak regional railway"
+      },
+      {
+        "url": "",
+        "alt": ""
+      },
+      {
+        "url": "asset:assets/province-photos/bartin/amasra-liman.webp",
+        "alt": "Amasra Little Harbour"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
+        "alt": "Yellow taxi sign in Türkiye"
+      },
+      {
+        "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
+        "alt": "Handing over car keys"
+      }
+    ],
+    "hero_photo": {
+      "file": "assets/province-photos/bartin/ulasim-kapak.webp",
+      "alt": "Bus and river scenery for the Bartın transport guide"
+    }
+  }
+}

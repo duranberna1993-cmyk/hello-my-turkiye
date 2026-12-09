@@ -1,0 +1,371 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "pharmacies",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Eczaneler Rehberi",
+        "summary": "Bartın merkez ve ilçelerindeki eczanelerin adres ve telefon bilgilerine ulaşın.",
+        "content": "Bartın merkez ve ilçelerindeki eczanelerin adres ve telefon bilgilerine ulaşın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-pharmacies-b001",
+            "heading": "Bilgin Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Gölbucağı Mahallesi, 107. Cadde No:86/1, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b002",
+            "heading": "Pınar Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Tuna Mahallesi, Hendekyanı Caddesi No:173/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b003",
+            "heading": "Canan Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kırtepe Mahallesi, Hükümet Caddesi No:49/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b004",
+            "heading": "Tuna Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi No:22/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b005",
+            "heading": "Sevinç Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Karaköy Mahallesi, 295. Sokak No:2/C, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b006",
+            "heading": "Yeditepe Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kırtepe Mahallesi, Gümrük Sokak, Güney Akrabaoğlu Sitesi C Blok No:15A-E-A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b007",
+            "heading": "Moralıoğlu Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Orta Mahalle, Piryancılar Caddesi No:18/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b008",
+            "heading": "Ümit Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kemerköprü Mahallesi, Bülent Ecevit Bulvarı No:3/H, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b009",
+            "heading": "Şifa Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Merkez Mahallesi, Cumhuriyet Caddesi No:41/A-B, Kozcağız / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b010",
+            "heading": "Amasra Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi No:14/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b011",
+            "heading": "Egemen Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi, Kumsal Apartmanı No:42/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b012",
+            "heading": "Kaan Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi No:10/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b013",
+            "heading": "Arif Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Hürriyet Caddesi No:18/A, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b014",
+            "heading": "Burak Çelik Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Mezgeller Mahallesi, Zübeyde Hanım Caddesi No:43/A-B, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b015",
+            "heading": "Umut Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Kaldırım Mahallesi, Uğur Mumcu Sokak No:6/A, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b016",
+            "heading": "Murat Eczanesi",
+            "paragraphs": [
+              "Kurucaşile · pharmacy · Liman Mahallesi, Milli Egemenlik Alanı No:1/C, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b017",
+            "heading": "Tekkeönü Eczanesi",
+            "paragraphs": [
+              "Kurucaşile · pharmacy · Hisarköy Köyü, No:205/A, Kurucaşile / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://bartinism.saglik.gov.tr/TR,113455/eczaneler.html",
+          "https://www.eczaneler.gen.tr/eczaneler/bartin",
+          "https://www.eczaneler.gen.tr/eczane/bartin-merkez-bilgin-eczanesi"
+        ]
+      },
+      "en": {
+        "title": "Bartın Pharmacies Guide",
+        "summary": "Find addresses and phone numbers for pharmacies in central Bartın and its districts.",
+        "content": "Find addresses and phone numbers for pharmacies in central Bartın and its districts.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-pharmacies-b001",
+            "heading": "Bilgin Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Gölbucağı Mahallesi, 107. Cadde No:86/1, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b002",
+            "heading": "Pınar Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Tuna Mahallesi, Hendekyanı Caddesi No:173/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b003",
+            "heading": "Canan Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kırtepe Mahallesi, Hükümet Caddesi No:49/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b004",
+            "heading": "Tuna Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi No:22/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b005",
+            "heading": "Sevinç Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Karaköy Mahallesi, 295. Sokak No:2/C, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b006",
+            "heading": "Yeditepe Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kırtepe Mahallesi, Gümrük Sokak, Güney Akrabaoğlu Sitesi C Blok No:15A-E-A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b007",
+            "heading": "Moralıoğlu Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Orta Mahalle, Piryancılar Caddesi No:18/A, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b008",
+            "heading": "Ümit Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Kemerköprü Mahallesi, Bülent Ecevit Bulvarı No:3/H, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b009",
+            "heading": "Şifa Eczanesi",
+            "paragraphs": [
+              "Bartın Merkez · pharmacy · Merkez Mahallesi, Cumhuriyet Caddesi No:41/A-B, Kozcağız / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b010",
+            "heading": "Amasra Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi No:14/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b011",
+            "heading": "Egemen Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi, Kumsal Apartmanı No:42/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b012",
+            "heading": "Kaan Eczanesi",
+            "paragraphs": [
+              "Amasra · pharmacy · Kum Mahallesi, Cumhuriyet Caddesi No:10/A, Amasra / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b013",
+            "heading": "Arif Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Hürriyet Caddesi No:18/A, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b014",
+            "heading": "Burak Çelik Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Mezgeller Mahallesi, Zübeyde Hanım Caddesi No:43/A-B, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b015",
+            "heading": "Umut Eczanesi",
+            "paragraphs": [
+              "Ulus · pharmacy · Kaldırım Mahallesi, Uğur Mumcu Sokak No:6/A, Ulus / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b016",
+            "heading": "Murat Eczanesi",
+            "paragraphs": [
+              "Kurucaşile · pharmacy · Liman Mahallesi, Milli Egemenlik Alanı No:1/C, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-pharmacies-b017",
+            "heading": "Tekkeönü Eczanesi",
+            "paragraphs": [
+              "Kurucaşile · pharmacy · Hisarköy Köyü, No:205/A, Kurucaşile / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://bartinism.saglik.gov.tr/TR,113455/eczaneler.html",
+          "https://www.eczaneler.gen.tr/eczaneler/bartin",
+          "https://www.eczaneler.gen.tr/eczane/bartin-merkez-bilgin-eczanesi"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

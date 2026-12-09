@@ -1,0 +1,509 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "beaches",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Deniz ve Plajlar",
+        "summary": "İnkumu, Amasra, Çakraz, Mugada ve Kurucaşile kıyılarındaki plaj ve koyları; zemin, duş, otopark ve Mavi Bayrak bilgileriyle inceleyin.",
+        "content": "İnkumu, Amasra, Çakraz, Mugada ve Kurucaşile kıyılarındaki plaj ve koyları; zemin, duş, otopark ve Mavi Bayrak bilgileriyle inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-beaches-001",
+            "heading": "İnkumu Plajı",
+            "paragraphs": [
+              "İnkum beldesinde, Bartın kent merkezinin batısında yer alır; yerel rehberlerde plajı Amasra'ya 31 km, yaklaşık 45 dakika olarak konumlandırıyor.",
+              "Yaklaşık 2,5 km uzanan kumlu bir kumsal. Mavi Bayrak sayfası İnkum kıyısının toplam uzunluğunu 3 km olarak veriyor.",
+              "Bartın merkezinden tabelaları izleyerek özel araçla ulaşılabiliyor; kaynak Amasra üzerinden 31 km'lik bir güzergâh tarif ediyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-002",
+            "heading": "Amasra Büyük Liman Plajı",
+            "paragraphs": [
+              "Amasra ilçe merkezinde, liman ve mendirek bölgesinde; kaynak plajı merkezde denize girilebilen en büyük plaj olarak tanımlıyor.",
+              "Mendirekle korunan bir kumsal. Kaynakta kum-çakıl yapısı ve uzunluk bilgisi verilmiyor; eski kömür yükleme sahasının 2000'lerin başında kapandığı belirtiliyor.",
+              "Amasra merkezinde olduğu için yürüyerek ulaşılabiliyor; plaja paralel uzanan otel ve pansiyonlar sayesinde konaklayanlar için pratik."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-003",
+            "heading": "Amasra Küçük Liman Plajı",
+            "paragraphs": [
+              "Amasra merkezinde, Büyük Liman'ın yanındaki ikinci plaj; kaynak Antik Liman olarak da anıldığını ve 1930-40'lı fotoğraflarda kalıntıların göründüğünü belirtiyor.",
+              "Küçük bir koy içinde yer alıyor; plajdan çevredeki Direkli Kaya ve Şantiye bölgelerine yüzülebildiği belirtiliyor.",
+              "Amasra merkezinde olduğu için yürüyerek ulaşılabiliyor; tarihi çarşı, kale ve konaklama yerlerine yakın konumda."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-004",
+            "heading": "Çakraz Plajı",
+            "paragraphs": [
+              "Amasra'ya bağlı Çakraz tatil beldesinin merkezinde; yerel rehberlerde Amasra'dan 16 km, yaklaşık 20 dakika mesafe veriyor.",
+              "Doğal bir koy içindeki kumsal; açık denize bakan plajın dalgalı olduğu ve en temiz kumsallardan sayıldığı belirtiliyor (site değerlendirmesi).",
+              "Amasra'dan özel araçla yaklaşık 20 dakika; Ankara 340 km (3,5 saat), İstanbul 420 km (4,5 saat) olarak veriliyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-005",
+            "heading": "İnkum Plajı (Mavi Bayrak 3. Bölge)",
+            "paragraphs": [
+              "İnkum'da, Bartın şehir merkezine 17 km uzaklıkta; Mavi Bayrak kaydında yerel sorumlu kurum Bartın Belediyesi olarak görünüyor.",
+              "Resmî Mavi Bayrak kaydında 200 m uzunluk, 50 m genişlik ve kumlu zemin olarak tanımlanıyor; halka açık bir plaj.",
+              "Bartın merkezindeki İnkum durağından toplu taşımayla ortalama 15-20 dakika; özel araçla tabelalar izlenerek ulaşılıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-006",
+            "heading": "Mugada Plajı",
+            "paragraphs": [
+              "Bartın merkez ilçe kıyısında, İnkum yolu üzerinden Güzelcehisar ayrımından ulaşılan Mugada; Amasra merkezine 10-20 km aralığında konumlanıyor.",
+              "İnce kumlu bir kumsal; kaynak plajın Karadeniz dalgalarına açık olduğunu belirtiyor.",
+              "Amasra'dan İnkum yolu ve Güzelcehisar ayrımı üzerinden yaklaşık 25 dakikada ulaşılıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-007",
+            "heading": "Güzelcehisar Plajı",
+            "paragraphs": [
+              "Bartın merkez ilçedeki Güzelcehisar köyü kıyısında; yerel rehberlerde Amasra'ya 30 km, yaklaşık 45 dakika mesafe veriyor.",
+              "Kumsal, 3 milyon yıllık lav sütunlarının bulunduğu kıyıda uzanıyor; kaynak plajı el değmemiş ve az yapılaşmış olarak tanımlıyor.",
+              "Bartın-Güzelcehisar dolmuşları seyrek ve akşam seferi yok; alternatif olarak İnkumu belediye servisi ve köy minibüsü kullanılabiliyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-008",
+            "heading": "Bozköy Plajı",
+            "paragraphs": [
+              "Çakraz ile Amasra arasında; plaj sayfası Çakraz'a yaklaşık 1 km, Amasra'ya 14 km mesafe veriyor.",
+              "Sahil boyunca betonarme yapı bulunmayan, çam ormanıyla çevrili geniş bir kumsal; kaynak kumsalın ve denizin temizliğini öne çıkarıyor.",
+              "Özel araçla Çakraz'a 1 km kala yol ayrımından dönülüyor; toplu taşımada Amasra-Çakraz otobüsünden yol üzerinde inilip kısa yürüyüşle ulaşılıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-009",
+            "heading": "Akkonak Plajı",
+            "paragraphs": [
+              "Amasra'ya bağlı Akkonak köyü kıyısında; Amasra-Kurucaşile yolundaki yeni tünel üzerinden yaklaşık 35 dakikada ulaşılıyor.",
+              "Köy evleri ve meyve bahçeleriyle çevrili, sessiz ve doğal bir kıyı; kaynak plajı huzurlu bir ortam olarak tanımlıyor.",
+              "Yalnız özel araçla ulaşılıyor; bölgeye doğrudan giden otobüs bulunmuyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-010",
+            "heading": "Tarlaağzı Plajı",
+            "paragraphs": [
+              "Amasra merkezine araçla yaklaşık 15 dakika; yerel tanıtım bilgilerinde Tarlaağzı Sahili olarak, yat limanı vurgusuyla anılıyor.",
+              "Kaynak suyunu temiz ve berrak olarak tanımlıyor; kumsal uzunluğu ve zemin yapısı belirtilmiyor.",
+              "Amasra merkezinden özel araçla yaklaşık 15 dakika."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-011",
+            "heading": "Felengit Koyu",
+            "paragraphs": [
+              "Amasra koyları arasında sayılan Felengit Koyu'nun konumu kaynakta ayrıntılandırılmıyor.",
+              "Kaynak koyu yalnız yaz aylarında önerilebilecek bir Amasra koyu olarak tanımlıyor.",
+              "En iyi ulaşım yöntemi olarak tekne kiralamak gösteriliyor; karayolu ulaşımı bilgisi yer almıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-012",
+            "heading": "Çakrazşeyhler Kıyı Şeridi",
+            "paragraphs": [
+              "Çakrazşeyhler köyünün kıyı şeridi; resmî il kayıtlarında Amasra ilçesinin doğal sit alanları arasında 2. derece sit olarak listeleniyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-013",
+            "heading": "Göçkündemirci Yalı Mevkii Koyu",
+            "paragraphs": [
+              "Çakraz Göçkündemirci köyü kıyı şeridinde, köy yerleşmesinin 1 km kuzeyindeki Yalı Mevkii'nde bulunan koy; 1. derece doğal sit (resmî kayıtlar)."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-014",
+            "heading": "Kapısuyu Plajı",
+            "paragraphs": [
+              "Kurucaşile ilçe merkezine 3 km uzaklıktaki Kapısu köyünde; yerel rehberlerde Amasra'ya 50-100 km aralığı veriyor.",
+              "1 km uzunluğunda doğal plaj; kaynak plajın yöre halkı ve çevre ilçelerden gelenlerce beğenildiğini, yüzme için güvenli yerler bulunduğunu belirtiyor.",
+              "Kurucaşile merkezinden 3 km, Amasra-Kurucaşile-Cide yolu üzerinden ulaşılıyor; Amasra'ya yaklaşık 1 saat mesafe veriliyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-015",
+            "heading": "Tekkeönü Plajı",
+            "paragraphs": [
+              "Kurucaşile'ye bağlı Ovatekkeönü sınırlarında; Tekkeönü bölgesi yat tershaneleriyle tanınıyor.",
+              "Yaklaşık 300 metre uzunluğunda doğal ve sığ bir kumsal; kaynak yaz aylarında yoğun ilgi gördüğünü belirtiyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-016",
+            "heading": "Karaman Plajı",
+            "paragraphs": [
+              "Amasra-Kurucaşile yol güzergâhında; Bartın'a 45 km, Kurucaşile merkezine 17 km uzaklıkta.",
+              "200 metrelik bir kumsala sahip; kaynak yaz aylarında çok sayıda kişi tarafından ziyaret edildiğini belirtiyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-017",
+            "heading": "Çambu Yalısı",
+            "paragraphs": [
+              "Kurucaşile'ye bağlı Hisar köyünde, kaleden batıda yer alan koy; resmî kayıtlar günübirlik plajlar arasında Çambu adıyla anıyor.",
+              "200 metrelik kumsal; kaynak koyu çok güzel bir kumsal olarak tanımlıyor ve yaz aylarında yoğun talep gördüğünü belirtiyor.",
+              "Ulaşım bilgisi kaynakta ayrıntılandırılmıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-018",
+            "heading": "Kurucaşile Liman Mevkii Plajları",
+            "paragraphs": [
+              "Kurucaşile ilçe merkezinde Liman mevkiinde bulunan iki küçük plaj.",
+              "İki küçük plaj; yaklaşık 50 yıl önce kadın ve erkek plajı olarak ayrıldığı, sonra birlikte hizmete açıldığı belirtiliyor.",
+              "İlçe merkezinde olduğu için yürüyerek ulaşılabiliyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-019",
+            "heading": "Hatipler Plajı",
+            "paragraphs": [
+              "Mugada çevresindeki plajlardan biri olarak anılıyor; yerel rehberlerde listesinde Mugada bağlantısıyla yer alıyor.",
+              "Büyük bir kumsal ve harika bir doğa içinde tanımlanıyor (yerel rehberlerde listesi).",
+              "Ulaşım bilgisi kaynakta ayrıntılandırılmıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-020",
+            "heading": "Kızılkum Plajı",
+            "paragraphs": [
+              "resmî kayıtlar, günübirlikçiler için saydığı plajlar arasında Kızılkum'u da anıyor; kıyıdaki konumu ayrıntılandırılmıyor."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/inkumu-plaji/",
+          "https://amasra.com.tr/amasraya-yakin-plajlarin-listesi/",
+          "https://www.bartin.gov.tr/bartin-kultur---turizm",
+          "https://amasra.com.tr/amasra-buyuk-liman-plaji-mendirek/",
+          "https://amasra.com.tr/amasra-kucuk-liman-plaji-antik-liman-bolgesi/",
+          "https://amasra.com.tr/cakraz-tatil-koyu/",
+          "https://www.mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1830",
+          "https://amasra.com.tr/mugada-plaji/",
+          "https://amasra.com.tr/guzelcehisar-plaji-ulasim-fotograflar/",
+          "https://amasra.com.tr/bozkoy-plaji-cakraz/",
+          "https://amasra.com.tr/akkonak-plajlari-kamp-alanlari/",
+          "https://amasra.com.tr/kapisuyu-plaji-kurucasile/",
+          "https://amasra.com.tr/kurucasile-cevresi/"
+        ]
+      },
+      "en": {
+        "title": "Bartın Beaches & Coast",
+        "summary": "Explore beaches and coves along İnkumu, Amasra, Çakraz, Mugada and Kurucaşile with surface, facilities, parking and Blue Flag details.",
+        "content": "Explore beaches and coves along İnkumu, Amasra, Çakraz, Mugada and Kurucaşile with surface, facilities, parking and Blue Flag details.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-beaches-001",
+            "heading": "İnkumu Plajı",
+            "paragraphs": [
+              "Located in the İnkum resort west of central Bartın; local visitor information places the beach 31 km and about 45 minutes from Amasra.",
+              "A sandy beach stretching roughly 2.5 km; the Blue Flag page gives the total İnkum shoreline as 3 km.",
+              "Reachable by car from central Bartın by following the signs; the source describes a 31 km route from Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-002",
+            "heading": "Amasra Büyük Liman Plajı",
+            "paragraphs": [
+              "In Amasra town centre, by the harbour and breakwater; the source describes it as the largest beach for swimming in the centre.",
+              "A beach sheltered by the breakwater. The source gives no length or sand-gravel detail; it notes that the old coal loading site closed in the early 2000s.",
+              "Accessible on foot since it lies in central Amasra; hotels and pensions line the beach, making it practical for overnight visitors."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-003",
+            "heading": "Amasra Küçük Liman Plajı",
+            "paragraphs": [
+              "The second beach in central Amasra beside Büyük Liman; the source notes it is also called the Ancient Harbour and that ruins appear in 1930s-40s photographs.",
+              "Set inside a small cove; the source notes that swimmers can reach the nearby Direkli Kaya and Şantiye areas from the beach.",
+              "Reachable on foot as it sits in central Amasra, close to the historic bazaar, the castle and accommodation."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-004",
+            "heading": "Çakraz Plajı",
+            "paragraphs": [
+              "In the centre of the Çakraz resort of Amasra; local visitor information gives the distance as 16 km, about 20 minutes from Amasra.",
+              "A beach inside a natural cove; the site rates it as wavy due to the open sea and among the cleanest stretches of sand.",
+              "About 20 minutes by car from Amasra; the page lists Ankara at 340 km (3.5 hours) and Istanbul at 420 km (4.5 hours)."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-005",
+            "heading": "İnkum Beach (Blue Flag Zone 3)",
+            "paragraphs": [
+              "In İnkum, 17 km from central Bartın; the Blue Flag record lists Bartın Municipality as the local responsible body.",
+              "The official Blue Flag record describes it as 200 m long and 50 m wide with sandy ground; it is a public beach.",
+              "About 15-20 minutes by public transport from the İnkum stop in central Bartın; drivers follow the signs to the beach."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-006",
+            "heading": "Mugada Plajı",
+            "paragraphs": [
+              "On the Bartın central district coast, reached via the İnkum road and Güzelcehisar junction; it lies 10-20 km from central Amasra.",
+              "A fine-sand beach; the source notes that it faces the waves of the Black Sea.",
+              "About 25 minutes from Amasra via the İnkum road and the Güzelcehisar junction."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-007",
+            "heading": "Güzelcehisar Plajı",
+            "paragraphs": [
+              "On the coast of Güzelcehisar village in Bartın's central district; local visitor information gives the distance as 30 km, about 45 minutes from Amasra.",
+              "The beach lies beside 3-million-year-old lava columns; the source describes it as unspoilt with little construction.",
+              "Bartın-Güzelcehisar minibuses are infrequent with no evening service; alternatively the İnkumu municipal shuttle and village minibuses can be used."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-008",
+            "heading": "Bozköy Plajı",
+            "paragraphs": [
+              "Between Çakraz and Amasra; the beach page gives distances of about 1 km to Çakraz and 14 km to Amasra.",
+              "A wide beach with no concrete buildings along the shore, surrounded by pine forest; the source highlights the cleanliness of the sand and sea.",
+              "Drivers turn off at a junction 1 km before Çakraz; by public transport, passengers take the Amasra-Çakraz bus, get off on the road and walk a short distance."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-009",
+            "heading": "Akkonak Plajı",
+            "paragraphs": [
+              "On the coast of Akkonak village in Amasra; reached in about 35 minutes via the new tunnel on the Amasra-Kurucaşile road.",
+              "A quiet, natural shoreline surrounded by village houses and orchards; the source describes the beach as a peaceful setting.",
+              "Accessible only by private car; there is no bus going directly to the area."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-010",
+            "heading": "Tarlaağzı Plajı",
+            "paragraphs": [
+              "About 15 minutes by car from central Amasra; local visitor information refers to it as Tarlaağzı Sahili, highlighting its marina.",
+              "The source describes the water as clean and clear; beach length and ground composition are not stated.",
+              "About 15 minutes by car from central Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-011",
+            "heading": "Felengit Koyu",
+            "paragraphs": [
+              "Listed among the coves of Amasra, Felengit is not described in detail by the source.",
+              "The source describes it only as an Amasra cove worth visiting in summer.",
+              "Renting a boat is suggested as the best way to reach it; no road access information is given."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-012",
+            "heading": "Çakrazşeyhler Kıyı Şeridi",
+            "paragraphs": [
+              "The shoreline of Çakrazşeyhler village; official provincial records lists it as a second-degree natural conservation site within Amasra district.",
+              "Transport information is not available in the source."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-013",
+            "heading": "Göçkündemirci Yalı Mevkii Koyu",
+            "paragraphs": [
+              "A cove at Yalı Mevkii, 1 km north of the Çakraz Göçkündemirci village settlement on its shoreline; a first-degree natural conservation site per official provincial records.",
+              "Transport information is not available in the source."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-014",
+            "heading": "Kapısuyu Plajı",
+            "paragraphs": [
+              "In Kapısu village, 3 km from central Kurucaşile; local visitor information gives a distance range of 50-100 km to Amasra.",
+              "A 1 km natural beach; the source says it is popular with locals and visitors from nearby districts and notes that it has safe spots for swimming.",
+              "Three kilometres from central Kurucaşile via the Amasra-Kurucaşile-Cide road; the distance to Amasra is given as about one hour."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-015",
+            "heading": "Tekkeönü Plajı",
+            "paragraphs": [
+              "Within the Ovatekkeönü area of Kurucaşile; the Tekkeönü area is known for its yacht boatyards.",
+              "A natural, shallow beach about 300 metres long; the source says it attracts strong interest in summer.",
+              "Located along the Amasra-Kurucaşile-Cide road; detailed transport schedules and distances are not given."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-016",
+            "heading": "Karaman Plajı",
+            "paragraphs": [
+              "On the Amasra-Kurucaşile road; 45 km from Bartın and 17 km from central Kurucaşile.",
+              "It has a 200-metre beach; the source notes it is visited by many people during the summer months.",
+              "Reached by car along the Amasra-Kurucaşile road; public transport information is not provided."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-017",
+            "heading": "Çambu Yalısı",
+            "paragraphs": [
+              "A cove in Hisar village of Kurucaşile, west of the castle; official provincial records names it as Çambu among day-trip beaches.",
+              "A 200-metre beach; the source describes the cove as having a very beautiful stretch of sand and notes strong summer demand.",
+              "Transport details are not provided in the sources."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-018",
+            "heading": "Kurucaşile Liman Mevkii Plajları",
+            "paragraphs": [
+              "Two small beaches at the Liman area in the centre of Kurucaşile district.",
+              "Two small beaches; the source notes they were separated into men's and women's beaches about 50 years ago before opening together.",
+              "Accessible on foot since they lie in the district centre."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-019",
+            "heading": "Hatipler Plajı",
+            "paragraphs": [
+              "Mentioned as one of the beaches around Mugada; it appears in the local visitor information list linked with Mugada.",
+              "It is described as a large beach within superb nature in the local visitor information list.",
+              "Transport details are not provided in the sources."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-beaches-020",
+            "heading": "Kızılkum Plajı",
+            "paragraphs": [
+              "official provincial records names Kızılkum among the beaches it lists for day-trippers; its exact location on the coast is not detailed.",
+              "The beach's existence is confirmed by the official provincial page; sand and sea characteristics are not described.",
+              "Transport information is not available in the source."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/inkumu-plaji/",
+          "https://amasra.com.tr/amasraya-yakin-plajlarin-listesi/",
+          "https://www.bartin.gov.tr/bartin-kultur---turizm",
+          "https://amasra.com.tr/amasra-buyuk-liman-plaji-mendirek/",
+          "https://amasra.com.tr/amasra-kucuk-liman-plaji-antik-liman-bolgesi/",
+          "https://amasra.com.tr/cakraz-tatil-koyu/",
+          "https://www.mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1830",
+          "https://amasra.com.tr/mugada-plaji/",
+          "https://amasra.com.tr/guzelcehisar-plaji-ulasim-fotograflar/",
+          "https://amasra.com.tr/bozkoy-plaji-cakraz/",
+          "https://amasra.com.tr/akkonak-plajlari-kamp-alanlari/",
+          "https://amasra.com.tr/kapisuyu-plaji-kurucasile/",
+          "https://amasra.com.tr/kurucasile-cevresi/"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

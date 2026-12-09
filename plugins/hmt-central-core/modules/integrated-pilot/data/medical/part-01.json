@@ -1,0 +1,185 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "medical",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Medikal İşletmeleri",
+        "summary": "Bartın’da tıbbi malzeme ve medikal ürün hizmeti veren işletmelerin adres ve iletişim bilgilerini inceleyin.",
+        "content": "Bartın’da tıbbi malzeme ve medikal ürün hizmeti veren işletmelerin adres ve iletişim bilgilerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-medical-b101",
+            "heading": "Özel Bartın Yaşam Tıp Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Kırtepe Mahallesi 168. Cadde No:15, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b102",
+            "heading": "Özel Bartın Diyaliz Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Gölbucağı Mahallesi 537. Sokak No:4, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b103",
+            "heading": "Merkez Laboratuvarı - Mor-Lab Laboratuvar Sistemleri Özel Sağlık Hizmetleri San. ve Tic. Ltd. Şti.",
+            "paragraphs": [
+              "Bartın Merkez · medical · Tuna Mah. Kanlı Irmak Cad., Bartın Devlet Hastanesi, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b104",
+            "heading": "Birtom Özel Görüntüleme Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Hendek Yanı Caddesi, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b105",
+            "heading": "Ömür Diyaliz Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Terminal Üstü Kırtepe Mahallesi, Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://bartinyasamtipmerkezi.com.tr/Contact",
+          "https://bartinyasamtipmerkezi.com.tr/Branches",
+          "https://www.bulurum.com/dir/tip-merkezleri/bartin/",
+          "https://www.bulurum.com/dir/tibbi-laboratuvarlar/bartin/",
+          "https://com.com.tr/bartin/merkez/tip-merkezi/birtom-ozel-goruntuleme-merkezi",
+          "https://www.doktortakvimi.com/klinikler/bartin"
+        ]
+      },
+      "en": {
+        "title": "Bartın Medical Suppliers",
+        "summary": "Find contact and location details for medical supply businesses in Bartın.",
+        "content": "Find contact and location details for medical supply businesses in Bartın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-medical-b101",
+            "heading": "Özel Bartın Yaşam Tıp Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Kırtepe Mahallesi 168. Cadde No:15, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b102",
+            "heading": "Özel Bartın Diyaliz Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Gölbucağı Mahallesi 537. Sokak No:4, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b103",
+            "heading": "Merkez Laboratuvarı - Mor-Lab Laboratuvar Sistemleri Özel Sağlık Hizmetleri San. ve Tic. Ltd. Şti.",
+            "paragraphs": [
+              "Bartın Merkez · medical · Tuna Mah. Kanlı Irmak Cad., Bartın Devlet Hastanesi, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b104",
+            "heading": "Birtom Özel Görüntüleme Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Hendek Yanı Caddesi, Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-medical-b105",
+            "heading": "Ömür Diyaliz Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · medical · Terminal Üstü Kırtepe Mahallesi, Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://bartinyasamtipmerkezi.com.tr/Contact",
+          "https://bartinyasamtipmerkezi.com.tr/Branches",
+          "https://www.bulurum.com/dir/tip-merkezleri/bartin/",
+          "https://www.bulurum.com/dir/tibbi-laboratuvarlar/bartin/",
+          "https://com.com.tr/bartin/merkez/tip-merkezi/birtom-ozel-goruntuleme-merkezi",
+          "https://www.doktortakvimi.com/klinikler/bartin"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "province": "bartin",
+  "language": "tr",
+  "seo": {
+    "title": "Bartın Alışveriş Rehberi | Çarşılar, Tel Kırma ve Yöresel Ürünler",
+    "description": "Bartın Merkez çarşılarını, Galla Pazarı’nı, Amasra Çekiciler Çarşısı’nı, Bartın Tel Kırma sanatını, Kurucaşile tekne atölyelerini ve yerel alışveriş işletmelerini keşfedin."
+  },
+  "hero": {
+    "kicker": "HELLO MY TÜRKİYE · BARTIN",
+    "title": "Bartın Alışveriş Rehberi",
+    "summary": "Çarşıların renkleri, tel kırma emeği, Karadeniz’in yöresel ürünleri",
+    "cta_primary": "İşletmeleri keşfet",
+    "cta_secondary": "İşletmeni tanıt"
+  },
+  "intro": {
+    "lead": "Bartın’da alışveriş, yüzyıllardır yaşayan çarşı kültürünü ilçelerin özgün el sanatları ve üretici pazarlarıyla bir araya getirir. Merkez’de Hükümet Caddesi ve tarihi Galla Pazarı’nı gezebilir, Amasra Çekiciler Çarşısı’nda ahşap ve tel kırma ürünleri inceleyebilir, Kurucaşile’de geleneksel tekne yapım atölyelerini tanıyabilirsiniz.",
+    "nav": [
+      {
+        "href": "#hmtshop-carsi",
+        "label": "Çarşı ve pazarlar"
+      },
+      {
+        "href": "#hmtshop-zanaat",
+        "label": "El sanatları"
+      },
+      {
+        "href": "#hmtshop-pazar",
+        "label": "Yöresel ürünler"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "hmtshop-carsi",
+      "kicker": "01 · ŞEHRİN ALIŞVERİŞ NOKTALARI",
+      "title": "Tarihi çarşılar, caddeler ve Amasra Çekiciler Çarşısı",
+      "paragraphs": [
+        "Bartın Merkez’de Yukarı Çarşı, Hükümet Caddesi, Şadırvan Caddesi, Kemerköprü ve Piryancılar çevresi günlük alışverişten hediyelik eşyaya kadar esnaf dükkânlarının toplandığı ana akslardır.",
+        "Amasra’daki tarihi Çekiciler Çarşısı ise taş sokakları boyunca uzanan hediyelik eşya dükkânları, el işi ahşap ürünleri ve tel kırma tezgâhlarıyla ziyaretçilerin en çok uğradığı duraklardandır."
+      ],
+      "alt": "Geleneksel çarşı ve yerel ürün tezgâhı"
+    },
+    {
+      "id": "hmtshop-zanaat",
+      "kicker": "02 · USTALARIN İZİNDE",
+      "title": "Bartın Tel Kırma ve geleneksel el sanatları",
+      "paragraphs": [
+        "Coğrafi işaret tesciline sahip Bartın Tel Kırma sanatı, gümüş veya bakır telin tül üzerine özel iğneyle işlenmesiyle ortaya çıkan köklü bir el emeği mirasıdır. Şal, örtü, çanta ve dekoratif panolar Merkez ve Amasra’daki atölyelerde incelenebilir.",
+        "Amasra’da şimşir ve ıhlamur ağacından oyulan mutfak gereçleri, kaşıklar ve dekoratif ahşap objeler de bölgenin yaşayan zanaat örnekleri arasındadır."
+      ],
+      "alt": "Geleneksel el sanatları üretimi"
+    },
+    {
+      "id": "hmtshop-pazar",
+      "kicker": "03 · KARADENİZ’İN BEREKETİ",
+      "title": "Galla Pazarı, Kapalı Pazaryeri ve ilçe pazarları",
+      "paragraphs": [
+        "Kemerköprü Mahallesi Davut Fırıncıoğlu Caddesi’ndeki tarihi Galla Pazarı (kadın üretici pazarı) ve Bartın Belediyesi Kapalı Pazaryeri, köylerden gelen taze süt ürünleri, sebze, meyve ve ev yapımı ürünlerin kalbidir.",
+        "Merkez’de Hendekyanı, Cumhuriyet Mahallesi, Toki, Gölbucağı, Elmalık, Kemer ve Orduyeri semt pazarları ile Kozcağız Halk Pazarı ve Kozcağız Köylü Pazarı haftanın farklı günlerinde kurulur. İlçelerde ise Amasra Pazarı ve Ulus Abdipaşa Pazarı öne çıkar."
+      ],
+      "alt": "Yerel üretici pazarı tezgâhları"
+    },
+    {
+      "id": "hmtshop-tekne",
+      "kicker": "04 · KURUCAŞİLE’NİN DENİZCİLİK MİRASI",
+      "title": "Ovatekkeönü Ahşap Tekne ve Yat Atölyeleri",
+      "paragraphs": [
+        "Kurucaşile ve Tekkeönü kıyı hattındaki Ovatekkeönü Ahşap Tekne ve Yat Atölyeleri bölgesi, yüzyıllardır ahşap tekne ve gulet yapım ustalığının yaşatıldığı özel bir zanaat merkezidir.",
+        "Atölye alanları üretim sahası niteliğinde olduğundan ziyaret öncesinde çalışma saatlerini öğrenmeniz ve güvenlik kurallarına uymanız önerilir."
+      ],
+      "alt": "Geleneksel ahşap işçiliği ve denizcilik kültürü"
+    },
+    {
+      "id": "hmtshop-kitap",
+      "kicker": "05 · KÜLTÜR VE NOSTALJİ DURAKLARI",
+      "title": "Köklü kitabevleri, sahaflar ve kırtasiyeler",
+      "paragraphs": [
+        "Bartın Merkez’de 1925’ten bu yana bilinen köklü kitabevleri, ara sokaklardaki sahaflar ve Amasra merkezdeki kırtasiye noktaları hem yerel tarih yayınları hem de günlük okul-ofis ihtiyaçları için uğranabilecek adresler sunar."
+      ],
+      "alt": "Kitaplar ve yayınlarla dolu kitabevi rafı"
+    },
+    {
+      "id": "hmtshop-yoresel",
+      "kicker": "06 · DOĞADAN VE MUTFAKTAN ARMAĞANLAR",
+      "title": "Bartın defnesi, helva, baharat ve kiler ürünleri",
+      "paragraphs": [
+        "Bartın’ın zengin bitki örtüsünden elde edilen doğal defne yaprağı ürünleri, geleneksel yöntemlerle üretilen tahin helvası ve şekerlemeler ile Merkez’deki aktarlarda sunulan baharat, kestane, ıhlamur ve pekmez çeşitleri şehirden alınabilecek nitelikli lezzetlerdendir."
+      ],
+      "alt": "Geleneksel tatlılar ve yöresel kiler ürünleri"
+    },
+    {
+      "id": "hmtshop-ipucu",
+      "kicker": "07 · AKILLI VE GÜVENLİ ALIŞVERİŞ",
+      "title": "Pazar günleri, ulaşım ve ödeme ipuçları",
+      "paragraphs": [
+        "Semt ve üretici pazarlarının kuruluş günleri belediye duyurularına göre değişebileceği için gitmeden önce güncel günü kontrol edin. Küçük atölye ve pazar tezgâhlarında kartlı ödeme sınırlı olabileceğinden yanınızda nakit bulundurmak faydalıdır; Amasra ve Kurucaşile hatları için dolmuş saatlerini önceden planlayın."
+      ],
+      "alt": "Mağazada güvenli ödeme ve alışveriş"
+    }
+  ],
+  "directory_heading": "Bartın’ın Alışveriş İşletmeleri",
+  "cta": {
+    "kicker": "YEREL ESNAFA DESTEK",
+    "title": "Bartın’da işletmeniz mi var?",
+    "text": "Mağazanızı, atölyenizi, kitabevinizi veya yöresel ürün işletmenizi Hello My Türkiye rehberine ekleyin. Temel kaydınızı ücretsiz oluşturabilir, mevcut kaydınızı sahiplenerek bilgilerinizi güncelleyebilirsiniz.",
+    "button": "İşletmeni Ücretsiz Ekle →"
+  }
+}

@@ -1,0 +1,1235 @@
+{
+  "schema_version": "0.2.4",
+  "data_status": "example_only",
+  "pilot_city": "bartin",
+  "content_owner": "HMT Bartin pilot JSON; not factual Bartin content",
+  "image_text": "HELLO MY TÜRKİYE ÖRNEK RESİM",
+  "topics": {
+    "places": {
+      "label": "Gezilecek Yerler",
+      "tagline": "Her durağın anlatacak bir hikâyesi var",
+      "intro": "Bir şehri yalnızca haritada işaretlemek değil, sokaklarına, manzarasına ve insanlarına ayırdığınız zamanla tanırsınız. Bu örnek rehber, keşif gününün nasıl dolu ve anlaşılır anlatılabileceğini gösterir.",
+      "sections": [
+        {
+          "title": "İlk Bakışta Şehrin Ruhu",
+          "text": "Güne bir şehrin merkezinde başlamak, çevredeki yaşamın ritmini anlamaya yardımcı olur. Meydanı, eski sokakları ve yerel buluşma noktalarını aynı rota içinde düşünün. Buraya eklenecek gerçek içerikte ulaşım seçenekleri, ziyaret süresi ve konum bilgisi birlikte verilecek.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Tarihle Yan Yana Yürüyüş",
+          "text": "Tarihî bir yapıyı yalnızca fotoğrafıyla tanıtmak eksik kalır; onu çevresindeki sokaklarla birlikte anlatmak gerekir. Kim tarafından ve hangi amaçla yapıldığı, bugün ne sunduğu ve yakınındaki duraklar ziyaretçiye yol gösterir. Gerçek kaynaklar doğrulandıktan sonra bu alana eklenecek.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Doğanın İçinde Yavaş Bir Mola",
+          "text": "Kısa bir yürüyüş, gölgelik bir dinlenme alanı ve mevsime göre değişen renkler geziye nefes aldırabilir. Yolun zorluk derecesi, çocuklu ailelere uygunluğu ve yanınıza almanız gerekenler burada açıklanacak. Fotoğraf yerine kullanılan görsel alanları şimdilik sistem testidir.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Manzara Noktalarını Keşfedin",
+          "text": "Şehrin yüksek bir noktasından görülen manzara, bir rotanın hafızada kalan bölümüne dönüşebilir. Günün hangi saatinde fotoğraf çekmenin daha keyifli olduğu ve ulaşımın nasıl sağlandığı birlikte düşünülmeli. Gerçek konum ve güvenli erişim bilgileri sonradan havuza eklenecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Aileyle Rahat Bir Gün",
+          "text": "Çocuklarla gezilecek noktaları seçerken yalnızca güzelliğe değil, mola yerlerine ve tuvalet gibi temel ihtiyaçlara da bakılır. Çok fazla durağı bir güne sıkıştırmak yerine yakın konumları birleştirmek daha rahat olur. Bu bölüm ileride aile dostu doğrulanmış yerlerden beslenecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Yerel Lezzetlerle Rota Birleşsin",
+          "text": "Bir gezi sırasında yerel mutfağa ayrılan zaman, görülen yerlerin hikâyesini tamamlar. Sabah bir fırın, öğlen küçük bir lokanta ya da akşam sahil kenarı gibi seçenekler ayrı kategori kayıtlarından getirilebilir. İşletmeler bu açıklamaya elle yazılmayacak, Directorist üzerinden görünecek.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Fotoğraf ve Hatıra Durakları",
+          "text": "En güzel durak her zaman en kalabalık olan değildir; sakin bir ara sokak veya beklenmedik bir köşe de güçlü bir anıya dönüşebilir. Fotoğraf çekim kuralları, uygun ziyaret saatleri ve çevreye saygı notları burada yer alacak. Görseller doğrulanmış medya kayıtlarıyla değiştirilecek.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Rotanızı Nasıl Tamamlayabilirsiniz?",
+          "text": "Son durağı seçmeden önce günün kalan süresini, dönüş yolunu ve hava koşullarını düşünün. Yakın çevredeki kültür, doğa ve yeme-içme seçeneklerini birleştiren alternatif planlar oluşturulabilir. Sistem daha sonra bu önerileri doğrulanmış konum ve ulaşım verisiyle otomatik zenginleştirecek.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "holiday_planner": {
+      "label": "Tatil Planlayıcı",
+      "tagline": "Zamanınıza uygun bir keşif akışı",
+      "intro": "Tatil planı herkese aynı rota vermek değildir. Kalış süresi, yolculuk biçimi ve seyahat eden kişilerin ihtiyaçları değiştikçe önerilen duraklar da değişmelidir. Bu sekiz bölüm yalnız tasarım örneğidir; Zonguldak’taki çalışan 1–30 günlük planlayıcının yerini almaz.",
+      "sections": [
+        {
+          "title": "Kaç Gün Ayırmalısınız?",
+          "text": "Kısa ziyaretler merkez çevresinde yoğunlaşabilir; daha uzun konaklamalarda ilçeler ve doğa durakları ayrı günlere bölünmelidir. Gerçek içerik eklendiğinde süre hesapları mesafeler ve açılış bilgileriyle ilişkilendirilecek. Bu örnek sayfa canlı rota hesaplaması yapmaz.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Geliş Yolunuzu Belirleyin",
+          "text": "Özel araç, otobüs veya trenle seyahat edenler aynı gün içinde farklı sayıda durağa ulaşabilir. Önce varış saatini ve dönüş bağlantısını belirlemek geziyi daha gerçekçi kılar. Sistem ileride resmî ulaşım kaynaklarını ilgili seçeneklerle birleştirecek.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Aile ve Erişilebilirlik İhtiyaçları",
+          "text": "Çocukla, yaşlı yolcuyla veya hareket kısıtlılığıyla seyahat etmek farklı bir tempo gerektirir. Uzun yokuşlar, basamaklar ve dinlenme imkânı olan yerler açıkça belirtilmeli. Doğrulanmamış erişilebilirlik iddiası yazılmadan, gerekli alanlar veri havuzunda tutulacak.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Sabah İçin Hafif Başlangıç",
+          "text": "Yolculuğun ilk saatlerinde yakın ve kolay erişilen yerler seçmek günü daha rahat başlatır. Kahvaltı ve kısa yürüyüşü birleştiren bir öneri, ziyaretçinin konakladığı yere göre değişebilir. İşletme seçenekleri varsa Directorist verisinden otomatik seçilecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Öğleden Sonra Keşif",
+          "text": "Öğleden sonraki rota için hava durumu, mesafe ve dinlenme süresi önemlidir. Müze, doğa ve alışveriş seçeneklerini hepsini aynı plana sıkıştırmadan dengeli dağıtmak gerekir. Gerçek rota önerileri konum verisi doğrulandıktan sonra hazırlanacak.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Yağmurlu Gün Alternatifleri",
+          "text": "Açık hava planları her zaman uygulanamayabilir. Kapalı müzeler, kültür mekânları ve yeme-içme durakları için güvenli alternatifler bulunmalı. Açılış saatleri ve gerçek seçenekler düzenli güncellenen kaynaklardan alınacak.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Akşam ve Konaklama Düzeni",
+          "text": "Günü tamamlarken yalnız geziyi değil dönüş saatini, akşam yemeğini ve kalınacak yeri de düşünmek gerekir. Şehir merkeziyle daha sakin bölgelerin avantajları farklıdır. Bu örnek bölümdeki işletmeler gerçek kayıtlardan gelir, konaklama uygunluğu ise ayrıca doğrulanmalıdır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Günlük Planın Son Kontrolü",
+          "text": "Yola çıkmadan önce hava durumunu, kapalı yolları, rezervasyon koşullarını ve resmî duyuruları gözden geçirin. Her öneride doğrulama tarihi ve kaynak göstermek kullanıcı güvenini artırır. Pilot bitince bu kontrol kutuları gerçek planlama motoruyla ilişkilendirilebilir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "events": {
+      "label": "Etkinlik & Deneyimler",
+      "tagline": "Şehrin takviminde kendinize bir yer açın",
+      "intro": "Bir şehri tanımanın yollarından biri de yerel etkinliklere katılmaktır. Takvime bağlı duyurular ile her mevsim yaşanabilecek deneyimler birbirinden ayrılmalı. Bu bölüm örnek açıklamalarla tasarım ve veri bağlama denemesidir.",
+      "sections": [
+        {
+          "title": "Festival ve Şenlik Takvimi",
+          "text": "Bir festival duyurusunda tarih, düzenleyici kurum, etkinliğin yeri ve katılım şartları açıkça bulunmalıdır. Sadece geçmiş yıllarda yapıldığını bilmek bu yıl yapılacağını göstermez. Gerçek etkinlik kayıtları güncel resmî kaynaklarla doğrulanmadan burada tarih yayımlanmayacak.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Konser ve Sahne Etkinlikleri",
+          "text": "Canlı müzik ve sahne gösterileri şehir yaşamına farklı bir ritim katar. Ziyaretçi için bilet bilgisi, başlama saati ve ulaşım en az etkinliğin kendisi kadar önemlidir. Bu örnek alan gerçek takvim verisi geldiğinde tarih filtresiyle dolacaktır.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Ailece Katılabileceğiniz Etkinlikler",
+          "text": "Çocuk atölyeleri, açık hava buluşmaları ve ailelere yönelik gösterimler için yaş aralığı ve güvenlik koşulları belirtilmeli. Uzun programların arasında dinlenme araları planlamak günü kolaylaştırır. İleride etkinlik türüne göre otomatik seçilen kayıtlar burada gösterilecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Yerel Atölyeler ve El Sanatları",
+          "text": "Bir atölyeye katılmak yalnızca izlemekten daha kalıcı bir deneyim sunabilir. Katılımcı sayısı, malzeme ihtiyacı ve ön kayıt koşulları açıklamanın parçası olmalı. Doğrulanmış etkinlik kayıtları bu bölümde yer alacak.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Doğa Yürüyüşü ve Rehberli Geziler",
+          "text": "Rehberli yürüyüşlerde güzergâhın uzunluğu ve zorluk düzeyi açıkça bildirilmelidir. Hava değişimleri, uygun ayakkabı ve sorumlu düzenleyici bilgisi ziyaretçinin kararını etkiler. Buraya gerçek tur ve etkinlik kayıtları eklendiğinde bağlantılar otomatik oluşabilir.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Yeme İçme Deneyimleri",
+          "text": "Bölgesel bir lezzeti yapım aşamasında görmek ya da küçük bir tadıma katılmak da gezi deneyiminin parçasıdır. Mekânın kapasitesi, ücret ve içerik bilgisi doğru olmalı. Konuyla ilişkili restoranlar ayrıca Directorist’ten getirilebilir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Ücretsiz ve Düşük Bütçeli Seçenekler",
+          "text": "Park buluşmaları ve belediye etkinlikleri gibi seçenekler bütçeyi zorlamadan güzel bir gün yaratabilir. Ancak ücretsiz olması kesinleşmemiş bir etkinliğe bu etiket verilmemeli. İleride ücret ve kayıt koşullarını filtreleyen ayrı veri alanları kullanılacak.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Mevsime Göre Deneyim Seçimi",
+          "text": "Yaz akşamı için uygun olan bir etkinlik kışın aynı deneyimi vermeyebilir. Açık veya kapalı mekân seçimi, ulaşım imkânı ve güncel duyurular birlikte değerlendirilir. Ortak sistem mevsim ve tarih alanlarını kullanarak içeriği yeniden sıralayabilir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "restaurants": {
+      "label": "Restoranlar",
+      "tagline": "Yörenin sofralarını keşfedin",
+      "intro": "Lezzet bir şehrin günlük hayatını tanımanın en sıcak yollarındandır. Yöresel yemekler, işletme türleri ve ziyaretçinin ihtiyacı bir arada sunulmalı. Gerçek işletme kartlarını Directorist oluşturacak; burada anlatım düzenini örnekliyoruz.",
+      "sections": [
+        {
+          "title": "Kahvaltıyla Başlayan Gün",
+          "text": "Kahvaltı ararken yalnız menü çeşitliliği değil, bulunduğunuz yere ulaşım ve bekleme süresi de önemlidir. Ailece gidilecekse çocuklara uygun alanları önceden öğrenmek iyi olur. İşletme bilgileri değiştiğinde bu rehberde yeniden elle yazılmamalı.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Yöresel Yemeklerin Hikâyesi",
+          "text": "Her şehrin mutfağında geçmişten gelen malzemeler ve pişirme alışkanlıkları bulunur. Bir yemeği tanıtırken özgün tarif, nerede yaygın olduğu ve mevsimselliği kaynaklarla anlatılmalıdır. Buradaki örnek metinler henüz belirli bir yerel yemeğe atfedilmemiştir.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Balık ve Deniz Ürünleri",
+          "text": "Deniz ürünlerinde mevsim, tedarik ve pişirme biçimi seçimi etkiler. Açıkça belirtilen menü ve fiyat bilgisi ziyaretçiye yardımcı olur. Hangi işletmede hangi yemek bulunduğu ancak işletme kaydında doğrulanmışsa gösterilecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Esnaf Lokantaları ve Günlük Menü",
+          "text": "Öğle arasında pratik bir yemek için günlük menü sunan işletmeler iyi bir seçenek olabilir. Günlük seçenekler değişebildiği için sabit fiyat veya kesin menü iddiası dikkatle yazılmalıdır. Kayda bağlı iletişim numarasıyla güncel bilgiye ulaşılabilir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Aileyle Rahat Bir Sofra",
+          "text": "Çocuklu ailelerde masa düzeni, gürültü seviyesi ve erişim kolaylığı önem kazanır. Bebek sandalyesi veya otopark gibi hizmetler işletme kaydında doğrulanmadan işaretlenmemeli. Kategori filtresi bu tercihleri gelecekte yönetebilir.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Tatlı, Kahve ve Kısa Mola",
+          "text": "Uzun bir gezi gününde kısa tatlı veya kahve molası planı rahatlatır. Sahile yakınlık, açık hava alanı ve çalışma saatleri seçimi etkiler. Güncel işletme kayıtları gelince sayfa uygun kategorileri otomatik gösterecek.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Bütçeye Göre Seçenekler",
+          "text": "Uygun fiyatlı bir öğün ile özel bir akşam yemeği aynı arayüzde bulunabilir. Ancak fiyatlar değişir; güncel olmayan rakamlarla kesin karşılaştırma yapılmamalı. Sistem işletmenin doğruladığı fiyat aralığını ayrı bir alanda tutabilir.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Yemek Rotasını Tamamlayın",
+          "text": "Yemeğin ardından yakın bir manzara noktası veya kısa yürüyüş eklemek günü güzelleştirebilir. Restoran kayıtlarıyla gezi durakları arasında konum tabanlı bağlantı kurulmalıdır. Bu pilotta önce sayfa iskeletini ve işletme kartlarının veri akışını test ediyoruz.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "accommodation": {
+      "label": "Konaklama",
+      "tagline": "Geceyi nerede geçirmek istersiniz?",
+      "intro": "Konaklama seçiminde konum kadar yolculuğun amacı da belirleyicidir. İş seyahati, aile tatili veya doğa molası için beklentiler değişir. Buradaki örnek bölümler, gerçek otel ve pansiyon kayıtlarını ortak şablonda göstermek için hazırlanmıştır.",
+      "sections": [
+        {
+          "title": "Şehir Merkezinde Kalmak",
+          "text": "Merkezde konaklamak kısa yürüyüşlerle çarşıya ve toplu taşımaya ulaşmayı kolaylaştırabilir. Gürültü düzeyi, otopark ve oda büyüklüğü kişiye göre önem kazanır. Bu özellikler doğrulanmadan işletme kartına eklenmeyecek.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Deniz Manzaralı Bir Gece",
+          "text": "Sahile yakın bir tesiste konaklamak, sabah manzarası ve akşam yürüyüşü açısından çekici olabilir. Ancak deniz manzarası her odada bulunmayabilir. Oda tipi ve manzara koşulları işletmenin doğruladığı bilgilerle eşleşmeli.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Aile Odası ve Çocuklu Konaklama",
+          "text": "Aile yolculuğunda oda kapasitesi, ek yatak ve kahvaltı düzeni rezervasyon kararını etkiler. Çocuk yaş sınırları ve ücretlendirme tesislere göre değişir. Kartlarda yalnız doğrulanan oda özellikleri gösterilecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Pansiyon ve Küçük İşletmeler",
+          "text": "Pansiyonlar yerel yaşamı yakından tanımak isteyenlere farklı bir konaklama deneyimi verebilir. Ortak mutfak, giriş saati veya özel banyo gibi ayrıntılar önceden öğrenilmeli. İşletme verisi güncellendiğinde kart da otomatik güncellenmeli.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Doğaya Yakın Konaklama",
+          "text": "Doğa içindeki bir tesis sessizliğiyle öne çıkabilir fakat ulaşımı daha uzun olabilir. Elektrik, ısıtma ve yol koşulları özellikle mevsim geçişlerinde önemlidir. Bu özelliklerin kaynağı ve kontrol tarihi tutulmalı.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Ulaşım ve Otopark",
+          "text": "Otele erişimde otogar, istasyon veya ana yoldan bağlantı pratik bilgidir. Yürüme mesafesi tahminleri yerine doğrulanmış yol tarifleri verilmelidir. Otopark hizmetinin ücretli veya ücretsiz oluşu işletme tarafından belirtilmelidir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Rezervasyon Öncesi Kontrol",
+          "text": "İptal koşulları, giriş saati ve ödeme seçenekleri son dakika sürprizlerini önler. Bir tesisin sayfada listelenmesi müsait odası olduğu anlamına gelmez. Rezervasyon bağlantıları ve iletişim bilgileri güncel kaynaklardan alınmalıdır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Konaklamayı Geziyle Birleştirin",
+          "text": "Güne çok erken başlamak istiyorsanız yakınınızdaki gezi duraklarını önceden seçmek yararlı olur. Birkaç gün kalacaksanız şehir ve doğa günlerini ayrı planlamak rahatlık sağlar. İleride planlayıcı ve konaklama verileri aynı il havuzundan ilişkilendirilecek.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "beaches": {
+      "label": "Deniz & Plajlar",
+      "tagline": "Kıyıların farklı yüzlerini keşfedin",
+      "intro": "Sahil bazen yüzmek, bazen yürümek, bazen de dalga sesini dinlemek için gidilen yerdir. Aynı şablon yüzme plajı ile manzara kıyısını açıkça ayırmalıdır. Şimdilik hiçbir plaj adı veya tesis özelliği gerçek Bartın bilgisi olarak sunulmuyor.",
+      "sections": [
+        {
+          "title": "Kumsala İlk Adım",
+          "text": "Bir plajın kumlu ya da çakıllı olması tatil çantasından yürüyüş temposuna kadar birçok şeyi etkiler. Zemin özelliği ve güvenli giriş noktaları doğrulanmış bilgilerle gösterilmelidir. Bu örnek görsel alanında gerçek fotoğraf yerine sistem yer tutucusu bulunmaktadır.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Aileler İçin Sahil Seçimi",
+          "text": "Çocukla sahil günü planlarken gölge, tuvalet ve cankurtaran bilgisi önemlidir. Tesis olduğunu varsaymak yerine mevcut hizmetler kaynağıyla işaretlenmelidir. Aile açıklamaları daha sonra bu kayıtları kullanabilir.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Sessiz Koylar ve Yürüyüş",
+          "text": "Kalabalıktan uzak bir kıyı doğayla baş başa kalmayı sağlayabilir, fakat her koy yüzmeye uygun değildir. İniş yolu, dalga ve kıyı güvenliği ayrı ayrı değerlendirilmelidir. Bu bölümde güvenli olmayan rota önerileri üretilmeyecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Gün Doğumu ve Gün Batımı",
+          "text": "Günün ilk ve son ışıkları kıyı manzarasının renklerini değiştirir. Fotoğraf molası için güzel bir yer seçerken ulaşım ve dönüş saatini de hesaba katın. Gerçek manzara noktaları doğrulandıktan sonra burada listelenecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Plaj Hizmetlerini Karşılaştırın",
+          "text": "Duş, WC, şezlong, otopark ve giriş koşulları plajdan plaja farklılık gösterir. Değişebilen ücretler ve sezonluk hizmetler kontrol tarihiyle birlikte verilmelidir. Boş bilgi alanına yanlış bir onay işareti eklenmeyecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Sahile Ulaşım Seçenekleri",
+          "text": "Tren, minibüs, yürüyüş veya taksi bağlantısı sahilin konumuna göre değişir. Durak adları ve resmî saat bağlantıları doğrulanmadan kesin güzergâh belirtilmez. Yol tarifi düğmesi doğru konum bilgisiyle oluşmalıdır.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Denize Girmeden de Güzel",
+          "text": "Bazı kıyılar yüzmekten çok uzun yürüyüş ve manzara molası için uygundur. Seyir noktaları, liman çevresi ve kıyı parkları ayrı türde tanıtılmalıdır. Böylece ziyaretçi beklentisiyle mekânın gerçek kullanım biçimi uyuşur.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Sahil Gününü Güvenle Bitirin",
+          "text": "Deniz koşulları ve hava durumu gün içinde değişebilir. Yasaklı alanlara girmemek, cankurtaran uyarılarını izlemek ve dönüş saatini planlamak önemlidir. Sistem uyarıları resmî duyurularla güncelleyebilmelidir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "transport": {
+      "label": "Ulaşım",
+      "hero_title": "Zonguldak Ulaşım Rehberi: Şehre Gelişten Karadeniz Kıyılarına",
+      "tagline": "Şehre Gelişten Karadeniz Kıyılarına",
+      "intro": "Zonguldak'a yolculuk, çoğu zaman daha şehre varmadan başlar. Bir yanda Karadeniz'in kıyı boyunca uzanan manzarası, diğer yanda ormanlarla çevrili tepeler, virajlı yollar ve kömür taşımacılığının izlerini taşıyan demiryolları... Bu şehri keşfetmek isteyenler için ulaşım, yalnızca bir noktadan diğerine gitmek değil, bölgenin kendine özgü coğrafyasını tanımanın da parçasıdır.\n\nİster İstanbul'dan hafta sonu kaçamağı için yola çıkın, ister Ankara'dan özel aracınızla gelin, ister trenle Filyos kıyılarını görmek isteyin; Zonguldak'ta ulaşım planını doğru kurmak seyahatin bütününü değiştirir. Şehir merkezi, Kozlu, Kilimli, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli ve Alaplı farklı güzergâhlar ve ziyaret amaçları sunar.\n\nHello My Türkiye Zonguldak Ulaşım Rehberi; şehirlerarası ulaşım seçeneklerini, otogar ve havalimanı bağlantılarını, bölgesel trenleri, şehir içi toplu taşımayı, taksileri, araç kiralama alternatiflerini ve gezi noktalarına erişimi bir araya getirir. Böylece yalnızca Zonguldak'a nasıl geleceğinizi değil, buraya geldikten sonra zamanınızı nasıl değerlendireceğinizi de planlayabilirsiniz.",
+      "content_status": "user_supplied_zonguldak_draft",
+      "source_note": "Birol tasarım pilotuna kullanıcı tarafından sağlanan Zonguldak Ulaşım taslağı; kaynak metin veri paketi içindedir.",
+      "sections": [
+        {
+          "title": "Zonguldak'a Nasıl Gidilir? Şehre Ulaşmanın En Uygun Yolunu Seçin",
+          "text": "Zonguldak'a gelmeden önce verilmesi gereken ilk karar, hangi ulaşım aracının seyahatinize uygun olduğudur. Birkaç günlüğüne şehir merkezini gezecekseniz şehirlerarası otobüs ve yerel ulaşım yeterli olabilir. Filyos, Ereğli, Devrek ve Alaplı gibi farklı bölgeleri aynı seyahatte görmek istiyorsanız özel araç veya araç kiralama daha esnek bir program oluşturmanızı sağlayabilir.\n\nBurada önemli olan yalnızca şehre ulaşmak değildir. Yolculuğun sonunda nerede konaklayacağınız, ilk gün hangi ilçeyi görmek istediğiniz ve yanınızda çocukların ya da hareket kısıtlılığı bulunan yolcuların olup olmadığı da ulaşım tercihini etkiler.\n\nBu bölümde karayolu, havayolu, demiryolu ve uygun transfer seçenekleri karşılaştırılır. Ziyaretçi, kendisine uygun ulaşım türünü seçtikten sonra sayfanın ilgili ayrıntılı bölümüne geçebilir.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "İstanbul, Ankara ve Çevre İllerden Zonguldak'a Karayoluyla Ulaşım",
+          "text": "Zonguldak'a karayoluyla gelirken yolculuğun başlangıç noktası kadar seçilen güzergâh da önemlidir. İstanbul yönünden Karadeniz Ereğli üzerinden ilerleyen yol ile Ankara ve Bolu yönünden Devrek bağlantısını kullanan yol, ziyaretçilere farklı manzaralar ve mola olanakları sunar. Bartın, Karabük, Düzce ve çevre illerden gelecekler için de seyahat planı ayrı ayrı değerlendirilmelidir.\n\nÖzellikle ilk kez Zonguldak'a gelen sürücüler, şehrin engebeli yapısını göz önünde bulundurmalıdır. Yolculuk süresi yalnızca kilometreye bağlı değildir; yağış, sis, yol çalışmaları ve şehir girişindeki trafik de varış zamanını etkileyebilir. Kış aylarında yola çıkmadan önce hava ve yol durumunu kontrol etmek ayrıca önemlidir.\n\nBu bölümde şehir bazlı güzergâhlar, önerilen mola noktaları, ilçe bağlantıları ve yolculuk öncesinde kontrol edilmesi gereken bilgiler sunulmalıdır.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Zonguldak Otogarı: Otobüsten İndikten Sonra Nereye Gidilir?",
+          "text": "Şehirlerarası otobüsle Zonguldak'a ulaşan bir ziyaretçinin ilk ihtiyacı, otogardan şehir merkezine veya konaklayacağı bölgeye nasıl geçeceğini bilmektir. Milli Egemenlik Caddesi çevresindeki 100. Yıl Otogarı, şehre otobüsle gelen yolcular için önemli bir başlangıç noktasıdır.\n\nOtogardan ayrılırken yapılacak en iyi şey, önce gidilecek mahallenin veya ilçenin konumunu belirlemektir. Merkezde kalacak biriyle Kozlu'ya, Kilimli'ye ya da Karadeniz Ereğli'ye devam edecek birinin ulaşım planı aynı olmayacaktır. Taksi, yerel toplu taşıma ve ilçe bağlantıları; bagaj miktarına, yolculuk saatine ve gidilecek noktaya göre değerlendirilmelidir.\n\nBu bölümde otogar konumu, yol tarifi, taksi ve toplu taşıma seçenekleri, otobüs bileti arama bağlantıları ve yakın çevredeki konaklama işletmelerine geçiş bulunmalıdır.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Zonguldak Çaycuma Havalimanı: Uçaktan İndikten Sonra Şehre Ulaşım",
+          "text": "Zonguldak'a uçakla gelmeyi planlayanların bilmesi gereken ilk ayrıntı, havalimanının şehir merkezinde değil, Çaycuma ilçesinin Saltukova bölgesinde bulunmasıdır. Bölgesel ulaşım açısından önemli olan havalimanı, Zonguldak'ın yanı sıra Bartın ve Karabük yönüne seyahat eden yolcular tarafından da kullanılabilir.\n\nVisit Zonguldak'ın yayımladığı ulaşım tablosunda havalimanının Zonguldak merkeze karayoluyla uzaklığı yaklaşık 59 kilometre olarak gösterilmektedir. Bu nedenle uçuş seçerken yalnızca uçak biletinin fiyatına değil, inişten sonraki transferin süresine ve maliyetine de bakılmalıdır.\n\nHavalimanından şehir merkezine, Çaycuma'ya veya diğer ilçelere devam etmek isteyenler için mevcut servisler, taksiler, özel transferler ve araç kiralama seçenekleri ayrı ayrı açıklanmalıdır. Servislerin gerçekten çalıştığı gün ve saatler doğrulanmadan kesin sefer bilgisi verilmemelidir.\n\nBu bölümün sonunda uçuş bilgilerini kontrol etme, havalimanının konumunu haritada açma ve transfer hizmetlerini inceleme bağlantıları bulunmalıdır.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Trenle Zonguldak: Filyos, Çaycuma, Gökçebey ve Karabük Demiryolu",
+          "text": "Zonguldak'ın ulaşım tarihini demiryolundan ayrı düşünmek mümkün değildir. Kömür havzasının gelişiminde önemli rol oynayan tren hatları bugün de bölgedeki yerleşimler arasında yolculuk yapmanın seçeneklerinden biridir. Özellikle Karabük, Gökçebey, Çaycuma ve Filyos güzergâhı, karayolu dışında seyahat etmek isteyen ziyaretçiler için dikkate değerdir.\n\nFilyos'ta deniz kıyısını görmek, Çaycuma çevresini keşfetmek veya demiryolu güzergâhındaki yerleşimleri tanımak isteyenler, seyahatlerini uygun tren seferlerine göre planlayabilir. Bununla birlikte trenin her turistik noktanın kapısına kadar ulaşmadığını bilmek gerekir. İstasyondan sonra yürüyüş, yerel ulaşım veya taksi bağlantısı gerekebilir.\n\nBu bölümde istasyonların konumu, hangi ilçelere hizmet verdiği, bilet satın alma yöntemleri ve resmî sefer sorgulama bağlantısı bulunmalıdır. Tarihî demiryolu mirası da kısa bir anlatımla ziyaretçiye aktarılabilir. Sefer saatleri ve geçici iptaller mutlaka TCDD üzerinden doğrulanmalıdır.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Zonguldak Şehir İçi Ulaşım: Halk Otobüsleri, Dolmuşlar ve Minibüsler",
+          "text": "Zonguldak merkezinde ulaşımı planlarken şehrin tepeler üzerine kurulmuş yapısını göz önünde bulundurmak gerekir. Haritada birbirine yakın görünen iki mahalle arasında belirgin yükselti farkları bulunabilir. Bu nedenle özellikle ilk kez gelen ziyaretçilerin, yalnızca mesafeye bakarak yürümeye karar vermemesi daha doğru olur.\n\nŞehir içindeki halk otobüsleri ve diğer toplu taşıma seçenekleri, günlük yaşamın önemli bir parçasıdır. Konaklama yerinden çarşıya, gar çevresinden mahallelere veya farklı aktarma noktalarına gitmek isteyenlerin hangi hattı kullanacağını önceden öğrenmesi yolculuğu kolaylaştırır.\n\nZonguldak Belediyesi, Mart 2026'da halk otobüsü filosunu genişlettiğini duyurmuştur. Bu bölümde güncel otobüs hatları, güzergâhlar, hareket saatleri, ücret ödeme yöntemleri ve aktarma noktaları yer almalıdır. Bilgiler belediyenin resmî duyurularına bağlanmalı, değişken saatler kalıcı metne işlenmemelidir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Zonguldak İlçelerine Ulaşım: Ereğli'den Devrek'e, Filyos'tan Alaplı'ya",
+          "text": "Zonguldak'ı yalnızca şehir merkeziyle sınırlamak, bölgenin önemli bir bölümünü görmeden ayrılmak anlamına gelir. Batıda Karadeniz Ereğli ve Alaplı, iç kesimlerde Devrek ve Gökçebey, doğu yönünde Çaycuma ve Filyos çevresi, merkeze yakın Kozlu ve Kilimli birbirinden farklı gezi deneyimleri sunar.\n\nİlçeleri keşfetmek isteyen ziyaretçiler için en önemli konu, aynı gün içinde ne kadar yolculuk yapılabileceğidir. Ereğli tarafında bir gün geçirmeyi düşünen biriyle Filyos sahilini ve Çaycuma çevresini görmek isteyen birinin ulaşım planı aynı olmamalıdır. İlçe araçlarının hareket noktaları, aktarma gereksinimleri ve dönüş seferleri bu nedenle özellikle belirtilmelidir.\n\nBen burada ilçeleri ayrı sayfalara bölmek yerine, her ilçe için seçilebilir butonlar ve açılan ulaşım açıklamaları kullanırdım. Böylece ziyaretçi gitmek istediği ilçeyi seçtiğinde ulaşım alternatiflerini, bölgedeki gezilecek yerleri ve ilgili işletmeleri aynı rehber içinde görebilirdi.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Zonguldak Taksi ve Özel Transfer Rehberi: Konforlu ve Doğrudan Ulaşım",
+          "text": "Zonguldak'ta taksi kullanmak, özellikle bagajlı seyahatlerde, akşam saatlerinde, ailece yapılan yolculuklarda veya toplu taşıma bağlantısının uygun olmadığı noktalara ulaşırken değerlendirilebilecek seçeneklerden biridir. Şehir merkezinden otogara, konaklama işletmesinden gara veya havalimanından belirli bir adrese geçmek isteyen ziyaretçiler için doğrudan ulaşım önemli kolaylık sağlayabilir.\n\nAncak şehir içindeki kısa bir taksi yolculuğu ile ilçeler arasında yapılacak uzun mesafeli transfer aynı şekilde değerlendirilmemelidir. Yolcu, araca binmeden önce güzergâhı ve ücretlendirme yöntemini öğrenmelidir.\n\nBu bölümde doğrulanmış ticari taksiler, taksi durakları ve özel transfer işletmeleri yer alırdı. Her işletmenin kartında hizmet bölgesi, iletişim bilgileri, harita konumu ve yol tarifi bulunurdu. Böylece sayfa, yalnızca bilgi veren bir gezi rehberi değil, gerçek ulaşım işletmelerinin keşfedilebildiği bir işletme rehberi haline gelirdi.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Zonguldak'ta Araç Kiralama: İlçeleri ve Doğal Güzellikleri Özgürce Gezin",
+          "text": "Zonguldak'ı birkaç gün içinde farklı yönleriyle tanımak isteyenler için araç kiralama önemli bir alternatiftir. Sabah şehir merkezinde müze gezip günün devamında başka bir ilçeye geçmek, sahil boyunca farklı noktalarda durmak veya toplu taşıma bağlantısı sınırlı doğa alanlarına gitmek özel araçla daha kolay planlanabilir.\n\nAraç kiralarken yalnızca günlük kira ücretine bakmak yeterli değildir. Kilometre sınırı, sigorta kapsamı, depozito, yakıt politikası, teslim noktası ve aracın hangi şartlarda iade edileceği de değerlendirilmelidir. Özellikle yağışlı dönemlerde gidilecek güzergâhın yol koşullarına uygun araç seçmek önem taşır.\n\nBurada Zonguldak Merkez, Çaycuma, Kozlu ve Karadeniz Ereğli çevresindeki doğrulanmış araç kiralama işletmelerini filtrelenebilir kartlarla gösterirdim. İşletme detayında telefon, harita, hizmet kapsamı ve doğrulanabilen kiralama koşulları bulunurdu.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Zonguldak'ta Otopark, Yürüyüş ve Erişilebilir Ulaşım",
+          "text": "Zonguldak merkezinde bir yere araçla ulaşmak ile o noktayı rahatça gezmek her zaman aynı şey değildir. Kıyı boyunca yürümek isteyen ziyaretçiler, çarşıya alışveriş için gelenler veya müze ziyaretini planlayanlar açısından otoparkın konumu önemlidir. Aracı bırakıp yürümeyi tercih etmek bazı bölgelerde daha uygun olabilir; ancak şehrin eğimli sokakları da unutulmamalıdır.\n\nÇocuklu aileler, yaşlı ziyaretçiler, bebek arabası kullananlar ve hareket kısıtlılığı bulunan yolcular için ayrıca açıklamalar hazırlardım. Merdivensiz erişim, uygun iniş noktaları, erişilebilir otoparklar ve toplu taşıma araçlarının erişilebilirlik özellikleri yalnızca doğrulanabildiği ölçüde gösterilmelidir.\n\nBu bölümde merkezî otopark seçenekleri, yaya ulaşımı için pratik bilgiler ve belediyenin ulaşım duyurularına bağlantılar yer alırdı. Bir ziyaretçinin yalnızca adrese ulaşmasını değil, gittiği yerde rahat hareket etmesini de hedeflerdim.\n\nBu haritayı ulaşım sayfasında ilçe seçimi ve yol tarifi özelliklerine bağlardım. Sefer saatleri ve yolculuk süreleri ayrıca doğrulanmalıdır.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Zonguldak Plajlarına Nasıl Gidilir? Kapuz, Filyos ve Karadeniz Kıyıları",
+          "text": "Zonguldak'ta denize girmek isteyenlerin ilk karar vermesi gereken konu, hangi kıyı bölgesine gidecekleridir. Merkezde Kapuz çevresini değerlendirmek, Çaycuma tarafındaki Filyos kıyılarını ziyaret etmek veya Karadeniz Ereğli sahiline yönelmek farklı ulaşım planları gerektirir.\n\nÖzellikle yaz aylarında plaj seçimini yalnızca fotoğraflara bakarak yapmak yeterli değildir. Plajın şehir merkezine uzaklığı, araçla erişim, otopark, toplu taşıma imkânı, yaya inişi ve dönüşte ulaşım bulunup bulunmadığı da bilinmelidir. Karadeniz kıyılarında deniz koşullarının değişebileceği de ziyaretçiye hatırlatılmalıdır.\n\nBu bölümde ulaşım bilgisiyle plajın kendisine ait özellikleri birbirinden ayırırdım. Ulaşım sayfasında nasıl gidileceğini, Deniz & Plajlar rehberinde ise plajın özelliklerini, imkânlarını ve ziyaret deneyimini anlatırdım. Böylece iki sayfa birbirinin kopyası olmazdı.",
+          "visual_slots": 2,
+          "style": "gallery"
+        },
+        {
+          "title": "Zonguldak'ın Gezilecek Yerlerine Ulaşım: Mağaralar, Müzeler ve Tarihî Noktalar",
+          "text": "Zonguldak'ta bazı önemli ziyaret noktaları şehir merkezinde, bazıları ise farklı ilçelerdedir. Zonguldak Maden Müzesi, Gökgöl Mağarası, Filyos'taki Tios Antik Kenti ve Karadeniz Ereğli'deki Cehennemağzı Mağaraları bunun güzel örnekleridir. Bu noktaları tek bir gezi programına yerleştirirken ulaşımın doğru planlanması gerekir.\n\nÖrneğin Gökgöl Mağarası, Zonguldak-Ankara karayolu üzerinde, şehir girişine yakın konumuyla özel araçla seyahat edenlerin değerlendirebileceği bir duraktır. Filyos ve Ereğli yönündeki ziyaretler ise farklı güzergâhlara ayrılmalıdır.\n\nBen her önemli nokta için küçük bir “Buraya Nasıl Gidilir?” bilgi alanı hazırlardım. Bu alan ziyaretçinin nereden hareket edeceğini, uygun ulaşım seçeneklerini, varsa otopark ve erişim koşullarını açıklar; ardından Gezilecek Yerler ve Tarih & Kültür rehberlerindeki ayrıntılı anlatımlara yönlendirirdi.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Otellere, Restoranlara, Hastanelere ve İş Merkezlerine Ulaşım",
+          "text": "Zonguldak'a gelen herkesin amacı turistik gezi değildir. Bazı ziyaretçiler iş görüşmesi, sanayi tesisi ziyareti, sağlık hizmeti, eğitim, alışveriş veya aile ziyareti için şehre gelir. Bu kişilerin ulaşım beklentileri, tatil için gelenlerden farklı olabilir.\n\nBu nedenle ulaşım rehberinde yalnızca turistik güzergâhlara değil, günlük yaşamın ihtiyaçlarına da yer verirdim. Zonguldak Bülent Ecevit Üniversitesi yerleşkelerine, hastane çevrelerine, iş merkezlerine ve ilçelerdeki sanayi bölgelerine ulaşım için ilgili adres ve bağlantıların anlaşılır biçimde sunulması faydalı olurdu.\n\nÖzellikle konaklama ve restoran işletmelerini ulaşım sistemiyle ilişkilendirirdim. Ziyaretçi bir otelin veya restoranın ayrıntılarına baktığında konumu, yol tarifi, varsa otopark bilgisi ve yakınındaki ulaşım bağlantılarını görebilirdi. Sağlık, eğitim ve ekonomi rehberleri ise kendi ayrıntılı içeriklerini korurdu.",
+          "visual_slots": 1,
+          "style": "wide"
+        },
+        {
+          "title": "Zonguldak Limanı ve Deniz Ulaşımı: Karadeniz'in Ticaretle Şekillenen Kıyıları",
+          "text": "Zonguldak'ın denizle ilişkisi yalnızca plajlarından ibaret değildir. Şehrin limanları, kömür üretimi ve ticaret geçmişiyle birlikte gelişmiş; Karadeniz kıyısındaki ekonomik hayatın önemli parçalarından biri olmuştur. Zonguldak merkez ve Karadeniz Ereğli çevresindeki limanlar, bölgenin denizcilik kimliğini anlamak açısından değerlidir.\n\nAncak burada çok önemli bir ayrım yapılmalıdır: Bir şehirde liman bulunması, o limandan düzenli yolcu vapuru veya feribot seferi yapıldığı anlamına gelmez. Kültür ve Turizm İl Müdürlüğünün ulaşım açıklaması, Zonguldak Limanı'nın yük taşımacılığı niteliğine özellikle dikkat çekmektedir.\n\nBu bölümde limanların işlevlerini, kıyı ulaşımının tarihini, varsa güncel ve doğrulanmış yolcu deniz seferlerini ayrı anlatırdım. Ticari gemi faaliyetlerini turistik ulaşım hizmeti gibi sunmazdım. Ayrıca kıyıdaki tarihî noktalar için Tarih & Kültür rehberine geçiş sağlardım.",
+          "visual_slots": 2,
+          "style": "trail"
+        },
+        {
+          "title": "Zonguldak'ta Ulaşım Planınızı Hazırlayın: Mevsimler, Gezi Süresi ve Önerilen Güzergâhlar",
+          "text": "Zonguldak seyahatinde en iyi ulaşım planı, gezilecek yerlerin sayısına değil, ziyaret için ayrılan süreye ve seyahatin amacına göre hazırlanır. Bir günlük şehir merkezini tanıma programı ile birkaç güne yayılan Filyos, Ereğli ve Devrek ziyaretleri aynı şekilde planlanmamalıdır.\n\nYağışlı havalarda açık alan ziyaretlerinin sırasını değiştirmek, özellikle aileyle seyahat ederken daha az aktarma gerektiren ulaşım seçeneklerini tercih etmek veya uzun ilçe yolculuklarını günün erken saatlerine yerleştirmek programı daha rahat hale getirebilir.\n\nBu son bölümde ziyaretçiye birkaç örnek yaklaşım sunardım: bir günlük merkez gezisi, iki günlük merkez ve kıyı ziyareti, üç günlük farklı ilçeleri keşfetme planı. Ancak ayrı bir Tatil Planlayıcı zaten bulunduğundan burada ikinci bir planlama sistemi oluşturmazdım. Ulaşım tercihini açıklayıp kullanıcıyı Tatil Planlayıcı sayfasına yönlendirirdim.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ],
+      "related_topics_guidance": "Bence burası önemli. 21 konunun tamamını ulaşım açıklamalarına zorla yerleştirmezdim. Google açısından da kullanıcı açısından da iç bağlantıların anlamlı olması gerekir.\nİlgili konu\tUlaşım sayfasındaki bağlantı\nGezilecek Yerler\tMağara, müze, tarihî alan ve doğa noktalarına ulaşım\nTatil Planlayıcı\tUlaşım tercihinden günlük gezi planına geçiş\nDeniz & Plajlar\tPlajlara ulaşım, otopark ve kıyı bağlantıları\nKonaklama\tOtogar, havalimanı ve gar çevresindeki otellere erişim\nRestoranlar\tYol üzerindeki ve varış noktasındaki yeme-içme seçenekleri\nEtkinlik & Deneyimler\tEtkinlik mekânlarına ulaşım ve dönüş planı\nTarih & Kültür\tTren, liman ve maden taşımacılığının tarihî bağlantıları\nAlışveriş\tÇarşı, alışveriş merkezleri ve yerel pazarlara ulaşım\nMedikal / Eczaneler\tSağlık kuruluşlarına ulaşım ihtiyacında\nEkonomi & OSB\tSanayi bölgelerine iş amaçlı ulaşımda\nEğitim\tÜniversite yerleşkelerine ulaşımda\nBelediyecilik & Projeler\tToplu taşıma ve ulaşım projeleri hakkında doğrulanmış duyurularda\nSpor\tSpor tesisleri ve etkinlik mekânlarına ulaşımda\n\nÖzel Klinikler, Diş Sağlığı, Psikoloji, Optikler ve İşitme Cihazları bağlantılarını ise ana ulaşım metnine dağıtmazdım. Bunlar, ihtiyaç duyulduğunda sağlık hizmetlerine ulaşım başlığı altında sunulabilir. Hakkında sayfası da genel şehir bilgileri için zaten 21 konu alanında bulunabilir.\n\nBunun için özel bir kural koyardım: Bir konuya bağlantı vermek, o konunun tüm içeriğini Ulaşım sayfasına taşımak anlamına gelmez.",
+      "seo_draft_notes": "SEO başlığı (Title)\n\nZonguldak Ulaşım Rehberi | Otogar, Havalimanı ve İlçeler\n\nOdak anahtar kelime\n\nZonguldak ulaşım rehberi\n\nMeta açıklaması\n\nZonguldak ulaşım rehberi: Otogar, Çaycuma Havalimanı, tren, şehir içi otobüsler, taksi, ilçeler, plajlar ve gezilecek yerlere ulaşım bilgileri.\n\nİkincil arama ifadeleri\n\nZonguldak nasıl gidilir, Zonguldak şehir içi ulaşım, Zonguldak otogar, Çaycuma Havalimanı ulaşım, Zonguldak tren seferleri, Zonguldak ilçe minibüsleri, Zonguldak araç kiralama.\n\nArama niyeti\n\nBilgilendirici + yerel hizmet keşfi + seyahat planlaması\n\nGoogle açısından yalnızca güzel açıklamalar ve anahtar kelimeler yeterli değildir. Sayfanın teknik olarak da doğru hazırlanması gerekir.\nTeknik uygulamada önem vereceğim noktalar\n1. Her konuya özgü SEO: Ulaşım görünümünün kendine ait başlığı, meta açıklaması, H1'i ve arama motorunun okuyabileceği özgün içeriği olmalı."
+    },
+    "history": {
+      "label": "Tarih & Kültür",
+      "tagline": "Sokakların ve yapıların hafızası",
+      "intro": "Bir kentin tarihini anlaşılır kılmak için yapıları, insanları ve yaşanan dönüşümü birlikte anlatmak gerekir. Tarihî eserlerin tarihlendirilmesi ile yerel anlatılar birbirinden ayrılmalı; kaynaklar metnin yanında tutulmalıdır.",
+      "sections": [
+        {
+          "title": "1. Sadece Kömür Değil, Alın Teri: Maden Müzesi ve Eğitim Ocağı",
+          "text": "Zonguldak’ı anlamak istiyorsan geziye kesinlikle buradan başlamalısın. Eğitim ocağının nemli ve loş tünellerine indiğinde, yerin metrelerce altındaki o sessizliği ve emeği iliklerine kadar hissediyorsun. Çıkışta hemen kıyıya inip limana baktığında ise az önce gördüğün o emeğin şehri nasıl yoktan var ettiğini kendi gözlerinle okuyorsun.",
+          "visual_slots": 3,
+          "style": "feature",
+          "image_ids": []
+        },
+        {
+          "title": "2. Bir Şehrin Özgürlük Anıtı: Üzülmez ve Uzunmehmet’in İzinde",
+          "text": "Kömürü ilk bulan Uzunmehmet’in hikayesini buradaki anıtta ve eski ocak çevrelerinde dinlemek çok başka bir his. Şehrin sırtını yasladığı dik yamaçlara tırmanan işçi mahallelerinden geçerken, her taşın altında bir madenci ailesinin hatırası olduğunu fark ediyorsun. Buraya gelirsen sadece müze gezme, o eski mahallelerin sokaklarında da mutlaka biraz soluklan.",
+          "visual_slots": 1,
+          "style": "editorial",
+          "image_ids": []
+        },
+        {
+          "title": "3. Karadeniz’in Unutulmuş Limanı: Filyos ve Tios Antik Kenti",
+          "text": "Çaycuma üzerinden Filyos’a vardığında, nehrin Karadeniz’e karıştığı o noktada binlerce yıllık bir ticaret limanının üzerinde yürüdüğünü bilmek insanı heyecanlandırıyor. Tepedeki antik tiyatrodan aşağı baktığında hem kazı alanını hem de uçsuz bucaksız maviliği aynı kadraja alıyorsun. Rüzgarı biraz serttir ama gün batımında antik taşların arasında oturmanın keyfi hiçbir yerde yok.",
+          "visual_slots": 2,
+          "style": "duo",
+          "image_ids": []
+        },
+        {
+          "title": "4. Mitolojinin Karadeniz’e İndiği Yer: Cehennemağzı Mağaraları",
+          "text": "Ereğli’ye geçip bu mağaraların serinliğine adım attığında, Herakles’in yeraltı dünyasına buradan indiğine dair anlatılan efsaneler birden gözünde canlanıyor. Özellikle ilk mağaradaki antik mozaik kalıntıları ve akustik yapı, buranın binlerce yıl önce nasıl bir ritüel merkezi olduğunu fısıldıyor. İçerisi biraz nemli ve kaygan olabiliyor, ayağına rahat bir şeyler giymeyi unutma.",
+          "visual_slots": 3,
+          "style": "focus",
+          "image_ids": []
+        },
+        {
+          "title": "5. Bir Konağın Hafızası: Halil Paşa Konağı ve Ereğli Müzesi",
+          "text": "Ereğli’nin merkezinde yürürken karşına çıkan bu zarif konak, hem mimarisiyle hem de içindeki arkeolojik ve etnografik eserlerle seni geçmişe ışınlıyor. Bahçesindeki antik sütun başlıklarının arasında dolaşırken, bölgenin Roma ve Bizans dönemindeki ihtişamını çok net görüyorsun. Müze çıkışı sahil bandında bir çay molası vermek geziyi harika tamamlıyor.",
+          "visual_slots": 1,
+          "style": "trail",
+          "image_ids": []
+        },
+        {
+          "title": "6. Kurtuluş Mücadelesinin Denizdeki Kahramanı: Alemdar Gemisi",
+          "text": "Ereğli sahilinde demirli duran Alemdar Gezi Müzesi’ne çıktığında, Kurtuluş Savaşı’nın ilk deniz şehidinin ve o imkansız görevin hikayesini yerinde dinliyorsun. Güvertede durup Karadeniz’in hırçın dalgalarına bakarken, o küçük gemiyle verilen büyük mücadelenin ağırlığını gerçekten hissediyorsun. Çocuklarla veya tarih meraklısı arkadaşlarla gidiyorsan kesinlikle atlamaman gereken bir durak.",
+          "visual_slots": 2,
+          "style": "wide",
+          "image_ids": []
+        },
+        {
+          "title": "7. Kızılcık Dalından Sanata: Devrek Bastoncular Çarşısı",
+          "text": "Devrek’e girdiğin an çarşıdan gelen o ince ahşap yontma sesleri ve kızılcık ağacının kokusu seni karşılıyor. Dükkanların kapısından içeri kafanı uzattığında, ustaların bir dal parçasını sabırla nasıl bir sanat eserine dönüştürdüğünü izlemek insana huzur veriyor. Ustalarla iki lafın belini kırıp o bastonların üzerindeki motiflerin anlamını mutlaka sor.",
+          "visual_slots": 3,
+          "style": "gallery",
+          "image_ids": []
+        },
+        {
+          "title": "8. İncecik Bir Sabır Dokuması: Ereğli’nin Elpek Bezi",
+          "text": "Yörenin kadınlarının keten ipliğini ilmek ilmek dokuyarak ortaya çıkardığı Elpek bezi, sadece bir kumaş değil, bölgenin yüzyıllık ev kültürünün ta kendisi. Dokuma tezgahlarının başına geçtiğinde o ahşap tıkırtılarının ritmine kapılıp gidiyorsun. Hediyelik bir şeyler bakıyorsan fabrikasyon ürünler yerine bu el emeği dokumalardan bir parça almanı şiddetle öneririm.",
+          "visual_slots": 1,
+          "style": "editorial",
+          "image_ids": []
+        },
+        {
+          "title": "9. Fener Mahallesi’nde Tarihle İç İçe Bir Akşamüstü",
+          "text": "Zonguldak merkezde denize doğru uzanan o kayalık buruna çıktığında, şehrin en eski ve en karakteristik dokusuyla tanışıyorsun. Asırlık ağaçların gölgesindeki taş yapılar, eski lojmanlar ve deniz feneri sana bambaşka bir dönemin ruhunu yaşatıyor. Özellikle akşamüstü güneş batarken kayalıklardan limanı ve şehri izlemek, Zonguldak’a aşık olmak için tek başına yeterli.",
+          "visual_slots": 2,
+          "style": "duo",
+          "image_ids": []
+        },
+        {
+          "title": "10. İki Günlük Samimi Bir Kültür Rotası Önerisi",
+          "text": "Eğer hafta sonunu ayırdıysan, ilk gününü merkezdeki Maden Müzesi ve Fener Mahallesi yürüyüşüne ayırıp şehrin ruhunu yakala. İkinci gün sabah erkenden Ereğli’ye geçip önce Halil Paşa Konağı ile Cehennemağzı Mağaraları’nı gez, dönüşte vaktin kalırsa Devrek’e uğrayıp bir ustadan çay iç. Her şeyi tek güne sıkıştırmaya çalışma; bu şehir koşturarak değil, hikayesini dinleyerek gezilir.",
+          "visual_slots": 3,
+          "style": "closing",
+          "image_ids": []
+        }
+      ],
+      "content_origin": "Kullanıcının gönderdiği Zonguldak Tarih & Kültür örnek metni; Bartın pilotunda yalnız şablon testi",
+      "validation_status": "example_unverified"
+    },
+    "shopping": {
+      "label": "Alışveriş",
+      "tagline": "Çarşıdan atölyeye yerel keşif",
+      "intro": "Alışveriş rehberi yalnız mağaza isimlerinden oluşmamalıdır. Yerel ürünler, pazarlar, küçük esnaf ve ziyaretçiye yararlı alışveriş noktaları birlikte sunulabilir. İşletmeler gerçek kayıtlarından otomatik gelecektir.",
+      "sections": [
+        {
+          "title": "Çarşının Günlük Ritmi",
+          "text": "Bir kent merkezini keşfetmenin yollarından biri de çarşı sokaklarını dolaşmaktır. Açılış saatleri ve yoğunluk günlere göre değişebilir. Gerçek çarşı alanları ve erişim bilgileri sonradan doğrulanıp eklenecek.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Yerel Ürünler ve Hediyeler",
+          "text": "Bir bölgeye ait el işi veya yiyecek almak güzel bir hatıra olabilir. Ürünün nerede üretildiği ve özgünlüğü somut bilgiyle desteklenmelidir. İşletme kartı, mağazanın doğrulanmış kategorisini ve adresini göstermeli.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Pazar Yerleri",
+          "text": "Semt pazarları taze ürünleri ve yerel yaşamı yakından gözlemlemeyi sağlayabilir. Kuruldukları gün ve saatler belediye duyurularından doğrulanmalıdır. Bu örnek sayfada kesin pazar takvimi bulunmuyor.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "El Sanatları Atölyeleri",
+          "text": "Üretim yapılan bir atölye, alışverişi küçük bir deneyime dönüştürebilir. Ziyaretçi kabul edip etmediği, önceden randevu gerekip gerekmediği açık olmalı. Kategoriye uygun işletmeler otomatik listelenecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Günlük İhtiyaç Noktaları",
+          "text": "Uzun bir gezi sırasında eczane, market veya temel ihtiyaç satış noktalarına ulaşabilmek önemlidir. Farklı işletme türleri karışmadan kategorilere ayrılmalıdır. Burada yalnız alışveriş kategorisine uygun kayıtlar gösterilecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Aileyle Alışveriş Molası",
+          "text": "Çocuklu bir gezinmede dinlenme araları ve kolay erişim seçimi etkiler. Yaya yolları, otopark ve tuvalet bilgileri gerçekte bulunuyorsa eklenmelidir. Yanlış kolaylık vaatlerinden kaçınılmalıdır.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Alışverişi Gezilecek Yerlerle Birleştirin",
+          "text": "Çarşıdan sonraki durağı yakın bir tarihî sokak veya meydan olarak planlamak zaman kazandırabilir. Yürüyüş mesafeleri ve bağlantı noktaları gerçek konuma göre hesaplanmalıdır. Alışveriş verisiyle gezi havuzu böyle ilişkilendirilecek.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Alırken Bilmeniz Gerekenler",
+          "text": "Ürün iadesi, garanti ve ödeme seçenekleri işletmeye göre değişebilir. Özellikle sipariş veya kargo gerektiren ürünlerde işletmenin güncel koşullarını öğrenmek gerekir. Kartlarda yalnız doğrulanmış iletişim ve bağlantılar yer alacak.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "education": {
+      "label": "Eğitim",
+      "tagline": "Öğrenme olanaklarını keşfedin",
+      "intro": "Eğitim sayfası ailelerin, öğrencilerin ve kentte yeni yaşamaya başlayanların kullanabileceği güvenilir bir rehber olmalıdır. Kurum bilgileri ve tarihler resmî kaynaklarla güncellenmelidir. Örnek bölüm başlıkları şablonun nasıl işleyeceğini gösterir.",
+      "sections": [
+        {
+          "title": "Okul Türleri ve Kayıt Dönemleri",
+          "text": "İlköğretim ve ortaöğretim kurumları farklı yaş gruplarına hizmet verir. Kayıt bölgeleri ve dönem tarihleri değişebildiği için güncel mevzuat ve kurum duyuruları esas alınmalıdır. Burada doğrulanmamış okul adresi veya kontenjan yayımlanmıyor.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Üniversite ve Kampüs Yaşamı",
+          "text": "Yükseköğretim olanakları ders programlarından kütüphane ve öğrenci kulüplerine kadar geniş bir alanı kapsar. Başvuru ve program bilgileri üniversitenin resmî duyurusuyla doğrulanmalıdır. Gerçek kampüs görselleri daha sonra eklenecek.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Mesleki Eğitim ve Kurslar",
+          "text": "Meslek edindirme kursları farklı ilgi ve yaş gruplarına kapı açabilir. Program süresi, sertifika niteliği ve başvuru şartları kontrol edilmeli. Uygun kurs kaydı yoksa işletme kartı uydurulmayacak.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Kütüphaneler ve Çalışma Alanları",
+          "text": "Sessiz çalışma alanları, erişilebilir kaynaklar ve ödünç alma koşulları öğrenciler için değerlidir. Çalışma saatleri tatil dönemlerinde değişebilir. Kurum bilgileri resmî kaynaktan ayrı alanlarda saklanacak.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Çocuklar İçin Öğrenme Etkinlikleri",
+          "text": "Bilim, sanat ve doğa atölyeleri sınıf dışındaki öğrenme deneyimini zenginleştirir. Yaş sınırı, katılım ücreti ve yetişkin eşliği şartları belirtilmelidir. Etkinlik havuzuyla bağ kurulabilecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Eğitimde Ulaşım ve Erişim",
+          "text": "Bir eğitim kurumuna ulaşım, günlük programın önemli parçasıdır. Servis ve toplu taşıma olanaklarının güncelliği resmî kurumdan kontrol edilmeli. Erişilebilirlik özellikleri doğrulanmadan işaretlenmemelidir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Başvuru Belgeleri ve Takvim",
+          "text": "Kayıt sürecinde istenen belgeler eğitim türüne ve döneme bağlı değişir. Eski duyuruların güncelmiş gibi sunulmaması için her kayıtla kontrol tarihi saklanmalı. Kullanıcıya resmî duyuru bağlantısı verilmelidir.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Aileler İçin Bilgi Kontrolü",
+          "text": "Bir okul veya kurs seçmeden önce fizikî koşulları, programı ve uygunluğunu yetkili kurumdan öğrenmek gerekir. Rehber karar vermeyi kolaylaştırmalı ama resmî kayıt yerine geçmemelidir. Yeni bilgiler havuza eklendiğinde sayfa kendiliğinden güncellenebilir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "medical": {
+      "label": "Medikal",
+      "tagline": "Sağlık ürünleri ve destek noktaları",
+      "intro": "Medikal rehberde işletmelerin yeri, ürün kategorileri ve iletişim bilgileri düzenli olmalıdır. Ürünlerin tıbbi uygunluğu işletme tanıtımından çıkarılamaz. Bilgiler yönlendirme amaçlıdır, tıbbi tavsiye değildir.",
+      "sections": [
+        {
+          "title": "Medikal Ürün Kategorileri",
+          "text": "Evde bakım, ortopedik destek ve günlük sağlık gereçleri farklı ihtiyaçlara hitap eder. Bir ürünün kullanılabilirliği kişisel sağlık durumuna göre değişebilir. Ürün seçimi gerekiyorsa yetkili sağlık profesyonelinin değerlendirmesi esas alınmalıdır.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Ortopedik Destek Ürünleri",
+          "text": "Destek araçlarının ölçüsü ve kullanım amacı önemli ayrıntılardır. Bir ürünü yalnız fotoğrafına bakarak seçmek doğru olmayabilir. İşletmenin sattığı markalar doğrulanmış veri varsa listelenecek.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Evde Bakım İhtiyaçları",
+          "text": "Evde bakım için gereken malzemeler kullanım sıklığı ve hijyen ihtiyacına göre farklılaşır. Temizlik ve güvenli kullanım talimatlarına dikkat etmek gerekir. Rehber yalnız işletme bulmayı kolaylaştıracak.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Medikal Mağazalara Ulaşım",
+          "text": "Bir mağazaya ulaşırken adres, giriş erişimi ve çalışma saatleri pratik bilgidir. İlçe ve konum etiketleri gerçek Directorist kayıtlarından alınmalı. Harita bağlantısı kayıtlı adres yoksa oluşturulmamalıdır.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Ürün Temini ve Stok Durumu",
+          "text": "Bazen aranan ürün mağazada hazır bulunmayabilir. Stok, sipariş ve teslimat seçenekleri işletme ile doğrulanmalıdır. Rehber kesin stok vaadi vermemelidir.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Belge ve Reçete Gereklilikleri",
+          "text": "Bazı cihaz veya ürünlerin temininde mevzuata dayanan belge süreçleri bulunabilir. Güncel kurallar ilgili resmî kaynaklar üzerinden kontrol edilmelidir. Bu sayfadaki örnek metinler yasal uygunluk beyanı değildir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Cihaz Bakımı ve Kullanım Bilgisi",
+          "text": "Cihazların güvenli kullanımı için üretici yönergesi ve yetkili servis bilgileri önemlidir. Her işletme servis hizmeti vermeyebilir. Hizmet türleri yalnız doğrulanmış kayıtla gösterilecek.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "İhtiyacınıza Uygun İşletmeyi Bulun",
+          "text": "Konum, ürün türü ve iletişim olanakları işletme seçiminde yardımcı olur. İleride filtreler doğrulanmış ürün kategorilerine göre çalışabilir. Şimdiki pilot gerçek kayıtları sahte fotoğraf eklemeden listeler.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "pharmacies": {
+      "label": "Eczaneler",
+      "tagline": "Güvenilir adres ve doğru yönlendirme",
+      "intro": "Eczane rehberi için en önemli bilgiler doğru adres, iletişim ve güncel çalışma koşullarıdır. Nöbet çizelgeleri değiştiğinden resmî duyuruya bağlanmalıdır. Bu sayfa tedavi önerisi veya nöbet garantisi sunmaz.",
+      "sections": [
+        {
+          "title": "Yakındaki Eczaneyi Bulma",
+          "text": "Bulunduğunuz ilçeye göre eczane aramak için doğru konum bilgisi gereklidir. Kayıtlı adresler güncel tutulmalı ve harita bağlantıları bu kaynaktan üretilmelidir. Yeni eczaneler Directorist’e eklendiğinde sayfada otomatik belirmelidir.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Nöbetçi Eczane Bilgisi",
+          "text": "Nöbetçi eczane listeleri günlere ve yetkili kurum duyurularına göre değişir. Dünün nöbet listesi bugünün cevabı olarak gösterilmemelidir. Bu pilotta doğrulanmış canlı nöbet verisi olmadığından isim üzerinden nöbet iddiası bulunmaz.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Reçeteli İlaç İşlemleri",
+          "text": "Reçeteli ilaçların temini mevzuata ve hekim değerlendirmesine bağlıdır. Kullanıcılar süreç ve belge bilgisi için eczacıya danışmalıdır. Bu rehber ilaç kullanım talimatı sağlamaz.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Eczanelerde Sunulan Hizmetler",
+          "text": "Eczaneler farklı danışmanlık ve ürün temini hizmetleri sunabilir. Her hizmetin her yerde bulunduğunu varsaymak doğru değildir. Doğrulanmış hizmet etiketleri işletme kaydına eklendiğinde filtreye dönüşebilir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Telefon ve İletişim",
+          "text": "Yola çıkmadan önce eczanenin çalışma saatini ve aranan ürünün bulunup bulunmadığını telefonla sormak yararlı olabilir. Telefon butonu yalnız kayıtta gerçek numara varsa gösterilmeli. Eksik numara bağlantısı üretilmeyecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Erişilebilir Giriş Bilgisi",
+          "text": "Hareket kısıtlılığı olan ziyaretçiler için giriş koşulları önemlidir. Rampası veya asansörü olduğu doğrulanmayan işletmeye bu özellik eklenmemelidir. Veri alanı daha sonra yönetici kontrolüyle doldurulabilir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Resmî Duyuruları Kontrol Edin",
+          "text": "Eczacılar odası ve ilgili kamu kurumları nöbet listesi gibi konularda resmî kaynaklar sunabilir. Site bu bağlantıları güncel tutmalıdır. Kaynak kontrol edilmediyse durum açıkça belirtilmelidir.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "İşletme Kaydı Güncelleme",
+          "text": "Adres veya telefon değişikliği olduğunda tek Directorist kaydı güncellenmelidir. Aynı bilginin farklı sayfalarda ayrı kopyaları tutulmamalı. Böylece rehberlerin birbiriyle çelişmesi önlenebilir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "private_clinics": {
+      "label": "Özel Klinikler",
+      "tagline": "Sağlık kurumlarını bilgiyle karşılaştırın",
+      "intro": "Özel sağlık kurumlarının kapsamı, uzmanlığı ve iletişim biçimleri birbirinden farklıdır. Rehber bir teşhis veya tedavi tavsiyesi vermeden kurumları bulmaya yardımcı olmalıdır. Ruhsat ve hizmet alanları güncel kaynaklarla kontrol edilmelidir.",
+      "sections": [
+        {
+          "title": "Klinik Türleri ve Branşlar",
+          "text": "Özel kliniklerin sunduğu hizmetler uzmanlık alanına göre değişebilir. Kurumun adından hareketle bütün hizmetlerin sunulduğunu varsaymamak gerekir. Doğrulanmış branş etiketleri daha sonra işletme kayıtlarından alınacak.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Randevu ve Çalışma Saatleri",
+          "text": "Ziyaret öncesi randevu gerekip gerekmediği, çalışma saatleri ve iletişim yolu kontrol edilmelidir. Randevu bulunabilirliği günlük değişebilir. Site gerçek zamanlı takvim bağlantısı yoksa müsaitlik iddiasında bulunmamalıdır.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Konum ve Ulaşım Kolaylığı",
+          "text": "Klinik seçerken ilçe, toplu taşıma bağlantısı ve ulaşım kolaylığı önem kazanabilir. Haritadaki noktanın kayıtlı adresle uyumlu olması gerekir. Eksik koordinatlara tahmini konum eklenmeyecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Uzmanlık Bilgilerini Doğrulayın",
+          "text": "Sağlık hizmetinde uzmanlık ve yetki bilgileri önemlidir. İşletmenin verdiği beyanlar gerektiğinde resmî kayıtlardan teyit edilmelidir. Bu bölümde örnek uzman veya doktor adı gösterilmeyecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "İlk Ziyarette Sorulacaklar",
+          "text": "Randevuya gitmeden önce gerekli belgeler, ücretlendirme ve hazırlık koşulları öğrenilebilir. Sağlık durumuna özgü sorular için yetkili sağlık profesyoneline başvurulmalıdır. Rehber yalnız genel yönlendirme amaçlıdır.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Hasta Erişilebilirliği",
+          "text": "Engelli erişimi ve bekleme alanları gibi olanaklar herkes için aynı derecede önemli olmayabilir. Fakat mevcut olup olmadıkları doğrulanmalıdır. Erişilebilirlik verisi boşsa olumlu işaret konmayacak.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "İletişim ve Kurum Sayfası",
+          "text": "Doğru telefon ve resmî internet adresi kullanıcıya güven verir. İşletme detay sayfası Directorist’teki tek kayıt üzerinden açılmalıdır. Yanlış veya boş bağlantılardan kaçınılacak.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Bilgilerin Güncelliği",
+          "text": "Kurum adı, branşlar ve telefonlar zaman içinde değişebilir. Son kontrol tarihi ve işletmenin kayıt sahipliği izlenmelidir. Yeni kayıt güncellemeleri sayfaya ayrıca kod yazılmadan yansıyacaktır.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "dentistry": {
+      "label": "Diş Sağlığı",
+      "tagline": "Ağız ve diş sağlığı hizmetleri rehberi",
+      "intro": "Diş sağlığı hizmeti arayan ziyaretçi için doğru kurum bilgileri, ulaşım ve randevu kanalları önemlidir. Hizmet türleri klinikten kliniğe farklılık gösterebilir. Bu sayfa tıbbi değerlendirme yerine geçmez.",
+      "sections": [
+        {
+          "title": "Poliklinik ve Muayene Bilgisi",
+          "text": "Diş muayenesi için kliniklerin çalışma düzeni ve randevu koşulları değişebilir. Gerekli hazırlıklar doğrudan kurumdan öğrenilmelidir. Örnek metin belirli bir tedavinin uygunluğunu önermez.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Tedavi Branşlarını Tanıyın",
+          "text": "Ağız ve diş sağlığı farklı uzmanlık ve uygulama alanlarını kapsar. Bir kurumda hangi işlemlerin yapıldığı ancak doğrulandığında listelenmelidir. Genel tedavi bilgisi kişiye özel sağlık tavsiyesi yerine kullanılmamalıdır.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Randevu Öncesi Sorular",
+          "text": "Randevu öncesinde hizmet kapsamı, gerekli belgeler ve ücretlendirme yöntemi sorulabilir. Kesin ücretler kurumlar tarafından teyit edilmelidir. Sitede güncel olmayan fiyat bilgisi gösterilmeyecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Çocuklar İçin Diş Sağlığı",
+          "text": "Çocuklarla diş hekimi ziyaretinde yaşa uygun iletişim ve aile bilgilendirmesi önemlidir. Kliniklerin çocuklara özel hizmet verip vermediği doğrulanmalıdır. Kayıtta bulunmayan uzmanlıklar eklenmemelidir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Konuma Göre Klinik Arama",
+          "text": "İlçe ve mahalle seçimi ziyaretin planlanmasını kolaylaştırır. Harita ve adres bilgisi aynı işletme kaydından gelmelidir. Yanlış konumla hasta yönlendirilmesi önlenmelidir.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Çalışma Saatleri ve Ulaşım",
+          "text": "İş veya okul çıkışında muayene planlayanlar için saat bilgileri önem kazanabilir. Ancak saatler değişebilir; arayarak teyit etmek yararlıdır. Telefon düğmesi yalnız doğrulanmış numara bulunduğunda gösterilecek.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Kurum Bilgilerini Karşılaştırın",
+          "text": "Birden fazla polikliniği karşılaştırırken konum, randevu ve hizmet türü daha anlamlı verilerdir. Doğrulanmamış kalite puanları veya uzmanlık üstünlüğü iddia edilmemeli. Sistem tarafsız listeleme sunacaktır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Güncel Bilgilere Dönün",
+          "text": "Tedavi süreçleriyle ilgili kişisel sorular için diş hekimi değerlendirmesi gereklidir. Rehber işletmenin detay kaydına ulaşmayı kolaylaştırmalı. İleride işletme kartları kayıt güncellendiğinde otomatik yenilenecektir.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "psychology": {
+      "label": "Psikoloji",
+      "tagline": "Psikolojik destek hizmetlerini keşfedin",
+      "intro": "Psikolojik destek ararken başvurulacak kurumun hizmet biçimi ve yetkinliği önem taşır. Rehber kişiye tanı koymaz veya terapi önermez. Bilgi amaçlı kurum dizini ve kaynak bağlantıları sunar.",
+      "sections": [
+        {
+          "title": "Destek Türlerini Anlamak",
+          "text": "Psikolojik danışmanlık ve ruh sağlığı hizmetleri farklı uzmanlıklarla yürütülür. Kurumun sunduğu hizmetlerin kapsamı ve yetkisi doğrulanmalıdır. İşletme adından uzmanlık sonucu çıkarılmamalıdır.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Bireysel Görüşme Süreçleri",
+          "text": "İlk görüşmenin amacı, süresi ve yöntemi kurumdan kuruma değişebilir. Randevu öncesinde bilgilendirme yapılması ziyaretçiye yardımcı olur. Burada herhangi bir kişiye özel tedavi tavsiyesi sunulmuyor.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Aile ve Çocuklara Yönelik Hizmetler",
+          "text": "Aile veya çocuklarla ilgili destek seçenekleri ayrı uzmanlıklar gerektirebilir. Her merkezde bütün hizmetlerin bulunduğu varsayılmamalıdır. Doğrulanmış hizmet alanı etiketleri kullanılacak.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Yüz Yüze ve Çevrim İçi Seçenekler",
+          "text": "Bazı merkezlerde farklı görüşme yöntemleri bulunabilir. Hizmetin kapsamı, gizlilik koşulları ve uygunluk bilgileri doğrudan kurumdan alınmalıdır. Kayıtta olmayan çevrim içi hizmet etiketi eklenmeyecektir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Gizlilik ve Bilgilendirme",
+          "text": "Kişisel bilgilerin nasıl işlendiği ve görüşme koşulları başvuru öncesi öğrenilmelidir. Kullanıcı ilgili kurumun gizlilik uygulamalarını inceleyebilir. Site sağlık verilerini bu rehber üzerinden toplamamalıdır.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Randevu ve Ulaşım",
+          "text": "İlçe, adres ve telefon bilgileri tek Directorist kaydından getirildiğinde güncelleme kolaylaşır. Giriş koşulları ve saatler gerektiğinde kurumdan teyit edilir. Yanlış harita bağlantısı üretilmez.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Destek Ararken Sorulacaklar",
+          "text": "Hizmetin kim tarafından verildiği, uzmanlık alanı ve ücretlendirme önceden sorulabilir. Kişisel ihtiyaçlara uygun değerlendirme yetkili profesyonellerce yapılır. Rehber yalnız iletişim imkânını kolaylaştırır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Doğrulanmış Kurum Dizini",
+          "text": "Gerçek kayıtlar sayfaya uygun kategorilerden gelir; olmayan işletmeler eklenmez. Her kartın kaynak ID’si ve detay bağlantısı korunur. Veri güncellendiğinde görünümün de güncellenmesi temel sistem kuralıdır.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "opticians": {
+      "label": "Optikler",
+      "tagline": "Görme ürünleri ve optik mağazaları",
+      "intro": "Optik işletmeleri hakkında doğru konum ve iletişim bilgileri ziyaretçilere yardımcı olur. Ürün ve hizmet kapsamı mağazaya göre değişebilir. Kişisel görme ihtiyacı için yetkili göz sağlığı profesyonelinin önerileri esas alınmalıdır.",
+      "sections": [
+        {
+          "title": "Optik Mağazalarını Keşfedin",
+          "text": "Mahalle ve ilçe bazında mağaza bulmak için güncel adres kaydı gerekir. Aynı mağazanın farklı sayfalarda farklı telefonla görünmemesi önemlidir. Veriler Directorist’ten tek kaynaktan getirilecektir.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Gözlük Çerçevesi Seçimi",
+          "text": "Çerçeve seçiminde kullanım rahatlığı, dayanıklılık ve kişisel ihtiyaçlar önemlidir. Mağazada bulunan marka ve model stokları değişebilir. Kayıtta olmayan ürünler satılıyormuş gibi gösterilmeyecek.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Cam ve Lens Bilgileri",
+          "text": "Farklı cam türleri ve kontakt lens seçenekleri özel değerlendirme gerektirebilir. Ürün seçimi için uygun uzman yönlendirmesi önemlidir. Bu pilot alışveriş rehberidir; tıbbi uygunluk tavsiyesi vermez.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Çocuklara Yönelik Optik Ürünler",
+          "text": "Çocuklar için ürün seçimi ölçü ve kullanım özellikleri yönünden farklı olabilir. Her mağazanın bu hizmeti sunduğu varsayılmamalıdır. Yalnız doğrulanmış kategori ve hizmet etiketleri gösterilecektir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Mağaza Erişimi ve Saatleri",
+          "text": "İş çıkışı veya hafta sonunda mağazaya gitmeden önce çalışma saatlerini teyit etmek yararlı olabilir. Harita bağlantıları kayıtlı adresi kullanmalıdır. Eksik konum alanları açıkça işaretlenir.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Bakım ve Ayarlama Hizmetleri",
+          "text": "Gözlük bakım, ayar ve onarım hizmetleri işletmeden işletmeye değişebilir. Bu hizmetlerin kapsamı mağaza ile görüşülerek öğrenilmelidir. Sistem doğrulanmamış ücretsiz hizmet iddiası eklemez.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Ürün Temini ve Sipariş",
+          "text": "Aranan ürün hemen bulunmayabilir; sipariş ve teslim bilgileri zamanla değişir. İşletmeyle doğrudan iletişim en güvenli yoldur. Geçersiz bağlantılara karşı otomatik kontrol yapılmalıdır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Doğru İşletmeye Ulaşın",
+          "text": "İlçe, telefon ve mağaza detayı üzerinden uygun işletmeye ulaşmayı kolaylaştırıyoruz. Medya kütüphanesindeki doğrulanmış işletme görseli varsa kartta otomatik gösterilir. Eksik fotoğraf sahte ürün görseliyle tamamlanmaz.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "hearing_aids": {
+      "label": "İşitme Cihazları",
+      "tagline": "İşitme desteği merkezleri rehberi",
+      "intro": "İşitme cihazı ve ilgili hizmetler uzman değerlendirmesi gerektirebilir. Rehberin amacı doğru merkez bilgilerini bulmaya yardımcı olmaktır. Sağlıkla ilgili kararlar için ilgili profesyonelin değerlendirmesi esas alınmalıdır.",
+      "sections": [
+        {
+          "title": "Merkez Türleri ve Hizmetler",
+          "text": "İşitme cihazı merkezlerinin hizmet kapsamı farklılaşabilir. Değerlendirme, ürün temini ve teknik destek seçenekleri yalnız doğrulandığında listelenmelidir. Her merkezde aynı olanakların bulunduğu varsayılmaz.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "İlk Görüşme Öncesi",
+          "text": "Bir merkeze gitmeden önce randevu gerekip gerekmediğini ve hangi belgelerin istendiğini sormak yararlı olabilir. Kişisel ihtiyaçların değerlendirilmesi ilgili sağlık uzmanına aittir. Bu sayfa cihaz tavsiyesi üretmez.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Cihaz Tipleri ve Seçim",
+          "text": "Farklı kullanım biçimlerine sahip işitme cihazları bulunabilir. Bireye uygun cihazın seçimi ölçüm ve uzman görüşünü gerektirebilir. İşletme kataloğu ürünleri doğrulanmadıkça eklemeyecektir.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Uyum ve Kullanım Desteği",
+          "text": "Cihaz alışkanlığı ve kullanım yönergeleri kişiden kişiye değişebilir. Üretici talimatları ve yetkili servis bilgisi önemlidir. Her mağazanın bütün servis hizmetlerini sunduğu iddia edilmeyecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Teknik Bakım Seçenekleri",
+          "text": "Pil, aksesuar ve bakım hizmetleri merkezlerin uzmanlığına göre farklılaşabilir. Hizmet kapsamı ve ücret bilgisi doğrudan merkezden teyit edilmelidir. Sistem bu alanları işletme kaydına bağlayacak.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Adres ve Erişilebilirlik",
+          "text": "Konum, park yeri ve toplu taşıma bağlantısı bir merkeze erişimi etkileyebilir. Engel erişimi bilgisi doğrulanmadan olumlu gösterilmemelidir. Directorist konum terimleri ve adres bilgileri birlikte kullanılacak.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "İletişim ve Randevu",
+          "text": "Görüşmeden önce çalışma saatlerini ve gerekli hazırlıkları öğrenmek iyi olur. Telefon ve varsa kurumsal web adresi karttaki tek kayıttan alınmalıdır. Eski numaralar farklı sayfalarda tutulmayacak.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Güncel Merkez Kayıtları",
+          "text": "Yeni merkezler kaydolduğunda kategori ve il eşleşmesi doğruysa sayfada otomatik görünmelidir. Eksik fotoğraflar yöneticiye bildirilebilir. Pilot liste yalnız gerçek Directorist kayıtlarını kullanır.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "economy": {
+      "label": "Ekonomi & OSB",
+      "tagline": "Üretim, ticaret ve yerel ekonomi",
+      "intro": "Bir ilin ekonomik yapısını anlatmak yalnız büyük fabrika isimlerini sıralamak değildir. Sanayi, tarım, girişimcilik, ticaret ve istihdam verileri farklı kurumlarda tutulur. Bu şablon sayısal iddiaları kaynak tarihiyle sunmak için hazırlanmıştır.",
+      "sections": [
+        {
+          "title": "Yerel Ekonominin Temel Alanları",
+          "text": "Üretim ve hizmet faaliyetleri ilin yapısına göre değişir. Sektörlerin ağırlığı güncel resmî istatistiklerle doğrulanmalıdır. Bu örnek metin herhangi bir ilin ekonomik büyüklüğünü iddia etmez.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Organize Sanayi Bölgeleri",
+          "text": "OSB bilgileri için alan, parsel sayısı ve faaliyet gösteren işletmeler ayrı veri alanlarında tutulmalıdır. İşletmelerin giriş ve çıkışları zamanla sayıları değiştirebilir. Sanayi müdürlükleri veya OSB kaynakları kontrol edilmeli.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Büyük Üretim İşletmeleri",
+          "text": "Bir fabrikanın üretim alanı ve istihdam etkisi şehir ekonomisi açısından önemli olabilir. İşletme beyanı ile bağımsız istatistik aynı şey değildir. Gerçek Directorist kayıtları kategori eşleşmesiyle görüntülenecek.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Küçük Esnaf ve Ticaret",
+          "text": "Günlük alışverişten hizmet sektörüne kadar pek çok işletme ekonomiye katkı sunar. Esnaf odaları ve ticaret kurumlarından güncel bilgiler toplanabilir. Aynı işletme kaydı farklı konularda yeniden oluşturulmamalıdır.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Tarım ve Yerel Üretim",
+          "text": "İklim, arazi ve üretim alışkanlıkları yerel tarım profilini etkiler. Yıllara göre üretim miktarları değişebildiğinden eski sayılar güncelmiş gibi gösterilmemeli. Kaynaklı veri tabloları bu bölümün temelini oluşturacak.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "İstihdam ve Meslekler",
+          "text": "İstihdam olanakları sektörlere ve döneme göre değişir. İş ilanı ile genel ekonomik değerlendirme ayrı veri kaynaklarından gelmelidir. Yanlış güncel ilan üretmek yerine yetkili kurum bağlantıları kullanılacak.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Girişimcilik ve İş Destekleri",
+          "text": "İş kurmak isteyenler için başvuru süreçleri ve destek programları önemli olabilir. Şartlar ve son tarihler dönemsel değişebilir. Bu alan resmî program duyurularından doğrulanmalıdır.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Yatırım Öncesi Bilgi Kontrolü",
+          "text": "Yatırım kararı için altyapı, imar, lojistik ve ilgili mevzuat ayrı ayrı incelenmelidir. Rehber başlangıç noktası sağlar fakat finansal veya hukuki danışmanlık yerine geçmez. Doğrulanmış kurum bağlantıları sonradan eklenecek.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "municipality": {
+      "label": "Belediyecilik & Projeler",
+      "tagline": "Kent yaşamına dokunan hizmetler",
+      "intro": "Belediyelerin çalışmaları ulaşım, çevre, park, altyapı ve sosyal alanlar gibi başlıklarda görülebilir. Projeler için duyuru, plan ve tamamlanma durumları ayrı gösterilmelidir. Bu pilot hiçbir projeyi bitmiş veya vaat edilmiş olarak sunmuyor.",
+      "sections": [
+        {
+          "title": "Belediye Hizmetlerine Genel Bakış",
+          "text": "Yerel yönetimlerin sunduğu hizmetlere ulaşmak için doğru müdürlük ve başvuru kanalı önemlidir. Hizmet kapsamları belediyeden belediyeye değişebilir. Doğrulanmış bağlantılar tek kurum rehberinde tutulmalı.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Yol ve Ulaşım Düzenlemeleri",
+          "text": "Yol bakım ve trafik düzenlemeleri günlük yaşamı doğrudan etkiler. Çalışma tarihleri ve kapalı güzergâhlar güncel duyurulardan alınmalıdır. Eski bir duyuru bugünkü yol durumunu temsil etmez.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Park ve Yeşil Alan Projeleri",
+          "text": "Yeni parklar ve bakım çalışmaları ailelerin kullanabileceği alanların niteliğini değiştirebilir. Proje aşaması ile ziyaretçilere açık alan durumu birbirinden ayrılmalıdır. Görseller proje renderıysa gerçek fotoğraf olarak gösterilmemelidir.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Çevre ve Temizlik Hizmetleri",
+          "text": "Atık toplama, geri dönüşüm ve çevre bilgilendirmeleri farklı takvimlerle yürütülebilir. Mahalle bazlı uygulamalar resmî kaynaklardan doğrulanmalıdır. Uygulama kapsamı belli olmayan bilgi genellenmemelidir.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Sosyal ve Kültürel Hizmetler",
+          "text": "Kültür merkezleri ve toplum destek programları kent yaşamına katkı sağlayabilir. Katılım şartları, hizmet dönemi ve iletişim bilgileri güncel tutulmalıdır. Bu alana yalnız doğrulanmış duyurular eklenecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "İmar ve Kent Planlaması",
+          "text": "İmar bilgileri ve ruhsat süreçleri mevzuata bağlı teknik alanlardır. Bir internet rehberi tek başına resmî imar durumu belgesi yerine geçmez. Kullanıcıyı doğru başvuru kurumuna yönlendirmek hedeflenir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Belediyeyle İletişim",
+          "text": "Talep ve öneriler için çağrı merkezi, başvuru sayfası ve ilgili birim adresleri doğru olmalıdır. Mevcut olmayan bir hattı veya numarayı uydurmayacağız. Gerçek kurum bağlantıları veri havuzundan gelecek.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Projelerin Durumunu İzleyin",
+          "text": "Duyurulmuş, yapımı süren ve tamamlanmış projeler aynı etiketle gösterilmemelidir. Son kontrol tarihi ve resmî kaynak bağlantısı tutularak güncellik sağlanabilir. Bu sayfa ileride doğrulanmış proje kayıtlarını otomatik sıralayacak.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "sports": {
+      "label": "Spor",
+      "tagline": "Hareketli yaşam ve spor olanakları",
+      "intro": "Spor sayfasında yalnız müsabaka haberleri değil, tesisler, açık hava etkinlikleri ve farklı yaş gruplarına yönelik olanaklar yer alabilir. Müsabaka tarihleri ve kulüp bilgileri güncel kaynaklardan doğrulanmalıdır.",
+      "sections": [
+        {
+          "title": "Şehirde Spor Yapılabilecek Alanlar",
+          "text": "Açık spor alanları ve kapalı tesislerin kullanım koşulları farklıdır. Saat, ücret ve rezervasyon gerekliliği doğrulanmadan belirtilmemelidir. Gerçek tesis ve adresler sonraki veri aktarımında eklenecek.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Yürüyüş ve Koşu Rotaları",
+          "text": "Düzenli yürüyüş için zemin, eğim ve trafik güvenliği önemli ayrıntılardır. Rotanın mesafesi tahmine dayanarak yazılmamalı. Doğrulanmış güzergâh ve çevre bilgileri geldikten sonra harita oluşturulacak.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Takım Sporları ve Kulüpler",
+          "text": "Futbol, basketbol ve diğer takım sporları kulüp ve tesis yapılarıyla birlikte tanıtılabilir. Kulüplerin güncel lig durumu ve fikstürleri değişebilir. Resmî federasyon verisiyle bağlantı kurulmalıdır.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "Çocuk ve Gençlik Sporları",
+          "text": "Farklı yaş grupları için kurs ve etkinlik seçenekleri bulunabilir. Kayıt şartları ve eğitmen yetkinliği kurum duyurularıyla doğrulanmalıdır. Bu örnek sayfa belirli bir kursun devam ettiğini söylemez.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Doğa Sporlarında Güvenlik",
+          "text": "Doğa yürüyüşü, bisiklet ve benzeri etkinliklerde hava ve parkur koşulları önemlidir. Deneyim düzeyine uygun rota seçmek gerekir. Riskli alanlar yetkili kaynak olmadan önerilmeyecek.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "Yüzme ve Su Sporları",
+          "text": "Su sporları için uygun tesis, hava koşulları ve güvenlik hizmetleri önceden kontrol edilmelidir. Her doğal kıyı spor faaliyetlerine uygun değildir. Yerler doğru kategori ve kullanım türüyle eşleştirilecek.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Müsabakalar ve Etkinlik Takvimi",
+          "text": "Maç ve organizasyon tarihleri sık değişebildiği için canlı bilgi kaynağı önemlidir. Geçmiş etkinliklerin güncel program gibi yayımlanmaması gerekir. Etkinlik motoruyla ortak takvim alanları kullanılacak.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Spor Sonrası Dinlenme",
+          "text": "Fiziksel aktivite sonrası dinlenmek için park ve açık alanlar yararlı olabilir. İhtiyaca göre ulaşım ve tesis seçimi değişir. Gerçek işletme kaydı yoksa başka bir kategoriyi spor işletmesiymiş gibi sunmayacağız.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    },
+    "about": {
+      "label": "Hakkında",
+      "tagline": "Şehrin kimliği ve gündelik yaşamı",
+      "intro": "Bir şehri yalnızca gezilecek yerleriyle anlatmak eksik kalır. İnsanları, kültürü, coğrafyası ve günlük yaşamı birlikte görmeliyiz. Bu bölüm şehir rehberinin içindeki “Hakkında” konusudur; bitmiş kurumsal Hakkımızda sayfasından ayrıdır.",
+      "sections": [
+        {
+          "title": "Şehri Tanımaya Başlayın",
+          "text": "Bir ilin konumu, çevresindeki bölgeler ve doğal görünümü giriş için temel bilgiler sunar. Sayısal veya tarihî veriler resmî kaynaklarla doğrulanmalıdır. Bu örnek metin herhangi bir ile ait kesin iddia içermez.",
+          "visual_slots": 3,
+          "style": "feature"
+        },
+        {
+          "title": "Coğrafya ve Doğa",
+          "text": "Dağlar, kıyılar, vadiler ve akarsular yerleşim biçimini etkileyebilir. Doğal alanların kullanım statüleri birbirinden farklıdır. Gerçek coğrafi veriler ve koordinatlar geldikten sonra harita üretilebilir.",
+          "visual_slots": 1,
+          "style": "editorial"
+        },
+        {
+          "title": "Tarihsel Dönüm Noktaları",
+          "text": "Şehrin gelişiminde farklı dönemlerin etkisi görülebilir. Önemli olayların tarihleri ve nedenleri kaynak gösterilerek anlatılmalıdır. Yerel söylence ile tarihsel kayıt ayrı sunulacak.",
+          "visual_slots": 2,
+          "style": "duo"
+        },
+        {
+          "title": "İnsanlar ve Günlük Yaşam",
+          "text": "Pazar günü, çarşı alışkanlıkları ve mahalle ilişkileri yerel hayatın hissini verir. Ancak bütün şehir sakinlerini aynı yaşam biçimine indirgememek gerekir. Özgün saha anlatımları doğrulanarak eklenecek.",
+          "visual_slots": 3,
+          "style": "focus"
+        },
+        {
+          "title": "Kültür ve Gelenekler",
+          "text": "Müzik, el sanatları ve yemek kültürü yıllar içinde dönüşebilir. Geleneksel uygulamaları anlatırken kaynak ve bağlam önemlidir. Gerçek kültür kayıtları ilgili konu sayfalarıyla bağlantılı olacak.",
+          "visual_slots": 1,
+          "style": "trail"
+        },
+        {
+          "title": "İlçelerin Farklı Yüzleri",
+          "text": "Her ilçe kendi yerleşimi, üretimi ve ziyaret olanaklarıyla farklılaşabilir. İlçeler ayrı WordPress sayfasına çoğaltılmayacak; aynı il rehberinde filtre ve buton olarak gösterilecek. Buradaki ilçe verisi pilot için boş olabilir.",
+          "visual_slots": 2,
+          "style": "wide"
+        },
+        {
+          "title": "Ekonomi ve Kent Yaşamı",
+          "text": "Üretim, ticaret ve ulaşım altyapısı günlük yaşam üzerinde etkili olabilir. Kesin istatistikler ve güncel kurum verileri ayrı havuzlardan çekilmeli. Böylece sayfalar birbirinden kopuk rakamlar üretmez.",
+          "visual_slots": 3,
+          "style": "gallery"
+        },
+        {
+          "title": "Keşfe Nereden Devam Etmeli?",
+          "text": "Şehrin genel özelliklerini öğrendikten sonra gezi, yeme-içme, konaklama ve ulaşım konularına geçmek kolaylaşır. 21 konu arasındaki geçişler aynı il kimliğini korumalı. Bu sayfa onların hepsine yönlendiren bir kapı olacak.",
+          "visual_slots": 1,
+          "style": "closing"
+        }
+      ]
+    }
+  }
+}

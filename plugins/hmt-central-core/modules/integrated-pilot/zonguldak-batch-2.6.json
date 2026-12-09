@@ -1,0 +1,43 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "holiday_planner",
+    "lang": "tr",
+    "title": "Zonguldak Tatil Planlayıcı: ilgi alanına göre rota oluştur",
+    "summary": "Zonguldak merkez, Karadeniz Ereğli ve Filyos çevresindeki tarih, doğa ve deniz seçeneklerini süreye, ulaşım biçimine ve ziyaretçi ihtiyacına göre değerlendirme rehberi.",
+    "content": "PLANLAMAYA BAŞLAMADAN: Kaç gün kalacağınızı, nereden geleceğinizi, özel araç kullanıp kullanmayacağınızı, çocuk veya hareket kısıtlılığı olan yolcu bulunup bulunmadığını ve ilgi alanınızı belirleyin. Bu metin, canlı rezervasyon veya otomatik rota hesaplama hizmeti değildir.\n\n1 GÜNLÜK MERKEZ ODAKLI ÖRNEK: Zonguldak Maden Müzesi, Fener Bölgesi ve uygun koşullarda Gökgöl Mağarası. Ziyaret saatleri, ulaşım ve erişilebilirlik bilgilerini ilgili kurumdan önceden doğrulayın.\n\n2–3 GÜNLÜK SEÇENEK: Merkez programına ayrı bir gün olarak Karadeniz Ereğli Müzesi, Alemdar Gezi Müzesi ve Cehennemağzı Mağaralarını; başka bir gün olarak Filyos Tieion Antik Kenti çevresini değerlendirin. Bunlar seçeneklerdir; ulaşım süreleri hesaplanmış, birbiri ardına uygulanabilir kesin güzergâh değildir.\n\nDOĞA VE AİLE: Harmankaya Şelaleleri veya Gümeli yaylaları gibi alanları seçerken hava, zemin, güvenlik ve çocukların ihtiyaçlarını kontrol edin. Plaj kullanımında deniz koşulları ve cankurtaran hizmeti ayrıca doğrulanmalıdır.\n\nKONAKLAMA VE YEMEK: İl Kültür ve Turizm Müdürlüğünün belgeli tesis listeleri başlangıç kaynağıdır; oda, fiyat, müsaitlik, erişilebilirlik ve beslenme koşulları işletmeden teyit edilmelidir.\n\nİLÇELER: İlçe seçimleri il ana sayfasındaki butonlardan yapılır; ilçe için yeni WordPress sayfası açılmaz. Mevcut tatil planlama arayüzü korunur; bu içerik yalnızca editoryal veri taslağıdır.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "https://goturkiye.com/tr/zonguldak/zonguldak-rotalari",
+      "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "holiday_planner",
+    "lang": "en",
+    "title": "Zonguldak Trip Planner: choose a route for your interests",
+    "summary": "An introductory guide to planning visits around central Zonguldak, Karadeniz Ereğli and Filyos based on trip length, mobility and interests.",
+    "content": "BEFORE PLANNING: Decide how many days you have, your arrival point, whether you have a car, and any requirements involving children or limited mobility. This is editorial guidance, not a live booking or travel-time calculation service.\n\nONE DAY IN CENTRAL ZONGULDAK: Consider the Mining Museum, the Fener district and, subject to access and opening arrangements, Gökgöl Cave. Confirm opening hours, transport and accessibility with the operators.\n\nTWO OR THREE DAYS: Consider a separate day for the Ereğli Museum, Alemdar Ship Museum and Cehennemağzı Caves, and another for the Filyos/Tieion archaeological area. These are possible groupings, not a verified timetable or optimized driving itinerary.\n\nNATURE AND FAMILIES: For Harmankaya Waterfalls or the Gümeli highlands, check weather, trail safety, transport and suitability for children. For beaches, check sea conditions and lifeguard availability independently.\n\nSTAYS AND FOOD: Official lists of licensed accommodation and food establishments can help with initial discovery, but prices, vacancies, dietary options and accessibility require direct confirmation.\n\nDISTRICTS: District choices remain buttons within the province page; no separate district WordPress pages are created. The existing holiday planner interface is not modified by this draft.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "https://goturkiye.com/tr/zonguldak/zonguldak-rotalari",
+      "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "about",
+    "lang": "en",
+    "title": "About Zonguldak: a Black Sea province shaped by mining",
+    "summary": "An introduction to Zonguldak for visitors, residents, students and people exploring local services, with district navigation kept on the province page.",
+    "content": "Zonguldak is a province on Türkiye’s western Black Sea coast. Its urban and industrial history is closely associated with coal mining, a heritage represented by the Zonguldak Mining Museum. The province offers coastal districts, museums, caves, natural landscapes and cultural attractions.\n\nThe eight districts are the central district, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli and Kozlu. In Hello My Türkiye, districts are navigation buttons within the Zonguldak province page, not separate WordPress district pages.\n\nThis guide is designed not only for tourists but also for families, students, residents, workers, entrepreneurs and people seeking public services. For current accommodation, health, education, transport or municipal information, use the relevant topic guide and verify time-sensitive details with the responsible institution.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/",
+      "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+    ],
+    "editorial_status": "draft"
+  }
+]

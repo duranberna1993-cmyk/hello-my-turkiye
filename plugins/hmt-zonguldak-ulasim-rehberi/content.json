@@ -1,0 +1,351 @@
+{
+  "sections": [
+    {
+      "id": "nasil-gidilir",
+      "icon": "🧭",
+      "tag": "YOLCULUĞA BAŞLARKEN",
+      "title": "Zonguldak'a Nasıl Gidilir? Yolculuğunuzun İlk Kararı",
+      "paras": [
+        "Zonguldak’a geliş için tek bir doğru ulaşım aracı yok. Şehrin merkezinde kalacak biri, birkaç gün içinde Filyos ve Ereğli kıyılarını da dolaşmak isteyen biriyle aynı planı yapmamalı. Önce geceyi nerede geçireceğinizi, hangi ilçelere uğrayacağınızı ve dönüş yolculuğunuzu belirleyin. Otobüsle merkeze inip çarşı ve Fener çevresini gezmek mümkünken, farklı ilçelerdeki doğa alanlarına aynı gün uğramak özel araç gerektirebilir.",
+        "Zonguldak’ın haritadaki görüntüsü bazen yanıltıcıdır: deniz kıyısında uzanan yerleşim, tepelerin arasına kurulmuş mahallelerle devam eder. Bir adresin merkeze yakın olması, bagajla kolay yürünebileceği anlamına gelmez. İstanbul, Ankara, Bartın, Karabük ve Düzce yönünden karayolu; Karabük hattından demiryolu; Çaycuma–Saltukova üzerinden havayolu seçeneklerini karşılaştırırken son kilometreyi de düşünün."
+      ],
+      "links": [
+        [
+          "Karayolu durumunu kontrol et",
+          "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"
+        ],
+        [
+          "TCDD bilet ve seferler",
+          "https://ebilet.tcddtasimacilik.gov.tr/"
+        ]
+      ]
+    },
+    {
+      "id": "karayolu",
+      "icon": "🚗",
+      "tag": "BÖLGEDEN GİRİŞ",
+      "title": "İstanbul, Ankara ve Komşu İllerden Karayoluyla Zonguldak",
+      "paras": [
+        "İstanbul yönünden gelenlerin planında Karadeniz Ereğli, Ankara ve Bolu yönünden gelenlerin planında ise Devrek bağlantısı öne çıkar. Doğudan, Bartın ve Karabük çevresinden yaklaşanlar için yolun son bölümü farklı güzergâhlara ayrılır. Bu nedenle navigasyona sadece “Zonguldak” yazıp hareket etmek yerine doğrudan gideceğiniz oteli, otogarı, müzeyi veya ilçeyi hedef göstermek daha doğru bir başlangıçtır.",
+        "Karadeniz’in yağışlı havası, ormanlık yamaçlardaki sis ve virajlı geçişler, kâğıt üzerindeki kilometrenin anlattığından daha fazlasını hissettirebilir. Özellikle akşam saatlerinde veya kış aylarında seyahat ediyorsanız mola yerini son dakikaya bırakmayın. Çocuklarla yolculukta ya da bir günde iki ilçe görecekseniz varış ve dönüş arasında dinlenme payı bırakmak, yoğun bir programı gereksiz telaşa dönüştürmez."
+      ],
+      "links": [
+        [
+          "KGM yol durumu",
+          "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"
+        ],
+        [
+          "Zonguldak'a yol tarifi",
+          "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%2C%20T%C3%BCrkiye"
+        ]
+      ]
+    },
+    {
+      "id": "otogar",
+      "icon": "🚌",
+      "tag": "OTOBÜSLE GELENLERE",
+      "title": "Zonguldak 100. Yıl Otogarı: İndikten Sonra Ne Yapmalı?",
+      "paras": [
+        "Otobüsün Zonguldak’a varması, yolculuğun bütününün bittiği anlamına gelmeyebilir. 100. Yıl Otogarı çevresinde ilk işiniz konaklayacağınız mahallenin veya aktarma yapacağınız ilçenin adını netleştirmek olsun. Merkezde kısa bir geziniz varsa çarşı yönünü öğrenmek yeterli olabilir; Kozlu, Kilimli, Çaycuma veya Ereğli’ye devam edecekseniz sonraki aracın nereden kalktığını ayrıca sorgulamak gerekir.",
+        "Yanınızda büyük valiz, çocuk arabası ya da hareket kısıtlılığı bulunan bir yolcu varsa, yalnızca haritada yakın görünen bir adrese yürümek yorucu olabilir. Otogar çevresinde taksiye binmeden önce varış noktasını ve ücretlendirme yöntemini netleştirin. İlçeye devam edecekseniz son sefer saatini özellikle kontrol edin; şehirlerarası otobüs biletini alırken otogardan sonraki bağlantıyı da planlamak çoğu zaman fark yaratır."
+      ],
+      "links": [
+        [
+          "Otogarın haritadaki konumu",
+          "https://www.google.com/maps/search/?api=1&query=Zonguldak%20100.%20Y%C4%B1l%20Otogar%C4%B1"
+        ],
+        [
+          "Bilet.com otobüs biletleri",
+          "https://www.bilet.com/?referrer=B69AC2F93",
+          "affiliate"
+        ]
+      ]
+    },
+    {
+      "id": "havalimani",
+      "icon": "✈️",
+      "tag": "HAVAYOLU",
+      "title": "Zonguldak Çaycuma Havalimanı: Saltukova'dan Merkeze ve İlçelere",
+      "paras": [
+        "Zonguldak’a uçakla gelenlerin ilk bilmesi gereken nokta, havalimanının kent merkezinde değil Çaycuma ilçesinin Saltukova bölgesinde olmasıdır. Dolayısıyla uçaktan indiğinizde Zonguldak Merkez’e, Filyos’a, Bartın’a veya başka bir ilçeye doğru ikinci bir yolculuk başlar. Havalimanının şehir merkezine karayolu uzaklığı yaklaşık 59 kilometre olarak verilir; gerçek süre, varacağınız adrese ve trafik koşullarına göre değişir.",
+        "Uçağınız akşam iniyorsa veya kalacağınız yer Çaycuma dışında bulunuyorsa, transfer seçeneğini inişten önce öğrenmek çok daha rahat olacaktır. Servis olduğunu varsayarak plansız hareket etmeyin; hizmetin uçuş gününüzde ve saatinizde gerçekten verilip verilmediğini doğrulayın. Havalimanı taksisi, özel transfer ve araç kiralama için bagaj miktarı, çocuk koltuğu gereksinimi ve ücret koşullarını önceden sormak yerinde olur."
+      ],
+      "links": [
+        [
+          "Havalimanının resmî sitesi",
+          "https://zonguldakhavalimani.com.tr/"
+        ],
+        [
+          "Resmî uçuş takvimi",
+          "https://zonguldakhavalimani.com.tr/seferler/"
+        ],
+        [
+          "Havalimanı yol tarifi",
+          "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%20Caycuma%20Havalimani"
+        ]
+      ]
+    },
+    {
+      "id": "tren",
+      "icon": "🚆",
+      "tag": "DEMİRYOLU",
+      "title": "Trenle Zonguldak: Filyos, Çaycuma, Gökçebey ve Karabük Hattı",
+      "paras": [
+        "Zonguldak’ta tren, yalnızca bir ulaşım seçeneği değil; kentin kömür, liman ve çalışma hayatıyla örülmüş geçmişinin de bir parçasıdır. Karabük yönünden uzanan bölgesel demiryolu, Gökçebey, Çaycuma ve Filyos çevresine seyahat edenler için karayoluna alternatif oluşturur. Bir istasyonda inip kıyıya yönelmek, otomobille yapılan bir geziden farklı bir ritim sunar; ancak tren her plajın veya turistik noktanın hemen yanından geçmez.",
+        "Filyos’a trenle gidecekseniz istasyon ile ziyaret etmek istediğiniz kıyı bölümü arasındaki yürüyüşü, dönüş seferini ve hava durumunu önceden hesaplayın. Çaycuma veya Gökçebey üzerinden devam edecekseniz aktarma ihtiyacı olup olmadığını teyit edin. Bölgesel trenlerin bilet satışı ve sefer düzeni değişebileceği için hem resmî TCDD kanallarına hem de gerektiğinde istasyon gişesine danışın; eski bir internet tarifesine güvenmeyin."
+      ],
+      "links": [
+        [
+          "TCDD Taşımacılık e-Bilet",
+          "https://ebilet.tcddtasimacilik.gov.tr/"
+        ],
+        [
+          "Zonguldak Garı yol tarifi",
+          "https://www.google.com/maps/search/?api=1&query=Zonguldak%20Tren%20Gar%C4%B1"
+        ]
+      ]
+    },
+    {
+      "id": "sehirici",
+      "icon": "🚍",
+      "tag": "KENT İÇİ",
+      "title": "Şehir İçi Ulaşım: Halk Otobüsleri, Minibüsler ve ZonKart",
+      "paras": [
+        "Zonguldak’ın kıyıdan yukarıya yükselen mahallelerinde yürüyüş mesafesi tek başına iyi bir ölçü değildir. Haritada iki sokak arası kısa görünür ama yokuş, merdiven ve trafik, özellikle valizle veya çocuklarla seyahat ederken planınızı değiştirebilir. Çarşıdan bir mahalleye, otogardan kaldığınız yere ya da gara geçerken hattın doğru yönüne bindiğinizden ve son aracın saatinden emin olun.",
+        "Belediye halk otobüslerinde kullanılan ZonKart mobil uygulaması, hat ve durak bilgilerini inceleme, sanal kart, bakiye ve yükleme gibi işlemler için kullanılabilen önemli bir araçtır. Fiziksel kart için Zonguldak Belediyesi’nin güncel kart merkezlerini ve yetkili bayilerini kontrol edin. Haziran 2026’da Çarşı Otobüs Durağı’nda kart dağıtım noktası duyurulmuştur; bu noktanın bugün de hizmet verdiğini uygulamadan veya belediyeden teyit edin. Kart sistemleri, ücretler ve saatler değişebileceğinden sayfada sabit ücret listesi tutmak yerine resmî kanala bağlantı vermek daha güvenilir olacaktır."
+      ],
+      "links": [
+        [
+          "ZonKart Android",
+          "https://play.google.com/store/apps/details?id=com.asis.zonguldakulasim"
+        ],
+        [
+          "ZonKart iPhone",
+          "https://apps.apple.com/tr/app/zonkart/id6759276999"
+        ],
+        [
+          "Zonguldak Belediyesi",
+          "https://www.zonguldak.bel.tr/"
+        ],
+        [
+          "Belediye iletişim ve bilgi",
+          "https://www.zonguldak.bel.tr/iletisim/"
+        ]
+      ]
+    },
+    {
+      "id": "ilceler",
+      "icon": "🗺️",
+      "tag": "SEKİZ İLÇE",
+      "title": "Zonguldak İlçelerine Ulaşım: Bir Günlük Programı Doğru Kurun",
+      "paras": [
+        "Zonguldak’ın sekiz ilçesini yalnızca bir harita üzerinde yan yana görmek, aralarındaki yolculuk farklarını göstermez. Ereğli ve Alaplı kıyı yönünde; Çaycuma, Gökçebey ve Filyos bağlantıları başka bir doğrultuda; Devrek iç kesimde; Kozlu ve Kilimli ise merkeze daha yakında düşünülmelidir. Her ilçede aynı gün çok sayıda durak hedeflemek yerine yakın noktaları birlikte ele almak genellikle daha rahat bir gezi sağlar.",
+        "Özellikle ilçeler arası minibüs ve otobüs bağlantılarında kalkış yeri, son sefer ve dönüş saati önemlidir. Karadeniz Ereğli’yi gezen bir ziyaretçinin akşam merkezdeki oteline dönme planı ile Filyos sahilinde gün batımını bekleyenin planı aynı değildir. İlçe adını seçip yol tarifini açın; ardından ilgili gezi ve işletme rehberlerinden o bölgede ne görmek istediğinizi belirleyin. İlçeler için ayrı içerik sayfaları oluşturmak yerine bu rehber içinde seçilebilir bağlantılar kullanıyoruz."
+      ],
+      "links": [
+        [
+          "Zonguldak ilçeleri hakkında resmî bilgi",
+          "https://zonguldak.ktb.gov.tr/TR-92527/ilceler.html"
+        ]
+      ]
+    },
+    {
+      "id": "taksi",
+      "icon": "🚕",
+      "tag": "DOĞRUDAN ULAŞIM",
+      "title": "Taksi ve Özel Transfer: Kısa Mesafe ile İlçeler Arası Yolculuğu Ayırın",
+      "paras": [
+        "Zonguldak’ta taksi, özellikle gece gelişlerinde, büyük bagajla seyahatte, birden fazla aktarma istemeyen aileler için pratik olabilir. Fakat şehir içindeki kısa bir yolculuğu havalimanı–merkez veya merkez–Ereğli gibi uzun mesafeli yolculukla aynı tutmamak gerekir. Aracı çağırmadan önce alınacağınız noktayı, tam varış adresini ve ücretlendirme esasını öğrenin; özel transferlerde fiyatı, bekleme koşulunu ve olası ek ücretleri yazılı teyit etmek faydalı olur.",
+        "Bir taksi uygulamasının Türkiye genelinde bulunması, Zonguldak’ta o an araç çağırabildiğiniz anlamına gelmez. BiTaksi ve Martı TAG’ın resmî kapsama sayfalarında Zonguldak için doğrulanmış bir hizmet bulamadığımız için onları burada çalışan hizmet diye tanıtmıyoruz. Bunun yerine yerel taksi duraklarının konumlarını ve sitemizde doğrulanmış ulaşım işletmelerini gösteriyoruz. Uygulama ya da taksi durağı fark etmeksizin yolculuğa başlamadan araç ve sürücü bilgilerini kontrol edin."
+      ],
+      "links": [
+        [
+          "Haritada Zonguldak taksi durakları",
+          "https://www.google.com/maps/search/?api=1&query=Zonguldak%20taksi%20duraklar%C4%B1"
+        ],
+        [
+          "Zonguldak ulaşım işletmeleri",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=transport#hmtip-services"
+        ]
+      ]
+    },
+    {
+      "id": "kiralama",
+      "icon": "🚙",
+      "tag": "ARAÇ KİRALAMA",
+      "title": "Araç Kiralama: Farklı İlçeleri Kendi Temponuzda Keşfedin",
+      "paras": [
+        "Günü şehir merkezinde Maden Müzesi ile başlatıp daha sonra mağara, kıyı veya başka bir ilçeye geçmek istiyorsanız kiralık araç size esneklik sağlar. Özellikle toplu taşımanın seyrek olduğu saatlerde veya doğa noktalarına gidileceğinde bu seçenek değerlendirilebilir. Yine de navigasyonda kısa görünen bir hattın yol kalitesi, hava durumu ve park imkânı bakımından farklılık gösterebileceğini unutmayın.",
+        "Kiralama yaparken aracın nerede teslim alınacağını, günlük kilometre sınırını, depozitoyu, sigorta kapsamını, ek sürücü ve çocuk koltuğu koşullarını tek tek sorun. Havalimanından araç alıp başka ilçede teslim edecekseniz farklı teslim ücretini öğrenin. Sitemizde listelenen işletmelerin ayrıntılarına geçerek güncel teklif için doğrudan firmayla görüşebilirsiniz; rehberde bulunmaları müsait araç veya sabit fiyat garantisi değildir."
+      ],
+      "links": [
+        [
+          "Haritada araç kiralama işletmeleri",
+          "https://www.google.com/maps/search/?api=1&query=Zonguldak%20ara%C3%A7%20kiralama"
+        ],
+        [
+          "Yerel işletmeler bölümüne git",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=transport#hmtip-services"
+        ]
+      ]
+    },
+    {
+      "id": "otopark",
+      "icon": "🅿️",
+      "tag": "YAYA VE ERİŞİM",
+      "title": "Otopark, Yürüyüş ve Erişilebilir Ulaşım",
+      "paras": [
+        "Zonguldak’ta aracınızı bir noktaya bırakıp merkezi yürüyerek keşfetmek bazı gezilerde iyi bir seçenektir; ancak kıyıdan yukarı uzanan sokaklarda eğim ve merdivenler bulunabildiğini hesaba katın. Bir kafenin, müzenin veya otelin önüne kadar araçla yaklaşmak mümkün olsa da aracın güvenli biçimde park edilebileceği alan aynı yerde olmayabilir. Otopark seçerken giriş yüksekliği, ücret, çalışma saatleri ve yürüme mesafesini kontrol edin.",
+        "Çocuk arabası, tekerlekli sandalye veya hareket kısıtlılığı söz konusuysa “merkeze yakın” açıklaması tek başına yeterli değildir. Konaklama işletmesinden erişilebilir girişini ve uygun indirme noktasını isteyin; ziyaret etmeyi düşündüğünüz müze veya durak için rampayı, asansörü ve merdiven durumunu resmî kaynaktan öğrenin. Bu sayfada doğrulanmamış bir yeri erişilebilir diye işaretlemekten özellikle kaçınıyoruz."
+      ],
+      "links": [
+        [
+          "Zonguldak merkez otoparkları",
+          "https://www.google.com/maps/search/?api=1&query=Zonguldak%20otopark"
+        ],
+        [
+          "Belediyeden bilgi al",
+          "https://www.zonguldak.bel.tr/iletisim/"
+        ]
+      ]
+    },
+    {
+      "id": "plaj",
+      "icon": "🌊",
+      "tag": "KIYIYA ULAŞIM",
+      "title": "Kapuz, Filyos, Türkali ve Ereğli Kıyılarına Nasıl Gidilir?",
+      "paras": [
+        "Zonguldak kıyısı tek bir plajdan ibaret değil. Kapuz’u merkez çevresindeki kısa bir deniz molası olarak düşünmek mümkünken, Filyos ve Türkali için doğu yönünde, Ereğli kıyıları için başka bir güzergâhta zaman ayırmanız gerekir. Bir plajın fotoğrafı çok çekici olabilir; fakat özellikle yaz kalabalığında asıl belirleyici, oraya hangi araçla gideceğiniz ve akşam nasıl döneceğinizdir.",
+        "Trenle Filyos’a gidilecekse istasyondan sonra izlenecek yolu; Kapuz tarafında şehir içi erişimi; daha uzak koylarda otopark ve dönüş bağlantısını önceden araştırın. Bu bölüm kıyıya ulaşım seçimini anlatır. Denizin güvenliği, plaj hizmetleri, çocuklarla ziyaret ve güncel yüzme uyarıları gibi ayrıntılar için Deniz & Plajlar rehberine geçin. Karadeniz’de dalga ve akıntı koşulları hızla değişebileceğinden yüzme kararını her zaman güncel yerel uyarılara göre verin."
+      ],
+      "links": [
+        [
+          "Deniz & Plajlar rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=beaches"
+        ],
+        [
+          "Filyos'a yol tarifi",
+          "https://www.google.com/maps/dir/?api=1&destination=Filyos%2C%20Caycuma%2C%20Zonguldak"
+        ]
+      ]
+    },
+    {
+      "id": "gezilecek",
+      "icon": "🏛️",
+      "tag": "GEZİ NOKTALARI",
+      "title": "Maden Müzesi, Gökgöl Mağarası ve Tios'a Ulaşım",
+      "paras": [
+        "Zonguldak Maden Müzesi ile Fener çevresini aynı merkez gezisine koymak, günü gereksiz aktarmalarla bölmeden değerlendirmenin yollarından biridir. Gökgöl Mağarası ise ayrı bir durak olarak ele alınmalıdır; müzeye uğradıktan sonra mağaraya geçmeyi düşünüyorsanız ziyaret saatini ve dönüş yolunu hesaplayın. Kıyı boyunca gezi planlayanlar için Filyos’taki Tios antik yerleşimi, Ereğli tarafında Cehennemağzı Mağaraları başka güzergâhlara düşer.",
+        "Gezilecek yer listesini uzatmak yerine aynı bölgedeki durakları birbirine bağlamak daha keyifli sonuç verir. Navigasyondaki hedefin gerçekten müze girişi veya uygun park noktası olduğundan emin olun. Ulaşım sayfasında yol ve aktarma bilgilerine odaklanıyoruz; tarihî arka plan, ziyaret koşulları ve diğer ayrıntılar için Gezilecek Yerler ile Tarih & Kültür rehberleri daha doğru kaynaktır."
+      ],
+      "links": [
+        [
+          "Gezilecek Yerler",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=places"
+        ],
+        [
+          "Tarih & Kültür",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=history"
+        ],
+        [
+          "Gökgöl Mağarası yol tarifi",
+          "https://www.google.com/maps/dir/?api=1&destination=Gokgol%20Magarasi%2C%20Zonguldak"
+        ]
+      ]
+    },
+    {
+      "id": "hizmet",
+      "icon": "🏨",
+      "tag": "GÜNLÜK YAŞAM",
+      "title": "Otel, Restoran, Hastane, Üniversite ve İş Merkezlerine Erişim",
+      "paras": [
+        "Zonguldak’a herkes tatil için gelmiyor. Üniversite kaydı, hastane randevusu, sanayi tesisinde iş görüşmesi ya da bir aile ziyareti için de yolculuk yapılabilir. Bu durumda ilçe adı yerine gideceğiniz kurumun tam adresini esas alın. Özellikle üniversitenin farklı yerleşkeleri, sağlık kuruluşları ve sanayi işletmeleri arasında mesafe olabilir; yanlış noktaya gitmek bir randevuyu kaçırmanıza neden olabilir.",
+        "Konaklama seçerken otogardan, gardan veya havalimanından nasıl ulaşılacağını işletmeye sorun. Akşam yemeğini gezi yapacağınız bölgeye yakın planlamak ise günün sonunda gereksiz yola çıkmayı önleyebilir. Bu rehber gerekli ulaşım bağlantılarını gösterir; otel ayrıntıları için Konaklama, yemek seçenekleri için Restoranlar, sağlık ve eğitim hizmetleri için ilgili 21 konu rehberleri kullanılır."
+      ],
+      "links": [
+        [
+          "Konaklama rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=accommodation"
+        ],
+        [
+          "Restoranlar rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=restaurants"
+        ],
+        [
+          "Eğitim rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=education"
+        ],
+        [
+          "Sağlık rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=health"
+        ]
+      ]
+    },
+    {
+      "id": "liman",
+      "icon": "⚓",
+      "tag": "DENİZ VE TİCARET",
+      "title": "Zonguldak Limanı ve Deniz Yolunun Gerçek Kullanımı",
+      "paras": [
+        "Zonguldak’ın limanını görmeden şehrin ulaşım tarihini anlamak kolay değildir. Kömür ve yük taşımacılığı, kıyıdaki yerleşimlerin ve demiryolu bağlantılarının gelişmesinde belirleyici rol oynamıştır. Limanın çevresini gezerken bir yanda Karadeniz’in açık manzarasını, diğer yanda şehrin üretim geçmişini hatırlatan ticari dokuyu bir arada düşünmek gerekir.",
+        "Burada karıştırılmaması gereken önemli bir nokta var: liman bulunması düzenli yolcu feribotu çalıştığı anlamına gelmez. Resmî kaynakların Zonguldak limanına ilişkin açıklamaları ticari ve yük taşımacılığına odaklanır. Bu nedenle doğrulanmamış bir feribot saati, bilet fiyatı veya yolcu bağlantısı yayımlamıyoruz. Denizle ilişkili güncel bir yolcu hattı açılırsa yalnızca resmî işletmeci duyurusuyla eklenmelidir."
+      ],
+      "links": [
+        [
+          "Zonguldak Kültür ve Turizm İl Müdürlüğü",
+          "https://zonguldak.ktb.gov.tr/"
+        ],
+        [
+          "Tarih & Kültür rehberi",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=history"
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "icon": "📍",
+      "tag": "PLANINIZI KURUN",
+      "title": "Bir, İki veya Üç Gün: Ulaşım Rotasını Mevsime Göre Ayarlayın",
+      "paras": [
+        "Bir gününüz varsa Zonguldak merkezde birbiriyle yakın duraklara odaklanın; otogar, kent merkezi, Fener ve Maden Müzesi çevresindeki bağlantıları önceden netleştirin. İki gününüz varsa bir günü merkeze, diğerini Filyos veya Ereğli tarafına ayırmak daha dinlendirici olabilir. Üç gün ve üzeri gezilerde Devrek, Çaycuma, Gökçebey ya da Alaplı yönlerini ayrı güzergâh olarak değerlendirebilirsiniz. Bunlar kesin süre hesabı yapılmış rotalar değil, planlama yaklaşımlarıdır.",
+        "Zonguldak’ta yağış ve sis, özellikle kıyı ve ormanlık yolculukların temposunu değiştirebilir. Dönüşte toplu taşıma kullanacaksanız son seferi öğrenmeden gün batımına kadar uzak bir noktada kalmayın. Çocuklarla, yaşlılarla veya erişilebilirlik ihtiyacı bulunan biriyle geziyorsanız daha az aktarmalı bir program hazırlayın. Süre ve ilgi alanına göre ayrıntılı durak seçimini mevcut Tatil Planlayıcı üzerinde yapın; bu sayfada ikinci, çelişen bir planlama motoru oluşturmuyoruz."
+      ],
+      "links": [
+        [
+          "Tatil Planlayıcı'yı aç",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=holiday_planner"
+        ],
+        [
+          "Etkinlik & Deneyimler",
+          "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/?hmt_konu=events"
+        ]
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Zonguldak’a en kolay nasıl gidilir?",
+      "Yolculuk yapacağınız şehre ve Zonguldak’taki son adresinize göre değişir. Otobüs, özel araç, Çaycuma Havalimanı ve Karabük yönünden bölgesel demiryolu seçeneklerini karşılaştırın. İlçeye devam edecekseniz aktarmayı önceden kontrol edin."
+    ],
+    [
+      "Çaycuma Havalimanı şehir merkezinde mi?",
+      "Hayır. Çaycuma ilçesinin Saltukova bölgesindedir. Zonguldak merkezle karayolu mesafesi yaklaşık 59 kilometredir. Servis, taksi veya transfer bilgilerini seyahat gününüz için resmî havalimanı kaynaklarından öğrenin."
+    ],
+    [
+      "Trenle Filyos ve Çaycuma’ya gidilebilir mi?",
+      "Bölgesel Zonguldak–Karabük demiryolu bağlantısı bu yönde ulaşım seçeneklerindendir. Güncel sefer ve bilet koşullarını TCDD Taşımacılık üzerinden veya istasyondan doğrulayın."
+    ],
+    [
+      "Zonguldak’ta şehir içi otobüs kartını nereden alırım?",
+      "ZonKart uygulaması sanal kart, yetkili bayi ve kart merkezi bilgilerini sunar. Haziran 2026’da Çarşı Otobüs Durağı’nda fiziksel kart dağıtım noktası duyurulmuştu; güncel satış yerini uygulama veya belediyeden teyit edin."
+    ],
+    [
+      "Zonguldak’ta BiTaksi veya Martı TAG çalışıyor mu?",
+      "Bu uygulamaların resmî kapsama listelerinde Zonguldak hizmetini doğrulayamadık. Kesin hizmet varmış gibi göstermiyoruz. Yerel taksi duraklarını doğrudan arayabilir veya harita üzerinden bulabilirsiniz."
+    ],
+    [
+      "Bilet.com kutusunda yazdığım rota ve tarih otomatik aktarılıyor mu?",
+      "Hayır. Ortaklığımıza ait bağlantı doğrulandı ancak Bilet.com’un rota ve tarih parametrelerini kabul eden resmî entegrasyonu doğrulanamadı. Bilgiler bu sayfada görüntülenir; Bilet.com açıldığında aramayı orada tekrar tamamlamanız gerekir."
+    ]
+  ]
+}

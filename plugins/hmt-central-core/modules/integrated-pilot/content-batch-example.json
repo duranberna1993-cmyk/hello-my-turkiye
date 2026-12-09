@@ -1,0 +1,12 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "history",
+    "lang": "tr",
+    "title": "Zonguldak Tarih ve Kültür",
+    "summary": "Editör tarafından doğrulanacak özet.",
+    "content": "Bu yalnızca örnek bir taslak kayıttır; gerçek bilgi değildir.",
+    "sources": ["https://www.ktb.gov.tr/"],
+    "editorial_status": "draft"
+  }
+]

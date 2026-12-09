@@ -1,0 +1,38 @@
+/* Route-only sizing and travel widgets. All base look & motion is loaded from the exact
+   HMT Tasarım Merkezi Beaches CSS; no theme/global overrides. */
+.hmt-transport-parity .hmt-beach-place-body .hmt-beach-text{flex:initial;margin-bottom:12px}
+.hmt-transport-parity .hmt-beach-place-grid{align-items:stretch}
+.hmt-transport-parity .hmt-beach-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.hmt-transport-parity .hmt-beach-place-body .hmt-beach-card-actions{margin-top:auto}
+.hmt-transport-parity .hmt-beach-card-actions a{font-family:Tienne,Georgia,serif;line-height:1.4}
+.hmt-transport-parity .hmt-beach-stories-grid,.hmt-transport-parity .hmt-beach-route-grid{margin-bottom:35px}
+.hmt-transport-parity .hmt-beach-story-body .hmt-beach-card-actions{margin-top:16px}
+.hmt-transport-parity .hmt-beach-route .hmt-beach-card-actions{margin-top:15px}
+.hmt-transport-parity .hmt-beach-info-card{display:flex;flex-direction:column;gap:10px}
+.hmt-transport-parity .hmt-beach-info-card .hmt-beach-card-actions{padding-top:14px}
+.hmt-transport-business-card .hmt-transport-business-photo{height:220px;position:relative;overflow:hidden;border-radius:14px}
+.hmt-transport-business-card .hmt-transport-business-photo img{height:100%;width:100%;object-fit:cover}
+.hmt-transport-parity .hmt-transport-businesses{margin-top:45px}
+.hmt-transport-parity .hmt-transport-businesses .hmt-beach-place-grid{margin-bottom:35px}
+.hmt-transport-parity .hmt-transport-booking{margin:18px 0 44px;background:linear-gradient(140deg,#f2e4d6,#fff9f0);border:1px solid #decabe;border-radius:20px;padding:clamp(18px,3vw,32px)}
+.hmt-transport-parity .hmt-transport-booking h2{margin:3px 0 15px!important;color:#552333!important;font:700 clamp(22px,2.3vw,34px)/1.35 Tienne,Georgia,serif!important}
+.hmt-transport-parity .hmt-transport-booking p{line-height:1.8;color:#51434b}
+.hmt-transport-parity .hmt-transport-booking-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 17px;margin-top:24px}
+.hmt-transport-parity .hmt-transport-booking-form label{display:flex;flex-direction:column;gap:7px;font:700 14px/1.6 Tienne,Georgia,serif;color:#542637}
+.hmt-transport-parity .hmt-transport-booking-form input{width:100%;min-width:0;padding:13px 12px;background:#fff;border:1px solid #cfb7aa;border-radius:9px;color:#33252e;font:400 15px Tienne,Georgia,serif}
+.hmt-transport-parity .hmt-transport-booking-form button{grid-column:1/-1;border:0;cursor:pointer;min-height:48px}
+.hmt-transport-parity .hmt-transport-booking-status{grid-column:1/-1;margin:0;font-size:13px}
+.hmt-transport-parity .hmt-transport-booking-form>a{grid-column:1/-1;color:#762134;font-weight:700;text-decoration:none}
+.hmt-transport-parity .hmt-transport-related{margin-top:28px}
+@media(max-width:800px){.hmt-transport-parity .hmt-transport-booking-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hmt-transport-parity *{scroll-behavior:auto!important}}
+
+/* The original directory is available without immediately duplicating the same top-three showcased businesses. */
+.hmt-transport-parity .hmt-transport-directory-details{margin:22px auto 40px;background:#fff9f2;border:1px solid #dfc8b9;border-radius:16px;overflow:hidden}
+.hmt-transport-parity .hmt-transport-directory-details summary{cursor:pointer;list-style:none;padding:17px 23px;font:700 16px/1.6 Tienne,Georgia,serif;color:#672437;background:#f6e9df}
+.hmt-transport-parity .hmt-transport-directory-details summary::-webkit-details-marker{display:none}
+.hmt-transport-parity .hmt-transport-directory-details summary::after{content:'+';font-size:23px;float:right;line-height:1}
+.hmt-transport-parity .hmt-transport-directory-details[open] summary::after{content:'−'}
+.hmt-transport-parity .hmt-transport-directory-details .hmt-transport-business-original{padding:16px}
+.hmt-transport-parity .hmt-transport-directory-details:focus-within{outline-color:#a3263a}
+.hmt-transport-parity .hmt-beach-facts{margin-top:auto;margin-bottom:17px}

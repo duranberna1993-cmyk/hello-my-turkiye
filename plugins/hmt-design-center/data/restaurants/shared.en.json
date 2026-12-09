@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "province": "shared",
+  "province_name": "CITY_NAME",
+  "language": "en",
+  "updated": "2026-12-08",
+  "seo": {
+    "focus_keyword": "CITY_NAME restaurants",
+    "title": "CITY_NAME Restaurants and Food Guide | Hello My Türkiye",
+    "description": "Explore the local food guide and published restaurant listings in CITY_NAME. Compare district options and plan your dining stops."
+  },
+  "hero": {
+    "kicker": "LOCAL TABLES · FOOD CULTURE",
+    "heading": "CITY_NAME Restaurants and Food Guide",
+    "summary": "Discover local dishes, dining stops and published business listings. Confirm menus before visiting.",
+    "cta": "CITY_NAME restaurant guide",
+    "image_id": 9540,
+    "alt": "Illustrative Turkish dining table, not a business photograph"
+  },
+  "sources": [],
+  "editorial": {
+    "kicker": "DISCOVER THE CITY’S FLAVOURS",
+    "title": "CITY_NAME Cuisine and Local Food Guide",
+    "intro": [
+      "Plan a meal near the places you want to visit, using the district and category filters below.",
+      "Ask about daily dishes and regional recipes before choosing a restaurant."
+    ],
+    "culture_kicker": "THE LOCAL TABLE",
+    "culture_title": "CITY_NAME Food Culture",
+    "culture": [
+      "Local cuisine varies by place and season. Check verified local guides for specific traditional dishes.",
+      "Local markets and eateries are a useful starting point for exploring food traditions."
+    ],
+    "specialties": [
+      {
+        "name": "Daily dishes",
+        "category": "Guide",
+        "description": "Check daily menus; regional dishes may not be offered every day."
+      },
+      {
+        "name": "Local bakeries",
+        "category": "Guide",
+        "description": "Ask about fresh products during a travel break."
+      },
+      {
+        "name": "Seasonal produce",
+        "category": "Guide",
+        "description": "Ask local producers about seasonal food."
+      }
+    ],
+    "districts_title": "CITY_NAME District Dining Guide",
+    "districts_kicker": "DISTRICT BY DISTRICT · CITY_NAME",
+    "districts": [],
+    "tips_title": "Choosing a Place to Eat",
+    "tips": [
+      {
+        "title": "Atmosphere",
+        "text": "Choose a place that suits your group and schedule."
+      },
+      {
+        "title": "Local dishes",
+        "text": "Ask about the daily menu, ingredients and allergens."
+      },
+      {
+        "title": "Location",
+        "text": "Compare the address and transport options before travelling."
+      }
+    ],
+    "routes_title": "CITY_NAME Food Routes",
+    "routes": [
+      {
+        "name": "Town-centre stop",
+        "text": "Combine a walk with a meal near your route."
+      },
+      {
+        "name": "District exploration",
+        "text": "Choose a district and check the available records before travelling."
+      }
+    ],
+    "faqs_title": "CITY_NAME Dining FAQ",
+    "faqs": [
+      {
+        "question": "Where can I find local dishes?",
+        "answer": "Ask restaurants about the daily menu and regional recipes."
+      },
+      {
+        "question": "How do I filter restaurants?",
+        "answer": "Select a district or a cuisine category. Unspecified cuisines are shown under Other."
+      },
+      {
+        "question": "Can I add my business?",
+        "answer": "Use the free business registration or claim an existing listing."
+      },
+      {
+        "question": "Are prices and menus current?",
+        "answer": "Confirm these directly with the business."
+      }
+    ],
+    "scene_title": "Three dining traditions · illustrative photographs",
+    "scene_intro": "These photographs illustrate meal categories, not specific local businesses.",
+    "scene_photos": [
+      {
+        "media_id": 9541,
+        "title": "Breakfast tables",
+        "description": "A representative Turkish breakfast table; not a photo of a local business.",
+        "credit": "Pexels · Vedat Öncelik",
+        "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
+        "alt": "Traditional Turkish breakfast with tea, simit and cheese"
+      },
+      {
+        "media_id": 9542,
+        "title": "Pide and bakery dishes",
+        "description": "Illustrative bakery dishes; check the daily menu locally.",
+        "credit": "Pexels · Bianca Jelezniac",
+        "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
+        "alt": "Pide and accompanying dishes on a table"
+      },
+      {
+        "media_id": 9543,
+        "title": "Fish meals",
+        "description": "Illustrative fish dish, not a specific restaurant or local recipe.",
+        "credit": "Pixabay · RitaE",
+        "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
+        "alt": "Cooked fish served with lemon and a garnish"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1049 @@
+{
+  "meta": {
+    "city_slug": "bartin",
+    "city_name": {
+      "tr": "Bartın",
+      "en": "Bartın"
+    },
+    "topic": "sports",
+    "languages": [
+      "tr",
+      "en"
+    ]
+  },
+  "section_A_hero": {
+    "eyebrow": {
+      "tr": "HELLO MY TÜRKİYE · BARTIN SPOR",
+      "en": "HELLO MY TÜRKİYE · BARTIN SPORTS"
+    },
+    "title": {
+      "tr": "Bartın’da Sporun İçinde Olun",
+      "en": "Get Active in Bartın"
+    },
+    "description": {
+      "tr": "Çocuğunuz için ücretsiz GSB kursu, kendiniz için yüzme havuzu veya Bartınspor için maç bilgisi mi arıyorsunuz? Bartın’ın spor salonlarını, BARÜ Spor Dostu Kampüs alanlarını, kulüplerini ve doğa sporlarını doğru kurumlarla keşfedin.",
+      "en": "Looking for free GSB youth courses, a swimming pool or Bartınspor match details? Explore Bartın’s sports halls, Bartın University campus facilities, local clubs and outdoor activities through official channels."
+    },
+    "background_photo": {
+      "url": "https://cdn.bartin.edu.tr/spordostu/85deab98cc1a791f9df3c941214223c3/17.jpg",
+      "alt": {
+        "tr": "Bartın Üniversitesi açık alan spor tesisleri",
+        "en": "Bartın University outdoor sports facilities"
+      }
+    },
+    "actions": [
+      {
+        "label": {
+          "tr": "Spor Kursları",
+          "en": "Sports courses"
+        },
+        "href": "#kurslar",
+        "variant": ""
+      },
+      {
+        "label": {
+          "tr": "Spor Tesisleri",
+          "en": "Sports facilities"
+        },
+        "href": "#tesisler",
+        "variant": "light"
+      },
+      {
+        "label": {
+          "tr": "Maç ve Fikstür",
+          "en": "Matches and fixtures"
+        },
+        "href": "#fikstur",
+        "variant": ""
+      },
+      {
+        "label": {
+          "tr": "Hızlı Başvuru",
+          "en": "Quick applications"
+        },
+        "href": "#basvurular",
+        "variant": "light"
+      }
+    ]
+  },
+  "section_branches": {
+    "kicker": {
+      "tr": "BRANŞINI SEÇ · SPORA BAŞLA",
+      "en": "CHOOSE A SPORT · GET STARTED"
+    },
+    "title": {
+      "tr": "Hangi Sporu Yapmak İstersiniz?",
+      "en": "Which Sport Would You Like to Try?"
+    },
+    "description": {
+      "tr": "İlgilendiğiniz branştan doğrudan kursa, tesise veya ilgili spor organizasyonuna geçin.",
+      "en": "Go directly from a sport to a relevant course, facility or organiser."
+    },
+    "cards": [
+      {
+        "icon": "ball",
+        "title": {
+          "tr": "Futbol",
+          "en": "Football"
+        },
+        "description": {
+          "tr": "Bartınspor altyapısı, amatör futbol kulüpleri ve Ömertepesi ile ilçe sahalarını inceleyin.",
+          "en": "Explore Bartınspor youth teams, amateur clubs and local pitches."
+        },
+        "url": "#hmts-kulupler",
+        "label": {
+          "tr": "Futbol kulüpleri",
+          "en": "Football clubs"
+        }
+      },
+      {
+        "icon": "swim",
+        "title": {
+          "tr": "Yüzme",
+          "en": "Swimming"
+        },
+        "description": {
+          "tr": "GSB Bartın Kapalı Yarı Olimpik Yüzme Havuzu seans, yaş grubu ve kurs bilgisini bulun.",
+          "en": "Find sessions, age groups and courses for the GSB Bartın indoor semi-Olympic pool."
+        },
+        "url": "#tesisler",
+        "label": {
+          "tr": "Yüzme tesisleri",
+          "en": "Swimming facilities"
+        }
+      },
+      {
+        "icon": "ball",
+        "title": {
+          "tr": "Basketbol & voleybol",
+          "en": "Basketball and volleyball"
+        },
+        "description": {
+          "tr": "Ömertepesi Spor Salonu ve okul sporları müsabaka programlarını görün.",
+          "en": "See indoor-sport venues and current school competitions."
+        },
+        "url": "#fikstur",
+        "label": {
+          "tr": "Salon sporları",
+          "en": "Indoor sports"
+        }
+      },
+      {
+        "icon": "run",
+        "title": {
+          "tr": "Atletizm & koşu",
+          "en": "Athletics and running"
+        },
+        "description": {
+          "tr": "Stadyum pisti, BARÜ yürüyüş parkuru ve doğa koşu rotalarını araştırın.",
+          "en": "Check stadium tracks, campus paths and outdoor running routes."
+        },
+        "url": "#hmts-doga",
+        "label": {
+          "tr": "Koşu ve doğa",
+          "en": "Running and outdoors"
+        }
+      },
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "Güreş & dövüş sporları",
+          "en": "Wrestling and martial arts"
+        },
+        "description": {
+          "tr": "Güreş, karate, taekwondo ve judo branşlarında GSB spor okulu duyurularını takip edin.",
+          "en": "Follow Youth and Sports Directorate notices for wrestling, karate and taekwondo."
+        },
+        "url": "#kurslar",
+        "label": {
+          "tr": "Kurslar",
+          "en": "Courses"
+        }
+      },
+      {
+        "icon": "racket",
+        "title": {
+          "tr": "Tenis & raket sporları",
+          "en": "Tennis and racket sports"
+        },
+        "description": {
+          "tr": "Tenis kortları, badminton ve masa tenisi alanlarını inceleyin.",
+          "en": "Look for tennis courts, badminton and table tennis facilities."
+        },
+        "url": "#tesisler",
+        "label": {
+          "tr": "Tesisler",
+          "en": "Facilities"
+        }
+      },
+      {
+        "icon": "dumbbell",
+        "title": {
+          "tr": "Fitness & egzersiz",
+          "en": "Fitness and exercise"
+        },
+        "description": {
+          "tr": "BARÜ Spor Dostu Kampüs salonları ve diğer tesislerin kullanım şartlarını öğrenin.",
+          "en": "Compare use conditions at university and local sports centres."
+        },
+        "url": "#hmts-universite",
+        "label": {
+          "tr": "Fitness olanakları",
+          "en": "Fitness options"
+        }
+      },
+      {
+        "icon": "heart",
+        "title": {
+          "tr": "Engelsiz spor",
+          "en": "Inclusive sport"
+        },
+        "description": {
+          "tr": "Uyarlanmış spor etkinlikleri ve erişilebilir tesisler için başvuru kanallarına ulaşın.",
+          "en": "Find current programmes, accessible facilities and application channels."
+        },
+        "url": "#kurslar",
+        "label": {
+          "tr": "Engelsiz programlar",
+          "en": "Inclusive programmes"
+        }
+      }
+    ]
+  },
+  "section_courses": {
+    "kicker": {
+      "tr": "SPORA İLK ADIM",
+      "en": "FIRST STEP INTO SPORT"
+    },
+    "title": {
+      "tr": "Ücretsiz Spor Okulları ve Kurs Başvuruları",
+      "en": "Free Sports Schools and Course Applications"
+    },
+    "description": {
+      "tr": "GSB Spor Okulları ve Engelsiz Spor Okulları için doğru başvuru kanalına ulaşın. Program ve kontenjanlar dönemsel olarak değişebilir.",
+      "en": "Reach the official application channel for GSB Sports Schools and Inclusive Sports Schools. Schedules and quotas vary by term."
+    },
+    "cards": [
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "GSB Spor Okulları",
+          "en": "GSB Sports Schools"
+        },
+        "description": {
+          "tr": "Bartın’da dönemsel olarak futbol, yüzme, cimnastik, atletizm ve farklı branşlarda ücretsiz eğitimler duyuruluyor. Açık kayıtları Spor Bilgi Sistemi’nden kontrol edin.",
+          "en": "Free seasonal training in football, swimming, gymnastics and athletics is announced periodically. Check open registrations via the Sports Information System."
+        },
+        "url": "https://www.turkiye.gov.tr/gsb-spor-bilgi-sistemi",
+        "label": {
+          "tr": "Spor Bilgi Sistemi",
+          "en": "Sports Information System"
+        }
+      },
+      {
+        "icon": "run",
+        "title": {
+          "tr": "Çocuk ve Gençlik Programları",
+          "en": "Youth Programmes"
+        },
+        "description": {
+          "tr": "Antrenman saatleri, kontenjan ve yaş grupları dönemden döneme değişir. Bartın Gençlik ve Spor İl Müdürlüğünün güncel duyurularından uygun programa ulaşın.",
+          "en": "Training hours, quotas and age groups change each term. Check the Bartın Youth and Sports Directorate for current schedules."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Güncel kurs duyuruları",
+          "en": "Current course notices"
+        }
+      },
+      {
+        "icon": "heart",
+        "title": {
+          "tr": "GSB Engelsiz Spor Okulları",
+          "en": "GSB Inclusive Sports Schools"
+        },
+        "description": {
+          "tr": "Engelli çocuk ve gençlere yönelik uygun branşları, eğitmen desteğini ve tesis olanaklarını öğrenin. Başvuru koşulları için İl Müdürlüğüyle görüşün.",
+          "en": "Learn about adapted sports, coaching support and accessible venues for children and youth with disabilities."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "İl Müdürlüğü iletişim",
+          "en": "Provincial Directorate"
+        }
+      }
+    ],
+    "hint": {
+      "label": {
+        "tr": "Başvuru notu",
+        "en": "Application note"
+      },
+      "text": {
+        "tr": "e-Devlet / Spor Bilgi Sistemi üzerinden veya Bartın Gençlik ve Spor İl/İlçe Müdürlüklerinin duyurduğu yöntemle başvuru yapılabilir.",
+        "en": "Applications can be submitted via e-Devlet / Sports Information System or through procedures announced by the Bartın Youth and Sports Directorate."
+      }
+    }
+  },
+  "section_facilities": {
+    "kicker": {
+      "tr": "GERÇEK TESİSLER · KONUM VE BAŞVURU",
+      "en": "REAL VENUES · LOCATION & ACCESS"
+    },
+    "title": {
+      "tr": "Bartın Spor Tesislerini Keşfedin",
+      "en": "Explore Bartın Sports Facilities"
+    },
+    "description": {
+      "tr": "Konumu belirli tesisleri resmî bilgi ve bağlantılarla tanıyın. Rezervasyon, giriş ve ücret koşulları tesise göre değişebilir.",
+      "en": "Discover confirmed facilities with official links. Entry, booking and fee rules vary by venue."
+    },
+    "cards": [
+      {
+        "icon": "stadium",
+        "band": {
+          "tr": "STADYUM · FUTBOL",
+          "en": "STADIUM · FOOTBALL"
+        },
+        "location": {
+          "tr": "Merkez · Tuna Mahallesi, Ömertepesi",
+          "en": "Central · Tuna Mah., Ömertepesi"
+        },
+        "title": {
+          "tr": "Bartın Atatürk Stadyumu ve Ömertepesi Sahası",
+          "en": "Bartın Atatürk Stadium & Ömertepesi Pitch"
+        },
+        "description": {
+          "tr": "Bartınspor karşılaşmaları, amatör lig maçları ve atletizm etkinliklerinin düzenlendiği ana açık spor alanıdır. Maç takvimini resmî kanallardan kontrol edin.",
+          "en": "The main outdoor sports venue hosting Bartınspor matches, amateur leagues and athletics events. Check match schedules via official channels."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Tesis ve duyuru bilgisi",
+          "en": "Venue and schedule info"
+        }
+      },
+      {
+        "icon": "stadium",
+        "band": {
+          "tr": "KAPALI SALON · ÇOK BRANŞ",
+          "en": "INDOOR HALL · MULTI-SPORT"
+        },
+        "location": {
+          "tr": "Merkez · Ömertepesi Spor Kompleksi",
+          "en": "Central · Ömertepesi Sports Complex"
+        },
+        "title": {
+          "tr": "Ömertepesi Çok Amaçlı Spor Salonu",
+          "en": "Ömertepesi Multi-Purpose Sports Hall"
+        },
+        "description": {
+          "tr": "Basketbol, voleybol, güreş ve okul sporları organizasyonlarının yapıldığı kapalı spor kompleksidir. Seans programı İl Müdürlüğü duyurularına göre değişir.",
+          "en": "Indoor complex hosting basketball, volleyball, wrestling and school sports competitions. Schedules follow Provincial Directorate notices."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Salon programları",
+          "en": "Hall schedules"
+        }
+      },
+      {
+        "icon": "swim",
+        "band": {
+          "tr": "YARI OLİMPİK · YÜZME",
+          "en": "SEMI-OLYMPIC · SWIMMING"
+        },
+        "location": {
+          "tr": "Merkez · Tuna Mah., Kanlı Irmak Cad.",
+          "en": "Central · Tuna Mah., Kanlı Irmak St."
+        },
+        "title": {
+          "tr": "GSB Bartın Kapalı Yarı Olimpik Yüzme Havuzu",
+          "en": "GSB Bartın Indoor Semi-Olympic Pool"
+        },
+        "description": {
+          "tr": "25 metrelik yarı olimpik kapalı havuzda yüzme kursları ve serbest yüzme seansları düzenlenir. Pazartesi günleri bakım nedeniyle kapalıdır; güncel seansları teyit edin.",
+          "en": "25-metre indoor semi-Olympic pool offering swimming lessons and public swim sessions. Closed Mondays for maintenance; confirm current hours."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Havuz ve seans bilgisi",
+          "en": "Pool and session info"
+        },
+        "photo_url": "https://bubp.bartin.edu.tr/resim/spor7.jpg",
+        "photo_alt": {
+          "tr": "Bartın Kapalı Yarı Olimpik Yüzme Havuzu iç görünümü",
+          "en": "Interior view of the Bartın Indoor Semi-Olympic Swimming Pool"
+        },
+        "photo_credit": "Bartın Üniversitesi BUBP",
+        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx"
+      },
+      {
+        "icon": "ball",
+        "band": {
+          "tr": "ÜNİVERSİTE · KAMPÜS",
+          "en": "UNIVERSITY · CAMPUS"
+        },
+        "location": {
+          "tr": "Merkez · Ağdacı ve Kutlubey Kampüsleri",
+          "en": "Central · Ağdacı & Kutlubey Campuses"
+        },
+        "title": {
+          "tr": "BARÜ Spor Dostu Kampüs Tesisleri",
+          "en": "Bartın University Sports Facilities"
+        },
+        "description": {
+          "tr": "FIFA onaylı futbol sahası, kapalı tenis kortu, fitness merkezi, su sporları göleti, yürüyüş ve bisiklet parkurlarıyla kapsamlı kampüs spor altyapısı sunar.",
+          "en": "Offers a FIFA-approved football pitch, indoor tennis court, fitness centre, water-sports pond, walking and cycling tracks."
+        },
+        "url": "https://spordostu.bartin.edu.tr/acik-spor-tesisleri.html",
+        "label": {
+          "tr": "BARÜ spor tesisleri",
+          "en": "BARÜ sports facilities"
+        },
+        "photo_url": "https://bubp.bartin.edu.tr/resim/spor1.jpg",
+        "photo_alt": {
+          "tr": "Bartın Üniversitesi kapalı spor salonu ve etkinlik alanı",
+          "en": "Bartın University indoor sports hall and activity court"
+        },
+        "photo_credit": "Bartın Üniversitesi BUBP",
+        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx"
+      }
+    ]
+  },
+  "section_university": {
+    "kicker": {
+      "tr": "KAMPÜSTE HAREKET",
+      "en": "MOVEMENT ON CAMPUS"
+    },
+    "title": {
+      "tr": "Üniversite ve Gençlik Sporu",
+      "en": "University and Youth Sports"
+    },
+    "description": {
+      "tr": "BARÜ öğrencileri ve Bartın’daki gençler için kampüs spor alanları, öğrenci toplulukları ve gençlik etkinlikleri.",
+      "en": "Campus sports spaces, student clubs and youth activities for Bartın University students and young residents."
+    },
+    "cards": [
+      {
+        "icon": "dumbbell",
+        "title": {
+          "tr": "BARÜ Spor Dostu Kampüs",
+          "en": "BARÜ Sports-Friendly Campus"
+        },
+        "description": {
+          "tr": "Fitness merkezi, tenis kortları, bocce, dart ve açık spor sahalarının dönemlik çalışma saatlerini koordinatörlük sayfasından inceleyin.",
+          "en": "Check seasonal hours for the fitness centre, tennis courts, bocce, dart and outdoor fields."
+        },
+        "url": "https://spordostu.bartin.edu.tr/",
+        "label": {
+          "tr": "Tesis ve program",
+          "en": "Facilities and hours"
+        }
+      },
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "Öğrenci toplulukları",
+          "en": "Student societies"
+        },
+        "description": {
+          "tr": "Bartın Üniversitesi öğrencileri spor kulüpleri, bahar şenliği turnuvaları ve sosyal etkinlikleri üniversite duyurularından takip edebilir.",
+          "en": "Students can follow sports societies, spring festival tournaments and campus events."
+        },
+        "url": "https://bubp.bartin.edu.tr/sosyal.aspx",
+        "label": {
+          "tr": "Kampüs yaşamını incele",
+          "en": "Explore campus life"
+        }
+      },
+      {
+        "icon": "ball",
+        "title": {
+          "tr": "Yurt ve gençlik etkinlikleri",
+          "en": "Dormitory and youth events"
+        },
+        "description": {
+          "tr": "Yurt turnuvaları, gençlik merkezleri ve dönemsel spor faaliyetleri için GSB duyurularını kontrol edin.",
+          "en": "Check GSB notices for dormitory tournaments, youth centres and seasonal sports programmes."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Gençlik duyuruları",
+          "en": "Youth announcements"
+        }
+      }
+    ]
+  },
+  "section_clubs": {
+    "kicker": {
+      "tr": "KIRMIZI-SİYAH GELENEK",
+      "en": "RED AND BLACK TRADITION"
+    },
+    "title": {
+      "tr": "Bartın’ın Spor Kulüpleri ve Futbol Hafızası",
+      "en": "Bartın’s Sports Clubs and Football Heritage"
+    },
+    "description": {
+      "tr": "1935’ten uzanan Bartınspor kültüründen amatör liglere ve farklı branşlardaki yerel kulüplere uzanan güncel rehber.",
+      "en": "An up-to-date guide from Bartınspor’s 1935 heritage to amateur leagues and multi-sport local clubs."
+    },
+    "cards": [
+      {
+        "icon": "trophy",
+        "title": {
+          "tr": "Bartınspor",
+          "en": "Bartınspor"
+        },
+        "description": {
+          "tr": "1935 yılında kurulan, kırmızı-siyah renkleriyle Bartın’ın köklü futbol kulübü. Güncel kadro, lig durumu ve seçme duyurularını TFF ve kulüp sayfasından takip edin.",
+          "en": "Founded in 1935 in red and black, Bartın’s historic football club. Follow current league status and fixtures via TFF and the club’s official site."
+        },
+        "url": "https://www.tff.org/Default.aspx?pageID=28&kulupID=95",
+        "label": {
+          "tr": "TFF kulüp kaydı",
+          "en": "TFF club record"
+        }
+      },
+      {
+        "icon": "ball",
+        "title": {
+          "tr": "Bartın Amatör Spor Kulüpleri",
+          "en": "Bartın Amateur Sports Clubs"
+        },
+        "description": {
+          "tr": "Bartın ASKF çatısı altındaki ilçe ve mahalle takımlarını, gençlik altyapısını ve yerel ligleri inceleyin.",
+          "en": "Explore district and neighbourhood teams, youth academies and local leagues under Bartın ASKF."
+        },
+        "url": "https://www.taskk.org.tr/sube/bartin-amator-spor-kulupleri-federasyonu/74",
+        "label": {
+          "tr": "Bartın ASKF bilgisi",
+          "en": "Bartın ASKF info"
+        }
+      },
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "Diğer Branşlarda Kulüpler",
+          "en": "Clubs in Other Disciplines"
+        },
+        "description": {
+          "tr": "Basketbol, voleybol, yüzme, atletizm ve mücadele sporlarındaki kulüpler için İl Müdürlüğü kayıtlarını kullanın.",
+          "en": "Check Provincial Directorate records for basketball, volleyball, swimming, athletics and combat-sport clubs."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Spor birimlerine ulaşın",
+          "en": "Contact sports units"
+        }
+      }
+    ],
+    "story": {
+      "kicker": {
+        "tr": "ŞEHRİN SPOR HAFIZASI",
+        "en": "THE CITY’S SPORTING MEMORY"
+      },
+      "title": {
+        "tr": "1935’ten günümüze kırmızı-siyah tribün kültürü",
+        "en": "Red-and-black football culture since 1935"
+      },
+      "description": {
+        "tr": "Bartınspor, il genelinde nesilleri buluşturan futbol geleneğinin simgesidir. Resmî müsabaka ve kulüp kayıtları için TFF’yi, kulüp duyuruları için Bartınspor’un resmî sitesini takip edebilirsiniz.",
+        "en": "Bartınspor represents a football tradition bringing generations together across the province. Check TFF for official match records and the club’s official site for announcements."
+      },
+      "url": "https://bartinspor.com.tr/",
+      "label": {
+        "tr": "Bartınspor resmî sitesi",
+        "en": "Bartınspor official site"
+      }
+    }
+  },
+  "section_fixtures": {
+    "kicker": {
+      "tr": "MAÇ GÜNÜ · GÜNCEL BİLGİ",
+      "en": "MATCH DAY · LIVE SCHEDULES"
+    },
+    "title": {
+      "tr": "Maçlar, Ligler ve Spor Etkinlikleri",
+      "en": "Matches, Leagues and Sports Events"
+    },
+    "description": {
+      "tr": "Sabit listeler yerine TFF, ASKF ve GSB’nin güncel fikstür kanallarını kullanın.",
+      "en": "Use the live fixture channels of TFF, ASKF and GSB instead of static lists."
+    },
+    "cards": [
+      {
+        "icon": "ball",
+        "title": {
+          "tr": "Bartınspor maçları",
+          "en": "Bartınspor matches"
+        },
+        "description": {
+          "tr": "Lig, maç tarihi, rakip ve skor bilgilerini Türkiye Futbol Federasyonunun güncel fikstüründen kontrol edin.",
+          "en": "Check league, match date, opponent and score details on the official TFF fixture."
+        },
+        "url": "https://www.tff.org/Default.aspx?pageID=28&kulupID=95",
+        "label": {
+          "tr": "TFF maç bilgileri",
+          "en": "TFF match info"
+        }
+      },
+      {
+        "icon": "whistle",
+        "title": {
+          "tr": "Amatör lig fikstürleri",
+          "en": "Amateur league fixtures"
+        },
+        "description": {
+          "tr": "Yerel amatör küme ve yaş grubu müsabakaları için Bartın ASKF ve TASKK kayıtlarını takip edin.",
+          "en": "Follow local amateur division and youth league schedules via Bartın ASKF / TASKK."
+        },
+        "url": "https://www.taskk.org.tr/sube/bartin-amator-spor-kulupleri-federasyonu/74",
+        "label": {
+          "tr": "ASKF iletişim ve kayıt",
+          "en": "ASKF contact and info"
+        }
+      },
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "Okul sporları ve turnuvalar",
+          "en": "School sports and tournaments"
+        },
+        "description": {
+          "tr": "Voleybol, basketbol, kros, atletizm ve farklı branşlardaki okul müsabakalarını İl Müdürlüğü duyurularından öğrenin.",
+          "en": "Learn venue and schedule details for school competitions from the Provincial Directorate."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Okul sporları duyuruları",
+          "en": "School sports notices"
+        }
+      }
+    ]
+  },
+  "section_outdoors": {
+    "kicker": {
+      "tr": "KARADENİZ’İN SPOR ROTASI",
+      "en": "BLACK SEA SPORTS ROUTE"
+    },
+    "title": {
+      "tr": "Karadeniz’de Su Sporları ve Doğada Hareket",
+      "en": "Water Sports and Outdoor Movement in Bartın"
+    },
+    "description": {
+      "tr": "Bartın Irmağı’ndan Amasra kıyılarına, Küre Dağları Milli Parkı’ndan yayla parkurlarına uzanan doğa sporlarını tanıyın.",
+      "en": "Discover outdoor sports from the Bartın River and Amasra coast to Küre Mountains National Park."
+    },
+    "cards": [
+      {
+        "icon": "canoe",
+        "title": {
+          "tr": "Su sporları ve kürek",
+          "en": "Water sports and rowing"
+        },
+        "description": {
+          "tr": "BARÜ su sporları göleti ve kıyı alanlarında kürek/kano çalışmaları ve etkinlikler düzenlenir. Suya çıkmadan önce hava ve izin koşullarını kontrol edin.",
+          "en": "Rowing and canoeing activities take place on campus water-sports venues and coastal areas; always check weather and permits first."
+        },
+        "url": "https://spordostu.bartin.edu.tr/",
+        "label": {
+          "tr": "Su sporları bilgisi",
+          "en": "Water sports info"
+        }
+      },
+      {
+        "icon": "swim",
+        "title": {
+          "tr": "Kıyı ve deniz etkinlikleri",
+          "en": "Coastal and sea activities"
+        },
+        "description": {
+          "tr": "Amasra, İnkumu ve Çakraz kıyılarında yaz döneminde yüzme ve deniz sporları öne çıkar. Can kurtaran ve akıntı uyarılarına dikkat edin.",
+          "en": "Swimming and sea activities flourish in Amasra, İnkumu and Çakraz during summer; heed lifeguard and current advisories."
+        },
+        "url": "?hmt_konu=beaches",
+        "label": {
+          "tr": "Plajlar rehberi",
+          "en": "Beaches guide"
+        }
+      },
+      {
+        "icon": "run",
+        "title": {
+          "tr": "Trekking ve doğa yürüyüşleri",
+          "en": "Trekking and nature walks"
+        },
+        "description": {
+          "tr": "Küre Dağları Milli Parkı, Ulukaya Kanyonu ve Arıt yaylaları doğa yürüyüşü seçenekleri sunar. Yola çıkmadan hava ve parkur durumunu kontrol edin.",
+          "en": "Küre Mountains National Park, Ulukaya Canyon and Arıt highlands offer varied hiking routes; verify weather and trail status beforehand."
+        },
+        "url": "?hmt_konu=places",
+        "label": {
+          "tr": "Gezilecek yerler",
+          "en": "Places to visit"
+        }
+      },
+      {
+        "icon": "compass",
+        "title": {
+          "tr": "Bisiklet ve kampüs parkuru",
+          "en": "Cycling and campus tracks"
+        },
+        "description": {
+          "tr": "BARÜ içindeki 1 km’lik yürüyüş pisti, özel bisiklet yolu ve il genelindeki doğa rotaları düzenli egzersiz için elverişlidir.",
+          "en": "The 1 km walking track and dedicated cycling path on campus, plus rural routes, support regular outdoor exercise."
+        },
+        "url": "https://spordostu.bartin.edu.tr/acik-spor-tesisleri.html",
+        "label": {
+          "tr": "Açık alan parkurları",
+          "en": "Outdoor tracks"
+        }
+      }
+    ],
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Bartin-inkum-sahil.jpg",
+    "photo_alt": {
+      "tr": "Bartın İnkumu sahil şeridi ve Karadeniz kıyısı (CC BY-SA 4.0, Wixama)",
+      "en": "İnkumu coastline in Bartın along the Black Sea (CC BY-SA 4.0, Wixama)"
+    },
+    "photo_caption": {
+      "tr": "İnkumu ve Bartın kıyıları, kıyı yürüyüşü ve su sporları için öne çıkar. Görsel: Wikimedia Commons / Wixama (CC BY-SA 4.0).",
+      "en": "İnkumu and Bartın’s coast stand out for coastal walks and water sports. Photo: Wikimedia Commons / Wixama (CC BY-SA 4.0)."
+    }
+  },
+  "section_applications": {
+    "kicker": {
+      "tr": "HANGİ İŞLEM İÇİN NEREYE?",
+      "en": "WHERE TO APPLY?"
+    },
+    "title": {
+      "tr": "Hızlı Başvuru ve Sporcu İşlemleri",
+      "en": "Quick Applications and Athlete Services"
+    },
+    "description": {
+      "tr": "Kursa kayıt, sporcu lisansı, havuz seansı ve kulüp başvurusu için uygun resmî hizmet kanalını seçin.",
+      "en": "Select the right official service channel for course registration, athlete licences, pool sessions and club trials."
+    },
+    "cards": [
+      {
+        "icon": "medal",
+        "title": {
+          "tr": "GSB kurs başvurusu",
+          "en": "GSB course application"
+        },
+        "description": {
+          "tr": "GSB Spor Okulları ve Engelsiz Spor Okulları başvuruları için e-Devlet Spor Bilgi Sistemi’ni kullanın.",
+          "en": "Use the e-Devlet Sports Information System for GSB Sports Schools applications."
+        },
+        "url": "https://www.turkiye.gov.tr/gsb-spor-bilgi-sistemi",
+        "label": {
+          "tr": "e-Devlet Spor Bilgi Sistemi",
+          "en": "e-Devlet Sports System"
+        }
+      },
+      {
+        "icon": "file",
+        "title": {
+          "tr": "Sporcu lisansı ve vize",
+          "en": "Athlete licence and visa"
+        },
+        "description": {
+          "tr": "E-lisans, kulüp tescili ve vize işlemleri için Spor Bilgi Sistemi ile branş federasyonu düzenlemelerini kontrol edin.",
+          "en": "Check the Sports Information System and federation rules for e-licences, club registration and annual renewals."
+        },
+        "url": "https://www.turkiye.gov.tr/gsb-spor-bilgi-sistemi",
+        "label": {
+          "tr": "Lisans işlemleri",
+          "en": "Licence procedures"
+        }
+      },
+      {
+        "icon": "swim",
+        "title": {
+          "tr": "Yüzme kursu ve havuz seansı",
+          "en": "Swimming course and pool session"
+        },
+        "description": {
+          "tr": "GSB Bartın Kapalı Yüzme Havuzunun güncel seans ve kurs duyurularını İl Müdürlüğünden takip edin.",
+          "en": "Follow current session and lesson schedules for GSB Bartın Indoor Pool via the Provincial Directorate."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB Bartın duyuruları",
+          "en": "GSB Bartın notices"
+        }
+      },
+      {
+        "icon": "whistle",
+        "title": {
+          "tr": "Kulüp seçimi ve müsabaka kaydı",
+          "en": "Club selection and match entry"
+        },
+        "description": {
+          "tr": "Altyapı seçmeleri ve amatör lig katılım bilgileri için Bartınspor ve Bartın ASKF ile görüşün.",
+          "en": "Contact Bartınspor and Bartın ASKF for youth trials and amateur league participation."
+        },
+        "url": "https://bartinspor.com.tr/",
+        "label": {
+          "tr": "Bartınspor duyuruları",
+          "en": "Bartınspor notices"
+        }
+      }
+    ]
+  },
+  "section_faq": {
+    "kicker": {
+      "tr": "PRATİK BİLGİLER",
+      "en": "PRACTICAL INFORMATION"
+    },
+    "title": {
+      "tr": "Spora Başlamadan Önce Bilmeniz Gerekenler",
+      "en": "What to Know Before Starting"
+    },
+    "description": {
+      "tr": "En çok sorulan konulara kısa yanıtlar ve doğrudan resmî işlem bağlantıları.",
+      "en": "Brief answers to common questions with direct official links."
+    },
+    "cards": [
+      {
+        "question": {
+          "tr": "Kurslara kimler katılabilir?",
+          "en": "Who can join the courses?"
+        },
+        "answer": {
+          "tr": "Yaş sınırı, kontenjan ve başvuru koşulları her programa göre değişir. GSB Spor Okulları duyurusunda branş ve yaş aralığını kontrol edin.",
+          "en": "Age limits, quotas and requirements vary by programme. Check the GSB Sports Schools announcement for your discipline."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Güncel koşullar",
+          "en": "Current terms"
+        }
+      },
+      {
+        "question": {
+          "tr": "Spor tesisleri ücretli mi?",
+          "en": "Are sports facilities paid?"
+        },
+        "answer": {
+          "tr": "GSB’nin ücretsiz gençlik eğitimleri ile serbest yüzme seansları veya üniversite tesislerinin kullanım şartları farklıdır. Gitmeden önce tesisten teyit edin.",
+          "en": "Free GSB youth training differs from public swim sessions or university facilities. Confirm fee and access rules beforehand."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Tesis bilgileri",
+          "en": "Facility details"
+        }
+      },
+      {
+        "question": {
+          "tr": "Sporcu lisansı için ne gerekir?",
+          "en": "What is needed for an athlete licence?"
+        },
+        "answer": {
+          "tr": "Belgeler branşa, yaşa ve işlem türüne göre değişir. Sağlık raporu ve e-lisans süreçlerini Spor Bilgi Sistemi’nden kontrol edin.",
+          "en": "Required documents vary by sport and age. Check medical clearance and e-licence steps on the Sports Information System."
+        },
+        "url": "https://www.turkiye.gov.tr/gsb-spor-bilgi-sistemi",
+        "label": {
+          "tr": "Spor Bilgi Sistemi",
+          "en": "Sports Information System"
+        }
+      },
+      {
+        "question": {
+          "tr": "Yüzme havuzuna nasıl kayıt olunur?",
+          "en": "How do I register for the swimming pool?"
+        },
+        "answer": {
+          "tr": "GSB Bartın Kapalı Yüzme Havuzunun güncel seans, ön kayıt ve bakım günü (Pazartesi kapalı) kurallarını İl Müdürlüğünden doğrulayın.",
+          "en": "Verify current session times, registration steps and maintenance closure (Mondays) with the Provincial Directorate."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "Havuz kuralları",
+          "en": "Pool rules"
+        }
+      },
+      {
+        "question": {
+          "tr": "Bir spor kulübüne nasıl katılırım?",
+          "en": "How can I join a sports club?"
+        },
+        "answer": {
+          "tr": "Altyapı seçmeleri ve lisans işlemleri için ilgili kulübün resmî kanallarına veya Bartın ASKF’ye ulaşabilirsiniz.",
+          "en": "Reach out to the club’s official channels or Bartın ASKF for trials and registration."
+        },
+        "url": "https://www.taskk.org.tr/sube/bartin-amator-spor-kulupleri-federasyonu/74",
+        "label": {
+          "tr": "Bartın ASKF",
+          "en": "Bartın ASKF"
+        }
+      },
+      {
+        "question": {
+          "tr": "Engelsiz spor programlarını nereden bulurum?",
+          "en": "Where can I find inclusive sports programmes?"
+        },
+        "answer": {
+          "tr": "Bartın Gençlik ve Spor İl Müdürlüğünden yaşa ve branşa uygun erişilebilir tesis ve eğitim seçeneklerini öğrenebilirsiniz.",
+          "en": "Contact Bartın Youth and Sports Directorate for accessible facilities and adapted programmes."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB iletişim",
+          "en": "GSB contact"
+        }
+      }
+    ]
+  },
+  "section_districts": {
+    "kicker": {
+      "tr": "4 İLÇE · TEK BARTIN REHBERİ",
+      "en": "4 DISTRICTS · ONE BARTIN GUIDE"
+    },
+    "title": {
+      "tr": "İlçenizde Spor Yapabileceğiniz Yerleri Bulun",
+      "en": "Find Where to Do Sport in Your District"
+    },
+    "description": {
+      "tr": "Bartın’ın dört ilçesinde spor tesisleri ve kulüp faaliyetleri için başlangıç noktaları.",
+      "en": "Starting points for sports facilities and club activities across Bartın’s four districts."
+    },
+    "items": [
+      {
+        "icon": "stadium",
+        "name": {
+          "tr": "Merkez",
+          "en": "Central"
+        },
+        "description": {
+          "tr": "Atatürk Stadyumu, Ömertepesi Spor Kompleksi, GSB Kapalı Yüzme Havuzu ve BARÜ tesisleri için merkezden başlayın.",
+          "en": "Start here for Atatürk Stadium, Ömertepesi Sports Complex, GSB Indoor Pool and BARÜ facilities."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB il duyuruları",
+          "en": "GSB provincial notices"
+        }
+      },
+      {
+        "icon": "swim",
+        "name": {
+          "tr": "Amasra",
+          "en": "Amasra"
+        },
+        "description": {
+          "tr": "İlçe spor salonu, amatör futbol kulüpleri ve yaz dönemi deniz/yüzme etkinlikleri için ilçe duyurularını inceleyin.",
+          "en": "Check district notices for the indoor hall, amateur football and summer sea activities."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB ilçe duyuruları",
+          "en": "GSB district notices"
+        }
+      },
+      {
+        "icon": "run",
+        "name": {
+          "tr": "Ulus",
+          "en": "Ulus"
+        },
+        "description": {
+          "tr": "İlçe spor tesisleri, okul sporları ve Küre Dağları çevresindeki doğa yürüyüşü imkânlarını takip edin.",
+          "en": "Follow district sports facilities, school sports and hiking options near the Küre Mountains."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB ilçe duyuruları",
+          "en": "GSB district notices"
+        }
+      },
+      {
+        "icon": "canoe",
+        "name": {
+          "tr": "Kurucaşile",
+          "en": "Kurucaşile"
+        },
+        "description": {
+          "tr": "İlçedeki gençlik spor faaliyetleri, açık sahalar ve kıyı etkinlikleri için güncel duyurulara ulaşın.",
+          "en": "Access current notices for youth sports, outdoor pitches and coastal activities."
+        },
+        "url": "https://bartin.gsb.gov.tr/",
+        "label": {
+          "tr": "GSB ilçe duyuruları",
+          "en": "GSB district notices"
+        }
+      }
+    ]
+  },
+  "section_D_local_business_selection_top": {
+    "eyebrow": {
+      "tr": "YEREL İŞLETME SEÇKİSİ",
+      "en": "LOCAL BUSINESS SELECTION"
+    },
+    "title": {
+      "tr": "Bartın Spor ve Aktif Yaşam Seçkisi",
+      "en": "Featured Bartın Sports & Active Life"
+    },
+    "description": {
+      "tr": "Bartın’da spor tesisleri, açık hava aktiviteleri ve spor ekipmanı alanındaki yerel işletmeler.",
+      "en": "Local businesses across sports facilities, outdoor activities and sporting goods in Bartın."
+    },
+    "cards": [
+      {
+        "ribbon": {
+          "tr": "SPOR SALONU & FİTNESS",
+          "en": "GYM & FITNESS"
+        },
+        "heading": {
+          "tr": "Fitness ve Antrenman",
+          "en": "Fitness & Training"
+        },
+        "text": {
+          "tr": "Merkez ve ilçelerdeki spor salonları ve kişisel antrenman stüdyoları için vitrin alanı.",
+          "en": "Showcase slot for gyms and personal training studios across Bartın."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "DOĞA & SU SPORLARI",
+          "en": "OUTDOOR & WATER"
+        },
+        "heading": {
+          "tr": "Doğa ve Deniz Aktiviteleri",
+          "en": "Outdoor & Sea Activities"
+        },
+        "text": {
+          "tr": "Amasra ve Küre Dağları çevresinde rehberli doğa sporları sunan işletmeler için alan.",
+          "en": "Featured slot for guided outdoor and coastal sports around Amasra and Küre Mountains."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "EKİPMAN & KULÜP",
+          "en": "GEAR & CLUBS"
+        },
+        "heading": {
+          "tr": "Spor Malzemeleri",
+          "en": "Sporting Goods"
+        },
+        "text": {
+          "tr": "Spor giyim, ayakkabı ve ekipman mağazaları için öne çıkan yerel işletme alanı.",
+          "en": "Featured placement for sportswear, footwear and equipment retailers."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "local_browser_test": {
+    "320": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "360": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "390": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "768": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "1024": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "1280": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    },
+    "1536": {
+      "loaded_images": "28/28",
+      "overflow": false,
+      "cards": 20,
+      "devrek_cards": 2,
+      "combined_empty_state": true,
+      "details_open": true,
+      "console_js_errors": 0
+    }
+  },
+  "php_files_checked": 5,
+  "restauran_records": 20,
+  "business_images_distinct_bytes": 20,
+  "topic_images": 21,
+  "verified_business_websites": 0,
+  "location_only_regional": 5,
+  "notes": [
+    "Local HTML rendering is NOT the full WordPress integration test.",
+    "Canonical URL not yet fixed/verified on WordPress stage.",
+    "Claim CTA opens contact page and does not automatically process applications.",
+    "Business photos are representative category art, not actual venues."
+  ]
+}

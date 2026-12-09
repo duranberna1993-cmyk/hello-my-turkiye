@@ -1,0 +1,188 @@
+<?php
+
+final class HMT_Registry {
+    private static $catalog;
+    private static $shared_overrides;
+
+    public static function flush_cache(): void {
+        self::$shared_overrides = null;
+    }
+
+    private static function shared_overrides(): array {
+        if (self::$shared_overrides === null) {
+            $raw = function_exists('get_option') ? get_option('hmt_registry_shared_provinces', array()) : array();
+            self::$shared_overrides = is_array($raw) ? $raw : array();
+        }
+        return self::$shared_overrides;
+    }
+
+    public static function catalog(): array {
+        if (self::$catalog === null) {
+            $path = __DIR__ . '/../data/registry.json';
+            $raw = is_readable($path) ? file_get_contents($path) : false;
+            $data = is_string($raw) ? json_decode($raw, true) : null;
+            self::$catalog = is_array($data) && ($data['version'] ?? null) === 1 ? $data : array();
+        }
+        return self::$catalog;
+    }
+
+    private static function raw_page_id(string $slug, string $lang): int {
+        $raw = self::catalog()['provinces'][$slug] ?? null;
+        return is_array($raw) ? (int) ($raw['pages'][$lang] ?? 0) : 0;
+    }
+
+    private static function raw_verified_page_id(string $slug, string $lang): int {
+        $root = array('tr' => 1738, 'en' => 1519)[$lang] ?? 0;
+        $id = self::raw_page_id($slug, $lang);
+        if (!$root || !$id || !function_exists('pll_get_post_language')) {
+            return 0;
+        }
+        $post = get_post($id);
+        return $post && $post->post_type === 'page' && $post->post_status === 'publish'
+            && empty($post->post_password)
+            && $post->post_name === $slug && (int) $post->post_parent === $root
+            && pll_get_post_language($id, 'slug') === $lang ? $id : 0;
+    }
+
+    public static function province(string $slug): ?array {
+        $prov = self::catalog()['provinces'][$slug] ?? null;
+        if (!is_array($prov) || $slug === 'zonguldak') {
+            return $prov;
+        }
+        $ov = self::shared_overrides();
+        if (array_key_exists($slug, $ov)) {
+            if ($ov[$slug] === true) {
+                $tr_id = self::raw_verified_page_id($slug, 'tr');
+                $en_id = self::raw_verified_page_id($slug, 'en');
+                $pair_ok = !function_exists('pll_get_post') || ($tr_id > 0 && $en_id > 0 && (int) pll_get_post($tr_id, 'en') === $en_id && (int) pll_get_post($en_id, 'tr') === $tr_id);
+                if ($pair_ok) {
+                    $prov['shared_guide'] = true;
+                }
+            } elseif ($ov[$slug] === false) {
+                $prov['shared_guide'] = false;
+            }
+        }
+        return $prov;
+    }
+
+    public static function topic(string $key): ?array {
+        return self::catalog()['topics'][$key] ?? null;
+    }
+
+    public static function page_id(string $slug, string $lang): int {
+        return self::province($slug)['pages'][$lang] ?? 0;
+    }
+
+    /**
+     * Confirm the candidate on demand. An inventory match is not a translation link.
+     */
+    public static function verified_page_id(string $slug, string $lang): int {
+        $root = array('tr' => 1738, 'en' => 1519)[$lang] ?? 0;
+        $id = self::page_id($slug, $lang);
+        if (!$root || !$id || !function_exists('pll_get_post_language')) {
+            return 0;
+        }
+        $post = get_post($id);
+        return $post && $post->post_type === 'page' && $post->post_status === 'publish'
+            && empty($post->post_password)
+            && $post->post_name === $slug && (int) $post->post_parent === $root
+            && pll_get_post_language($id, 'slug') === $lang ? $id : 0;
+    }
+
+    public static function translation_id(string $slug, string $lang): int {
+        if (!in_array($lang, array('tr', 'en'), true) || !function_exists('pll_get_post')) {
+            return 0;
+        }
+        $other = $lang === 'tr' ? 'en' : 'tr';
+        $from = self::verified_page_id($slug, $lang);
+        $to = self::verified_page_id($slug, $other);
+        return $from && $to && (int) pll_get_post($from, $other) === $to
+            && (int) pll_get_post($to, $lang) === $from ? $to : 0;
+    }
+
+    public static function card_url(?string $city = '', ?string $topic = '', string $size = 'medium'): string {
+        $city = is_string($city) ? $city : '';
+        $topic = is_string($topic) ? $topic : '';
+        if ($city === '' || $topic === '') {
+            return '';
+        }
+        $size = in_array($size, array('medium', 'large', 'full'), true) ? $size : 'medium';
+        $entry = self::catalog()['media'][$city][$topic] ?? null;
+        $has_entry = $entry !== null && !empty($entry['path']);
+        // The Design Center selection is authoritative. It is read for the requested
+        // city only, so no image can leak between provinces. Zonguldak keeps its
+        // original contract: a Registry media entry must exist before DC is consulted.
+        if ($has_entry || $city !== 'zonguldak') {
+            if (function_exists('hmt_dc_enabled') && hmt_dc_enabled()
+                && function_exists('hmt_dc_saved_topic_images')
+                && function_exists('hmt_dc_media_is_usable')) {
+                $saved = hmt_dc_saved_topic_images($city);
+                $id = is_array($saved) ? (int) ($saved[$topic] ?? 0) : 0;
+                if ($id > 0 && hmt_dc_media_is_usable($id)) {
+                    $url = wp_get_attachment_image_url($id, $size);
+                    if ($url) {
+                        return $url;
+                    }
+                }
+            }
+        }
+        if (!$has_entry) {
+            return '';
+        }
+        if (preg_match('#\Ahttps?://#i', $entry['path'])) {
+            return $entry['path'];
+        }
+        return strncmp($entry['path'], 'plugins/', 8) === 0
+            ? plugins_url(substr($entry['path'], 8))
+            : content_url($entry['path']);
+    }
+
+    public static function card_alt(string $city = '', string $topic = '', string $lang = 'tr'): string {
+        if ($city === '' || $topic === '') {
+            return '';
+        }
+        $entry = self::catalog()['media'][$city][$topic] ?? null;
+        $alt = $entry['alt'][$lang] ?? ($entry['alt'] ?? '');
+        return is_string($alt) ? trim($alt) : '';
+    }
+
+    public static function upper(string $text, string $lang = 'tr'): string {
+        if ($text === '') {
+            return '';
+        }
+        $normalized = $lang === 'tr'
+            ? strtr($text, array('i' => 'İ', 'ı' => 'I'))
+            : strtr($text, array('ı' => 'I', 'İ' => 'I', 'i' => 'I'));
+        return function_exists('mb_strtoupper') ? mb_strtoupper($normalized, 'UTF-8') : strtoupper($normalized);
+    }
+
+    public static function card_focal_point(string $city = '', string $topic = 'home'): string {
+        if ($city === '' || $topic === '') {
+            return '';
+        }
+        $fp = self::catalog()['media'][$city][$topic]['focal_point'] ?? '';
+        return is_string($fp) && preg_match('/\A[a-z0-9%\s.-]{2,32}\z/i', trim($fp)) ? trim($fp) : '';
+    }
+
+    public static function is_publishable(array $record, string $province, string $topic, string $lang): bool {
+        if (!self::province($province) || !self::topic($topic) || !in_array($lang, array('tr', 'en'), true)
+            || ($record['province'] ?? null) !== $province || ($record['topic'] ?? null) !== $topic
+            || ($record['lang'] ?? null) !== $lang || ($record['status'] ?? null) !== 'verified'
+            || ($record['kind'] ?? null) !== 'editorial') {
+            return false;
+        }
+        foreach (array('section', 'title', 'description', 'verified_on') as $field) {
+            if (!isset($record[$field]) || !is_string($record[$field]) || trim($record[$field]) === '') {
+                return false;
+            }
+        }
+        $source = $record['source'] ?? null;
+        if (!preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $record['verified_on'], $date)
+            || !checkdate((int) $date[2], (int) $date[3], (int) $date[1])) {
+            return false;
+        }
+        return is_int($record['order'] ?? null) && $record['order'] >= 0
+            && is_string($source) && filter_var($source, FILTER_VALIDATE_URL) !== false
+            && in_array(parse_url($source, PHP_URL_SCHEME), array('https', 'http'), true);
+    }
+}

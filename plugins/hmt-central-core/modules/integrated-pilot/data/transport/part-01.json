@@ -1,0 +1,375 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "transport",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Ulaşım Rehberi",
+        "summary": "Bartın’a karayolu ve şehirlerarası otobüsle ulaşım, en yakın havalimanı olan Zonguldak Çaycuma Havalimanı, şehir içi ve ilçe hatları hakkında bilgiler.",
+        "content": "Bartın’a karayolu ve şehirlerarası otobüsle ulaşım, en yakın havalimanı olan Zonguldak Çaycuma Havalimanı, şehir içi ve ilçe hatları hakkında bilgiler.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-transport-001",
+            "heading": "Bartın'a Karayoluyla Ulaşım: D.010 ve D.755",
+            "paragraphs": [
+              "Bartın'a karayoluyla ulaşım, devlet ve il yollarından oluşan bir ağ üzerinden sağlanıyor. KGM kayıtlarına dayanan derlemeye göre ilde otoyol bulunmuyor; 129 kilometre devlet yolu ile 163 kilometre il yolu toplamda yaklaşık 292 kilometrelik bir ana ağ oluşturuyor. Sahil boyunca uzanan D.010'un Amasra–Kurucaşile–Kastamonu il sınırı kesimi 82 kilometre; Bartın'ı güneye bağlayan D.755'in Bartın–Ulus kavşağı–Karabük il sınırı bölümü 35 kilometre, Boğaz–Bartın kesimi ise 12 kilometre uzunluğunda. bölgesel ulaşım bilgileri, kentin ülkenin ana karayolu güzergâhları üzerinde yer almadığını belirtiyor; İstanbul yönünden gelenler için Düzce sapağı, Ankara yönü için Bolu–Gerede arasındaki Yeniçağa üzerinden bağlantı tarif ediliyor. Amasra tanıtım sitesinde ise batıda Çaycuma–Devrek–Mengen–Yeniçağa hattı üzerinden E-80/E-5, güneyde Safranbolu–Gerede ve doğuda Cide yönü güzergâhları sıralanıyor; sayfa 2013 tarihli olduğu için bu güzergâh bilgisi teyit edilmeli. Yol standartları ve kış koşulları değişebildiğinden güncel yol durumunun kontrol edilmesi önerilir. Otogar dışındaki uzun mesafeli toplu taşıma da bu karayolu bağlantılarına dayanıyor."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-002",
+            "heading": "Bartın Şehirlerarası Otobüs Terminali ve Seferler",
+            "paragraphs": [
+              "Bartın Şehirlerarası Otobüs Terminali, kent merkezine Bartın–Ankara yolu üzerinde hizmet veriyor. Otobüs bileti platformu obilet'in terminal kaydında açık adres “Bartın-Ankara Yolu, 74110 Tuzcular/Bartın Merkez”, kurumsal telefon ise +90 378 220 00 40 olarak yer alıyor. Aynı kaynakta terminalden Ankara, İstanbul, Karabük, Zonguldak, Kastamonu, İzmir, Samsun, Trabzon, Rize, Bolu ve Sakarya gibi merkezlere sefer düzenlendiği, bilet satışında Kamil Koç, Kale Seyahat, Efe Tur, Metro Turizm, Star Diyarbakır, Savaş Turizm, Lüks Karadeniz Seyahat ve Cide Tur gibi firmaların listelendiği görülüyor. 4 Aralık 2026'da platformda görülen en düşük tek yön bilet fiyatları Ankara için 950 TL, İstanbul için 1.200 TL ve Karabük için 450 TL idi; fiyatlar günlük değiştiği için kesin tutar olarak alınmamalı. Turizm portalı, terminal çevresindeki acenteler için Kamil Koç (Gecen Köyü, 0378 220 05 33), Efe Tur (terminal No:66 A-6, 0378 220 02 05), Kale Seyahat (0378 220 01 50), Metro Turizm (Kemerköprü, Davut Fırıncıoğlu Cd. No:89, 0378 222 00 71) ve Lüks Bartın (Kırtepe Gümrük Sok. 7/B, 0378 220 01 03) numaralarını veriyor. Sefer saatleri ve gişe düzeni kaynaklarda doğrulanamadı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-003",
+            "heading": "Bartın–Amasra Arası Toplu Taşıma",
+            "paragraphs": [
+              "Bartın merkez ile Amasra arasındaki toplu taşıma, belediyenin düzenlediği şehir içi halk otobüsü ve minibüs hatlarıyla sağlanıyor. Karadeniz Gazete'nin 24 Ocak 2025 tarihli Bartın rehberinde, merkezden Amasra, İnkumu, Ulus ve Kurucaşile yönlerine hat işletildiği; Merkez–Amasra hattının sahil yolunu izlediği belirtiliyor. Aynı yazı çalışma saatlerini yaklaşık 07:00–22:00 aralığı olarak aktarıyor ve minibüslerin bu koridorlarda “her yarım saatte bir” planlandığını söylüyor; ancak bunlar resmî tarife belgesi yerine gazete derlemesine dayanan ifadeler, kesin sefer garantisi olarak okunmamalı. Ücretler belediye tarafından belirleniyor; Bartın Belediyesi'nin Otobüs Rayiç Listesi güncel tarife için esas alınmalı. Amasra tanıtım sitesinin ulaşım sayfası ise bir belediye yayını değil, 2013 tarihli özel bir rehber; sayfada Bartın bağlantısı anlatılsa da sefer sıklığı ve ücret yazmıyor. Amasra yolunun yaz aylarında yoğunlaşabildiği ve kışın saatlerin değişebildiği göz önünde tutulmalı; hareket öncesi güncel saatlerin işletmeden sorulması yararlı olur."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-004",
+            "heading": "Bartın Şehir İçi Halk Otobüsleri",
+            "paragraphs": [
+              "Bartın'da şehir içi toplu taşıma, Bartın Belediyesi'nin denetiminde çalışan özel halk otobüsleri tarafından yürütülüyor. Belediyenin resmî sitesinde halk otobüsü ücretlerini gösteren “Otobüs Rayiç Listesi” sayfası yayımlanıyor; sayfadan 30 Kasım 2026 tarihli bir tarife dosyasına bağlantı veriliyor, bu da tarifenin belediyece güncellendiğini gösteriyor. Belediye 26 Mart 2025 tarihli haberinde Ulaşım Hizmetleri Müdürlüğü Teknik Atölyeleri ekiplerinin kent genelindeki halk otobüsü duraklarını boyayıp onardığını, daha temiz ve düzenli bekleme alanları hedeflendiğini bildirdi. Karadeniz Gazete'nin 24 Ocak 2025 tarihli derlemesine göre hatlar merkezden Amasra, İnkumu, Ulus ve Kurucaşile yönlerine uzanıyor; çalışma saatleri yaklaşık 07:00–22:00 olarak aktarılıyor. Turizm portalındaki kayıtta işletmenin adresi Kemerköprü Mahallesi, 152. Sokak No:12, telefonu 0378 227 82 63 olarak veriliyor. Güzergâh ayrıntıları ve sefer aralıkları internet sitelerinde metin olarak yayımlanmadığı için bu kayıtta sayısal bilgi verilmiyor; ücretler için belediyenin rayiç listesi esas alınmalı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-005",
+            "heading": "İnkumu Plajı'na Ulaşım",
+            "paragraphs": [
+              "İnkumu, Bartın kıyısında yer alan ve özellikle yaz aylarında yoğun ilgi gören bir plaj yerleşimi. Amasra tanıtım sitesi yerel rehberlerde'nin İnkumu Plajı sayfasında plajın 2,5 kilometre uzunluğunda olduğu, girişin ücretsiz olduğu ve plajın belediye hizmetinde bulunduğu belirtiliyor; duş ile soyunma kabini gibi hizmetler ücretli, şezlong ve şemsiye ise ücretsiz ya da ücretli olarak sunuluyor. Aynı sayfa Amasra'dan uzaklığı 31 kilometre, süreyi yaklaşık 45 dakika olarak veriyor; sayfanın alt bilgisindeki köy listesinde ise 30 kilometre yazıyor, bu küçük fark kaynak içi tutarsızlık olarak not edilmeli. Deniz suyu temizliği sayfada “Temiz – Orta” olarak tanımlanıyor; çevrede restoran, otel, pansiyon ve market bulunduğu, ücretli kamp alanı ile çadır kiralama hizmeti olduğu aktarılıyor. Toplu taşımada Karadeniz Gazete'nin 24 Ocak 2025 tarihli derlemesi merkezden İnkumu yönüne şehir içi hattı işletildiğini yazıyor. Bartın merkezden karayolu uzaklığı, sefer sıklığı ve otopark ücreti kaynaklarda doğrulanamadı. Yaz sezonunda plaj kalabalıklaşabildiğinden erken saatte yola çıkmak ve dönüşü buna göre planlamak yararlı olur."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-006",
+            "heading": "Amasra'dan Tarlaağzı Sahili ve Yat Limanına Ulaşım",
+            "paragraphs": [
+              "Tarlaağzı, Amasra'nın batısında yer alan bir sahil yerleşimi. Amasra tanıtım sitesi yerel tanıtım bilgilerinde ilçe merkezine yaklaşık 5–10 kilometre uzaklıkta ve araçla 15 dakikalık sürüş mesafesinde olduğu belirtiliyor; sayfanın alt bilgisindeki köy listesinde ise 7 kilometre yazıyor, iki değer arasındaki fark kaynak içi tutarsızlık olarak not edilmeli. Aynı sayfa Tarlaağzı'nın kış aylarında Amasra bandıralı birçok teknenin korunaklı adresi olduğunu, kötü hava koşullarında teknelerin burada korunduğunu aktarıyor; bu yönüyle yerleşim hem plaj hem de tekne barınağı işlevi görüyor. Plajda giyinme kabini ve duşun ücretli olduğu, giriş ücretinin her yıl değiştiği ve bilgi için köy muhtarlığının aranması gerektiği yazıyor; temizlik düzeyi “orta” olarak tanımlanıyor, çevrede market ve restoran bulunuyor. Sayfa ayrıca bölgede planlanan bir termik santral projesine ve bu konudaki çevresel tartışmaya değiniyor. Toplu taşıma hattı, sefer sıklığı ve ücret bilgisi kaynaklarda yer almıyor; ulaşımın özel araç ya da taksiyle planlanması gerekiyor. Ziyaret öncesinde plaj ve liman hizmetlerinin güncel durumunun ve ücretlerin yerinde sorulması önerilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-007",
+            "heading": "Ulus'a Ulaşım ve D.755 Bağlantısı",
+            "paragraphs": [
+              "Ulus'a ulaşım yalnızca karayoluyla sağlanıyor. Visit Bartın portalının ilçe tanıtımında bu durum açıkça yazılıyor: ilçe Bartın'a 35 kilometre uzaklıkta ve Bartın–Karabük devlet yoluna, o yol üzerindeki Abdipaşa Beldesinde 10 kilometrelik bir bağlantı yoluyla katılıyor; köylerin tamamının yolu bulunuyor. Aynı sayfadaki karayolu envanterine göre ilçede 14 kilometre devlet yolu ile 85 kilometre il yolu olmak üzere toplam 99 kilometre asfalt yol, ayrıca 78 kilometre asfalt, 541 kilometre stabilize ve 14 kilometre tesviye olmak üzere 633 kilometre köy yolu var. KGM verilerine dayanan derlemede D.755'in Bartın–Ulus kavşağı–Karabük il sınırı kesimi 35 kilometre, Bartın kavşağı–Ulus arası 11 kilometre ve Ulus–Kastamonu kesimi 30 kilometre olarak listeleniyor. Karadeniz Gazete'nin 24 Ocak 2025 tarihli derlemesine göre merkezden Ulus yönüne şehir içi halk otobüsü hattı işletiliyor. Sefer sıklığı ve ücret kaynaklarda verilmediğinden bu kayıtta sayısal bilgi yok; güncel tarife için belediyenin rayiç listesine bakılmalı. Kış koşullarında dağ geçişlerinde yol durumu değişebileceği için hareket öncesi kontrol yararlı olur."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-008",
+            "heading": "Kurucaşile'ye Sahil Yolundan Ulaşım",
+            "paragraphs": [
+              "Kurucaşile'ye ulaşım, Bartın'dan kıyı boyunca uzanan devlet yolu üzerinden sağlanıyor. yerel bilgilere göre ilçe Bartın'a 52 kilometre uzaklıkta; kuzeyinde Karadeniz, doğusunda Cide, batısında Amasra yer alıyor ve ilçenin rakımı deniz seviyesinden 1500 metreye kadar çıkıyor. KGM verilerine dayanan derlemede sahil şeridini izleyen D.010'un Amasra–Kurucaşile–Kastamonu il sınırı kesimi 82 kilometre olarak veriliyor; bu, Amasra sonrasında kıyı boyunca uzanan yolun ana güzergâh olduğunu gösteriyor. Karadeniz Gazete'nin 24 Ocak 2025 tarihli derlemesine göre merkezden Kurucaşile yönüne de şehir içi halk otobüsü hattı işletiliyor. Amasra tanıtım sitesinin 2013 tarihli ulaşım sayfası Kurucaşile limanını Bartın ve Amasra ile birlikte kentin limanları arasında sayıyor ve Tekkeönü'ndeki balıkçı barınağı ile yat limanı potansiyeline değiniyor. Sefer sıklığı ve ücret bilgisi kaynaklarda yer almıyor. Kıyı yolu dar ve virajlı kesimler içerebildiğinden, özellikle kış aylarında hava ve yol koşullarının önceden kontrol edilmesi önerilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-009",
+            "heading": "Kozcağız, Kumluca ve Abdipaşa'ya Ulaşım",
+            "paragraphs": [
+              "Bartın merkeze bağlı Kozcağız, Kumluca, Abdipaşa ve Hasankadı beldeleri, ilin kırsal ulaşım ağının önemli düğümleri arasında. bölgesel ulaşım bilgileri, Merkez, Amasra, Ulus ve Kurucaşile ilçeleriyle birlikte bu dört beldeyi sayarak ilde toplam 8 belediye ve 265 köy bulunduğunu belirtiyor. KGM verilerine dayanan derlemede en yoğun il yolu kesimi Bartın kavşağı–Kozcağız arasındaki 11 kilometrelik güzergâh; günlük araç sayısı 6.930 olarak veriliyor. Aynı kaynakta Kozcağız–Zonguldak kesimi 9 kilometre ve 2.474 araç/gün, Kozcağız–Karabük kesimi ise 27 kilometre ve 878 araç/gün olarak listeleniyor; bu sayılar il yollarının batıya ve güneye açılan bağlantı işlevini gösteriyor. Ulus ilçesinin Bartın–Karabük devlet yoluna Abdipaşa Beldesinde 10 kilometrelik bir yolla katıldığı da portalda ayrıca yazılı. Beldelerin her biri için toplu taşıma hattı, sefer sıklığı ve ücret bilgisi kaynaklarda doğrulanamadı; Kumluca ve Hasankadı yönünde güzergâh ayrıntısı bulunmuyor. Kırsal yollarda kış bakımı ve yol standardı değişebileceğinden hareket öncesi kontrol önerilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-010",
+            "heading": "En Yakın Havalimanı: Zonguldak Çaycuma",
+            "paragraphs": [
+              "Bartın il sınırları içinde havalimanı bulunmamaktadır. Hava yoluyla gelecek ziyaretçiler için en yakın seçenek komşu il Zonguldak’ın Çaycuma ilçesinde yer alan Zonguldak Çaycuma Havalimanı’dır (Bartın merkeze yaklaşık 34 km)."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-011",
+            "heading": "Bartın'da Demiryolu Yok: En Yakın İstasyon Saltukova",
+            "paragraphs": [
+              "Bartın'da yolcu demiryolu hattı bulunmuyor. bölgesel ulaşım bilgileri, kente demir yoluyla ulaşımın mümkün olmadığını açıkça yazıyor ve en yakın istasyonun yaklaşık 38 kilometre uzaklıktaki Saltukova olduğunu belirtiyor. Aynı sayfada demiryoluyla gelenler için Ankara Garı üzerinden aktarma yapılabileceği, Saltukova'dan sonra kent içine toplu taşıma ya da taksiyle devam edilebileceği anlatılıyor; TCDD'nin 444 82 33 numaralı çağrı merkezi de veriliyor. Amasra tanıtım sitesinin 2013 tarihli ulaşım sayfası da Ankara–Zonguldak demiryolunun Saltukova'da sona erdiğini aktarıyor; iki kaynak bu noktada birbirini doğruluyor. Bu nedenle Bartın'a trenle doğrudan ulaşmak mümkün değil; demiryolu kullanacak yolcuların Saltukova ya da Zonguldak üzerinden karayolu bağlantısı kurması gerekiyor. Güncel tren saatleri, aktarma süreleri ve Saltukova istasyonundan kent merkezine ulaşım sıklığı kaynaklarda doğrulanamadı. Bartın'da raylı sistem, banliyö ya da tramvay hattı bulunduğuna dair herhangi bir kayıt da yok."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-012",
+            "heading": "Amasra Limanı, Feribot Geçmişi ve Tekne Turları",
+            "paragraphs": [
+              "Amasra'da deniz ulaşımı bugün ağırlıklı olarak gezi tekneleri ve yat kiralama üzerinden işliyor. bölgesel ulaşım bilgileri Amasra'nın iki doğal koya yayıldığını, bunların batıdaki küçük liman ve doğudaki büyük liman olarak adlandırıldığını aktarıyor. Amasra tanıtım sitesinin tekne turu sayfasında Büyük Liman Girişi'nde hizmet veren Gökdeniz 3 ve Flipper 3 adlı tekneler için iletişim numaraları, Flipper 3 için ayrıca General Mithat Ceylan Caddesi adresi veriliyor; kiralama saatlik yapılıyor ve fiyat gidilecek yere, kullanılan yakıta ve kaptana göre değişiyor. Sayfa 2025 yılı için kısa turlarda ortalama 100 TL ile 3.000 TL arasında bir aralıktan söz ediyor; tutarlar güncel olmayabileceğinden doğrudan işletmeden teyit edilmeli. Aynı sayfada koy, ada ve plajlara düzenlenen turlar ile dalış turları gibi seçenekler sayılıyor. 2013 tarihli ulaşım sayfasında 1978–1979 yıllarında İstanbul–Ereğli–Zonguldak–Bartın arasında haftalık karşılıklı feribot işletildiği ve yeniden başlatılması için çalışmalar yapıldığı yazıyor; bugün düzenli bir yolcu feribotu bulunduğuna dair doğrulanmış bilgi yok."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-013",
+            "heading": "Bartın Limanı: Tarife, Rehber ve Yolcu Durumu",
+            "paragraphs": [
+              "Bartın Limanı, belediyenin yayımladığı tarife ve rehber belgeleriyle yönetilen bir liman. Bartın Belediyesi'nin resmî sitesinde “Liman Hizmet Tarifesi” başlıklı bir sayfa bulunuyor; 22 Temmuz 2024 tarihli bu sayfa, 3 Temmuz 2026 tarihli tarife dosyasına bağlantı veriyor. Aynı sitede “Bartın Limanı Tehlikeli Madde Rehberi” için de ayrı bir sayfa yer alıyor; bu iki belge limanın belediye eliyle işletilen, hizmet tarifesine ve tehlikeli madde kurallarına tabi bir tesis olduğunu gösteriyor. Amasra tanıtım sitesinin 2013 tarihli ulaşım sayfası Bartın Limanı'nı Amasra ve Kurucaşile limanlarıyla birlikte kentin limanları arasında sayıyor ve limanın aynı zamanda yolcu giriş-çıkış kapısı olduğunu belirtiyor; ancak bu ifade güncel bir yolcu seferine işaret etmiyor. Limanda düzenli yolcu gemisi ya da feribot seferi bulunduğuna dair doğrulanmış bilgi yok. Tarife belgesi hizmet kalemlerine göre ücretlendirme içeriyor; limana toplu taşımayla erişim, ziyaretçi kabulü ve gemi acentesi bilgileri kaynaklarda yer almıyor, bu bilgiler için belediyeye başvurulmalı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-014",
+            "heading": "Bartın'da Araç Kiralama ve Taksi Seçenekleri",
+            "paragraphs": [
+              "Bartın'da araç kiralama ve taksi, toplu taşımanın yanında tamamlayıcı ulaşım seçenekleri sunuyor. yerel bilgilere göre kentte hizmet veren kiralama firmaları listeleniyor; listede 18 kayıt var ve firmaların önemli bölümü cep telefonu numarasıyla veriliyor. Sayfada günlük kiralama ücreti, depozito, sürücü yaşı ya da ehliyet süresi gibi koşullar yazmıyor; fiyat ve şartlar için firmalarla doğrudan görüşülmesi gerekiyor. Aynı sayfa, havalimanında özel halk otobüsleri, minibüsler, taksiler ve özel transfer servislerinin hizmet verdiğini belirtiyor; buna karşılık kent merkezindeki taksi durakları ve taksi ücret tarifesine dair doğrulanmış bilgi yer almıyor. Amasra tanıtım sitesinin 2013 tarihli ulaşım sayfası, kıyı ilçelerine ve koylara ulaşımda özel araç ile transfer çözümlerinin öne çıktığını gösteriyor. Kiralık araçla kıyı yolunu kullanacak sürücülerin kış aylarında yol ve hava koşullarını kontrol etmesi, dönüş için yakıt ve otopark planını önceden yapması yararlı olur. Kiralama firmalarının çalışma saatleri ile teslim noktaları da kaynaklarda doğrulanamadı."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-015",
+            "heading": "Bartın Bisiklet Rotaları ve İki Tekerlekli Ulaşım",
+            "paragraphs": [
+              "Bartın'da bisiklet, kent içi ile kıyı arasında alternatif bir ulaşım biçimi olarak öne çıkarılıyor. Visit Bartın portalının “Bartın Bisiklet Rotaları” sayfası yedi adet KML rota dosyasını indirmeye sunuyor; dosya adları rotaların güzergâhını veriyor: Bartın–Amasra tüneli ve Amasra eski yolu, Bartın–Akkonak, Karainler doğası–Paşalılar–Göçgün–Akkonak–Amasra, Makaracı–İnpiri–Bartın–Cide yolu, Saraydüzü–Bartın–Cide yolu, Başköy–Kapısu–İnpiri–Akpınar–Darıören–Küre Dağları ve Çakraz–Göçgün–Tekkeönü–Kurucaşile–Gideros–Cide hattı. Sayfada rota uzunluğu, zorluk derecesi, yüzey tipi ve tahmini süre gibi bilgiler yer almıyor; bu nedenle bu kayıtta mesafe ya da süre verilmiyor. Rota adları, güzergâhların Amasra, Kurucaşile ve Cide yönünde kıyıya uzanan karayollarını izlediğini gösteriyor; bisikletlilerin bu yollarda trafik ve görüş koşullarını dikkate alması gerekir. Kiralık bisiklet, bisiklet taşıma ve park yeri hizmetlerine dair doğrulanmış bilgi bulunmuyor. KML dosyaları GPS cihazı ya da harita uygulamasıyla açılarak rota takibi için kullanılabilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-016",
+            "heading": "D.010 Sahil Yolu: Amasra Çevresindeki Kıyı Durakları",
+            "paragraphs": [
+              "Bartın'ın Karadeniz kıyısı, Amasra'dan doğuya ve batıya uzanan sahil yolu üzerinde sıralanan küçük koy ve plajlarla tanınıyor. KGM verilerine dayanan derlemede D.010'un Amasra–Kurucaşile–Kastamonu il sınırı kesimi 82 kilometre olarak veriliyor; bu yol Amasra sonrasında kıyıyı izleyen ana güzergâh konumunda. bölgesel ulaşım bilgileri ilin 59 kilometrelik bir sahil şeridi bulunduğunu, Amasra çevresinde dağların denize paralel uzanması nedeniyle kumsalların az olduğunu ve kıyıda falezlere, yani yalıyarlara rastlandığını aktarıyor; bu nedenle kıyı yolundaki manzara çoğu yerde yüksek yamaçlardan denize bakış biçiminde. Amasra tanıtım sitesinin sayfa altı listesi, merkezden batıya ve doğuya uzanan durak zincirini kilometreleriyle veriyor: Tarlaağzı 7 km batı, Bozköy 13 km doğu, Çakraz 15 km doğu, Akkonak 19 km doğu, İnkumu 30 km batı, Güzelcehisar 35 km batı, Mugada 38 km batı, Kapısuyu 53 km doğu ve Gideros 66 km doğu. Bu mesafeler ilgili siteye ait yaklaşık değerler; durakları planlarken güncel harita kullanılmalı. Kıyı yolunun dar ve virajlı kesimleri ile kış koşulları göz önünde tutulmalı."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://tr.wikipedia.org/wiki/Bart%C4%B1n%27%C4%B1n_il_yollar%C4%B1",
+          "https://visitbartin.com/nasil-gelinir",
+          "https://amasra.com.tr/amasra-ulasim/",
+          "https://www.obilet.com/otobus-bileti/bartin/bartin-otogari",
+          "https://karadenizgazete.com.tr/karadeniz-rehberi/bartin-rehberi/bartininin-sehir-ici-ulasimi-nasil/559813",
+          "https://bartin.bel.tr/otobus-rayic-listesi",
+          "https://www.bartin.bel.tr/otobus-duraklarinda-yenileme-calismasi",
+          "https://amasra.com.tr/inkumu-plaji/",
+          "https://amasra.com.tr/tarlaagzi-sahili-plaji-yat-limani/",
+          "https://visitbartin.com/sehir-rehberi/ilcelerimiz",
+          "https://amasra.com.tr/amasra-tekne-turu-fiyatlari-ve-iletisim/",
+          "https://bartin.bel.tr/liman-hizmet-tarifesi",
+          "https://visitbartin.com/sehir-rehberi/bartin-bisiklet-rotalari"
+        ]
+      },
+      "en": {
+        "title": "Bartın Transport Guide",
+        "summary": "Information on reaching Bartın by road and intercity coach, the nearest airport (Zonguldak Çaycuma), and local district transport.",
+        "content": "Information on reaching Bartın by road and intercity coach, the nearest airport (Zonguldak Çaycuma), and local district transport.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-transport-001",
+            "heading": "Road Access to Bartın: D.010 and D.755",
+            "paragraphs": [
+              "Road access to Bartın relies on a network of state and provincial roads. According to a compilation based on KGM records, the province has no motorway; 129 kilometres of state roads and 163 kilometres of provincial roads form a main network of about 292 kilometres. The Amasra–Kurucaşile–Kastamonu provincial border section of the coastal D.010 is 82 kilometres long, the Bartın–Ulus junction–Karabük provincial border section of the D.755 measures 35 kilometres and its Boğaz–Bartın section 12 kilometres. The regional visitor information states that the city does not lie on the country's main road corridors; travellers from the İstanbul direction are directed to the Düzce junction, and those from Ankara via Yeniçağa between Bolu and Gerede. The Amasra guide site lists the Çaycuma–Devrek–Mengen–Yeniçağa corridor to the E-80/E-5 in the west, Safranbolu–Gerede in the south and the Cide direction in the east; since that page dates from 2013, its route descriptions should be confirmed. Road standards and winter conditions vary, so current road status should be checked. Long-distance public transport other than the bus terminal also depends on these road links."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-002",
+            "heading": "Bartın Intercity Bus Terminal and Services",
+            "paragraphs": [
+              "Bartın's intercity bus terminal operates on the Bartın–Ankara road in the city centre. In the terminal record of the ticket platform obilet, the full address is given as “Bartın-Ankara Yolu, 74110 Tuzcular/Bartın Merkez” and the corporate telephone number as +90 378 220 00 40. The same source shows services from the terminal to centres including Ankara, İstanbul, Karabük, Zonguldak, Kastamonu, İzmir, Samsun, Trabzon, Rize, Bolu and Sakarya, and lists operators such as Kamil Koç, Kale Seyahat, Efe Tur, Metro Turizm, Star Diyarbakır, Savaş Turizm, Lüks Karadeniz Seyahat and Cide Tur for ticket sales. On 4 December 2026 the lowest one-way fares displayed on the platform were 950 TL for Ankara, 1,200 TL for İstanbul and 450 TL for Karabük; because prices change daily, they should not be treated as fixed amounts. The tourism portal gives agency numbers around the terminal: Kamil Koç (Gecen Köyü, 0378 220 05 33), Efe Tur (terminal No:66 A-6, 0378 220 02 05), Kale Seyahat (0378 220 01 50), Metro Turizm (Kemerköprü, Davut Fırıncıoğlu Cd. No:89, 0378 222 00 71) and Lüks Bartın (Kırtepe Gümrük Sok. 7/B, 0378 220 01 03). Departure times and ticket-office arrangements could not be verified in the sources."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-003",
+            "heading": "Public Transport Between Bartın and Amasra",
+            "paragraphs": [
+              "Public transport between central Bartın and Amasra is provided by city bus and minibus lines organised by the municipality. In Karadeniz Gazete's Bartın guide dated 24 January 2025, lines are reported from the centre towards Amasra, İnkumu, Ulus and Kurucaşile, with the Merkez–Amasra line following the coastal road. The same article gives operating hours as roughly 07:00–22:00 and says minibuses are planned on these corridors “every half hour”; these are newspaper compilations rather than an official timetable document, so they should not be read as a guarantee of departures. Fares are set by the municipality, and Bartın Municipality's Bus Fare List should be taken as the reference for the current tariff. The access page on the Amasra guide site is not a municipal publication but a private guide dating from 2013; it describes the Bartın connection but gives neither frequency nor fare. The Amasra road can become busy in summer and timetables may change in winter, so confirming current times with the operator before setting out is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-004",
+            "heading": "City Buses in Bartın",
+            "paragraphs": [
+              "Local public transport in Bartın is run by private city buses operating under the supervision of Bartın Municipality. The municipality's official website publishes an “Otobüs Rayiç Listesi” page showing city bus fares, with a link to a tariff file dated 30 November 2026, which indicates that the tariff is updated by the municipality. In a news item dated 26 March 2025, the municipality reported that teams from the Transport Services Directorate's technical workshops repainted and repaired city bus stops across the city, aiming for cleaner and tidier waiting areas. According to Karadeniz Gazete's compilation of 24 January 2025, lines run from the centre towards Amasra, İnkumu, Ulus and Kurucaşile, with operating hours given as roughly 07:00–22:00. The tourism portal's entry gives the operator's address as Kemerköprü Neighbourhood, 152. Sokak No:12, and its telephone number as 0378 227 82 63. Because route details and service intervals are not published as text on these websites, no figures are given in this record; the municipality's fare list should be taken as the reference for prices."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-005",
+            "heading": "Getting to İnkumu Beach",
+            "paragraphs": [
+              "İnkumu is a beach settlement on the Bartın coast that attracts heavy interest, especially in summer. On the İnkumu Beach page of the Amasra guide site local visitor information, the beach is described as 2.5 kilometres long, with free entry and municipal operation; services such as showers and changing cabins are paid, while sunbeds and umbrellas are offered free or for a fee. The same page gives the distance from Amasra as 31 kilometres and the drive as about 45 minutes, while 30 kilometres appears in the village list in the page footer, a small inconsistency within the source. Water cleanliness is described as “Clean – Medium”, and the surroundings are said to include restaurants, hotels, guesthouses and a market, plus a paid camping area with tent rental. For public transport, Karadeniz Gazete's compilation of 24 January 2025 reports a city line running from the centre towards İnkumu. The road distance from central Bartın, the service frequency and parking fees could not be verified. As the beach can be crowded in season, setting off early and planning the return accordingly is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-006",
+            "heading": "Access from Amasra to Tarlaağzı Beach and Marina",
+            "paragraphs": [
+              "Tarlaağzı is a coastal settlement west of Amasra. The Amasra guide site local visitor information places it roughly 5–10 kilometres from the district centre and about a 15-minute drive away, while the village list in the page footer gives 7 kilometres; the difference between the two figures should be noted as an inconsistency within the source. The same page states that in winter Tarlaağzı is the sheltered address of many boats registered in Amasra, protected there in bad weather, so the settlement serves both as a beach and as a boat harbour. Changing cabins and showers on the beach are paid, the entry fee changes every year and visitors are told to call the village headman's office for information; cleanliness is described as “medium”, with a market and restaurants nearby. The page also mentions a planned thermal power plant project in the area and the related environmental debate. No public transport line, frequency or fare information appears in the sources, so access has to be planned by private car or taxi. Before visiting, asking locally about the current state of beach and harbour services and about fees is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-007",
+            "heading": "Access to Ulus and the D.755 Connection",
+            "paragraphs": [
+              "Access to Ulus is provided by road only. The district introduction on the regional visitor information states this explicitly: the district lies 35 kilometres from Bartın and joins the Bartın–Karabük state road at Abdipaşa on that road through a 10-kilometre link, and every village has road access. According to the road inventory on the same page, the district has 99 kilometres of asphalt roads in total, 14 kilometres of state road and 85 kilometres of provincial road, plus 633 kilometres of village roads: 78 kilometres asphalt, 541 kilometres stabilised surface and 14 kilometres graded. In the compilation based on KGM data, the Bartın–Ulus junction–Karabük provincial border section of the D.755 is listed as 35 kilometres, the Bartın junction–Ulus stretch as 11 kilometres and the Ulus–Kastamonu section as 30 kilometres. Karadeniz Gazete's compilation of 24 January 2025 reports a city bus line from the centre towards Ulus. Since frequency and fare are not given in the sources, no figures are included here; the municipality's fare list should be checked for the current tariff. As mountain passes can change condition in winter, checking before departure is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-008",
+            "heading": "Reaching Kurucaşile Along the Coastal Road",
+            "paragraphs": [
+              "Kurucaşile is reached by the state road running along the coast from Bartın. According to the district introduction on the regional visitor information, the district lies 52 kilometres from Bartın; the Black Sea is to its north, Cide to its east and Amasra to its west, and elevation rises to 1500 metres above sea level. In the compilation based on KGM data, the Amasra–Kurucaşile–Kastamonu provincial border section of the coastal D.010 is given as 82 kilometres, showing that the road following the coast beyond Amasra is the main route. Karadeniz Gazete's compilation of 24 January 2025 reports that a city bus line also runs from the centre towards Kurucaşile. The 2013 access page of the Amasra guide site counts Kurucaşile harbour among the city's ports together with Bartın and Amasra, and mentions the potential of the fishing shelter and marina at Tekkeönü. Frequency and fare information is not given in the sources. Because the coastal road can include narrow and winding stretches, checking weather and road conditions in advance, especially in winter, is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-009",
+            "heading": "Access to Kozcağız, Kumluca and Abdipaşa",
+            "paragraphs": [
+              "The townships of Kozcağız, Kumluca, Abdipaşa and Hasankadı, all attached to central Bartın, are important nodes in the province's rural transport network. The regional visitor information counts these four townships together with the districts of Merkez, Amasra, Ulus and Kurucaşile, giving a total of 8 municipalities and 265 villages in the province. In the compilation based on KGM data, the busiest provincial road stretch is the 11-kilometre route between the Bartın junction and Kozcağız, with 6,930 vehicles per day. The same source lists the Kozcağız–Zonguldak section as 9 kilometres with 2,474 vehicles per day and the Kozcağız–Karabük section as 27 kilometres with 878 vehicles per day, figures that show the provincial roads' role as links opening west and south. The portal also notes that Ulus district joins the Bartın–Karabük state road at Abdipaşa through a 10-kilometre road. Public transport lines, frequency and fares for each township could not be verified, and no route detail was found for Kumluca and Hasankadı. Since winter maintenance and road standards vary on rural roads, checking before departure is advisable."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-010",
+            "heading": "The Nearest Airport: Zonguldak Çaycuma",
+            "paragraphs": [
+              "Bartın does not have an airport within its provincial borders. The nearest option for air travellers is Zonguldak Çaycuma Airport in the neighbouring province of Zonguldak, approximately 34 km from central Bartın."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-011",
+            "heading": "No Railway in Bartın: Saltukova Is the Nearest Station",
+            "paragraphs": [
+              "Bartın has no passenger railway line. The regional visitor information states plainly that the city cannot be reached by rail and that the nearest station is Saltukova, about 38 kilometres away. The same page explains that rail travellers can make a connection via Ankara station and continue from Saltukova to the city by public transport or taxi, and it gives TCDD's call centre number, 444 82 33. The 2013 access page of the Amasra guide site likewise reports that the Ankara–Zonguldak railway ends at Saltukova, so the two sources confirm each other on this point. Direct travel to Bartın by train is therefore not possible; passengers using the railway need to arrange a road connection via Saltukova or Zonguldak. Current train times, connection durations and the frequency of transport from Saltukova station to the city centre could not be verified. There is also no record of any rail system, commuter line or tram line existing in Bartın."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-012",
+            "heading": "Amasra Harbour, Its Ferry Past and Boat Tours",
+            "paragraphs": [
+              "Sea transport in Amasra today works mainly through tour boats and yacht hire. The regional visitor information explains that Amasra spreads over two natural bays, named the small harbour in the west and the large harbour in the east. On the boat tour page of the Amasra guide site, contact numbers are given for two boats, Gökdeniz 3 and Flipper 3, operating at the Büyük Liman entrance, with a General Mithat Ceylan Caddesi address for Flipper 3; hire is hourly and the price varies with the destination, the fuel used and the captain. For 2025 the page mentions a range of roughly 100 TL to 3,000 TL for short tours; the amounts may no longer be current and should be confirmed directly with the operator. The same page lists options such as tours to bays, islands and beaches, and diving trips. The 2013 access page reports that a weekly reciprocal ferry ran between İstanbul, Ereğli, Zonguldak and Bartın in 1978–1979 and that work has been done to restart it; there is no verified information that a scheduled passenger ferry operates today."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-013",
+            "heading": "Bartın Port: Tariffs, Guidance and Passenger Status",
+            "paragraphs": [
+              "Bartın Port is a harbour governed by tariff and guidance documents issued by the municipality. Bartın Municipality's official website carries a page headed “Liman Hizmet Tarifesi” (Port Service Tariff); dated 22 July 2024, it links to a tariff file dated 3 July 2026. The same site has a separate page for the “Bartın Limanı Tehlikeli Madde Rehberi” (Bartın Port Dangerous Goods Guide), and the two documents show that the port is a facility run by the municipality and subject to a service tariff and dangerous goods rules. The 2013 access page of the Amasra guide site counts Bartın Port among the city's ports together with Amasra and Kurucaşile and states that the port also serves as a passenger entry and exit point; that wording does not point to a current passenger service. There is no verified information that scheduled passenger ships or ferries call at the port. The tariff document sets charges by service item; public transport access to the port, visitor arrangements and shipping agency details are not covered in the sources and should be requested from the municipality."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-014",
+            "heading": "Car Rental and Taxi Options in Bartın",
+            "paragraphs": [
+              "Car rental and taxis in Bartın offer complementary transport options alongside public transport. The “Nasıl Gelinir?” (How to Get Here) page of the regional visitor information lists rental companies serving the city; the list contains 18 entries and a significant share of the companies are given by mobile phone number only. The page does not state conditions such as daily rental rates, deposits, driver age or licence duration, so prices and terms have to be discussed directly with the companies. The same page notes that private city buses, minibuses, taxis and private transfer services operate at the airport, but it contains no verified information about taxi ranks in the city centre or about a taxi fare schedule. The 2013 access page of the Amasra guide site shows that private cars and transfer arrangements come to the fore for reaching the coastal districts and bays. Drivers using the coastal road with a rental car should check road and weather conditions in winter and plan fuel and parking for the return in advance. The companies' opening hours and delivery points could not be verified either."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-015",
+            "heading": "Bartın Cycling Routes and Two-Wheeled Transport",
+            "paragraphs": [
+              "Cycling in Bartın is promoted as an alternative way of travelling between the city centre and the coast. The “Bartın Bisiklet Rotaları” (Bartın Cycling Routes) page of the regional visitor information offers seven KML route files for download, and the file names indicate their itineraries: Bartın–Amasra tunnel and the old Amasra road, Bartın–Akkonak, Karainler nature–Paşalılar–Göçgün–Akkonak–Amasra, Makaracı–İnpiri–Bartın–Cide road, Saraydüzü–Bartın–Cide road, Başköy–Kapısu–İnpiri–Akpınar–Darıören–Küre Mountains and the Çakraz–Göçgün–Tekkeönü–Kurucaşile–Gideros–Cide line. The page gives no information such as route length, difficulty, surface type or estimated duration, so no distance or time is stated in this record. The route names show that the itineraries follow roads running towards the coast in the Amasra, Kurucaşile and Cide directions; cyclists need to take traffic and visibility conditions into account on these roads. No verified information was found about bicycle rental, bike carriage or parking services. The KML files can be opened with a GPS device or a mapping application for navigation."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-transport-016",
+            "heading": "The D.010 Coastal Road: Stops Around Amasra",
+            "paragraphs": [
+              "Bartın's Black Sea coast is known for the small bays and beaches lined up along the coastal road running east and west from Amasra. In the compilation based on KGM data, the Amasra–Kurucaşile–Kastamonu provincial border section of the D.010 is given as 82 kilometres, making it the main route following the coast beyond Amasra. The regional visitor information reports that the province has a 59-kilometre coastline, that beaches around Amasra are scarce because the mountains run parallel to the sea, and that the shore features cliffs, known locally as yalıyar; the views from the coastal road are therefore mostly down to the sea from high slopes. The footer list of the Amasra guide site gives the chain of stops west and east of the centre with distances: Tarlaağzı 7 km west, Bozköy 13 km east, Çakraz 15 km east, Akkonak 19 km east, İnkumu 30 km west, Güzelcehisar 35 km west, Mugada 38 km west, Kapısuyu 53 km east and Gideros 66 km east. These distances are approximate values belonging to that site; a current map should be used when planning stops. Narrow, winding stretches of the coastal road and winter conditions should also be taken into account."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://tr.wikipedia.org/wiki/Bart%C4%B1n%27%C4%B1n_il_yollar%C4%B1",
+          "https://visitbartin.com/nasil-gelinir",
+          "https://amasra.com.tr/amasra-ulasim/",
+          "https://www.obilet.com/otobus-bileti/bartin/bartin-otogari",
+          "https://karadenizgazete.com.tr/karadeniz-rehberi/bartin-rehberi/bartininin-sehir-ici-ulasimi-nasil/559813",
+          "https://bartin.bel.tr/otobus-rayic-listesi",
+          "https://www.bartin.bel.tr/otobus-duraklarinda-yenileme-calismasi",
+          "https://amasra.com.tr/inkumu-plaji/",
+          "https://amasra.com.tr/tarlaagzi-sahili-plaji-yat-limani/",
+          "https://visitbartin.com/sehir-rehberi/ilcelerimiz",
+          "https://amasra.com.tr/amasra-tekne-turu-fiyatlari-ve-iletisim/",
+          "https://bartin.bel.tr/liman-hizmet-tarifesi",
+          "https://visitbartin.com/sehir-rehberi/bartin-bisiklet-rotalari"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

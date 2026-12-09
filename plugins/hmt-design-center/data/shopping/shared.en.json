@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "province": "shared",
+  "language": "en",
+  "seo": {
+    "title": "{city} Shopping Guide | Bazaars and Regional Products",
+    "description": "Explore local bazaars, handicrafts, district markets and shopping businesses in {city}."
+  },
+  "hero": {
+    "kicker": "HELLO MY TÜRKİYE · {city_upper}",
+    "title": "{city} Shopping Guide",
+    "summary": "Local bazaars, traditional crafts and regional products",
+    "cta_primary": "Discover businesses",
+    "cta_secondary": "Introduce your business"
+  },
+  "intro": {
+    "lead": "Shopping in {city} brings together central bazaars, local workshops and district markets.",
+    "nav": [
+      {
+        "href": "#hmtshop-carsi",
+        "label": "Bazaars and markets"
+      },
+      {
+        "href": "#hmtshop-pazar",
+        "label": "Regional products"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "hmtshop-carsi",
+      "kicker": "01 · CITY SHOPPING STOPS",
+      "title": "Bazaars and shopping streets in {city}",
+      "paragraphs": [
+        "Central shopping streets and district bazaars in {city} offer everyday goods, gifts and local crafts."
+      ],
+      "alt": "Local bazaar and market stall"
+    },
+    {
+      "id": "hmtshop-pazar",
+      "kicker": "02 · REGIONAL PRODUCTS",
+      "title": "Producer markets and regional specialties",
+      "paragraphs": [
+        "District producer markets offer seasonal produce and regional foods. Confirm market days and opening hours before visiting."
+      ],
+      "alt": "Local producer market"
+    }
+  ],
+  "directory_heading": "{city} Shopping Businesses",
+  "cta": {
+    "kicker": "SUPPORT LOCAL BUSINESSES",
+    "title": "Do you have a business in {city}?",
+    "text": "Add your shop, workshop or regional product business to the Hello My Türkiye directory free of charge, or claim your existing profile to keep details up to date.",
+    "button": "Add Your Business Free →"
+  }
+}

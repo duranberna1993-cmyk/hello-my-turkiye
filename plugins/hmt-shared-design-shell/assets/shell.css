@@ -1,0 +1,354 @@
+/* v1.2.0 -- REAL Zonguldak Motion City header/footer; exact source asset is enqueued from HMT Central Core. */
+body.hmt-shared-shell-active{background:var(--hmt-dc-paper,#f7f3eb)!important;overflow-x:clip!important}
+body.hmt-shared-shell-active #masthead,body.hmt-shared-shell-active #colophon,body.hmt-shared-shell-active .site-header,body.hmt-shared-shell-active .site-footer{display:none!important}
+body.hmt-shared-shell-active #primary,body.hmt-shared-shell-active .site-content,body.hmt-shared-shell-active .ast-container,body.hmt-shared-shell-active .ast-separate-container .ast-article-single{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;min-width:0!important;background:transparent!important;box-shadow:none!important}
+body.hmt-shared-shell-active .entry-content,body.hmt-shared-shell-active .entry-content>*{max-width:none!important;margin:0!important}
+body.hmt-shared-shell-active .hmt-shell-page{width:100%;max-width:none;margin:0;min-width:0;color:#28252a;font:400 16px/1.75 'Tienne',Georgia,serif;overflow-wrap:anywhere}
+body.hmt-shared-shell-active .hmt-shell-page *,body.hmt-shared-shell-active .hmt-shell-page *:before,body.hmt-shared-shell-active .hmt-shell-page *:after{box-sizing:border-box}
+body.hmt-shared-shell-active .hmt-shell-top{width:100%;position:relative;z-index:40;margin:0}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome{width:100%;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;isolation:isolate}
+body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar{width:100%;min-height:74px;border-radius:0!important;border-bottom:1px solid #7d292d;background:#231e1c!important;color:#fffaf2!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footer{width:100%;margin:0!important;border:0!important;border-bottom:4px solid #a71724!important;border-radius:0!important;background:#231e1c!important;color:#fffaf2!important;box-shadow:inset var(--hmt-dc-border,5px) 0 rgba(163,38,58,.42)}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome :is(.hmtmotion__bar,.hmtmotion__footer) :is(a,button,label,input,p,li){font-family:'Tienne',Georgia,serif!important}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome :is(.hmtmotion__bar,.hmtmotion__footer) :is(h3,strong){font-family:'Tienne',Georgia,serif!important}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome .hmtmotion__brand{color:#fffaf2!important;text-decoration:none!important}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome .hmtmotion__brand span{border-radius:4px;background:#a3263a;color:#fff!important}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome .hmtmotion__bar nav{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.5rem}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome .hmtmotion__bar nav a{color:#fffaf2!important;text-decoration:none!important;font-weight:700}
+body.hmt-shared-shell-active .hmt-shell-motion-chrome .hmtmotion__bar nav a:hover{text-decoration:underline!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footer h3{color:#fffaf2!important;font-weight:700;font-size:clamp(19px,1.6vw,23px);margin:0 0 .65rem}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footer p{color:#e7dcd1!important;margin:.75rem 0 1rem!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footer li a{color:#fffaf2!important;text-decoration:underline!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__button{background:#a3263a!important;color:#fff!important;border-radius:4px}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__button--outline{background:transparent!important;border:1px solid #fff8f0!important;color:#fffaf2!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__search button{background:#a3263a!important;color:#fff!important;border-radius:0 4px 4px 0!important}
+body.hmt-shared-shell-active .hmt-shell-content{width:min(100% - 28px,1280px);max-width:1280px;margin:clamp(18px,3vw,32px) auto;padding:0;min-width:0;overflow-wrap:anywhere}
+body.hmt-shared-shell-active .hmt-shell-content>.hmt-about-v2,body.hmt-shared-shell-active .hmt-shell-content>.hmt-contact-v2{max-width:1240px;margin-left:auto;margin-right:auto}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom{margin-top:0}
+body.hmt-shared-shell-active .hmt-shell-page a:focus-visible,body.hmt-shared-shell-active .hmt-shell-page button:focus-visible{outline:3px solid #de6959!important;outline-offset:3px}
+@media(max-width:760px){body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar{padding:13px 16px;min-height:0;gap:12px}body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar nav{order:3;width:100%;justify-content:flex-start;gap:7px 17px}body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar nav a{font-size:13px}body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__languages{margin-left:auto}body.hmt-shared-shell-active .hmt-shell-content{width:calc(100% - 22px);margin:16px auto}body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footer{padding:29px 17px 20px}}
+@media(max-width:390px){body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar nav{gap:7px 11px}body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar nav a{font-size:12px}}
+
+/* Legal pages had self-contained templates with additional outdated fixed nav and footer. Keep DOM for their JS, hide visually. */
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-header,body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-footer-cta,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-header,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-footer{display:none!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper{font-family:system-ui,sans-serif!important;background:transparent!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper *,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper *{font-family:inherit!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper h1,body.hmt-shared-shell-active.page-id-3 .ht-wrapper h2,body.hmt-shared-shell-active.page-id-3 .ht-wrapper h3,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper h1,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper h2,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper h3{font-family:'Tienne',Georgia,serif!important;color:#422437!important;line-height:1.28!important}
+body.hmt-shared-shell-active.page-id-3 .ht-hero,body.hmt-shared-shell-active.page-id-2412 .ht-page-banner{position:relative!important;margin:0 0 25px!important;border-radius:22px!important;overflow:hidden!important;background:linear-gradient(125deg,#fff8ed,#f0e0d3)!important;color:#42263a!important;box-shadow:0 13px 35px rgba(65,33,45,.07)}
+body.hmt-shared-shell-active.page-id-3 .ht-hero h1,body.hmt-shared-shell-active.page-id-2412 .ht-page-banner h1{color:#422437!important}
+body.hmt-shared-shell-active.page-id-3 .ht-legal-card,body.hmt-shared-shell-active.page-id-2412 .ht-policy-card,body.hmt-shared-shell-active.page-id-2412 .ht-contact-box{border:1px solid #e9d8cc!important;border-radius:17px!important;background:#fffaf3!important;box-shadow:0 8px 27px rgba(70,37,51,.06)!important}
+body.hmt-shared-shell-active.page-id-3 .ht-container,body.hmt-shared-shell-active.page-id-2412 .ht-container{max-width:1180px!important;padding-left:clamp(14px,3vw,36px)!important;padding-right:clamp(14px,3vw,36px)!important}
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-container{max-width:1180px!important;margin:0 auto!important;background:transparent!important}
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-header{position:relative!important;overflow:hidden!important;border-radius:20px!important;background:linear-gradient(125deg,#fff8ed,#f1e4d8)!important;border:1px solid #e8d5c6!important;padding:clamp(24px,4vw,50px)!important}
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-title,body.hmt-shared-shell-active.page-id-2408 .hmt-section h3{font-family:'Tienne',Georgia,serif!important;color:#422437!important}
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-card{border:1px solid #ead8c9!important;background:#fffaf4!important;border-radius:15px!important}
+body.hmt-shared-shell-active.page-id-2408 .hmt-tab-btn.active{background:var(--hmt-shell-accent)!important;color:#fff!important}
+
+/* Professional five-page editorial motifs: variations, not a repeated generic divider. */
+body.hmt-shared-shell-active{--hmt-shell-motif-ink:#79364e;--hmt-shell-motif-cream:#fff8ee;--hmt-shell-motif-rose:#e8c8be}
+body.hmt-shared-shell-active .hmt-shell-content{position:relative}
+body.hmt-shared-shell-active .hmt-shell-content:before{content:"✦ ✧ ✦";display:block;position:absolute;top:9px;right:27px;color:#be8b90;font:700 12px/1 'Tienne',Georgia,serif;letter-spacing:.65em;pointer-events:none;z-index:1;opacity:.58}
+/* Existing About/Contact paragraphs: alternate ornaments across thematic groups. */
+body.hmt-shared-shell-active .hmt-about-v2 .hma-intro,body.hmt-shared-shell-active .hmt-contact-v2 .hmc-intro{position:relative}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-intro:before,body.hmt-shared-shell-active .hmt-contact-v2 .hmc-intro:before{content:"❧";position:absolute;right:1.8%;top:4px;color:#9a6472;font:700 43px/1 'Tienne',Georgia,serif;opacity:.24;pointer-events:none}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-step:nth-child(3n+1),body.hmt-shared-shell-active .hmt-contact-v2 .hmc-card:nth-child(3n+1){border-top:4px solid var(--hmt-shell-accent)!important}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-step:nth-child(3n+2),body.hmt-shared-shell-active .hmt-contact-v2 .hmc-card:nth-child(3n+2){border-left:5px solid #ad6274!important}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-step:nth-child(3n),body.hmt-shared-shell-active .hmt-contact-v2 .hmc-card:nth-child(3n){box-shadow:inset 0 0 0 4px rgba(156,86,105,.08),0 10px 26px rgba(60,25,40,.06)!important}
+/* Keep legal body fully readable and visually independent of the obsolete template styles. */
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-legal-body,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-policy-card,body.hmt-shared-shell-active.page-id-2408 .hmt-policy-container{font-family:system-ui,-apple-system,'Segoe UI',sans-serif!important;line-height:1.85!important;color:#473640!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-legal-body p,body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-policy-card p,body.hmt-shared-shell-active.page-id-2408 .hmt-policy-container p{font-size:15px!important;line-height:1.87!important;color:#4f4348!important;overflow-wrap:anywhere}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section{position:relative;isolation:isolate;border:1px solid #e9d8cb;border-radius:16px;margin:23px 0;padding:clamp(22px,3.2vw,35px);background:#fffaf2;box-shadow:0 7px 23px rgba(65,36,49,.055);overflow:hidden;max-width:100%;min-width:0}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>*{position:relative;z-index:1}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h2,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h3{font-family:'Tienne',Georgia,serif!important;font-size:clamp(18px,2vw,25px)!important;color:#49263a!important;letter-spacing:-.02em;margin:0 0 17px!important;line-height:1.42!important;display:flex;align-items:flex-start;gap:12px;overflow-wrap:anywhere}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h3:before{content:"✦";flex:none;color:#a65570;font:700 20px/1.35 'Tienne',serif}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h2:after,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h3:after{content:"";position:absolute;width:68px;height:2px;background:linear-gradient(90deg,#a9556d,transparent);bottom:-7px;left:31px}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:after{content:"✧";position:absolute;font:700 94px/1 'Tienne',serif;opacity:.055;right:4px;bottom:-20px;pointer-events:none;color:#73344c;z-index:0}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+1){border-left:5px solid #8c3b55;background:linear-gradient(137deg,#fffaf4,#f7ede3)}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+2){border-top:5px solid #a95466;background:radial-gradient(circle at 100% 0,rgba(163,38,58,.055),transparent 40%),#fffaf4}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+2)>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+2)>h3:before{content:"❖"}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+3){border-right:5px solid #aa6275;background:linear-gradient(110deg,#fbf0e8,#fff9f1)}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+3)>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+3)>h3:before{content:"✧"}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+4){box-shadow:inset 0 0 0 4px rgba(130,69,88,.045),0 7px 23px rgba(65,36,49,.06);background:#f9f2e9}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+4)>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+4)>h3:before{content:"✺"}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+5){border-left:5px solid #aa8d7b;background:linear-gradient(125deg,#fff9f2,#f1e7df)}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+5)>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+5)>h3:before{content:"⌘"}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n){border-bottom:5px solid #9c5769;background:#fff8ec}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n)>h2:before,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n)>h3:before{content:"❧"}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section ul,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section ol{padding-left:25px!important;margin:12px 0!important;color:#514149!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section li{padding:4px 0!important;line-height:1.75!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section a{color:#8a3854!important;text-decoration:underline!important;text-underline-offset:3px}
+body.hmt-shared-shell-active.page-id-3 .ht-legal-card,body.hmt-shared-shell-active.page-id-2412 .ht-policy-card{padding:clamp(14px,2.7vw,28px)!important}
+body.hmt-shared-shell-active.page-id-2412 #contentTR,body.hmt-shared-shell-active.page-id-2412 #contentEN{max-width:100%;min-width:0}
+body.hmt-shared-shell-active.page-id-2408 .hmt-section{margin-bottom:0!important}
+
+@media(max-width:740px){body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section{margin:15px 0;padding:21px 17px;border-radius:12px}body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h2,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h3{font-size:19px!important;gap:8px}body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h2:after,body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section>h3:after{left:27px}}
+
+/* v1.2.1: match the approved central design system within the editorial CONTENT, too. */
+body.hmt-shared-shell-active .hmt-shell-content :is(h1,h2,h3,h4,h5,h6,p,li,dd,dt,blockquote,a,button,label,small,input,textarea,select,summary){font-family:'Tienne',Georgia,serif!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section{
+ border-color:#e5dcd1!important;
+ border-left:var(--hmt-dc-border,5px) solid var(--hmt-dc-accent,#a3263a)!important;
+ background-color:var(--hmt-dc-card,#f8f5f0)!important;
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb,163,38,58),var(--hmt-dc-texture,.03)) 0,rgba(var(--hmt-dc-rgb,163,38,58),var(--hmt-dc-texture,.03)) 1px,transparent 1px,transparent 18px)!important;
+ border-radius:0 var(--hmt-dc-radius,14px) var(--hmt-dc-radius,14px) 0!important;
+ box-shadow:var(--hmt-dc-shadow,0 7px 20px rgba(31,24,26,.065))!important;
+}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section :is(h2,h3){border-bottom:2px solid rgba(var(--hmt-dc-rgb,163,38,58),.26);padding-bottom:12px;color:var(--hmt-dc-ink,#28252a)!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section :is(h2,h3):before{color:var(--hmt-dc-accent,#a3263a)!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+2){border-top:var(--hmt-dc-border,5px) solid var(--hmt-dc-accent,#a3263a)!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+3){border-right:var(--hmt-dc-border,5px) solid rgba(var(--hmt-dc-rgb,163,38,58),.55)!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+4){box-shadow:inset 0 0 0 4px rgba(var(--hmt-dc-rgb,163,38,58),.08),var(--hmt-dc-shadow,0 7px 20px rgba(31,24,26,.065))!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n+5){border-bottom:var(--hmt-dc-border,5px) solid rgba(var(--hmt-dc-rgb,163,38,58),.6)!important}
+body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section:nth-of-type(6n){border-top:var(--hmt-dc-border,5px) solid rgba(var(--hmt-dc-rgb,163,38,58),.6)!important}
+body.hmt-shared-shell-active .hmt-about-v2 :is(.hma-note,.hma-step,.hma-principles,.hma-world),
+body.hmt-shared-shell-active .hmt-contact-v2 :is(.hmc-card,.hmc-feature,.hmc-form-card,.hmc-mail-card){
+ border-left:var(--hmt-dc-border,5px) solid var(--hmt-dc-accent,#a3263a)!important;
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb,163,38,58),var(--hmt-dc-texture,.03)) 0,rgba(var(--hmt-dc-rgb,163,38,58),var(--hmt-dc-texture,.03)) 1px,transparent 1px,transparent 18px)!important;
+}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-step:nth-child(3n+2),
+body.hmt-shared-shell-active .hmt-contact-v2 .hmc-card:nth-child(3n+2){border-top:var(--hmt-dc-border,5px) solid var(--hmt-dc-accent,#a3263a)!important}
+body.hmt-shared-shell-active .hmt-about-v2 .hma-step:nth-child(3n),
+body.hmt-shared-shell-active .hmt-contact-v2 .hmc-card:nth-child(3n){border-right:var(--hmt-dc-border,5px) solid rgba(var(--hmt-dc-rgb,163,38,58),.58)!important}
+@media(max-width:740px){body.hmt-shared-shell-active .hmt-shell-content .hmt-legal-ornament-section{padding:21px 17px!important}}
+
+/* v1.2.6 — consolidated audited corrections; no page content or global Core change.
+   All selectors are confined to the five corporate pages. */
+
+/* Real Zonguldak footer/search and navigation must remain legible at all widths. */
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__search>div{display:flex!important;align-items:stretch!important;width:100%!important;max-width:335px!important;min-width:0!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__search input[type=search]{flex:1 1 auto!important;width:1%!important;max-width:none!important;min-width:0!important;min-height:44px!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__search button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 76px!important;width:76px!important;min-width:76px!important;min-height:44px!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.2!important;padding:8px 12px!important}
+body.hmt-shared-shell-active .hmt-shell-motion-bottom .hmtmotion__footergrid>*{min-width:0!important}
+body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar{display:flex!important;align-items:center!important;gap:12px 22px!important}
+body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar>nav{min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 auto!important;gap:10px 18px!important}
+@media(max-width:760px){body.hmt-shared-shell-active .hmt-shell-motion-header .hmtmotion__bar>nav{order:3;width:100%;justify-content:flex-start!important;flex:1 1 100%!important}}
+
+/* About: keep the real card grid centered, compact, and four-across on desktops.
+   Two columns on tablets/ordinary phones; never float narrow tiles at grid-cell edges. */
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:min(100%,1060px)!important;max-width:1060px!important;
+ margin:28px auto 0!important;padding:0!important;gap:clamp(10px,1.4vw,18px)!important;
+ justify-items:stretch!important;align-items:stretch!important;justify-content:center!important;
+}
+/* WP wpautop inserts <br>/<p> siblings after linked image cards.
+   Grid auto-placement treats those invisible breaks as real items and places
+   four cards in columns 1 and 3 of two rows despite a four-track grid.
+   Scope the cleanup to this exact grid; never change paragraph markup globally. */
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid > :not(.hma-photo-card){display:none!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid::before,
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid::after{content:none!important;display:none!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid>.hma-photo-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+ width:100%!important;max-width:none!important;min-width:0!important;min-height:310px!important;
+ margin:0!important;padding:0!important;justify-self:stretch!important;overflow:hidden!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid>.hma-photo-card>img{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;
+ height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy{position:relative!important;z-index:2!important;margin-top:auto!important;min-width:0!important;padding:18px 14px!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy strong{font-size:clamp(17px,1.6vw,23px)!important;overflow-wrap:break-word!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy small{display:block!important;line-height:1.5!important}
+@media(max-width:1059px){body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:640px!important}}
+@media(max-width:600px){body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:min(100%,440px)!important}body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid>.hma-photo-card{min-height:240px!important}body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy{padding:13px 9px!important}body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy strong{font-size:16px!important}body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-copy small{font-size:10px!important}body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-photo-index{font-size:8px!important;left:9px!important;top:11px!important}}
+@media(max-width:340px){body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-world .hma-photo-grid{grid-template-columns:1fr!important;max-width:260px!important}}
+
+/* The two About brand/compass marks use the same name and slogan and cannot collide. */
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-hero-art{
+ background:radial-gradient(circle at 50% 40%,#95667c 0%,#663149 52%,#30202b 100%)!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-hero-art>.hma-hero-image{display:none!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-hero-seal{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;width:clamp(178px,21vw,250px)!important;height:clamp(178px,21vw,250px)!important;
+ padding:22px!important;text-align:center!important;background:rgba(51,21,38,.86)!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-hero-seal>strong{
+ display:block!important;text-align:center!important;font:700 clamp(20px,2vw,27px)/1.25 'Tienne',Georgia,serif!important;
+ letter-spacing:.02em!important;color:#fff9e9!important;white-space:normal!important;overflow-wrap:normal!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-hero-seal>span:last-child{
+ display:block!important;text-align:center!important;font:700 clamp(10px,1vw,12px)/1.4 'Tienne',Georgia,serif!important;
+ letter-spacing:.05em!important;color:#f9d8c6!important;white-space:normal!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-community-art{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:min(100%,280px)!important;max-width:280px!important;padding:25px!important;
+ margin-inline:auto!important;gap:13px!important;text-align:center!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-community-art>.hma-community-wordmark{
+ display:block!important;max-width:100%!important;position:relative!important;z-index:2!important;margin:0!important;
+ font:700 clamp(19px,2vw,25px)/1.18 'Tienne',Georgia,serif!important;color:#67263f!important;
+ letter-spacing:.01em!important;text-align:center!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-community-art>.hma-community-slogan{
+ display:block!important;max-width:100%!important;position:relative!important;z-index:2!important;margin:0!important;
+ font:700 clamp(11px,1.1vw,13px)/1.42 'Tienne',Georgia,serif!important;color:#793e50!important;
+ letter-spacing:.03em!important;text-align:center!important;
+}
+/* Dark principles must stay dark: formerly inherited pale motif obscured white copy. */
+body.hmt-shared-shell-active.page-id-1200 .hmt-shell-content .hmt-about-v2 .hma-principles{
+ background-color:#341d2b!important;
+ background-image:radial-gradient(circle at 95% 0%,#793c51,#52283d 48%,#321d2b 100%)!important;
+ border-color:#703d51!important;color:#fff8ed!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-principles :is(h2,h3){color:#fff8ed!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-principles p{color:#f5e8e5!important;opacity:1!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-principles .hma-section-eyebrow{color:#f6cabb!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-principles .hma-btn-outline-light{color:#fff8ed!important;border-color:#d9b9b9!important;background:rgba(255,255,255,.10)!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:flex-start!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note>span,body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note>strong{display:block!important;max-width:100%!important;white-space:normal!important;line-height:1.4!important}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-footer-cta h2{max-width:min(100%,750px)!important;overflow-wrap:break-word!important;white-space:normal!important}
+
+/* Contact: dark-feature area MUST NOT inherit the cream motif background. */
+body.hmt-shared-shell-active.page-id-1202 .hmt-shell-content .hmt-contact-v2 .hmc-feature{
+ background-color:#4d2638!important;
+ background-image:radial-gradient(circle at 97% 2%,rgba(255,239,226,.12),transparent 43%),linear-gradient(130deg,#612c42,#4a2637)!important;
+ border:1px solid #8d5269!important;border-left:5px solid var(--hmt-dc-accent,#a3263a)!important;
+ color:#fffaf2!important;
+}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature :is(h2,h3){color:#fffaf2!important;opacity:1!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature :is(p,.hmc-section-kicker){color:#f4dfe2!important;opacity:1!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature .hmc-chips span{color:#fff5ec!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,230,214,.38)!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature .hmc-btn-primary{color:#65283d!important;background:#f8e9db!important;border-color:#f8e9db!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature .hmc-btn-line{color:#fff8f1!important;background:transparent!important;border-color:#ebc9c2!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-card{min-width:0!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-card h3{color:#50263a!important;opacity:1!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-card p{color:#554a4b!important;opacity:1!important}
+
+/* The contact hero must use the same actual brand name/slogan, not old HMT initials. */
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-art-medallion{gap:8px!important;padding:22px!important}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-art-initials{
+ font-family:'Tienne',Georgia,serif!important;font-size:clamp(18px,2.3vw,28px)!important;
+ line-height:1.2!important;letter-spacing:.02em!important;white-space:normal!important;
+ margin:0!important;max-width:100%!important;text-align:center!important;
+}
+body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-art-sub{
+ font-family:'Tienne',Georgia,serif!important;font-size:clamp(9px,1vw,12px)!important;
+ line-height:1.4!important;letter-spacing:.025em!important;white-space:normal!important;
+ max-width:90%!important;margin:0 auto!important;text-align:center!important;
+}
+/* Privacy: a solid readable burgundy legal hero, no legacy dark overlay/white fade. */
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero{
+ height:auto!important;min-height:310px!important;padding:clamp(36px,5vw,64px)!important;
+ display:flex!important;align-items:center!important;position:relative!important;
+ background:#392536!important;background-image:radial-gradient(circle at 92% -5%,#82566c,#44263b 48%,#29212a 100%)!important;
+ border-radius:20px!important;overflow:hidden!important;color:#fff9ed!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero-overlay{display:none!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero-fade{display:none!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero-content{
+ position:relative!important;z-index:5!important;width:100%!important;max-width:1100px!important;
+ padding:0!important;margin:0 auto!important;text-align:left!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero h1{
+ color:#fff9f0!important;text-shadow:none!important;font-family:'Tienne',Georgia,serif!important;
+ font-size:clamp(28px,3.3vw,48px)!important;line-height:1.18!important;opacity:1!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero :is(p,.ht-hero-content>p){color:#f6e6df!important;opacity:1!important;line-height:1.7!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero .ht-badge{
+ color:#ffeadb!important;background:rgba(255,246,234,.12)!important;
+ border:1px solid rgba(255,234,218,.55)!important;opacity:1!important;
+}
+/* Privacy summary box and the last-updated item: real editorial hierarchy, no content edits. */
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-sidebar-box{
+ position:relative!important;top:auto!important;overflow:hidden!important;
+ padding:clamp(20px,3vw,29px)!important;background:linear-gradient(145deg,#fff8f0,#f2e1d9)!important;
+ border:1px solid #dcbcb6!important;border-left:5px solid #9e3955!important;
+ border-radius:17px!important;box-shadow:0 10px 26px rgba(55,27,40,.08)!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-sidebar-box:before{
+ content:'✦ 81 İL · SINIRSIZ KEŞİF';display:block;padding-bottom:11px;
+ font:700 10px/1.4 'Tienne',Georgia,serif;letter-spacing:.08em;color:#8c4459;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-sidebar-title{
+ font:700 clamp(19px,2vw,24px)/1.3 'Tienne',Georgia,serif!important;
+ color:#552639!important;border-bottom:2px solid #c8a5a2!important;padding-bottom:13px!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-info-list-item{
+ position:relative;padding:13px 14px!important;margin-bottom:9px!important;
+ border:1px solid #e8cec6!important;border-radius:10px!important;
+ background:#fffaf5!important;gap:5px!important;
+}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-info-list-item:first-of-type{border-left:4px solid #9d3953!important;background:#f8e9e3!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-info-label{color:#8b3950!important;font-size:11px!important;letter-spacing:.07em!important}
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-info-val{color:#3c2c32!important;font-size:13px!important;overflow-wrap:anywhere!important}
+
+/* Cookie: title/pill/date and language control need the same contrast and motifs. */
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-page-banner{
+ background:#f5e8db!important;
+ background-image:radial-gradient(circle at 90% 10%,rgba(166,80,91,.15),transparent 44%),linear-gradient(133deg,#fff8ed,#ecd8cf)!important;
+ border:1px solid #dcc3b5!important;border-radius:20px!important;
+ padding:clamp(38px,6vw,68px) clamp(22px,4vw,50px)!important;
+ min-height:250px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-page-banner h1{color:#482537!important;opacity:1!important;font-size:clamp(28px,3.5vw,42px)!important}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-page-banner p{color:#655261!important;opacity:1!important;line-height:1.7!important}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-page-banner .ht-badge{
+ color:#81344b!important;background:#f6dcd7!important;border:1px solid #b57680!important;
+ opacity:1!important;letter-spacing:.08em!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-switcher-bar{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;padding:16px 18px!important;background:#fff8f0!important;
+ border:1px solid #e0c8bd!important;border-radius:12px!important;
+ box-shadow:inset 4px 0 #a3263a,0 8px 23px rgba(60,30,40,.055)!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-switcher-info{
+ font:700 clamp(12px,1.6vw,15px)/1.5 'Tienne',Georgia,serif!important;color:#513445!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-tab-btn{
+ font:700 13px/1.35 'Tienne',Georgia,serif!important;padding:10px 16px!important;
+ border:1px solid #c3a6a7!important;background:#fffaf5!important;color:#71364a!important;
+ border-radius:100px!important;min-width:100px!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-tab-btn.active{
+ color:#fff8ee!important;background:#a3263a!important;border-color:#a3263a!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-tab-btn:focus-visible{outline:3px solid #a3263a!important;outline-offset:3px!important}
+/* Legal document dates: decorative but truthful original dates and no content rewriting. */
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .hmt-legal-updated,
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-subtitle{
+ display:inline-flex!important;align-items:center!important;gap:10px!important;
+ margin:4px 0 22px!important;padding:10px 15px!important;
+ color:#713b50!important;background:#f7ebe3!important;
+ border:1px solid #dbbeb8!important;border-left:4px solid #a3263a!important;
+ border-radius:10px!important;font:700 clamp(12px,1.5vw,14px)/1.5 'Tienne',Georgia,serif!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .hmt-legal-updated:before,
+body.hmt-shared-shell-active.page-id-2408 .hmt-policy-subtitle:before{content:'✦';font-size:18px;color:#a3263a}
+/* The official KVKK source link is a real accessible link, not literal Markdown. */
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper a.hmt-kvkk-official{
+ display:inline-flex!important;align-items:center!important;gap:10px!important;
+ max-width:100%!important;padding:10px 15px!important;margin:12px 0!important;
+ border:1px solid #cb9fa9!important;border-radius:8px!important;
+ background:#fff6eb!important;color:#8a2c46!important;text-decoration:none!important;
+ font:700 13px/1.5 'Tienne',Georgia,serif!important;
+}
+body.hmt-shared-shell-active.page-id-2412 .ht-wrapper a.hmt-kvkk-official:after{content:'↗';font-size:16px}
+@media(max-width:540px){
+ body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-hero{min-height:260px!important;padding:28px 20px!important}
+ body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-switcher-bar{justify-content:center!important}
+ body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-toggle-btns{width:100%;justify-content:center}
+ body.hmt-shared-shell-active.page-id-2412 .ht-wrapper .ht-lang-tab-btn{flex:1 1 auto}
+ body.hmt-shared-shell-active.page-id-1202 .hmt-contact-v2 .hmc-feature{grid-template-columns:1fr!important}
+ body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-community-art{max-width:225px!important;padding:20px!important}
+}
+
+/* v1.3.0 — WordPress sometimes wraps the note's inline <span>/<strong> in
+   a paragraph. Use element-based block layout rather than only direct-child
+   flex rules, so the eyebrow and sentence never merge visually. */
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note span:not(.hma-note-ornament),
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note strong{
+ display:block!important;position:relative!important;float:none!important;
+ width:auto!important;max-width:100%!important;white-space:normal!important;
+ line-height:1.46!important;overflow-wrap:break-word!important;
+}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note span:not(.hma-note-ornament){margin:0 0 8px!important;}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note strong{margin:6px 0 12px!important;}
+body.hmt-shared-shell-active.page-id-1200 .hmt-about-v2 .hma-note>br{display:none!important}
+/* Narrow privacy summary: retain a readable unbroken email where possible. */
+body.hmt-shared-shell-active.page-id-3 .ht-wrapper .ht-info-val{
+ font-size:12px!important;letter-spacing:-.015em!important;
+}

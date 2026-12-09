@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "holiday_planner",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Tatil Planlayıcı: ilgi alanına göre rota oluştur",
+        "summary": "Zonguldak merkez, Karadeniz Ereğli ve Filyos çevresindeki tarih, doğa ve deniz seçeneklerini süreye, ulaşım biçimine ve ziyaretçi ihtiyacına göre değerlendirme rehberi.",
+        "content": "PLANLAMAYA BAŞLAMADAN: Kaç gün kalacağınızı, nereden geleceğinizi, özel araç kullanıp kullanmayacağınızı, çocuk veya hareket kısıtlılığı olan yolcu bulunup bulunmadığını ve ilgi alanınızı belirleyin. Bu metin, canlı rezervasyon veya otomatik rota hesaplama hizmeti değildir.\n\n1 GÜNLÜK MERKEZ ODAKLI ÖRNEK: Zonguldak Maden Müzesi, Fener Bölgesi ve uygun koşullarda Gökgöl Mağarası. Ziyaret saatleri, ulaşım ve erişilebilirlik bilgilerini ilgili kurumdan önceden doğrulayın.\n\n2–3 GÜNLÜK SEÇENEK: Merkez programına ayrı bir gün olarak Karadeniz Ereğli Müzesi, Alemdar Gezi Müzesi ve Cehennemağzı Mağaralarını; başka bir gün olarak Filyos Tieion Antik Kenti çevresini değerlendirin. Bunlar seçeneklerdir; ulaşım süreleri hesaplanmış, birbiri ardına uygulanabilir kesin güzergâh değildir.\n\nDOĞA VE AİLE: Harmankaya Şelaleleri veya Gümeli yaylaları gibi alanları seçerken hava, zemin, güvenlik ve çocukların ihtiyaçlarını kontrol edin. Plaj kullanımında deniz koşulları ve cankurtaran hizmeti ayrıca doğrulanmalıdır.\n\nKONAKLAMA VE YEMEK: İl Kültür ve Turizm Müdürlüğünün belgeli tesis listeleri başlangıç kaynağıdır; oda, fiyat, müsaitlik, erişilebilirlik ve beslenme koşulları işletmeden teyit edilmelidir.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Bir günü dolu ama rahat geçirin",
+            "paragraphs": [
+              "Sabah için tek bir ana durak seçin. Merkezde Maden Müzesi, yağış durumuna göre Gökgöl Mağarası veya kıyı yürüyüşüyle eşleşebilir. Öğle arasını ve dönüşü plana baştan ekleyin. Çocuklarla gezerken her durak arasında dinlenme payı bırakmak daha rahat bir gün sağlar."
+            ]
+          },
+          {
+            "heading": "İkinci günü ilçelere ayırın",
+            "paragraphs": [
+              "İki gününüz varsa ikinci gün Filyos veya Karadeniz Ereğli’ye odaklanın. Konaklama yerinizi seçmeden önce ertesi sabah hangi yönde yola çıkacağınızı düşünün. Uçuş ya da trenle dönüyorsanız son güne uzak bir gezi koymadan önce terminale ulaşım süresini hesaplayın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Zonguldak Trip Planner: choose a route for your interests",
+        "summary": "An introductory guide to planning visits around central Zonguldak, Karadeniz Ereğli and Filyos based on trip length, mobility and interests.",
+        "content": "BEFORE PLANNING: Decide how many days you have, your arrival point, whether you have a car, and any requirements involving children or limited mobility. This is editorial guidance, not a live booking or travel-time calculation service.\n\nONE DAY IN CENTRAL ZONGULDAK: Consider the Mining Museum, the Fener district and, subject to access and opening arrangements, Gökgöl Cave. Confirm opening hours, transport and accessibility with the operators.\n\nTWO OR THREE DAYS: Consider a separate day for the Ereğli Museum, Alemdar Ship Museum and Cehennemağzı Caves, and another for the Filyos/Tieion archaeological area. These are possible groupings, not a verified timetable or optimized driving itinerary.\n\nNATURE AND FAMILIES: For Harmankaya Waterfalls or the Gümeli highlands, check weather, trail safety, transport and suitability for children. For beaches, check sea conditions and lifeguard availability independently.\n\nSTAYS AND FOOD: Official lists of licensed accommodation and food establishments can help with initial discovery, but prices, vacancies, dietary options and accessibility require direct confirmation.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+          "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Build an unhurried day",
+            "paragraphs": [
+              "Choose one main stop for the morning. Pair the Mining Museum with Gökgöl Cave or a waterfront walk according to the weather. Put lunch and the return journey in the plan from the start, and leave breaks between stops if you are travelling with children."
+            ]
+          },
+          {
+            "heading": "Save the second day for a district",
+            "paragraphs": [
+              "With two days, focus on either Filyos or Karadeniz Ereğli on the second day. Think about which direction you will travel in the morning before booking a stay. If you fly or take a train home, work out the terminal transfer before adding a distant stop on your last day."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

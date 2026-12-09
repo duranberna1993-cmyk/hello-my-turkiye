@@ -1,0 +1,107 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "medical",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Sağlık Hizmetleri Rehberi",
+        "summary": "Tıbbi cihaz ve medikal ürün ararken satıcı bilgilerini ve ürün kaydını nereden kontrol edeceğinizi öğrenin.",
+        "content": "Medikal ürün ararken istenen ürünün tam adını, modelini ve varsa yazılı ölçü veya ürün kodunu yanınıza alın. Satıcıdan ürünün üretici veya ithalatçı bilgilerini ve garanti ile servis koşullarını isteyin. Ürün Takip Sistemi’ne Sağlık Bakanlığının e-Devlet hizmetinden ulaşabilirsiniz.\n\nBir cihaz için yetkili satıcı gerekip gerekmediği ürün türüne göre değişebilir. Zonguldak’ta yetki ya da satış merkezi hakkında doğrulama için İl Sağlık Müdürlüğü ve Türkiye İlaç ve Tıbbi Cihaz Kurumunun resmî kanallarını kullanın.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://www.turkiye.gov.tr/saglik-bakanligi-uts",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Ürün bilgisiyle aramaya başlayın",
+            "paragraphs": [
+              "Medikal malzeme ararken ürün adını, modelini ve ihtiyaç duyulan ölçüyü hazır tutun. İlçenizde telefonla stok, teslim süresi ve değişim şartını sorun. Düzenli kullanılan bir sarf malzemesinde uyumlu model numarasını ambalajdan kontrol etmek gereksiz yolculuğu önler."
+            ]
+          },
+          {
+            "heading": "Teslim sırasında sorulacaklar",
+            "paragraphs": [
+              "Cihaz ve aksesuar için Türkçe kullanım kılavuzu, garanti, teknik servis ve yedek parça bilgisini isteyin. Hekim tarafından belirlenen bir ürün söz konusuysa seçiminizi ilgili sağlık profesyoneliyle teyit edin. Geri ödeme kapsamını resmî kanaldan ayrıca öğrenin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Healthcare Services in Zonguldak",
+        "summary": "Find where to check medical device and supplier information before buying.",
+        "content": "When looking for a medical product, bring its exact name and model and any written measurements or product code. Ask the supplier for the manufacturer or importer’s details and for warranty and service terms. The Ministry of Health’s product tracking system is available through the e-government portal.\n\nAuthorisation requirements may depend on the device. Use the provincial health directorate and the national medicines and medical devices agency to verify information about medical device suppliers.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://www.turkiye.gov.tr/saglik-bakanligi-uts",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Start with the product details",
+            "paragraphs": [
+              "Have the product name, model and required size ready. Call suppliers in your district to ask about stock, lead time and exchange terms. For repeat purchases, check the compatible model number on the existing packaging before making the trip."
+            ]
+          },
+          {
+            "heading": "What to ask at collection",
+            "paragraphs": [
+              "Request instructions, warranty details, service information and spare-parts availability for devices and accessories. If a clinician specified the product, check the choice with the relevant health professional. Verify reimbursement through the official channel."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "opticians",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Optikler Rehberi",
+        "summary": "Bartın merkez ve ilçelerindeki gözlükçü ve optik mağazalarının iletişim bilgilerine ulaşın.",
+        "content": "Bartın merkez ve ilçelerindeki gözlükçü ve optik mağazalarının iletişim bilgilerine ulaşın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-opticians-b001",
+            "heading": "Atasun Optik (Bartın Cadde)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Hükümet Cad. M. Bahadır Karakaş ve Müşt. Blok No:33, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b002",
+            "heading": "Pınar Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:23, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b003",
+            "heading": "Karadeniz Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemer Köprü Mah. 155. Cad. No:8/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b004",
+            "heading": "Duru Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemerköprü Mah. Şadırvan Cad. No:13, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b005",
+            "heading": "Yıldız Optik (Merkez Şube)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Tuna Mah. Hendek Yanı Cad. No:237/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b006",
+            "heading": "Yıldız Optik (Çarşı Şubesi)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:21/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b007",
+            "heading": "Hayat Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Tuna Mah. Hendek Yanı Cad. No:235 D:229, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b008",
+            "heading": "Emir Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemer Köprü Mah. 155. Cad. No:4/D, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b009",
+            "heading": "Yeni Bartın Optik & Lens",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:20/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b010",
+            "heading": "Elit Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Cumhuriyet Cad. No:10/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b011",
+            "heading": "Gözde Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:24, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b012",
+            "heading": "Optik Deryası (Derya Optik)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:6/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b013",
+            "heading": "Yılmaz Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:22, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b014",
+            "heading": "Ünal Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Şadırvan Cad. No:64/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b015",
+            "heading": "Hastane Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Şiremirçavuş Mah. Kırıkçı Zeliha Ana Sok. No:20, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b016",
+            "heading": "Yaşar Optik (Ali Yaşar Türk)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b017",
+            "heading": "Doğan Optik (Doğan Toprak)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.atasunoptik.com.tr/kurumsal/bartin-cadde",
+          "https://yandex.com.tr/maps/103681/bartin/category/optics/184106052/",
+          "https://www.cagataygulumser.com/p/bartn-optik-magazalar.html",
+          "https://www.bulurum.com/dir/gozlukculer/bartin/",
+          "https://firmarehberim.com/sektor/optik-gozluk-magazalari/bartin"
+        ]
+      },
+      "en": {
+        "title": "Bartın Opticians Guide",
+        "summary": "Find opticians and eyewear stores in central Bartın and its districts.",
+        "content": "Find opticians and eyewear stores in central Bartın and its districts.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-opticians-b001",
+            "heading": "Atasun Optik (Bartın Cadde)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Hükümet Cad. M. Bahadır Karakaş ve Müşt. Blok No:33, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b002",
+            "heading": "Pınar Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:23, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b003",
+            "heading": "Karadeniz Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemer Köprü Mah. 155. Cad. No:8/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b004",
+            "heading": "Duru Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemerköprü Mah. Şadırvan Cad. No:13, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b005",
+            "heading": "Yıldız Optik (Merkez Şube)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Tuna Mah. Hendek Yanı Cad. No:237/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b006",
+            "heading": "Yıldız Optik (Çarşı Şubesi)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:21/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b007",
+            "heading": "Hayat Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Tuna Mah. Hendek Yanı Cad. No:235 D:229, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b008",
+            "heading": "Emir Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kemer Köprü Mah. 155. Cad. No:4/D, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b009",
+            "heading": "Yeni Bartın Optik & Lens",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:20/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b010",
+            "heading": "Elit Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Cumhuriyet Cad. No:10/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b011",
+            "heading": "Gözde Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:24, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b012",
+            "heading": "Optik Deryası (Derya Optik)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:6/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b013",
+            "heading": "Yılmaz Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:22, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b014",
+            "heading": "Ünal Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Şadırvan Cad. No:64/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b015",
+            "heading": "Hastane Optik",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Şiremirçavuş Mah. Kırıkçı Zeliha Ana Sok. No:20, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b016",
+            "heading": "Yaşar Optik (Ali Yaşar Türk)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-opticians-b017",
+            "heading": "Doğan Optik (Doğan Toprak)",
+            "paragraphs": [
+              "Bartın Merkez · opticians · Kırtepe Mah. Yukarı Çarşı Cad. No:3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.atasunoptik.com.tr/kurumsal/bartin-cadde",
+          "https://yandex.com.tr/maps/103681/bartin/category/optics/184106052/",
+          "https://www.cagataygulumser.com/p/bartn-optik-magazalar.html",
+          "https://www.bulurum.com/dir/gozlukculer/bartin/",
+          "https://firmarehberim.com/sektor/optik-gozluk-magazalari/bartin"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

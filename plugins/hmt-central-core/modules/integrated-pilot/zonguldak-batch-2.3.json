@@ -1,0 +1,50 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "events",
+    "lang": "tr",
+    "title": "Zonguldak Etkinlik ve Deneyim Rehberi",
+    "summary": "Kültür, sanat ve yerel etkinlikleri resmî duyurulardan takip edin.",
+    "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü duyurularında kültür, sanat ve turizm etkinlikleriyle ilgili ilanlar yer alır. Ziyaretçiler etkinliğin tarihi, yeri, bilet koşulları, yaş sınırı ve erişilebilirliğini etkinliği düzenleyen kurumdan ayrıca doğrulamalıdır. Aileler çocuklara uygun programları; öğrenciler ücretsiz veya indirimli etkinlikleri; yerel halk kültür-sanat duyurularını takip edebilir. Geçmiş tarihli duyurular yaklaşan etkinlik olarak gösterilmemelidir. Canlı etkinlik takvimi için tarih ve son kontrol alanları olan ayrı bir veri kaynağı gereklidir.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-92813/duyurular.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "events",
+    "lang": "en",
+    "title": "Events and Experiences in Zonguldak",
+    "summary": "Follow official announcements for cultural events and local experiences.",
+    "content": "The Provincial Directorate of Culture and Tourism publishes announcements about cultural and tourism-related activities. Visitors should confirm each event’s date, venue, ticket terms, age restrictions and accessibility with the organiser. Families may look for child-friendly programmes, students for free or discounted activities, and residents for cultural events. Historical announcements must not be displayed as upcoming events. A live events calendar requires separate records with dates and last-checked timestamps.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-92813/duyurular.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "pharmacies",
+    "lang": "tr",
+    "title": "Zonguldak Eczaneler ve Nöbetçi Eczane Rehberi",
+    "summary": "Nöbetçi eczane bilgilerini resmî kanallardan kontrol edin.",
+    "content": "Zonguldak İl Sağlık Müdürlüğü internet sitesinde Nöbetçi Eczaneler bağlantısı bulunur. İlaç ihtiyacı olan ziyaretçiler nöbetçi eczaneyi aramadan veya yola çıkmadan önce resmî listeden tarih, ilçe, adres ve telefon bilgilerini kontrol etmelidir. Nöbet çizelgeleri değişebileceği için sabit bir eczane listesi güncel nöbet garantisi vermez. Kronik hastalığı bulunanlar, yaşlılar ve çocuklu aileler için erişilebilirlik, ulaşım ve mesai dışı hizmet bilgileri önemlidir. Acil sağlık durumlarında eczane rehberi acil yardım hizmetinin yerine geçmez.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "pharmacies",
+    "lang": "en",
+    "title": "Pharmacies and On-Duty Pharmacies in Zonguldak",
+    "summary": "Check official sources for current on-duty pharmacy information.",
+    "content": "The Zonguldak Provincial Health Directorate website includes a link for on-duty pharmacies. Before travelling, visitors should check the official listing for the applicable date, district, address and contact details. Duty rosters can change, so a static pharmacy directory cannot guarantee that a pharmacy is on duty. Accessibility, transport and out-of-hours information are particularly useful for families, older people and people managing long-term conditions. A pharmacy guide does not replace emergency medical services.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/"
+    ],
+    "editorial_status": "draft"
+  }
+]

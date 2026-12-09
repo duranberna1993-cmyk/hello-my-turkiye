@@ -1,0 +1,247 @@
+/* 0.1.3 — isolated Zonguldak hospital visual prototype; no photos, compact dark ornamental cards */
+#hmt15-hospital-demo{--hmt15-gold:#d9b77e;--hmt15-cream:#fff5e9;--hmt15-red:#a3263a;max-width:1170px;margin:12px auto 34px;padding:20px 22px 16px;border:1px solid #ad805588;border-radius:21px;box-sizing:border-box;isolation:isolate;overflow:hidden;position:relative;background:radial-gradient(ellipse 47% 26% at 50% 0%,#77304f93 0%,transparent 100%),radial-gradient(ellipse 29% 40% at 0 100%,#63223c4c 0%,transparent 100%),linear-gradient(135deg,#25121f 0%,#371528 49%,#1f1723 100%);color:var(--hmt15-cream);box-shadow:0 15px 35px rgba(26,9,19,.18);font-family:inherit}
+#hmt15-hospital-demo *{box-sizing:border-box}
+#hmt15-hospital-demo::before,#hmt15-hospital-demo::after{content:'✧';pointer-events:none;position:absolute;font:normal 80px/1 Georgia,serif;color:#b78a5b1a;z-index:0}
+#hmt15-hospital-demo::before{top:8px;left:18px;transform:rotate(-22deg)}
+#hmt15-hospital-demo::after{bottom:12px;right:11px;transform:rotate(23deg)}
+#hmt15-hospital-demo .hmt15-demo__hero{position:relative;z-index:1;text-align:center;padding:11px 8px 12px;border-bottom:1px solid #b48c655e;background:transparent!important;min-height:0;border-radius:0;box-shadow:none}
+#hmt15-hospital-demo .hmt15-demo__hero-crown{color:#ddbc7b;font:700 16px/1.1 Georgia,serif;letter-spacing:16px;margin-bottom:7px}
+#hmt15-hospital-demo .hmt15-demo__hero-crown span{font-size:26px;vertical-align:-3px}
+#hmt15-hospital-demo .hmt15-demo__eyebrow{display:block;color:#e7c995;font-size:9px;letter-spacing:.23em;font-weight:800;line-height:1.5}
+#hmt15-hospital-demo .hmt15-demo__hero h1{font-weight:800!important;font-size:clamp(24px,3vw,34px)!important;line-height:1.14!important;letter-spacing:-.015em;color:#fff7eb!important;margin:6px 0 7px;text-shadow:0 2px 12px #170d1499}
+#hmt15-hospital-demo .hmt15-demo__hero h1 span{color:#f0c68e!important}
+#hmt15-hospital-demo .hmt15-demo__hero p{font-size:12px;line-height:1.5;color:#eee2da;margin:0 auto;max-width:720px}
+#hmt15-hospital-demo .hmt15-demo__hero p strong{color:#f2c99e;font-weight:800;background:transparent;padding:0}
+#hmt15-hospital-demo .hmt15-demo__hero-divider{display:flex;align-items:center;justify-content:center;gap:11px;width:160px;margin:8px auto 0;color:#cfaa76;font-size:10px}
+#hmt15-hospital-demo .hmt15-demo__hero-divider i{display:block;height:1px;width:56px;background:linear-gradient(90deg,transparent,#caa573)}
+#hmt15-hospital-demo .hmt15-demo__hero-divider i:last-child{transform:rotate(180deg)}
+#hmt15-hospital-demo .hmt15-demo__ribbon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:14px auto;padding:5px 17px;border:1px solid #c6996e8c;border-radius:30px;background:#4f2033;color:#f8e5c7;font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1.4;box-shadow:inset 0 1px 0 #ffe3ae21}
+#hmt15-hospital-demo .hmt15-demo__ribbon span{font-size:14px;color:#d9b77e}
+#hmt15-hospital-demo .hmt15-demo__cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0}
+#hmt15-hospital-demo .hmt15-demo__card{position:relative;min-height:120px;min-width:0;padding:17px 9px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;overflow:hidden;color:#fff3e2!important;text-decoration:none!important;border:1px solid #b17d5999;border-radius:12px;background:radial-gradient(circle at 50% -13%,#8d355a66,transparent 77%),linear-gradient(155deg,#542338,#2b1728);box-shadow:inset 0 1px 0 #ffffff13,0 3px 8px #180c1877;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n+2){background:radial-gradient(circle at 50% -13%,#724b6f44,transparent 77%),linear-gradient(155deg,#4b2a43,#241729)}
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n){background:radial-gradient(circle at 50% -13%,#98604744,transparent 77%),linear-gradient(155deg,#553044,#291824)}
+#hmt15-hospital-demo .hmt15-demo__card::before,#hmt15-hospital-demo .hmt15-demo__card::after{content:'';position:absolute;width:19px;height:19px;border-color:#bda07980;pointer-events:none;transition:width .22s ease,height .22s ease}
+#hmt15-hospital-demo .hmt15-demo__card::before{left:5px;top:5px;border-top:1px solid;border-left:1px solid;border-top-left-radius:5px}
+#hmt15-hospital-demo .hmt15-demo__card::after{right:5px;bottom:5px;border-right:1px solid;border-bottom:1px solid;border-bottom-right-radius:5px}
+#hmt15-hospital-demo .hmt15-demo__card:hover,#hmt15-hospital-demo .hmt15-demo__card:focus-visible{transform:translateY(-3px);border-color:#f0c489;box-shadow:0 9px 22px #120b1cbb,inset 0 1px 0 #d8b58344;outline:2px solid #e7bb81;outline-offset:2px;background:radial-gradient(circle at 50% 0%,#bd557477,transparent 87%),linear-gradient(155deg,#683048,#34172c)}
+#hmt15-hospital-demo .hmt15-demo__card:hover::before,#hmt15-hospital-demo .hmt15-demo__card:hover::after{height:26px;width:26px}
+#hmt15-hospital-demo .hmt15-demo__index{position:absolute;top:10px;left:12px;font-size:9px;line-height:1;font-weight:800;color:#d3ad76a8;letter-spacing:.04em}
+#hmt15-hospital-demo .hmt15-demo__flourish{position:absolute;top:6px;right:10px;color:#d7a86c95;font:11px Georgia,serif}
+#hmt15-hospital-demo .hmt15-demo__icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:43px;height:43px;border-radius:50%;border:1px solid #dcba8188;background:radial-gradient(circle at 31% 24%,#a9717b45,#40233e80);color:#efd09e;box-shadow:0 0 0 3px #d8a77316,inset 0 1px 0 #ffffff17}
+#hmt15-hospital-demo .hmt15-demo__svg{width:27px;height:27px;display:block;transition:transform .2s ease}
+#hmt15-hospital-demo .hmt15-demo__card:hover .hmt15-demo__svg{transform:scale(1.12) rotate(-4deg)}
+#hmt15-hospital-demo .hmt15-demo__card-info{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0!important;min-height:0;background:none!important;color:#fff4e5}
+#hmt15-hospital-demo .hmt15-demo__card-info strong{font-size:12px;line-height:1.19;letter-spacing:-.015em;font-weight:800;color:#fff7ed!important;overflow-wrap:anywhere;text-shadow:0 1px 2px #170a16}
+#hmt15-hospital-demo .hmt15-demo__card-info small{font-size:9px;line-height:1.2;color:#e1cfc7!important;overflow-wrap:anywhere}
+#hmt15-hospital-demo .hmt15-demo__go{position:absolute;right:8px;bottom:7px;width:auto;height:auto;line-height:1;background:transparent;color:#dbb783;font-size:14px;opacity:.75}
+#hmt15-hospital-demo .hmt15-demo__card--health{border:1.5px solid #e8b977;background:radial-gradient(circle at 50% 0%,#c04d6c9c,transparent 88%),linear-gradient(155deg,#77304a,#3b1b2d)!important;box-shadow:inset 0 1px 0 #e1c18e4a,0 0 0 2px #d4a47416}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__icon{background:#a3415a77;border-color:#f3d49b;color:#fff0c5}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__card-info strong{color:#ffe2a5!important}
+#hmt15-hospital-demo .hmt15-demo__footer{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:9px 12px;border-top:1px solid #b58c6766;border-bottom:1px solid #b58c6766;border-radius:0;background:#291728;color:#f4ddc8}
+#hmt15-hospital-demo .hmt15-demo__footer div{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;border-right:1px solid #bb986255;padding:1px 6px}
+#hmt15-hospital-demo .hmt15-demo__footer div:last-child{border:0}
+#hmt15-hospital-demo .hmt15-demo__footer div>span{font-size:13px;color:#e5b578}
+#hmt15-hospital-demo .hmt15-demo__footer b{font-size:11px;line-height:1.25;color:#ffefcf;font-weight:800}
+#hmt15-hospital-demo .hmt15-demo__footer small{font-size:9px;line-height:1.25;color:#dcc4bc}
+#hmt15-hospital-demo .hmt15-demo__note{position:relative;z-index:1;margin:8px 0 0;text-align:center;font-size:9px;line-height:1.3;color:#d3b9af}
+@media(max-width:1000px){#hmt15-hospital-demo .hmt15-demo__cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:730px){#hmt15-hospital-demo{padding:15px 12px}#hmt15-hospital-demo .hmt15-demo__cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#hmt15-hospital-demo .hmt15-demo__card{min-height:115px}#hmt15-hospital-demo .hmt15-demo__hero{padding:7px 8px 10px}#hmt15-hospital-demo .hmt15-demo__hero h1{font-size:27px!important}}
+@media(max-width:480px){#hmt15-hospital-demo{border-radius:15px;padding:13px 9px;margin:8px auto 20px}#hmt15-hospital-demo .hmt15-demo__cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#hmt15-hospital-demo .hmt15-demo__card{min-height:112px;padding:13px 8px 10px;gap:6px}#hmt15-hospital-demo .hmt15-demo__hero h1{font-size:23px!important}#hmt15-hospital-demo .hmt15-demo__hero p{font-size:11px}#hmt15-hospital-demo .hmt15-demo__ribbon{font-size:10px;padding:5px 12px}#hmt15-hospital-demo .hmt15-demo__icon{width:39px;height:39px}#hmt15-hospital-demo .hmt15-demo__card-info strong{font-size:11.5px}#hmt15-hospital-demo .hmt15-demo__card-info small{font-size:9px}#hmt15-hospital-demo .hmt15-demo__footer{padding:8px 4px}#hmt15-hospital-demo .hmt15-demo__footer b{font-size:9px}#hmt15-hospital-demo .hmt15-demo__footer small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#hmt15-hospital-demo .hmt15-demo__card,#hmt15-hospital-demo .hmt15-demo__svg{transition:none!important}}
+
+/* 0.1.4 — Eczaneler CTA palette: #a3263a, Tienne, white/ivory.
+   Scoped exclusively to the isolated ?hmt_konu=hospital visual demo. */
+#hmt15-hospital-demo {
+  --hmt15-red: #a3263a;
+  --hmt15-cream: #fff8f4;
+  --hmt15-gold: #f9e0cb;
+  font-family: "Tienne", Georgia, serif !important;
+  background: #a3263a !important;
+  background-image: radial-gradient(ellipse 40% 50% at 2% 96%, rgba(94,14,37,.25), transparent 83%),radial-gradient(ellipse 38% 37% at 96% 2%,rgba(255,246,239,.085),transparent 80%) !important;
+  color: #fff !important;
+  border-color: rgba(255,248,244,.55);
+  box-shadow: 0 13px 32px rgba(96,17,37,.19);
+}
+#hmt15-hospital-demo :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,a,nav,header,footer) {
+  font-family: "Tienne", Georgia, serif !important;
+}
+#hmt15-hospital-demo::before,#hmt15-hospital-demo::after { color:rgba(255,248,244,.11); }
+#hmt15-hospital-demo .hmt15-demo__hero {
+  border-color:rgba(255,248,244,.35);
+}
+#hmt15-hospital-demo .hmt15-demo__hero-crown,
+#hmt15-hospital-demo .hmt15-demo__hero-crown span,
+#hmt15-hospital-demo .hmt15-demo__eyebrow {
+  color:#fff8f4 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__hero h1,
+#hmt15-hospital-demo .hmt15-demo__hero h1 span {
+  color:#fff !important;
+  font-weight:700 !important;
+  text-shadow:0 2px 8px rgba(82,6,26,.25);
+}
+#hmt15-hospital-demo .hmt15-demo__hero p,
+#hmt15-hospital-demo .hmt15-demo__hero p strong {
+  color:#fff8f4 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__hero p strong {font-weight:700 !important;}
+#hmt15-hospital-demo .hmt15-demo__hero-divider {color:#fff5ea;}
+#hmt15-hospital-demo .hmt15-demo__hero-divider i {
+  background:linear-gradient(90deg,transparent,rgba(255,248,244,.8));
+}
+#hmt15-hospital-demo .hmt15-demo__ribbon {
+  color:#6b2940 !important;
+  background:#fffaf7 !important;
+  border-color:#f4ded9;
+  box-shadow:0 4px 10px rgba(80,5,25,.15);
+  font-weight:700 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__ribbon span {color:#a3263a !important;}
+#hmt15-hospital-demo .hmt15-demo__card,
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n+2),
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n) {
+  background:radial-gradient(circle at 50% -7%,rgba(255,248,244,.08),transparent 78%),linear-gradient(145deg,#872037 0%,#781a33 100%) !important;
+  color:#fff !important;
+  border-color:rgba(255,242,235,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 9px rgba(87,8,31,.15);
+}
+#hmt15-hospital-demo .hmt15-demo__card::before,
+#hmt15-hospital-demo .hmt15-demo__card::after {border-color:rgba(255,239,231,.65);}
+#hmt15-hospital-demo .hmt15-demo__card:hover,
+#hmt15-hospital-demo .hmt15-demo__card:focus-visible {
+  background:radial-gradient(circle at 50% -3%,rgba(255,255,255,.19),transparent 83%),linear-gradient(140deg,#9a2944,#67172d) !important;
+  border-color:#fffaf7;
+  outline-color:#fffaf7;
+  box-shadow:0 9px 23px rgba(63,8,24,.28),inset 0 1px 0 rgba(255,255,255,.22);
+}
+#hmt15-hospital-demo .hmt15-demo__index,
+#hmt15-hospital-demo .hmt15-demo__flourish,
+#hmt15-hospital-demo .hmt15-demo__go {color:#fff8f4 !important;}
+#hmt15-hospital-demo .hmt15-demo__icon {
+  background:#fffaf7;
+  color:#91263e !important;
+  border-color:#ffe9e4;
+  box-shadow:0 0 0 3px rgba(255,250,247,.13),inset 0 1px 0 #fff;
+}
+#hmt15-hospital-demo .hmt15-demo__card-info strong {
+  font-size:12.5px;
+  font-weight:700 !important;
+  color:#fff !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card-info small {
+  color:#fff0e8 !important;
+  font-weight:400 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card--health {
+  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.18),transparent 80%),linear-gradient(155deg,#6b1733,#4e102a) !important;
+  border-color:#fffaf7;
+  box-shadow:0 0 0 2px rgba(255,250,247,.14),0 5px 15px rgba(75,10,27,.16);
+}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__icon {
+  color:#8f1f3c !important;
+  background:#fffaf7;
+  border-color:#fff;
+}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__card-info strong {color:#fff !important;}
+#hmt15-hospital-demo .hmt15-demo__footer {
+  background:rgba(103,16,42,.48);
+  color:#fff !important;
+  border-color:rgba(255,250,247,.45);
+}
+#hmt15-hospital-demo .hmt15-demo__footer div {border-color:rgba(255,250,247,.4);}
+#hmt15-hospital-demo .hmt15-demo__footer div>span,
+#hmt15-hospital-demo .hmt15-demo__footer b {color:#fff !important;font-weight:700 !important;}
+#hmt15-hospital-demo .hmt15-demo__footer small,
+#hmt15-hospital-demo .hmt15-demo__note {color:#fff1e9 !important;}
+
+
+/* 0.1.5 — kullanıcı referansı: krem #FFF8F4 ZEMİN + bordo #A3263A
+   tüm üst metinler; 15 kart koyu bordo, motifler krem. Yalnız #hmt15-hospital-demo. */
+#hmt15-hospital-demo {
+  --hmt15-red: #a3263a;
+  --hmt15-cream: #fff8f4;
+  --hmt15-gold: #fff1df;
+  background: #fff8f4 !important;
+  background-image: none !important;
+  color: #a3263a !important;
+  border-color: rgba(163,38,58,.31);
+  box-shadow: 0 12px 30px rgba(101,25,42,.12);
+  font-family: "Tienne", Georgia, serif !important;
+}
+#hmt15-hospital-demo::before,
+#hmt15-hospital-demo::after { color:rgba(163,38,58,.1) !important; }
+#hmt15-hospital-demo .hmt15-demo__hero {
+  border-color: rgba(163,38,58,.32) !important;
+  background:transparent !important;
+}
+#hmt15-hospital-demo .hmt15-demo__hero-crown,
+#hmt15-hospital-demo .hmt15-demo__hero-crown span,
+#hmt15-hospital-demo .hmt15-demo__eyebrow,
+#hmt15-hospital-demo .hmt15-demo__hero h1,
+#hmt15-hospital-demo .hmt15-demo__hero h1 span,
+#hmt15-hospital-demo .hmt15-demo__hero p,
+#hmt15-hospital-demo .hmt15-demo__hero p strong,
+#hmt15-hospital-demo .hmt15-demo__hero-divider,
+#hmt15-hospital-demo .hmt15-demo__ribbon,
+#hmt15-hospital-demo .hmt15-demo__ribbon span {
+  color:#a3263a !important;
+  text-shadow:none !important;
+  font-family:"Tienne",Georgia,serif !important;
+}
+#hmt15-hospital-demo .hmt15-demo__hero h1,
+#hmt15-hospital-demo .hmt15-demo__hero h1 span,
+#hmt15-hospital-demo .hmt15-demo__hero p strong {
+  font-weight:700 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__hero-divider i {
+  background:linear-gradient(90deg,transparent,rgba(163,38,58,.65)) !important;
+}
+#hmt15-hospital-demo .hmt15-demo__ribbon {
+  background:#fff8f4 !important;
+  border:1px solid rgba(163,38,58,.48) !important;
+  box-shadow:0 3px 10px rgba(100,15,37,.055) !important;
+}
+/* Kartlardaki fotoğrafsız koyu bordo tasarım ve krem motifler korunur. */
+#hmt15-hospital-demo .hmt15-demo__card,
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n+2),
+#hmt15-hospital-demo .hmt15-demo__card:nth-child(3n) {
+  background:radial-gradient(circle at 50% -7%,rgba(255,248,244,.085),transparent 78%),linear-gradient(145deg,#812038 0%,#5e112c 100%) !important;
+  border-color:rgba(255,248,244,.7) !important;
+  color:#fff8f4 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card .hmt15-demo__icon {
+  background:rgba(255,248,244,.08) !important;
+  color:#fff8f4 !important;
+  border-color:rgba(255,248,244,.68) !important;
+  box-shadow:0 0 0 3px rgba(255,248,244,.08),inset 0 1px 0 rgba(255,248,244,.16) !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card-info strong,
+#hmt15-hospital-demo .hmt15-demo__card-info small,
+#hmt15-hospital-demo .hmt15-demo__card .hmt15-demo__index,
+#hmt15-hospital-demo .hmt15-demo__card .hmt15-demo__flourish,
+#hmt15-hospital-demo .hmt15-demo__card .hmt15-demo__go {
+  color:#fff8f4 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card--health {
+  background:radial-gradient(circle at 48% 0%,rgba(255,248,244,.20),transparent 78%),linear-gradient(155deg,#9c2945 0%,#4b0e27 100%) !important;
+  border:2px solid #d3a1af !important;
+  box-shadow:inset 0 1px 0 rgba(255,248,244,.20),0 0 0 2px rgba(163,38,58,.15),0 5px 16px rgba(75,10,27,.12) !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__icon {
+  color:#fff8f4 !important;
+  background:rgba(255,248,244,.11) !important;
+  border-color:#fff8f4 !important;
+}
+#hmt15-hospital-demo .hmt15-demo__card--health .hmt15-demo__card-info strong {color:#fff8f4 !important;}
+#hmt15-hospital-demo .hmt15-demo__footer {
+  background:rgba(163,38,58,.045) !important;
+  border-top-color:rgba(163,38,58,.3) !important;
+  border-bottom-color:rgba(163,38,58,.3) !important;
+  color:#a3263a !important;
+}
+#hmt15-hospital-demo .hmt15-demo__footer div {border-color:rgba(163,38,58,.28) !important;}
+#hmt15-hospital-demo .hmt15-demo__footer div>span,
+#hmt15-hospital-demo .hmt15-demo__footer b,
+#hmt15-hospital-demo .hmt15-demo__footer small,
+#hmt15-hospital-demo .hmt15-demo__note {color:#a3263a !important;}

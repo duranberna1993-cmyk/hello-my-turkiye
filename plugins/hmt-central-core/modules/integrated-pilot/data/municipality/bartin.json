@@ -1,0 +1,1347 @@
+{
+  "meta": {
+    "province": "bartin",
+    "plate": "74",
+    "topic": "municipality",
+    "reference_template": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=municipality",
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "verified_as_of": "2026-12-06"
+  },
+  "header": {
+    "brand": "81 HELLO MY TÜRKİYE",
+    "nav_links": {
+      "tr": [
+        "Şehirler",
+        "Şehir rehberine dön",
+        "Rehberi oku"
+      ],
+      "en": [
+        "Cities",
+        "Back to city guide",
+        "Read the guide"
+      ]
+    },
+    "language_switcher": [
+      "Türkçe",
+      "English"
+    ]
+  },
+  "section_A_hero": {
+    "eyebrow": {
+      "tr": "BARTIN · YEREL YAŞAM",
+      "en": "BARTIN · LOCAL LIFE"
+    },
+    "title_h1": {
+      "tr": "Bartın Belediyecilik & Projeler",
+      "en": "Bartın Municipalities & Projects"
+    },
+    "description": {
+      "tr": "İmar işlemlerinden belediye duyurularına, sosyal hizmetlerden ilçe ve belde projelerine: doğru kurumu bulun, resmî işlemlere doğrudan ulaşın.",
+      "en": "From zoning procedures to municipal announcements, social services to district and town projects: find the right authority and access official services directly."
+    },
+    "badges": {
+      "tr": [
+        "4 ilçe · 4 belde belediyesi",
+        "Resmî kurum bağlantıları"
+      ],
+      "en": [
+        "4 districts · 4 town municipalities",
+        "Official institution links"
+      ]
+    },
+    "buttons": [
+      {
+        "label": {
+          "tr": "E-Belediye işlemleri ↗",
+          "en": "E-Municipality services ↗"
+        },
+        "url": "https://bartin.bel.tr/e-belediye"
+      },
+      {
+        "label": {
+          "tr": "İlçe belediyelerini bul ↗",
+          "en": "Find district municipalities ↗"
+        },
+        "url": "#belediyeler"
+      }
+    ],
+    "background_photo": {
+      "url": "https://visitbartin.com/assets/upload/fotograflar/bartin-irmagi-1.jpg",
+      "alt": {
+        "tr": "Bartın Irmağı ve tarihi Kemerköprü çevresinden kent görünümü",
+        "en": "City view of the Bartın River and historic Kemerköprü bridge"
+      }
+    }
+  },
+  "section_B_mayor_card": {
+    "left_column": {
+      "photo_url": "https://cdn.tbmm.gov.tr/IKBS/Milletvekilleri/Resim/00e7bda4-1401-453a-a8d3-91211220a626.jpe",
+      "photo_caption": {
+        "tr": "Fotoğraf: TBMM / Resmî Arşiv",
+        "en": "Photo: Grand National Assembly of Türkiye Archive"
+      },
+      "alt": {
+        "tr": "Bartın Belediye Başkanı Muhammet Rıza Yalçınkaya portre fotoğrafı",
+        "en": "Portrait of Bartın Mayor Muhammet Rıza Yalçınkaya"
+      }
+    },
+    "right_column": {
+      "eyebrow": {
+        "tr": "BARTIN BELEDİYE BAŞKANI",
+        "en": "MAYOR OF BARTIN"
+      },
+      "name": "Muhammet Rıza Yalçınkaya",
+      "bio_paragraphs": {
+        "tr": [
+          "23 Kasım 1955'te Zonguldak'ta doğan Muhammet Rıza Yalçınkaya, ilk, orta ve lise öğrenimini Bartın'da tamamladı. Hacettepe Üniversitesi Zonguldak Mühendislik Fakültesi Makine Mühendisliği Bölümünden mezun olduktan sonra Amasra Taşkömürü Müessese Müdürlüğünde teknik uzman, makine mühendisi ve başmühendis olarak görev yaptı; 1995-1999 yıllarında Makine Mühendisleri Odası Bartın İl Başkanlığı görevini yürüttü.",
+          "1999 yılında Demokratik Sol Parti'den Bartın Belediye Başkanı seçilerek 2007 yılına kadar iki dönem görev yaptı ve Türkiye Tarihi Kentler Birliği Özendirme Ödülü başta olmak üzere çeşitli şehircilik ödülleri aldı. 2007-2018 yılları arasında 23., 24., 25. ve 26. Dönem Bartın Milletvekili ve TBMM Başkanlık Divanı Kâtip Üyesi olarak görev aldı.",
+          "31 Mart 2024 Mahalli İdareler Seçimlerinde %51,3 oy oranıyla yeniden Bartın Belediye Başkanı seçilen Yalçınkaya, 3 Nisan 2024'te göreve başladı. 14 Ağustos 2026 tarihinde Cumhuriyet Halk Partisi'nden ayrılarak belediye başkanlığı görevini bağımsız olarak sürdürmektedir."
+        ],
+        "en": [
+          "Born on November 23, 1955 in Zonguldak, Muhammet Rıza Yalçınkaya completed his primary and secondary education in Bartın and graduated in Mechanical Engineering from Hacettepe University's Zonguldak Faculty of Engineering. He worked as a mechanical and chief engineer at the Amasra Hard Coal Enterprise and chaired the TMMOB Chamber of Mechanical Engineers Bartın branch (1995–1999).",
+          "First elected Mayor of Bartın in 1999, he served two terms until 2007 and received national urbanism awards including the Union of Historic Towns Encouragement Award. From 2007 to 2018, he served four terms as a Bartın Member of Parliament and Clerk Member of the Parliament Presidency.",
+          "Re-elected Mayor of Bartın on March 31, 2024 with 51.3% of the vote, he took office on April 3, 2024. Since August 14, 2026, he has continued his mayoral term as an independent."
+        ]
+      },
+      "info_boxes": [
+        {
+          "label": {
+            "tr": "Doğum",
+            "en": "Born"
+          },
+          "value": {
+            "tr": "23 Kasım 1955 · Zonguldak",
+            "en": "November 23, 1955 · Zonguldak"
+          }
+        },
+        {
+          "label": {
+            "tr": "Eğitim",
+            "en": "Education"
+          },
+          "value": {
+            "tr": "Hacettepe Üniversitesi",
+            "en": "Hacettepe University"
+          }
+        },
+        {
+          "label": {
+            "tr": "Meslek",
+            "en": "Profession"
+          },
+          "value": {
+            "tr": "Makine mühendisi",
+            "en": "Mechanical engineer"
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": {
+            "tr": "Başkanın resmî özgeçmişi ↗",
+            "en": "Mayor's official bio ↗"
+          },
+          "url": "https://bartin.bel.tr/ozgecmis"
+        },
+        {
+          "label": {
+            "tr": "Belediye iletişim ↗",
+            "en": "Municipality contact ↗"
+          },
+          "url": "https://bartin.bel.tr/iletisim"
+        }
+      ]
+    }
+  },
+  "section_C_direct_services": {
+    "eyebrow": {
+      "tr": "ÖNCE İŞİNİZİ HALLEDİN",
+      "en": "GET THINGS DONE FIRST"
+    },
+    "title": {
+      "tr": "Belediye işlemlerine doğrudan ulaşın",
+      "en": "Access municipal services directly"
+    },
+    "description": {
+      "tr": "İlgili hizmeti seçin; sonuçları ve işlem şartlarını belediyenin veya e-Devlet’in resmî sayfasında kontrol edin.",
+      "en": "Select the service you need and verify details and requirements on the official municipal or e-Devlet page."
+    },
+    "cards": [
+      {
+        "number": "01",
+        "title": {
+          "tr": "Belediye borcu ve ödeme",
+          "en": "Municipal debt & payment"
+        },
+        "description": {
+          "tr": "Emlak, çevre temizlik ve su borçlarınızı sicil numaranızla çevrimiçi sorgulayın ve ödeyin.",
+          "en": "Check and pay property, environmental cleaning, and water bills online using your taxpayer ID."
+        },
+        "button_label": {
+          "tr": "E-Belediye aç ↗",
+          "en": "Open E-Municipality ↗"
+        },
+        "url": "https://bartin.bel.tr/e-belediye"
+      },
+      {
+        "number": "02",
+        "title": {
+          "tr": "e-Devlet belediye hizmetleri",
+          "en": "e-Devlet municipal services"
+        },
+        "description": {
+          "tr": "Bartın Belediyesi tarafından e-Devlet Kapısı üzerinden sunulan abonelik, sicil ve imar hizmetlerine erişin.",
+          "en": "Access water subscription, registry, and zoning services provided by Bartın Municipality on e-Devlet."
+        },
+        "button_label": {
+          "tr": "e-Devlet’e geç ↗",
+          "en": "Go to e-Devlet ↗"
+        },
+        "url": "https://www.turkiye.gov.tr/bartin-belediyesi"
+      },
+      {
+        "number": "03",
+        "title": {
+          "tr": "İmar ve plan duyuruları",
+          "en": "Zoning & plan announcements"
+        },
+        "description": {
+          "tr": "Ana sayfadaki E-İmar ve Kent Rehberi bağlantıları ile güncel meclis ve imar ilanlarını inceleyin.",
+          "en": "Explore E-Zoning, the City Guide, and current municipal council and zoning announcements."
+        },
+        "button_label": {
+          "tr": "İmar duyurularını gör ↗",
+          "en": "View zoning notices ↗"
+        },
+        "url": "https://bartin.bel.tr/"
+      },
+      {
+        "number": "04",
+        "title": {
+          "tr": "Otobüs hatları ve saatleri",
+          "en": "Bus routes & timetables"
+        },
+        "description": {
+          "tr": "Bartın Özel Halk Otobüsleri ile İnkumu ve üniversite kampüs hatlarının güncel sefer saatlerini görün.",
+          "en": "Check schedules for Bartın Private Public Buses, university campuses, and İnkumu lines."
+        },
+        "button_label": {
+          "tr": "Sefer saatlerini gör ↗",
+          "en": "View bus schedules ↗"
+        },
+        "url": "http://bartinozelhalkotobusleri.com/"
+      },
+      {
+        "number": "05",
+        "title": {
+          "tr": "Sosyal destek ve tesisler",
+          "en": "Social support & facilities"
+        },
+        "description": {
+          "tr": "Kent Lokantası, Halk Ekmek büfeleri, Bartınkart, Aşevi ve Gençlik Merkezi hizmetlerini keşfedin.",
+          "en": "Explore Kent Lokantası, Public Bread kiosks, Bartınkart aid, Soup Kitchen, and Youth Center."
+        },
+        "button_label": {
+          "tr": "Hizmetleri keşfet ↗",
+          "en": "Explore services ↗"
+        },
+        "url": "https://bartin.bel.tr/yalcinkaya-calisiyor-bartin-kazaniyor"
+      },
+      {
+        "number": "06",
+        "title": {
+          "tr": "Çözüm merkezi ve talepler",
+          "en": "Solution center & requests"
+        },
+        "description": {
+          "tr": "İlk Adımda Çözüm Merkezi üzerinden talep, öneri ve şikâyetlerinizi 7/24 iletin.",
+          "en": "Submit requests, suggestions, and complaints 24/7 via the First-Step Solution Center."
+        },
+        "button_label": {
+          "tr": "153 · 0378 227 10 25 · Belediye sitesi ↗",
+          "en": "153 · +90 378 227 10 25 · Website ↗"
+        },
+        "url": "https://bartin.bel.tr/iletisim"
+      }
+    ]
+  },
+  "section_D_local_business_selection_top": {
+    "eyebrow": {
+      "tr": "HELLO MY TÜRKİYE · İŞLETME REHBERİ",
+      "en": "HELLO MY TÜRKİYE · BUSINESS DIRECTORY"
+    },
+    "title": {
+      "tr": "Yerel İşletme Seçkisi",
+      "en": "Local Business Selection"
+    },
+    "description": {
+      "tr": "Bartın işletmelerini keşfedin; işletmenize ait kaydı sahiplenmek için başvurun.",
+      "en": "Discover Bartın businesses; apply to claim your business listing."
+    },
+    "cards": [
+      {
+        "ribbon": {
+          "tr": "HELLO MY ÖNERİYOR",
+          "en": "HELLO MY RECOMMENDS"
+        },
+        "heading": {
+          "tr": "İşletmeniz burada yer alabilir",
+          "en": "Your business can be featured here"
+        },
+        "text": {
+          "tr": "Bu tanıtım alanıyla ilgili bilgi alabilirsiniz.",
+          "en": "Contact us for information about this promotional slot."
+        },
+        "button": {
+          "tr": "Bilgi Al",
+          "en": "Learn More"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "SPONSORLU TANITIM ALANI",
+          "en": "SPONSORED PROMOTION SLOT"
+        },
+        "heading": {
+          "tr": "İşletmeniz burada yer alabilir",
+          "en": "Your business can be featured here"
+        },
+        "text": {
+          "tr": "Bu tanıtım alanıyla ilgili bilgi alabilirsiniz.",
+          "en": "Contact us for information about this promotional slot."
+        },
+        "button": {
+          "tr": "Bilgi Al",
+          "en": "Learn More"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "AYLIK SPONSOR ALANI",
+          "en": "MONTHLY SPONSOR SLOT"
+        },
+        "heading": {
+          "tr": "İşletmeniz burada yer alabilir",
+          "en": "Your business can be featured here"
+        },
+        "text": {
+          "tr": "Bu tanıtım alanıyla ilgili bilgi alabilirsiniz.",
+          "en": "Contact us for information about this promotional slot."
+        },
+        "button": {
+          "tr": "Bilgi Al",
+          "en": "Learn More"
+        }
+      }
+    ]
+  },
+  "section_E_overview_and_info_cards": {
+    "title": {
+      "tr": "Belediyecilik & Projeler · Bartın",
+      "en": "Municipalities & Projects · Bartın"
+    },
+    "callout_box": {
+      "tr": "Bartın Belediyesi, e-Devlet Kapısı altyapısı üzerinden Sicil, Ruhsat, Vergi ve Ödeme (10 hizmet), Su Aboneliği (2 hizmet), Arsa ve İmar (1 hizmet), Etkinlikler ve Faaliyetler (1 hizmet) ile EBYS Evrak İşlemleri (1 hizmet) kategorilerinde çevrimiçi hizmet sunmaktadır.",
+      "en": "Via the e-Devlet Gateway, Bartın Municipality provides online services across Registry, Licensing, Tax & Payment (10 services), Water Subscription (2), Land & Zoning (1), Events & Activities (1), and Document Management (1)."
+    },
+    "cards": [
+      {
+        "title": {
+          "tr": "Hangi kurumdan bilgi alınır?",
+          "en": "Which authority should I contact?"
+        },
+        "description": {
+          "tr": "Merkez, Amasra, Ulus ve Kurucaşile ilçe belediyeleri ile Abdipaşa, Hasankadı, Kozcağız ve Kumluca belde belediyeleri kendi sınırları içindeki hizmetlerden sorumludur; köylerdeki işlemler Bartın İl Özel İdaresi tarafından yürütülür.",
+          "en": "District municipalities (Center, Amasra, Ulus, Kurucaşile) and town municipalities (Abdipaşa, Hasankadı, Kozcağız, Kumluca) handle services within municipal borders; villages are served by the Bartın Special Provincial Administration."
+        },
+        "button_label": {
+          "tr": "Resmî iletişim ↗",
+          "en": "Official contact ↗"
+        },
+        "url": "https://bartin.bel.tr/iletisim"
+      },
+      {
+        "title": {
+          "tr": "Projeleri takip etmek",
+          "en": "Tracking municipal projects"
+        },
+        "description": {
+          "tr": "Tamamlanan sosyal tesisler, Kaman içme suyu sondajları, elektrikli araç şarj istasyonu ve ihale süreçlerine belediyelerin resmî duyuru sayfalarından ulaşabilirsiniz.",
+          "en": "Follow completed social facilities, Kaman drinking water wells, EV charging stations, and active tenders on official municipal announcement pages."
+        },
+        "button_label": {
+          "tr": "Güncel duyurular ↗",
+          "en": "Latest announcements ↗"
+        },
+        "url": "https://bartin.bel.tr/"
+      }
+    ]
+  },
+  "section_F_municipal_works_showcase": {
+    "eyebrow": {
+      "tr": "KENTTEKİ SOMUT HİZMETLER",
+      "en": "CONCRETE URBAN SERVICES"
+    },
+    "title": {
+      "tr": "Bartın’da belediye çalışmaları",
+      "en": "Municipal projects & works in Bartın"
+    },
+    "description": {
+      "tr": "Hizmete sunulan uygulamalarla devam eden altyapı ve planlama sürecindeki çalışmaları birbirinden ayırarak inceleyin.",
+      "en": "Compare active municipal services with ongoing infrastructure works and planned investments."
+    },
+    "left_grid_4_cards": [
+      {
+        "badge": {
+          "tr": "UYGULAMADA",
+          "en": "IN SERVICE"
+        },
+        "title": {
+          "tr": "Kent Lokantası & Halk Ekmek",
+          "en": "City Restaurant & Public Bread"
+        },
+        "description": {
+          "tr": "Bülent Ecevit Bulvarı'ndaki Kent Lokantası hafta içi 4 çeşit uygun fiyatlı yemek sunarken, 14 Halk Ekmek büfesi günlük 10 bin ekmek üretimiyle hizmet veriyor.",
+          "en": "Kent Lokantası serves affordable 4-course weekday meals, while 14 Public Bread kiosks distribute 10,000 loaves daily."
+        },
+        "button_label": {
+          "tr": "Projeyi incele ↗",
+          "en": "View project ↗"
+        },
+        "url": "https://bartin.bel.tr/yalcinkaya-calisiyor-bartin-kazaniyor"
+      },
+      {
+        "badge": {
+          "tr": "UYGULAMADA",
+          "en": "IN SERVICE"
+        },
+        "title": {
+          "tr": "Elektrikli Araç Şarj İstasyonu",
+          "en": "EV Charging Station"
+        },
+        "description": {
+          "tr": "Gölbucağı Mahallesi 107. Cadde'de aynı anda 6 aracın şarj edilebildiği belediye şarj istasyonu Ekim 2026'da hizmete açıldı.",
+          "en": "Opened in October 2026 on Gölbucağı 107th Street, enabling 6 electric vehicles to charge simultaneously."
+        },
+        "button_label": {
+          "tr": "Projeyi incele ↗",
+          "en": "View project ↗"
+        },
+        "url": "https://bartin.bel.tr/cevre-dostu-ve-modern-bartin-icin-yeni-adim-elektrikli-arac-sarj-istasyonu"
+      },
+      {
+        "badge": {
+          "tr": "ALTYAPI & PLANLAMA",
+          "en": "INFRASTRUCTURE & PLANNING"
+        },
+        "title": {
+          "tr": "Kaman İçme Suyu & Kutlubeydemirciler",
+          "en": "Kaman Water Wells & Kutlubeydemirciler"
+        },
+        "description": {
+          "tr": "Kaman, Uğurlar ve Karaçay'daki 5 sondaj kuyusunda günlük 9.000 ton su kapasitesi tespit edildi; Kutlubeydemirciler'de doğalgaz ve altyapı sürüyor.",
+          "en": "5 drilling wells in Kaman, Uğurlar, and Karaçay yielded 9,000 tons/day capacity; Kutlubeydemirciler gas and drainage works are ongoing."
+        },
+        "button_label": {
+          "tr": "Resmî açıklama ↗",
+          "en": "Official notice ↗"
+        },
+        "url": "https://bartin.bel.tr/bartinin-su-kaynaklarini-guclendiriyoruz-5-sondaj-kuyusundan-gunluk-9000-ton-su-kaynagi-tespit-edildi"
+      },
+      {
+        "badge": {
+          "tr": "KENT HİZMETİ",
+          "en": "CITY SERVICE"
+        },
+        "title": {
+          "tr": "Gençlik Merkezi & Halk Otobüsleri",
+          "en": "Youth Center & Public Buses"
+        },
+        "description": {
+          "tr": "Temmuz 2026'da Gölbucağı'nda açılan Gençlik Merkezi ile kent içi ve İnkumu Özel Halk Otobüsü seferleri kesintisiz hizmet veriyor.",
+          "en": "Opened in July 2026 in Gölbucağı alongside urban and İnkumu Private Public Bus lines."
+        },
+        "button_label": {
+          "tr": "Saatleri kontrol et ↗",
+          "en": "Check schedules ↗"
+        },
+        "url": "http://bartinozelhalkotobusleri.com/"
+      }
+    ],
+    "right_showcase_card": {
+      "photo_url": "https://bartinstar.com/wp-content/uploads/2025/02/bartin-ozel-halk-otobusu-fiyatlari-zamlandi-subat2025.webp",
+      "alt": {
+        "tr": "Bartın Belediyesi Özel Halk Otobüsü",
+        "en": "Bartın Municipality Private Public Bus"
+      },
+      "title": {
+        "tr": "Kent ulaşımı",
+        "en": "Urban transport"
+      },
+      "description": {
+        "tr": "Belediye hizmetlerini güncel duyurulardan takip edin.",
+        "en": "Follow municipal transit and service updates from official announcements."
+      },
+      "button": {
+        "label": {
+          "tr": "Halk otobüsleri",
+          "en": "Public buses"
+        },
+        "url": "http://bartinozelhalkotobusleri.com/"
+      }
+    },
+    "additional_verified_projects": [
+      {
+        "name": {
+          "tr": "Kurucaşile Belediye Oteli Güçlendirme ve Yapım İşi",
+          "en": "Kurucaşile Municipal Hotel Retrofitting & Renovation"
+        },
+        "status": {
+          "tr": "Devam Ediyor (13 Ekim 2026 ihalesi tamamlandı; 2027 yazında açılması planlanıyor)",
+          "en": "Ongoing (Tendered Oct 13, 2026; targeted for Summer 2027)"
+        },
+        "url": "https://www.kurucasile.bel.tr/projeler"
+      },
+      {
+        "name": {
+          "tr": "Bartın Belediyesi Kent Cafe",
+          "en": "Bartın Municipality Kent Cafe"
+        },
+        "status": {
+          "tr": "Tamamlandı (8 Temmuz 2026'da açıldı)",
+          "en": "Completed (Opened July 8, 2026)"
+        },
+        "url": "https://www.bartin.bel.tr/baskan-yalcinkaya-projeleri-birer-birer-hayata-geciriyor-kent-cafe-acildi"
+      },
+      {
+        "name": {
+          "tr": "Sokak İyileştirme Projesi",
+          "en": "Street Improvement Project"
+        },
+        "status": {
+          "tr": "Devam Ediyor (Ocak 2026 başlangıç)",
+          "en": "Ongoing (Started Jan 2026)"
+        },
+        "url": "https://bartin.bel.tr/sokak-iyilestirme-projesi-calismalari-basladi"
+      },
+      {
+        "name": {
+          "tr": "Çaydüzü Modern Mezbahane ve Nikâh-Kongre Merkezi",
+          "en": "Çaydüzü Modern Slaughterhouse & Wedding-Congress Center"
+        },
+        "status": {
+          "tr": "Planlanan / İhale Aşaması",
+          "en": "Planned / Tender Stage"
+        },
+        "url": "https://bartin.bel.tr/baskan-yalcinkaya-yeni-projeleri-acikladi"
+      },
+      {
+        "name": {
+          "tr": "Ulus Tekstil Kent (50 Milyon TL) & Yeni İtfaiye Binası",
+          "en": "Ulus Textile Kent (50M TRY) & New Fire Station"
+        },
+        "status": {
+          "tr": "Devam Ediyor",
+          "en": "Ongoing"
+        },
+        "url": "https://www.ulus.bel.tr/yeni-itfaiye-ve-fen-isleri-mudurlugu-hizmet-binasindaa-calismalar-devam-ediyor/1699/"
+      },
+      {
+        "name": {
+          "tr": "Kumluca Yüzme Havuzu & Genç Üreticiler Sera Kent (40 Milyon TL)",
+          "en": "Kumluca Swimming Pool & Greenhouse Kent (40M TRY)"
+        },
+        "status": {
+          "tr": "Devam Ediyor",
+          "en": "Ongoing"
+        },
+        "url": "https://www.kumluca.bel.tr/projeler/14"
+      }
+    ]
+  },
+  "section_G_municipalities": {
+    "eyebrow": {
+      "tr": "4 İLÇE VE 4 BELDE · RESMÎ BELEDİYE BAĞLANTILARI",
+      "en": "4 DISTRICTS & 4 TOWNS · OFFICIAL MUNICIPAL LINKS"
+    },
+    "title": {
+      "tr": "Belediyenizi seçin, hizmete ulaşın",
+      "en": "Choose your municipality, access services"
+    },
+    "description": {
+      "tr": "İlçe ve belde bilgileri bu tek Bartın sayfasında; belediyenin güncel hizmetleri için doğrudan kendi resmî sistemine geçebilirsiniz.",
+      "en": "All district and town details on one Bartın page—jump directly to each municipality's official portal."
+    },
+    "district_cards": [
+      {
+        "index": "01 / 04",
+        "name": {
+          "tr": "Merkez (Bartın Belediyesi)",
+          "en": "Center (Bartın Municipality)"
+        },
+        "description": {
+          "tr": "Bartın il merkezindeki belediye hizmetleri ve yerel işlemler.",
+          "en": "Municipal services and local procedures in Bartın city center."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Municipal website ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "02 / 04",
+        "name": {
+          "tr": "Amasra",
+          "en": "Amasra"
+        },
+        "description": {
+          "tr": "Amasra ilçesindeki belediye hizmetleri ve yerel duyurular.",
+          "en": "Municipal services and local announcements in Amasra."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Municipal website ↗"
+            },
+            "url": "https://amasra.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "03 / 04",
+        "name": {
+          "tr": "Ulus",
+          "en": "Ulus"
+        },
+        "description": {
+          "tr": "Ulus ilçesindeki belediye hizmetleri ve yerel duyurular.",
+          "en": "Municipal services and local announcements in Ulus."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Municipal website ↗"
+            },
+            "url": "https://www.ulus.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "04 / 04",
+        "name": {
+          "tr": "Kurucaşile",
+          "en": "Kurucaşile"
+        },
+        "description": {
+          "tr": "Kurucaşile ilçesindeki belediye hizmetleri ve yerel duyurular.",
+          "en": "Municipal services and local announcements in Kurucaşile."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Municipal website ↗"
+            },
+            "url": "https://www.kurucasile.bel.tr/"
+          }
+        ]
+      }
+    ],
+    "town_municipalities_belde_cards": [
+      {
+        "index": "BELDE 01",
+        "name": {
+          "tr": "Abdipaşa Belediyesi (Ulus)",
+          "en": "Abdipaşa Town Municipality (Ulus)"
+        },
+        "description": {
+          "tr": "Ulus ilçesine bağlı Abdipaşa beldesinin belediye hizmetleri.",
+          "en": "Municipal services in Abdipaşa town, Ulus district."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Town website ↗"
+            },
+            "url": "https://www.abdipasa.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "BELDE 02",
+        "name": {
+          "tr": "Hasankadı Belediyesi (Merkez)",
+          "en": "Hasankadı Town Municipality (Center)"
+        },
+        "description": {
+          "tr": "Merkez ilçesine bağlı Hasankadı beldesinin belediye hizmetleri.",
+          "en": "Municipal services in Hasankadı town, central district."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Town website ↗"
+            },
+            "url": "http://www.hasankadi.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "BELDE 03",
+        "name": {
+          "tr": "Kozcağız Belediyesi (Merkez)",
+          "en": "Kozcağız Town Municipality (Center)"
+        },
+        "description": {
+          "tr": "Merkez ilçesine bağlı Kozcağız beldesinin belediye hizmetleri.",
+          "en": "Municipal services in Kozcağız town, central district."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Town website ↗"
+            },
+            "url": "http://www.kozcagiz.bel.tr/"
+          }
+        ]
+      },
+      {
+        "index": "BELDE 04",
+        "name": {
+          "tr": "Kumluca Belediyesi (Ulus)",
+          "en": "Kumluca Town Municipality (Ulus)"
+        },
+        "description": {
+          "tr": "Ulus ilçesine bağlı Kumluca beldesinin belediye hizmetleri.",
+          "en": "Municipal services in Kumluca town, Ulus district."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Belediyenin sitesi ↗",
+              "en": "Town website ↗"
+            },
+            "url": "https://www.kumluca.bel.tr/"
+          }
+        ]
+      }
+    ]
+  },
+  "section_H_red_banner": {
+    "eyebrow": {
+      "tr": "DOĞRU KURUMA BAŞVURUN",
+      "en": "APPLY TO THE RIGHT AUTHORITY"
+    },
+    "title": {
+      "tr": "Mahalle hizmeti mi, köy hizmeti mi?",
+      "en": "Neighborhood service or village service?"
+    },
+    "description": {
+      "tr": "Bartın'da büyükşehir belediyesi yoktur. Belediye sınırları içindeki mahalle hizmetlerini ilçe veya belde belediyeniz yürütür; köylerdeki yol, içme suyu, kanalizasyon ve kırsal imar işleri için Bartın İl Özel İdaresi yetkilidir.",
+      "en": "Bartın does not have a metropolitan municipality. District or town municipalities manage urban neighborhood services, while Bartın Special Provincial Administration handles roads, water, and rural zoning in villages."
+    },
+    "button": {
+      "label": {
+        "tr": "İl Özel İdaresi ↗",
+        "en": "Special Provincial Admin ↗"
+      },
+      "url": "https://www.bartinozelidare.gov.tr/"
+    }
+  },
+  "section_I_find_services_easily": {
+    "eyebrow": {
+      "tr": "GÜNLÜK İŞLEMLER VE TAKİP",
+      "en": "DAILY PROCEDURES & TRACKING"
+    },
+    "title": {
+      "tr": "Belediye hizmetlerini kolayca bulun",
+      "en": "Find municipal services easily"
+    },
+    "description": {
+      "tr": "Duyuruları ve başvuru şartlarını işlemi yapacağınız kurumun güncel sayfasından doğrulayın.",
+      "en": "Verify announcements and requirements directly on the responsible institution's current page."
+    },
+    "cards": [
+      {
+        "number": "01",
+        "title": {
+          "tr": "Su, kanalizasyon ve kesinti duyuruları",
+          "en": "Water, sewerage & outage notices"
+        },
+        "description": {
+          "tr": "Su aboneliği ön başvurusu, devir/fesih işlemleri ve arıza bildirimleri (Alo 185).",
+          "en": "Water subscription applications, transfers, cancellations, and fault reports (Alo 185)."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Abonelik başvurusu ↗",
+              "en": "Subscription request ↗"
+            },
+            "url": "https://bartin.bel.tr/e-belediye"
+          },
+          {
+            "label": {
+              "tr": "Duyurular ↗",
+              "en": "Announcements ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "02",
+        "title": {
+          "tr": "Meclis kararları ve ihaleler",
+          "en": "Council decisions & tenders"
+        },
+        "description": {
+          "tr": "Belediye meclisi gündem ve karar özetleri ile güncel ihale ve doğrudan temin ilanları.",
+          "en": "Municipal council agendas, decision summaries, public tenders, and direct procurements."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Meclis belgeleri ↗",
+              "en": "Council records ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          },
+          {
+            "label": {
+              "tr": "Belediye duyuruları ↗",
+              "en": "Municipal notices ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "title": {
+          "tr": "Emlak vergisi ve işyeri ruhsatı",
+          "en": "Property tax & business license"
+        },
+        "description": {
+          "tr": "Emlak beyanı, rayiç bedel sorgulama ve Ruhsat ve Denetim Müdürlüğü işyeri ruhsat işlemleri.",
+          "en": "Property tax declarations, market value lookup, and business opening license procedures."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "E-Belediye ↗",
+              "en": "E-Municipality ↗"
+            },
+            "url": "https://bartin.bel.tr/e-belediye"
+          },
+          {
+            "label": {
+              "tr": "e-Devlet işlemleri ↗",
+              "en": "e-Devlet services ↗"
+            },
+            "url": "https://www.turkiye.gov.tr/bartin-belediyesi"
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "title": {
+          "tr": "Kentsel dönüşüm ve afet hazırlığı",
+          "en": "Urban renewal & disaster readiness"
+        },
+        "description": {
+          "tr": "Afet İşleri ve Risk Yönetimi Müdürlüğü ile İtfaiye (112) acil müdahale ve toplanma bilgileri.",
+          "en": "Disaster Affairs & Risk Management Directorate and Fire Department (112) emergency info."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Toplanma alanı sorgula ↗",
+              "en": "Assembly areas (e-Devlet) ↗"
+            },
+            "url": "https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama"
+          },
+          {
+            "label": {
+              "tr": "Belediye duyuruları ↗",
+              "en": "Municipal notices ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "05",
+        "title": {
+          "tr": "Atık, geri dönüşüm ve sokak hayvanları",
+          "en": "Waste, recycling & stray animals"
+        },
+        "description": {
+          "tr": "Temizlik hizmetleri ile Gürgenpınarı Sahipsiz Hayvan Bakımevi randevu hattı (0378 227 18 68).",
+          "en": "Waste management and Gürgenpınarı Stray Animal Shelter appointments (+90 378 227 18 68)."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "İlgili birimi sor ↗",
+              "en": "Veterinary unit ↗"
+            },
+            "url": "https://bartin.bel.tr/sahipsiz-kediler-icin-ucretsiz-hizmet"
+          },
+          {
+            "label": {
+              "tr": "Çevre duyuruları ↗",
+              "en": "Environment notices ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "06",
+        "title": {
+          "tr": "Kurslar, spor okulları ve nikâh",
+          "en": "Courses, sports schools & marriage"
+        },
+        "description": {
+          "tr": "Kültür ve Sosyal İşler Müdürlüğü (0378 228 04 95) kurs kayıtları ve Evlendirme Memurluğu.",
+          "en": "Culture & Social Affairs (+90 378 228 04 95) course registrations and Marriage Office."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Kayıt ve ilanlar ↗",
+              "en": "Courses & notices ↗"
+            },
+            "url": "https://bartin.bel.tr/her-yastan-vatandasimizi-kultur-ve-sanatla-bulusturuyoruz"
+          },
+          {
+            "label": {
+              "tr": "Evlendirme birimi ↗",
+              "en": "Marriage office ↗"
+            },
+            "url": "https://bartin.bel.tr/iletisim"
+          }
+        ]
+      }
+    ]
+  },
+  "section_J_other_city_services": {
+    "eyebrow": {
+      "tr": "KENT YAŞAMINDA EN ÇOK ARANANLAR",
+      "en": "MOST SEARCHED CITY SERVICES"
+    },
+    "title": {
+      "tr": "Diğer başvuru ve kent hizmetleri",
+      "en": "Other applications & city services"
+    },
+    "description": {
+      "tr": "Yerel hizmetin bulunmadığı ilçelerde doğru kuruma ulaşmak için resmî yönlendirmeleri kullanın.",
+      "en": "Use official links to reach the right authority across Bartın's districts and towns."
+    },
+    "cards": [
+      {
+        "number": "01",
+        "title": {
+          "tr": "Cenaze ve mezarlık işlemleri",
+          "en": "Funeral & cemetery services"
+        },
+        "description": {
+          "tr": "Defin hazırlıkları, cenaze nakil desteği (188) ve günlük vefat ilanları.",
+          "en": "Burial preparation, funeral transport (188), and daily obituary notices."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Mezarlık birimi ↗",
+              "en": "Cemetery unit ↗"
+            },
+            "url": "https://bartin.bel.tr/iletisim"
+          },
+          {
+            "label": {
+              "tr": "Vefat ilanları ↗",
+              "en": "Obituary notices ↗"
+            },
+            "url": "https://bartin.bel.tr/vefat-ilanlari"
+          }
+        ]
+      },
+      {
+        "number": "02",
+        "title": {
+          "tr": "Semt pazarları ve zabıta",
+          "en": "Public markets & municipal police"
+        },
+        "description": {
+          "tr": "Salı-Cuma ve Pazar pazarları denetimi, kaldırım düzeni ve Alo 153 Zabıta hattı.",
+          "en": "Market inspections, sidewalk compliance, and Alo 153 Municipal Police line."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Pazar duyuruları ↗",
+              "en": "Market notices ↗"
+            },
+            "url": "https://bartin.bel.tr/zabita-ve-ruhsat-denetim-mudurlugu-ekiplerinden-kent-genelinde-siki-denetim"
+          },
+          {
+            "label": {
+              "tr": "Zabıtaya ulaşın ↗",
+              "en": "Contact Zabıta ↗"
+            },
+            "url": "https://bartin.bel.tr/iletisim"
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "title": {
+          "tr": "Otoparklar ve sahil tesisleri",
+          "en": "Parking & coastal facilities"
+        },
+        "description": {
+          "tr": "İnkumu sahil düzenlemeleri, parklar, Amasra otopark ve tesis tarifeleri.",
+          "en": "İnkumu coastal facilities, parks, and Amasra municipal parking/facility tariffs."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Tarifeler ve belgeler ↗",
+              "en": "Tariffs & documents ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          },
+          {
+            "label": {
+              "tr": "Tesis bilgisi ↗",
+              "en": "Facility info ↗"
+            },
+            "url": "https://amasra.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "title": {
+          "tr": "Yaşlı, engelli ve evde destek",
+          "en": "Elderly, disability & home care"
+        },
+        "description": {
+          "tr": "Evde bakım onarım, medikal ekipman desteği ve akülü sandalye şarj istasyonu.",
+          "en": "Home care repairs, medical equipment aid, and wheelchair charging station."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Sosyal yardım birimi ↗",
+              "en": "Social aid unit ↗"
+            },
+            "url": "https://bartin.bel.tr/yalcinkaya-calisiyor-bartin-kazaniyor"
+          },
+          {
+            "label": {
+              "tr": "İlçe e-hizmetleri ↗",
+              "en": "District e-services ↗"
+            },
+            "url": "https://www.turkiye.gov.tr/bartin-belediyeleri"
+          }
+        ]
+      },
+      {
+        "number": "05",
+        "title": {
+          "tr": "Gençlik, kütüphane ve internet",
+          "en": "Youth, library & free Wi-Fi"
+        },
+        "description": {
+          "tr": "Bartın Belediyesi Gençlik Merkezi, etüt salonları, e-spor ve kamusal ücretsiz Wi-Fi.",
+          "en": "Bartın Municipality Youth Center, study halls, e-sports, and free public Wi-Fi."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Etkinlik ve ilanlar ↗",
+              "en": "Events & notices ↗"
+            },
+            "url": "https://bartin.bel.tr/bartin-belediyesi-genclik-merkezi-duzenlenen-torenle-hizmete-acildi"
+          },
+          {
+            "label": {
+              "tr": "Bilgi isteyin ↗",
+              "en": "Request info ↗"
+            },
+            "url": "https://bartin.bel.tr/iletisim"
+          }
+        ]
+      },
+      {
+        "number": "06",
+        "title": {
+          "tr": "CİMER, Açık Kapı ve bilgi edinme",
+          "en": "CİMER, Open Door & info requests"
+        },
+        "description": {
+          "tr": "Cumhurbaşkanlığı İletişim Merkezi (150) ve Bartın Valiliği Açık Kapı (0378 227 10 24).",
+          "en": "Presidency Communication Center (150) and Bartın Governorship Open Door (+90 378 227 10 24)."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "CİMER başvurusu ↗",
+              "en": "CİMER application ↗"
+            },
+            "url": "https://www.cimer.gov.tr/"
+          },
+          {
+            "label": {
+              "tr": "Açık Kapı ↗",
+              "en": "Open Door ↗"
+            },
+            "url": "https://www.bartin.gov.tr/acik-kapi-sube-mudurlugu"
+          }
+        ]
+      },
+      {
+        "number": "07",
+        "title": {
+          "tr": "Hal fiyatları ve kırsal destekler",
+          "en": "Wholesale market & rural support"
+        },
+        "description": {
+          "tr": "Bartın İl Özel İdaresi kırsal tarım destekleri ve Belediye Hal Müdürlüğü hizmetleri.",
+          "en": "Bartın Special Provincial Administration rural agricultural support and municipal wholesale hall."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "İl Özel İdaresi ↗",
+              "en": "Special Provincial Admin ↗"
+            },
+            "url": "https://www.bartinozelidare.gov.tr/"
+          },
+          {
+            "label": {
+              "tr": "Belediye duyuruları ↗",
+              "en": "Municipal notices ↗"
+            },
+            "url": "https://bartin.bel.tr/"
+          }
+        ]
+      },
+      {
+        "number": "08",
+        "title": {
+          "tr": "Tabela, reklam ve işgaliye",
+          "en": "Signage, advertising & occupancy"
+        },
+        "description": {
+          "tr": "İlan-reklam vergisi beyanı, işgaliye izinleri ve elektrik/doğalgaz acil hatları (186 / 187).",
+          "en": "Ad tax declarations, occupancy permits, and electricity/gas emergency lines (186 / 187)."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "E-Belediye ↗",
+              "en": "E-Municipality ↗"
+            },
+            "url": "https://bartin.bel.tr/e-belediye"
+          },
+          {
+            "label": {
+              "tr": "Yetkili birimi bulun ↗",
+              "en": "Find responsible unit ↗"
+            },
+            "url": "https://bartin.bel.tr/iletisim"
+          }
+        ]
+      }
+    ]
+  },
+  "section_K_local_business_selection_bottom": {
+    "note": "section_D_local_business_selection_top ile aynı 3 kartlı yapı (HELLO MY ÖNERİYOR, SPONSORLU TANITIM ALANI, AYLIK SPONSOR ALANI)"
+  },
+  "section_L_explore_bartin_guides": {
+    "eyebrow": {
+      "tr": "KEŞFETMEYE DEVAM ET",
+      "en": "KEEP EXPLORING"
+    },
+    "title": {
+      "tr": "Bartın Rehberini Keşfet",
+      "en": "Explore the Bartın Guide"
+    },
+    "description": {
+      "tr": "Karadeniz’in kıyısından kentin yaşamına uzanan 15 ana konu — merak ettiğin rehberi seç.",
+      "en": "15 core topics from the Black Sea coast to everyday city life—pick the guide you want to explore."
+    },
+    "sub_eyebrow": {
+      "tr": "BARTIN’IN 15 ANA REHBERİ",
+      "en": "BARTIN'S 15 MAIN GUIDES"
+    },
+    "cards": [
+      {
+        "title": {
+          "tr": "Gezilecek Yerler",
+          "en": "Places to Visit"
+        },
+        "subtitle": {
+          "tr": "Doğa ve keşif",
+          "en": "Nature & discovery"
+        }
+      },
+      {
+        "title": {
+          "tr": "Tatil Planlayıcı",
+          "en": "Trip Planner"
+        },
+        "subtitle": {
+          "tr": "Rotanı oluştur",
+          "en": "Build your route"
+        }
+      },
+      {
+        "title": {
+          "tr": "Etkinlik & Deneyimler",
+          "en": "Events & Experiences"
+        },
+        "subtitle": {
+          "tr": "Şehirde yaşam",
+          "en": "City life"
+        }
+      },
+      {
+        "title": {
+          "tr": "Restoranlar",
+          "en": "Restaurants"
+        },
+        "subtitle": {
+          "tr": "Yerel lezzetler",
+          "en": "Local flavors"
+        }
+      },
+      {
+        "title": {
+          "tr": "Konaklama",
+          "en": "Accommodation"
+        },
+        "subtitle": {
+          "tr": "Konforlu duraklar",
+          "en": "Comfortable stays"
+        }
+      },
+      {
+        "title": {
+          "tr": "Deniz & Plajlar",
+          "en": "Sea & Beaches"
+        },
+        "subtitle": {
+          "tr": "Karadeniz kıyıları",
+          "en": "Black Sea shores"
+        }
+      },
+      {
+        "title": {
+          "tr": "Ulaşım",
+          "en": "Transportation"
+        },
+        "subtitle": {
+          "tr": "Yolculuk rehberi",
+          "en": "Travel guide"
+        }
+      },
+      {
+        "title": {
+          "tr": "Tarih & Kültür",
+          "en": "History & Culture"
+        },
+        "subtitle": {
+          "tr": "Kentin mirası",
+          "en": "City heritage"
+        }
+      },
+      {
+        "title": {
+          "tr": "Alışveriş",
+          "en": "Shopping"
+        },
+        "subtitle": {
+          "tr": "Çarşı ve pazarlar",
+          "en": "Bazaars & markets"
+        }
+      },
+      {
+        "title": {
+          "tr": "Eğitim",
+          "en": "Education"
+        },
+        "subtitle": {
+          "tr": "Okul ve üniversite",
+          "en": "Schools & university"
+        }
+      },
+      {
+        "title": {
+          "tr": "Sağlık & Yaşam",
+          "en": "Health & Living"
+        },
+        "subtitle": {
+          "tr": "Sağlık rehberine git",
+          "en": "Go to health guide"
+        }
+      },
+      {
+        "title": {
+          "tr": "Ekonomi & OSB",
+          "en": "Economy & Industry"
+        },
+        "subtitle": {
+          "tr": "Üretim ve sanayi",
+          "en": "Production & OIZ"
+        }
+      },
+      {
+        "title": {
+          "tr": "Belediyecilik & Projeler",
+          "en": "Municipalities & Projects"
+        },
+        "subtitle": {
+          "tr": "Kent hizmetleri",
+          "en": "City services"
+        }
+      },
+      {
+        "title": {
+          "tr": "Spor",
+          "en": "Sports"
+        },
+        "subtitle": {
+          "tr": "Tesis ve etkinlikler",
+          "en": "Facilities & events"
+        }
+      },
+      {
+        "title": {
+          "tr": "Hakkında",
+          "en": "About"
+        },
+        "subtitle": {
+          "tr": "Şehri yakından tanı",
+          "en": "Get to know the city"
+        }
+      }
+    ]
+  }
+}

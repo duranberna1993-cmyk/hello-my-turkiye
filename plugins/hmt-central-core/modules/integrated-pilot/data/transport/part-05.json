@@ -1,0 +1,351 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "transport",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Ulaşım Rehberi",
+        "summary": "Zonguldak’a karayolu, demiryolu ve Çaycuma/Saltukova üzerinden havayoluyla erişim seçenekleri bulunur.",
+        "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü, ilde karayolu bağlantılarının yanı sıra Zonguldak garının demiryolu ulaşımındaki rolünü ve Çaycuma/Saltukova havaalanını tanıtır. İl içi ve şehirler arası seyahatlerde güncel tren, otobüs ve uçuş saatleri ilgili işletmecilerden kontrol edilmelidir. Limanlar ağırlıklı olarak yük taşımacılığına hizmet verir; düzenli yolcu feribotu varmış gibi değerlendirilmemelidir.",
+        "sources": [
+          "https://www.dhmi.gov.tr/Sayfalar/Havalimani/Caycuma/IletisimBilgileri.aspx",
+          "https://ebilet.tcddtasimacilik.gov.tr/",
+          "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html",
+          "https://zonguldakhavalimani.com.tr/",
+          "https://www.zonguldak.bel.tr/iletisim/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Geliş ve son bağlantıyı birlikte planlayın",
+            "paragraphs": [
+              "İlçeye gidecekseniz şehirler arası biletinizi almadan önce otogardan, istasyondan veya Saltukova’daki havalimanından son durağa nasıl ulaşacağınızı öğrenin. Geç varışlarda bağlantının bekleme süresi ve alternatif araç seçeneği bilet fiyatı kadar belirleyici olabilir."
+            ]
+          },
+          {
+            "heading": "Aynı gün ilçe gezileri",
+            "paragraphs": [
+              "Merkez, Çaycuma/Filyos ve Ereğli duraklarını plan üzerinde ayrı tutun. Toplu taşımada gidiş kadar dönüşü de kontrol edin. Araçla seyahat ediyorsanız ilk durağın otoparkına yönlenin, ardından aynı bölgedeki ziyaretleri yürüyerek birleştirmeyi düşünün."
+            ]
+          },
+          {
+            "heading": "Şehir içi otobüs ve dolmuş",
+            "paragraphs": [
+              "Merkezde durak, yön ve hareket saatini belediyenin duyurularından kontrol edin. Kozlu ve Kilimli gibi farklı belediye sınırlarına geçerken ilgili hattın ve dönüş durağının adını öğrenin."
+            ],
+            "links": [
+              {
+                "label": "Belediye ve otobüs bilgileri",
+                "url": "https://www.zonguldak.bel.tr/iletisim/"
+              }
+            ]
+          },
+          {
+            "heading": "Otogar ve şehirler arası otobüs",
+            "paragraphs": [
+              "Bileti alırken kalkış ve varış noktasının il merkezi mi yoksa bir ilçe terminali mi olduğunu kontrol edin. Akşam varışlarında otogardan konaklama yerine son bağlantıyı önceden planlayın."
+            ],
+            "links": [
+              {
+                "label": "Otogara yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+%C5%9Eehirleraras%C4%B1+Otob%C3%BCs+Terminali"
+              },
+              {
+                "label": "Resmî ulaşım rehberi",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+              }
+            ]
+          },
+          {
+            "heading": "Taksi ve transfer",
+            "paragraphs": [
+              "Alınacağınız adresi açıkça paylaşın. İlçeler arası ya da havalimanı transferinde araç uygunluğunu, bagaj kapasitesini ve ücretlendirmeyi hareketten önce işletmeye sorun."
+            ],
+            "links": [
+              {
+                "label": "Haritada taksi durağı ara",
+                "url": "https://www.google.com/maps/search/?api=1&query=Taksi+duraklar%C4%B1%2C+Zonguldak+Merkez"
+              }
+            ]
+          },
+          {
+            "heading": "Araç kiralama ve otopark",
+            "paragraphs": [
+              "Teslim alacağınız nokta ile aracı geri vereceğiniz adresi kontrol edin. Tek yön, kilometre, depozito ve sürücü koşullarını sorun. Merkezde ilk ziyaret noktanıza yakın otopark belirleyip çevredeki durakları yürüyerek birleştirebilirsiniz."
+            ],
+            "links": [
+              {
+                "label": "Haritada araç kiralama ara",
+                "url": "https://www.google.com/maps/search/?api=1&query=Ara%C3%A7+kiralama%2C+Zonguldak"
+              },
+              {
+                "label": "Haritada otopark ara",
+                "url": "https://www.google.com/maps/search/?api=1&query=Otopark%2C+Zonguldak+Merkez"
+              }
+            ]
+          },
+          {
+            "heading": "Tren ve istasyon",
+            "paragraphs": [
+              "Zonguldak Garı’ndan bölgesel tren planlarken ilgili durak ve güne ait seferi TCDD Taşımacılık üzerinden sorgulayın. İstasyona gidiş ile vardığınız yerdeki son bağlantıyı plana ekleyin."
+            ],
+            "links": [
+              {
+                "label": "TCDD sefer ve bilet",
+                "url": "https://ebilet.tcddtasimacilik.gov.tr/"
+              },
+              {
+                "label": "Gara yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Gar%C4%B1"
+              }
+            ]
+          },
+          {
+            "heading": "Zonguldak Havalimanı",
+            "paragraphs": [
+              "Havalimanı Çaycuma’nın Saltukova beldesindedir. Uçuşu seçerken yalnızca merkeze değil, asıl gideceğiniz ilçeye olan bağlantıya bakın. Uçuş saatini ve servis seçeneğini operatör kanallarından teyit edin."
+            ],
+            "links": [
+              {
+                "label": "Havalimanı bilgileri",
+                "url": "https://zonguldakhavalimani.com.tr/"
+              },
+              {
+                "label": "Havalimanına yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Havaliman%C4%B1%2C+Saltukova"
+              }
+            ]
+          },
+          {
+            "heading": "İlçeler ve özel araç rotaları",
+            "paragraphs": [
+              "Filyos, Devrek veya Karadeniz Ereğli’ye giderken gidiş yolunu ayrı ayrı açın. Toplu taşımada dönüş durağını ve son seferi, özel araçta ziyaret noktası çevresindeki park ve yol koşullarını kontrol edin."
+            ],
+            "links": [
+              {
+                "label": "Filyos",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Filyos%2C+%C3%87aycuma"
+              },
+              {
+                "label": "Devrek",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Devrek%2C+Zonguldak"
+              },
+              {
+                "label": "Karadeniz Ereğli",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Karadeniz+Ere%C4%9Fli%2C+Zonguldak"
+              }
+            ]
+          },
+          {
+            "heading": "Kıyı ve deniz ulaşımı",
+            "paragraphs": [
+              "Kıyı gezisi ile yolcu taşımacılığını ayrı değerlendirin. Filyos ve Karadeniz Ereğli’ye gezi planı yaparken karayolu veya elverişli toplu taşıma bağlantısını temel alın. Bir deniz seferi görürseniz işletmeci ve tarihe göre doğrulayın."
+            ],
+            "links": [
+              {
+                "label": "İl ulaşım bilgileri",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Getting to and Around Zonguldak",
+        "summary": "Zonguldak has road and rail links and air access through the Çaycuma/Saltukova airport.",
+        "content": "The provincial Directorate of Culture and Tourism describes Zonguldak’s road connections, its railway station and the airport in the Çaycuma/Saltukova area. Travelers should confirm current train, coach and flight schedules directly with operators. The province’s ports primarily serve freight; they should not be presented as regular passenger ferry connections.",
+        "sources": [
+          "https://www.dhmi.gov.tr/Sayfalar/Havalimani/Caycuma/IletisimBilgileri.aspx",
+          "https://ebilet.tcddtasimacilik.gov.tr/",
+          "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html",
+          "https://zonguldakhavalimani.com.tr/",
+          "https://www.zonguldak.bel.tr/iletisim/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Plan the last leg as well as arrival",
+            "paragraphs": [
+              "Before booking intercity travel, check how you will reach your final district from the coach terminal, railway station or airport at Saltukova. For late arrivals, waiting time for connections and backup transport can matter as much as the fare."
+            ]
+          },
+          {
+            "heading": "Day trips between districts",
+            "paragraphs": [
+              "Treat central Zonguldak, Çaycuma/Filyos and Ereğli as separate stops on the map. Check the return service as carefully as the outbound journey. If driving, locate parking at the first stop and consider covering nearby points on foot."
+            ]
+          },
+          {
+            "heading": "City buses and minibuses",
+            "paragraphs": [
+              "Check municipal notices for stops, directions and departure times. When crossing into a different municipality, such as Kozlu or Kilimli, look up the specific service and return stop."
+            ],
+            "links": [
+              {
+                "label": "Municipal and bus information",
+                "url": "https://www.zonguldak.bel.tr/iletisim/"
+              }
+            ]
+          },
+          {
+            "heading": "Coach terminal and intercity buses",
+            "paragraphs": [
+              "Check whether the ticket uses the terminal in the city centre or one in a district. For an evening arrival, plan the onward trip from the terminal before you leave."
+            ],
+            "links": [
+              {
+                "label": "Directions to the coach terminal",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+%C5%9Eehirleraras%C4%B1+Otob%C3%BCs+Terminali"
+              },
+              {
+                "label": "Official transport guide",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+              }
+            ]
+          },
+          {
+            "heading": "Taxis and transfers",
+            "paragraphs": [
+              "Give a clear pickup address. For an airport transfer or a trip between districts, ask the operator about availability, luggage capacity and pricing before departure."
+            ],
+            "links": [
+              {
+                "label": "Find taxi stands on the map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Taksi+duraklar%C4%B1%2C+Zonguldak+Merkez"
+              }
+            ]
+          },
+          {
+            "heading": "Car hire and parking",
+            "paragraphs": [
+              "Confirm the pickup and return addresses. Ask about one-way hire, mileage, deposit and driver requirements. In the city centre, find parking near your first stop and consider walking to nearby places."
+            ],
+            "links": [
+              {
+                "label": "Find car hire on the map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Ara%C3%A7+kiralama%2C+Zonguldak"
+              },
+              {
+                "label": "Find parking on the map",
+                "url": "https://www.google.com/maps/search/?api=1&query=Otopark%2C+Zonguldak+Merkez"
+              }
+            ]
+          },
+          {
+            "heading": "Rail and the station",
+            "paragraphs": [
+              "For a regional train from Zonguldak Station, check the service for your date and stop with TCDD Taşımacılık. Plan the journey to the station and the onward connection after arrival."
+            ],
+            "links": [
+              {
+                "label": "TCDD trains and tickets",
+                "url": "https://ebilet.tcddtasimacilik.gov.tr/"
+              },
+              {
+                "label": "Directions to the station",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Gar%C4%B1"
+              }
+            ]
+          },
+          {
+            "heading": "Zonguldak Airport",
+            "paragraphs": [
+              "The airport is at Saltukova in the Çaycuma district. When choosing a flight, check connections to your actual destination as well as into the city. Confirm flight times and transfer options with the operators."
+            ],
+            "links": [
+              {
+                "label": "Airport information",
+                "url": "https://zonguldakhavalimani.com.tr/"
+              },
+              {
+                "label": "Directions to the airport",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Havaliman%C4%B1%2C+Saltukova"
+              }
+            ]
+          },
+          {
+            "heading": "Districts and driving routes",
+            "paragraphs": [
+              "Open directions separately for Filyos, Devrek or Karadeniz Ereğli. For public transport, check the return stop and last service. When driving, check parking and road conditions near the place you intend to visit."
+            ],
+            "links": [
+              {
+                "label": "Filyos",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Filyos%2C+%C3%87aycuma"
+              },
+              {
+                "label": "Devrek",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Devrek%2C+Zonguldak"
+              },
+              {
+                "label": "Karadeniz Ereğli",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Karadeniz+Ere%C4%9Fli%2C+Zonguldak"
+              }
+            ]
+          },
+          {
+            "heading": "Coastal visits and passenger services",
+            "paragraphs": [
+              "Plan coastal visits separately from passenger transport. For Filyos and Karadeniz Ereğli, base the trip on road or suitable public transport connections. If you find a boat service, verify the operator and departure date."
+            ],
+            "links": [
+              {
+                "label": "Provincial transport information",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

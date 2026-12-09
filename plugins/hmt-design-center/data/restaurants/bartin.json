@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "province": "bartin",
+  "province_name": "Bartın",
+  "language": "tr",
+  "updated": "2026-12-08",
+  "seo": {
+    "focus_keyword": "Bartın restoranlar",
+    "title": "Bartın Restoranlar ve Yeme-İçme Rehberi | Hello My Türkiye",
+    "description": "Bartın yöresel lezzet rehberini ve yayımlanmış restoran kayıtlarını keşfedin. İlçelere göre yemek duraklarını karşılaştırın."
+  },
+  "hero": {
+    "kicker": "ŞEHRİN SOFRASI · YÖRESEL LEZZETLER",
+    "heading": "Bartın Restoranlar ve Yeme-İçme Rehberi",
+    "summary": "Yöresel tatları, yemek duraklarını ve yayımlanmış işletme kayıtlarını keşfedin. Gitmeden önce menüleri teyit edin.",
+    "cta": "Bartın restoranlarını keşfet",
+    "image_id": 9540,
+    "alt": "Temsili Türk mutfağı sofrası; işletme fotoğrafı değildir"
+  },
+  "sources": [
+    {
+      "id": "mutfak",
+      "title": "Bartın İl Kültür ve Turizm Müdürlüğü / Kültür Portalı",
+      "url": "https://bartin.ktb.gov.tr/TR-68984/bartin-mutfagi.html"
+    },
+    {
+      "id": "mantı",
+      "title": "Bartın İl Kültür ve Turizm Müdürlüğü / Kültür Portalı",
+      "url": "https://bartin.ktb.gov.tr/TR-340227/pirincli-bartin-mantisi.html"
+    },
+    {
+      "id": "hafta",
+      "title": "Bartın İl Kültür ve Turizm Müdürlüğü / Kültür Portalı",
+      "url": "https://bartin.ktb.gov.tr/TR-456428/valimiz-dr-nurtac-arslan-21-27-mayis-tarihleri-arasinda-cesitli-etkinliklerle-kutlanacak-olan-turk-mutfagi-haftasinin-acilis-programina-katildi.html"
+    },
+    {
+      "id": "kofte",
+      "title": "Bartın İl Kültür ve Turizm Müdürlüğü / Kültür Portalı",
+      "url": "https://bartin.ktb.gov.tr/TR-407976/ilimizin-bir-yoresel-yemegi-daha-cografi-isaret-tescil-belgesi-aldi.html"
+    },
+    {
+      "id": "salata",
+      "title": "Bartın İl Kültür ve Turizm Müdürlüğü / Kültür Portalı",
+      "url": "https://beta.kulturportali.gov.tr/turkiye/bartin/neyenir/amasra-salatasi"
+    }
+  ],
+  "editorial": {
+    "kicker": "ŞEHRİN TADINI KEŞFET",
+    "title": "Bartın Yöresel Mutfak ve Lezzet Rehberi",
+    "intro": [
+      "Bartın mutfağında Karadeniz kıyı sofraları, ev yapımı çorbalar, hamur işleri ve yerel ürünler buluşur. Amasra salatası ve pirinçli mantıyla başlayan keşfinizi yöresel lokantalarda sürdürebilirsiniz.",
+      "Bartın merkezde çarşı ve pazar gezisini öğle yemeğiyle birleştirin; Amasra, Çakraz ve İnkumu kıyılarında deniz mutfağına göz atın. Her lezzetin her menüde bulunmadığını unutmayın."
+    ],
+    "culture_kicker": "YEREL SOFRALAR",
+    "culture_title": "Bartın Sofrasının Hikâyesi",
+    "culture": [
+      "Pirinçli mantı ve pumpum çorbası Bartın ev mutfağının geleneklerini yansıtır. Yöresel mutfak tanıtımlarında fesleğenli gözleme, kaha tatlısı ve Kumluca helvası da yer alır.",
+      "Kıyıda balık ve Amasra salatası, iç kesimlerde yerel yemekler ve pazarlar şehri farklı yönleriyle keşfetmenizi sağlar."
+    ],
+    "specialties": [
+      {
+        "name": "Fesleğenli Bartın Gözlemesi",
+        "category": "Fırın ve hamur işi",
+        "description": "Fesleğenli gözleme, yerel mutfak tanıtımlarında yer alan yöresel hamur işlerindendir. Fırın ve ev yemeği duraklarında günün ürünlerini sorun.",
+        "source": "hafta"
+      },
+      {
+        "name": "Bartın Şapşap Köftesi",
+        "category": "Coğrafi işaret",
+        "description": "Bartın’ın coğrafi işaretle tescillenmiş köfte çeşididir. Yöresel tarifle hazırlanan köfteyi menülerde arayabilirsiniz.",
+        "source": "kofte"
+      },
+      {
+        "name": "Kumluca Helvası",
+        "category": "Tatlı",
+        "description": "Cevizli ve fındıklı çeşitleriyle yöresel mutfak buluşmalarında tanıtılır. Ulus ve Kumluca çevresindeki yerel ürünleri keşfederken bu tatlıyı da sorabilirsiniz.",
+        "source": "hafta"
+      },
+      {
+        "name": "Kaha Tatlısı",
+        "category": "Geleneksel tatlı",
+        "description": "Bartın’ın yöresel mutfak etkinliklerinde yer alan tatlılardan biridir. Geleneksel tatlıları tanımak isteyenler için yerel pastane ve ev mutfağı durakları değerlendirilebilir.",
+        "source": "hafta"
+      },
+      {
+        "name": "Keşkek",
+        "category": "Paylaşım sofrası",
+        "description": "Bartın’ın yöresel yemek tanıtımlarında yer alan keşkek, Drahna bölgesindeki geleneksel şenliklerde de öne çıkar. Günlük olarak sunulmayabilir.",
+        "source": "hafta"
+      },
+      {
+        "name": "Karadeniz Balıkları",
+        "category": "Deniz mutfağı",
+        "description": "Amasra, Çakraz ve İnkumu kıyısında balık sofraları geziye eşlik edebilir. Tür ve fiyatlar mevsime göre değiştiğinden menüyü işletmeden teyit edin.",
+        "source": "mutfak"
+      }
+    ],
+    "districts_title": "Bartın İlçe İlçe Yeme-İçme Keşfi",
+    "districts_kicker": "İLÇE İLÇE · Bartın",
+    "districts": [
+      {
+        "name": "Merkez",
+        "description": "Galla Pazarı ve tarihî sokaklarda dolaştıktan sonra merkezdeki lokanta, fırın ve kafelere göz atın. İnkumu ve Kozcağız kayıtlarını da Merkez filtresinde bulabilirsiniz."
+      },
+      {
+        "name": "Amasra",
+        "description": "Küçük ve Büyük Liman çevresinde kıyı sofralarını keşfedin. Çakraz yönüne gitmeyi planlıyorsanız yemek durağınızı da Amasra ilçe filtresinden seçin."
+      },
+      {
+        "name": "Ulus",
+        "description": "Küre Dağları çevresindeki doğa rotalarından önce veya sonra ilçedeki lokantaları değerlendirin. Kumluca ve Abdipaşa seçenekleri Ulus filtresindedir."
+      },
+      {
+        "name": "Kurucaşile",
+        "description": "Ahşap tekne geleneğini ve limanı tanıdıktan sonra ilçedeki kayıtlı lokantalara göz atın. Sezon dışında çalışma saatlerini teyit edin."
+      }
+    ],
+    "tips_title": "Güzel Bir Yemek Molası İçin",
+    "tips": [
+      {
+        "title": "Sofranın havası",
+        "text": "Grubunuza ve gezi temponuza uygun bir mekân seçin."
+      },
+      {
+        "title": "Yöresel tat peşinde",
+        "text": "Günün menüsünü, malzemeleri ve alerjenleri işletmeden öğrenin."
+      },
+      {
+        "title": "Geziyle yemeği birleştirin",
+        "text": "Yola çıkmadan önce adresi ve ulaşım seçeneklerini karşılaştırın."
+      }
+    ],
+    "routes_title": "Bartın Lezzet Rotaları",
+    "routes": [
+      {
+        "name": "Merkez çarşı ve öğle yemeği",
+        "text": "Tarihî merkezi ve pazarı keşfettikten sonra yakın bir lokantada mola verin."
+      },
+      {
+        "name": "Amasra kıyısı ve Ulus doğası",
+        "text": "Kıyı ve iç kesim rotalarına ayrı günler ayırın; gezi noktalarına yakın yemek duraklarını seçin."
+      }
+    ],
+    "faqs_title": "Bartın Yeme-İçme Hakkında Sık Sorulanlar",
+    "faqs": [
+      {
+        "question": "Yöresel yemekleri nerede bulabilirim?",
+        "answer": "Günün menüsünü ve yöresel tarifleri işletmeye sorun."
+      },
+      {
+        "question": "Restoranları nasıl filtrelerim?",
+        "answer": "İlçe veya lezzet kategorisini seçin. Türü belirtilmemiş işletmeler Diğer altında görünür."
+      },
+      {
+        "question": "İşletmemi ekleyebilir miyim?",
+        "answer": "Ücretsiz işletme kaydı oluşturabilir veya mevcut kaydı sahiplenebilirsiniz."
+      },
+      {
+        "question": "Fiyatlar ve menüler güncel mi?",
+        "answer": "Güncel fiyat ve menüyü doğrudan işletmeden teyit edin."
+      }
+    ],
+    "featured_dishes": [
+      {
+        "id": "amasra-salatasi",
+        "title": "Amasra Salatası",
+        "description": "Amasra’nın renkli ve özenli salatası, Karadeniz kıyısındaki balık sofralarının sevilen eşlikçisidir.",
+        "media_id": 0,
+        "alt": "Amasra Salatası",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/amasra-salatasi",
+        "image_file": "amasra-salatasi.webp"
+      },
+      {
+        "id": "pirincli-bartin-mantisi",
+        "title": "Pirinçli Bartın Mantısı",
+        "description": "Bartın mutfağının kendine özgü mantısı, şehrin geleneksel sofralarının öne çıkan lezzetlerindendir.",
+        "media_id": 0,
+        "alt": "Pirinçli Bartın Mantısı",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/pirincli-bartin-mantisi---bartin-pirincli-mantisi",
+        "image_file": "pirincli-bartin-mantisi.webp"
+      },
+      {
+        "id": "pumpum-corbasi",
+        "title": "Pumpum Çorbası",
+        "description": "Bartın’ın ev mutfağını yansıtan bu sıcak çorba, yöresel sofraların sevilen klasiklerindendir.",
+        "media_id": 0,
+        "alt": "Pumpum Çorbası",
+        "source_url": "https://www.kulturportali.gov.tr/turkiye/bartin/neyenir/pumpum-corbasi",
+        "image_file": "pumpum-corbasi.webp"
+      }
+    ],
+    "featured_dishes_title": "Bartın’ın Üç Öne Çıkan Lezzeti",
+    "featured_dishes_intro": "Kıyı sofralarından ev mutfağına, Bartın’ın kendine özgü üç tadı."
+  }
+}

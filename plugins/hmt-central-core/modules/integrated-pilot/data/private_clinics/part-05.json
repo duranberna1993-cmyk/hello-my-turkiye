@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "private_clinics",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Özel Sağlık Kuruluşları Rehberi",
+        "summary": "İl Sağlık Müdürlüğünün özel hastane listesinden başlayın, aradığınız branşı doğrudan kurumla doğrulayın.",
+        "content": "Zonguldak’ta özel sağlık kurumu araştırırken İl Sağlık Müdürlüğünün özel hastane listesi başlangıç noktasıdır. İhtiyacınız belirli bir birimle ilgiliyse Müdürlüğün özellikli hizmetler tablosuna da bakın, ardından kurumla doğrudan iletişim kurun.\n\nGitmeden önce randevuyu, hizmetin hangi yerleşkede verildiğini, ücret ve sigorta kapsamını öğrenin. Yabancı ziyaretçiler varsa dil desteğini, hareket kısıtlılığı olan kişiler ise bina erişimini önceden sorabilir.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html",
+          "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Hizmet ve randevu talebini netleştirin",
+            "paragraphs": [
+              "Kurumla iletişime geçerken aradığınız uzmanlık dalını söyleyin. Hizmetin hangi adreste verildiğini, ilk ziyaret için belge gerekip gerekmediğini ve uygun randevu saatini sorun. Ziyaretinizi ilçe ve ulaşım imkânına göre planlayın."
+            ]
+          },
+          {
+            "heading": "Ücret, sigorta ve takip",
+            "paragraphs": [
+              "Kurumdan muayene ücreti, varsa anlaşmalı sigorta ve başka bir işlem gerekirse ücretlendirme bilgisi isteyin. Tetkik, rapor veya kontrol ziyareti için farklı bir adrese gitmeniz gerekip gerekmediğini de ilk görüşmede öğrenebilirsiniz."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Private Healthcare Providers in Zonguldak",
+        "summary": "Start with the provincial private hospital directory and confirm the service you need with the provider.",
+        "content": "The provincial health directorate’s private hospital directory is a starting point when looking for a private provider in Zonguldak. If you need a particular unit, also check its specialised services table and confirm directly with the provider.\n\nBefore travelling, confirm the appointment, the premises, charges and insurance coverage. International visitors can ask about language support and people with limited mobility can check building access.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html",
+          "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Confirm the service and appointment",
+            "paragraphs": [
+              "Tell the clinic which specialty you need. Ask where it is provided, what to bring on your first visit and which appointment times are available. Plan the journey once you know the district and address."
+            ]
+          },
+          {
+            "heading": "Fees, insurance and follow-up",
+            "paragraphs": [
+              "Ask about the consultation fee, accepted insurance and how any further procedure would be billed. At the first contact, find out whether tests, reports or follow-up appointments take place at a different address."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

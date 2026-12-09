@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "province": "zonguldak",
+  "province_name": "Zonguldak",
+  "language": "tr",
+  "updated": "2026-11-22",
+  "seo": {
+    "focus_keyword": "Zonguldak restoranlar",
+    "title": "Zonguldak Restoranlar | Yöresel Lezzetler ve Mekânlar | Hello My Türkiye",
+    "description": "Zonguldak restoranlarını, yöresel yemekleri, kahvaltı ve balık mekânlarını keşfedin. 8 ilçede işletme kartları, lezzet rehberi ve yol tarifi."
+  },
+  "hero": {
+    "kicker": "KARAELMASIN SOFRASI · KARADENİZ’İN LEZZETLERİ",
+    "heading": "Zonguldak Restoranlar ve Yeme-İçme Rehberi",
+    "summary": "Zonguldak’ta ne yenir? Meşhur yöresel yemekleri, kahvaltı ve balık duraklarını, sekiz ilçedeki kayıtlı restoranları tek rehberde keşfedin.",
+    "cta": "Zonguldak restoranlarını keşfet",
+    "image_id": 9540,
+    "image_note": ""
+  },
+  "editorial": {
+    "kicker": "ŞEHRİN TADINI KEŞFET",
+    "title": "Zonguldak’ta Ne Yenir? Meşhur Lezzetler ve Yöresel Mutfak",
+    "intro": [
+      "Zonguldak’ta sofra deniz kıyısından maden kentinin sokaklarına uzanır. Uğmaç çorbasının sıcaklığı, cevizli hamur işlerinin kokusu ve kıyı lokantalarındaki balık sofraları bu şehrin lezzet hikâyesini tamamlar.",
+      "Bir öğünü yalnızca yemek molası olarak düşünmeyin: Merkezde Fener yürüyüşünün, Ereğli’de kıyı gezisinin, Devrek’te çarşı turunun ardından sofraya oturmak da keşfin parçası. Aşağıda hem yöresel lezzetleri hem de ilçelerdeki restoranları bulabilirsiniz."
+    ],
+    "culture_title": "Zonguldak Sofrasının Hikâyesi",
+    "culture": [
+      "Zonguldak’ın madencilik geçmişiyle iç içe büyüyen mutfağında doyurucu ev yemekleri önemli yer tutar. Unla yapılan uğmaç, mısır ununun başrolde olduğu malay ve cevizli tarifler, gösterişten çok emeği ve paylaşmayı hatırlatır.",
+      "Kıyıda balık ve pide, Devrek’te fırından çıkan cevizli hamur işleri, Çaycuma’da manda sütü geleneği… Her ilçe sofraya farklı bir tat ekler. Bu lezzetleri tanıdıkça Zonguldak’ın yalnızca manzarası değil, mutfağı da akılda kalır."
+    ],
+    "specialties": [
+      {
+        "name": "Uğmaç Çorbası",
+        "category": "Ev Mutfağı",
+        "description": "Un ufalanarak hazırlanan küçük hamur parçaları, sıcak çorbanın içinde yumuşacık bir doku oluşturur. Sade malzemelerle hazırlanan bu geleneksel lezzet, Zonguldak ev mutfağının sıcak yüzünü yansıtır.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Malay",
+        "category": "Yöresel Yemek",
+        "description": "Mısır ununun ağır ağır pişmesiyle oluşan yoğun kıvam, cevizin, tereyağının ya da pekmezin eşlik ettiği farklı sunumlarla sofraya gelir. Zonguldak’ın doyurucu, köklü tariflerinden biridir.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Cevizli Dolma",
+        "category": "Yöresel Tarif",
+        "description": "Bulgur, ceviz ve baharatın bir araya geldiği iç harcıyla alışıldık dolmalardan ayrılır. Cevizin belirgin aroması, bu yöresel tarife kendine has bir karakter verir.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Yumurtalı Zılbıt",
+        "category": "Ot Yemekleri",
+        "description": "Yörede zılbıt adıyla bilinen ot, yumurtayla birlikte pişirilerek ev sofralarında kendine yer bulur. Ot yemeklerini sevenler için Zonguldak mutfağının farklı tatlarından biridir.",
+        "source": "ktb-cuisine"
+      },
+      {
+        "name": "Devrek Cevizli Kömeci",
+        "category": "Coğrafi İşaret",
+        "description": "Devrek’in fırın geleneğini anlatan cevizli kömeçte hamurun arasına giren ceviz, pişerken mis gibi bir koku bırakır. Çay yanında ya da küçük bir mola sırasında öne çıkan, coğrafi işaretli bir lezzettir.",
+        "source": "turkpatent-komec"
+      },
+      {
+        "name": "Devrek Beyaz Baklavası",
+        "category": "Coğrafi İşaret",
+        "description": "Devrek’le özdeşleşen bu coğrafi işaretli tatlı, kat kat hamur işçiliğiyle yöre mutfağında özel bir yere sahiptir. Geleneksel tatlı meraklıları için ilçenin öne çıkan lezzetlerinden biridir.",
+        "source": "turkpatent-baklava"
+      },
+      {
+        "name": "Çaycuma Manda Yoğurdu",
+        "category": "Coğrafi İşaret",
+        "description": "Manda sütünden yapılan yoğurdun dolgun kıvamı, Çaycuma’nın süt ürünleri geleneğini sofraya taşır. Coğrafi işaretli bu yerel ürün, ilçenin lezzet kimliğini tanıtan güzel örneklerden biridir.",
+        "source": "turkpatent-yogurt"
+      },
+      {
+        "name": "Ereğli’de Pide Geleneği",
+        "category": "Fırın Lezzeti",
+        "description": "Karadeniz Ereğli’nin pide fırınları, ince hamur, fırın kokusu ve çeşit çeşit iç harçla anılan bir lezzet geleneğinin parçasıdır. Kıyı gezisine sıcak bir pide molası eklemek güzel bir fikirdir.",
+        "source": "ktb-atolye"
+      },
+      {
+        "name": "Karadeniz Balıkları",
+        "category": "Deniz Mutfağı",
+        "description": "Zonguldak kıyısında denizle sofranın bağı güçlüdür. Mevsiminde çıkan balıklar, salata ve sıcak ekmek eşliğinde sade bir Karadeniz sofrasının merkezine yerleşir.",
+        "source": "ktb-atolye"
+      }
+    ],
+    "districts_title": "8 İlçede Yeme-İçme Keşfi",
+    "districts": [
+      {
+        "name": "Merkez",
+        "description": "Maden Müzesi ve Fener yürüyüşünün ardından kent merkezindeki lokantalar, kafeler ve fırınlar bir yemek molası için seçenek sunar. Kıyı havasını içeri taşıyan bir öğle arası, geziyi güzelce tamamlar."
+      },
+      {
+        "name": "Karadeniz Ereğli",
+        "description": "Ereğli’de deniz havası, sahil yürüyüşü ve sıcak pide birbirini tamamlar. Kıyıya yakın balık sofraları ve çarşıdaki fırın lezzetleri, ilçenin yemek kültürünü keşfetmenin iki farklı yoludur."
+      },
+      {
+        "name": "Çaycuma",
+        "description": "Çaycuma’nın manda sütü geleneği yöresel tatlar arasında hemen dikkat çeker. Filyos yönüne uzanan bir geziyi ilçedeki restoran ve kahvaltı seçenekleriyle birleştirebilirsiniz."
+      },
+      {
+        "name": "Devrek",
+        "description": "Devrek çarşısında cevizli kömeç ve beyaz baklava, ilçenin fırın geleneğini hatırlatır. Bastoncular Çarşısı çevresindeki bir mola, alışverişle yöresel tatları buluşturur."
+      },
+      {
+        "name": "Kozlu",
+        "description": "Kozlu’da kıyıya yakın bir yemek molası, deniz manzaralı geziye eşlik edebilir. İlçedeki ızgara, lokanta ve kafe seçeneklerini bir arada keşfedebilirsiniz."
+      },
+      {
+        "name": "Kilimli",
+        "description": "Kilimli’nin kıyı ve mahalle yaşamı içinde küçük lokantalarla balık sofraları farklı duraklar oluşturur. İlçe keşfini sakin bir yemek arasıyla tamamlayabilirsiniz."
+      },
+      {
+        "name": "Alaplı",
+        "description": "Alaplı’da sahil havası, çarşı lokantaları ve fırın lezzetleri bir araya gelir. Kıyı gezisinden sonra pide ya da balık için vakit ayırmak güzel bir seçenek."
+      },
+      {
+        "name": "Gökçebey",
+        "description": "Gökçebey’de çarşı arasında verilen bir lokanta molası, ilçeyi tanımaya eşlik eder. Günlük yemekler ve yerel işletmelerle küçük ama keyifli bir keşif yapılabilir."
+      }
+    ],
+    "tips_title": "Güzel Bir Yemek Molası İçin",
+    "tips": [
+      {
+        "title": "Sofranın havası",
+        "text": "Bazen küçük bir lokanta, bazen kalabalık bir kahvaltı masası geziye renk katar. Günün temposuna ve birlikte olduğunuz kişilere uygun bir mekân seçin."
+      },
+      {
+        "title": "Yöresel tat peşinde",
+        "text": "Uğmaç, malay veya kömeç gibi bir lezzetin izini sürüyorsanız ev yemekleri sunan lokantalara ve yerel fırınlara göz atın; günün menüsünü sormak iyi bir başlangıçtır."
+      },
+      {
+        "title": "Geziyle yemeği birleştirin",
+        "text": "Fener, Ereğli sahili, Filyos veya Devrek çarşısı gezisinin yakınında bir yemek durağı seçin. Kartlardaki yol tarifi bağlantıları keşfinizi kolaylaştırır."
+      }
+    ],
+    "routes_title": "Zonguldak Lezzet Rotaları",
+    "routes": [
+      {
+        "name": "Merkezde kısa lezzet molası",
+        "text": "Fener’de Karadeniz’e karşı bir yürüyüş, Maden Müzesi’nde geçmişe yolculuk… Ardından merkezdeki lokantalardan birinde sıcak bir öğle yemeği, günü güzelce tamamlar."
+      },
+      {
+        "name": "Ereğli ve Çaycuma’ya ayrı gün",
+        "text": "Bir gün Ereğli’de sahil ve pide duraklarını, başka bir gün Çaycuma–Filyos çevresindeki yerel ürünleri ve kıyı sofralarını keşfetmek için vakit ayırın."
+      }
+    ],
+    "faqs_title": "Zonguldak Yeme-İçme Hakkında Sık Sorulanlar",
+    "faqs": [
+      {
+        "question": "Zonguldak’ta hangi yöresel yemekler meşhur?",
+        "answer": "Uğmaç çorbası, malay, cevizli dolma ve yumurtalı zılbıt geleneksel ev mutfağını; Devrek cevizli kömeci ve Çaycuma manda yoğurdu ise yöresel ürün geleneğini temsil eder."
+      },
+      {
+        "question": "Zonguldak’ta balık restoranları nerede aranır?",
+        "answer": "Merkez, Ereğli ve kıyı çevresindeki işletmelere göz atabilirsiniz. Balık kategorisiyle ilçe filtresini birlikte kullanarak size uygun yerleri keşfedin."
+      },
+      {
+        "question": "Restoranımın bilgilerini ekleyebilir miyim?",
+        "answer": "Restoranınızı, kafenizi veya kahvaltı salonunuzu Hello My Türkiye’ye ekleyebilir; daha önce oluşturulmuş bir kaydınız varsa sahiplenme başvurusu yapabilirsiniz."
+      },
+      {
+        "question": "Yöresel lezzetleri nerede bulabilirim?",
+        "answer": "Ev yemekleri hazırlayan lokantalar, yöresel fırınlar ve ilçe çarşılarındaki lezzet durakları iyi bir başlangıç. Aradığınız yemeğin o gün sunulup sunulmadığını işletmeye sorabilirsiniz."
+      }
+    ],
+    "scene_title": "Zonguldak Sofrasında Üç Lezzet Geleneği",
+    "scene_intro": "Kahvaltı sofralarından fırın ürünlerine ve Karadeniz’in balık kültürüne uzanan üç lezzet durağını yakından tanıyın.",
+    "scene_photos": [
+      {
+        "media_id": 9541,
+        "title": "Kahvaltı sofraları",
+        "description": "Zonguldak’ta kahvaltı, fırın ürünleri, peynir, çay ve yöresel ürünlerle zenginleşir. Çaycuma manda yoğurdu, bölgenin tanınan yerel tatlarından biridir. İlçe filtrelerinden kahvaltı mekânlarını keşfedin.",
+        "credit": "Pexels · Vedat Öncelik",
+        "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
+        "alt": "Çay, simit, peynir ve kahvaltılıklardan oluşan geleneksel Türk kahvaltısı sofrası"
+      },
+      {
+        "media_id": 9542,
+        "title": "Pide ve fırın lezzetleri",
+        "description": "Karadeniz Ereğli’nin pide geleneği, kıyı gezisine eşlik eden fırın lezzetlerinden biridir. Devrek’te ise cevizli kömeç gibi hamur işleri öne çıkar. Pide ve fırın ürünleri için işletme rehberini inceleyin.",
+        "credit": "Pexels · Bianca Jelezniac",
+        "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
+        "alt": "Masada pide ve yanında servis edilen yemeklerden oluşan fırın lezzetleri sunumu"
+      },
+      {
+        "media_id": 9543,
+        "title": "Balık sofraları",
+        "description": "Karadeniz kıyısında balık, bölgenin yemek kültürünün önemli bir parçasıdır. Balık çeşitleri mevsime ve av koşullarına göre değişir. Zonguldak Merkez ve kıyı ilçelerindeki balık restoranlarını keşfedin.",
+        "credit": "Pixabay · RitaE",
+        "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
+        "alt": "Limon ve garnitür eşliğinde servis edilen pişmiş balık tabağı"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ktb-cuisine",
+      "title": "Zonguldak Mutfak Kültürü – İl Kültür ve Turizm Müdürlüğü",
+      "url": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+    },
+    {
+      "id": "ktb-atolye",
+      "title": "Zonguldak Lezzet Atölyesi – İl Kültür ve Turizm Müdürlüğü",
+      "url": "https://zonguldak.ktb.gov.tr/TR-135210/zonguldak-lezzet-atolyesi.html"
+    },
+    {
+      "id": "turkpatent-komec",
+      "title": "Devrek Cevizli Kömeci – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38414"
+    },
+    {
+      "id": "turkpatent-baklava",
+      "title": "Devrek Beyaz Baklavası – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38415"
+    },
+    {
+      "id": "turkpatent-yogurt",
+      "title": "Çaycuma Manda Yoğurdu – TÜRKPATENT",
+      "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38480"
+    }
+  ]
+}

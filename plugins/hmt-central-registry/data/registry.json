@@ -1,0 +1,1836 @@
+{
+    "version": 1,
+    "provinces": {
+        "adana": {
+            "tr": "Adana",
+            "en": "Adana",
+            "pages": {
+                "tr": 2782,
+                "en": 2783
+            }
+        },
+        "adiyaman": {
+            "tr": "Adıyaman",
+            "en": "Adıyaman",
+            "pages": {
+                "tr": 2826,
+                "en": 2827
+            }
+        },
+        "afyonkarahisar": {
+            "tr": "Afyonkarahisar",
+            "en": "Afyonkarahisar",
+            "pages": {
+                "tr": 2870,
+                "en": 2871
+            }
+        },
+        "agri": {
+            "tr": "Ağrı",
+            "en": "Ağrı",
+            "pages": {
+                "tr": 2914,
+                "en": 2915
+            }
+        },
+        "amasya": {
+            "tr": "Amasya",
+            "en": "Amasya",
+            "pages": {
+                "tr": 2958,
+                "en": 2959
+            }
+        },
+        "ankara": {
+            "tr": "Ankara",
+            "en": "Ankara",
+            "pages": {
+                "tr": 3002,
+                "en": 3003
+            }
+        },
+        "antalya": {
+            "tr": "Antalya",
+            "en": "Antalya",
+            "pages": {
+                "tr": 2637,
+                "en": 2662
+            }
+        },
+        "artvin": {
+            "tr": "Artvin",
+            "en": "Artvin",
+            "pages": {
+                "tr": 3088,
+                "en": 3089
+            }
+        },
+        "aydin": {
+            "tr": "Aydın",
+            "en": "Aydın",
+            "pages": {
+                "tr": 2405,
+                "en": 2730
+            }
+        },
+        "balikesir": {
+            "tr": "Balıkesir",
+            "en": "Balıkesir",
+            "pages": {
+                "tr": 2229,
+                "en": 3174
+            }
+        },
+        "bilecik": {
+            "tr": "Bilecik",
+            "en": "Bilecik",
+            "pages": {
+                "tr": 2231,
+                "en": 5113
+            }
+        },
+        "bingol": {
+            "tr": "Bingöl",
+            "en": "Bingöl",
+            "pages": {
+                "tr": 5131,
+                "en": 5132
+            }
+        },
+        "bitlis": {
+            "tr": "Bitlis",
+            "en": "Bitlis",
+            "pages": {
+                "tr": 5157,
+                "en": 5158
+            }
+        },
+        "bolu": {
+            "tr": "Bolu",
+            "en": "Bolu",
+            "pages": {
+                "tr": 211,
+                "en": 5180
+            }
+        },
+        "burdur": {
+            "tr": "Burdur",
+            "en": "Burdur",
+            "pages": {
+                "tr": 2604,
+                "en": 2633
+            }
+        },
+        "bursa": {
+            "tr": "Bursa",
+            "en": "Bursa",
+            "pages": {
+                "tr": 2168,
+                "en": 2348
+            }
+        },
+        "canakkale": {
+            "tr": "Çanakkale",
+            "en": "Çanakkale",
+            "pages": {
+                "tr": 2204,
+                "en": 5241
+            }
+        },
+        "cankiri": {
+            "tr": "Çankırı",
+            "en": "Çankırı",
+            "pages": {
+                "tr": 2250,
+                "en": 5274
+            }
+        },
+        "corum": {
+            "tr": "Çorum",
+            "en": "Çorum",
+            "pages": {
+                "tr": 5312,
+                "en": 5314
+            }
+        },
+        "denizli": {
+            "tr": "Denizli",
+            "en": "Denizli",
+            "pages": {
+                "tr": 2734,
+                "en": 2751
+            }
+        },
+        "diyarbakir": {
+            "tr": "Diyarbakır",
+            "en": "Diyarbakır",
+            "pages": {
+                "tr": 5360,
+                "en": 5363
+            }
+        },
+        "duzce": {
+            "tr": "Düzce",
+            "en": "Duzce",
+            "pages": {
+                "tr": 219,
+                "en": 1723
+            }
+        },
+        "edirne": {
+            "tr": "Edirne",
+            "en": "Edirne",
+            "pages": {
+                "tr": 2193,
+                "en": 2388
+            }
+        },
+        "elazig": {
+            "tr": "Elazığ",
+            "en": "Elazığ",
+            "pages": {
+                "tr": 5419,
+                "en": 5421
+            }
+        },
+        "erzincan": {
+            "tr": "Erzincan",
+            "en": "Erzincan",
+            "pages": {
+                "tr": 5451,
+                "en": 5452
+            }
+        },
+        "erzurum": {
+            "tr": "Erzurum",
+            "en": "Erzurum",
+            "pages": {
+                "tr": 5484,
+                "en": 5485
+            }
+        },
+        "eskisehir": {
+            "tr": "Eskişehir",
+            "en": "Eskişehir",
+            "pages": {
+                "tr": 5510,
+                "en": 5511
+            }
+        },
+        "gaziantep": {
+            "tr": "Gaziantep",
+            "en": "Gaziantep",
+            "pages": {
+                "tr": 5543,
+                "en": 5544
+            }
+        },
+        "giresun": {
+            "tr": "Giresun",
+            "en": "Giresun",
+            "pages": {
+                "tr": 5567,
+                "en": 5568
+            }
+        },
+        "gumushane": {
+            "tr": "Gümüşhane",
+            "en": "Gümüşhane",
+            "pages": {
+                "tr": 5598,
+                "en": 5599
+            }
+        },
+        "hakkari": {
+            "tr": "Hakkâri",
+            "en": "Hakkari",
+            "pages": {
+                "tr": 5630,
+                "en": 5632
+            }
+        },
+        "hatay": {
+            "tr": "Hatay",
+            "en": "Hatay",
+            "pages": {
+                "tr": 5656,
+                "en": 5658
+            }
+        },
+        "igdir": {
+            "tr": "Iğdır",
+            "en": "Igdir",
+            "pages": {
+                "tr": 7462,
+                "en": 7464
+            }
+        },
+        "isparta": {
+            "tr": "Isparta",
+            "en": "Isparta",
+            "pages": {
+                "tr": 2753,
+                "en": 2775
+            }
+        },
+        "istanbul": {
+            "tr": "İstanbul",
+            "en": "Istanbul",
+            "pages": {
+                "tr": 2162,
+                "en": 2324
+            }
+        },
+        "izmir": {
+            "tr": "İzmir",
+            "en": "Izmir",
+            "pages": {
+                "tr": 2245,
+                "en": 2332
+            }
+        },
+        "kahramanmaras": {
+            "tr": "Kahramanmaraş",
+            "en": "Kahramanmaras",
+            "pages": {
+                "tr": 6139,
+                "en": 6142
+            }
+        },
+        "karabuk": {
+            "tr": "Karabük",
+            "en": "Karabuk",
+            "pages": {
+                "tr": 2233,
+                "en": 7567
+            }
+        },
+        "karaman": {
+            "tr": "Karaman",
+            "en": "Karaman",
+            "pages": {
+                "tr": 7133,
+                "en": 7136
+            }
+        },
+        "kars": {
+            "tr": "Kars",
+            "en": "Kars",
+            "pages": {
+                "tr": 5789,
+                "en": 5790
+            }
+        },
+        "kastamonu": {
+            "tr": "Kastamonu",
+            "en": "Kastamonu",
+            "pages": {
+                "tr": 2292,
+                "en": 2358
+            }
+        },
+        "kayseri": {
+            "tr": "Kayseri",
+            "en": "Kayseri",
+            "pages": {
+                "tr": 5851,
+                "en": 5852
+            }
+        },
+        "kirikkale": {
+            "tr": "Kırıkkale",
+            "en": "Kirikkale",
+            "pages": {
+                "tr": 7179,
+                "en": 7181
+            }
+        },
+        "kirklareli": {
+            "tr": "Kırklareli",
+            "en": "Kirklareli",
+            "pages": {
+                "tr": 2190,
+                "en": 2397
+            }
+        },
+        "kirsehir": {
+            "tr": "Kırşehir",
+            "en": "Kirsehir",
+            "pages": {
+                "tr": 5926,
+                "en": 5927
+            }
+        },
+        "kocaeli": {
+            "tr": "Kocaeli",
+            "en": "Kocaeli",
+            "pages": {
+                "tr": 2170,
+                "en": 2375
+            }
+        },
+        "konya": {
+            "tr": "Konya",
+            "en": "Konya",
+            "pages": {
+                "tr": 2668,
+                "en": 2705
+            }
+        },
+        "kutahya": {
+            "tr": "Kütahya",
+            "en": "Kutahya",
+            "pages": {
+                "tr": 2237,
+                "en": 6037
+            }
+        },
+        "malatya": {
+            "tr": "Malatya",
+            "en": "Malatya",
+            "pages": {
+                "tr": 6071,
+                "en": 6072
+            }
+        },
+        "manisa": {
+            "tr": "Manisa",
+            "en": "Manisa",
+            "pages": {
+                "tr": 2242,
+                "en": 6102
+            }
+        },
+        "mardin": {
+            "tr": "Mardin",
+            "en": "Mardin",
+            "pages": {
+                "tr": 6183,
+                "en": 6185
+            }
+        },
+        "mersin": {
+            "tr": "Mersin",
+            "en": "Mersin",
+            "pages": {
+                "tr": 5712,
+                "en": 5714
+            }
+        },
+        "mugla": {
+            "tr": "Muğla",
+            "en": "Mugla",
+            "pages": {
+                "tr": 2571,
+                "en": 2601
+            }
+        },
+        "mus": {
+            "tr": "Muş",
+            "en": "Mus",
+            "pages": {
+                "tr": 6257,
+                "en": 6259
+            }
+        },
+        "nevsehir": {
+            "tr": "Nevşehir",
+            "en": "Nevsehir",
+            "pages": {
+                "tr": 2534,
+                "en": 2562
+            }
+        },
+        "nigde": {
+            "tr": "Niğde",
+            "en": "Nigde",
+            "pages": {
+                "tr": 6316,
+                "en": 6319
+            }
+        },
+        "ordu": {
+            "tr": "Ordu",
+            "en": "Ordu",
+            "pages": {
+                "tr": 6358,
+                "en": 6360
+            }
+        },
+        "rize": {
+            "tr": "Rize",
+            "en": "Rize",
+            "pages": {
+                "tr": 6398,
+                "en": 6399
+            }
+        },
+        "sakarya": {
+            "tr": "Sakarya",
+            "en": "Sakarya",
+            "pages": {
+                "tr": 2067,
+                "en": 6429
+            }
+        },
+        "samsun": {
+            "tr": "Samsun",
+            "en": "Samsun",
+            "pages": {
+                "tr": 6473,
+                "en": 6474
+            }
+        },
+        "siirt": {
+            "tr": "Siirt",
+            "en": "Siirt",
+            "pages": {
+                "tr": 6512,
+                "en": 6514
+            }
+        },
+        "sinop": {
+            "tr": "Sinop",
+            "en": "Sinop",
+            "pages": {
+                "tr": 2295,
+                "en": 2369
+            }
+        },
+        "sivas": {
+            "tr": "Sivas",
+            "en": "Sivas",
+            "pages": {
+                "tr": 6589,
+                "en": 6592
+            }
+        },
+        "tekirdag": {
+            "tr": "Tekirdağ",
+            "en": "Tekirdag",
+            "pages": {
+                "tr": 2187,
+                "en": 6633
+            }
+        },
+        "tokat": {
+            "tr": "Tokat",
+            "en": "Tokat",
+            "pages": {
+                "tr": 6670,
+                "en": 6673
+            }
+        },
+        "trabzon": {
+            "tr": "Trabzon",
+            "en": "Trabzon",
+            "pages": {
+                "tr": 6720,
+                "en": 6721
+            }
+        },
+        "tunceli": {
+            "tr": "Tunceli",
+            "en": "Tunceli",
+            "pages": {
+                "tr": 6758,
+                "en": 6762
+            }
+        },
+        "sanliurfa": {
+            "tr": "Şanlıurfa",
+            "en": "Sanliurfa",
+            "pages": {
+                "tr": 6803,
+                "en": 6806
+            }
+        },
+        "usak": {
+            "tr": "Uşak",
+            "en": "Usak",
+            "pages": {
+                "tr": 6839,
+                "en": 6841
+            }
+        },
+        "van": {
+            "tr": "Van",
+            "en": "Van",
+            "pages": {
+                "tr": 6897,
+                "en": 6899
+            }
+        },
+        "yalova": {
+            "tr": "Yalova",
+            "en": "Yalova",
+            "pages": {
+                "tr": 2184,
+                "en": 7511
+            }
+        },
+        "yozgat": {
+            "tr": "Yozgat",
+            "en": "Yozgat",
+            "pages": {
+                "tr": 6951,
+                "en": 6953
+            }
+        },
+        "zonguldak": {
+            "tr": "Zonguldak",
+            "en": "Zonguldak",
+            "pages": {
+                "tr": 6984,
+                "en": 6985
+            }
+        },
+        "ardahan": {
+            "tr": "Ardahan",
+            "en": "Ardahan",
+            "pages": {
+                "tr": 7404,
+                "en": 7408
+            }
+        },
+        "batman": {
+            "tr": "Batman",
+            "en": "Batman",
+            "pages": {
+                "tr": 7229,
+                "en": 7235
+            }
+        },
+        "bayburt": {
+            "tr": "Bayburt",
+            "en": "Bayburt",
+            "pages": {
+                "tr": 7085,
+                "en": 7087
+            }
+        },
+        "kilis": {
+            "tr": "Kilis",
+            "en": "Kilis",
+            "pages": {
+                "tr": 7630,
+                "en": 7633
+            }
+        },
+        "osmaniye": {
+            "tr": "Osmaniye",
+            "en": "Osmaniye",
+            "pages": {
+                "tr": 7719,
+                "en": 7725
+            }
+        },
+        "sirnak": {
+            "tr": "Şırnak",
+            "en": "Sirnak",
+            "pages": {
+                "tr": 7290,
+                "en": 7294
+            }
+        },
+        "aksaray": {
+            "tr": "Aksaray",
+            "en": "Aksaray",
+            "pages": {
+                "tr": 7028,
+                "en": 7031
+            }
+        },
+        "bartin": {
+            "tr": "Bartın",
+            "en": "Bartın",
+            "pages": {
+                "tr": 7349,
+                "en": 7351
+            },
+            "shared_guide": true,
+            "districts": [
+                "Merkez",
+                "Amasra",
+                "Ulus",
+                "Kurucaşile"
+            ],
+            "profile": {
+                "tr": {
+                    "geography": "Bartın, Batı Karadeniz’in yemyeşil orman kuşağı ile denizin buluştuğu noktada yer alır. Türkiye’de üzerinde yük ve yolcu taşımacılığı yapılan ender akarsulardan Bartın Irmağı, kenti iç kesimlerden Karadeniz’e bağlar; Güzelcehisar’daki 80 milyon yıllık lav sütunları ve İnkumu’nun uzun kumsalı kıyı coğrafyasının en belirgin duraklarıdır.\n\nİç kesimlere geçildiğinde Küre Dağları Millî Parkı’nın etekleri yükselir. Ulukaya Şelalesi ve Kanyonu ile kayın, göknar ve gürgen ormanları serin yayla ve vadi yürüyüşleri için elverişli bir doğa sunar; yıl boyu süren ılıman ve yağışlı Karadeniz iklimi bölgeyi dört mevsim yeşil tutar.",
+                    "history": "Bartın’ın yazılı tarihi, kıyıdaki antik Sesamos (Amastris) yerleşimiyle milattan önceki yüzyıllara uzanır. Roma döneminde oyulan Kuşkayası Yol Anıtı, Amasra Kalesi ve Kemere Köprüsü ile Ceneviz döneminden kalan surlar, kentin Karadeniz deniz ticaretindeki stratejik konumunu günümüze taşır.\n\nOsmanlı döneminde ırmak boyu taşımacılığı ve tarihî iki katlı ahşap Bartın evleriyle ticaret merkezi hâline gelen şehir, uzun yıllar Zonguldak’a bağlı bir ilçe olarak kaldıktan sonra 28 Ağustos 1991’de kabul edilen ve 7 Eylül 1991 tarihli Resmî Gazete’de yayımlanarak yürürlüğe giren 3760 sayılı Kanunla il statüsü kazanmıştır. Bartın Kent Müzesi ve Amasra Müzesi, bu çok katmanlı geçmişi tek günde takip etmek için iyi başlangıç noktalarıdır.",
+                    "culture": "Bartın'ın el sanatları arasında 18. yüzyıldan beri sürdürülen tel kırma ve tel sarma işlemeleri ile Kurucaşile'nin taş sacı öne çıkar; her ikisi de coğrafi işaretle tescillidir. Kurucaşile'de geleneksel ahşap tekne yapımı, her yıl düzenlenen Ahşap Tekne ve Yat Festivali'yle yaşatılır. Ramazan simidi, ağda tatlısı ve yayla şenlikleri kentin kültürel takvimini renklendirir.",
+                    "gastronomy": "Bartın mutfağı, deniz ürünleri ile hamur işi ve sebze ağırlıklı ev yemeklerini bir arada sunar. Amasra’nın bol yeşillikli salatası ile mevsim balıkları kıyı sofralarının vazgeçilmezidir; pumpum çorbası, yumurtalı isbut, pirinçli mantı ve tatlı tarafında beyaz baklava şehrin özgün tatları arasındadır.\n\nKıyı lokantalarında günlük balık ve salata tercih edebilir, merkezdeki esnaf lokantaları ile Galla Bazarı’nda (Kadınlar Pazarı) köy tereyağı, kestane balı ve ev yapımı yöresel ürünleri bulabilirsiniz.",
+                    "economy": "Bartın ekonomisi imalat sanayii, liman ticareti, ormancılık ve el sanatlarının dengeli birleşimine dayanır. Bartın Organize Sanayi Bölgesi’ndeki tekstil, metal, orman ürünleri ve yapı malzemesi tesisleri istihdamın ana omurgasını oluştururken, Bartın Limanı bölgesel deniz taşımacılığına hizmet verir.\n\nKıyıdaki Kurucaşile tersanelerinde sürdürülen geleneksel ahşap tekne ve gulet yapımı ile Bartın’ın coğrafi işaretli tel kırma el sanatı, ilin kültürel mirasını yaşayan birer üretim koluna dönüştürür. Tarım ve ormancılıkla birlikte Amasra ve İnkumu odaklı kıyı turizmi de yerel ekonomiyi destekler.",
+                    "climate": "Bartın'da Karadeniz iklimi egemendir; yıl boyunca nemli ve yağışlı bir hava görülür. 1961–2023 dönemi ortalamalarına göre yıllık ortalama sıcaklık 12,9 °C, ortalama yağışlı gün sayısı 140,7'dir. En sıcak aylar temmuz ve ağustos, en soğuk aylar ocak ve şubat, en yağışlı aylar aralık ve ocaktır.",
+                    "life": "Bartın’da günlük yaşam ırmak kıyısı, yaya çarşısı ve sahil ilçeleri arasında sakin bir tempoda akar. Tarihî dokuyu gezmek ve çevredeki duraklara kolayca bağlanmak isteyenler için Merkez, deniz ve kale manzarası arayanlar içinse Amasra veya İnkumu konaklama açısından pratik seçeneklerdir.\n\nBartın Üniversitesi’nin kampüsleri kente genç bir hareketlilik katar; Galla Bazarı, kültür merkezleri ve parklar yıl boyu canlıdır. İlçe ve yayla rotaları ağırlıklı olarak karayoluna dayandığından, özellikle Ulus ve Kurucaşile yönünde mevsim ve yol koşullarını önceden kontrol etmek yolculuğu kolaylaştırır."
+                },
+                "en": {
+                    "geography": "Bartın sits where the lush Western Black Sea forest belt meets the coast. The Bartın River—one of the rare rivers in Türkiye navigable for cargo and boats—links the inland valley to the Black Sea, while the 80-million-year-old basalt columns at Güzelcehisar and the long sandy sweep of İnkumu define the shoreline.\n\nFurther inland, the slopes of Küre Mountains National Park rise steeply above the valleys. Ulukaya Waterfall and Canyon, surrounded by beech, fir and hornbeam forests, provide cool walking routes, and the temperate, humid Black Sea climate keeps the landscape green throughout the year.",
+                    "history": "Bartın’s recorded history stretches back to ancient Sesamos (Amastris) on the Amasra peninsula. The Roman-era Kuşkayası Road Monument carved into cliffside rock, Amasra Castle, Kemere Bridge and Genoese fortifications reflect the coast’s long role in Black Sea maritime trade.\n\nDuring the Ottoman period, river trade and two-storey timber Bartın houses shaped the town’s urban fabric. After decades as a district of Zonguldak, Bartın gained provincial status under Law No. 3760, adopted on 28 August 1991 and entering into force upon publication in the Official Gazette on 7 September 1991; today the Bartın City Museum and Amasra Museum offer a clear overview of this multi-layered heritage.",
+                    "culture": "Among Bartın's crafts, the tel kırma and tel sarma embroideries practised since the 18th century and Kurucaşile's stone griddle stand out; both are protected by geographical indication. Traditional wooden boatbuilding in Kurucaşile is kept alive by the annual Wooden Boat and Yacht Festival. Ramadan simit, ağda dessert and highland festivities colour the town's cultural calendar.",
+                    "gastronomy": "Bartın’s kitchen brings together Black Sea seafood and hearty home-cooked dishes. Amasra’s richly garnished salad paired with seasonal fish anchors coastal tables, while pumpum soup, egg-topped isbut greens, rice-filled mantı and white baklava represent the province’s traditional recipes.\n\nWaterfront restaurants focus on daily catches, while eateries in the centre and the historic Galla Bazarı (Women’s Market) are the best places to sample village butter, chestnut honey and local produce.",
+                    "economy": "Bartın’s economy balances manufacturing, port trade, forestry and traditional crafts. Textile, metal, timber-product and construction-material plants in the Bartın Organised Industrial Zone provide the main industrial base, supported by maritime logistics at Bartın Port.\n\nAt the same time, Kurucaşile’s coastal boatyards keep centuries-old wooden boatbuilding alive, and Bartın’s geographically indicated tel kırma silver-wire embroidery turns local heritage into active craft production alongside coastal tourism in Amasra and İnkumu.",
+                    "climate": "Bartın has a Black Sea climate, humid and rainy throughout the year. According to 1961–2023 averages, the annual mean temperature is 12.9 °C and the average number of rainy days is 140.7. July and August are the hottest months, January and February the coldest, and December and January the wettest.",
+                    "life": "Daily life in Bartın moves at an unhurried pace between the riverfront, the pedestrian bazaar and the coastal towns. Central Bartın is a practical base for historic neighbourhoods and onward transport, while Amasra and İnkumu suit visitors looking for seaside stays.\n\nBartın University brings a lively student presence to cafes and cultural venues alongside the traditional Galla Bazarı. Because travel between districts relies on road links, checking seasonal road conditions in advance helps when heading towards Ulus or Kurucaşile."
+                }
+            },
+            "cover": "plugins/hmt-central-map/frontend/assets/cities/bartin.jpg",
+            "homepage": {
+                "schema_version": "hmt-city-research-1.0",
+                "identity": {
+                    "slug": "bartin",
+                    "name": {
+                        "tr": "Bartın",
+                        "en": "Bartın"
+                    },
+                    "plate_code": 74,
+                    "country": {
+                        "tr": "Türkiye",
+                        "en": "Türkiye"
+                    },
+                    "region": {
+                        "tr": "Karadeniz Bölgesi – Batı Karadeniz",
+                        "en": "Black Sea Region – Western Black Sea"
+                    },
+                    "coastal": true
+                },
+                "slogan": {
+                    "tr": "IRMAKLA DENİZİN BULUŞTUĞU YER",
+                    "en": "WHERE THE RIVER MEETS THE SEA"
+                },
+                "heading": {
+                    "tr": "Bartın: Batı Karadeniz'in Irmak Boyu Şehri",
+                    "en": "Bartın: The River Town of the Western Black Sea"
+                },
+                "cover_image_text": {
+                    "overlay_text": {
+                        "tr": "Irmakla denizin buluştuğu yer",
+                        "en": "Where the river meets the sea"
+                    },
+                    "suggestion": {
+                        "tr": "Kapak için Amasra'nın iki limanını ve surlarını çerçeveleyen bir yamaç manzarası ya da İnkumu kumsalına inen ormanlık yolun kuş bakışı görüntüsü önerilir; üzerine sloganı taşıyan kısa üst metin yerleştirilebilir.",
+                        "en": "For the cover, a hillside view framing Amasra's twin harbours and castle walls, or an aerial view of the forest road descending to İnkumu beach, is suggested; a short overlay line carrying the slogan can be placed on it."
+                    }
+                },
+                "intro": {
+                    "tr": "Tarihî limanları, yemyeşil ormanları, eşsiz kıyıları ve yaşayan gelenekleriyle Batı Karadeniz’in saklı güzelliklerini keşfedin.",
+                    "en": "Discover the hidden treasures of the Western Black Sea, from historic harbours and lush forests to beautiful coastlines and living traditions."
+                },
+                "province_identity": {
+                    "tr": "Plaka kodu 74 olan Bartın, Türkiye'nin kuzeyinde, Karadeniz Bölgesi'nin batı kesiminde yer alır. Zonguldak ve Karabük ile birlikte Batı Karadeniz (TR81) bölgesini oluşturur; kuzeyi 59 kilometrelik Karadeniz kıyı şeridiyle çevrilidir. İl toprakları kuzeyde kıyı ovaları, güneyde Küre Dağları'nın uzantıları arasında uzanır.",
+                    "en": "With the licence plate code 74, Bartın lies in the north of Türkiye, in the western part of the Black Sea Region. Together with Zonguldak and Karabük it forms the Western Black Sea (TR81) region, and its northern edge is bordered by 59 kilometres of Black Sea coastline. The province stretches between coastal lowlands in the north and the foothills of the Küre Mountains in the south."
+                },
+                "facts": {
+                    "population": {
+                        "value": 206663,
+                        "year": 2025,
+                        "dataset": {
+                            "tr": "TÜİK Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS) sonuçları",
+                            "en": "TÜİK Address-Based Population Registration System (ADNKS) results"
+                        },
+                        "previous_year": {
+                            "year": 2024,
+                            "value": 206715
+                        },
+                        "gender": {
+                            "male": 102394,
+                            "female": 104269
+                        },
+                        "density_per_km2": 99.6,
+                        "density_year": 2023,
+                        "urban_rural_2023": {
+                            "urban": 98273,
+                            "urban_share": 47.4,
+                            "rural": 108965,
+                            "rural_share": 52.6
+                        },
+                        "median_age_2023": 40.7,
+                        "text": {
+                            "tr": "TÜİK ADNKS sonuçlarına göre Bartın'ın 2025 yılı nüfusu 206.663'tür; nüfus bir önceki yıla göre 52 kişi azalmıştır. Nüfusun 163.766'sı Merkez ilçede, 22.876'sı Ulus'ta, 13.705'i Amasra'da, 6.316'sı Kurucaşile'de yaşar. 2023 verilerine göre il nüfusunun %52,6'sı kırsal yerleşimlerde, %47,4'ü şehir merkezlerinde ikamet etmektedir; nüfus yoğunluğu kilometrekareye 99,6 kişidir.",
+                            "en": "According to TÜİK ADNKS results, Bartın had a population of 206,663 in 2025, a decrease of 52 people on the previous year. Of this total, 163,766 live in the Central district, 22,876 in Ulus, 13,705 in Amasra and 6,316 in Kurucaşile. As of 2023, 52.6% of the provincial population lived in rural settlements and 47.4% in urban centres, with a density of 99.6 people per square kilometre."
+                        },
+                        "district_breakdown_2025": [
+                            {
+                                "district": {
+                                    "tr": "Merkez",
+                                    "en": "Central district"
+                                },
+                                "population": 163766,
+                                "share_percent": 79.24
+                            },
+                            {
+                                "district": {
+                                    "tr": "Ulus",
+                                    "en": "Ulus"
+                                },
+                                "population": 22876,
+                                "share_percent": 11.07
+                            },
+                            {
+                                "district": {
+                                    "tr": "Amasra",
+                                    "en": "Amasra"
+                                },
+                                "population": 13705,
+                                "share_percent": 6.63
+                            },
+                            {
+                                "district": {
+                                    "tr": "Kurucaşile",
+                                    "en": "Kurucaşile"
+                                },
+                                "population": 6316,
+                                "share_percent": 3.06
+                            }
+                        ]
+                    },
+                    "area_km2": 2330,
+                    "altitude_m": 25,
+                    "geo_extent": {
+                        "lat_range": "41°20' – 41°53' K",
+                        "lon_range": "32°06' – 32°54' D"
+                    },
+                    "districts": {
+                        "count": 4,
+                        "list": [
+                            {
+                                "tr": "Merkez",
+                                "en": "Central district"
+                            },
+                            {
+                                "tr": "Amasra",
+                                "en": "Amasra"
+                            },
+                            {
+                                "tr": "Ulus",
+                                "en": "Ulus"
+                            },
+                            {
+                                "tr": "Kurucaşile",
+                                "en": "Kurucaşile"
+                            }
+                        ],
+                        "towns_note": {
+                            "tr": "Bartın’ın dört ilçesi Merkez, Amasra, Ulus ve Kurucaşile’dir.",
+                            "en": "Bartın has four districts: Central district, Amasra, Ulus and Kurucaşile."
+                        },
+                        "text": {
+                            "tr": "Bartın'ın dört ilçesi vardır: Merkez, Amasra, Ulus ve Kurucaşile. Merkez ilçe nüfusun yaklaşık dörtte üçünü barındırır; Amasra tarihî limanı ve turizmiyle, Ulus yaylalarıyla, Kurucaşile ise ahşap tekne yapımcılığıyla öne çıkar. İl merkezine uzaklıklar Amasra'da 19, Ulus'ta 37, Kurucaşile'de 52 kilometredir.",
+                            "en": "Bartın has four districts: the Central district, Amasra, Ulus and Kurucaşile. The Central district holds roughly three quarters of the population; Amasra stands out with its historic harbour and tourism, Ulus with its highlands, and Kurucaşile with its wooden boatbuilding. Amasra lies 19 km from the provincial centre, Ulus 37 km and Kurucaşile 52 km."
+                        }
+                    },
+                    "neighbors": {
+                        "provinces": [
+                            {
+                                "name": {
+                                    "tr": "Kastamonu",
+                                    "en": "Kastamonu"
+                                },
+                                "direction": {
+                                    "tr": "doğu",
+                                    "en": "east"
+                                }
+                            },
+                            {
+                                "name": {
+                                    "tr": "Karabük",
+                                    "en": "Karabük"
+                                },
+                                "direction": {
+                                    "tr": "güneydoğu",
+                                    "en": "southeast"
+                                }
+                            },
+                            {
+                                "name": {
+                                    "tr": "Zonguldak",
+                                    "en": "Zonguldak"
+                                },
+                                "direction": {
+                                    "tr": "batı",
+                                    "en": "west"
+                                }
+                            }
+                        ],
+                        "text": {
+                            "tr": "Bartın doğuda Kastamonu, güneydoğuda Karabük ve batıda Zonguldak illeriyle komşudur; kuzeyi Karadeniz'e açılır. İl merkezi, komşu il merkezlerine karayoluyla ulaşılan bir kavşak noktasındadır.",
+                            "en": "Bartın is bordered by Kastamonu to the east, Karabük to the southeast and Zonguldak to the west, while opening onto the Black Sea to the north. The provincial centre sits at a junction reachable by road from the neighbouring provincial capitals."
+                        }
+                    },
+                    "visit_seasons": {
+                        "text": {
+                            "tr": "Kıyı ve Amasra için en uygun dönem haziran–eylül arasıdır; deniz suyu temmuz ve ağustosta en ılımandır. İlkbahar ve sonbahar, orman yürüyüşleri ve ırmak boyu gezileri için en keyifli aylardır; yayla gezileri için mayıs–eylül aralığı uygundur. Kış ayları yağışlı ve sakin geçer; bu dönem müzeler ve kapalı mekânlar için tercih edilebilir.",
+                            "en": "The best period for the coast and Amasra is June to September, with the sea at its warmest in July and August. Spring and autumn are the most pleasant seasons for forest walks and riverside trips, while May to September suits highland excursions. The winter months are rainy and quiet, a good time for museums and indoor visits."
+                        }
+                    }
+                },
+                "faqs": [
+                    {
+                        "q": {
+                            "tr": "Bartın'ın nüfusu kaç?",
+                            "en": "What is the population of Bartın?"
+                        },
+                        "a": {
+                            "tr": "TÜİK ADNKS sonuçlarına göre Bartın'ın 2025 yılı nüfusu 206.663'tür. Nüfusun 163.766'sı Merkez, 22.876'sı Ulus, 13.705'i Amasra ve 6.316'sı Kurucaşile ilçesinde yaşamaktadır.",
+                            "en": "According to TÜİK ADNKS results, Bartın's population in 2025 is 206,663. Of this, 163,766 live in the Central district, 22,876 in Ulus, 13,705 in Amasra and 6,316 in Kurucaşile."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın hangi bölgede ve hangi illerle komşu?",
+                            "en": "Where is Bartın and which provinces does it border?"
+                        },
+                        "a": {
+                            "tr": "Bartın, Karadeniz Bölgesi'nin batı kesiminde yer alır. Doğuda Kastamonu, güneydoğuda Karabük, batıda Zonguldak ile komşudur; kuzeyi Karadeniz'e açılır.",
+                            "en": "Bartın lies in the western part of the Black Sea Region. It borders Kastamonu to the east, Karabük to the southeast and Zonguldak to the west, and opens onto the Black Sea to the north."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın ne zaman il oldu?",
+                            "en": "When did Bartın become a province?"
+                        },
+                        "a": {
+                            "tr": "Bartın, 28 Ağustos 1991’de kabul edilen ve 7 Eylül 1991 tarihli Resmî Gazete’de yayımlanarak yürürlüğe giren 3760 sayılı Kanunla Zonguldak’tan ayrılarak Türkiye’nin 74. ili olmuştur.",
+                            "en": "Bartın became Türkiye’s 74th province separated from Zonguldak under Law No. 3760, which was adopted on 28 August 1991 and entered into force upon publication in the Official Gazette on 7 September 1991."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın'ın ilçeleri hangileridir?",
+                            "en": "What are the districts of Bartın?"
+                        },
+                        "a": {
+                            "tr": "Bartın'ın dört ilçesi vardır: Merkez, Amasra, Ulus ve Kurucaşile. Merkez ilçeye bağlı Kozcağız ve Hasankadı beldeleri ile Ulus ilçesine bağlı Abdipaşa ve Kumluca beldeleriyle birlikte ilde 8 belediye ve 258 köy bulunur.",
+                            "en": "Bartın has four districts: the Central district, Amasra, Ulus and Kurucaşile. Together with the towns of Kozcağız and Hasankadı attached to the Central district, and Abdipaşa and Kumluca attached to Ulus, the province has 8 municipalities and 258 villages."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın'a gitmek için en uygun mevsim hangisi?",
+                            "en": "What is the best season to visit Bartın?"
+                        },
+                        "a": {
+                            "tr": "Kıyı ve Amasra için haziran–eylül arası en uygun dönemdir; deniz temmuz–ağustosta en ılımandır. İlkbahar ve sonbahar orman yürüyüşleri ile yayla gezileri için idealdir. Kışlar yağışlı ve sakin geçer; müzeler için uygundur.",
+                            "en": "June to September is the best period for the coast and Amasra, with the sea at its warmest in July–August. Spring and autumn are ideal for forest walks and highland trips. Winters are rainy and quiet, suiting museum visits."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Amasra, Bartın merkezden ne kadar uzakta?",
+                            "en": "How far is Amasra from central Bartın?"
+                        },
+                        "a": {
+                            "tr": "Amasra, il merkezine 19 kilometre uzaklıktadır. Ulus 37, Kurucaşile 52 kilometre mesafededir.",
+                            "en": "Amasra is 19 kilometres from the provincial centre. Ulus is 37 km and Kurucaşile 52 km away."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın'ın meşhur yemekleri nelerdir?",
+                            "en": "What are Bartın's signature foods?"
+                        },
+                        "a": {
+                            "tr": "Coğrafi işaretli ürünler arasında Beyaz Baklava, Pirinçli Bartın Mantısı, Çöven Ekmeği, Kabak Burma Tatlısı, Bartın Gözlemesi, Ramazan Simidi ve Şapşap Köfte bulunur. Amasra salatası, ızgara balık ve hamsi de kıyının öne çıkan lezzetleridir.",
+                            "en": "Geographical-indication products include White Baklava, Bartın Rice Manti, Çöven Bread, Pumpkin Roll Dessert, Bartın Gözleme, Ramadan Simit and Şapşap Köfte. Amasra salad, grilled fish and anchovies are also coastal highlights."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın'da üniversite var mı?",
+                            "en": "Is there a university in Bartın?"
+                        },
+                        "a": {
+                            "tr": "Evet. 22 Mayıs 2008 tarihli 5765 sayılı Kanunla kurulan Bartın Üniversitesi; Ağdacı, Kutlubey, Ulus ve Kurucaşile yerleşkelerinde fakülteler, enstitü ve meslek yüksekokullarıyla 31 Aralık 2024 verilerine göre 17.731 öğrenciye eğitim vermektedir.",
+                            "en": "Yes. Founded by Law No. 5765 of 22 May 2008, Bartın University operates across campuses in Ağdacı, Kutlubey, Ulus and Kurucaşile with 17,731 enrolled students according to official 31 December 2024 figures."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın ekonomisi neye dayanır?",
+                            "en": "What does Bartın's economy rely on?"
+                        },
+                        "a": {
+                            "tr": "Bartın ekonomisi; Bartın Organize Sanayi Bölgesi’ndeki tekstil, konfeksiyon, orman ürünleri, metal ve yapı malzemeleri üretimine, Bartın Limanı üzerinden yürütülen bölgesel deniz taşımacılığına, Kurucaşile’deki ahşap tekne yapımına, coğrafi işaretli tel kırma el sanatına, ormancılık, fındık/kestane tarımı ve kıyı turizmine dayanır.",
+                            "en": "Bartın’s economy rests on textile, apparel, forest-product, metal and construction-material manufacturing in the Bartın Organised Industrial Zone, maritime trade through Bartın Port, traditional wooden boatbuilding in Kurucaşile, geographically indicated tel kırma craft, forestry, agriculture and coastal tourism."
+                        }
+                    },
+                    {
+                        "q": {
+                            "tr": "Bartın'ın yüzölçümü ve rakımı nedir?",
+                            "en": "What are Bartın's surface area and altitude?"
+                        },
+                        "a": {
+                            "tr": "Bartın'ın yüzölçümü 2.330 km², il merkezinin rakımı 25 metredir. İlin en yüksek noktası 1.619 metreyle Keçikıran Tepesi'dir.",
+                            "en": "Bartın covers 2,330 km² and the provincial centre lies at an altitude of 25 metres. The highest point is Keçikıran Hill at 1,619 metres."
+                        }
+                    }
+                ],
+                "topic_cards": [
+                    {
+                        "topic": "places",
+                        "title": {
+                            "tr": "Gezilecek Yerler",
+                            "en": "Places to Visit"
+                        },
+                        "description": {
+                            "tr": "Amasra Kalesi'nden Güzelcehisar Lav Sütunları'na, Bartın'ın doğal ve tarihî durakları.",
+                            "en": "From Amasra Castle to the Güzelcehisar lava columns, Bartın's natural and historical stops."
+                        }
+                    },
+                    {
+                        "topic": "holiday_planner",
+                        "title": {
+                            "tr": "Tatil Planlayıcı",
+                            "en": "Holiday Planner"
+                        },
+                        "description": {
+                            "tr": "Bir, iki ve üç günlük; kıyı, doğa ve kültür ağırlıklı hazır rotalar.",
+                            "en": "Ready-made one-, two- and three-day routes focused on coast, nature and culture."
+                        }
+                    },
+                    {
+                        "topic": "events",
+                        "title": {
+                            "tr": "Etkinlikler",
+                            "en": "Events"
+                        },
+                        "description": {
+                            "tr": "Festivaller, fuarlar ve geleneksel şenliklerden güncel takvim.",
+                            "en": "A current calendar of festivals, fairs and traditional celebrations."
+                        }
+                    },
+                    {
+                        "topic": "restaurants",
+                        "title": {
+                            "tr": "Restoranlar",
+                            "en": "Restaurants"
+                        },
+                        "description": {
+                            "tr": "Amasra salatasından Bartın mutfağına, ilçelere dengeli bir yeme-içme rehberi.",
+                            "en": "A dining guide balanced across districts, from Amasra salad to Bartın's local cuisine."
+                        }
+                    },
+                    {
+                        "topic": "accommodation",
+                        "title": {
+                            "tr": "Konaklama",
+                            "en": "Accommodation"
+                        },
+                        "description": {
+                            "tr": "Amasra, İnkumu ve ilçelerde doğrulanmış konaklama seçenekleri.",
+                            "en": "Verified places to stay in Amasra, İnkumu and the districts."
+                        }
+                    },
+                    {
+                        "topic": "beaches",
+                        "title": {
+                            "tr": "Plajlar",
+                            "en": "Beaches"
+                        },
+                        "description": {
+                            "tr": "İnkumu, Amasra, Çakraz ve Mugada başta olmak üzere kıyı rehberi.",
+                            "en": "A coastal guide covering İnkumu, Amasra, Çakraz and Mugada among others."
+                        }
+                    },
+                    {
+                        "topic": "transport",
+                        "title": {
+                            "tr": "Ulaşım",
+                            "en": "Transport"
+                        },
+                        "description": {
+                            "tr": "Şehirlerarası ve il içi ulaşım, mesafeler ve pratik bilgiler.",
+                            "en": "Intercity and local transport, distances and practical tips."
+                        }
+                    },
+                    {
+                        "topic": "history",
+                        "title": {
+                            "tr": "Tarih",
+                            "en": "History"
+                        },
+                        "description": {
+                            "tr": "Parthenios'tan Amastris'e, 1991'de il oluşa uzanan kronoloji.",
+                            "en": "A chronology from Parthenios and Amastris to provincial status in 1991."
+                        }
+                    },
+                    {
+                        "topic": "shopping",
+                        "title": {
+                            "tr": "Alışveriş",
+                            "en": "Shopping"
+                        },
+                        "description": {
+                            "tr": "Tel kırma, taş sac, şimşir kaşık ve yöresel ürünler için rehber.",
+                            "en": "A guide to tel kırma, stone griddles, boxwood spoons and local products."
+                        }
+                    },
+                    {
+                        "topic": "education",
+                        "title": {
+                            "tr": "Eğitim",
+                            "en": "Education"
+                        },
+                        "description": {
+                            "tr": "Bartın Üniversitesi, okullar ve eğitim kurumlarına genel bakış.",
+                            "en": "An overview of Bartın University, schools and educational institutions."
+                        }
+                    },
+                    {
+                        "topic": "health",
+                        "title": {
+                            "tr": "Sağlık",
+                            "en": "Health"
+                        },
+                        "description": {
+                            "tr": "Hastaneler, aile sağlığı, eczaneler ve sağlık hizmetleri rehberi.",
+                            "en": "A guide to hospitals, family health centres, pharmacies and health services."
+                        }
+                    },
+                    {
+                        "topic": "economy",
+                        "title": {
+                            "tr": "Ekonomi",
+                            "en": "Economy"
+                        },
+                        "description": {
+                            "tr": "Tekstil, orman ürünleri, liman ve kestane üretimiyle Bartın ekonomisi.",
+                            "en": "Bartın's economy through textiles, forest products, the port and chestnut production."
+                        }
+                    },
+                    {
+                        "topic": "municipality",
+                        "title": {
+                            "tr": "Belediye",
+                            "en": "Municipality"
+                        },
+                        "description": {
+                            "tr": "Belediye hizmetleri, projeler ve kurumsal iletişim bilgileri.",
+                            "en": "Municipal services, projects and official contact information."
+                        }
+                    },
+                    {
+                        "topic": "sports",
+                        "title": {
+                            "tr": "Spor",
+                            "en": "Sports"
+                        },
+                        "description": {
+                            "tr": "Doğa sporları, tesisler ve yerel spor kulüpleri.",
+                            "en": "Outdoor sports, facilities and local sports clubs."
+                        }
+                    },
+                    {
+                        "topic": "about",
+                        "title": {
+                            "tr": "Bartın Hakkında",
+                            "en": "About Bartın"
+                        },
+                        "description": {
+                            "tr": "Coğrafya, nüfus ve şehir kimliğine dair derli toplu bilgiler.",
+                            "en": "Concise information on geography, population and the city's identity."
+                        }
+                    }
+                ],
+                "seo": {
+                    "title": {
+                        "tr": "Bartın Rehberi – Gezilecek Yerler, Tarih, Mutfak ve Ekonomi | Hello My Türkiye",
+                        "en": "Bartın Guide – Places to Visit, History, Food and Economy | Hello My Türkiye"
+                    },
+                    "meta_description": {
+                        "tr": "Bartın'ın gezilecek yerleri, Amasra'sı, plajları, tarihi, coğrafi işaretli lezzetleri ve ekonomisi: Hello My Türkiye'nin doğrulanmış Bartın rehberi.",
+                        "en": "Bartın's places to visit, Amasra, beaches, history, geographical-indication foods and economy: Hello My Türkiye's verified guide to Bartın."
+                    }
+                },
+                "social_share": {
+                    "tr": "Bartın: ırmağın denize kavuştuğu, ormanın tarihle buluştuğu şehir. Hello My Türkiye'nin Bartın rehberi yayında.",
+                    "en": "Bartın: the town where the river reaches the sea and the forest meets history. Hello My Türkiye's Bartın guide is live."
+                },
+                "sources": [
+                    {
+                        "id": "S1",
+                        "url": "https://www.bartin.gov.tr/bartin-tarihi-ve-cografi-yapisi",
+                        "note": {
+                            "tr": "Tarih, coğrafya, yüzölçümü, rakım, ilçe/belde/köy sayıları, komşular, yaylalar, Bartın Irmağı",
+                            "en": "History, geography, area, altitude, district/town/village counts, neighbours, highlands, Bartın River"
+                        },
+                        "accessed": "2026-12-02"
+                    },
+                    {
+                        "id": "S2",
+                        "url": "https://www.nufusu.com/il/bartin-nufusu",
+                        "note": {
+                            "tr": "TÜİK ADNKS tabanlı 2007–2025 nüfus serisi ve 2025 ilçe nüfusları",
+                            "en": "TÜİK ADNKS-based 2007–2025 population series and 2025 district populations"
+                        },
+                        "accessed": "2026-12-03"
+                    },
+                    {
+                        "id": "S3",
+                        "url": "https://bartintso.org.tr/turizm-rehberi/bartini-taniyin/temel-istatistikler",
+                        "note": {
+                            "tr": "Resmî temel istatistikler: nüfus, yoğunluk, iklim ortalamaları, yüzölçümü, kıyı uzunluğu",
+                            "en": "Official basic statistics: population, density, climate averages, area, coastline"
+                        },
+                        "accessed": "2026-12-03"
+                    },
+                    {
+                        "id": "S4",
+                        "url": "https://bartintso.org.tr/bartin-ekonomisi",
+                        "note": {
+                            "tr": "Ekonomi: tekstil istihdamı, OSB, liman, kestane, balıkçılık, ihracat",
+                            "en": "Economy: textile employment, industrial zone, port, chestnut, fisheries, exports"
+                        },
+                        "accessed": "2026-12-03"
+                    },
+                    {
+                        "id": "S5",
+                        "url": "https://bartintso.org.tr/cografi-isaretli-urunler",
+                        "note": {
+                            "tr": "Coğrafi işaretli ürünler listesi ve açıklamaları",
+                            "en": "Geographical-indication product list and descriptions"
+                        },
+                        "accessed": "2026-12-03"
+                    },
+                    {
+                        "id": "S6",
+                        "url": "https://www.bartin.edu.tr/genel-bilgiler/hakkimizda.html",
+                        "note": {
+                            "tr": "Bartın Üniversitesi kuruluş bilgileri ve akademik birim sayıları",
+                            "en": "Bartın University foundation details and academic unit counts"
+                        },
+                        "accessed": "2026-12-03"
+                    },
+                    {
+                        "id": "S7",
+                        "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=&m=BARTIN",
+                        "note": {
+                            "tr": "Meteoroloji genel müdürlüğü Bartın iklim istatistikleri",
+                            "en": "Meteorological service Bartın climate statistics"
+                        },
+                        "accessed": "2026-12-02"
+                    },
+                    {
+                        "id": "S8",
+                        "url": "https://amasra.com.tr/amasra-tas-komuru-madeni",
+                        "note": {
+                            "tr": "Amasra taşkömürü madenciliği tarihçesi (1848)",
+                            "en": "History of Amasra hard-coal mining (1848)"
+                        },
+                        "accessed": "2026-12-02"
+                    }
+                ],
+                "district_details": [
+                    {
+                        "name": "Merkez",
+                        "destination": "Bartın Merkez, Bartın",
+                        "official": "https://www.bartin.bel.tr/",
+                        "tr": "Bartın Irmağı çevresinde şekillenen il merkezi; tarihî ahşap evler, Kemerköprü, Bartın Kent Müzesi ve Karadeniz kıyısındaki İnkumu Plajı ile öne çıkar.",
+                        "en": "The provincial centre shaped around the Bartın River, known for historic timber houses, Kemerköprü, Bartın City Museum and nearby İnkumu Beach on the Black Sea coast.",
+                        "name_en": "Central district",
+                        "topics": {
+                            "about": {
+                                "tr": "Bartın Irmağı çevresinde şekillenen Merkez, ilin idari ve ticari merkezidir. Tarihî ahşap Bartın evleri, Kemerköprü, Bartın Kent Müzesi, Bartın OSB ve üniversite yaşamıyla öne çıkar. İnkumu Plajı ve Güzelcehisar kıyıları doğa ve denizle buluşma noktalarıdır.",
+                                "en": "Shaped around the Bartın River, the central district is the provincial administrative and commercial hub. Highlights include historic timber houses, Kemerköprü, Bartın City Museum, Bartın OSB and university life, alongside İnkumu Beach and the Güzelcehisar coast."
+                            }
+                        }
+                    },
+                    {
+                        "name": "Amasra",
+                        "destination": "Amasra, Bartın",
+                        "official": "https://www.amasra.bel.tr/",
+                        "tr": "İki koyu birleştiren yarımadası, UNESCO Dünya Mirası Geçici Listesi’ndeki Amasra Kalesi, Kemere Köprüsü, Amasra Müzesi ve Çekiciler Çarşısı ile kıyı tarihinin kalbidir.",
+                        "en": "A coastal peninsula uniting two harbours, home to Amasra Castle on the UNESCO Tentative List, Kemere Bridge, Amasra Museum and the traditional Woodcarvers Bazaar.",
+                        "topics": {
+                            "about": {
+                                "tr": "Küçük ve Büyük Liman koyları arasındaki tarihî yarımadasıyla öne çıkan Amasra; UNESCO Dünya Mirası Geçici Listesi’ndeki Amasra Kalesi, Kemere Köprüsü, Amasra Müzesi, Kuşkayası Yol Anıtı ve Çekiciler Çarşısı ile tanınır. Deniz ürünleri ilçenin yerel mutfak kültürünün önemli bir parçasıdır.",
+                                "en": "Amasra is known for its historic peninsula and twin harbours, Amasra Castle on the UNESCO Tentative List, Kemere Bridge, Amasra Museum, Kuşkayası Road Monument and the traditional Woodcarvers Bazaar. Seafood is an important part of its local culinary heritage."
+                            }
+                        }
+                    },
+                    {
+                        "name": "Ulus",
+                        "destination": "Ulus, Bartın",
+                        "official": "https://www.ulus.bel.tr/",
+                        "tr": "Küre Dağları Millî Parkı sınırlarındaki Ulukaya Şelalesi, Ulukaya Kanyonu, Drahna Vadisi, Abdipaşa ve Kumluca beldeleriyle doğa yürüyüşü ve yayla rotalarının merkezidir.",
+                        "en": "Set beside Küre Mountains National Park, offering Ulukaya Waterfall and Canyon, Drahna Valley, and the towns of Abdipaşa and Kumluca for forest and highland trails.",
+                        "topics": {
+                            "about": {
+                                "tr": "Küre Dağları Millî Parkı’na açılan Ulus; Ulukaya Şelalesi ve Kanyonu, Drahna Vadisi, yaylaları, Abdipaşa ve Kumluca beldeleriyle orman yaşamı, doğa yürüyüşleri ve yayla rotaları açısından öne çıkar.",
+                                "en": "A gateway to Küre Mountains National Park, Ulus features Ulukaya Waterfall and Canyon, Drahna Valley, highland plateaus and the towns of Abdipaşa and Kumluca, offering forest and highland walking routes."
+                            }
+                        }
+                    },
+                    {
+                        "name": "Kurucaşile",
+                        "destination": "Kurucaşile, Bartın",
+                        "official": "https://www.kurucasile.bel.tr/",
+                        "tr": "Asırlık ahşap tekne ve gulet yapım geleneğini yaşatan kıyı ilçesi; Tekkeönü Koyu, Kapısuyu Plajı ve el işçiliği tersaneleriyle denizcilik kültürünü korur.",
+                        "en": "A coastal district preserving centuries-old wooden boatbuilding traditions, featuring Tekkeönü Bay, Kapısuyu Beach and artisanal shipyards.",
+                        "topics": {
+                            "about": {
+                                "tr": "Asırlık ahşap tekne, gulet ve yat yapım geleneğini yaşatan Kurucaşile; Tekkeönü Koyu, Kapısuyu Plajı, el işçiliği tersaneleri, antik Kromna izleri ve sakin kıyılarıyla denizcilik kültürünü korur.",
+                                "en": "Kurucaşile preserves centuries-old wooden boat, gulet and yacht-building traditions. Tekkeönü Bay, Kapısuyu Beach, artisanal shipyards, traces of ancient Kromna and quiet coves reflect its maritime heritage."
+                            }
+                        }
+                    }
+                ],
+                "routes": [
+                    {
+                        "title_tr": "1 gün · Bartın merkez ve İnkumu",
+                        "title_en": "1 day · Central Bartın and İnkumu",
+                        "tr": "Sabah Bartın Kent Müzesi ve tarihî ahşap evlerle başlayıp Bartın Irmağı kıyısında yürüyün. Öğleden sonra Güzelcehisar Lav Sütunları’na geçip günü İnkumu Plajı’nda gün batımıyla tamamlayın.",
+                        "en": "Start the morning at Bartın City Museum and the historic timber houses, then walk along the Bartın River. In the afternoon, visit the Güzelcehisar Basalt Columns and finish at İnkumu Beach.",
+                        "destination": "Bartın Kent Müzesi, Bartın"
+                    },
+                    {
+                        "title_tr": "2 gün · Amasra, Ulus ve Kurucaşile",
+                        "title_en": "2 days · Amasra, Ulus and Kurucaşile",
+                        "tr": "İlk günü Amasra Kalesi, Amasra Müzesi, Kuşkayası Yol Anıtı ve Büyük Liman’a ayırın. İkinci gün sabah Ulus’taki Ulukaya Şelalesi ve Kanyonu’nu görüp öğleden sonra kıyı boyunca Kurucaşile ahşap tekne tersanelerine uzanın.",
+                        "en": "Dedicate day one to Amasra Castle, Amasra Museum, Kuşkayası Road Monument and the harbour. On day two, visit Ulukaya Waterfall and Canyon in Ulus in the morning, then continue along the coast to Kurucaşile’s wooden boatyards in the afternoon.",
+                        "destination": "Amasra Kalesi, Amasra, Bartın"
+                    }
+                ],
+                "story_headings": {
+                    "tr": {
+                        "geography": "Bartın Irmağı’ndan Karadeniz kıyılarına",
+                        "history": "Amasra’nın surlarından ahşap evlere uzanan miras",
+                        "gastronomy": "Bartın sofrasında ne aranır?",
+                        "economy": "Tersaneden tezgâha, limandan ormana üretim",
+                        "life": "Bartın’da kalmak, dolaşmak ve günlük yaşam"
+                    },
+                    "en": {
+                        "geography": "From the Bartın River to the Black Sea coast",
+                        "history": "Heritage from Amasra’s walls to historic timber houses",
+                        "gastronomy": "What to look for on a Bartın table",
+                        "economy": "From boatyards and looms to ports and forests",
+                        "life": "Where to stay and how to get around Bartın"
+                    }
+                },
+                "about_districts_merged": true,
+                "about_districts_intro": {
+                    "tr": "Bartın’ın dört ilçesi ırmak vadisinden tarihî yarımadaya, orman köylerinden ahşap tekne tersanelerine uzanan farklı kimlikler taşır.",
+                    "en": "Bartın’s four districts span from the river valley and historic peninsula to forested highlands and wooden boatyards."
+                }
+            }
+        }
+    },
+    "topics": {
+        "places": {
+            "tr": "Gezilecek Yerler",
+            "en": "Places to Visit",
+            "query": "places",
+            "motifs": [
+                "compass",
+                "mountain",
+                "camera",
+                "map-pin",
+                "pine",
+                "route"
+            ]
+        },
+        "holiday_planner": {
+            "tr": "Tatil Planlayıcı",
+            "en": "Holiday Planner",
+            "query": "holiday_planner",
+            "motifs": [
+                "calendar",
+                "route",
+                "suitcase",
+                "clock",
+                "compass",
+                "map-pin"
+            ]
+        },
+        "events": {
+            "tr": "Etkinlik & Deneyimler",
+            "en": "Events & Experiences",
+            "query": "events",
+            "motifs": [
+                "calendar",
+                "ticket",
+                "music",
+                "star",
+                "fireworks",
+                "stage"
+            ]
+        },
+        "restaurants": {
+            "tr": "Restoranlar",
+            "en": "Restaurants",
+            "query": "restaurants",
+            "motifs": [
+                "plate",
+                "fork",
+                "chef",
+                "cup",
+                "bread",
+                "fish"
+            ]
+        },
+        "accommodation": {
+            "tr": "Konaklama",
+            "en": "Accommodation",
+            "query": "accommodation",
+            "motifs": [
+                "bed",
+                "key",
+                "house",
+                "moon",
+                "pine",
+                "tent"
+            ]
+        },
+        "beaches": {
+            "tr": "Deniz & Plajlar",
+            "en": "Beaches",
+            "query": "beaches",
+            "motifs": [
+                "wave",
+                "shell",
+                "sun",
+                "leaf",
+                "lighthouse",
+                "boat"
+            ]
+        },
+        "transport": {
+            "tr": "Ulaşım",
+            "en": "Transport",
+            "query": "transport",
+            "motifs": [
+                "car",
+                "road",
+                "traffic",
+                "taxi",
+                "bus",
+                "train",
+                "plane",
+                "ship"
+            ]
+        },
+        "history": {
+            "tr": "Tarih & Kültür",
+            "en": "History & Culture",
+            "query": "history",
+            "motifs": [
+                "column",
+                "scroll",
+                "amphora",
+                "castle",
+                "hourglass",
+                "museum"
+            ]
+        },
+        "shopping": {
+            "tr": "Alışveriş",
+            "en": "Shopping",
+            "query": "shopping",
+            "motifs": [
+                "bag",
+                "shop",
+                "gift",
+                "cart",
+                "gem",
+                "handshake"
+            ]
+        },
+        "education": {
+            "tr": "Eğitim",
+            "en": "Education",
+            "query": "education",
+            "motifs": [
+                "book",
+                "cap",
+                "pencil",
+                "lightbulb",
+                "ruler",
+                "school"
+            ]
+        },
+        "medical": {
+            "tr": "Medikal",
+            "en": "Medical",
+            "query": "medical",
+            "motifs": [
+                "medical",
+                "heart",
+                "stethoscope",
+                "pill",
+                "handshake",
+                "leaf"
+            ]
+        },
+        "pharmacies": {
+            "tr": "Eczaneler",
+            "en": "Pharmacies",
+            "query": "pharmacies",
+            "motifs": [
+                "medical",
+                "pill",
+                "mortar",
+                "heart",
+                "cross",
+                "leaf"
+            ]
+        },
+        "private_clinics": {
+            "tr": "Özel Klinikler",
+            "en": "Private Clinics",
+            "query": "private_clinics",
+            "motifs": [
+                "medical",
+                "stethoscope",
+                "cross",
+                "heart",
+                "building",
+                "leaf"
+            ]
+        },
+        "dentistry": {
+            "tr": "Diş Sağlığı",
+            "en": "Dental Health",
+            "query": "dentistry",
+            "motifs": [
+                "tooth",
+                "smile",
+                "medical",
+                "heart",
+                "stethoscope",
+                "sparkle"
+            ]
+        },
+        "psychology": {
+            "tr": "Psikoloji",
+            "en": "Psychology",
+            "query": "psychology",
+            "motifs": [
+                "brain",
+                "heart",
+                "leaf",
+                "flower",
+                "handshake",
+                "sparkle"
+            ]
+        },
+        "opticians": {
+            "tr": "Optikler",
+            "en": "Opticians",
+            "query": "opticians",
+            "motifs": [
+                "glasses",
+                "eye",
+                "sun",
+                "sparkle",
+                "lightbulb",
+                "star"
+            ]
+        },
+        "hearing_aids": {
+            "tr": "İşitme Cihazları",
+            "en": "Hearing Aids",
+            "query": "hearing_aids",
+            "motifs": [
+                "ear",
+                "sound",
+                "waves",
+                "heart",
+                "medical",
+                "sparkle"
+            ]
+        },
+        "economy": {
+            "tr": "Ekonomi & OSB",
+            "en": "Economy & Industry",
+            "query": "economy",
+            "motifs": [
+                "factory",
+                "chart",
+                "gear",
+                "handshake",
+                "building",
+                "truck"
+            ]
+        },
+        "municipality": {
+            "tr": "Belediyecilik & Projeler",
+            "en": "Municipality & Projects",
+            "query": "municipality",
+            "motifs": [
+                "cityhall",
+                "building",
+                "construction",
+                "handshake",
+                "map-pin",
+                "route"
+            ]
+        },
+        "sports": {
+            "tr": "Spor",
+            "en": "Sports",
+            "query": "sports",
+            "motifs": [
+                "ball",
+                "trophy",
+                "running",
+                "mountain",
+                "star",
+                "sun"
+            ]
+        },
+        "about": {
+            "tr": "Hakkında",
+            "en": "About the City",
+            "query": "about",
+            "motifs": [
+                "globe",
+                "people",
+                "heart",
+                "compass",
+                "book",
+                "star"
+            ]
+        }
+    },
+    "media": {
+        "zonguldak": {
+            "places": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/places.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=places"
+            },
+            "holiday_planner": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/holiday_planner.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=holiday_planner"
+            },
+            "events": {
+                "path": "uploads/2026/11/hmt-events-pixabay-festival.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=events"
+            },
+            "restaurants": {
+                "path": "uploads/2026/11/hmt-zonguldak-restoranlar-hero-768x512.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=restaurants"
+            },
+            "accommodation": {
+                "path": "uploads/2026/11/hmt-dedeman-zonguldak-resmi-dis-mekan-768x512.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=accommodation"
+            },
+            "beaches": {
+                "path": "uploads/2026/11/hmt-plajlar-hero-zonguldak-kayalik-deniz-pexels-1024x683.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=beaches"
+            },
+            "transport": {
+                "path": "uploads/2026/11/hmt-zonguldak-kent-sahil-pexels.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=transport"
+            },
+            "history": {
+                "path": "uploads/2026/11/hmt-tarih-madenci-aniti-hero-dosseman.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=history"
+            },
+            "shopping": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/shopping.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=shopping"
+            },
+            "education": {
+                "path": "uploads/2026/11/hmt-zonguldak-egitim-hero-8617741.jpg",
+                "kind": "editorial",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=education"
+            },
+            "medical": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/medical.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=medical"
+            },
+            "pharmacies": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/pharmacies.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=pharmacies"
+            },
+            "private_clinics": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/private_clinics.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=private_clinics"
+            },
+            "dentistry": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/dentistry.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=dentistry"
+            },
+            "psychology": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/psychology.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=psychology"
+            },
+            "opticians": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/opticians.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=opticians"
+            },
+            "hearing_aids": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/hearing_aids.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=hearing_aids"
+            },
+            "economy": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/economy.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=economy"
+            },
+            "municipality": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/municipality.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=municipality"
+            },
+            "sports": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/sports.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=sports"
+            },
+            "about": {
+                "path": "plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-hmt-original/about.webp",
+                "kind": "illustration",
+                "topic_url": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=about"
+            }
+        },
+        "bartin": {
+            "home": {
+                "path": "plugins/hmt-central-map/frontend/assets/cities/bartin.jpg",
+                "verified": true,
+                "alt": {
+                    "tr": "Bartın kıyıları ve tarihî kent dokusunu gösteren şehir görünümü",
+                    "en": "Coastal and historic cityscape view of Bartın"
+                },
+                "focal_point": "center 45%"
+            },
+            "places": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/9/95/Guzelcehisar_Basalt_Columns%2C_1%2C_Bartin%2C_T%C3%BCrkiye.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Guzelcehisar_Basalt_Columns,_1,_Bartin,_T%C3%BCrkiye.jpg",
+                "license": "CC BY-SA 4.0",
+                "alt": {
+                    "tr": "Güzelcehisar Lav Sütunları ve Karadeniz kıyısı, Bartın",
+                    "en": "Güzelcehisar Basalt Columns on the Black Sea coast, Bartın"
+                }
+            },
+            "holiday_planner": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Amasra%2C_Bart%C4%B1n%2C_Turkey.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Amasra,_Bart%C4%B1n,_Turkey.jpg"
+            },
+            "events": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Amasra_K%C3%B6rfez_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Amasra_K%C3%B6rfez_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+                "license": "CC BY-SA 4.0",
+                "alt": {
+                    "tr": "Amasra Körfezi ve kıyı manzarası, Bartın",
+                    "en": "Amasra Bay and coastal panorama, Bartın"
+                }
+            },
+            "restaurants": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/9/98/Hamsi-ekmek.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Hamsi-ekmek.jpg",
+                "license": "CC BY-SA 4.0",
+                "alt": {
+                    "tr": "Karadeniz mutfağından kızarmış hamsi tabağı, temsili görsel",
+                    "en": "Fried Black Sea anchovies, illustrative local cuisine photograph"
+                }
+            },
+            "accommodation": {
+                "path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg/1280px-Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/Category:Amasra"
+            },
+            "beaches": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/8/81/Bartin-inkum-sahil.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Bartin-inkum-sahil.jpg",
+                "license": "CC BY-SA 4.0",
+                "alt": {
+                    "tr": "İnkumu Plajı ve Karadeniz kıyısı, Bartın",
+                    "en": "İnkumu Beach on the Black Sea coast, Bartın"
+                }
+            },
+            "transport": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/4/49/Bart%C4%B1n_45.JPG",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Bart%C4%B1n_45.JPG",
+                "alt": {
+                    "tr": "Bartın şehir görünümü, yamaçtaki mahalleler ve yollar",
+                    "en": "Bartın cityscape, hillside neighbourhoods and streets"
+                }
+            },
+            "history": {
+                "path": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Amasra_Ku%C5%9Fkayas%C4%B1.jpg",
+                "verified": true,
+                "source": "https://commons.wikimedia.org/wiki/File:Amasra_Ku%C5%9Fkayas%C4%B1.jpg",
+                "alt": {
+                    "tr": "Amasra Kuşkayası Yol Anıtı, Roma dönemi kaya kabartması, Bartın",
+                    "en": "Kuşkayası Road Monument near Amasra, Roman rock relief, Bartın"
+                }
+            },
+            "shopping": {
+                "path": "https://www.visitbartin.com/assets/user_files/telkirmaa.jpg",
+                "verified": true,
+                "source": "https://www.visitbartin.com/",
+                "alt": {
+                    "tr": "Bartın yöresel tel kırma el sanatı örneği",
+                    "en": "Traditional Bartın tel kırma wire embroidery"
+                }
+            },
+            "education": {
+                "path": "https://cdn.bartin.edu.tr/bilgisayar/540ed46668e6711e41e2c468a30cb436/1399a9d7b3e0496a8794163db99ea6fc_u8tKjNj.jpg",
+                "verified": true,
+                "source": "https://bilgisayar.bartin.edu.tr/"
+            },
+            "health": {
+                "path": "https://visitbartin.com/assets/upload/fotograflar/bartin-irmagi-1.jpg",
+                "verified": true,
+                "source": "https://visitbartin.com/"
+            },
+            "economy": {
+                "path": "https://sp.sanayigazetesi.com.tr/wp-content/uploads/2024/02/2-32.jpg",
+                "verified": true,
+                "source": "https://sp.sanayigazetesi.com.tr/",
+                "alt": {
+                    "tr": "Bartın Organize Sanayi Bölgesi ve üretim tesisleri",
+                    "en": "Bartın Organised Industrial Zone and production facilities"
+                }
+            },
+            "municipality": {
+                "path": "https://visitbartin.com/assets/upload/fotograflar/bartin-kent-muzesi-2.jpg",
+                "verified": true,
+                "source": "https://visitbartin.com/",
+                "alt": {
+                    "tr": "Bartın Kent Müzesi tarihî binası",
+                    "en": "Historic Bartın City Museum building"
+                }
+            },
+            "sports": {
+                "path": "https://cdn.bartin.edu.tr/spordostu/85deab98cc1a791f9df3c941214223c3/17.jpg",
+                "verified": true,
+                "source": "https://www.bartin.edu.tr/"
+            },
+            "about": {
+                "path": "https://visitbartin.com/assets/upload/fotograflar/bartin-irmagi-1.jpg",
+                "verified": true,
+                "source": "https://visitbartin.com/",
+                "alt": {
+                    "tr": "Bartın Irmağı ve kıyı yeşilliği",
+                    "en": "Bartın River and surrounding greenery"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,815 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "shopping",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Alışveriş Rehberi",
+        "summary": "Tarihî Galla Pazarı’ndan tel kırma el sanatlarına, ahşap oymacılığından yöresel ürün dükkânlarına Bartın alışveriş duraklarını keşfedin.",
+        "content": "Tarihî Galla Pazarı’ndan tel kırma el sanatlarına, ahşap oymacılığından yöresel ürün dükkânlarına Bartın alışveriş duraklarını keşfedin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-shopping-b001",
+            "heading": "Galla Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b002",
+            "heading": "Bartın Belediyesi Kapalı Pazaryeri",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b003",
+            "heading": "Hendekyanı Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Demirciler Mahallesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b004",
+            "heading": "Cumhuriyet Mahallesi Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Cumhuriyet Mahallesi, Eski Hastane Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b005",
+            "heading": "Toki Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Hürriyet Mahallesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b006",
+            "heading": "Gölbucağı Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Gölbucağı Mahallesi, 114. Cadde, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b007",
+            "heading": "Elmalık Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, 899. Sokak, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b008",
+            "heading": "Kemer Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Yukarı Sokak, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b009",
+            "heading": "Orduyeri Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Orduyeri, Kaynarca Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b010",
+            "heading": "Kozcağız Halk Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Pera Sokak, Kozcağız, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b011",
+            "heading": "Kozcağız Köylü Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Merkez Mahallesi, Mustafa Kemalpaşa Caddesi, Kozcağız, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b012",
+            "heading": "Amasra Pazarı",
+            "paragraphs": [
+              "Amasra · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b013",
+            "heading": "Abdipaşa Pazarı",
+            "paragraphs": [
+              "Ulus · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b014",
+            "heading": "Kuşkayası Hediyelik Eşya",
+            "paragraphs": [
+              "Amasra · shopping · Çekiciler Çarşısı No:37, Amasra"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b015",
+            "heading": "Bartın Tel Kırma",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Hükümet Caddesi No:65, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b016",
+            "heading": "Ovatekkeönü Ahşap Tekne ve Yat Atölyeleri",
+            "paragraphs": [
+              "Kurucaşile · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b101",
+            "heading": "Arya Denizcilik (Atukeren Yat)",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b102",
+            "heading": "Çelebi Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Hisar Köyü, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b103",
+            "heading": "Çoban Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü iskelesi ve Kurucaşile Limanı atölyesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b104",
+            "heading": "Doğar Ahşap Tekne",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı bölgesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b105",
+            "heading": "Gücükler Tekne İmalathanesi",
+            "paragraphs": [
+              "Kurucaşile · shopping · Hisar Köyü, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b106",
+            "heading": "Herbot Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile merkez, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b107",
+            "heading": "Kuzey Gür Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b108",
+            "heading": "Soytürk Tekne İmalatı",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b109",
+            "heading": "Süzer Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b110",
+            "heading": "Yılmaz Tekne ve Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b111",
+            "heading": "Halk Pazarı Kayık İmalathanesi",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b112",
+            "heading": "Azim Kitabevi 1925",
+            "paragraphs": [
+              "Merkez · shopping · Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b113",
+            "heading": "İçler Kitabevi",
+            "paragraphs": [
+              "Merkez · shopping · Orta Mahalle, Karakaş Caddesi No:21/A, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b114",
+            "heading": "Kemer Kitap Kırtasiye",
+            "paragraphs": [
+              "Merkez · shopping · Kemerköprü Mahallesi, 155. Cadde No:1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b115",
+            "heading": "Nil Bilgisayar ve Kırtasiye",
+            "paragraphs": [
+              "Merkez · shopping · Yukarı Çarşı, Pelenkoğlu İş Merkezi No:10/C, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b116",
+            "heading": "Can Kırtasiye ve Oyuncak",
+            "paragraphs": [
+              "Merkez · shopping · Davut Fırıncıoğlu Caddesi, Birsözler İş Merkezi No:18, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b117",
+            "heading": "Düş Sahaf",
+            "paragraphs": [
+              "Merkez · shopping · Mahmut Akcan Caddesi No:14/1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b118",
+            "heading": "Balci Kırtasiye",
+            "paragraphs": [
+              "Amasra · shopping · Amasra Merkez, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b119",
+            "heading": "Önder Baharat",
+            "paragraphs": [
+              "Merkez · shopping · Kırtepe Mahallesi, Kasaplar Sokak No:17, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b120",
+            "heading": "Bartın Doğal Defne",
+            "paragraphs": [
+              "Merkez · shopping · Çeştepe Köyü, Atılım Sanayi Sitesi G1 Blok Daire:5, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b121",
+            "heading": "Şanver Helva ve Şekerleme İmalat Sanayi Ticaret Ltd. Şti.",
+            "paragraphs": [
+              "Merkez · shopping · Kemer Köprü Mahallesi, Şadırvan Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b122",
+            "heading": "B&Y Tel Kırma",
+            "paragraphs": [
+              "Amasra · shopping · Çekiciler Sokak No:45/A, Amasra, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b123",
+            "heading": "Yalçın Konfeksiyon",
+            "paragraphs": [
+              "Merkez · shopping · Orta Mahalle, Piryancılar Caddesi No:8, 74100 Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b124",
+            "heading": "3'2'Bir Clothing",
+            "paragraphs": [
+              "Merkez · shopping · Kırtepe Mahallesi, İpçiler Sokak No:1/1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b125",
+            "heading": "Arma Giyim",
+            "paragraphs": [
+              "Merkez · shopping · Lütfiye Caddesi, Havuz Sokak No:13, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b126",
+            "heading": "Afrodit İç Giyim",
+            "paragraphs": [
+              "Merkez · shopping · Hürriyet Caddesi 2-28, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b127",
+            "heading": "Alesta Askeri ve Polis Malzemeleri",
+            "paragraphs": [
+              "Merkez · shopping · 155. Cadde No:45, Bartın Merkez"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://visitbartin.com/place/galla-pazari",
+          "https://www.bartinburada.com/semt-pazarlari",
+          "https://www.hal.gov.tr/Sayfalar/Pazar-Yerleri.aspx?sid=74",
+          "https://amasra.com.tr/kuskayasi-hediyelik-esya/",
+          "https://telkirma.com.tr/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/nealinir/tel-kirma909847",
+          "https://www.dha.com.tr/yerel-haberler/bartin/kurucasile/bartin-osmanli-donanmasina-gemilerin-uretildigi-2501472",
+          "https://visitbartin.com/sehir-rehberi/bartin-dan-neler-alinir",
+          "https://www.boatbuilderturkiye.com/yayin/307/kurucasile-tekne-yapimcilari_9356.html",
+          "https://www.birlikajansrehber.com/icerik/26016/17/bartin-kirtasiye-kitap-fotokopi-bartin",
+          "https://yerelatlas.com.tr/bartin/kitapci",
+          "https://com.com.tr/bartin/kitapci",
+          "https://www.bulurum.com/dir/aktarlar-baharatlar-ve-sifali-otlar/bartin/",
+          "https://www.bulurum.com/dir/lokum-pismaniye-ve-kestane-sekeri/bartin-merkez/",
+          "https://com.com.tr/bartin/hediyelik-dukkani",
+          "https://tekstilrehber.com.tr/firma/yalcin-konfeksiyon-298",
+          "https://com.com.tr/bartin/giyim-magazasi"
+        ]
+      },
+      "en": {
+        "title": "Bartın Shopping Guide",
+        "summary": "Explore Bartın’s shopping spots from the historic Galla Market and tel kırma crafts to woodcarving and local product shops.",
+        "content": "Explore Bartın’s shopping spots from the historic Galla Market and tel kırma crafts to woodcarving and local product shops.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-shopping-b001",
+            "heading": "Galla Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b002",
+            "heading": "Bartın Belediyesi Kapalı Pazaryeri",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Davut Fırıncıoğlu Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b003",
+            "heading": "Hendekyanı Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Demirciler Mahallesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b004",
+            "heading": "Cumhuriyet Mahallesi Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Cumhuriyet Mahallesi, Eski Hastane Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b005",
+            "heading": "Toki Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Hürriyet Mahallesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b006",
+            "heading": "Gölbucağı Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Gölbucağı Mahallesi, 114. Cadde, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b007",
+            "heading": "Elmalık Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, 899. Sokak, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b008",
+            "heading": "Kemer Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Kemerköprü Mahallesi, Yukarı Sokak, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b009",
+            "heading": "Orduyeri Semt Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Orduyeri, Kaynarca Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b010",
+            "heading": "Kozcağız Halk Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Pera Sokak, Kozcağız, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b011",
+            "heading": "Kozcağız Köylü Pazarı",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Merkez Mahallesi, Mustafa Kemalpaşa Caddesi, Kozcağız, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b012",
+            "heading": "Amasra Pazarı",
+            "paragraphs": [
+              "Amasra · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b013",
+            "heading": "Abdipaşa Pazarı",
+            "paragraphs": [
+              "Ulus · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b014",
+            "heading": "Kuşkayası Hediyelik Eşya",
+            "paragraphs": [
+              "Amasra · shopping · Çekiciler Çarşısı No:37, Amasra"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b015",
+            "heading": "Bartın Tel Kırma",
+            "paragraphs": [
+              "Bartın Merkez · shopping · Hükümet Caddesi No:65, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b016",
+            "heading": "Ovatekkeönü Ahşap Tekne ve Yat Atölyeleri",
+            "paragraphs": [
+              "Kurucaşile · shopping"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b101",
+            "heading": "Arya Denizcilik (Atukeren Yat)",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b102",
+            "heading": "Çelebi Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Hisar Köyü, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b103",
+            "heading": "Çoban Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü iskelesi ve Kurucaşile Limanı atölyesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b104",
+            "heading": "Doğar Ahşap Tekne",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı bölgesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b105",
+            "heading": "Gücükler Tekne İmalathanesi",
+            "paragraphs": [
+              "Kurucaşile · shopping · Hisar Köyü, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b106",
+            "heading": "Herbot Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile merkez, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b107",
+            "heading": "Kuzey Gür Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b108",
+            "heading": "Soytürk Tekne İmalatı",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b109",
+            "heading": "Süzer Denizcilik",
+            "paragraphs": [
+              "Kurucaşile · shopping · Tekkeönü Piri Reis Küçük Sanayi Sitesi, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b110",
+            "heading": "Yılmaz Tekne ve Yat",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b111",
+            "heading": "Halk Pazarı Kayık İmalathanesi",
+            "paragraphs": [
+              "Kurucaşile · shopping · Kurucaşile Limanı, Kurucaşile / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b112",
+            "heading": "Azim Kitabevi 1925",
+            "paragraphs": [
+              "Merkez · shopping · Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b113",
+            "heading": "İçler Kitabevi",
+            "paragraphs": [
+              "Merkez · shopping · Orta Mahalle, Karakaş Caddesi No:21/A, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b114",
+            "heading": "Kemer Kitap Kırtasiye",
+            "paragraphs": [
+              "Merkez · shopping · Kemerköprü Mahallesi, 155. Cadde No:1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b115",
+            "heading": "Nil Bilgisayar ve Kırtasiye",
+            "paragraphs": [
+              "Merkez · shopping · Yukarı Çarşı, Pelenkoğlu İş Merkezi No:10/C, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b116",
+            "heading": "Can Kırtasiye ve Oyuncak",
+            "paragraphs": [
+              "Merkez · shopping · Davut Fırıncıoğlu Caddesi, Birsözler İş Merkezi No:18, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b117",
+            "heading": "Düş Sahaf",
+            "paragraphs": [
+              "Merkez · shopping · Mahmut Akcan Caddesi No:14/1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b118",
+            "heading": "Balci Kırtasiye",
+            "paragraphs": [
+              "Amasra · shopping · Amasra Merkez, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b119",
+            "heading": "Önder Baharat",
+            "paragraphs": [
+              "Merkez · shopping · Kırtepe Mahallesi, Kasaplar Sokak No:17, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b120",
+            "heading": "Bartın Doğal Defne",
+            "paragraphs": [
+              "Merkez · shopping · Çeştepe Köyü, Atılım Sanayi Sitesi G1 Blok Daire:5, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b121",
+            "heading": "Şanver Helva ve Şekerleme İmalat Sanayi Ticaret Ltd. Şti.",
+            "paragraphs": [
+              "Merkez · shopping · Kemer Köprü Mahallesi, Şadırvan Caddesi, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b122",
+            "heading": "B&Y Tel Kırma",
+            "paragraphs": [
+              "Amasra · shopping · Çekiciler Sokak No:45/A, Amasra, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b123",
+            "heading": "Yalçın Konfeksiyon",
+            "paragraphs": [
+              "Merkez · shopping · Orta Mahalle, Piryancılar Caddesi No:8, 74100 Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b124",
+            "heading": "3'2'Bir Clothing",
+            "paragraphs": [
+              "Merkez · shopping · Kırtepe Mahallesi, İpçiler Sokak No:1/1, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b125",
+            "heading": "Arma Giyim",
+            "paragraphs": [
+              "Merkez · shopping · Lütfiye Caddesi, Havuz Sokak No:13, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b126",
+            "heading": "Afrodit İç Giyim",
+            "paragraphs": [
+              "Merkez · shopping · Hürriyet Caddesi 2-28, Bartın Merkez"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-shopping-b127",
+            "heading": "Alesta Askeri ve Polis Malzemeleri",
+            "paragraphs": [
+              "Merkez · shopping · 155. Cadde No:45, Bartın Merkez"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://visitbartin.com/place/galla-pazari",
+          "https://www.bartinburada.com/semt-pazarlari",
+          "https://www.hal.gov.tr/Sayfalar/Pazar-Yerleri.aspx?sid=74",
+          "https://amasra.com.tr/kuskayasi-hediyelik-esya/",
+          "https://telkirma.com.tr/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/nealinir/tel-kirma909847",
+          "https://www.dha.com.tr/yerel-haberler/bartin/kurucasile/bartin-osmanli-donanmasina-gemilerin-uretildigi-2501472",
+          "https://visitbartin.com/sehir-rehberi/bartin-dan-neler-alinir",
+          "https://www.boatbuilderturkiye.com/yayin/307/kurucasile-tekne-yapimcilari_9356.html",
+          "https://www.birlikajansrehber.com/icerik/26016/17/bartin-kirtasiye-kitap-fotokopi-bartin",
+          "https://yerelatlas.com.tr/bartin/kitapci",
+          "https://com.com.tr/bartin/kitapci",
+          "https://www.bulurum.com/dir/aktarlar-baharatlar-ve-sifali-otlar/bartin/",
+          "https://www.bulurum.com/dir/lokum-pismaniye-ve-kestane-sekeri/bartin-merkez/",
+          "https://com.com.tr/bartin/hediyelik-dukkani",
+          "https://tekstilrehber.com.tr/firma/yalcin-konfeksiyon-298",
+          "https://com.com.tr/bartin/giyim-magazasi"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "zonguldak": {
+    "health": {
+      "tr": {
+        "summary": "Hastane, eczane ve diğer sağlık hizmetlerini konuma ve ihtiyacınıza göre bulun.",
+        "content": "İhtiyacınıza uygun rehberi seçin. Kamu ve üniversite randevuları için kurumun kendi kanalını kullanın. Konuma göre adresi ve ilgili birimi yola çıkmadan kontrol edin.",
+        "editorial_status": "approved",
+        "sources": [
+          "https://mhrs.gov.tr/",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "sections": [
+          {
+            "heading": "Randevu ve kurum bilgileri",
+            "paragraphs": [
+              "Kamu hastanelerinde MHRS üzerinden il, hastane ve poliklinik seçebilirsiniz. Üniversite hastanesinde kurumun kendi randevu ve ulaşım bilgilerini inceleyin."
+            ],
+            "links": [
+              {
+                "label": "MHRS",
+                "url": "https://mhrs.gov.tr/"
+              },
+              {
+                "label": "İl Sağlık Müdürlüğü",
+                "url": "https://zonguldakism.saglik.gov.tr/"
+              }
+            ]
+          },
+          {
+            "heading": "Acil yardım",
+            "paragraphs": [
+              "Acil sağlık durumunda 112’yi arayın."
+            ],
+            "links": []
+          }
+        ]
+      },
+      "en": {
+        "summary": "Find hospitals, pharmacies and other healthcare services by location and need.",
+        "content": "Choose the guide that fits your needs. Use the institution’s booking channels for public and university care. Check the address and department before travelling.",
+        "editorial_status": "approved",
+        "sources": [
+          "https://mhrs.gov.tr/",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "sections": [
+          {
+            "heading": "Appointments and institutions",
+            "paragraphs": [
+              "For public care, select the province, hospital and department in MHRS. For the university hospital, use the institution’s own appointment and travel information."
+            ],
+            "links": [
+              {
+                "label": "MHRS",
+                "url": "https://mhrs.gov.tr/"
+              },
+              {
+                "label": "Provincial Health Directorate",
+                "url": "https://zonguldakism.saglik.gov.tr/"
+              }
+            ]
+          },
+          {
+            "heading": "Emergency help",
+            "paragraphs": [
+              "For a medical emergency in Türkiye, call 112."
+            ],
+            "links": []
+          }
+        ]
+      }
+    },
+    "hospitals": {
+      "tr": {
+        "summary": "Devlet, üniversite ve özel hastaneler için resmî kurum bilgilerine ve randevu kanallarına ulaşın.",
+        "content": "Randevu almadan önce ilgili uzmanlık biriminin hangi hastanede ve hangi binada hizmet verdiğini kontrol edin. Merkez ile ilçelerdeki hastaneleri ayrı değerlendirin.",
+        "editorial_status": "approved",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+          "https://mhrs.gov.tr/",
+          "https://hastane.beun.edu.tr/",
+          "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html"
+        ],
+        "sections": [
+          {
+            "heading": "Devlet hastaneleri",
+            "paragraphs": [
+              "Merkezde Atatürk Devlet Hastanesi; ilçelerde Karadeniz Ereğli, Alaplı, Çaycuma, Devrek ve Gökçebey kamu hastaneleri için İl Sağlık Müdürlüğünün kurum dizinine bakın. Randevunuzu seçtiğiniz kurum ve poliklinik üzerinden kontrol edin."
+            ],
+            "links": [
+              {
+                "label": "Kamu hastanelerini gör",
+                "url": "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html"
+              },
+              {
+                "label": "MHRS randevu",
+                "url": "https://mhrs.gov.tr/"
+              },
+              {
+                "label": "Atatürk Devlet Hastanesine yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Atat%C3%BCrk+Devlet+Hastanesi"
+              }
+            ]
+          },
+          {
+            "heading": "Üniversite hastanesi",
+            "paragraphs": [
+              "Zonguldak Bülent Ecevit Üniversitesi Hastanesi Kozlu’dadır. Muayene olmak istediğiniz birimi, randevu kanallarını ve güncel giriş bilgilerini hastanenin sitesinden teyit edin."
+            ],
+            "links": [
+              {
+                "label": "Üniversite Hastanesi",
+                "url": "https://hastane.beun.edu.tr/"
+              },
+              {
+                "label": "Hastaneye yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+B%C3%BClent+Ecevit+%C3%9Cniversitesi+Hastanesi%2C+Kozlu"
+              }
+            ]
+          },
+          {
+            "heading": "Özel hastaneler",
+            "paragraphs": [
+              "İl Sağlık Müdürlüğünün özel hastaneler dizininden ilçenize uygun kurumu seçin. Branş, randevu, muayene ücreti ve sigorta koşullarını hastaneden öğrenin."
+            ],
+            "links": [
+              {
+                "label": "Özel hastaneleri gör",
+                "url": "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html"
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "summary": "Find official hospital information and appointment channels for public, university and private care.",
+        "content": "Before booking, check which hospital and building houses the department you need. Consider the central district and other districts separately.",
+        "editorial_status": "approved",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+          "https://mhrs.gov.tr/",
+          "https://hastane.beun.edu.tr/",
+          "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html"
+        ],
+        "sections": [
+          {
+            "heading": "Public hospitals",
+            "paragraphs": [
+              "The Provincial Health Directorate lists Atatürk State Hospital in the provincial centre and public hospitals in Karadeniz Ereğli, Alaplı, Çaycuma, Devrek and Gökçebey. Check appointments for the institution and department you choose."
+            ],
+            "links": [
+              {
+                "label": "Browse public hospitals",
+                "url": "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html"
+              },
+              {
+                "label": "MHRS appointments",
+                "url": "https://mhrs.gov.tr/"
+              },
+              {
+                "label": "Directions to Atatürk State Hospital",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+Atat%C3%BCrk+Devlet+Hastanesi"
+              }
+            ]
+          },
+          {
+            "heading": "University hospital",
+            "paragraphs": [
+              "Zonguldak Bülent Ecevit University Hospital is in Kozlu. Confirm the department, appointment arrangements and current entrance information on the hospital site."
+            ],
+            "links": [
+              {
+                "label": "University Hospital",
+                "url": "https://hastane.beun.edu.tr/"
+              },
+              {
+                "label": "Directions to the hospital",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak+B%C3%BClent+Ecevit+%C3%9Cniversitesi+Hastanesi%2C+Kozlu"
+              }
+            ]
+          },
+          {
+            "heading": "Private hospitals",
+            "paragraphs": [
+              "Use the Provincial Health Directorate’s directory to find a private hospital in your district. Confirm the specialty, appointments, fees and applicable insurance directly with the hospital."
+            ],
+            "links": [
+              {
+                "label": "Browse private hospitals",
+                "url": "https://zonguldakism.saglik.gov.tr/TR-42471/ozel-hastaneler.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "bartin": {
+    "health": {
+      "tr": {
+        "title": "Bartın Sağlık Rehberi",
+        "summary": "Bartın merkez ve ilçelerindeki hastaneler, aile sağlığı merkezleri, acil yardım hatları ve e-Nabız / MHRS randevu sistemlerine hızlı erişim.",
+        "content": "Bartın’da kamu sağlık hizmetlerinden özel kliniklere, eczanelerden diş sağlığı merkezlerine kadar tüm sağlık başlıklarına aşağıdan ulaşabilirsiniz.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Randevu ve Resmî Sağlık Sistemleri (MHRS & e-Nabız)",
+            "paragraphs": [
+              "Devlet hastaneleri ve ağız-diş sağlığı merkezleri için Merkezi Hekim Randevu Sistemi (MHRS) üzerinden veya ALO 182 hattını arayarak randevu alabilirsiniz.",
+              "Tahlil sonuçlarınız, reçeteleriniz ve sağlık geçmişiniz için e-Nabız sistemini kullanabilirsiniz."
+            ],
+            "links": [
+              {
+                "label": "MHRS Randevu",
+                "url": "https://www.mhrs.gov.tr/"
+              },
+              {
+                "label": "e-Nabız",
+                "url": "https://enabiz.gov.tr/"
+              }
+            ]
+          },
+          {
+            "heading": "Acil Durum ve Nöbetçi Eczane Bilgileri",
+            "paragraphs": [
+              "Acil tıbbi yardım için 112 Acil Çağrı Merkezi’ni arayabilirsiniz. Mesai saatleri dışındaki nöbetçi eczaneler için Bartın Eczacı Odası ve resmî e-Devlet nöbetçi eczane sorgulamasını kontrol ediniz."
+            ],
+            "links": [
+              {
+                "label": "Bartın İl Sağlık Müdürlüğü",
+                "url": "https://bartinism.saglik.gov.tr/"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          "https://bartinism.saglik.gov.tr/",
+          "https://www.112.gov.tr/bartin",
+          "https://www.mhrs.gov.tr/",
+          "https://www.enabiz.gov.tr/",
+          "https://www.zeo.org.tr/nobetci-eczaneler",
+          "https://bartinism.saglik.gov.tr/TR-211907/bartin-ili-nobetci-eczaneleri.html",
+          "https://bartinism.saglik.gov.tr/TR-55703/tsm-ve-asm.html",
+          "https://bartinism.saglik.gov.tr/TR-257405/bartin-devlet-hastanesinde-ketem-birimi-hizmete-gecti.html",
+          "https://hsgm.saglik.gov.tr/tr/verem-savas-dispanserlerimiz.html",
+          "https://bartinesh.saglik.gov.tr/",
+          "https://bartinism.saglik.gov.tr/TR-298051/sehit-furkan-yilmaz-saglikli-hayat-merkezi.html",
+          "https://bartinism.saglik.gov.tr/TR-298050/saglikli-hayat-merkezleri.html"
+        ]
+      },
+      "en": {
+        "title": "Bartın Healthcare Guide",
+        "summary": "Quick access to hospitals, family health centres, emergency numbers and official appointment systems (MHRS & e-Nabız) across Bartın.",
+        "content": "Explore healthcare services in Bartın, from pharmacies and dental clinics to private practices and optical centres.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Appointments & Official Health Portals (MHRS & e-Nabız)",
+            "paragraphs": [
+              "Book public hospital and dental centre appointments through MHRS or by calling ALO 182.",
+              "Access test results, prescriptions and medical records via the official e-Nabız portal."
+            ],
+            "links": [
+              {
+                "label": "MHRS Appointments",
+                "url": "https://www.mhrs.gov.tr/"
+              },
+              {
+                "label": "e-Nabız",
+                "url": "https://enabiz.gov.tr/"
+              }
+            ]
+          },
+          {
+            "heading": "Emergency Services & On-Call Pharmacies",
+            "paragraphs": [
+              "For medical emergencies anywhere in Türkiye, dial 112. For after-hours on-call pharmacies, check the official daily list via e-Devlet or the local pharmacists’ chamber."
+            ],
+            "links": [
+              {
+                "label": "Bartın Provincial Health Directorate",
+                "url": "https://bartinism.saglik.gov.tr/"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          "https://bartinism.saglik.gov.tr/",
+          "https://www.112.gov.tr/bartin",
+          "https://www.mhrs.gov.tr/",
+          "https://www.enabiz.gov.tr/",
+          "https://www.zeo.org.tr/nobetci-eczaneler",
+          "https://bartinism.saglik.gov.tr/TR-211907/bartin-ili-nobetci-eczaneleri.html",
+          "https://bartinism.saglik.gov.tr/TR-55703/tsm-ve-asm.html",
+          "https://bartinism.saglik.gov.tr/TR-257405/bartin-devlet-hastanesinde-ketem-birimi-hizmete-gecti.html",
+          "https://hsgm.saglik.gov.tr/tr/verem-savas-dispanserlerimiz.html",
+          "https://bartinesh.saglik.gov.tr/",
+          "https://bartinism.saglik.gov.tr/TR-298051/sehit-furkan-yilmaz-saglikli-hayat-merkezi.html",
+          "https://bartinism.saglik.gov.tr/TR-298050/saglikli-hayat-merkezleri.html"
+        ]
+      }
+    }
+  }
+}

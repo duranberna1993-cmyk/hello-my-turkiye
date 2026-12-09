@@ -1,0 +1,225 @@
+/* HMT Design Center v1 — centralized *appearance only*, scoped to Zonguldak.
+   Every theme token is declared in the master PHP file's CSS variable block.
+   No runtime data, links, text, images or booking state are rewritten by this file. */
+body.hmt-dc-active {
+  --hmt-page-gutter:var(--hmt-dc-gutter) !important;
+  --hmt-dc-rgb-alpha: rgba(var(--hmt-dc-rgb), var(--hmt-dc-texture));
+  background: var(--hmt-dc-paper) !important;
+  overflow-x: clip;
+}
+body.hmt-dc-active .hmtip--motion { --paper:var(--hmt-dc-paper); --ink:var(--hmt-dc-ink); --red:var(--hmt-dc-accent); --white:#fffaf2; background:var(--hmt-dc-paper); }
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topicbody,.hmtip__topicbody) { min-width:0; }
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__story,.hmtmotion__tile,.hmtmotion__partner,.hmtmotion__need,.hmtip__card,.hmtip__profilecard) { min-width:0; }
+/* The approved Tienne family is applied consistently, including banner typography
+   where older plugin CSS specifies Georgia / system-ui with !important. */
+body.hmt-dc-active :is(.hmtcb-zone,.hmtplaces42,.hmtip--motion,.hmt-z-topicnav,.hmtfood) :is(p,a,button,label,li,small,figcaption,input,select,textarea,th,td,blockquote,summary),
+body.hmt-dc-active :is(.hmtcb-zone,.hmtplaces42,.hmtip--motion,.hmt-z-topicnav,.hmtfood) :is(.hmtcb-slot-label,.hmtcb-badge,.hmtcb-type,.hmtcb-location,.hmtplaces42__distance,.hmtplaces42__meta) {
+  font-family:'Tienne',Georgia,serif !important;
+}
+body.hmt-dc-active :is(.hmtcb-zone,.hmtplaces42,.hmtip--motion,.hmt-z-topicnav,.hmtfood) :is(h1,h2,h3,h4,h5,h6),
+body.hmt-dc-active .hmtcb-zone :is(.hmtcb-zone-head h2,.hmtcb-body h3) {
+  font-family:'Tienne',Georgia,serif !important;
+  font-weight:700 !important;
+}
+body.hmt-dc-active :is(.hmtmotion__topicbody,.hmtplaces42,.hmtmotion__story) p {line-height:1.75;}
+body.hmt-dc-active .hmtmotion__topicbody > p {font-size:var(--hmt-dc-text-size);}
+/* Same 5px burgundy/stone editorial decoration used by the approved Places introduction. */
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topic-section,.hmtmotion__guide-section,.hmtmotion__story,.hmtmotion__partner,.hmtmotion__need,.hmtmotion__district-guide,.hmtip__intro,.hmtmotion__routes) {
+ position:relative; isolation:isolate; box-sizing:border-box;
+ border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent) !important;
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 18px);
+}
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topic-section,.hmtmotion__guide-section,.hmtmotion__story,.hmtmotion__partner,.hmtmotion__need,.hmtmotion__district-guide,.hmtip__intro,.hmtmotion__routes)::after {
+ content:""; pointer-events:none; position:absolute;right:16px;bottom:16px;
+ width:var(--hmt-dc-corner);height:var(--hmt-dc-corner);
+ border-right:3px solid rgba(var(--hmt-dc-rgb),.27);
+ border-bottom:3px solid rgba(var(--hmt-dc-rgb),.27);
+ border-radius:0 0 9px 0;
+}
+body.hmt-dc-active .hmtip--motion .hmtmotion__topic-section > :is(h2,h3),
+body.hmt-dc-active .hmtip--motion .hmtmotion__story > :is(h2,h3) {
+ padding-bottom:12px; border-bottom:2px solid rgba(var(--hmt-dc-rgb),.27);
+}
+/* Generic topic intros: retain every existing paragraph and its original document order. */
+body.hmt-dc-active .hmtip--topic :is(.hmtmotion__topicbody,.hmtip__topicbody) > .hmtip__sectiontitle {
+ position:relative; padding:0 0 14px 22px; border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent);
+ color:var(--hmt-dc-ink) !important;
+}
+body.hmt-dc-active .hmtip--topic :is(.hmtmotion__topicbody,.hmtip__topicbody) > p {
+ position:relative; padding:clamp(17px,2vw,28px);
+ margin-block:16px; border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent);
+ border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+ background-color:var(--hmt-dc-card); background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 18px);
+ color:var(--hmt-dc-ink);box-shadow:var(--hmt-dc-shadow);
+}
+/* Non-Places guide sections and the Places two-side-by-side editorial cards. */
+body.hmt-dc-active .hmtip--motion .hmtmotion__topic-section,
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design__detail {
+ border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent) !important;
+ border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+ box-shadow:var(--hmt-dc-shadow);
+}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design {
+ background-color:var(--hmt-dc-intro) !important;
+ border-radius:var(--hmt-dc-radius);
+}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design::before {width:var(--hmt-dc-border)!important;background:var(--hmt-dc-accent)!important;}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design__lead {border-left:3px solid var(--hmt-dc-accent)!important;}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design__detail {
+ background-color:var(--hmt-dc-card);
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 15px) !important;
+}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design .hmt-decor-corner--tr {border-top:var(--hmt-dc-border) solid var(--hmt-dc-accent)!important;border-right:var(--hmt-dc-border) solid var(--hmt-dc-accent)!important;}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design .hmt-decor-corner--bl {border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent)!important;border-bottom:var(--hmt-dc-border) solid var(--hmt-dc-accent)!important;}
+body.hmt-dc-active .hmtip--motion .hmt-places-intro-design .hmt-places-label {color:var(--hmt-dc-accent)!important;border-bottom-color:rgba(var(--hmt-dc-rgb),.3)!important;}
+/* Central banner: Aday 06 (banner-visual-06.css) owns its colours and frame.
+   This shared file no longer repaints .hmtcb-* elements. */
+/* 42-places cards: do not change hover/animation implementation or map/planner actions. */
+body.hmt-dc-active .hmtplaces42__intro,
+body.hmt-dc-active .hmtplaces42__selection {
+ border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent)!important;
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 18px)!important;
+}
+body.hmt-dc-active .hmtplaces42__intro {padding-left:clamp(26px,3.4vw,var(--hmt-dc-gutter))!important;}
+body.hmt-dc-active .hmtplaces42__card .hmtplaces42__body {
+ box-shadow:inset 4px 0 rgba(var(--hmt-dc-rgb),.55);
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 20px);
+}
+/* Main page, photo grids and compact 21 topic nav. Preserve photo aspect ratio and existing links. */
+body.hmt-dc-active .hmtip--province :is(.hmtmotion__story,.hmtmotion__tile,.hmtip__card),
+body.hmt-dc-active .hmt-z-topicnav__card {
+ border-radius:var(--hmt-dc-radius);
+ box-shadow:var(--hmt-dc-shadow);
+}
+body.hmt-dc-active :is(.hmt-z-topicnav,.hmtmotion__district-guide,.hmtip__districts,.hmtip__topics,.hmtmotion__footergrid){min-width:0;}
+body.hmt-dc-active .hmt-z-topicnav {box-shadow:inset var(--hmt-dc-border) 0 rgba(var(--hmt-dc-rgb),.52);}
+body.hmt-dc-active .hmt-z-topicnav :is(.hmt-z-topicnav__title,.hmt-z-topicnav__eyebrow){color:var(--hmt-dc-accent);}
+/* Restaurant/gastronomy + directory topics have a different DOM family. Scope to known panel classes. */
+body.hmt-dc-active :is(.hmtfood__intro,.hmtfood__guide,.hmtfood__story,.hmtfood__cuisine,.hmtfood__districts,.hmtfood__district-discovery,.hmtfood__menu,.hmtfood__foods,.hmtfood__travel,.hmtfood__partner,.hmtfood__membership,.hmtmotion__health-directory) {
+ position:relative;box-sizing:border-box;
+ border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent);
+ border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+ background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 18px);
+}
+body.hmt-dc-active :is(.hmtfood__intro,.hmtfood__guide,.hmtfood__story,.hmtfood__cuisine,.hmtfood__districts,.hmtfood__menu,.hmtfood__foods,.hmtfood__travel) > :is(h2,h3) {
+ border-bottom:2px solid rgba(var(--hmt-dc-rgb),.25);padding-bottom:12px;
+}
+body.hmt-dc-active :is(.hmtfood__card,.hmtfood__district-card,.hmtmotion__health-cards article,.hmtip__district,.hmtmotion__district-card){
+ border-radius:var(--hmt-dc-radius);box-shadow:var(--hmt-dc-shadow);
+}
+/* Corner accents are decorative only. They must not block links or create extra DOM headings. */
+body.hmt-dc-active :is(.hmtmotion__district-guide,.hmtip__districts,.hmtmotion__partner,.hmtmotion__health-directory) {box-shadow:inset var(--hmt-dc-border) 0 rgba(var(--hmt-dc-rgb),.53);}
+body.hmt-dc-active :is(.hmtmotion__footer,.hmtip__foot) {box-shadow:inset var(--hmt-dc-border) 0 rgba(var(--hmt-dc-rgb),.43);}
+/* Responsive layout: only existing grids; no change to semantics or interactive scripts. */
+@media(min-width:1100px){
+ body.hmt-dc-active .hmtip--motion :is(.hmtplaces42__grid,.hmtcb-grid) {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(min-width:641px) and (max-width:1099px){
+ body.hmt-dc-active .hmtip--motion :is(.hmtplaces42__grid,.hmtcb-grid){grid-template-columns:repeat(2,minmax(0,1fr));}
+ body.hmt-dc-active .hmtip--motion :is(.hmt-places-two-notes,.hmt-places-intro-design__grid){grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:640px){
+ body.hmt-dc-active{--hmt-page-gutter:var(--hmt-dc-mobile-gutter)}
+ body.hmt-dc-active .hmtip--motion :is(.hmtplaces42__grid,.hmtcb-grid,.hmt-places-two-notes,.hmt-places-intro-design__grid,.hmtmotion__district-grid,.hmtmotion__footergrid){grid-template-columns:minmax(0,1fr);}
+ body.hmt-dc-active .hmtip--motion .hmtmotion__topic-section::after {width:26px;height:26px;right:10px;bottom:10px;}
+ body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topicbody,.hmtip__topicbody){padding-inline:var(--hmt-dc-mobile-gutter)!important;}
+ body.hmt-dc-active .hmtplaces42__intro{padding-left:26px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ body.hmt-dc-active :is(.hmtip__card,.hmtcb-card,.hmtplaces42__card){transition:none!important;animation:none!important;}
+}
+
+/* Settings live at a single place. These rules ensure admin edits affect actual pages. */
+body.hmt-dc-active .hmtip--motion .hmtmotion__button:hover{background-color:var(--hmt-dc-accent-hover)!important}
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topic-section,.hmtmotion__story,.hmt-places-intro-design__detail) > p,
+body.hmt-dc-active .hmtip--motion :is(.hmtmotion__topicbody,.hmtip__topicbody) > p {font-size:var(--hmt-dc-text-size)!important}
+@media(max-width:640px){body.hmt-dc-active{--hmt-page-gutter:var(--hmt-dc-mobile-gutter)!important}}
+
+/* Zonguldak Tatil Planlayıcı: only visual hierarchy, same shared design tokens. */
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-editorial {
+  --hmt-holiday-accent:var(--hmt-dc-accent);
+  position:relative; isolation:isolate; width:min(100%,var(--hmt-page-max,1260px));
+  margin:clamp(24px,4vw,44px) auto 32px; padding:clamp(22px,4vw,55px);
+  background:var(--hmt-dc-intro); border-left:var(--hmt-dc-border) solid var(--hmt-holiday-accent);
+  border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+  box-shadow:var(--hmt-dc-shadow); color:var(--hmt-dc-ink);
+  background-image:repeating-linear-gradient(135deg,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 0,rgba(var(--hmt-dc-rgb),var(--hmt-dc-texture)) 1px,transparent 1px,transparent 19px);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-editorial::after,
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic #hmtip-district-guide::after {
+  content:"";position:absolute;right:18px;bottom:18px;width:var(--hmt-dc-corner);height:var(--hmt-dc-corner);
+  border-right:3px solid var(--hmt-holiday-accent,var(--hmt-dc-accent));
+  border-bottom:3px solid var(--hmt-holiday-accent,var(--hmt-dc-accent));
+  opacity:.52;border-radius:0 0 9px 0;pointer-events:none;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-kicker {
+  display:inline-block;margin-bottom:12px;color:var(--hmt-dc-accent);
+  font-family:'Tienne',Georgia,serif;font-size:12px;font-weight:700;letter-spacing:.15em;
+  border-bottom:2px solid rgba(var(--hmt-dc-rgb),.28);padding-bottom:8px;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-editorial > .hmtip__sectiontitle {
+  margin:0 0 12px;padding:0 0 14px;font-family:'Tienne',Georgia,serif;
+  font-weight:700;font-size:clamp(26px,4vw,48px);line-height:1.15;
+  color:var(--hmt-dc-ink);border-bottom:2px solid rgba(var(--hmt-dc-rgb),.25);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-lead {
+  margin:0 0 24px;color:var(--hmt-dc-ink);font-size:clamp(15px,1.7vw,18px);line-height:1.75;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tips {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 22px;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip {
+  position:relative;min-width:0;margin:0;padding:clamp(18px,2.5vw,29px);
+  background:var(--hmt-dc-card);border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+  border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent);
+  box-shadow:var(--hmt-dc-shadow);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip:first-child {grid-column:1/-1;}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip::after {
+ content:"";pointer-events:none;position:absolute;right:12px;bottom:12px;width:22px;height:22px;
+ border-right:2px solid rgba(var(--hmt-dc-rgb),.38);border-bottom:2px solid rgba(var(--hmt-dc-rgb),.38);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip-no {
+ display:inline-block;color:var(--hmt-dc-accent);font:700 11px/1.4 'Tienne',Georgia,serif;
+ letter-spacing:.12em;margin-bottom:11px;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip h3 {
+ font:700 clamp(18px,2.2vw,25px)/1.3 'Tienne',Georgia,serif;
+ color:var(--hmt-dc-ink);padding:0 0 10px;margin:0 0 12px;
+ border-bottom:2px solid rgba(var(--hmt-dc-rgb),.2);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip p {
+ margin:0;font-size:var(--hmt-dc-text-size);line-height:1.7;color:var(--hmt-dc-ink);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-route-grid {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-route-grid .hmtmotion__topic-section {
+ min-width:0;margin:0;padding:clamp(20px,2.6vw,32px);
+ background:var(--hmt-dc-card);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic #hmtip-district-guide {
+ position:relative;isolation:isolate;margin-top:clamp(26px,4vw,45px);
+ padding:clamp(18px,3vw,38px);background-color:var(--hmt-dc-intro);
+ border-left:var(--hmt-dc-border) solid var(--hmt-dc-accent);
+ border-radius:0 var(--hmt-dc-radius) var(--hmt-dc-radius) 0;
+ box-shadow:var(--hmt-dc-shadow);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic #hmtip-district-guide > .hmtip__sectiontitle {
+ margin:0 0 11px;padding-bottom:13px;border-bottom:2px solid rgba(var(--hmt-dc-rgb),.26);
+ font:700 clamp(24px,3.5vw,39px)/1.25 'Tienne',Georgia,serif;color:var(--hmt-dc-ink);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic #hmtip-district-guide > p {
+ max-width:70ch;margin:0 0 22px;line-height:1.7;font-size:var(--hmt-dc-text-size);
+}
+body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmtcb-topic-placement[data-hmtcb-placement="top"] {
+ margin:clamp(24px,3vw,42px) auto;clear:both;
+}
+@media(max-width:767px) {
+ body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tips,
+ body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-route-grid {
+  grid-template-columns:minmax(0,1fr);
+ }
+ body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-editorial {padding:23px 16px;}
+ body.hmt-dc-active:is(.page-id-6984,.hmt-dc-holiday-en) .hmtip--topic .hmt-dc-holiday-tip:first-child {grid-column:auto;}
+}

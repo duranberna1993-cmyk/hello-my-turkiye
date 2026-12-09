@@ -1,0 +1,95 @@
+/* v1.2.9 — CARD PARITY: rules copied from the existing restaurant stylesheets.
+   Only existing Core .hmtfood__card markup is styled, no synthetic cards/markup.
+   Sources: assets/restaurant-editorial.css and assets/restaurant-ornaments.css.
+   Accommodation-only route scope; filters, editorial, Directorist data untouched. */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero){--food-card-paper:#fffaf4;--food-dark-ink:#30232a;}
+/* From restaurant-editorial.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) .hmtfood__card,
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) .hmtfood__featured-card{
+  border-radius:14px;border-color:#e1cfc2;overflow:hidden;
+  box-shadow:0 7px 22px rgba(47,27,31,.08);
+}
+/* From restaurant-editorial.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero)
+.hmt-dc-stay-live :is(.hmtfood__card,.hmtfood__featured-card){
+  box-sizing:border-box;min-width:0;border:1px solid #d8c5b8!important;
+  border-top:3px solid #8f293a!important;border-left:4px solid #8f293a!important;
+  border-radius:0 14px 14px 0!important;
+  background-color:var(--food-card-paper)!important;
+  box-shadow:0 9px 24px rgba(53,26,31,.10)!important;
+  color:#33252c;
+}
+/* From restaurant-editorial.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero)
+.hmt-dc-stay-live :is(.hmtfood__card,.hmtfood__featured-card)
+:is(h3,h4,strong){color:#34252c!important;}
+/* From restaurant-editorial.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero)
+.hmt-dc-stay-live :is(.hmtfood__card,.hmtfood__featured-card)
+:is(p,small){color:#594945;}
+/* From restaurant-editorial.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card) :is(a,button){font-weight:700;}
+/* From restaurant-ornaments.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card){
+ position:relative;isolation:isolate;
+ border-top:1px solid #dec7b8!important;
+ border-left:2px solid rgba(143,43,67,.37)!important;
+ border-radius:13px!important;
+}
+/* From restaurant-ornaments.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card)::after{
+ content:"";position:absolute;bottom:9px;right:9px;width:37px;height:37px;
+ background:url("ornaments/rosette.svg") center/contain no-repeat;
+ opacity:.35;pointer-events:none;z-index:0;
+}
+/* From restaurant-ornaments.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card):nth-child(3n+2)::after{
+ background-image:url("ornaments/wheat.svg");
+}
+/* From restaurant-ornaments.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card):nth-child(3n)::after{
+ background-image:url("ornaments/tea.svg");
+}
+/* From restaurant-ornaments.css */
+body:is(.page-id-6984,.page-id-6985,.hmt-dc-stay-shared).hmt-dc-active .hmtip--topic:has(.hmt-dc-stay-hero) :is(.hmtfood__card,.hmtfood__featured-card) :is(a,button,input){
+ position:relative;z-index:1;
+}
+
+/* Shared accommodation: keep native cards, reserve motif space, no truncation. */
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__grid,.hmt-dc-stay-intro-grid,.hmt-dc-stay-detail-grid){min-width:0;max-width:100%;align-items:stretch;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__card,.hmtfood__card-body,.hmtfood__actions,.hmt-dc-stay-detail-card,.hmt-dc-stay-intro-card){box-sizing:border-box;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__card,.hmt-dc-stay-detail-card,.hmt-dc-stay-intro-card){overflow:hidden;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__card{height:auto!important;display:flex;flex-direction:column;padding-bottom:49px!important;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__card[hidden]{display:none!important;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__card-body{flex:1 1 auto;display:flex;flex-direction:column;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__card h3,.hmtfood__card p,.hmtfood__card a,.hmtfood__listing-label,.hmt-dc-stay-detail-card button){white-space:normal!important;overflow-wrap:anywhere;max-width:100%;min-width:0;text-overflow:clip;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__card h3{font-family:Tienne,Georgia,serif!important;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__actions{flex-wrap:wrap;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmtfood__card-media img{display:block;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:cover;max-width:100%;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmt-dc-stay-detail-card,.hmt-dc-stay-intro-card){display:flex;flex-direction:column;height:auto!important;padding-bottom:34px!important;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmt-dc-stay-district-button{margin-top:auto!important;align-self:flex-start;}
+body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live .hmt-dc-stay-detail-card p{margin-bottom:12px!important;}
+@media(max-width:1000px){body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__grid,.hmt-dc-stay-intro-grid,.hmt-dc-stay-detail-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:700px){body.hmt-dc-stay-shared.hmt-dc-active .hmt-dc-stay-live :is(.hmtfood__grid,.hmt-dc-stay-intro-grid,.hmt-dc-stay-detail-grid){grid-template-columns:minmax(0,1fr)!important;}}
+
+/* Common restaurant and accommodation directory card contract; no banner or guide styles. */
+@media (min-width:1001px){body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:701px) and (max-width:1000px){body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:700px){body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__grid{grid-template-columns:minmax(0,1fr)!important}}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__grid{display:grid!important;min-width:0;max-width:100%;align-items:stretch;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card{box-sizing:border-box;min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;height:auto!important;display:flex!important;flex-direction:column;position:relative;isolation:isolate;padding-bottom:49px!important;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card[hidden]{display:none!important;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card--basic{border:1px solid #d8c5b8!important;border-top:1px solid #dec7b8!important;border-left:2px solid rgba(143,43,67,.37)!important;border-radius:13px!important;background-color:#fffaf4!important;box-shadow:0 9px 24px rgba(53,26,31,.10)!important;color:#33252c;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card::after{content:"";position:absolute;bottom:9px;right:9px;width:37px;height:37px;background:url('ornaments/rosette.svg') center/contain no-repeat;opacity:.35;pointer-events:none;z-index:0;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card:nth-child(3n+2)::after{background-image:url('ornaments/wheat.svg');}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card:nth-child(3n)::after{background-image:url('ornaments/tea.svg');}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list :is(.hmtfood__card-body,.hmtfood__actions,.hmtfood__card-media){box-sizing:border-box;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card-body{flex:1 1 auto;display:flex;flex-direction:column;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list :is(.hmtfood__card h3,.hmtfood__card p,.hmtfood__card a,.hmtfood__listing-label){white-space:normal!important;overflow-wrap:anywhere;max-width:100%;min-width:0;text-overflow:clip;box-sizing:border-box;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card h3{font-family:Tienne,Georgia,serif!important;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card--basic h3{color:#34252c!important;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__actions{flex-wrap:wrap;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card :is(a,button,input){position:relative;z-index:1;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card--enhanced .hmtfood__card-media img{display:block;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:cover;max-width:100%;}
+body.hmt-dc-active.hmt-dc-shared-business-cards .hmtip--topic #hmtfood-list .hmtfood__card--basic .hmtfood__card-media{max-width:76px;}

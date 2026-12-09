@@ -1,0 +1,823 @@
+{
+  "meta": {
+    "city_slug": "bartin",
+    "city_name": {
+      "tr": "Bartın",
+      "en": "Bartın"
+    },
+    "topic": "economy",
+    "languages": [
+      "tr",
+      "en"
+    ]
+  },
+  "section_A_hero": {
+    "eyebrow": {
+      "tr": "BARTIN · EKONOMİ & ÜRETİM",
+      "en": "BARTIN · ECONOMY & PRODUCTION"
+    },
+    "title": {
+      "tr": "Bartın Ekonomi & OSB",
+      "en": "Bartın Economy & OSB"
+    },
+    "claim": {
+      "tr": "Orman ürünlerinden tekstile, Bartın Limanı’ndan geleceğin üretimine.",
+      "en": "From forest products and textiles to Bartın Port and future industry."
+    },
+    "description": {
+      "tr": "Bartın Organize Sanayi Bölgesi’nden dış ticaret kapısı Bartın Limanı’na; tekstil, ağaç ve mobilya imalatından tarım ve ormancılığa kadar Bartın’ın üretim yapısını resmî verilerle keşfedin.",
+      "en": "From Bartın Organized Industrial Zone to the foreign-trade gateway of Bartın Port, explore Bartın’s production structure across textiles, wood and furniture manufacturing, agriculture and forestry through official data."
+    },
+    "background_photo": {
+      "url": "https://www.bartinosb.org.tr/files/fm/1.jpg",
+      "alt": {
+        "tr": "Bartın Organize Sanayi Bölgesi üretim alanı görünümü",
+        "en": "View of the Bartın Organized Industrial Zone production area"
+      }
+    },
+    "actions": [
+      {
+        "label": {
+          "tr": "Resmî rakamları incele",
+          "en": "View official figures"
+        },
+        "href": "#hmt-econ-rakamlar",
+        "variant": ""
+      },
+      {
+        "label": {
+          "tr": "OSB’leri keşfet",
+          "en": "Explore OSBs"
+        },
+        "href": "#hmt-econ-osb",
+        "variant": "light"
+      },
+      {
+        "label": {
+          "tr": "Kurum ve oda bağlantıları",
+          "en": "Institutions and chambers"
+        },
+        "href": "#hmt-econ-kurumlar",
+        "variant": "ghost"
+      }
+    ]
+  },
+  "nav": {
+    "intro": {
+      "tr": "Bartın ekonomisini keşfet",
+      "en": "Explore Bartın’s economy"
+    },
+    "items": [
+      {
+        "num": "01",
+        "label": {
+          "tr": "Sanayi rakamları",
+          "en": "Industry figures"
+        },
+        "href": "#hmt-econ-rakamlar"
+      },
+      {
+        "num": "02",
+        "label": {
+          "tr": "İlçeler & OSB",
+          "en": "Districts & OSB"
+        },
+        "href": "#hmt-econ-osb"
+      },
+      {
+        "num": "03",
+        "label": {
+          "tr": "Öncü kuruluşlar",
+          "en": "Leading sectors"
+        },
+        "href": "#hmt-econ-sanayi"
+      },
+      {
+        "num": "04",
+        "label": {
+          "tr": "Liman ve istihdam",
+          "en": "Port and employment"
+        },
+        "href": "#hmt-econ-filyos"
+      },
+      {
+        "num": "05",
+        "label": {
+          "tr": "Ticaret odaları",
+          "en": "Chambers of commerce"
+        },
+        "href": "#hmt-econ-kurumlar"
+      }
+    ]
+  },
+  "section_rakamlar": {
+    "kicker": {
+      "tr": "RESMÎ VERİLERLE",
+      "en": "OFFICIAL FIGURES"
+    },
+    "title": {
+      "tr": "Rakamlarla Bartın sanayisi",
+      "en": "Bartın industry in figures"
+    },
+    "description": {
+      "tr": "Bartın ekonomisinin ve sanayi yapısının ölçeğini altı temel göstergeyle tanıyın.",
+      "en": "Understand the scale of Bartın’s economy and industry through six key indicators."
+    },
+    "stats": [
+      {
+        "value": "191",
+        "label": {
+          "tr": "Merkezdeki sanayi tesisi",
+          "en": "Industrial facilities in Central district"
+        },
+        "note": {
+          "tr": "2022 · BAKKA verileri",
+          "en": "2022 · BAKKA data"
+        }
+      },
+      {
+        "value": "10.343",
+        "label": {
+          "tr": "Sanayi çalışanı",
+          "en": "Industrial employees"
+        },
+        "note": {
+          "tr": "2022 · BAKKA verileri",
+          "en": "2022 · BAKKA data"
+        }
+      },
+      {
+        "value": "%18",
+        "label": {
+          "tr": "Bölgedeki sanayi tesisi payı",
+          "en": "Regional share of facilities"
+        },
+        "note": {
+          "tr": "2022 · Bartın / TR81 bölgesi",
+          "en": "2022 · Bartın / TR81 region"
+        }
+      },
+      {
+        "value": {
+          "tr": "1.356.322 ton",
+          "en": "1,356,322 tonnes"
+        },
+        "label": {
+          "tr": "Bartın Limanı yıllık elleçleme",
+          "en": "Annual Bartın Port cargo volume"
+        },
+        "note": {
+          "tr": "2019 · Bartın Valiliği brifingi",
+          "en": "2019 · Governorship briefing"
+        }
+      },
+      {
+        "value": {
+          "tr": "66,03 milyar TL",
+          "en": "TRY 66.03 billion"
+        },
+        "label": {
+          "tr": "İl GSYH büyüklüğü",
+          "en": "Provincial GDP"
+        },
+        "note": {
+          "tr": "Cari fiyatlarla 2024 · TÜİK",
+          "en": "Current prices 2024 · TurkStat"
+        }
+      },
+      {
+        "value": "≈ %0,15",
+        "label": {
+          "tr": "Türkiye GSYH’sindeki payı",
+          "en": "Share in Türkiye’s GDP"
+        },
+        "note": {
+          "tr": "2024 · İl/ülke GSYH oranı",
+          "en": "2024 · Provincial/national ratio"
+        }
+      }
+    ],
+    "fineprint": {
+      "tr": "Rakamlar 2019–2024 arasında farklı resmî veri setlerine dayanır; sanayi tesisi ile aktif fabrika tanımı farklılaşabilir. Her göstergenin yılı kartında belirtilir.",
+      "en": "Figures are drawn from official datasets between 2019 and 2024; industrial facility counts and active factory definitions may differ. Each indicator states its reference year."
+    }
+  },
+  "section_osb": {
+    "kicker": {
+      "tr": "4 İLÇE · SANAYİ VE TİCARET",
+      "en": "4 DISTRICTS · INDUSTRY & TRADE"
+    },
+    "title": {
+      "tr": "İlçeler, OSB ve üretim",
+      "en": "Districts, OSB and production"
+    },
+    "description": {
+      "tr": "Tekstil ve orman ürünlerinden ahşap tekne yapımına, liman ticaretinden kırsal üretime: Bartın ilçelerinin ekonomik yapısını inceleyin.",
+      "en": "From textiles and forest products to wooden boatbuilding, port trade and rural production: explore the economic profile of Bartın’s districts."
+    },
+    "districts": [
+      {
+        "name": {
+          "tr": "Merkez",
+          "en": "Central"
+        },
+        "subtitle": {
+          "tr": "OSB, tekstil, mobilya ve liman",
+          "en": "OSB, textiles, furniture and port"
+        },
+        "description": {
+          "tr": "Bartın Organize Sanayi Bölgesi, Bartın İnovasyon ve Test Merkezi ile Bartın Limanı ilçe ekonomisinin temelini oluşturur. Tekstil, ağaç ürünleri ve gıda imalatı öne çıkar.",
+          "en": "Bartın Organized Industrial Zone, the Innovation and Testing Centre and Bartın Port anchor the district economy, led by textiles, wood products and food manufacturing."
+        },
+        "zones": [
+          {
+            "name": {
+              "tr": "Bartın OSB",
+              "en": "Bartın OSB"
+            },
+            "status": {
+              "tr": "İŞLETMEDE",
+              "en": "OPERATING"
+            },
+            "planning": false,
+            "description": {
+              "tr": "96 hektarlık alanda faaliyet gösteren karma organize sanayi bölgesi; genişletme çalışmaları sürdürülmektedir.",
+              "en": "Mixed organized industrial zone operating on 96 hectares, with ongoing expansion work."
+            },
+            "url": "https://www.bartinosb.org.tr/bartin-osb/osb-plani",
+            "link_label": {
+              "tr": "OSB bilgileri",
+              "en": "OSB details"
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "tr": "Amasra",
+          "en": "Amasra"
+        },
+        "subtitle": {
+          "tr": "Turizm, balıkçılık ve enerji",
+          "en": "Tourism, fisheries and energy"
+        },
+        "description": {
+          "tr": "Kıyı turizmi, konaklama, yeme-içme işletmeleri, balıkçılık ve taşkömürü madenciliği ilçe ekonomisinin başlıca alanlarıdır.",
+          "en": "Coastal tourism, hospitality, dining, fishing and hard-coal mining form the main pillars of the district economy."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Ulus",
+          "en": "Ulus"
+        },
+        "subtitle": {
+          "tr": "Ormancılık, hayvancılık ve tekstil",
+          "en": "Forestry, livestock and textiles"
+        },
+        "description": {
+          "tr": "Orman varlığına dayalı üretim, hayvancılık, doğa turizmi ve Abdipaşa ile Kumluca beldelerindeki yerel girişimler öne çıkar.",
+          "en": "Forestry-based production, livestock, nature tourism and local enterprises across Abdipaşa and Kumluca towns stand out."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Kurucaşile",
+          "en": "Kurucaşile"
+        },
+        "subtitle": {
+          "tr": "Ahşap tekne yapımı ve kıyı",
+          "en": "Wooden boatbuilding and coast"
+        },
+        "description": {
+          "tr": "Tekkeönü ve Kapısuyu tersanelerindeki geleneksel ahşap tekne ve yat yapımı ile kıyı balıkçılığı ilçeye özgü ekonomik değerlerdir.",
+          "en": "Traditional wooden boat and yacht building in Tekkeönü and Kapısuyu shipyards along with coastal fishing define the district."
+        },
+        "zones": []
+      }
+    ]
+  },
+  "section_sanayi": {
+    "kicker": {
+      "tr": "ORMAN · TEKSTİL · LİMAN",
+      "en": "FORESTRY · TEXTILES · PORT"
+    },
+    "title": {
+      "tr": "Bartın’ın üretim omurgası",
+      "en": "Bartın’s production backbone"
+    },
+    "description": {
+      "tr": "İlin ekonomik kimliğini belirleyen sanayi kollarını, organize sanayi alanını ve dış ticaret kapısını tanıyın.",
+      "en": "Explore the industrial sectors, organized industrial zone and foreign-trade gateway shaping the province’s economy."
+    },
+    "cards": [
+      {
+        "tag": {
+          "tr": "ORGANİZE SANAYİ · MERKEZ",
+          "en": "ORGANIZED ZONE · CENTRAL"
+        },
+        "title": {
+          "tr": "Bartın Organize Sanayi Bölgesi",
+          "en": "Bartın Organized Industrial Zone"
+        },
+        "description": {
+          "tr": "Karma OSB statüsünde faaliyet gösteren bölgede 26 işletme ve yaklaşık 4.000 kişilik istihdam yer alır; içinde 4.000 m² kapalı alana sahip İnovasyon ve Test Merkezi bulunur.",
+          "en": "Operating as a mixed OIZ with 26 active businesses and around 4,000 employees, it also houses a 4,000 m² Innovation and Testing Centre."
+        },
+        "url": "https://www.bartinosb.org.tr/bartin-osb/osb-plani",
+        "link_label": {
+          "tr": "Bartın OSB resmî sitesi",
+          "en": "Bartın OSB official site"
+        },
+        "photo_url": "https://sp.sanayigazetesi.com.tr/wp-content/uploads/2024/02/2-32.jpg",
+        "photo_alt": {
+          "tr": "Bartın Organize Sanayi Bölgesi sanayi tesislerinin havadan görünümü",
+          "en": "Aerial view of industrial facilities in the Bartın Organized Industrial Zone"
+        },
+        "photo_credit": "Sanayi Gazetesi",
+        "photo_credit_url": "https://sp.sanayigazetesi.com.tr/location/bartin/"
+      },
+      {
+        "tag": {
+          "tr": "İSTİHDAM LİDERİ SEKTÖR",
+          "en": "LEADING EMPLOYER SECTOR"
+        },
+        "title": {
+          "tr": "Tekstil ve Konfeksiyon",
+          "en": "Textiles and Apparel"
+        },
+        "description": {
+          "tr": "BAKKA verilerine göre sanayi siciline kayıtlı işyerlerindeki istihdamın yaklaşık %41’ini tekstil ve giyim eşyası üretimi sağlamaktadır.",
+          "en": "According to BAKKA data, textiles and apparel account for around 41% of employment in registered industrial workplaces."
+        },
+        "url": "https://bartintso.org.tr/bartin-ekonomisi",
+        "link_label": {
+          "tr": "Bartın TSO ekonomi verisi",
+          "en": "Bartın CCI economy data"
+        }
+      },
+      {
+        "tag": {
+          "tr": "ORMAN VARLIĞI · İMALAT",
+          "en": "FOREST RESOURCES · MANUFACTURING"
+        },
+        "title": {
+          "tr": "Ağaç Ürünleri ve Mobilya",
+          "en": "Wood Products and Furniture"
+        },
+        "description": {
+          "tr": "İlin yoğun orman varlığına bağlı olarak işletme sayısı bakımından ağaç ve ağaç ürünleri ile mobilya imalatı Bartın sanayisinde öne çıkar.",
+          "en": "Supported by extensive forests, wood products and furniture manufacturing lead Bartın’s industry in number of enterprises."
+        },
+        "url": "https://bakka.gov.tr/bolgemiz/bati-karadeniz",
+        "link_label": {
+          "tr": "BAKKA bölge verileri",
+          "en": "BAKKA regional data"
+        }
+      },
+      {
+        "tag": {
+          "tr": "TARIM · HAYVANCILIK · ORMANCILIK",
+          "en": "AGRICULTURE · LIVESTOCK · FORESTRY"
+        },
+        "title": {
+          "tr": "Yerel Ürünler ve Kırsal Üretim",
+          "en": "Local Products and Rural Output"
+        },
+        "description": {
+          "tr": "Kestane, fındık, seracılık, arıcılık ve küçük ölçekli gıda işleme tesisleri kırsal ekonomiyi destekler; tarıma dayalı ihtisas OSB girişimleri takip edilmektedir.",
+          "en": "Chestnut, hazelnut, greenhouse cultivation, beekeeping and local food processing support the rural economy alongside specialized agri-OIZ initiatives."
+        },
+        "url": "https://bartintso.org.tr/bartin-ekonomisi",
+        "link_label": {
+          "tr": "Sektör özeti",
+          "en": "Sector overview"
+        }
+      }
+    ],
+    "fineprint": {
+      "tr": "Resmî veriler Bartın Ticaret ve Sanayi Odası, BAKKA ve OSBÜK yayınlarından derlenmiştir.",
+      "en": "Official figures are compiled from Bartın Chamber of Commerce and Industry, BAKKA and OSBÜK publications."
+    }
+  },
+  "section_filyos": {
+    "kicker": {
+      "tr": "KARADENİZ’E AÇILAN KAPI",
+      "en": "GATEWAY TO THE BLACK SEA"
+    },
+    "title": {
+      "tr": "Bartın Limanı: dış ticaret ve lojistik",
+      "en": "Bartın Port: foreign trade and logistics"
+    },
+    "description": {
+      "tr": "Bartın Limanı ilin deniz yoluyla dış ticarete açılan kapısıdır. Valilik verilerine göre limanda 1,35 milyon tonu aşan yükleme ve boşaltma gerçekleştirilmiştir. Başlıca ihraç kalemleri profil demir, çimento, alçı, inşaat malzemeleri ve diatomit; ithal kalemleri ise kütük ve pik demir, kömür, tomruk ve kâğıt hamurudur.",
+      "en": "Bartın Port serves as the province’s maritime gateway for foreign trade, handling over 1.35 million tonnes of cargo according to Governorship data. Main exports include profile iron, cement, gypsum, construction materials and diatomite; imports include billet and pig iron, coal, timber and pulp."
+    },
+    "buttons": [
+      {
+        "label": {
+          "tr": "Bartın Liman Başkanlığı",
+          "en": "Bartın Port Authority"
+        },
+        "url": "https://bartinliman.uab.gov.tr/"
+      },
+      {
+        "label": {
+          "tr": "Liman hizmet tarifesi",
+          "en": "Port service tariffs"
+        },
+        "url": "https://bartin.bel.tr/liman-hizmet-tarifesi"
+      }
+    ],
+    "photo_url": "https://i.bartinhergungazetesi.com/c/90/1280x720/s/dosya/haber/bartin-limani-nda-1-milyon-323_1734093593_3fTA7p.jpg",
+    "photo_alt": {
+      "tr": "Bartın Limanı’nda yük elleçleme ve deniz taşımacılığı operasyonu",
+      "en": "Cargo handling and maritime shipping operation at the Port of Bartın"
+    },
+    "photo_caption": {
+      "tr": "Bartın Limanı, ilin Karadeniz üzerinden dış ticaret ve yük taşımacılığı kapısıdır.",
+      "en": "The Port of Bartın serves as the province’s Black Sea maritime freight and trade gateway."
+    },
+    "photo_credit": "Bartın Her Gün Gazetesi",
+    "photo_credit_url": "https://www.bartinhergungazetesi.com/bartin-limani-nda-1-milyon-323-bin-ton-yuk-elleclendi/21385/"
+  },
+  "section_istihdam": {
+    "kicker": {
+      "tr": "HANGİ SEKTÖRLER ÖNE ÇIKIYOR?",
+      "en": "WHICH SECTORS LEAD?"
+    },
+    "title": {
+      "tr": "Sanayi yapısında imalat ve tekstil ağırlığı",
+      "en": "Manufacturing and textiles lead industrial employment"
+    },
+    "description": {
+      "tr": "BAKKA’nın Bartın sanayi envanteri ve il sanayi sicili verilerine göre öne çıkan dağılım:",
+      "en": "Breakdown based on BAKKA’s Bartın industry inventory and provincial industrial registry:"
+    },
+    "bars": [
+      {
+        "label": {
+          "tr": "Tekstil ve konfeksiyon",
+          "en": "Textiles and apparel"
+        },
+        "value": {
+          "tr": "Sanayi istihdamının ≈ %41’i",
+          "en": "≈ 41% of industrial employment"
+        },
+        "percent": 41
+      },
+      {
+        "label": "Ağaç, mobilya ve diğer imalatlar",
+        "label_i18n": {
+          "tr": "Ağaç, mobilya ve diğer imalatlar",
+          "en": "Wood, furniture and other manufacturing"
+        },
+        "value": {
+          "tr": "≈ %45’i (işletme sayısı lideri)",
+          "en": "≈ 45% (leads in enterprise count)"
+        },
+        "percent": 45
+      },
+      {
+        "label": "Gıda, taş-toprak ve metal işleme",
+        "label_i18n": {
+          "tr": "Gıda, taş-toprak ve metal işleme",
+          "en": "Food, stone-soil and metal processing"
+        },
+        "value": {
+          "tr": "≈ %14’ü",
+          "en": "≈ 14%"
+        },
+        "percent": 14
+      }
+    ],
+    "fineprint": {
+      "tr": "Oranlar BAKKA’nın sanayi sicili (175 işyeri / 9.148 çalışan) değerlendirmesini özetler; tüm il istihdamının dağılımı değildir.",
+      "en": "Shares summarize BAKKA’s industrial registry assessment (175 workplaces / 9,148 employees) and do not represent total provincial employment."
+    }
+  },
+  "section_kurumlar": {
+    "kicker": {
+      "tr": "SANAYİ VE TİCARET İÇİN RESMÎ KAPILAR",
+      "en": "OFFICIAL INSTITUTIONS FOR BUSINESS"
+    },
+    "title": {
+      "tr": "Ticaret odaları ve kalkınma kurumları",
+      "en": "Chambers of commerce and development agencies"
+    },
+    "description": {
+      "tr": "Yatırım teşvikleri, OSB parsel bilgileri, oda sicili ve girişimcilik destekleri için yetkili kurumların resmî kanallarına ulaşın.",
+      "en": "Reach official channels for investment incentives, OIZ parcel details, chamber registry and entrepreneurship support."
+    },
+    "chambers": [
+      {
+        "region": {
+          "tr": "MERKEZ · ODA SİCİLİ",
+          "en": "CENTRAL · CHAMBER REGISTRY"
+        },
+        "name": {
+          "tr": "Bartın Ticaret ve Sanayi Odası",
+          "en": "Bartın Chamber of Commerce and Industry"
+        },
+        "description": {
+          "tr": "İl ekonomisi verileri, üye işletme sicili, dış ticaret belgeleri ve yatırım duyurularını yürütür.",
+          "en": "Manages provincial economic data, member business registry, foreign trade certificates and investment notices."
+        },
+        "project_url": "https://bartintso.org.tr/bartin-ekonomisi",
+        "site_url": "https://bartintso.org.tr/"
+      },
+      {
+        "region": {
+          "tr": "TR81 BÖLGESİ · KALKINMA",
+          "en": "TR81 REGION · DEVELOPMENT"
+        },
+        "name": {
+          "tr": "BAKKA — Batı Karadeniz Kalkınma Ajansı",
+          "en": "BAKKA — Western Black Sea Development Agency"
+        },
+        "description": {
+          "tr": "Bartın, Zonguldak ve Karabük için yeşil-dijital dönüşüm ve genç istihdamı destek programlarını koordine eder.",
+          "en": "Coordinates green-digital transformation and youth employment grant programmes for Bartın, Zonguldak and Karabük."
+        },
+        "project_url": "https://bakka.gov.tr/bolgemiz/bati-karadeniz",
+        "site_url": "https://bakka.gov.tr/"
+      },
+      {
+        "region": {
+          "tr": "SANAYİ ALANI · KURTKÖY",
+          "en": "INDUSTRIAL ZONE · KURTKÖY"
+        },
+        "name": {
+          "tr": "Bartın Organize Sanayi Bölge Müdürlüğü",
+          "en": "Bartın OIZ Directorate"
+        },
+        "description": {
+          "tr": "OSB altyapı hizmetleri, genişleme alanı süreçleri ve İnovasyon ve Test Merkezi koordinasyonunu sağlar.",
+          "en": "Provides OIZ infrastructure services, expansion area processes and Innovation and Testing Centre coordination."
+        },
+        "project_url": "https://www.bartinosb.org.tr/bartin-osb/osb-plani",
+        "site_url": "https://www.bartinosb.org.tr/"
+      },
+      {
+        "region": {
+          "tr": "DENİZ TİCARETİ · LİMAN",
+          "en": "MARITIME TRADE · PORT"
+        },
+        "name": {
+          "tr": "Bartın Liman Başkanlığı",
+          "en": "Bartın Port Authority"
+        },
+        "description": {
+          "tr": "Liman sahasındaki deniz taşımacılığı, gemicilik ve yük operasyonlarına ilişkin resmî düzenlemeleri yürütür.",
+          "en": "Oversees official maritime transport, shipping and cargo operations within the port area."
+        },
+        "project_url": "https://bartinliman.uab.gov.tr/",
+        "site_url": "https://bartin.bel.tr/liman-hizmet-tarifesi"
+      }
+    ],
+    "support_kicker": {
+      "tr": "DOĞRU KURUMA ULAŞIN",
+      "en": "REACH THE RIGHT INSTITUTION"
+    },
+    "support_title": {
+      "tr": "Yatırım ve iş hayatı için resmî kapılar",
+      "en": "Official gateways for investment and work"
+    },
+    "support_description": {
+      "tr": "Destek ve başvurular için ilanı yayımlayan kurumun güncel şartlarını kontrol edin.",
+      "en": "Check current terms with the issuing authority before applying for grants or incentives."
+    },
+    "support_links": [
+      {
+        "label": {
+          "tr": "BAKKA · Yatırım danışmanlığı",
+          "en": "BAKKA · Investment advisory"
+        },
+        "url": "https://bakka.gov.tr/"
+      },
+      {
+        "label": {
+          "tr": "KOSGEB · KOBİ destekleri",
+          "en": "KOSGEB · SME support"
+        },
+        "url": "https://www.kosgeb.gov.tr/"
+      },
+      {
+        "label": {
+          "tr": "İŞKUR · İş ve meslek eğitimi",
+          "en": "İŞKUR · Jobs and training"
+        },
+        "url": "https://www.iskur.gov.tr/"
+      },
+      {
+        "label": {
+          "tr": "OSBÜK · OSB iletişimleri",
+          "en": "OSBÜK · OIZ directory"
+        },
+        "url": "https://osbuk.org/view/osb/osbliste.php"
+      }
+    ]
+  },
+  "section_sss": {
+    "kicker": {
+      "tr": "İŞİNİZİ KOLAYLAŞTIRAN BAĞLANTILAR",
+      "en": "LINKS THAT HELP YOU START"
+    },
+    "title": {
+      "tr": "Üretim, iş ve yatırım için nereden başlamalı?",
+      "en": "Where to start for production, jobs and investment?"
+    },
+    "description": {
+      "tr": "İhtiyacınıza göre doğrudan başvurabileceğiniz resmî kurumları seçin.",
+      "en": "Choose the official institution relevant to your business or employment need."
+    },
+    "cards": [
+      {
+        "num": {
+          "tr": "01 · İSTİHDAM",
+          "en": "01 · EMPLOYMENT"
+        },
+        "title": {
+          "tr": "İş ilanı veya mesleki eğitim mi arıyorsunuz?",
+          "en": "Looking for jobs or vocational training?"
+        },
+        "description": {
+          "tr": "Güncel açık iş ilanlarını, işbaşı eğitimlerini ve meslek danışmanlığını İŞKUR üzerinden takip edin.",
+          "en": "Follow open job postings, on-the-job training and career counselling via İŞKUR."
+        },
+        "url": "https://www.iskur.gov.tr/",
+        "link_label": {
+          "tr": "İŞKUR resmî sitesi",
+          "en": "İŞKUR official site"
+        }
+      },
+      {
+        "num": {
+          "tr": "02 · GİRİŞİMCİLİK",
+          "en": "02 · ENTREPRENEURSHIP"
+        },
+        "title": {
+          "tr": "KOBİ kurmak veya işletmenizi büyütmek mi istiyorsunuz?",
+          "en": "Starting an SME or scaling up your business?"
+        },
+        "description": {
+          "tr": "Girişimcilik, kapasite geliştirme ve işletme desteklerinin kapsamını KOSGEB’den inceleyin.",
+          "en": "Review entrepreneurship, capacity development and business support terms at KOSGEB."
+        },
+        "url": "https://www.kosgeb.gov.tr/",
+        "link_label": {
+          "tr": "KOSGEB destekleri",
+          "en": "KOSGEB support"
+        }
+      },
+      {
+        "num": {
+          "tr": "03 · SANAYİ PARSELİ",
+          "en": "03 · INDUSTRIAL PARCEL"
+        },
+        "title": {
+          "tr": "Bartın OSB’de yatırım alanı mı araştırıyorsunuz?",
+          "en": "Exploring industrial plots in Bartın OSB?"
+        },
+        "description": {
+          "tr": "OSB planı, genişleme çalışmaları ve başvuru şartları için Bartın OSB Müdürlüğü ve OSBÜK listesine bakın.",
+          "en": "Check Bartın OIZ Directorate and OSBÜK for zone plans, expansion updates and application criteria."
+        },
+        "url": "https://www.bartinosb.org.tr/bartin-osb/osb-plani",
+        "link_label": {
+          "tr": "Bartın OSB planı",
+          "en": "Bartın OSB plan"
+        }
+      },
+      {
+        "num": {
+          "tr": "04 · BÖLGESEL DESTEK",
+          "en": "04 · REGIONAL GRANTS"
+        },
+        "title": {
+          "tr": "Bölgesel kalkınma ve yeşil dönüşüm hibeleri",
+          "en": "Regional development and green transition grants"
+        },
+        "description": {
+          "tr": "BAKKA’nın Bartın ve TR81 bölgesi için açtığı güncel hibe ve finansman çağrılarını takip edin.",
+          "en": "Track current BAKKA grant and financing calls for Bartın and the TR81 region."
+        },
+        "url": "https://bakka.gov.tr/",
+        "link_label": {
+          "tr": "BAKKA duyuruları",
+          "en": "BAKKA announcements"
+        }
+      },
+      {
+        "num": {
+          "tr": "05 · DIŞ TİCARET",
+          "en": "05 · FOREIGN TRADE"
+        },
+        "title": {
+          "tr": "Oda sicili, ihracat ve liman işlemleri",
+          "en": "Chamber registry, exports and port procedures"
+        },
+        "description": {
+          "tr": "Ticaret sicili ve ihracat belgeleri için Bartın TSO; deniz taşımacılığı için Liman Başkanlığı ile iletişime geçin.",
+          "en": "Contact Bartın CCI for trade registry and export documents, or Bartın Port Authority for shipping."
+        },
+        "url": "https://bartintso.org.tr/",
+        "link_label": {
+          "tr": "Bartın TSO",
+          "en": "Bartın CCI"
+        }
+      },
+      {
+        "num": {
+          "tr": "06 · VALİLİK & İL MÜDÜRLÜĞÜ",
+          "en": "06 · GOVERNORSHIP"
+        },
+        "title": {
+          "tr": "Kamu yatırımları ve resmî il verileri",
+          "en": "Public investments and official provincial data"
+        },
+        "description": {
+          "tr": "Bartın Valiliği üzerinden il genelindeki kamu kurumları ve güncel duyurulara ulaşabilirsiniz.",
+          "en": "Access provincial public institutions and current announcements via the Bartın Governorship."
+        },
+        "url": "https://bartin.gov.tr/",
+        "link_label": {
+          "tr": "Bartın Valiliği",
+          "en": "Bartın Governorship"
+        }
+      }
+    ]
+  },
+  "section_D_local_business_selection_top": {
+    "eyebrow": {
+      "tr": "YEREL İŞLETME SEÇKİSİ",
+      "en": "LOCAL BUSINESS SELECTION"
+    },
+    "title": {
+      "tr": "Bartın İş Dünyasından Öne Çıkanlar",
+      "en": "Featured Bartın Businesses"
+    },
+    "description": {
+      "tr": "Bartın sanayi, üretim ve ticaret ekosisteminden öne çıkan yerel işletme alanları.",
+      "en": "Featured local business slots across Bartın’s industry, manufacturing and trade ecosystem."
+    },
+    "cards": [
+      {
+        "ribbon": {
+          "tr": "ÜRETİM",
+          "en": "MANUFACTURING"
+        },
+        "heading": {
+          "tr": "Bartın OSB İşletmeleri",
+          "en": "Bartın OIZ Businesses"
+        },
+        "text": {
+          "tr": "Tekstil, mobilya ve sanayi tedarik alanında faaliyet gösteren onaylı işletme vitrini.",
+          "en": "Verified business showcase slot for textiles, furniture and industrial suppliers."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "LOJİSTİK & TİCARET",
+          "en": "LOGISTICS & TRADE"
+        },
+        "heading": {
+          "tr": "Liman ve Dış Ticaret",
+          "en": "Port & Foreign Trade"
+        },
+        "text": {
+          "tr": "Nakliye, depolama ve dış ticaret hizmeti sunan işletmeler için öne çıkan alan.",
+          "en": "Featured placement for logistics, warehousing and foreign trade providers."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      },
+      {
+        "ribbon": {
+          "tr": "ZANAAT & İMALAT",
+          "en": "CRAFT & PRODUCTION"
+        },
+        "heading": {
+          "tr": "Yerel Üreticiler",
+          "en": "Local Producers"
+        },
+        "text": {
+          "tr": "Ahşap işleme, gıda üretimi ve bölgesel tedarikçiler için kurumsal vitrin alanı.",
+          "en": "Showcase slot for woodwork, food producers and regional suppliers."
+        },
+        "button": {
+          "tr": "İletişime Geç",
+          "en": "Contact Us"
+        }
+      }
+    ]
+  }
+}

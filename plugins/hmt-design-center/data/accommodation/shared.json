@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "province": "shared",
+  "language": "tr",
+  "seo": {
+    "title": "CITY_NAME Konaklama Rehberi | Hello My Türkiye",
+    "description": "CITY_NAME konaklama seçeneklerini ilçe ve gezi planınıza göre karşılaştırın."
+  },
+  "hero": {
+    "title": "CITY_NAME Konaklama Rehberi",
+    "eyebrow": "CITY_NAME · KONAKLAMA REHBERİ",
+    "summary": "CITY_NAME konaklama seçeneklerini ilçe ve gezi planınıza göre karşılaştırın.",
+    "cta": "Konaklama seçeneklerini keşfet"
+  },
+  "intro": {
+    "kicker": "ŞEHRİ TANI · KONAKLAMANI SEÇ",
+    "title": "CITY_NAME Konaklama: Nerede Kalınır?",
+    "lead": "CITY_NAME konaklama seçeneklerini ilçe ve gezi planınıza göre karşılaştırın.",
+    "cards": [
+      {
+        "motif": "building",
+        "title": "Şehir merkezinde",
+        "text": "Şehir içi ziyaretlerinize yakın bir konum seçin; toplu taşıma ve otopark koşullarını kontrol edin."
+      },
+      {
+        "motif": "compass",
+        "title": "Gezi rotasına yakın",
+        "text": "Ziyaret edeceğiniz noktalar arasındaki mesafeleri karşılaştırın; dönüş saatlerini önceden planlayın."
+      },
+      {
+        "motif": "pine",
+        "title": "Doğaya yakın",
+        "text": "Doğa gezileri planlıyorsanız ulaşımı, hava koşullarını ve tesisin mevcut hizmetlerini teyit edin."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "HER İLÇENİN AYRI BİR RİTMİ",
+      "title": "CITY_NAME Konaklama Bölgeleri",
+      "lead": "İlçeleri gezi planınız ve ulaşım seçeneklerine göre karşılaştırın.",
+      "cards": []
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "TATİL TARZINA GÖRE",
+      "title": "Otel mi, Pansiyon mu, Bungalov mu?",
+      "lead": "Bu başlıklar konaklama türü seçerken yardımcı olur; her türün şehirde bulunduğu veya müsait olduğu anlamına gelmez.",
+      "cards": [
+        {
+          "motif": "building",
+          "title": "Şehir otelleri",
+          "text": "İş seyahati ve kısa ziyaretlerde merkezi konum, giriş saatleri ve ulaşım kolaylığına bakın."
+        },
+        {
+          "motif": "key",
+          "title": "Butik otel ve pansiyon",
+          "text": "Oda düzeni, kahvaltı, ortak alanlar ve iptal koşullarını işletmeden öğrenin."
+        },
+        {
+          "motif": "pine",
+          "title": "Bungalov ve doğa konaklaması",
+          "text": "Isınma, yol erişimi, güvenlik ve mevsime bağlı hizmetleri önceden teyit edin."
+        },
+        {
+          "motif": "home",
+          "title": "Apart ve aile konaklaması",
+          "text": "Mutfak, yatak düzeni, çocuklar için uygunluk ve temizlik koşullarını kontrol edin."
+        },
+        {
+          "motif": "tent",
+          "title": "Kamp ve karavan",
+          "text": "Yalnızca izinli alanları kullanın; su, elektrik, tuvalet ve rezervasyon koşullarını işletmeciden doğrulayın."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "KONAKLADIĞIN YERDEN KEŞFET",
+      "title": "Konaklamayı Gezi Rotasına Dönüştür",
+      "lead": "Konaklama noktanıza göre ziyaretlerinizi planlayın.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "Bir günlük şehir molası",
+          "text": "Şehir merkezindeki ziyaret noktalarını tek rotada birleştirin ve ulaşımı önceden planlayın."
+        },
+        {
+          "motif": "route",
+          "title": "İki günlük keşif",
+          "text": "İlçelerdeki ziyaretleri iki güne bölün; ulaşım ve açık olduğu saatleri kontrol edin."
+        },
+        {
+          "motif": "pine",
+          "title": "Doğada yavaşlayan hafta sonu",
+          "text": "Mevsime uygun doğa rotası seçin; izinleri ve yol koşullarını kontrol edin."
+        }
+      ],
+      "links": [
+        {
+          "topic": "places",
+          "label": "Gezilecek Yerler"
+        },
+        {
+          "topic": "holiday_planner",
+          "label": "Tatil Planlayıcı"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "home",
+      "kicker": "GÜZEL BİR KONAKLAMA İÇİN",
+      "title": "CITY_NAME Konaklamasında Küçük Ayrıntılar",
+      "lead": "Rezervasyondan önce ihtiyaçlarınızı ve koşulları karşılaştırın.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "Manzara mı, merkez mi?",
+          "text": "Günlük rotanıza göre konumu seçin; haritada gerçek mesafeyi kontrol edin."
+        },
+        {
+          "motif": "coffee",
+          "title": "Kahvaltı ve oda düzeni",
+          "text": "Ücrete dahil hizmetleri, oda tipini ve giriş çıkış saatlerini teyit edin."
+        },
+        {
+          "motif": "route",
+          "title": "Arabasıyla gelenler",
+          "text": "Otopark, yol erişimi ve ücretleri rezervasyon öncesinde öğrenin."
+        },
+        {
+          "motif": "home",
+          "title": "Aile ve uzun konaklama",
+          "text": "Ek yatak, mutfak, erişilebilirlik ve iptal koşullarını ihtiyaçlarınıza göre karşılaştırın."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "MERAK EDİLENLER",
+      "title": "CITY_NAME Konaklama Hakkında Sık Sorulanlar",
+      "lead": "Konaklamanızı planlarken sık karşılaşılan sorular.",
+      "qa": [
+        {
+          "q": "Nerede kalmalıyım?",
+          "a": "Gezi rotanız, ulaşım ve bütçenize göre ilçe seçin; mevcut işletmeleri filtreleyerek karşılaştırın."
+        },
+        {
+          "q": "Fiyatlar güncel mi?",
+          "a": "Fiyat ve müsaitlik tarih, oda ve sezona göre değişir. İşletmeden doğrudan teyit alın."
+        },
+        {
+          "q": "Aileler nelere dikkat etmeli?",
+          "a": "Oda düzeni, güvenlik, çocuk koşulları ve ulaşım seçeneklerini önceden sorun."
+        },
+        {
+          "q": "Otopark ve ulaşım nasıl öğrenilir?",
+          "a": "Konumu haritada inceleyin ve otoparkın mevcut olup olmadığını işletmeye sorun."
+        },
+        {
+          "q": "İşletme kaydımı nasıl güncellerim?",
+          "a": "Mevcut karttaki sahiplenme bağlantısını kullanarak başvurun. Bilgiler doğrulandıktan sonra güncellenebilir."
+        }
+      ]
+    }
+  ],
+  "sources": []
+}

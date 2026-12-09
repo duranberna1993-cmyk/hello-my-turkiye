@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "province": "zonguldak",
+  "language": "en",
+  "seo": {
+    "focus_keyword": "Zonguldak accommodation",
+    "title": "Zonguldak Accommodation Guide | Hotels, Guesthouses and Bungalows",
+    "description": "Zonguldak accommodation guide: compare hotels, guesthouses, bungalows and campsites in Merkez, Ereğli, Filyos and Devrek by district and accommodation type."
+  },
+  "hero": {
+    "eyebrow": "THE CITY OF KARAELMAS · A BLACK SEA PAUSE",
+    "title": "Zonguldak Accommodation Guide",
+    "summary": "A morning by the sea, a green valley or a city hotel close to the bazaar: choose where to stay in Zonguldak according to the rhythm of your journey.",
+    "cta": "Explore accommodation options",
+    "media_id": 9555,
+    "media_alt": "Digital illustration of a boutique accommodation terrace overlooking the Black Sea coast, prepared for the Zonguldak guide"
+  },
+  "intro": {
+    "kicker": "GET TO KNOW THE CITY · CHOOSE YOUR STAY",
+    "title": "Where Should You Stay in Zonguldak?",
+    "lead": "One of the pleasures of staying in Zonguldak is choosing a different direction for each morning. Spend one day in the sea air of Fener, another on the Ereğli waterfront, or look towards Devrek and Çaycuma for a quieter escape.",
+    "cards": [
+      {
+        "motif": "lighthouse",
+        "title": "In the heart of the city",
+        "text": "Staying in Merkez makes it easier to combine the harbour, Fener district, museum and bazaar in one outing. It is a comfortable base for business travel or a short city break."
+      },
+      {
+        "motif": "wave",
+        "title": "On the Black Sea coast",
+        "text": "Around Ereğli and Filyos, begin the morning by the water and finish it with a coastal walk. Compare locations first if a sea view is your priority."
+      },
+      {
+        "motif": "pine",
+        "title": "A pause close to nature",
+        "text": "Devrek, Çaycuma and the roads leading into the forests offer a slower pace. Consider the direction of your journey when choosing a bungalow, guesthouse or campsite."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "EACH DISTRICT HAS ITS OWN RHYTHM",
+      "title": "Which Zonguldak District Should You Stay In?",
+      "lead": "Two different mornings are possible in the same city: one looking out over the harbour, another setting out towards coastal villages or forest roads. Choose your accommodation for the next day's direction, not only for the room photograph.",
+      "cards": [
+        {
+          "title": "Central District",
+          "motif": "lighthouse",
+          "text": "A practical base for visiting Fener, the Zonguldak Mining Museum and the harbour area. Staying close to city life leaves more of the day for walking exploration."
+        },
+        {
+          "title": "Karadeniz Ereğli",
+          "motif": "wave",
+          "text": "You can combine waterfront walks, the Alemdar Maritime Museum and Cehennemağzı Caves in one programme. It is a strong option for an evening spent by the coast."
+        },
+        {
+          "title": "Çaycuma and Filyos",
+          "motif": "shell",
+          "text": "A good fit for combining the Filyos coast, the surroundings of ancient Tieion and a coastal excursion. Think about whether to start from Çaycuma centre or Filyos when choosing your stay."
+        },
+        {
+          "title": "Devrek",
+          "motif": "pine",
+          "text": "The walking-stick bazaar and nearby green routes offer a quieter stay. It is a pleasant stop for travellers who enjoy the valley and want to spend time in the district."
+        },
+        {
+          "title": "Kozlu",
+          "motif": "wave",
+          "text": "Worth considering if you want to stay close to central Zonguldak while also exploring the coastline. Plan your transport around which side of the city your stops are on."
+        },
+        {
+          "title": "Kilimli",
+          "motif": "shell",
+          "text": "A different option for travellers seeking a quieter route with a coastal character and nearby bays. Compare listed businesses on the map."
+        },
+        {
+          "title": "Alaplı",
+          "motif": "leaf",
+          "text": "It can be a starting point for nature trips west of Ereğli and around Gümeli. If your plan includes highlands and forests, design the day around one direction."
+        },
+        {
+          "title": "Gökçebey",
+          "motif": "pine",
+          "text": "The district's green surroundings and the Göldağı area promise a calmer pace. Use the district filter to see the accommodation records currently available."
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "ACCORDING TO YOUR TRAVEL STYLE",
+      "title": "Hotel, Guesthouse or Bungalow?",
+      "lead": "There is no single correct type of accommodation. A central hotel can make one journey easier, while a small guesthouse or a bungalow close to nature may offer exactly the atmosphere you want on another.",
+      "cards": [
+        {
+          "title": "City hotels",
+          "motif": "building",
+          "text": "A first choice for an early start and a comfortable evening rest. Location matters for business trips, short weekend visits and days spent in the centre."
+        },
+        {
+          "title": "Boutique hotels and guesthouses",
+          "motif": "key",
+          "text": "If you prefer a smaller, quieter stay, look at guesthouses and boutique properties. Choosing a place close to neighbourhood life introduces a different rhythm to the city."
+        },
+        {
+          "title": "Bungalows and nature stays",
+          "motif": "pine",
+          "text": "If a morning beginning with forest sounds appeals to you, consider bungalows. After comparing the view, check the access route and the facilities actually provided."
+        },
+        {
+          "title": "Apart hotels and family stays",
+          "motif": "home",
+          "text": "Apart hotels can appeal to families staying several nights and travellers who want more independence. Choose according to room layout and the number of beds."
+        },
+        {
+          "title": "Camping and caravans",
+          "motif": "tent",
+          "text": "For a simpler stay close to nature, consider campsites. Sea air, forests and sunsets feel different here; the services provided by the site are decisive."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "EXPLORE FROM WHERE YOU STAY",
+      "title": "Turn Your Accommodation into a Travel Route",
+      "lead": "Do not let your hotel be only the place you return to at the end of the day. Knowing which direction to take when you step outside makes a Zonguldak journey more enjoyable.",
+      "cards": [
+        {
+          "title": "A one-day city break",
+          "motif": "lighthouse",
+          "text": "A stay in Merkez suits a day devoted to Fener and the Mining Museum. Pause by the coast and think about your return route before the day begins."
+        },
+        {
+          "title": "Two days of coastal discovery",
+          "motif": "wave",
+          "text": "Devote one day to the Karadeniz Ereğli coast and another to Filyos and Çaycuma. Focus on one direction instead of trying to fit two distant districts into the same day."
+        },
+        {
+          "title": "A slower weekend in nature",
+          "motif": "pine",
+          "text": "Build a nature-focused itinerary towards Devrek, Gökçebey or Alaplı. The Gümeli highlands and Göldağı area can inspire routes with more time outdoors."
+        }
+      ],
+      "links": [
+        {
+          "label": "Places to Visit",
+          "topic": "places"
+        },
+        {
+          "label": "Trip Planner",
+          "topic": "holiday_planner"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "rosette",
+      "kicker": "FOR A BETTER STAY",
+      "title": "Small Details That Matter in Zonguldak",
+      "lead": "The secret of a good stay is not always in the big decisions. As well as the view from the window, consider the road that awaits when you open the door the next morning.",
+      "cards": [
+        {
+          "title": "A view or the city centre?",
+          "motif": "wave",
+          "text": "Do you want a sea view, or an evening in the bazaar? Open the map before comparing photographs to answer that question more clearly."
+        },
+        {
+          "title": "Breakfast and room layout",
+          "motif": "coffee",
+          "text": "A relaxed start matters on a long travel day. Discuss breakfast options and who will share which room directly with the business."
+        },
+        {
+          "title": "If you are arriving by car",
+          "motif": "compass",
+          "text": "When travelling between the coast and districts, consider parking and the access road. Narrow streets in the city centre and rural roads offer different experiences."
+        },
+        {
+          "title": "Families and longer stays",
+          "motif": "home",
+          "text": "When travelling with children, a comfortable room layout, kitchen facilities and space to relax become more important. Choose a base that fits your daily programme."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "FREQUENTLY ASKED QUESTIONS",
+      "title": "Frequently Asked Questions About Zonguldak Accommodation",
+      "lead": "Short answers to common questions when choosing where to stay.",
+      "qa": [
+        {
+          "q": "Where should I stay on my first visit to Zonguldak?",
+          "a": "Staying in Merkez can make a journey focused on Fener, the harbour and the Mining Museum easier. Plan your direction separately for Ereğli and Filyos."
+        },
+        {
+          "q": "Which district should I search for accommodation near Filyos?",
+          "a": "Filyos is in Çaycuma district. Select Çaycuma in the district filter to find the hotels and guesthouses recorded in the area."
+        },
+        {
+          "q": "Are bungalows and campsites available in Zonguldak?",
+          "a": "The accommodation records include bungalow, guesthouse and camping categories. Use the type filter to list the options currently available."
+        },
+        {
+          "q": "Which accommodation type suits families with children?",
+          "a": "A family room or apart hotel can be a good starting point. Decide according to the number of guests, room arrangement and your daily travel plan."
+        },
+        {
+          "q": "How can I check prices and availability?",
+          "a": "Use the telephone and directions links on Hello My Türkiye business cards. Contact the property directly for prices and room availability."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Zonguldak Provincial Directorate of Culture and Tourism – Accommodation Facilities",
+      "url": "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    },
+    {
+      "name": "Zonguldak Provincial Directorate of Culture and Tourism – Places to Visit",
+      "url": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "province": "bartin",
+  "language": "tr",
+  "seo": {
+    "title": "Bartın Konaklama Rehberi | Hello My Türkiye",
+    "description": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki konaklama seçeneklerini gezi planınıza göre karşılaştırın."
+  },
+  "hero": {
+    "title": "Bartın Konaklama Rehberi",
+    "eyebrow": "Bartın · KONAKLAMA REHBERİ",
+    "summary": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki konaklama seçeneklerini gezi planınıza göre karşılaştırın.",
+    "cta": "Konaklama seçeneklerini keşfet"
+  },
+  "intro": {
+    "kicker": "ŞEHRİ TANI · KONAKLAMANI SEÇ",
+    "title": "Bartın Konaklama: Nerede Kalınır?",
+    "lead": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki konaklama seçeneklerini gezi planınıza göre karşılaştırın.",
+    "cards": [
+      {
+        "motif": "building",
+        "title": "Şehir merkezinde",
+        "text": "Bartın Merkez’de kalmayı düşünüyorsanız çarşı, tarihi evler ve şehir içi gezilerle konumunuzu karşılaştırın."
+      },
+      {
+        "motif": "wave",
+        "title": "Kıyıda bir mola",
+        "text": "Amasra, İnkumu ve Çakraz çevresinde sahile erişim, yürüme mesafesi ve sezon koşullarını karşılaştırın."
+      },
+      {
+        "motif": "pine",
+        "title": "Doğaya yakın",
+        "text": "Ulus ve Küre Dağları çevresinde doğa rotalarına uygun bir konaklama noktası arayın. Yol koşullarını ve hizmetleri teyit edin."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "HER İLÇENİN AYRI BİR RİTMİ",
+      "title": "Bartın Konaklama Bölgeleri",
+      "lead": "İlçeleri gezi planınız ve ulaşım seçeneklerine göre karşılaştırın.",
+      "cards": [
+        {
+          "motif": "building",
+          "title": "Merkez",
+          "text": "Şehir merkezindeki tarihi evler, müze ve çarşı ziyaretleri için ulaşım mesafesini değerlendirin. İnkumu’na gidişinizi de planlayın.",
+          "district_slug": "merkez"
+        },
+        {
+          "motif": "wave",
+          "title": "Amasra",
+          "text": "Limanlar, kale ve Çekiciler Çarşısı çevresinde konum seçerken yokuşları, otoparkı ve sezon yoğunluğunu hesaba katın.",
+          "district_slug": "amasra"
+        },
+        {
+          "motif": "pine",
+          "title": "Ulus",
+          "text": "Küre Dağları ve Ulukaya rotalarını planlarken konaklama yerinin parkur başlangıçlarına uzaklığını ve yol durumunu teyit edin.",
+          "district_slug": "ulus"
+        },
+        {
+          "motif": "shell",
+          "title": "Kurucaşile",
+          "text": "Kıyı köyleri ve tekne yapım geleneğini keşfetmek için konumu, ulaşımı ve mevcut tesis seçeneklerini önceden araştırın.",
+          "district_slug": "kurucasile"
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "TATİL TARZINA GÖRE",
+      "title": "Otel mi, Pansiyon mu, Bungalov mu?",
+      "lead": "Bu başlıklar konaklama türü seçerken yardımcı olur; her türün şehirde bulunduğu veya müsait olduğu anlamına gelmez.",
+      "cards": [
+        {
+          "motif": "building",
+          "title": "Şehir otelleri",
+          "text": "İş seyahati ve kısa ziyaretlerde merkezi konum, giriş saatleri ve ulaşım kolaylığına bakın."
+        },
+        {
+          "motif": "key",
+          "title": "Butik otel ve pansiyon",
+          "text": "Oda düzeni, kahvaltı, ortak alanlar ve iptal koşullarını işletmeden öğrenin."
+        },
+        {
+          "motif": "pine",
+          "title": "Bungalov ve doğa konaklaması",
+          "text": "Isınma, yol erişimi, güvenlik ve mevsime bağlı hizmetleri önceden teyit edin."
+        },
+        {
+          "motif": "home",
+          "title": "Apart ve aile konaklaması",
+          "text": "Mutfak, yatak düzeni, çocuklar için uygunluk ve temizlik koşullarını kontrol edin."
+        },
+        {
+          "motif": "tent",
+          "title": "Kamp ve karavan",
+          "text": "Yalnızca izinli alanları kullanın; su, elektrik, tuvalet ve rezervasyon koşullarını işletmeciden doğrulayın."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "KONAKLADIĞIN YERDEN KEŞFET",
+      "title": "Konaklamayı Gezi Rotasına Dönüştür",
+      "lead": "Konaklama noktanıza göre ziyaretlerinizi planlayın.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "Bir günlük şehir molası",
+          "text": "Bartın merkezde tarihi evler ve çarşıyı bir rotada birleştirin; konaklama noktasından yürüyüş mesafelerini kontrol edin."
+        },
+        {
+          "motif": "wave",
+          "title": "İki günlük kıyı keşfi",
+          "text": "Amasra ve Bartın kıyılarını iki güne yayın; plaj ve hava koşullarını önceden kontrol edin."
+        },
+        {
+          "motif": "pine",
+          "title": "Doğada yavaşlayan hafta sonu",
+          "text": "Ulus çevresindeki doğa rotalarını mevsime göre seçin; parkur ve ulaşım koşullarını teyit edin."
+        }
+      ],
+      "links": [
+        {
+          "topic": "places",
+          "label": "Gezilecek Yerler"
+        },
+        {
+          "topic": "holiday_planner",
+          "label": "Tatil Planlayıcı"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "home",
+      "kicker": "GÜZEL BİR KONAKLAMA İÇİN",
+      "title": "Bartın Konaklamasında Küçük Ayrıntılar",
+      "lead": "Rezervasyondan önce ihtiyaçlarınızı ve koşulları karşılaştırın.",
+      "cards": [
+        {
+          "motif": "compass",
+          "title": "Manzara mı, merkez mi?",
+          "text": "Günlük rotanıza göre konumu seçin; haritada gerçek mesafeyi kontrol edin."
+        },
+        {
+          "motif": "coffee",
+          "title": "Kahvaltı ve oda düzeni",
+          "text": "Ücrete dahil hizmetleri, oda tipini ve giriş çıkış saatlerini teyit edin."
+        },
+        {
+          "motif": "route",
+          "title": "Arabasıyla gelenler",
+          "text": "Otopark, yol erişimi ve ücretleri rezervasyon öncesinde öğrenin."
+        },
+        {
+          "motif": "home",
+          "title": "Aile ve uzun konaklama",
+          "text": "Ek yatak, mutfak, erişilebilirlik ve iptal koşullarını ihtiyaçlarınıza göre karşılaştırın."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "MERAK EDİLENLER",
+      "title": "Bartın Konaklama Hakkında Sık Sorulanlar",
+      "lead": "Konaklamanızı planlarken sık karşılaşılan sorular.",
+      "qa": [
+        {
+          "q": "Nerede kalmalıyım?",
+          "a": "Gezi rotanız, ulaşım ve bütçenize göre ilçe seçin; mevcut işletmeleri filtreleyerek karşılaştırın."
+        },
+        {
+          "q": "Fiyatlar güncel mi?",
+          "a": "Fiyat ve müsaitlik tarih, oda ve sezona göre değişir. İşletmeden doğrudan teyit alın."
+        },
+        {
+          "q": "Aileler nelere dikkat etmeli?",
+          "a": "Oda düzeni, güvenlik, çocuk koşulları ve ulaşım seçeneklerini önceden sorun."
+        },
+        {
+          "q": "Otopark ve ulaşım nasıl öğrenilir?",
+          "a": "Konumu haritada inceleyin ve otoparkın mevcut olup olmadığını işletmeye sorun."
+        },
+        {
+          "q": "İşletme kaydımı nasıl güncellerim?",
+          "a": "Mevcut karttaki sahiplenme bağlantısını kullanarak başvurun. Bilgiler doğrulandıktan sonra güncellenebilir."
+        }
+      ]
+    }
+  ],
+  "sources": []
+}

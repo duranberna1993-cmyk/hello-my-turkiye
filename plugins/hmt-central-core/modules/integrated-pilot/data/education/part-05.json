@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "education",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak'ta Eğitim ve Üniversite",
+        "summary": "Bülent Ecevit Üniversitesinde aday öğrenci rehberine, fakülte iletişimine ve yerleşke bilgilerine ulaşın.",
+        "content": "Zonguldak Bülent Ecevit Üniversitesini araştırıyorsanız önce ilgilendiğiniz bölümün veya meslek yüksekokulunun sayfasını açın. Üniversitenin aday öğrenci portalı, birim iletişim bilgilerine ve yerleşke haritalarına ulaşmak için iyi bir başlangıç.\n\nTercih veya kayıt öncesinde programınızın hangi yerleşkede yürütüldüğünü kontrol edin. Yurt, kiralık konut ve toplu ulaşım seçeneklerini bu adrese göre değerlendirin. Başvuru, kayıt ve akademik takvimi üniversitenin kendi duyurularından takip edin.",
+        "sources": [
+          "https://www.beun.edu.tr/tr",
+          "https://aday.beun.edu.tr/iletisim.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Okul ve üniversite seçiminde konum",
+            "paragraphs": [
+              "Bir programı incelerken eğitim yerini, evden veya yurttan ulaşımı ve ders saatlerini birlikte düşünün. Zonguldak Bülent Ecevit Üniversitesinde bölüm adının yanında ilgili yerleşkeyi kontrol etmek, konaklama kararını kolaylaştırır."
+            ]
+          },
+          {
+            "heading": "Başvuru öncesi kontrol",
+            "paragraphs": [
+              "Öğrenci ve veliler için başvuru tarihi, istenen belgeler, servis veya toplu taşıma ve yurt olanakları ayrı ayrı teyit edilmelidir. İl ve ilçe millî eğitim müdürlükleriyle üniversitenin kendi duyuru sayfalarını ilgili işlem için kullanın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Education and University Life in Zonguldak",
+        "summary": "Use Bülent Ecevit University’s applicant guide, faculty contacts and campus information.",
+        "content": "If you are considering Zonguldak Bülent Ecevit University, start with the department or vocational school that runs your programme. The applicant portal links to department contacts and campus maps.\n\nCheck which campus hosts your programme before choosing accommodation or planning transport. Follow the university’s notices for admission, registration and academic dates.",
+        "sources": [
+          "https://www.beun.edu.tr/tr",
+          "https://aday.beun.edu.tr/iletisim.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Location when choosing a school or course",
+            "paragraphs": [
+              "When looking at a programme, consider the study location, travel from home or halls and the class schedule together. At Zonguldak Bülent Ecevit University, look up the campus as well as the department before deciding where to live."
+            ]
+          },
+          {
+            "heading": "Checks before applying",
+            "paragraphs": [
+              "Confirm application dates, required documents, transport and accommodation separately. Use the relevant provincial or district education office announcements and the university’s own notices for the particular application."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
