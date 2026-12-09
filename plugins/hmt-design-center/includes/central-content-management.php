@@ -505,6 +505,11 @@ function hmt_dc_cm_records($city, $topic, $provider) {
         }
     } elseif ($provider === 'registry_content') {
         $raw = get_option('hmt_registry_content_' . $city . '_' . $topic . '_tr', array());
+        $raw_en = get_option('hmt_registry_content_' . $city . '_' . $topic . '_en', array());
+        foreach ((array) $raw_en as $section_en => $r_en) {
+            if (!is_array($r_en) || isset($raw[$section_en])) { continue; }
+            $raw[$section_en] = $r_en;
+        }
         foreach ((array) $raw as $section => $r) {
             if (!is_array($r) || hmt_dc_cm_is_business_record($r)) { continue; }
             $section = sanitize_key((string) ($r['section'] ?? $section));
@@ -731,6 +736,8 @@ function hmt_dc_cm_payload_sections($payload) {
 function hmt_dc_cm_record_key($record, $index = 0) {
     if (!is_array($record)) { return 'item-' . ($index + 1); }
     foreach (array('id', 'slug') as $k) { if (!empty($record[$k]) && is_scalar($record[$k])) { return sanitize_title((string) $record[$k]); } }
+    foreach (array('anchor', 'section', 'key') as $k) { if (!empty($record[$k]) && is_scalar($record[$k])) { return sanitize_title((string) $record[$k]); } }
+    if (!empty($record['image_file']) && is_scalar($record['image_file'])) { return sanitize_title(pathinfo((string) $record['image_file'], PATHINFO_FILENAME)); }
     foreach (array('heading', 'title', 'name') as $k) { if (!empty($record[$k]) && is_scalar($record[$k])) { return sanitize_title((string) $record[$k]); } }
     return 'item-' . ($index + 1);
 }
