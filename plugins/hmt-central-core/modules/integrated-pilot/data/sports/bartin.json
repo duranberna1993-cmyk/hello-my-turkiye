@@ -375,7 +375,8 @@
           "en": "Interior view of the Bartın Indoor Semi-Olympic Swimming Pool"
         },
         "photo_credit": "Bartın Üniversitesi BUBP",
-        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx"
+        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx",
+        "id": "spor-tesis-yuzme-havuzu"
       },
       {
         "icon": "ball",
@@ -406,7 +407,8 @@
           "en": "Bartın University indoor sports hall and activity court"
         },
         "photo_credit": "Bartın Üniversitesi BUBP",
-        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx"
+        "photo_credit_url": "https://bubp.bartin.edu.tr/sosyal.aspx",
+        "id": "spor-tesis-baru-kampus"
       }
     ]
   },

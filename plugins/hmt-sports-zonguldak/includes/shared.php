@@ -20,6 +20,41 @@ function hmts_safe_url($url) {
     return '';
 }
 
+function hmts_editorial_photo($url, $city, $identity) {
+    if (!is_string($url) || $url === '' || !function_exists('hmt_dc_cm_editorial_context') || !function_exists('hmt_dc_cm_editorial_key')) { return $url; }
+    $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('sports', $identity, 0, array('city' => sanitize_key((string) $city), 'topic' => 'sports', 'size' => 'large')));
+    if ($key === '') { return $url; }
+    $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+    if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
+        $src = wp_get_attachment_image_url($id, 'large');
+        if (is_string($src) && $src !== '') { return $src; }
+    }
+    return $url;
+}
+
+function hmts_central_photos($city = 'zonguldak', $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $out = array();
+    if ($city === '' || $city === 'zonguldak') {
+        $out[] = array('identity' => 'spor-tesis-beun-havuz', 'src' => content_url('/uploads/2026/11/hmt-beun-yuzme-havuzu-resmi-gorsel.png'), 'alt' => 'Zonguldak Bülent Ecevit Üniversitesi kapalı yüzme havuzu');
+        $out[] = array('identity' => 'spor-tesis-erdemir-salonu', 'src' => content_url('/uploads/2026/11/hmt-zonguldak-eregli-erdemir-spor-salonu-gercek-commons.jpg'), 'alt' => 'Erdemir Spor Salonu basketbol karşılaşması');
+        $out[] = array('identity' => 'spor-doga-guluc', 'src' => 'https://www.guluc.bel.tr/portal/uploads/images/202510/image_750x415_68fc99071056e.jpg', 'alt' => 'Gülüç kano-kürek etkinliği');
+        return $out;
+    }
+    $data = hmts_shared_data($city);
+    if (!is_array($data)) { return $out; }
+    foreach ((array) ($data['section_facilities']['cards'] ?? array()) as $c) {
+        if (!is_array($c)) { continue; }
+        $identity = sanitize_key((string) ($c['id'] ?? ''));
+        $u = hmts_safe_url($c['photo_url'] ?? '');
+        if ($identity === '' || $u === '') { continue; }
+        $out[] = array('identity' => $identity, 'src' => $u, 'alt' => hmts_pick($c['photo_alt'] ?? '', 'tr'));
+    }
+    $o = hmts_safe_url($data['section_outdoors']['photo_url'] ?? '');
+    if ($o !== '') { $out[] = array('identity' => 'spor-doga', 'src' => $o, 'alt' => hmts_pick($data['section_outdoors']['photo_alt'] ?? '', 'tr')); }
+    return $out;
+}
+
 function hmts_shared_data($city) {
     $city = sanitize_key((string) $city);
     if ($city === '' || $city === 'zonguldak') { return null; }
@@ -113,7 +148,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
         $facilities .= hmts_heading(hmts_pick($fac['kicker'] ?? '', $lang), hmts_pick($fac['title'] ?? '', $lang), hmts_pick($fac['description'] ?? '', $lang));
         $facilities .= '<div class="hmts-grid hmts-grid--two hmts-facilities-grid">';
         foreach ($fac['cards'] as $c) {
-            $purl = hmts_safe_url($c['photo_url'] ?? '');
+            $purl = hmts_editorial_photo(hmts_safe_url($c['photo_url'] ?? ''), $city, sanitize_key((string) ($c['id'] ?? '')));
             $palt = hmts_pick($c['photo_alt'] ?? '', $lang);
             $icon = isset($c['icon']) ? (string) $c['icon'] : 'stadium';
             $band = hmts_pick($c['band'] ?? '', $lang);
@@ -170,7 +205,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
     $fixtures     = $render_tiles($data['section_fixtures'] ?? array(), 'fikstur', $en ? 'Matches and fixtures' : 'Maç fikstürleri', 'hmts-grid--three');
     $outdoors_raw = $data['section_outdoors'] ?? array();
     $outdoors     = $render_tiles($outdoors_raw, 'hmts-doga', $en ? 'Outdoor and water sports' : 'Su ve doğa sporları', 'hmts-grid--two');
-    $out_photo    = hmts_safe_url($outdoors_raw['photo_url'] ?? '');
+    $out_photo    = hmts_editorial_photo(hmts_safe_url($outdoors_raw['photo_url'] ?? ''), $city, 'spor-doga');
     if ($outdoors !== '' && $out_photo !== '') {
         $out_alt = hmts_pick($outdoors_raw['photo_alt'] ?? '', $lang);
         $out_cap = hmts_pick($outdoors_raw['photo_caption'] ?? '', $lang);

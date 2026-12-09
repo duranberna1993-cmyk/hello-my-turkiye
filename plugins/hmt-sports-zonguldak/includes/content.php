@@ -76,8 +76,8 @@ function hmts_courses(){
  return $out.'</div><div class="hmts-hint"><strong>Başvuru notu</strong> e-Devlet / Spor Bilgi Sistemi üzerinden veya yetkili Gençlik ve Spor İl/İlçe Müdürlüklerinin duyurduğu yöntemle başvuru yapılabilir. Eğitimlerin güncel olup olmadığını duyurudan kontrol edin.</div></section>';
 }
 function hmts_facilities(){
- $pool=hmts_media_url('hmt-beun-yuzme-havuzu-resmi-gorsel.png');
- $gym=hmts_media_url('hmt-zonguldak-eregli-erdemir-spor-salonu-gercek-commons.jpg');
+ $pool=hmts_editorial_photo(hmts_media_url('hmt-beun-yuzme-havuzu-resmi-gorsel.png'),'zonguldak','spor-tesis-beun-havuz');
+ $gym=hmts_editorial_photo(hmts_media_url('hmt-zonguldak-eregli-erdemir-spor-salonu-gercek-commons.jpg'),'zonguldak','spor-tesis-erdemir-salonu');
  $cards=array(
   array('stadium','Karaelmas Kemal Köksal Stadyumu','Merkez · Yayla Mahallesi, Kapuz Caddesi','Zonguldak’ın futbol belleğinin merkezindeki stadyum; karşılaşmalar ve organizasyonlar için kullanılır. Maç takvimi ile tribün erişimini resmî kaynaklardan kontrol edin.','https://okuldisiogrenme.eba.gov.tr/mekan-detay/zonguldak-kemal-koksal-stadyumu-ve-genclik-spor-il-mudurlugu-9491','Stadyum ve yol tarifi',''),
   array('stadium','Fener Sporcu Fabrikası','Merkez · Yayla Mahallesi, Fener Caddesi','Fener bölgesindeki kapalı salonlarda okul sporları ve farklı branşlarda antrenmanlar düzenlenir. Seans ve müsabaka programı İl Müdürlüğü duyurularına göre değişir.','https://zonguldak.gsb.gov.tr/Sayfalar/2969/479/Okulsportal.aspx','Fener spor programları',''),
@@ -125,7 +125,7 @@ function hmts_fixtures(){
  return $out.'</div></section>';
 }
 function hmts_outdoors(){
- $kayak='https://www.guluc.bel.tr/portal/uploads/images/202510/image_750x415_68fc99071056e.jpg';
+ $kayak=hmts_editorial_photo('https://www.guluc.bel.tr/portal/uploads/images/202510/image_750x415_68fc99071056e.jpg','zonguldak','spor-doga-guluc');
  $cards=array(
  array('canoe','Gülüç’te kano ve kürek','Karadeniz Ereğli yakınındaki Gülüç’te belediye destekli kano-kürek faaliyetleri ve yarış organizasyonları yapılıyor. Katılım ve antrenman bilgileri için Gülüç Belediyesi duyurularına bakın.','https://www.guluc.bel.tr/portal/gueluec-belediyespor-kano-kuerek-kuluebue-yaris-etkinligi','Gülüç kano-kürek faaliyetleri'),
  array('swim','Yelken ve deniz sporları','Karadeniz Ereğli ve kıyı çevresindeki yelken, deniz sporları ve ilgili federasyon kulüp duyurularını inceleyin. Eğitim almadan, hava ve deniz koşullarını kontrol etmeden suya çıkmayın.','https://zonguldak.gsb.gov.tr/','Branş ve kulüp bilgisi'),
@@ -201,7 +201,7 @@ function hmts_english_guide(){
  $out.='<section class="hmts-section" id="kurslar" aria-label="Free sports courses and applications">'.hmts_heading('YOUR FIRST STEP','Free Sports Schools and Courses','Reach the right channel for GSB Sports Schools and Inclusive Sports Schools. Programmes and capacity may change by season.').'<div class="hmts-grid hmts-grid--three">';
  foreach($courses as $i=>$c)$out.=hmts_tile($c,$i);
  $out.='</div><div class="hmts-hint"><strong>Application note</strong> Apply through the e-Government Sports Information System or as instructed by an authorised provincial or district directorate. Check the latest notice to confirm that registration is open.</div></section>';
- $pool=hmts_media_url('hmt-beun-yuzme-havuzu-resmi-gorsel.png');$gym=hmts_media_url('hmt-zonguldak-eregli-erdemir-spor-salonu-gercek-commons.jpg');
+ $pool=hmts_editorial_photo(hmts_media_url('hmt-beun-yuzme-havuzu-resmi-gorsel.png'),'zonguldak','spor-tesis-beun-havuz');$gym=hmts_editorial_photo(hmts_media_url('hmt-zonguldak-eregli-erdemir-spor-salonu-gercek-commons.jpg'),'zonguldak','spor-tesis-erdemir-salonu');
  $facilities=[
   ['Karaelmas Kemal Köksal Stadium','Central · Yayla Neighbourhood, Kapuz Avenue','A central part of Zonguldak’s football history, used for matches and sporting events. Confirm fixtures and spectator access through official sources.','https://okuldisiogrenme.eba.gov.tr/mekan-detay/zonguldak-kemal-koksal-stadyumu-ve-genclik-spor-il-mudurlugu-9491','Stadium and directions',''],
   ['Fener Sports Centre','Central · Yayla Neighbourhood, Fener Avenue','Indoor halls in the Fener area host school sports and training in different disciplines. Sessions and competitions follow Directorate notices.','https://zonguldak.gsb.gov.tr/Sayfalar/2969/479/Okulsportal.aspx','Fener sports programmes',''],
@@ -235,7 +235,7 @@ function hmts_english_guide(){
  $out.='<section class="hmts-section" id="fikstur" aria-label="Sports fixtures in Zonguldak">'.hmts_heading('MATCH DAY · CURRENT INFORMATION','Matches, Leagues and Sports Events','Use current TFF, ASKF and Youth and Sports Directorate schedules instead of static fixture lists that can become outdated.').'<div class="hmts-grid hmts-grid--three">';
  foreach($fixtures as $i=>$c)$out.=hmts_tile($c,$i);
  $out.='</div></section>';
- $kayak='https://www.guluc.bel.tr/portal/uploads/images/202510/image_750x415_68fc99071056e.jpg';
+ $kayak=hmts_editorial_photo('https://www.guluc.bel.tr/portal/uploads/images/202510/image_750x415_68fc99071056e.jpg','zonguldak','spor-doga-guluc');
  $outdoor=[
   ['canoe','Canoeing and rowing in Gülüç','Canoeing and rowing activities and events supported by the municipality take place in Gülüç, near Karadeniz Ereğli. Check participation and training information with Gülüç Municipality.','https://www.guluc.bel.tr/portal/gueluec-belediyespor-kano-kuerek-kuluebue-yaris-etkinligi','Gülüç canoe and rowing'],
   ['swim','Sailing and water sports','Check club and federation notices for sailing and other water sports around Karadeniz Ereğli and the coast. Do not go on the water without training and checking weather and sea conditions.','https://zonguldak.gsb.gov.tr/','Club and discipline information'],
