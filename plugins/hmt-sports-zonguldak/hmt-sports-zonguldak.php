@@ -162,6 +162,12 @@ function hmts_shared_cover_transform($html){
  $data=hmts_shared_data($city);
  if(!$data)return $html;
  $cover=hmts_safe_url($data['section_A_hero']['background_photo']['url']??'');
+ $lang=function_exists('hmt_g15_lang')?hmt_g15_lang():'tr';
+ $selected_id=(int)apply_filters('hmt_integrated_topic_hero_image_id',0,$city,'sports',$lang);
+ if($selected_id>0&&class_exists('HMT_IP_Motion_City')&&HMT_IP_Motion_City::public_image_attachment($selected_id)){
+  $selected_url=wp_get_attachment_image_url($selected_id,'large');
+  if(is_string($selected_url)&&$selected_url!=='')$cover=$selected_url;
+ }
  if($cover==='')return $html;
  $esc_cover=esc_url($cover);
  if(preg_match('~<article\b[^>]*\bid=["\']hmtip-topic-sports["\'][^>]*>~i',$html,$am,PREG_OFFSET_CAPTURE)){
