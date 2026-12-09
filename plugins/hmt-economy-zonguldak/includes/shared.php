@@ -48,6 +48,16 @@ function hmt_econ_shared_hero($data, $city, $lang = 'tr') {
     $photo = $h['background_photo'] ?? array();
     $cover_url = hmt_econ_safe_url($photo['url'] ?? '');
     $cover_alt = hmt_econ_pick($photo['alt'] ?? '', $lang);
+    // Merkezî kapak sözleşmesi: Design Center seçimi JSON fotoğrafının önüne geçer.
+    $selected_id = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, 'economy', $lang);
+    if ($selected_id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($selected_id)) {
+        $selected_url = wp_get_attachment_image_url($selected_id, 'full');
+        if (is_string($selected_url) && $selected_url !== '') {
+            $cover_url = $selected_url;
+            $selected_alt = trim((string) get_post_meta($selected_id, '_wp_attachment_image_alt', true));
+            $cover_alt = $selected_alt !== '' ? $selected_alt : ($en ? 'Economy guide cover' : 'Ekonomi rehberi kapağı');
+        }
+    }
     $eyebrow = hmt_econ_pick($h['eyebrow'] ?? '', $lang);
     $title = hmt_econ_pick($h['title'] ?? '', $lang);
     $claim = hmt_econ_pick($h['claim'] ?? '', $lang);
