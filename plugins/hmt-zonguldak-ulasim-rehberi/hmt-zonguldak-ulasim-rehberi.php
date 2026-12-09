@@ -171,9 +171,9 @@ final class HMT_Transport_Beach_Parity {
         $s=self::scope();
         $city=is_array($s)?(string)$s['city']:'zonguldak';
         $lang=is_array($s)?(string)$s['lang']:(self::is_en()?'en':'tr');
-        $key=hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('transport',$identity,0,array('city'=>sanitize_key($city),'topic'=>'transport','size'=>'large','label'=>'Ulaşım fotoğrafı')));
-        if($key==='')return $img;
-        $id=(int)apply_filters('hmt_editorial_image_id',0,$key);
+        $ctx=hmt_dc_cm_editorial_context('transport',$identity,0,array('city'=>sanitize_key($city),'topic'=>'transport','size'=>'large','label'=>'Ulaşım fotoğrafı','mode'=>'id'));
+        if(hmt_dc_cm_editorial_key($ctx)==='')return $img;
+        $id=(int)apply_filters('hmt_editorial_image_id',0,$ctx);
         if($id>0&&class_exists('HMT_IP_Motion_City')&&HMT_IP_Motion_City::public_image_attachment($id)){
             $src=wp_get_attachment_image_url($id,'large');
             if(is_string($src)&&$src!==''){

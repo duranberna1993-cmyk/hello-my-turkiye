@@ -19,9 +19,9 @@ function hmta_card($symbol,$heading,$copy,$href='',$linkText='Keşfet'){
 }
 function hmta_photo($url,$alt,$kind='',$caption='',$cls='',$city=''){
  if($kind!==''&&function_exists('hmt_dc_cm_editorial_context')&&function_exists('hmt_dc_cm_editorial_key')){
-  $key=hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('about','hakkinda-'.$kind,0,array('city'=>sanitize_key($city!==''?$city:'zonguldak'),'topic'=>'about','size'=>'large')));
-  if($key!==''){
-   $id=(int)apply_filters('hmt_editorial_image_id',0,$key);
+  $ctx=hmt_dc_cm_editorial_context('about','hakkinda-'.$kind,0,array('city'=>sanitize_key($city!==''?$city:'zonguldak'),'topic'=>'about','size'=>'large','mode'=>'id'));
+  if(hmt_dc_cm_editorial_key($ctx)!==''){
+   $id=(int)apply_filters('hmt_editorial_image_id',0,$ctx);
    if($id>0&&class_exists('HMT_IP_Motion_City')&&HMT_IP_Motion_City::public_image_attachment($id)){
     $src=wp_get_attachment_image_url($id,'large');
     if(is_string($src)&&$src!=='')$url=$src;

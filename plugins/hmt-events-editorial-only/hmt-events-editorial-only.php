@@ -134,9 +134,9 @@ function hmt_events_shared_photo($name, $alt, $class = '', $local = null, $ident
         $scope = hmt_events_resolved_scope();
         $city = $scope && empty($scope['is_zonguldak']) ? (string) $scope['city'] : 'zonguldak';
         $lang = $scope ? (string) $scope['lang'] : (function_exists('hmt_g15_lang') && hmt_g15_lang() === 'en' ? 'en' : 'tr');
-        $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('events', $identity, 0, array('city'=>sanitize_key($city),'topic'=>'events','size'=>'large')));
-        if ($key !== '') {
-            $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+        $context = hmt_dc_cm_editorial_context('events', $identity, 0, array('city'=>sanitize_key($city),'topic'=>'events','size'=>'large','mode'=>'id'));
+        if (hmt_dc_cm_editorial_key($context) !== '') {
+            $id = (int) apply_filters('hmt_editorial_image_id', 0, $context);
             if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
                 $media = wp_get_attachment_image_src($id, 'large');
                 if ($media && !empty($media[0])) {

@@ -22,9 +22,9 @@ function hmt_econ_safe_url($url) {
 
 function hmt_econ_editorial_photo($url, $city, $identity) {
     if (!is_string($url) || $url === '' || !function_exists('hmt_dc_cm_editorial_context') || !function_exists('hmt_dc_cm_editorial_key')) { return $url; }
-    $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('economy', $identity, 0, array('city' => sanitize_key((string) $city), 'topic' => 'economy', 'size' => 'large')));
-    if ($key === '') { return $url; }
-    $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+    $context = hmt_dc_cm_editorial_context('economy', $identity, 0, array('city' => sanitize_key((string) $city), 'topic' => 'economy', 'size' => 'large', 'mode' => 'id'));
+    if (hmt_dc_cm_editorial_key($context) === '') { return $url; }
+    $id = (int) apply_filters('hmt_editorial_image_id', 0, $context);
     if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
         $src = wp_get_attachment_image_url($id, 'large');
         if (is_string($src) && $src !== '') { return $src; }
