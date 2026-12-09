@@ -492,16 +492,16 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 'sub' => 'Eğitim bölümü · ' . $anchor, 'default_url' => $default);
         }
     } elseif ($provider === 'home_gallery') {
-        $payload = hmt_dc_cm_read_city_payload($city, 'home');
-        $gallery = (array) ($payload['tr']['gallery'] ?? $payload['gallery'] ?? array());
-        foreach (array_slice($gallery, 0, 3) as $i => $photo) {
-            if (!is_array($photo) || empty($photo['image_id'])) { continue; }
-            $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, $i));
-            if (isset($seen[$key])) { continue; }
-            $seen[$key] = 1;
-            $u = wp_get_attachment_image_url(absint($photo['image_id']), 'large');
-            $rows[] = array('key' => $key, 'label' => (string) ($photo['caption'] ?? ('Galeri ' . ($i + 1))),
-                'sub' => 'Ana sayfa fotoğraf albümü', 'default_url' => is_string($u) ? $u : '');
+        if (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
+            $intro = apply_filters('hmt_integrated_city_profile', array(), $city, 'tr');
+            foreach (HMT_IP_Motion_City::gallery_defaults(is_array($intro) ? $intro : array(), $city, 'tr') as $slot) {
+                if (!is_array($slot) || ($slot['src'] ?? '') === '') { continue; }
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, (string) $slot['identity']));
+                if (isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['caption'] ?? $slot['identity']),
+                    'sub' => 'Ana sayfa fotoğraf albümü', 'default_url' => (string) $slot['src']);
+            }
         }
     } elseif ($provider === 'registry_content') {
         $raw = get_option('hmt_registry_content_' . $city . '_' . $topic . '_tr', array());
@@ -1042,8 +1042,8 @@ function hmt_dc_cm_editorial_key($context) {
 function hmt_dc_cm_ctx_educ($city, $anchor, $label = '') {
     return hmt_dc_cm_editorial_context('educ', $anchor, 0, array('city' => sanitize_key($city), 'topic' => 'education', 'size' => 'large', 'label' => (string) $label));
 }
-function hmt_dc_cm_ctx_gallery($city, $slot, $label = '') {
-    return hmt_dc_cm_editorial_context('gallery', 'album', $slot, array('city' => sanitize_key($city), 'topic' => 'home', 'size' => 'large', 'label' => (string) $label));
+function hmt_dc_cm_ctx_gallery($city, $identity, $label = '') {
+    return hmt_dc_cm_editorial_context('gallery', $identity, 0, array('city' => sanitize_key($city), 'topic' => 'home', 'size' => 'large', 'label' => (string) $label));
 }
 function hmt_dc_cm_ctx_registry_image($city, $topic, $section, $slot) {
     return hmt_dc_cm_editorial_context('registryimg', $section, $slot, array('city' => sanitize_key($city), 'topic' => sanitize_key($topic), 'size' => 'large'));

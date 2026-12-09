@@ -554,34 +554,56 @@ final class HMT_IP_Motion_City {
         }
     }
 
-    public static function gallery($intro, $city, $lang, $preview, $url) {
+    /**
+     * Tek varsayılan galeri kaynağı: panel (Design Center) ve gerçek renderer
+     * aynı fonksiyonu okur. Her slot kalıcı bir kimlik taşır; seçim sıradan
+     * bağımsız olarak doğru fotoğrafa uygulanır.
+     */
+    public static function gallery_defaults($intro, $city, $lang = 'tr', $preview = false) {
         $en = $lang === 'en';
-        $photos = array();
-        foreach (array_slice((array) ($intro['gallery'] ?? array()), 0, 3) as $gallery_slot => $photo) {
+        $slots = array();
+        foreach (array_slice((array) ($intro['gallery'] ?? array()), 0, 3) as $photo) {
             if (!is_array($photo) || empty($photo['image_id']) || empty($photo['caption'])) { continue; }
             $id = absint($photo['image_id']);
             $src = wp_attachment_is_image($id) ? wp_get_attachment_image_url($id, 'large') : '';
-            if ($src) {
-                if (function_exists('hmt_dc_cm_ctx_gallery')) {
-                    $src = (string) apply_filters('hmt_editorial_image_src', $src, hmt_dc_cm_ctx_gallery($city, $gallery_slot, (string) $photo['caption']));
-                }
-                $photos[] = array($src, $photo['caption'], (string) get_post_meta($id, '_wp_attachment_image_alt', true));
+            if (!$src) { continue; }
+            $slots[] = array(
+                'identity' => 'photo-' . $id,
+                'src' => $src,
+                'caption' => (string) $photo['caption'],
+                'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
+            );
+        }
+        if (!$slots && $city === 'zonguldak') {
+            // Zonguldak public gallery uses only original HMT editorial artwork.
+            // Existing Commons-licensed images are not reused without attribution.
+            $slots = array(
+                array('identity' => 'art-beaches', 'src' => self::url('zonguldak-hmt-original/beaches.webp'), 'caption' => $en ? 'Black Sea coast · illustration' : 'Karadeniz kıyısı · temsili çizim', 'alt' => $en ? 'Illustrative Black Sea coast artwork' : 'Karadeniz kıyısını temsil eden çizim'),
+                array('identity' => 'art-places', 'src' => self::url('zonguldak-hmt-original/places.webp'), 'caption' => $en ? 'Nature and discovery · illustration' : 'Doğa ve keşif · temsili çizim', 'alt' => $en ? 'Illustrative landscape artwork' : 'Doğayı temsil eden çizim'),
+                array('identity' => 'art-history', 'src' => self::url('zonguldak-hmt-original/history.webp'), 'caption' => $en ? 'Heritage · illustration' : 'Tarih ve kültür · temsili çizim', 'alt' => $en ? 'Illustrative cultural heritage artwork' : 'Tarih ve kültürü temsil eden çizim'),
+            );
+        }
+        if (!$slots && $preview && $city !== 'zonguldak') {
+            $card = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, 'home') : '';
+            if (is_string($card) && $card !== '') {
+                $name = class_exists('HMT_Registry') ? trim((string) (HMT_Registry::province($city)[$lang] ?? '')) : '';
+                if ($name === '') { $name = ucfirst((string) $city); }
+                $slots[] = array('identity' => 'card-home', 'src' => $card, 'caption' => $name, 'alt' => $name);
             }
         }
-        // Zonguldak public gallery uses only original HMT editorial artwork.
-        // Existing Commons-licensed images are not reused without attribution.
-        if ($city === 'zonguldak') {
-            $photos = array(
-                array(self::url('zonguldak-hmt-original/beaches.webp'), $en ? 'Black Sea coast · illustration' : 'Karadeniz kıyısı · temsili çizim', $en ? 'Illustrative Black Sea coast artwork' : 'Karadeniz kıyısını temsil eden çizim'),
-                array(self::url('zonguldak-hmt-original/places.webp'), $en ? 'Nature and discovery · illustration' : 'Doğa ve keşif · temsili çizim', $en ? 'Illustrative landscape artwork' : 'Doğayı temsil eden çizim'),
-                array(self::url('zonguldak-hmt-original/history.webp'), $en ? 'Heritage · illustration' : 'Tarih ve kültür · temsili çizim', $en ? 'Illustrative cultural heritage artwork' : 'Tarih ve kültürü temsil eden çizim'),
-            );
-        } elseif (!$photos && $preview) {
-            $photos = array(
-                array(self::asset('fener'), $en ? 'Fener neighbourhood' : 'Fener Mahallesi', $en ? 'Fener lighthouse above the coast' : 'Kıyıdaki Fener Mahallesi ve deniz feneri'),
-                array(self::asset('gokgol'), $en ? 'Gökgöl Cave' : 'Gökgöl Mağarası', $en ? 'Rock formations inside Gökgöl Cave' : 'Gökgöl Mağarası’ndaki kaya oluşumları'),
-                array(self::asset('filyos'), $en ? 'Filyos Bay' : 'Filyos Koyu', $en ? 'The Black Sea coast around Filyos Bay' : 'Filyos Koyu’nun Karadeniz kıyısı'),
-            );
+        return $slots;
+    }
+
+    public static function gallery($intro, $city, $lang, $preview, $url) {
+        $en = $lang === 'en';
+        $photos = array();
+        foreach (self::gallery_defaults($intro, $city, $lang, $preview) as $slot) {
+            $src = (string) $slot['src'];
+            if ($src === '') { continue; }
+            if (function_exists('hmt_dc_cm_ctx_gallery')) {
+                $src = (string) apply_filters('hmt_editorial_image_src', $src, hmt_dc_cm_ctx_gallery($city, (string) $slot['identity'], (string) $slot['caption']));
+            }
+            $photos[] = array($src, (string) $slot['caption'], (string) $slot['alt']);
         }
         if (!$photos) { return; }
         ?>
