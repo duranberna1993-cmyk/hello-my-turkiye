@@ -1,6 +1,6 @@
 <?php
 /**
- * HMT Merkezî Görsel Kabul Aracı v2 (staging, PHP CLI).
+ * HMT Merkezî Görsel Kabul Aracı v3 (staging, PHP CLI).
  *
  * Çalıştırma (sunucuda WP-CLI yoktur):
  *   /opt/cpanel/ea-php83/root/usr/bin/php hmt-acceptance-audit.php \
@@ -11,10 +11,12 @@
  * - Varsayılan mod SALT OKUNURDUR. Hiçbir option yazılmaz.
  * - Yazma testi yalnız --write-test ile ve staging doğrulaması geçilirse çalışır.
  * - Staging kökü: /home/hellomyt/public_html/hmt-test · DB: hellomyt_hmttest
- *   · prefix: wpjm_ · blog_public: 0. Doğrulama yoksa yazma YAPILMAZ.
- * - Yazma öncesi ilgili option'ların tamamı yedeklenir; hata/kesintide
- *   shutdown fonksiyonu yedeği geri yazars. Eşzamanlı değişiklik tespit
- *   edilirse test yazımı iptal edilir (mevcut değer ezilmez).
+ *   · prefix: wpjm_ · blog_public: 0 · home/siteurl: staging.hellomyturkiye.com.
+ *   Doğrulama yoksa denetim sıfır olmayan kodla durur, yazma YAPILMAZ.
+ * - Yazma testi yalnız kendi probe anahtarını yazar; hata/kesintide shutdown
+ *   yalnız bu anahtarı eski değerine geri yazars (bütün option geri yazımı yok).
+ *   Eşzamanlı değişiklik tespit edilirse test yazımı iptal edilir ve hiçbir
+ *   option'a yazılmaz.
  * - Çalıştırılmayan her test NOT RUN olarak bildirilir; PASS yalnızca
  *   gerçek kanıtla yazılır. Exit kodu daima tam sayıdır.
  */
@@ -35,6 +37,20 @@ function hmt_acc_fragile(string $key): bool {
         '~(^|-)item-\d+$|hmtshop-chapter-\d+$|gallery--album--\d+$|photo-\d+$|^registryimg--[a-z0-9-]+--\d+$~',
         $key
     );
+}
+function hmt_acc_img_contains(string $html, string $url): bool {
+    if ($url === '') { return false; }
+    $pos = 0;
+    while (($pos = strpos($html, $url, $pos)) !== false) {
+        $tag_start = strrpos(substr($html, 0, $pos), '<img');
+        if ($tag_start !== false) {
+            $tag_end = strpos($html, '>', $pos);
+            $tag = (string) substr($html, $tag_start, ($tag_end !== false ? $tag_end : $pos) - $tag_start);
+            if (stripos($tag, 'src=') !== false || stripos($tag, 'srcset=') !== false) { return true; }
+        }
+        $pos += strlen($url);
+    }
+    return false;
 }
 
 $wp_load = null; $only_city = null; $only_topic = null;
@@ -64,7 +80,7 @@ if ($wp_load === null || !is_readable($wp_load)) {
 require $wp_load;
 if (!defined('ABSPATH')) { fwrite(STDERR, "HATA: WordPress yüklenemedi.\n"); exit(2); }
 
-echo "== HMT Merkezî Görsel Kabul Denetimi v2 ==\n";
+echo "== HMT Merkezî Görsel Kabul Denetimi v3 ==\n";
 echo "wp-load: $wp_load\n";
 echo "WordPress: " . get_bloginfo('version') . " | PHP: " . PHP_VERSION . " | Mod: "
     . ($write_test ? "YAZMA TESTİ AÇIK (--write-test)" : "SALT OKUNUR") . "\n\n";
@@ -91,8 +107,8 @@ $staging_checks = array(
     'DB_NAME = hellomyt_hmttest' => defined('DB_NAME') && DB_NAME === 'hellomyt_hmttest',
     'table_prefix = wpjm_' => $wpdb->prefix === 'wpjm_',
     'blog_public = 0' => (string) get_option('blog_public') === '0',
-    'home hmt-test içeriyor' => strpos($home, 'hmt-test') !== false,
-    'siteurl hmt-test içeriyor' => strpos($siteurl, 'hmt-test') !== false,
+    'home = staging.hellomyturkiye.com' => strpos($home, 'staging.hellomyturkiye.com') !== false,
+    'siteurl = staging.hellomyturkiye.com' => strpos($siteurl, 'staging.hellomyturkiye.com') !== false,
 );
 $staging_ok = true;
 foreach ($staging_checks as $label => $ok) {
@@ -100,9 +116,8 @@ foreach ($staging_checks as $label => $ok) {
     if (!$ok) { $staging_ok = false; }
 }
 if (!$staging_ok) {
-    hmt_acc('FAIL', 'Staging doğrulaması geçilemedi: canlı ortam riski. TÜM yazma testleri atlandı.');
-    $write_test = false;
-    $http_check = false;
+    hmt_acc('FAIL', 'Staging doğrulaması geçilemedi: ortam staging.hellomyturkiye.com kurulumu değil. Denetim durduruldu, hiçbir yazma yapılmadı.');
+    exit(1);
 }
 
 /* ---- 3. Panel ↔ renderer slot taraması ---- */
@@ -128,6 +143,9 @@ function hmt_acc_consumer(string $kind): string {
         return has_filter('hmt_integrated_topic_hero_image_id') !== false
             ? 'PASS: hero filter zinciri kayıtlı'
             : 'FAIL: hero filter zinciri yok';
+    }
+    if (in_array($kind, array('transport', 'municipality', 'events', 'sports', 'about', 'economy'), true)) {
+        return 'NOT RUN: filtre/yardımcı kaydı tek başına tüketici kanıtı değildir; gerçek çalışma zamanı kanıtı yalnız --http slot doğrulamasıyla yazılır';
     }
     return 'NOT RUN: bu kind için çalışma zamanı tüketici denetimi tanımlı değil';
 }
@@ -227,31 +245,26 @@ if ($write_test && $staging_ok) {
         if ($probe_key === null) {
             hmt_acc('NOT RUN', "Yazma testi: $test_city/$test_topic için panel kaydı yok");
         } else {
-            $option_names = array('hmt_dc_section_images', 'hmt_places_media_overrides', 'hmt_beaches_media_overrides', 'hmt_history_media_overrides', 'hmt_dc_topic_images_' . $test_city);
-            $backup = array();
-            foreach ($option_names as $name) { $backup[$name] = get_option($name, null); }
-            $restore = function () use ($backup, &$restored_all) {
-                if ($restored_all) { return; }
-                foreach ($backup as $name => $val) {
-                    if ($val === null) { delete_option($name); } else { update_option($name, $val, false); }
-                }
-                $restored_all = true;
-            };
-            register_shutdown_function($restore);
-            $current_probe = hmt_dc_cm_section_store_value($provider, $test_city, $test_topic, $probe_key);
-            if ($current_probe !== 0) {
-                hmt_acc('WARN', "Yazma testi iptal: '$probe_key' üzerinde mevcut kullanıcı seçimi var (#$current_probe). Eşzamanlı değişiklik riski — yazılmadı.");
+            $old_probe = hmt_dc_cm_section_store_value($provider, $test_city, $test_topic, $probe_key);
+            if ($old_probe !== 0) {
+                hmt_acc('WARN', "Yazma testi iptal: '$probe_key' üzerinde mevcut kullanıcı seçimi var (#$old_probe). Eşzamanlı değişiklik riski — hiçbir option'a yazılmadı.");
             } else {
+                $restore_key = function () use ($provider, $test_city, $test_topic, $probe_key, $old_probe, &$restored_all) {
+                    if ($restored_all) { return; }
+                    hmt_dc_cm_section_store_set($provider, $test_city, $test_topic, $probe_key, $old_probe);
+                    $restored_all = true;
+                };
+                register_shutdown_function($restore_key);
                 try {
                     hmt_dc_cm_section_store_set($provider, $test_city, $test_topic, $probe_key, $test_id);
                     $written = hmt_dc_cm_section_store_value($provider, $test_city, $test_topic, $probe_key);
                     hmt_acc($written === $test_id ? 'PASS' : 'FAIL', "Yazma testi: '$probe_key' → #$test_id (okunan: #$written)");
-                    $restore();
+                    $restore_key();
                     $after = hmt_dc_cm_section_store_value($provider, $test_city, $test_topic, $probe_key);
-                    hmt_acc($after === 0 ? 'PASS' : 'FAIL', "Geri alma: değer = #$after (beklenen 0)");
+                    hmt_acc($after === $old_probe ? 'PASS' : 'FAIL', "Geri alma: yalnız test anahtarı eski değerine döndürüldü (#$after); diğer option içeriklerine dokunulmadı");
                 } catch (Throwable $e) {
-                    $restore();
-                    hmt_acc('FAIL', 'Yazma testi hata: ' . $e->getMessage() . ' — yedek geri yazıldı');
+                    $restore_key();
+                    hmt_acc('FAIL', 'Yazma testi hata: ' . $e->getMessage() . ' — yalnız test anahtarı geri alındı');
                 }
             }
             $restored_all = true;
@@ -265,32 +278,55 @@ if ($write_test && $staging_ok) {
 
 /* ---- 7. Gerçek HTTP çıktı denetimi (yalnız --http + staging) ---- */
 if ($http_check && $staging_ok) {
-    $sample_cities = array_slice($cities, 0, 2, true);
+    $sample_cities = array();
+    foreach (array('zonguldak', 'bartin') as $c) { if (isset($cities[$c])) { $sample_cities[$c] = $cities[$c]; } }
+    foreach ($cities as $c => $l) { if (count($sample_cities) >= 3) { break; } $sample_cities[$c] = $l; }
+    $http_topics = array('home', 'sports', 'economy', 'transport', 'municipality', 'events', 'about');
     $requests = 0;
+    $max_requests = 12;
+    $http_pages = 0;
     foreach ($sample_cities as $city => $label) {
-        foreach (array('home', 'sports') as $topic) {
-            if ($requests >= 6) { break 2; }
-            $page_id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, 'tr') : 0;
-            $url = $page_id ? get_permalink($page_id) : '';
-            if ($url === '') { hmt_acc('NOT RUN', "HTTP $city/$topic: sayfa URL yok"); continue; }
-            if ($topic !== 'home') { $url = add_query_arg('hmt_konu', $topic, $url); }
-            $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, 'tr');
-            $requests++;
-            $res = wp_remote_get($url, array('timeout' => 12, 'redirection' => 2));
-            if (is_wp_error($res) || (int) wp_remote_retrieve_response_code($res) >= 300) {
-                hmt_acc('NOT RUN', "HTTP $city/$topic: sayfa çekilemedi (" . (is_wp_error($res) ? $res->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($res)) . ')');
-                continue;
-            }
-            $html = (string) wp_remote_retrieve_body($res);
-            if ($selected > 0) {
-                $sel_url = (string) wp_get_attachment_image_url($selected, 'full');
-                $found = $sel_url !== '' && strpos($html, $sel_url) !== false;
-                hmt_acc($found ? 'PASS' : 'FAIL', "HTTP $city/$topic: seçili medya #$selected HTML çıktısında " . ($found ? 'DOĞRULANDI' : 'YOK'));
-            } else {
-                $has_hero = (bool) preg_match('~(hmts-hero-img|hmtip__cardcover|hmt-econ-hero__photo|hmtmun-hero-photo)~i', $html);
-                hmt_acc($has_hero ? 'PASS' : 'WARN', "HTTP $city/$topic: override yok; onaylı varsayılan hero " . ($has_hero ? 'çıktıda' : 'bulunamadı (şablon farkı olabilir)'));
+        foreach (array('tr', 'en') as $lang) {
+            if ($requests >= $max_requests) { break 2; }
+            $page_id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, $lang) : 0;
+            $base = $page_id ? get_permalink($page_id) : '';
+            if ($base === '') { hmt_acc('NOT RUN', "HTTP $city/$lang: sayfa URL yok"); continue; }
+            foreach ($http_topics as $topic) {
+                if ($requests >= $max_requests) { break 2; }
+                $slots = hmt_dc_cm_slots($city, $topic);
+                $img_slots = array_slice((array) ($slots['images'] ?? array()), 0, 6);
+                if (!$img_slots) { continue; }
+                $url = $topic === 'home' ? $base : add_query_arg('hmt_konu', $topic, $base);
+                $requests++;
+                $res = wp_remote_get($url, array('timeout' => 12, 'redirection' => 2));
+                if (is_wp_error($res) || (int) wp_remote_retrieve_response_code($res) >= 300) {
+                    hmt_acc('NOT RUN', "HTTP $city/$lang/$topic: sayfa çekilemedi (" . (is_wp_error($res) ? $res->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($res)) . ')');
+                    continue;
+                }
+                $html = (string) wp_remote_retrieve_body($res);
+                $http_pages++;
+                $checked = 0; $verified = 0;
+                foreach ($img_slots as $slot) {
+                    $oid = (int) ($slot['override_id'] ?? 0);
+                    $target = $oid > 0 ? (string) wp_get_attachment_image_url($oid, 'large') : (string) ($slot['preview_url'] ?? '');
+                    if ($target === '' || !preg_match('~^https?://~i', $target)) { continue; }
+                    $checked++;
+                    if (hmt_acc_img_contains($html, $target)) { $verified++; }
+                    else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "' hedef görsel <img> çıktısında YOK: $target"); }
+                }
+                hmt_acc($checked === 0 ? 'NOT RUN' : ($verified === $checked ? 'PASS' : 'FAIL'),
+                    "HTTP $city/$lang/$topic: $checked panel slotunun $verified tanesi gerçek <img> çıktısında doğrulandı");
+                $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, $lang);
+                if ($selected > 0) {
+                    $sel_url = (string) wp_get_attachment_image_url($selected, 'full');
+                    $found = $sel_url !== '' && hmt_acc_img_contains($html, $sel_url);
+                    hmt_acc($found ? 'PASS' : 'FAIL', "HTTP $city/$lang/$topic: seçili kapak medyası #$selected <img> çıktısında " . ($found ? 'DOĞRULANDI' : 'YOK'));
+                }
             }
         }
+    }
+    if ($http_pages === 0) {
+        hmt_acc('NOT RUN', 'HTTP çıktı denetimi: hiçbir sayfa doğrulanamadı');
     }
 } elseif ($http_check && !$staging_ok) {
     hmt_acc('NOT RUN', 'HTTP denetimi: staging doğrulaması başarısız — çalıştırılmadı');
@@ -301,5 +337,5 @@ if ($http_check && $staging_ok) {
 /* ---- Özet ---- */
 echo "\n== Özet ==\n";
 echo "PASS: $PASS | FAIL: $FAIL | WARN: $WARN | NOT RUN: $NOTRUN\n";
-echo $staging_ok ? "Staging doğrulandı: hellomyt_hmttest / wpjm_ / blog_public=0\n" : "Staging doğrulaması BAŞARISIZ.\n";
+echo $staging_ok ? "Staging doğrulandı: staging.hellomyturkiye.com / hellomyt_hmttest / wpjm_ / blog_public=0\n" : "Staging doğrulaması BAŞARISIZ.\n";
 exit($FAIL > 0 ? 1 : 0);
