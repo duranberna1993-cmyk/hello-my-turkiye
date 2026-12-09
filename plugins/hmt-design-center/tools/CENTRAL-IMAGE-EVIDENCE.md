@@ -95,29 +95,95 @@ kaydet → oku → geri al turu (kalıcı iz bırakmadan); galeri panel/renderer
 paritesi. PHP CLI yokluğunda bu dosya sandbox'ta çalıştırılamaz; staging
 sonucu kabul kaydıdır (FAIL → exit 1).
 
+## 7. İç bölüm fotoğraf bağlantıları (2. tur)
+
+Tümü mevcut `hmt_editorial_image_id` sözleşmesi +
+`hmt_dc_cm_editorial_context('kind', record, 0, city/topic/size)` anahtar
+formatı ile bağlandı; yeni resolver/eklenti yoktur. Panel tarafında
+`hmt_dc_cm_section_provider()` / `hmt_dc_cm_records()` /
+`hmt_dc_cm_section_store_value()` / `hmt_dc_cm_section_store_set()` içine
+`transport`, `municipality`, `events`, `sports`, `about`, `economy` dalları
+eklendi (depolama `hmt_dc_section_images[city][topic][key]`).
+
+- ULAŞIM (`plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php`):
+  - Kalıcı kimlik haritası `photo_ids()` (≈:160, `zg-kent-liman` …
+    `zg-kent-sahil`); il profili fotoğrafları için JSON `id` alanı
+    (`data/provinces/bartin.json`, TR/EN aynı id).
+  - `photo()` → `editorial_photo()` (≈:170-198) her iç fotoğrafta
+    `hmt_editorial_image_id` çözer; hero zaten merkezî (`selected_cover`, ≈:322/:352).
+  - Panel erişimci: `HMT_Transport_Beach_Parity::central_photos()` (≈:200).
+- BELEDİYECİLİK (`plugins/hmt-municipality-zonguldak/includes/content.php`):
+  - `hmtmun_editorial_photo()` (≈:267) + kimlikler `mayor-portre`,
+    `proje-halk-otobusu` (Zonguldak) ve `mayor-portre`, `proje-gosterim`
+    (ortak şehir JSON `section_B`/`section_F`, ≈:400/:530).
+  - Hero zaten merkezî: `hmtmun_cover()` :11-13, `hmtmun_shared_cover()` :327.
+  - Panel erişimci: `hmtmun_central_photos()` (≈:283).
+- ETKİNLİKLER (`plugins/hmt-events-editorial-only/hmt-events-editorial-only.php`):
+  - `hmt_events_shared_photo()` içine editoryal çözümleme eklendi (≈:124):
+    kimlik `event-{kök}` (`hmt_events_photo_identity`, ≈:104; galeri +
+    12 deneyim bölümü fotoğrafı); şehir/dil `hmt_events_resolved_scope()`.
+  - Hero zaten merkezî: `hmt_events_cover()` (≈:300).
+  - Panel erişimci: `hmt_events_central_photos()` (≈:113; Zonguldak için boş —
+    Zonguldak bu fotoğrafları render etmez).
+- SPOR (`plugins/hmt-sports-zonguldak/`):
+  - `hmts_editorial_photo()` (`includes/shared.php` ≈:23) + kimlikler:
+    Zonguldak `spor-tesis-beun-havuz`, `spor-tesis-erdemir-salonu`,
+    `spor-doga-guluc` (TR `includes/content.php` :79-80/:128, EN :204/:238);
+    ortak şehirlerde tesis kartları JSON `id` ile
+    (`data/sports/bartin.json`: `spor-tesis-yuzme-havuzu`,
+    `spor-tesis-baru-kampus`), açık hava `spor-doga`.
+  - Hero/card zinciri KORUNDU (bkz. §1).
+  - Panel erişimci: `hmts_central_photos()`.
+- HAKKINDA (`plugins/hmt-zonguldak-about-guide/` — kurumsal
+  `hmt-about-editorial` ile karıştırılmadı):
+  - `hmta_photo()` içine editoryal çözümleme eklendi
+    (`includes/content.php` ≈:20; kimlik `hakkinda-{kind}`: port, madenci,
+    filyos, eregli, devrek).
+  - Ortak şehir yolunda bölüm kimlikleri: `hakkinda-giris-ozel`,
+    `hakkinda-tarih-ozel`, `hakkinda-kultur-ozel` (JSON section anchor
+    tabanlı, `includes/shared.php` :104/:130/:194) ve fotoğraf şeridi için
+    JSON `id` zorunlu (`hakkinda-serit-{id}`, :158; id yoksa slot sunulmaz).
+  - Hero zaten merkezî: `hmta_central_cover()` + en-images zinciri.
+  - Panel erişimci: `hmta_central_photos()`.
+- EKONOMİ (`plugins/hmt-economy-zonguldak/`):
+  - `hmt_econ_editorial_photo()` (`includes/shared.php` ≈:23) +
+    `hmt_econ_shared_hero()` merkezî kapak filtresi (≈:51).
+  - Ortak şehir kimlikleri: sanayi kartları JSON `id`
+    (`data/economy/bartin.json`: `ekonomi-bartin-osb`), hikâye fotoğrafı
+    `ekonomi-filyos-hikaye` (section anchor tabanlı).
+  - Zonguldak TR/EN: `ekonomi-erdemir-kapi`, `ekonomi-ttk-liman`
+    (`includes/content.php` :110/:122, `includes/content.en.php` :85/:97).
+  - Panel erişimci: `hmt_econ_central_photos()`.
+- SAĞLIK alt sayfaları: DOĞRULANDI — 8 alt sayfa + ana sayfa kapakları
+  `HMT_Registry_Health_First_Content::cover()` (Zonguldak TR/EN) ve
+  `hmt-integrated-pilot.php:412 shared_cover()` (ortak şehirler) üzerinden
+  zaten merkezî; layout JSON'ında kapak dışı fotoğraf alanı yok; Directorist
+  işletme fotoğrafları kapsam dışı bırakıldı. Tasarıma dokunulmadı.
+- KONAKLAMA: DOĞRULANDI — sayfa renderer'ı `HMT_Registry_Topic_View` /
+  `Topic_Chapters` zinciridir; panel `registry_content` sağlayıcısı artık
+  `stored_records()` (yayımlanabilir kapsam) ile aynı kaynağı okur (§4) ve
+  konu kapağı `Merkezî kapak` kaydıdır. Ek bağlantı gerekmedi.
+- EĞİTİM: mevcut `hmt_dc_cm_ctx_educ` ↔
+  `hmt-zonguldak-egitim-editorial.php:194-195` paritesi doğrulandı.
+
 ## Korunan sistemler (dokunulmadı)
 
 Tatil Planlayıcı, Directorist, Polylang, hastane tasarımı, banner, footer,
 harita, affiliate bağlantıları, onaylı Zonguldak tasarımları, SEO sistemi,
 Faz C ve G18 kapsamları.
 
-## Bilinen açık kapsam (sonraki batch)
+## Bilinen açık kapsam (veri şeması kararı gerektirir)
 
-Aşağıdaki özel renderer'ların İÇ bölüm editoryal fotoğrafları için panel
-sağlayıcı örnekleri + renderer filter bağlantıları (kapaklar zaten bağlıdır):
+- Registry `image_ids` dizileri DB option'larında yaşar ve fotoğraf başına
+  değişmez kimlik taşımaz; slot indeksi geçici kimlik olarak kalmaya devam
+  eder (kırılgan işaretli). Kalıcı kimlik için registry veri şemasına
+  `id` alanı eklenmesi gerektirir — repo verisi olmadığından bu turda
+  yapılmadı (bkz. commit 86d4e91).
+- Etkinlik şehir medya dosyaları (`data/events/media/{city}/`) dosya adı
+  kökünden kimlik alır (`event-{kök}`); şehir JSON'ına `id` alanı eklendiğinde
+  buna geçilmelidir.
+- Sözdizimi doğrulaması sandbox'ta PHP CLI bulunmadığından NOT RUN'dır;
+  `/opt/cpanel/ea-php83/root/usr/bin/php -l` ile staging'de çalıştırılmalıdır.
 
-- EKONOMİ: `hmt_econ_article()`, `hmt_econ_article_en()`, `hmt_econ_fragments()`,
-  `hmt_econ_shared_hero()`, `hmt_econ_shared_fragments()` zincirleri
-  (`plugins/hmt-economy-zonguldak/`).
-- HAKKINDA: tarih/coğrafya/kültür fotoğrafları, `hmta_shared_front()` dahil
-  (`plugins/hmt-about-editorial/`).
-- BELEDİYECİLİK: `hmtmun_shared_fragments()` yolu
-  (`plugins/hmt-municipality-zonguldak/`).
-- ULAŞIM: `photo()`, `photos()`, `shared_photo()` zinciri
-  (`plugins/hmt-zonguldak-ulasim-rehberi/`).
-- ETKİNLİKLER: TR ayrık kaynak + EN tek kaynak yapılarında ortak kalıcı kimlik
-  (`plugins/hmt-events-editorial-only/`).
-- SAĞLIK alt sayfaları (Zonguldak TR) ve KONAKLAMA iç fotoğrafları: panel
-  kayıt kapsamının renderer gerçeğiyle satır satır eşleştirilmesi.
 
 Tüketici olmayan kartlara fotoğraf alanı AÇILMAYACAKTIR.
