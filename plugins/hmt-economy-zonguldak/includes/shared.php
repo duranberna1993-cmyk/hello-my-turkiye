@@ -20,6 +20,40 @@ function hmt_econ_safe_url($url) {
     return '';
 }
 
+function hmt_econ_editorial_photo($url, $city, $identity) {
+    if (!is_string($url) || $url === '' || !function_exists('hmt_dc_cm_editorial_context') || !function_exists('hmt_dc_cm_editorial_key')) { return $url; }
+    $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('economy', $identity, 0, array('city' => sanitize_key((string) $city), 'topic' => 'economy', 'size' => 'large')));
+    if ($key === '') { return $url; }
+    $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+    if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
+        $src = wp_get_attachment_image_url($id, 'large');
+        if (is_string($src) && $src !== '') { return $src; }
+    }
+    return $url;
+}
+
+function hmt_econ_central_photos($city = 'zonguldak', $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $out = array();
+    if ($city === '' || $city === 'zonguldak') {
+        $out[] = array('identity' => 'ekonomi-erdemir-kapi', 'src' => content_url('/uploads/2026/11/hmt-zonguldak-ekonomi-erdemir-baglik-kapi.jpg'), 'alt' => 'Erdemir Bağlık Kapı girişi');
+        $out[] = array('identity' => 'ekonomi-ttk-liman', 'src' => content_url('/uploads/2026/11/hmt-zonguldak-ekonomi-ttk-liman-gercek-fotograf-scaled.jpg'), 'alt' => 'Tarihi Zonguldak limanı');
+        return $out;
+    }
+    $data = hmt_econ_shared_data($city);
+    if (!is_array($data)) { return $out; }
+    foreach ((array) ($data['section_sanayi']['cards'] ?? array()) as $c) {
+        if (!is_array($c)) { continue; }
+        $identity = sanitize_key((string) ($c['id'] ?? ''));
+        $u = hmt_econ_safe_url($c['photo_url'] ?? '');
+        if ($identity === '' || $u === '') { continue; }
+        $out[] = array('identity' => $identity, 'src' => $u, 'alt' => hmt_econ_pick($c['photo_alt'] ?? '', 'tr'));
+    }
+    $f = hmt_econ_safe_url($data['section_filyos']['photo_url'] ?? '');
+    if ($f !== '') { $out[] = array('identity' => 'ekonomi-filyos-hikaye', 'src' => $f, 'alt' => hmt_econ_pick($data['section_filyos']['photo_alt'] ?? '', 'tr')); }
+    return $out;
+}
+
 function hmt_econ_shared_data($city) {
     $city = sanitize_key((string) $city);
     if ($city === '' || $city === 'zonguldak') { return null; }
@@ -170,7 +204,7 @@ function hmt_econ_shared_fragments($data, $city, $lang = 'tr') {
         $sec_s .= '<div class="hmt-econ-section-head"><span class="hmt-econ-kicker">' . esc_html(hmt_econ_pick($san['kicker'] ?? '', $lang)) . '</span><h2 id="hmt-econ-sanayi-heading">' . esc_html(hmt_econ_pick($san['title'] ?? '', $lang)) . '</h2><p>' . esc_html(hmt_econ_pick($san['description'] ?? '', $lang)) . '</p></div>';
         $sec_s .= '<div class="hmt-econ-company-grid">';
         foreach ($san['cards'] as $c) {
-            $purl = hmt_econ_safe_url($c['photo_url'] ?? '');
+            $purl = hmt_econ_editorial_photo(hmt_econ_safe_url($c['photo_url'] ?? ''), $city, sanitize_key((string) ($c['id'] ?? '')));
             $palt = hmt_econ_pick($c['photo_alt'] ?? '', $lang);
             $url = hmt_econ_safe_url($c['url'] ?? '');
             $lbl = hmt_econ_pick($c['link_label'] ?? '', $lang);
@@ -206,7 +240,7 @@ function hmt_econ_shared_fragments($data, $city, $lang = 'tr') {
             $sec_f .= '</div>';
         }
         $sec_f .= '</div>';
-        $fphoto = hmt_econ_safe_url($fil['photo_url'] ?? '');
+        $fphoto = hmt_econ_editorial_photo(hmt_econ_safe_url($fil['photo_url'] ?? ''), $city, 'ekonomi-filyos-hikaye');
         if ($fphoto !== '') {
             $falt = hmt_econ_pick($fil['photo_alt'] ?? '', $lang);
             $fcap = hmt_econ_pick($fil['photo_caption'] ?? '', $lang);

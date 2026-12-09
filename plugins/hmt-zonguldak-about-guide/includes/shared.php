@@ -20,6 +20,39 @@ function hmta_safe_url($url) {
     return '';
 }
 
+function hmta_central_photos($city = 'zonguldak', $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $out = array();
+    if ($city === '' || $city === 'zonguldak') {
+        $zng = array(
+            'hakkinda-port' => array('hmt-tarih-zonguldak-liman-dosseman.jpg', 'Zonguldak limanı ve sanayi mirası kıyısı'),
+            'hakkinda-madenci' => array('hmt-tarih-madenci-aniti-hero-dosseman.jpg', 'Zonguldak Madenciler Anıtı'),
+            'hakkinda-filyos' => array('hmt-zonguldak-filyos-korfezi-makalp.jpg', 'Filyos koyu kıyı yerleşimi'),
+            'hakkinda-eregli' => array('hmt-zonguldak-eregli-sahil-panorama-ccby-sa4.jpg', 'Karadeniz Ereğli kıyısı panoraması'),
+            'hakkinda-devrek' => array('hmt-zonguldak-devrek-bastonu-gercek-vikicizer-scaled.jpg', 'Devrek bastonu üretimi'),
+        );
+        foreach ($zng as $identity => $p) {
+            $out[] = array('identity' => $identity, 'src' => hmta_media_url($p[0]), 'alt' => $p[1]);
+        }
+        return $out;
+    }
+    $data = hmta_shared_data($city);
+    if (!is_array($data)) { return $out; }
+    foreach (array('section_intro' => 'giris-ozel', 'section_history' => 'tarih-ozel', 'section_culture' => 'kultur-ozel') as $sec => $ident) {
+        $u = hmta_safe_url($data[$sec]['feature']['photo_url'] ?? '');
+        if ($u === '') { continue; }
+        $out[] = array('identity' => 'hakkinda-' . $ident, 'src' => $u, 'alt' => hmta_pick($data[$sec]['feature']['photo_alt'] ?? '', 'tr'));
+    }
+    foreach ((array) ($data['section_geography']['photo_strip'] ?? array()) as $ps) {
+        if (!is_array($ps)) { continue; }
+        $psid = sanitize_key((string) ($ps['id'] ?? ''));
+        $u = hmta_safe_url($ps['photo_url'] ?? '');
+        if ($psid === '' || $u === '') { continue; }
+        $out[] = array('identity' => 'hakkinda-serit-' . $psid, 'src' => $u, 'alt' => hmta_pick($ps['photo_alt'] ?? '', 'tr'));
+    }
+    return $out;
+}
+
 function hmta_shared_data($city) {
     $city = sanitize_key((string) $city);
     if ($city === '' || $city === 'zonguldak') { return null; }
@@ -101,7 +134,7 @@ function hmta_shared_front($data, $city, $lang = 'tr') {
             if ($furl !== '' && $flbl !== '') { $intro .= hmta_link($flbl, $furl); }
             $intro .= '</div>';
             if ($fpurl !== '') {
-                $intro .= hmta_photo($fpurl, $fpalt);
+                $intro .= hmta_photo($fpurl, $fpalt, 'giris-ozel', '', '', $city);
             }
             $intro .= '</div>';
         }
@@ -127,7 +160,7 @@ function hmta_shared_front($data, $city, $lang = 'tr') {
             $fpurl = hmta_safe_url($ft['photo_url'] ?? '');
             $fpalt = hmta_pick($ft['photo_alt'] ?? '', $lang);
             $history .= '<div class="hmta-feature' . ($fpurl !== '' ? ' hmta-feature--reverse' : '') . '">';
-            if ($fpurl !== '') { $history .= hmta_photo($fpurl, $fpalt); }
+            if ($fpurl !== '') { $history .= hmta_photo($fpurl, $fpalt, 'tarih-ozel', '', '', $city); }
             $history .= '<div><span class="hmta-overline">' . esc_html(hmta_pick($ft['kicker'] ?? '', $lang)) . '</span><h3>' . esc_html(hmta_pick($ft['title'] ?? '', $lang)) . '</h3>';
             foreach ((array) ($ft['paragraphs'] ?? array()) as $p) {
                 $history .= '<p>' . esc_html(hmta_pick($p, $lang)) . '</p>';
@@ -155,7 +188,8 @@ function hmta_shared_front($data, $city, $lang = 'tr') {
             foreach ($ge['photo_strip'] as $ps) {
                 $psurl = hmta_safe_url($ps['photo_url'] ?? '');
                 if ($psurl !== '') {
-                    $geography .= hmta_photo($psurl, hmta_pick($ps['photo_alt'] ?? '', $lang), '', hmta_pick($ps['photo_caption'] ?? '', $lang));
+                    $psid = sanitize_key((string) ($ps['id'] ?? ''));
+                    $geography .= hmta_photo($psurl, hmta_pick($ps['photo_alt'] ?? '', $lang), $psid !== '' ? 'serit-' . $psid : '', hmta_pick($ps['photo_caption'] ?? '', $lang), '', $city);
                 }
             }
             $geography .= '</div>';
@@ -191,7 +225,7 @@ function hmta_shared_front($data, $city, $lang = 'tr') {
             }
             if ($furl !== '' && $flbl !== '') { $culture .= hmta_link($flbl, $furl); }
             $culture .= '</div>';
-            if ($fpurl !== '') { $culture .= hmta_photo($fpurl, $fpalt); }
+            if ($fpurl !== '') { $culture .= hmta_photo($fpurl, $fpalt, 'kultur-ozel', '', '', $city); }
             $culture .= '</div>';
         }
         if (!empty($cu['cards']) && is_array($cu['cards'])) {

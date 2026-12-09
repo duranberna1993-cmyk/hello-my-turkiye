@@ -340,6 +340,8 @@ function hmt_dc_cm_section_provider($city, $topic) {
         case 'municipality': return 'municipality';
         case 'events': return 'events';
         case 'sports': return 'sports';
+        case 'about': return 'about';
+        case 'economy': return 'economy';
     }
     return '';
 }
@@ -359,7 +361,9 @@ function hmt_dc_cm_section_store_value($provider, $city, $topic, $record) {
         case 'transport':
         case 'municipality':
         case 'events':
-        case 'sports': return absint(hmt_dc_cm_option_array(HMT_DC_CM_SECTION_OPTION)[$city][$topic][$record] ?? 0);
+        case 'sports':
+        case 'about':
+        case 'economy': return absint(hmt_dc_cm_option_array(HMT_DC_CM_SECTION_OPTION)[$city][$topic][$record] ?? 0);
     }
     return 0;
 }
@@ -394,6 +398,8 @@ function hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value) 
         case 'municipality':
         case 'events':
         case 'sports':
+        case 'about':
+        case 'economy':
             $ov = hmt_dc_cm_option_array(HMT_DC_CM_SECTION_OPTION);
             if ($value === 0) { unset($ov[$city][$topic][$record]); } else { $ov[$city][$topic][$record] = $value; }
             update_option(HMT_DC_CM_SECTION_OPTION, $ov, false);
@@ -407,7 +413,7 @@ function hmt_dc_cm_store_label($provider) {
         'shopping_chapters' => 'Alışveriş', 'restaurants' => 'Restoranlar', 'registry_content' => 'Registry bölümü',
         'education_editorial' => 'Eğitim', 'home_gallery' => 'Ana sayfa galerisi',
         'transport' => 'Ulaşım fotoğrafları', 'municipality' => 'Belediyecilik fotoğrafları', 'events' => 'Etkinlik fotoğrafları',
-        'sports' => 'Spor fotoğrafları',
+        'sports' => 'Spor fotoğrafları', 'about' => 'Hakkında fotoğrafları', 'economy' => 'Ekonomi fotoğrafları',
     );
     return $labels[$provider] ?? '';
 }
@@ -559,6 +565,28 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 $seen[$key] = 1;
                 $rows[] = array('key' => $key, 'label' => (string) ($slot['alt'] ?? $slot['identity']),
                     'sub' => 'Spor fotoğrafı', 'default_url' => (string) $slot['src']);
+            }
+        }
+    } elseif ($provider === 'about') {
+        if (function_exists('hmta_central_photos')) {
+            foreach ((array) hmta_central_photos($city, 'tr') as $slot) {
+                if (!is_array($slot) || ($slot['src'] ?? '') === '' || ($slot['identity'] ?? '') === '') { continue; }
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('about', (string) $slot['identity'], 0, array('city' => $city, 'topic' => 'about', 'size' => 'large')));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['alt'] ?? $slot['identity']),
+                    'sub' => 'Hakkında fotoğrafı', 'default_url' => (string) $slot['src']);
+            }
+        }
+    } elseif ($provider === 'economy') {
+        if (function_exists('hmt_econ_central_photos')) {
+            foreach ((array) hmt_econ_central_photos($city, 'tr') as $slot) {
+                if (!is_array($slot) || ($slot['src'] ?? '') === '' || ($slot['identity'] ?? '') === '') { continue; }
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('economy', (string) $slot['identity'], 0, array('city' => $city, 'topic' => 'economy', 'size' => 'large')));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['alt'] ?? $slot['identity']),
+                    'sub' => 'Ekonomi fotoğrafı', 'default_url' => (string) $slot['src']);
             }
         }
     } elseif ($provider === 'registry_content') {

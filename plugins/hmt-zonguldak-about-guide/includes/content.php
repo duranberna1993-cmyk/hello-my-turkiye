@@ -17,7 +17,17 @@ function hmta_media_url($file){return content_url('/uploads/2026/11/'.$file);}
 function hmta_card($symbol,$heading,$copy,$href='',$linkText='Keşfet'){
  return '<article class="hmta-card">'.hmta_icon($symbol).'<h3>'.esc_html($heading).'</h3><p>'.esc_html($copy).'</p>'.($href?hmta_link($linkText,$href):'').'</article>';
 }
-function hmta_photo($url,$alt,$kind='',$caption='',$cls=''){
+function hmta_photo($url,$alt,$kind='',$caption='',$cls='',$city=''){
+ if($kind!==''&&function_exists('hmt_dc_cm_editorial_context')&&function_exists('hmt_dc_cm_editorial_key')){
+  $key=hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('about','hakkinda-'.$kind,0,array('city'=>sanitize_key($city!==''?$city:'zonguldak'),'topic'=>'about','size'=>'large')));
+  if($key!==''){
+   $id=(int)apply_filters('hmt_editorial_image_id',0,$key);
+   if($id>0&&class_exists('HMT_IP_Motion_City')&&HMT_IP_Motion_City::public_image_attachment($id)){
+    $src=wp_get_attachment_image_url($id,'large');
+    if(is_string($src)&&$src!=='')$url=$src;
+   }
+  }
+ }
  $notice='';
  $en=function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en';
  $meta=array(
