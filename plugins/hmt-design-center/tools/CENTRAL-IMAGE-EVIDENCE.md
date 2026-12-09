@@ -166,22 +166,126 @@ eklendi (depolama `hmt_dc_section_images[city][topic][key]`).
 - EĞİTİM: mevcut `hmt_dc_cm_ctx_educ` ↔
   `hmt-zonguldak-egitim-editorial.php:194-195` paritesi doğrulandı.
 
+## 8. Üçüncü tur — hedefli düzeltmeler
+
+### 8.1 Altı tüketicide yanlış filtre parametresi (KRİTİK, düzeltildi — commit 776faff)
+
+`hmt_editorial_image_id` filtresine context dizisi yerine `$key` dizgesi
+gönderiliyordu; `hmt_dc_cm_editorial_override()` (`central-content-management.php:1167`
+`if (!is_array($context)) { return $value; }`) bu çağrılardan 0 döndürüyordu.
+Düzeltilen altı kaynak (hepsi artık `mode=id` içeren context dizisi gönderir):
+
+- `plugins/hmt-sports-zonguldak/includes/shared.php:25-27` (kind=sports)
+- `plugins/hmt-economy-zonguldak/includes/shared.php:25-27` (kind=economy)
+- `plugins/hmt-zonguldak-about-guide/includes/content.php:21-24` (kind=about)
+- `plugins/hmt-municipality-zonguldak/includes/content.php:269-271` (kind=municipality)
+- `plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php:172-176` (kind=transport)
+- `plugins/hmt-events-editorial-only/hmt-events-editorial-only.php:135-139` (kind=events)
+
+### 8.2 Registry kalıcı slot kimliği şeması (karar uygulandı — commit a8e7e88)
+
+Mevcut kayıtlar ve option sistemi korundu; geriye dönük uyumluluk tam:
+
+- Yeni opsiyonel kayıt alanı `image_slots`: `array(array('id'=>..., 'attachment'=>...), ...)`;
+  `image_ids` ile paralel sıralanır, renderer çıktısı `image_ids` üzerinden
+  değişmeden devam eder (`class-hmt-topic-chapters.php:10,59-75`).
+- `hmt_dc_cm_editorial_context()` / `hmt_dc_cm_editorial_key()` artık dizge slot
+  kimliğini de kabul eder (`registryimg--bolum--foto-kimligi`); tam sayı slotlar
+  eskisi gibi üretilir, mevcut option anahtarları geçerliliğini korur.
+- `hmt_dc_cm_registry_slots()`: id'li kayıtlar kalıcı kimlik, eski kayıtlar
+  pozisyonel slot (id='') döndürür.
+- Panel TR/EN birleştirme (`hmt_dc_cm_registry_merge_lang()`): id taşıyan
+  slotlar id üzerinden birleşir (TR öncelik, EN yalnız eksik slotu doldurur);
+  attachment-ID birleşimi yalnız eski kayıtlarda korunur. TR=[A,B] / EN=[B,A]
+  senaryosunda artık her dil kendi kaydındaki kimlik→pozisyon eşlemesini kullanır;
+  aynı panel seçimi farklı fotoğrafa kayamaz.
+- Override uygulayıcı (`hmt_registry_verified_records` filtresi) kimlik slotunda
+  seçimi kaydın kendi `image_slots` sırasına yazar; pozisyonel fallback eski davranış.
+- Attachment ID, sıra numarası ve dosya adı kayıt kimliği DEĞİLDİR; eski
+  seçimler yalnız kesin eşleşmede okunur, veritabanına yazılmadı.
+
+### 8.3 Restoran eski anahtarları (kesin eşleşmeli okuma — commit a8e7e88)
+
+Eski anahtar (`ea811e8` döneminden) `hmt_dc_cm_restaurant_scene_key()` =
+`sanitize_key(title)` idi (id/image_file yoktu). Zonguldak TR eski anahtarları:
+`kahvalt-sofralar`, `pide-ve-frn-lezzetleri`, `balk-sofralar`; EN:
+`breakfast-tables`, `pide-and-bakery-specialities`, `fish-meals`.
+Yeni `hmt_dc_cm_restaurant_scene_stored_id()` önce `hmtrst-*` kimliğini okur,
+boşsa aynı sahnenin KENDİ başlığından türeyen eski anahtarı yalnız OKUR
+(panel satırında `legacy_key`; renderer filtresi). Yazma/taşıma yapılmaz,
+başlık değişirse eski anahtar sessizce bulunamaz (yanlış atama olmaz).
+`hmtrst-kahvalti/pide/balik` kimlikleri korundu; yeni seçimlerin önceliği
+yeni kimliktedir.
+
+### 8.4 Kabul aracı v3 (commit bu turda)
+
+- Staging adres doğrulaması: `home`/`siteurl` artık
+  `staging.hellomyturkiye.com` içermek zorunda (`hmt-test` metni yerine);
+  kök, `DB_NAME=hellomyt_hmttest`, `prefix=wpjm_`, `blog_public=0` ile birlikte.
+  Uyuşmazlıkta denetim anında sıfır olmayan kodla durur (hiçbir yazma yok).
+- Yazma testi: yalnız kendi probe anahtarını yazar; geri alma yalnız o
+  anahtarı eski değerine döndürür (5 option'ın bütünü geri yazılmaz);
+  iptal edilen test hiçbir option'a yazmaz; shutdown yalnız test anahtarını
+  onarır; `exit(string)` sorunu yok, exit kodu daima tam sayı.
+- HTTP denetimi: yalnız URL bulunması yetmez; hedef görsel gerçek `<img`
+  elemanı içinde aranır (`hmt_acc_img_contains()`). Zonguldak + Bartın +
+  üçüncü şehir × TR/EN × home/sports/economy/transport/municipality/events/about
+  sayfalarında panel slotunun efektif hedefi (override veya varsayılan)
+  çıktıyla birebir doğrulanır; kapak override'ı da `<img>` içinde aranır.
+- Altı yeni konu (transport/municipality/events/sports/about/economy)
+  `hmt_acc_consumer()`'da dürüstçe NOT RUN'dır: filtre/yardımcı kaydı tüketici
+  kanıtı sayılmaz; PASS yalnız --http slot doğrulamasından gelir.
+
+### 8.5 Kapsam kontrolleri (madde 6)
+
+- Bartın Hakkında `photo_strip`: iki kayıt `id` TAŞIMIYORDU; kalıcı kimlikler
+  eklendi (`hakkinda-bartin-amasra-korfezi`, `hakkinda-bartin-guzelcehisar-lav`,
+  `data/about/bartin.json:296,307`); renderer `serit-{id}` yolunu kullanır
+  (`includes/shared.php:186-191`).
+- SAĞLIK: `data/{dentistry,pharmacies,medical,opticians,hearing_aids,psychology}/part-*.json`
+  tarandı — hiçbir alt sayfa verisinde fotoğraf alanı YOK; sağlık fotoğraf
+  kapsamı kapaklardır (`cover()` + `shared_cover()`, §3) ve merkezîdir;
+  Directorist işletme fotoğrafları kapsam dışıdır.
+- KONAKLAMA: sayfa fotoğrafları registry kayıtlarının `image_ids`/`banner_id`
+  alanlarıdır; `registry_content` sağlayıcısı + §8.2 kimlik şeması ile
+  panel/renderer paritesi kapsanır.
+- ULAŞIM: profil dosyası olmayan şehirler (`data/provinces/` yalnız
+  `bartin.json`) `data/transport/part-*.json` havuzundan metin üretir ve
+  sayfa içi fotoğraf RENDER ETMEZ (yalnız registry kart kapağı); bu şehirler
+  için fotoğraf slotu sunulmaz — fotoğrafsız alana alan AÇILMADI.
+
+### 8.6 Etkinlikler — EKSİK KAYNAK DOSYALARI (kullanıcıdan istenmeli)
+
+Zonguldak etkinlik iç gövdesi `the_content` filtresi (:297-313) şu statik
+HTML dosyalarından üretilir ve BU ÜÇ DOSYA REPODA BULUNMUYOR:
+
+1. `plugins/hmt-events-editorial-only/assets/events-first-five-server.html`
+2. `plugins/hmt-events-editorial-only/assets/events-next-five-server.html`
+3. `plugins/hmt-events-editorial-only/assets/events-last-two-server.html`
+
+Staging'deki bu dosyalar yüklenmeden Zonguldak TR/EN etkinlik iç fotoğrafları
+kalıcı kimliğe bağlanamaz; `hmt_events_central_photos()` bu yüzden Zonguldak
+için boş dizi döndürmeye devam eder (sahte kapsam YOK). Dosyalar geldiğinde
+`<img>` elemanları kalıcı `event-*` kimlikleriyle `hmt_events_shared_photo()`
+zincirine bağlanacaktır.
+
 ## Korunan sistemler (dokunulmadı)
 
 Tatil Planlayıcı, Directorist, Polylang, hastane tasarımı, banner, footer,
 harita, affiliate bağlantıları, onaylı Zonguldak tasarımları, SEO sistemi,
 Faz C ve G18 kapsamları.
 
-## Bilinen açık kapsam (veri şeması kararı gerektirir)
+## Bilinen açık kapsam
 
-- Registry `image_ids` dizileri DB option'larında yaşar ve fotoğraf başına
-  değişmez kimlik taşımaz; slot indeksi geçici kimlik olarak kalmaya devam
-  eder (kırılgan işaretli). Kalıcı kimlik için registry veri şemasına
-  `id` alanı eklenmesi gerektirir — repo verisi olmadığından bu turda
-  yapılmadı (bkz. commit 86d4e91).
+- Registry veri şeması kararı VERİLDİ ve kod desteği uygulandı (§8.2):
+  kayıtlar `image_slots` (id + attachment, `image_ids` ile paralel)
+  taşıdığında slotlar kalıcı kimlikledir; `image_slots` İÇERMEYEN mevcut DB
+  kayıtları pozisyonel fallback'te kalır ve kabul aracında kırılgan
+  işaretlenir. Mevcut kayıtlara `image_slots` alanının eklenmesi staging
+  veri işidir; repo verisi olmadığından bu turda veri yazılmadı.
 - Etkinlik şehir medya dosyaları (`data/events/media/{city}/`) dosya adı
-  kökünden kimlik alır (`event-{kök}`); şehir JSON'ına `id` alanı eklendiğinde
-  buna geçilmelidir.
+  kökünden kimlik alır (`event-{kök}`); şehir JSON'una `id` alanı eklendiğinde
+  buna geçilmelidir. Ayrıca §8.6'daki üç eksik Zonguldak HTML kaynağı gerekir.
 - Sözdizimi doğrulaması sandbox'ta PHP CLI bulunmadığından NOT RUN'dır;
   `/opt/cpanel/ea-php83/root/usr/bin/php -l` ile staging'de çalıştırılmalıdır.
 
