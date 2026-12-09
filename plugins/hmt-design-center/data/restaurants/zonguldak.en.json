@@ -175,7 +175,8 @@
         "description": "Baked goods, cheese, tea and local produce are part of breakfast in Zonguldak. Çaycuma buffalo yoghurt is a familiar regional speciality. Use the district filters to explore breakfast spots.",
         "credit": "Pexels · Vedat Öncelik",
         "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
-        "alt": "Traditional Turkish breakfast with tea, simit and cheese"
+        "alt": "Traditional Turkish breakfast with tea, simit and cheese",
+        "id": "hmtrst-kahvalti"
       },
       {
         "media_id": 9542,
@@ -183,7 +184,8 @@
         "description": "Pide is a natural stop on a coastal visit to Karadeniz Ereğli. Devrek is known for pastries such as walnut kömeç. Browse the business guide for pide and baked goods.",
         "credit": "Pexels · Bianca Jelezniac",
         "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
-        "alt": "Pide and accompanying dishes on a table"
+        "alt": "Pide and accompanying dishes on a table",
+        "id": "hmtrst-pide"
       },
       {
         "media_id": 9543,
@@ -191,7 +193,8 @@
         "description": "Fish is part of the region’s coastal food culture. What is available depends on the season and the catch. Explore fish restaurants in the centre and coastal districts.",
         "credit": "Pixabay · RitaE",
         "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
-        "alt": "Cooked fish served with lemon and a garnish"
+        "alt": "Cooked fish served with lemon and a garnish",
+        "id": "hmtrst-balik"
       }
     ]
   },

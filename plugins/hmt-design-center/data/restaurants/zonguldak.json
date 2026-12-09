@@ -174,7 +174,8 @@
         "description": "Zonguldak’ta kahvaltı, fırın ürünleri, peynir, çay ve yöresel ürünlerle zenginleşir. Çaycuma manda yoğurdu, bölgenin tanınan yerel tatlarından biridir. İlçe filtrelerinden kahvaltı mekânlarını keşfedin.",
         "credit": "Pexels · Vedat Öncelik",
         "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
-        "alt": "Çay, simit, peynir ve kahvaltılıklardan oluşan geleneksel Türk kahvaltısı sofrası"
+        "alt": "Çay, simit, peynir ve kahvaltılıklardan oluşan geleneksel Türk kahvaltısı sofrası",
+        "id": "hmtrst-kahvalti"
       },
       {
         "media_id": 9542,
@@ -182,7 +183,8 @@
         "description": "Karadeniz Ereğli’nin pide geleneği, kıyı gezisine eşlik eden fırın lezzetlerinden biridir. Devrek’te ise cevizli kömeç gibi hamur işleri öne çıkar. Pide ve fırın ürünleri için işletme rehberini inceleyin.",
         "credit": "Pexels · Bianca Jelezniac",
         "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
-        "alt": "Masada pide ve yanında servis edilen yemeklerden oluşan fırın lezzetleri sunumu"
+        "alt": "Masada pide ve yanında servis edilen yemeklerden oluşan fırın lezzetleri sunumu",
+        "id": "hmtrst-pide"
       },
       {
         "media_id": 9543,
@@ -190,7 +192,8 @@
         "description": "Karadeniz kıyısında balık, bölgenin yemek kültürünün önemli bir parçasıdır. Balık çeşitleri mevsime ve av koşullarına göre değişir. Zonguldak Merkez ve kıyı ilçelerindeki balık restoranlarını keşfedin.",
         "credit": "Pixabay · RitaE",
         "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
-        "alt": "Limon ve garnitür eşliğinde servis edilen pişmiş balık tabağı"
+        "alt": "Limon ve garnitür eşliğinde servis edilen pişmiş balık tabağı",
+        "id": "hmtrst-balik"
       }
     ]
   },
