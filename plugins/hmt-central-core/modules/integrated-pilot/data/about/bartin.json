@@ -293,6 +293,7 @@
         ],
         "photo_strip": [
             {
+                "id": "hakkinda-bartin-amasra-korfezi",
                 "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Amasra_K%C3%B6rfez_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
                 "photo_alt": {
                     "tr": "Amasra Körfezi ve yarımada kıyısı görünümü (CC BY-SA 4.0, Kesim00)",
@@ -304,6 +305,7 @@
                 }
             },
             {
+                "id": "hakkinda-bartin-guzelcehisar-lav",
                 "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Guzelcehisar_Basalt_Columns%2C_1%2C_Bartin%2C_T%C3%BCrkiye.jpg",
                 "photo_alt": {
                     "tr": "Bartın Güzelcehisar lav sütunları ve sahil kesimi (CC BY-SA 4.0, Mattmatttravels)",
