@@ -504,11 +504,25 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             }
         }
     } elseif ($provider === 'registry_content') {
-        $raw = get_option('hmt_registry_content_' . $city . '_' . $topic . '_tr', array());
-        $raw_en = get_option('hmt_registry_content_' . $city . '_' . $topic . '_en', array());
+        if (class_exists('HMT_Registry_Topic_View') && is_callable(array('HMT_Registry_Topic_View', 'stored_records'))) {
+            $raw = HMT_Registry_Topic_View::stored_records($city, $topic, 'tr');
+            $raw_en = HMT_Registry_Topic_View::stored_records($city, $topic, 'en');
+        } else {
+            $raw = get_option('hmt_registry_content_' . $city . '_' . $topic . '_tr', array());
+            $raw_en = get_option('hmt_registry_content_' . $city . '_' . $topic . '_en', array());
+        }
         foreach ((array) $raw_en as $section_en => $r_en) {
-            if (!is_array($r_en) || isset($raw[$section_en])) { continue; }
-            $raw[$section_en] = $r_en;
+            if (!is_array($r_en)) { continue; }
+            $s_key = sanitize_key((string) ($r_en['section'] ?? $section_en));
+            if ($s_key === '') { continue; }
+            if (!isset($raw[$s_key]) || !is_array($raw[$s_key])) { $raw[$s_key] = $r_en; continue; }
+            $ids = array_values((array) ($raw[$s_key]['image_ids'] ?? array()));
+            foreach ((array) ($r_en['image_ids'] ?? array()) as $eid) {
+                $eid = absint($eid);
+                if ($eid > 0 && !in_array($eid, $ids, true) && count($ids) < 3) { $ids[] = $eid; }
+            }
+            $raw[$s_key]['image_ids'] = $ids;
+            if (empty($raw[$s_key]['banner_id'])) { $raw[$s_key]['banner_id'] = $r_en['banner_id'] ?? 0; }
         }
         foreach ((array) $raw as $section => $r) {
             if (!is_array($r) || hmt_dc_cm_is_business_record($r)) { continue; }
