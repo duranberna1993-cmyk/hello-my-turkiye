@@ -277,6 +277,25 @@ function hmt_dc_cm_restaurant_scene_key($scene) {
     return sanitize_key((string) ($scene['title'] ?? ''));
 }
 
+/**
+ * Kalıcı id anahtarı önceliklidir; id öncesi dönemde aynı sahnenin kendi
+ * başlığından türeyen eski anahtarı yalnızca okumak için kesin eşleşmeyle
+ * denenir (taşıma/yazma yapılmaz, belirsiz eşleşme oluşamaz).
+ */
+function hmt_dc_cm_restaurant_scene_stored_id($city, $scene) {
+    $key = hmt_dc_cm_restaurant_scene_key($scene);
+    if ($key === '') { return 0; }
+    $id = absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $key));
+    if ($id > 0) { return $id; }
+    if (!empty($scene['id']) && !empty($scene['title'])) {
+        $legacy = sanitize_key((string) $scene['title']);
+        if ($legacy !== '' && $legacy !== $key) {
+            return absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $legacy));
+        }
+    }
+    return 0;
+}
+
 function hmt_dc_cm_restaurant_scene_base_url($city, $scene) {
     $media = absint($scene['media_id'] ?? 0);
     if ($media > 0) {
@@ -489,8 +508,10 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 $key = hmt_dc_cm_restaurant_scene_key($scene);
                 if ($key === '' || isset($seen[$key])) { continue; }
                 $seen[$key] = 1;
+                $legacy = (!empty($scene['id']) && !empty($scene['title']) && sanitize_key((string) $scene['title']) !== $key) ? sanitize_key((string) $scene['title']) : '';
                 $rows[] = array('key' => $key, 'label' => (string) ($scene['title'] ?? $key),
                     'sub' => $group === 'featured_dishes' ? 'Öne çıkan yöresel lezzet' : 'Yemek kültürü fotoğrafı',
+                    'legacy_key' => $legacy,
                     'default_url' => hmt_dc_cm_restaurant_scene_base_url($city, $scene));
             }
         }
@@ -602,28 +623,22 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             $s_key = sanitize_key((string) ($r_en['section'] ?? $section_en));
             if ($s_key === '') { continue; }
             if (!isset($raw[$s_key]) || !is_array($raw[$s_key])) { $raw[$s_key] = $r_en; continue; }
-            $ids = array_values((array) ($raw[$s_key]['image_ids'] ?? array()));
-            foreach ((array) ($r_en['image_ids'] ?? array()) as $eid) {
-                $eid = absint($eid);
-                if ($eid > 0 && !in_array($eid, $ids, true) && count($ids) < 3) { $ids[] = $eid; }
-            }
-            $raw[$s_key]['image_ids'] = $ids;
+            hmt_dc_cm_registry_merge_lang($raw[$s_key], $r_en);
             if (empty($raw[$s_key]['banner_id'])) { $raw[$s_key]['banner_id'] = $r_en['banner_id'] ?? 0; }
         }
         foreach ((array) $raw as $section => $r) {
             if (!is_array($r) || hmt_dc_cm_is_business_record($r)) { continue; }
             $section = sanitize_key((string) ($r['section'] ?? $section));
             if ($section === '') { continue; }
-            $ids = array_values((array) ($r['image_ids'] ?? array()));
-            foreach (array_slice($ids, 0, 3) as $slot => $id) {
-                $id = absint($id);
-                if ($id < 1 || !wp_attachment_is_image($id)) { continue; }
-                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_registry_image($city, $topic, $section, $slot));
-                if (isset($seen[$key])) { continue; }
+            foreach (hmt_dc_cm_registry_slots($r) as $s) {
+                if ($s['attachment'] < 1 || !wp_attachment_is_image($s['attachment'])) { continue; }
+                $ctx = hmt_dc_cm_ctx_registry_image($city, $topic, $section, $s['id'] !== '' ? $s['id'] : $s['slot']);
+                $key = hmt_dc_cm_editorial_key($ctx);
+                if ($key === '' || isset($seen[$key])) { continue; }
                 $seen[$key] = 1;
-                $u = wp_get_attachment_image_url($id, 'large');
+                $u = wp_get_attachment_image_url($s['attachment'], 'large');
                 $rows[] = array('key' => $key,
-                    'label' => trim((string) ($r['title'] ?? $section)) . ' · Görsel ' . ($slot + 1),
+                    'label' => trim((string) ($r['title'] ?? $section)) . ' · ' . ($s['id'] !== '' ? 'Fotoğraf ' . $s['id'] : 'Görsel ' . ($s['slot'] + 1)),
                     'sub' => 'Registry bölümü · ' . $section,
                     'default_url' => is_string($u) ? $u : '');
             }
@@ -679,6 +694,9 @@ function hmt_dc_cm_slots($city, $topic) {
             if (isset($seen[$r['key']])) { continue; }
             $seen[$r['key']] = 1;
             $id = hmt_dc_cm_section_store_value($provider, $city, $topic, $r['key']);
+            if ($id === 0 && !empty($r['legacy_key'])) {
+                $id = hmt_dc_cm_section_store_value($provider, $city, $topic, $r['legacy_key']);
+            }
             $preview = $r['default_url'];
             if ($id > 0 && hmt_dc_cm_is_valid_media($id)) {
                 $u = wp_get_attachment_image_url($id, 'medium');
@@ -1104,7 +1122,7 @@ add_filter('hmt_dc_restaurant_scene_media_id', function ($media_id, $scene, $dat
     if ($city === '' || !is_array($scene)) { return $media_id; }
     $key = hmt_dc_cm_restaurant_scene_key($scene);
     if ($key === '') { return $media_id; }
-    $selected = hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $key);
+    $selected = hmt_dc_cm_restaurant_scene_stored_id($city, $scene);
     return $selected > 0 && hmt_dc_cm_is_valid_media($selected) ? $selected : $media_id;
 }, 20, 3);
 
@@ -1117,10 +1135,13 @@ add_filter('hmt_registry_verified_records', function ($records, $province, $topi
         if (!is_array($record)) { continue; }
         $ids = array_values((array) ($record['image_ids'] ?? array()));
         $changed = false;
-        foreach ($ids as $slot => $id) {
-            $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_registry_image($province, $topic, $section, $slot));
+        foreach (hmt_dc_cm_registry_slots($record) as $s) {
+            $slot_part = $s['id'] !== '' ? $s['id'] : $s['slot'];
+            $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_registry_image($province, $topic, $section, $slot_part));
             $selected = absint($city_ov[$key] ?? 0);
-            if ($selected > 0 && hmt_dc_cm_is_valid_media($selected)) { $ids[$slot] = $selected; $changed = true; }
+            if ($selected > 0 && hmt_dc_cm_is_valid_media($selected) && isset($ids[$s['slot']])) {
+                if ((int) $ids[$s['slot']] !== $selected) { $ids[$s['slot']] = $selected; $changed = true; }
+            }
         }
         if ($changed) { $records[$section]['image_ids'] = $ids; }
     }
@@ -1135,15 +1156,16 @@ function hmt_dc_cm_editorial_context($kind, $record, $slot = 0, $extra = array()
     return array_merge(array(
         'kind' => sanitize_key((string) $kind),
         'record' => (string) $record,
-        'slot' => (int) $slot,
+        'slot' => (is_int($slot) || ctype_digit((string) $slot)) ? (int) $slot : sanitize_key((string) $slot),
     ), is_array($extra) ? $extra : array());
 }
 function hmt_dc_cm_editorial_key($context) {
     if (!is_array($context)) { return ''; }
     $kind = sanitize_key((string) ($context['kind'] ?? ''));
     $record = sanitize_key((string) ($context['record'] ?? ''));
-    $slot = (int) ($context['slot'] ?? 0);
-    if ($kind === '' || $record === '') { return ''; }
+    $slot_raw = $context['slot'] ?? 0;
+    $slot = (is_int($slot_raw) || ctype_digit((string) $slot_raw)) ? (string) (int) $slot_raw : sanitize_key((string) $slot_raw);
+    if ($kind === '' || $record === '' || $slot === '') { return ''; }
     return $kind . '--' . $record . '--' . $slot;
 }
 function hmt_dc_cm_ctx_educ($city, $anchor, $label = '') {
@@ -1157,6 +1179,74 @@ function hmt_dc_cm_ctx_registry_image($city, $topic, $section, $slot) {
 }
 function hmt_dc_cm_ctx_registry_banner($city, $topic, $section) {
     return hmt_dc_cm_editorial_context('registrybanner', $section, 0, array('city' => sanitize_key($city), 'topic' => sanitize_key($topic), 'mode' => 'id', 'size' => 'large'));
+}
+
+/**
+ * Registry kaydının görsel slot listesi. Kalıcı şema: kayıt 'image_slots'
+ * taşıyorsa her fotoğraf değişmez bir 'id' ile tanımlıdır (TR/EN ortak) ve
+ * 'image_ids' ile paralel sıralanır. Eski kayıtlarda id boştur; slot sırası
+ * geçici kimlik olarak kalır (geriye dönük uyumluluk).
+ */
+function hmt_dc_cm_registry_slots($record) {
+    $out = array();
+    if (!is_array($record)) { return $out; }
+    $ids = array_values((array) ($record['image_ids'] ?? array()));
+    foreach ((array) ($record['image_slots'] ?? array()) as $i => $s) {
+        $id = '';
+        $att = 0;
+        if (is_array($s)) {
+            $id = sanitize_key((string) ($s['id'] ?? ''));
+            $att = absint($s['attachment'] ?? ($s['media_id'] ?? 0));
+        } else {
+            $id = sanitize_key((string) $s);
+        }
+        if ($id === '') { continue; }
+        if ($att < 1) { $att = absint($ids[$i] ?? 0); }
+        $out[] = array('id' => $id, 'attachment' => $att, 'slot' => (int) $i);
+    }
+    if ($out) { return $out; }
+    foreach ($ids as $i => $att) {
+        $att = absint($att);
+        if ($att < 1) { continue; }
+        $out[] = array('id' => '', 'attachment' => $att, 'slot' => (int) $i);
+    }
+    return $out;
+}
+
+/**
+ * TR/EN registry kaydını panel görüntüsü için birleştirir. Kalıcı id taşıyan
+ * slotlar id üzerinden birleşir (TR önceliklidir, EN yalnız eksik slotu doldurur);
+ * eski kayıtlarda mevcut attachment-ID birleşimi korunur.
+ */
+function hmt_dc_cm_registry_merge_lang(&$tr, $en) {
+    if (!is_array($tr) || !is_array($en)) { return; }
+    $tr_slots = hmt_dc_cm_registry_slots($tr);
+    $en_slots = hmt_dc_cm_registry_slots($en);
+    $has_identity = false;
+    foreach (array_merge($tr_slots, $en_slots) as $s) { if ($s['id'] !== '') { $has_identity = true; break; } }
+    if ($has_identity) {
+        $slots = array();
+        foreach ($tr_slots as $s) { $slots[$s['id'] !== '' ? $s['id'] : 'slot-' . $s['slot']] = $s; }
+        foreach ($en_slots as $s) {
+            $k = $s['id'] !== '' ? $s['id'] : 'slot-' . $s['slot'];
+            if (!isset($slots[$k]) || $slots[$k]['attachment'] < 1) { $slots[$k] = $s; }
+        }
+        $ids = array();
+        $named = array();
+        foreach ($slots as $s) {
+            $ids[] = $s['attachment'];
+            if ($s['id'] !== '') { $named[] = array('id' => $s['id'], 'attachment' => $s['attachment']); }
+        }
+        $tr['image_ids'] = $ids;
+        if ($named) { $tr['image_slots'] = $named; }
+        return;
+    }
+    $ids = array_values((array) ($tr['image_ids'] ?? array()));
+    foreach ((array) ($en['image_ids'] ?? array()) as $eid) {
+        $eid = absint($eid);
+        if ($eid > 0 && !in_array($eid, $ids, true) && count($ids) < 3) { $ids[] = $eid; }
+    }
+    $tr['image_ids'] = $ids;
 }
 
 /**
