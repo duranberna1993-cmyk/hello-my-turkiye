@@ -556,40 +556,38 @@ final class HMT_IP_Motion_City {
 
     /**
      * Tek varsayılan galeri kaynağı: panel (Design Center) ve gerçek renderer
-     * aynı fonksiyonu okur. Her slot kalıcı bir kimlik taşır; seçim sıradan
-     * bağımsız olarak doğru fotoğrafa uygulanır.
+     * aynı fonksiyonu okur. Her slot kalıcı bir KAYIT kimliği taşır
+     * (medya kimliği ile karışmaz); seçim sıradan bağımsız uygulanır.
+     * Zonguldak'ta onaylı üç özgün çizim daima varsayılandır; kullanıcı
+     * seçimi yalnız ilgili kalıcı kayda override olarak biner.
      */
     public static function gallery_defaults($intro, $city, $lang = 'tr', $preview = false) {
         $en = $lang === 'en';
+        if ($city === 'zonguldak') {
+            // Zonguldak public gallery uses only original HMT editorial artwork.
+            // Existing Commons-licensed images are not reused without attribution.
+            // Bu varsayılan gelecekteki yeni galeri verisinden etkilenmez.
+            return array(
+                array('identity' => 'art-beaches', 'src' => self::url('zonguldak-hmt-original/beaches.webp'), 'caption' => $en ? 'Black Sea coast · illustration' : 'Karadeniz kıyısı · temsili çizim', 'alt' => $en ? 'Illustrative Black Sea coast artwork' : 'Karadeniz kıyısını temsil eden çizim'),
+                array('identity' => 'art-places', 'src' => self::url('zonguldak-hmt-original/places.webp'), 'caption' => $en ? 'Nature and discovery · illustration' : 'Doğa ve keşif · temsili çizim', 'alt' => $en ? 'Illustrative landscape artwork' : 'Doğayı temsil eden çizim'),
+                array('identity' => 'art-history', 'src' => self::url('zonguldak-hmt-original/history.webp'), 'caption' => $en ? 'Heritage · illustration' : 'Tarih ve kültür · temsili çizim', 'alt' => $en ? 'Illustrative cultural heritage artwork' : 'Tarih ve kültürü temsil eden çizim'),
+            );
+        }
         $slots = array();
         foreach (array_slice((array) ($intro['gallery'] ?? array()), 0, 3) as $photo) {
             if (!is_array($photo) || empty($photo['image_id']) || empty($photo['caption'])) { continue; }
             $id = absint($photo['image_id']);
             $src = wp_attachment_is_image($id) ? wp_get_attachment_image_url($id, 'large') : '';
             if (!$src) { continue; }
+            $identity = !empty($photo['id'])
+                ? 'rec-' . sanitize_title((string) $photo['id'])
+                : 'photo-' . $id; // Legacy: yalnız id'siz eski veri; kabul aracı WARN verir.
             $slots[] = array(
-                'identity' => 'photo-' . $id,
+                'identity' => $identity,
                 'src' => $src,
                 'caption' => (string) $photo['caption'],
                 'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
             );
-        }
-        if (!$slots && $city === 'zonguldak') {
-            // Zonguldak public gallery uses only original HMT editorial artwork.
-            // Existing Commons-licensed images are not reused without attribution.
-            $slots = array(
-                array('identity' => 'art-beaches', 'src' => self::url('zonguldak-hmt-original/beaches.webp'), 'caption' => $en ? 'Black Sea coast · illustration' : 'Karadeniz kıyısı · temsili çizim', 'alt' => $en ? 'Illustrative Black Sea coast artwork' : 'Karadeniz kıyısını temsil eden çizim'),
-                array('identity' => 'art-places', 'src' => self::url('zonguldak-hmt-original/places.webp'), 'caption' => $en ? 'Nature and discovery · illustration' : 'Doğa ve keşif · temsili çizim', 'alt' => $en ? 'Illustrative landscape artwork' : 'Doğayı temsil eden çizim'),
-                array('identity' => 'art-history', 'src' => self::url('zonguldak-hmt-original/history.webp'), 'caption' => $en ? 'Heritage · illustration' : 'Tarih ve kültür · temsili çizim', 'alt' => $en ? 'Illustrative cultural heritage artwork' : 'Tarih ve kültürü temsil eden çizim'),
-            );
-        }
-        if (!$slots && $preview && $city !== 'zonguldak') {
-            $card = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, 'home') : '';
-            if (is_string($card) && $card !== '') {
-                $name = class_exists('HMT_Registry') ? trim((string) (HMT_Registry::province($city)[$lang] ?? '')) : '';
-                if ($name === '') { $name = ucfirst((string) $city); }
-                $slots[] = array('identity' => 'card-home', 'src' => $card, 'caption' => $name, 'alt' => $name);
-            }
         }
         return $slots;
     }
