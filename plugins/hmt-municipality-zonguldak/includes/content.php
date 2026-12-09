@@ -45,7 +45,7 @@ function hmtmun_context(){
 }
 /** Official Zonguldak municipal mayor profile. Static PHP HTML: no layout flashing. */
 function hmtmun_mayor(){
-  $photo=content_url('uploads/2026/11/hmt-zonguldak-belediye-baskani-tahsin-erdem-resmi-portre.png');
+  $photo=hmtmun_editorial_photo(content_url('uploads/2026/11/hmt-zonguldak-belediye-baskani-tahsin-erdem-resmi-portre.png'),'zonguldak','mayor-portre');
   $official='https://www.zonguldak.bel.tr/baskan';
   return '<section class="hmtmun-mayor hmtmun-section" id="hmtmun-baskan" aria-labelledby="hmtmun-mayor-name">'
    .'<figure class="hmtmun-mayor-portrait"><img src="'.esc_url($photo).'" width="531" height="709" loading="lazy" decoding="async" alt="Zonguldak Belediye Başkanı Tahsin Erdem’in resmî portresi"><figcaption>Fotoğraf: Zonguldak Belediyesi</figcaption></figure>'
@@ -80,7 +80,7 @@ function hmtmun_projects() {
       array('PLANLAMA SÜRECİ','İmar planı revizyonu','2026 yılında paydaşlarla değerlendirilen revizyon imar planı çalışmaları. Parsel bazlı karar için askı dosyaları esas alınmalı.','https://www.zonguldak.bel.tr/haberler/revizyon-imar-planlari-degerlendirme-toplantisi-gerceklestirildi','Resmî açıklama','file'),
       array('KENT HİZMETİ','Halk otobüsleri','Şehir içi ulaşım hizmeti ve güncel sefer bilgileri. Sadece resmî hat ve saat sayfasını temel alın.','https://www.zonguldak.bel.tr/otobus-saatleri','Saatleri kontrol et','route'),
    );
-   $photo=content_url('uploads/2026/11/hmt-zonguldak-belediye-halk-otobusleri-gercek-2026.jpg');
+   $photo=hmtmun_editorial_photo(content_url('uploads/2026/11/hmt-zonguldak-belediye-halk-otobusleri-gercek-2026.jpg'),'zonguldak','proje-halk-otobusu');
    $out='<section class="hmtmun-section" id="hmtmun-projeler" aria-label="Belediye proje ve hizmetleri">'.hmtmun_title('KENTTEKİ SOMUT HİZMETLER','Zonguldak’ta belediye çalışmaları','Hizmete sunulan uygulamalarla henüz planlama sürecindeki çalışmaları birbirinden ayırarak inceleyin.')
    .'<div class="hmtmun-project-layout"><div class="hmtmun-project-grid">';
    foreach($projects as $p){$out.='<article class="hmtmun-project"><span class="hmtmun-project-state">'.esc_html($p[0]).'</span><span class="hmtmun-art hmtmun-art--'.esc_attr($p[5]).'" aria-hidden="true"></span><h3>'.esc_html($p[1]).'</h3><p>'.esc_html($p[2]).'</p>'.hmtmun_link($p[4],$p[3]).'</article>';}
@@ -264,6 +264,35 @@ function hmtmun_clean_label($label) {
     return trim((string) preg_replace('/\s*↗\s*$/u', '', (string) $label));
 }
 
+function hmtmun_editorial_photo($url, $city, $identity) {
+    if (!is_string($url) || $url === '' || !function_exists('hmt_dc_cm_editorial_context') || !function_exists('hmt_dc_cm_editorial_key')) { return $url; }
+    $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('municipality', $identity, 0, array('city' => sanitize_key((string) $city), 'topic' => 'municipality', 'size' => 'large')));
+    if ($key === '') { return $url; }
+    $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+    if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
+        $src = wp_get_attachment_image_url($id, 'large');
+        if (is_string($src) && $src !== '') { return $src; }
+    }
+    return $url;
+}
+
+function hmtmun_central_photos($city = 'zonguldak', $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $out = array();
+    if ($city === '' || $city === 'zonguldak') {
+        $out[] = array('identity' => 'mayor-portre', 'src' => content_url('uploads/2026/11/hmt-zonguldak-belediye-baskani-tahsin-erdem-resmi-portre.png'), 'alt' => 'Zonguldak Belediye Başkanının resmî portresi');
+        $out[] = array('identity' => 'proje-halk-otobusu', 'src' => content_url('uploads/2026/11/hmt-zonguldak-belediye-halk-otobusleri-gercek-2026.jpg'), 'alt' => 'Zonguldak Belediyesi halk otobüsleri');
+        return $out;
+    }
+    $data = hmtmun_shared_data($city);
+    if (!is_array($data)) { return $out; }
+    $m = hmtmun_safe_url($data['section_B_mayor_card']['left_column']['photo_url'] ?? '');
+    if ($m !== '') { $out[] = array('identity' => 'mayor-portre', 'src' => $m, 'alt' => hmtmun_pick($data['section_B_mayor_card']['left_column']['alt'] ?? '', $lang)); }
+    $r = hmtmun_safe_url($data['section_F_municipal_works_showcase']['right_showcase_card']['photo_url'] ?? '');
+    if ($r !== '') { $out[] = array('identity' => 'proje-gosterim', 'src' => $r, 'alt' => hmtmun_pick($data['section_F_municipal_works_showcase']['right_showcase_card']['alt'] ?? '', $lang)); }
+    return $out;
+}
+
 function hmtmun_safe_url($url) {
     $url = trim((string) $url);
     if ($url === '') {
@@ -393,7 +422,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     if (!empty($b) && is_array($b)) {
         $left = $b['left_column'] ?? array();
         $right = $b['right_column'] ?? array();
-        $m_photo = hmtmun_safe_url($left['photo_url'] ?? '');
+        $m_photo = hmtmun_editorial_photo(hmtmun_safe_url($left['photo_url'] ?? ''), $city, 'mayor-portre');
         $m_cap = hmtmun_pick($left['photo_caption'] ?? '', $lang);
         $m_alt = hmtmun_pick($left['alt'] ?? '', $lang);
         $mayor_style = ($m_photo === '') ? ' style="grid-template-columns:minmax(0,1fr)"' : '';
@@ -523,7 +552,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
         }
         $projects .= '</div>';
         if ($has_right) {
-            $r_photo = hmtmun_safe_url($f_right['photo_url'] ?? '');
+            $r_photo = hmtmun_editorial_photo(hmtmun_safe_url($f_right['photo_url'] ?? ''), $city, 'proje-gosterim');
             $r_alt = hmtmun_pick($f_right['alt'] ?? '', $lang);
             $r_btn = $f_right['button'] ?? array();
             $r_burl = hmtmun_safe_url($r_btn['url'] ?? '');

@@ -155,7 +155,65 @@ final class HMT_Transport_Beach_Parity {
         elseif($url!==''&&wp_parse_url($url,PHP_URL_SCHEME)!=='https')$url='';
         return array($url,(string)($p['alt']??''),(string)($p['alt']??''),(string)($p['credit']??''),(string)($p['credit_url']??''));
     }
-    private static function photo($index){return self::shared_photo($index)??(self::photos()[$index]??self::photos()[0]);}
+    private static function photo_ids(){return array(0=>'zg-kent-liman',1=>'zg-eregli-sahil',2=>'zg-100yil-terminal',3=>'zg-caycuma-havalimani',4=>'zg-tren',5=>'zg-belediye-otobusu',6=>'zg-sahil-kent',7=>'zg-taksi',8=>'zg-arac-kiralama',9=>'zg-kent-sahil');}
+    private static function photo_identity($index){
+        $s=self::scope();
+        if($s&&empty($s['is_zonguldak'])){
+            $d=self::current_profile();
+            $id=(string)($d['photos'][$index]['id']??'');
+            return preg_match('/^[a-z0-9-]+$/D',$id)?$id:'';
+        }
+        $ids=self::photo_ids();
+        return (string)($ids[(int)$index]??'');
+    }
+    private static function editorial_photo($img,$identity){
+        if(!is_array($img)||($img[0]??'')===''||$identity===''||!function_exists('hmt_dc_cm_editorial_context')||!function_exists('hmt_dc_cm_editorial_key'))return $img;
+        $s=self::scope();
+        $city=is_array($s)?(string)$s['city']:'zonguldak';
+        $lang=is_array($s)?(string)$s['lang']:(self::is_en()?'en':'tr');
+        $key=hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('transport',$identity,0,array('city'=>sanitize_key($city),'topic'=>'transport','size'=>'large','label'=>'Ulaşım fotoğrafı')));
+        if($key==='')return $img;
+        $id=(int)apply_filters('hmt_editorial_image_id',0,$key);
+        if($id>0&&class_exists('HMT_IP_Motion_City')&&HMT_IP_Motion_City::public_image_attachment($id)){
+            $src=wp_get_attachment_image_url($id,'large');
+            if(is_string($src)&&$src!==''){
+                $alt=trim((string)get_post_meta($id,'_wp_attachment_image_alt',true));
+                $img[0]=$src;
+                if($alt!==''){$img[1]=$alt;$img[2]=$alt;}
+            }
+        }
+        return $img;
+    }
+    private static function photo($index){
+        $shared=self::shared_photo($index);
+        if($shared!==null)return self::editorial_photo($shared,self::photo_identity($index));
+        $photos=self::photos();
+        $resolved=array_key_exists((int)$index,$photos)?(int)$index:0;
+        return self::editorial_photo($photos[$resolved]??array('','',''),self::photo_identity($resolved));
+    }
+    public static function central_photos($city='zonguldak',$lang='tr'){
+        $city=sanitize_key((string)$city);$lang=$lang==='en'?'en':'tr';$out=array();
+        $resolve=static function($url) use ($city){
+            if(strpos($url,'asset:')===0){$file=substr($url,6);if(preg_match('~^assets/province-photos/[a-z0-9-]+/[a-z0-9-]+\.webp$~D',$file)&&is_readable(plugin_dir_path(__FILE__).$file))return plugins_url($file,__FILE__);return '';}
+            if(strpos($url,'upload:')===0){$file=substr($url,7);if(preg_match('~^/uploads/[0-9]{4}/[0-9]{2}/[a-zA-Z0-9._-]+$~D',$file))return content_url($file);return '';}
+            return wp_parse_url($url,PHP_URL_SCHEME)==='https'?$url:'';
+        };
+        if($city==='zonguldak'){
+            foreach(self::photo_ids() as $i=>$identity){
+                $img=self::photos()[$i]??null;
+                if(!is_array($img)||($img[0]??'')==='')continue;
+                $out[]=array('identity'=>$identity,'src'=>$img[0],'alt'=>$lang==='en'?(string)$img[2]:(string)$img[1]);
+            }
+            return $out;
+        }
+        if(!preg_match('/^[a-z0-9-]+$/D',$city))return $out;
+        foreach((array)(self::profile($city,$lang)['photos']??array()) as $ph){
+            $identity=(string)($ph['id']??'');$src=$resolve((string)($ph['url']??''));
+            if($identity===''||$src==='')continue;
+            $out[]=array('identity'=>$identity,'src'=>$src,'alt'=>(string)($ph['alt']??''));
+        }
+        return $out;
+    }
     private static function photo_credit($img){return !empty($img[3])&&!empty($img[4])?'<p class="hmt-beach-area"><a href="'.esc_url($img[4]).'" target="_blank" rel="noopener noreferrer">'.esc_html($img[3]).'</a></p>':'';}
     private static function shared_directory($d){
         if(!class_exists('HMT_Directorist_Topic_Bridge_100')||!class_exists('HMT_Zonguldak_Listing_Tier_300'))return array();

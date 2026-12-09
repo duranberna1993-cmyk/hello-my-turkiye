@@ -349,11 +349,13 @@
     "photos": [
       {
         "url": "asset:assets/province-photos/bartin/bartin-evleri.webp",
-        "alt": "Bartın tarihi evleri"
+        "alt": "Bartın tarihi evleri",
+        "id": "bartin-evleri"
       },
       {
         "url": "asset:assets/province-photos/bartin/kuskayasi.webp",
-        "alt": "Amasra yolundaki Kuşkayası Yol Anıtı"
+        "alt": "Amasra yolundaki Kuşkayası Yol Anıtı",
+        "id": "bartin-kuskayasi"
       },
       {
         "url": "",
@@ -361,11 +363,13 @@
       },
       {
         "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
-        "alt": "Zonguldak Çaycuma Havalimanı terminali"
+        "alt": "Zonguldak Çaycuma Havalimanı terminali",
+        "id": "ulasim-havalimani"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-tren.jpg",
-        "alt": "Zonguldak bölgesel demiryolu hattındaki tren"
+        "alt": "Zonguldak bölgesel demiryolu hattındaki tren",
+        "id": "ulasim-tren"
       },
       {
         "url": "",
@@ -373,15 +377,18 @@
       },
       {
         "url": "asset:assets/province-photos/bartin/amasra-liman.webp",
-        "alt": "Amasra Küçük Liman"
+        "alt": "Amasra Küçük Liman",
+        "id": "bartin-amasra-liman"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
-        "alt": "Türkiye’de sarı taksi tabelası"
+        "alt": "Türkiye’de sarı taksi tabelası",
+        "id": "ulasim-taksi"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
-        "alt": "Araç anahtarı teslimi"
+        "alt": "Araç anahtarı teslimi",
+        "id": "ulasim-arac-kiralama"
       }
     ],
     "hero_photo": {
@@ -737,11 +744,13 @@
     "photos": [
       {
         "url": "asset:assets/province-photos/bartin/bartin-evleri.webp",
-        "alt": "Historic houses of Bartın"
+        "alt": "Historic houses of Bartın",
+        "id": "bartin-evleri"
       },
       {
         "url": "asset:assets/province-photos/bartin/kuskayasi.webp",
-        "alt": "Kuşkayası roadside monument on the Amasra road"
+        "alt": "Kuşkayası roadside monument on the Amasra road",
+        "id": "bartin-kuskayasi"
       },
       {
         "url": "",
@@ -749,11 +758,13 @@
       },
       {
         "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
-        "alt": "Zonguldak Çaycuma Airport terminal"
+        "alt": "Zonguldak Çaycuma Airport terminal",
+        "id": "ulasim-havalimani"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-tren.jpg",
-        "alt": "Train on the Zonguldak regional railway"
+        "alt": "Train on the Zonguldak regional railway",
+        "id": "ulasim-tren"
       },
       {
         "url": "",
@@ -761,15 +772,18 @@
       },
       {
         "url": "asset:assets/province-photos/bartin/amasra-liman.webp",
-        "alt": "Amasra Little Harbour"
+        "alt": "Amasra Little Harbour",
+        "id": "bartin-amasra-liman"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
-        "alt": "Yellow taxi sign in Türkiye"
+        "alt": "Yellow taxi sign in Türkiye",
+        "id": "ulasim-taksi"
       },
       {
         "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
-        "alt": "Handing over car keys"
+        "alt": "Handing over car keys",
+        "id": "ulasim-arac-kiralama"
       }
     ],
     "hero_photo": {

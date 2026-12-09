@@ -100,7 +100,53 @@ function hmt_events_city_media($city, $file) {
     if (!$size || !in_array($size['mime'],array('image/webp','image/jpeg','image/png'),true)) return null;
     return array('url'=>plugins_url($rel),'width'=>(int)$size[0],'height'=>(int)$size[1],'srcset'=>'');
 }
-function hmt_events_shared_photo($name, $alt, $class = '', $local = null) {
+function hmt_events_photo_identity($name, $local = null) {
+    $raw = '';
+    if (is_array($local) && !empty($local['file'])) { $raw = (string) $local['file']; }
+    elseif (is_string($name) && $name !== '') { $raw = $name; }
+    if ($raw === '') return '';
+    $stem = preg_replace('~\.(?:jpg|jpeg|png|webp)$~iD', '', (string) basename($raw));
+    $stem = preg_replace('~^hmt-events-~', '', $stem);
+    $stem = preg_replace('~-(?:pixabay|768x\d+|1280x\d+|1280|1024x\d+)+~', '', $stem);
+    return preg_match('/^[a-z0-9-]+$/D', (string) $stem) ? 'event-'.$stem : '';
+}
+function hmt_events_central_photos($city = '', $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    if ($city === '' || $city === 'zonguldak') return array();
+    $out = array();
+    foreach (array('hmt-events-pixabay-festival-768x512.jpg','hmt-events-pixabay-tiyatro-768x415.jpg','hmt-events-pixabay-orman-768x512.jpg','hmt-events-kiyi-pixabay-1280-768x512.jpg','hmt-events-zanaat-pixabay-1280-768x512.jpg','hmt-events-yogurt-pixabay-1280-768x512.jpg','hmt-events-cocuk-atolye-pixabay-1280-768x497.jpg','hmt-events-butce-dostu-pixabay-1280-768x512.jpg','hmt-events-gece-konser-pixabay-1280-768x512.jpg','hmt-events-sonbahar-orman-pixabay-1280-768x512.jpg') as $name) {
+        $identity = hmt_events_photo_identity($name);
+        if ($identity === '') continue;
+        $out[] = array('identity'=>$identity,'src'=>content_url('/uploads/2026/11/'.$name),'alt'=>'');
+    }
+    foreach ((glob(WP_PLUGIN_DIR.'/hmt-central-core/modules/integrated-pilot/data/events/media/'.$city.'/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: array()) as $path) {
+        $file = basename((string) $path);
+        $identity = hmt_events_photo_identity('', array('file'=>$file));
+        $media = hmt_events_city_media($city, $file);
+        if ($identity === '' || !$media) continue;
+        $out[] = array('identity'=>$identity,'src'=>$media['url'],'alt'=>'');
+    }
+    return $out;
+}
+function hmt_events_shared_photo($name, $alt, $class = '', $local = null, $identity = '') {
+    $identity = $identity !== '' ? $identity : hmt_events_photo_identity($name, $local);
+    if ($identity !== '' && function_exists('hmt_dc_cm_editorial_context') && function_exists('hmt_dc_cm_editorial_key')) {
+        $scope = hmt_events_resolved_scope();
+        $city = $scope && empty($scope['is_zonguldak']) ? (string) $scope['city'] : 'zonguldak';
+        $lang = $scope ? (string) $scope['lang'] : (function_exists('hmt_g15_lang') && hmt_g15_lang() === 'en' ? 'en' : 'tr');
+        $key = hmt_dc_cm_editorial_key(hmt_dc_cm_editorial_context('events', $identity, 0, array('city'=>sanitize_key($city),'topic'=>'events','size'=>'large')));
+        if ($key !== '') {
+            $id = (int) apply_filters('hmt_editorial_image_id', 0, $key);
+            if ($id > 0 && class_exists('HMT_IP_Motion_City') && HMT_IP_Motion_City::public_image_attachment($id)) {
+                $media = wp_get_attachment_image_src($id, 'large');
+                if ($media && !empty($media[0])) {
+                    $local = array('url'=>$media[0],'width'=>(int) $media[1],'height'=>(int) $media[2],'srcset'=>'');
+                    $selected_alt = trim((string) get_post_meta($id, '_wp_attachment_image_alt', true));
+                    if ($selected_alt !== '') { $alt = $selected_alt; }
+                }
+            }
+        }
+    }
     if (is_array($local)) return '<img'.($class ? ' class="'.esc_attr($class).'"' : '').' src="'.esc_url($local['url']).'" width="'.(int)$local['width'].'" height="'.(int)$local['height'].'" loading="lazy" decoding="async" alt="'.esc_attr($alt).'">';
     if (!preg_match('/^hmt-events-[a-z0-9-]+\.jpg$/D', $name)) return '';
     return '<img'.($class ? ' class="'.esc_attr($class).'"' : '').' src="'.esc_url(content_url('/uploads/2026/11/'.$name)).'" width="768" height="'.(strpos($name,'768x415')!==false?415:(strpos($name,'768x497')!==false?497:512)).'" loading="lazy" decoding="async" alt="'.esc_attr($alt).'">';
