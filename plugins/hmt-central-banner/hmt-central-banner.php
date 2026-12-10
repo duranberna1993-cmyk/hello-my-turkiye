@@ -314,11 +314,18 @@ final class HMT_Central_Banner_Pilot {
     private static function district_en($district) {
         return strtr((string)$district,array('Merkez'=>'Central district'));
     }
+    private static function supports_topic($province, $topic) {
+        if ($topic === 'health') {
+            return class_exists('HMT_Registry') && !empty(HMT_Registry::province($province)['shared_guide']);
+        }
+        return $topic !== 'hospitals' && in_array($topic, self::TOPICS, true);
+    }
+
     // Banner-only presentation. Planner layout and all source listing data remain untouched.
     private static function visual_scope($province,$topic) {
         // Province-independent: the central registry resolves the city, the same
         // Aday 06 layer applies to all 81 provinces and to the national home page.
-        return self::test_site() && $province !== '' && in_array($topic,self::TOPICS,true) && $topic!=='hospitals';
+        return self::test_site() && $province !== '' && self::supports_topic($province, $topic);
     }
     /** Resolve a listing's root province slug from its TR location terms without scanning all 81 provinces. */
     private static function listing_province_slug($post_id) {
@@ -1029,7 +1036,8 @@ final class HMT_Central_Banner_Pilot {
     }
     private static function city_topic_scope() {
         $topic=self::route_topic();
-        return $topic!=='' && $topic!=='hospitals' && in_array($topic,self::TOPICS,true) && self::current_city()[0]!=='';
+        $city = self::current_city()[0];
+        return $city !== '' && self::supports_topic($city, $topic);
     }
     private static function shortcode_scope() {
         $post=get_post(get_queried_object_id());
@@ -1519,7 +1527,7 @@ final class HMT_Central_Banner_Pilot {
         list($city,$lang)=self::current_city();
         if ($city==='') return $content;
         $topic=self::route_topic();
-        if (!$topic || $topic==='hospitals' || !in_array($topic,self::TOPICS,true) || !is_string($content))return $content;
+        if (!self::supports_topic($city, $topic) || !is_string($content)) return $content;
         // Idempotency: never produce duplicate central banners when content is filtered twice.
         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
         // The Core template also prints two standalone promotional ASIDEs. These

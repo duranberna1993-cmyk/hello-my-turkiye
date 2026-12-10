@@ -17,8 +17,9 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
             && $staging;
     }
     private static function shared_health($city, $topic) {
-        return $city !== 'zonguldak' && class_exists('HMT_IP_Health_Guide')
-            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true);
+        return class_exists('HMT_IP_Health_Guide') && class_exists('HMT_Registry')
+            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true)
+            && !empty(HMT_Registry::province($city)['shared_guide']);
     }
     private static function entries($topic, $city = 'zonguldak') {
         if ($city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true)) return class_exists('HMT_Directorist_Topic_Bridge_100') ? HMT_Directorist_Topic_Bridge_100::shared_business_rows($city,$topic) : array();

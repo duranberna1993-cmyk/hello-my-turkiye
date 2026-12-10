@@ -6,3 +6,4 @@ plugins/hmt-central-registry/assets/health-guides.css
 plugins/hmt-central-registry/includes/class-hmt-health-design.php
 plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
 plugins/hmt-design-center/includes/restaurants-editorial.php
+plugins/hmt-central-banner/hmt-central-banner.php

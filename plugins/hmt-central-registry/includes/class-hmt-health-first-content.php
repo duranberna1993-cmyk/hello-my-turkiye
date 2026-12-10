@@ -617,7 +617,9 @@ final class HMT_Registry_Health_First_Content {
         }
 
         self::add_class($filter, $layout['filter']['class']);
-        self::add_class($list, $layout['list']['class']);
+        if ($shared_city === '') {
+            self::add_class($list, $layout['list']['class']);
+        }
         self::set_text(self::one($xpath, './/h2[1]', $list), $layout['list']['title']);
         self::banner($xpath, $top, $layout['top']);
         self::banner($xpath, $bottom, $layout['bottom']);
