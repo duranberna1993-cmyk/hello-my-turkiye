@@ -112,6 +112,6 @@ check(invoke('same_layout_shape', invoke('strip_city_district_slots', $med_ref, 
 
 $missing = invoke('missing_layout', '<main>x</main>', 'health', 'tr', 'bartin');
 check(strpos($missing, '<!-- HMT_HEALTH_LAYOUT_MISSING: bartin/health/tr -->') !== false, 'missing layout: explicit HTML marker, no silent bare fallback');
-check(invoke('missing_layout', 'x', 'health', 'tr', 'b\'ar/"tin') === '<!-- HMT_HEALTH_LAYOUT_MISSING: bar/tin/health/tr -->', 'missing layout: marker value sanitized');
+check(invoke('missing_layout', 'x', 'health', 'tr', 'b\'ar/"tin') === 'x<!-- HMT_HEALTH_LAYOUT_MISSING: bar/tin/health/tr -->', 'missing layout: marker value sanitized, original HTML preserved');
 
 echo "OK\n";
