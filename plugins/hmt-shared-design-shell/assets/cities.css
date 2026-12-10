@@ -202,8 +202,27 @@ body.hmt-cities-active .hmt-cities-view .hmt-dc-food-heading { margin-bottom: .9
 .hmt-cities-view .hmt-city-card-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hmt-cities-view .hmt-city-art-motif, .hmt-cities-view .hmt-city-stat-motif { display: block; line-height: 0; }
 .hmt-cities-view .hmt-city-art-motif img { width: clamp(3.6rem, 7vw, 5.4rem); max-height: 5.4rem; }
-.hmt-cities-view .hmt-city-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
-.hmt-cities-view .ht-region-foot { padding-top: .45rem; }
+/* 81 province buttons: fixed tracks, equal row heights, no ragged widths. */
+.hmt-cities-view .hmt-city-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: .4rem;
+    margin-top: .55rem;
+}
+.hmt-cities-view .hmt-city-links .hmt-city-button {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: .3rem .4rem !important;
+    text-align: center;
+}
+/* Equal-height region cards keep every province block on the same baseline. */
+.hmt-cities-view [data-cities-section="regions"] .ht-regions { align-items: stretch; }
+.hmt-cities-view .ht-region-text { display: flex; flex-direction: column; }
+.hmt-cities-view .ht-region-text .ht-region-foot { margin-top: auto; }
+@media (max-width: 550px) {
+    .hmt-cities-view .hmt-city-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .hmt-cities-view :is(.hmt-city-button,.ht-sp-link,.ht-transport-links a,.hmtcb-link,.ht-btn,.ht-btn-hero-primary,.ht-btn-hero-secondary) {
     display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
     min-height: 2.3rem; max-width: 100%; padding: .32rem .65rem !important;

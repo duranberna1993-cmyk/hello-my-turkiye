@@ -1,0 +1,259 @@
+{
+  "schema": "hmt-cities-protection/1",
+  "generated_at": "2026-12-11",
+  "status": "prepared_not_applied",
+  "branch": "dev/hmt-cities-protection-20261211",
+  "source_of_truth": {
+    "repository": "https://github.com/duranberna1993-cmyk/hello-my-turkiye",
+    "city_pages": {
+      "tr": 1738,
+      "en": 1519
+    },
+    "approved_commit": "8cb19e08ffa8f6b34653b06958066560f5bcbc44",
+    "approved_branch": "dev/hmt-cities-final-content",
+    "pre_fix_commit": "65b30b47",
+    "not_final_commit": "b2e1ed1b7ee6"
+  },
+  "files": [
+    {
+      "path": "plugins/hmt-shared-design-shell/includes/cities.php",
+      "role": "Cities renderer + required home bridge + scoped diagnostics",
+      "approved_sha256": "8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9",
+      "current_sha256": "5770dcf6bcea6ddd80fc0e71068d4f0865b6cd636d09fdc6a54203c8f9177780",
+      "status": "controlled_delta",
+      "restore_policy": "Keep approved base, required home bridge, alignment/photo/diagnostic additions. Never wholesale-restore."
+    },
+    {
+      "path": "plugins/hmt-shared-design-shell/hmt-shared-design-shell.php",
+      "role": "Shared shell; requires includes/home.php",
+      "approved_sha256": "dd51d50041afd60b5a3a4ab13bf01e3201e3951a3638f0e2fedebb9423825f4d",
+      "current_sha256": "83a0ec5d690df3b31c48198b7d3bbada90d91ec74ea502e2ab97dfa8145862e9",
+      "status": "required_integration",
+      "restore_policy": "Keep require_once includes/home.php. Never wholesale-restore."
+    },
+    {
+      "path": "plugins/hmt-shared-design-shell/includes/home.php",
+      "role": "Home renderer and banner_language bridge",
+      "approved_sha256": null,
+      "current_sha256": "97b777a9b6f0607a3bd9bff137fbedf7707dd9df822ac903355b3c9495408d33",
+      "status": "required_integration",
+      "restore_policy": "Required for home banner, affiliate, footer and places behavior. Do not remove."
+    },
+    {
+      "path": "plugins/hmt-shared-design-shell/assets/cities.css",
+      "role": "Cities design + 81-province button alignment",
+      "approved_sha256": "0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1",
+      "current_sha256": "200fba806da0b66ae5544974b26756ef9241ea0b2e9c37e5cf9fedf9ea9a99ed",
+      "status": "controlled_delta_alignment",
+      "restore_policy": "Only the alignment block changed. Never replace the whole approved design with an old copy."
+    },
+    {
+      "path": "plugins/hmt-shared-design-shell/assets/cities.js",
+      "role": "Cities interaction",
+      "approved_sha256": "c930c2b40aa4d9668a3a648572b7cdd712d35629f62f2a86d26963e5de400b15",
+      "current_sha256": "c930c2b40aa4d9668a3a648572b7cdd712d35629f62f2a86d26963e5de400b15",
+      "status": "unchanged",
+      "restore_policy": "Do not change."
+    },
+    {
+      "path": "plugins/hmt-shared-design-shell/data/cities-content.json",
+      "role": "15-record TR/EN editorial data",
+      "approved_sha256": "6a733467c92603c1eeeb193953713e0f1561df47a2fb1f869dd7a39c3086b611",
+      "current_sha256": "6a733467c92603c1eeeb193953713e0f1561df47a2fb1f869dd7a39c3086b611",
+      "status": "unchanged",
+      "restore_policy": "Do not change."
+    },
+    {
+      "path": "plugins/hmt-central-banner/hmt-central-banner.php",
+      "role": "Home/Cities banner consumer",
+      "approved_sha256": null,
+      "current_sha256": "1e77e31799ffaa5eeb4a85e691c868b97fcec1ee41d52560c03177a50e0b4f6a",
+      "status": "later_shared_change",
+      "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
+    },
+    {
+      "path": "plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php",
+      "role": "National affiliate and shared motion chrome",
+      "approved_sha256": null,
+      "current_sha256": "4641ae2630d7d73aa932c9edaf072a71bcaf874a177368e786696ac5623be544",
+      "status": "later_shared_change",
+      "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
+    },
+    {
+      "path": "plugins/hmt-footer-bridge/hmt-footer-bridge.php",
+      "role": "Footer bridge; HMT_Shell_Cities::language() consumer",
+      "approved_sha256": null,
+      "current_sha256": "8677b14bfc2855f655258e006993999de1b5503d8445f31a547d147909377bdf",
+      "status": "later_shared_change",
+      "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
+    },
+    {
+      "path": "plugins/hmt-places-fullwidth/hmt-places-fullwidth.php",
+      "role": "Places width bridge; HMT_Shell_Cities::language() consumer",
+      "approved_sha256": null,
+      "current_sha256": "eb3d469997edcbc9d90fd8ec5d1b368dd6e3182fc099a56e8b6328a34d94011c",
+      "status": "later_shared_change",
+      "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
+    }
+  ],
+  "required_integrations": [
+    {
+      "file": "plugins/hmt-shared-design-shell/hmt-shared-design-shell.php",
+      "line": "12",
+      "code": "require_once __DIR__ . '/includes/home.php';",
+      "reason": "Loads the home renderer for the staging home design."
+    },
+    {
+      "file": "plugins/hmt-shared-design-shell/includes/home.php",
+      "lines": "435-443",
+      "code": "self::$banner_language=$lang; ... finally { self::$banner_language=\"\"; }",
+      "reason": "Home banner and national affiliate language window."
+    },
+    {
+      "file": "plugins/hmt-shared-design-shell/includes/cities.php",
+      "method": "language_gate()",
+      "code": "HMT_Shell_Home::banner_language($id)",
+      "reason": "Bridge lets HMT_Shell_Cities::language() resolve home IDs while the home renderer is active."
+    },
+    {
+      "file": "plugins/hmt-central-banner/hmt-central-banner.php",
+      "lines": "665-668",
+      "code": "$national_lang = ... HMT_Shell_Cities::language(get_queried_object_id())",
+      "reason": "National monthly home banner depends on the bridge."
+    },
+    {
+      "file": "plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php",
+      "lines": "6-7",
+      "code": "HMT_Shell_Cities::language((int) get_queried_object_id()) === $lang",
+      "reason": "National affiliate offers depend on the bridge."
+    }
+  ],
+  "controlled_deltas": [
+    {
+      "id": "province-button-alignment",
+      "file": "plugins/hmt-shared-design-shell/assets/cities.css",
+      "scope": "Only .hmt-city-links and .ht-region-text/.ht-region-foot blocks",
+      "change": "Three-column CSS grid (two columns at 550px and below), equal row heights, centered text, equal-height region cards, footer bottom alignment",
+      "preserved": [
+        "colors",
+        "ornaments",
+        "Tienne",
+        "photos",
+        "headings",
+        "descriptions",
+        "cards",
+        "city order",
+        "links"
+      ]
+    },
+    {
+      "id": "external-photo-overrides",
+      "file": "plugins/hmt-shared-design-shell/includes/cities.php",
+      "scope": "PHOTO_OVERRIDES for van and karabuk only",
+      "change": "Use verified central-map province photos instead of two third-party hotlinks",
+      "preserved": "All other 10 memorable-place photos and all other images"
+    },
+    {
+      "id": "silent-fallback-diagnostics",
+      "file": "plugins/hmt-shared-design-shell/includes/cities.php",
+      "scope": "blocked() action + diagnose() + WP-CLI + opt-in logger",
+      "change": "CLI-only diagnosis and reason reporting; does not change content",
+      "public_output": "unchanged"
+    },
+    {
+      "id": "home-map-button-check",
+      "file": "plugins/hmt-central-map/frontend/style.css",
+      "scope": "none",
+      "change": "No code change; #city-results button is already full-width and consistent",
+      "note": "The approved home has no 81-button grid; city selection is the central map iframe."
+    }
+  ],
+  "external_photo_replacements": [
+    {
+      "province": "van",
+      "title": "Lake Van / Akdamar",
+      "relative": "frontend/assets/cities/tur065.jpg",
+      "server_url": "https://staging.hellomyturkiye.com/wp-content/plugins/hmt-central-map/frontend/assets/cities/tur065.jpg",
+      "sha256": "6e3cb6bb9c7c87971fcdbe5af0d2e27e1a97ad29e98ae7f64f07fe5d791bd32c",
+      "width": 1024,
+      "height": 704,
+      "http": 200,
+      "content_type": "image/jpeg",
+      "replaced_hotlink": "https://keyifkurdu.com/cms/media/k2/items/cache/fd2436c23111d947c615d80fa5115911_L.jpg"
+    },
+    {
+      "province": "karabuk",
+      "title": "Safranbolu",
+      "relative": "frontend/assets/cities/tur078.jpg",
+      "server_url": "https://staging.hellomyturkiye.com/wp-content/plugins/hmt-central-map/frontend/assets/cities/tur078.jpg",
+      "sha256": "5c11cfbf61d1b71197ee32a66fadf2e6e7a1eb3c0a1d3e5201dbca6e79909b67",
+      "width": 1024,
+      "height": 704,
+      "http": 200,
+      "content_type": "image/jpeg",
+      "replaced_hotlink": "https://www.yaserturizm.com/source/SAFRANBOLU%20TURU/safranbolu-genel-1.jpg"
+    }
+  ],
+  "diagnostics": {
+    "cli_only": true,
+    "commands": [
+      "wp hmt cities diagnose --id=1738",
+      "wp hmt cities diagnose --id=1519"
+    ],
+    "visitor_route": false,
+    "default_logging": false,
+    "opt_in_constant": "HMT_CITIES_DIAGNOSTIC",
+    "log_rate_limit": "once per reason/id/language per hour",
+    "fallback_action": "hmt_cities_render_blocked",
+    "markers": {
+      "editorial_sections": 13,
+      "cities_view": 1,
+      "home_monthly_leak": 0
+    }
+  },
+  "verification": {
+    "staging_urls": [
+      "https://staging.hellomyturkiye.com/sehirler/",
+      "https://staging.hellomyturkiye.com/en/cities/"
+    ],
+    "expected": {
+      "http": 200,
+      "cities_view": 1,
+      "editorial_sections": 13,
+      "banner_cards_top": 3,
+      "banner_cards_bottom": 3,
+      "map_http": 200,
+      "footer": true,
+      "tienne": true,
+      "ornament_references": 130,
+      "home_monthly_leak": 0
+    },
+    "home_expected": {
+      "hmt-home-active": true,
+      "hmt-home-monthly": true,
+      "banner_cards": 3
+    },
+    "photo_http": {
+      "tur065.jpg": 200,
+      "tur078.jpg": 200
+    },
+    "forbidden_hotlinks": [
+      "keyifkurdu.com",
+      "www.yaserturizm.com"
+    ]
+  },
+  "do_not_restore": [
+    "Do not replace cities.php or hmt-shared-design-shell.php with the approved Cities snapshot.",
+    "Do not remove require_once includes/home.php.",
+    "Do not remove HMT_Shell_Home::banner_language() or the cities language bridge.",
+    "Do not restore hmt-central-banner, motion-city, hmt-footer-bridge or hmt-places-fullwidth from the Cities snapshot.",
+    "Do not remove the global staging lock or deploy to production without separate approval.",
+    "Do not touch hmt-health-* or the Holiday Planner."
+  ],
+  "rollback": [
+    "Revert only the province-button alignment CSS block from this commit.",
+    "Remove only the two PHOTO_OVERRIDES entries if the central-map assets are unavailable.",
+    "Remove only the diagnostics block and WP-CLI command if not needed.",
+    "Keep the home bridge and home include in all cases."
+  ]
+}

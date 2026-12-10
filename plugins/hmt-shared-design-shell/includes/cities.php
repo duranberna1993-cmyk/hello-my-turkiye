@@ -5,27 +5,82 @@ if (!defined('ABSPATH')) { exit; }
 final class HMT_Shell_Cities {
     private const PAGES = array('tr' => 1738, 'en' => 1519);
 
+    /** Verified central-map province photos used only for the two former hotlinks. */
+    private const PHOTO_OVERRIDES = array(
+        'van' => 'frontend/assets/cities/tur065.jpg',
+        'karabuk' => 'frontend/assets/cities/tur078.jpg',
+    );
+
+    private static $last_block_reason = '';
+
     public static function language(int $id): string {
+        $gate = self::language_gate($id);
+        return $gate['language'];
+    }
+
+    /**
+     * Same public contract as language(), plus the first failing gate.
+     * The diagnostic is CLI-only; it never runs for a visitor request.
+     */
+    private static function language_gate(int $id): array {
+        $result = array('language' => '', 'reason' => '', 'checks' => array());
         if (class_exists('HMT_Shell_Home')) {
             $home_language = HMT_Shell_Home::banner_language($id);
-            if ($home_language !== '') return $home_language;
+            if ($home_language !== '') {
+                $result['language'] = $home_language;
+                $result['reason'] = 'home_bridge';
+                return $result;
+            }
+            $result['checks']['home_bridge'] = 'inactive';
+        } else {
+            $result['checks']['home_bridge'] = 'class_missing';
         }
         $lang = array_search($id, self::PAGES, true);
-        if (!$lang || is_admin() || !class_exists('HMT_Central_Core')
-            || HMT_Central_Core::staging_base_path() === null
-            || wp_parse_url(home_url('/'), PHP_URL_HOST) !== 'staging.hellomyturkiye.com'
-            || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) {
-            return '';
+        if (!$lang) { $result['reason'] = 'not_cities_page'; return $result; }
+        $result['checks']['page'] = $lang;
+        if (is_admin()) { $result['reason'] = 'admin_context'; return $result; }
+        if (!class_exists('HMT_Central_Core')) { $result['reason'] = 'missing_central_core'; return $result; }
+        $staging_base = HMT_Central_Core::staging_base_path();
+        if ($staging_base === null) { $result['reason'] = 'staging_base_path_null'; return $result; }
+        $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+        if ($host !== 'staging.hellomyturkiye.com') {
+            $result['reason'] = 'host_mismatch';
+            $result['checks']['host'] = $host;
+            return $result;
+        }
+        if (!function_exists('pll_get_post') || !function_exists('pll_get_post_language')) {
+            $result['reason'] = 'polylang_missing';
+            return $result;
         }
         foreach (self::PAGES as $code => $page_id) {
             $page = get_post($page_id);
-            if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish'
-                || $page->post_password !== '' || pll_get_post_language($page_id, 'slug') !== $code
-                || (int) pll_get_post($id, $code) !== $page_id) {
-                return '';
+            if (!$page || $page->post_type !== 'page') {
+                $result['reason'] = 'page_' . $code . '_missing';
+                return $result;
+            }
+            if ($page->post_status !== 'publish') {
+                $result['reason'] = 'page_' . $code . '_not_published';
+                return $result;
+            }
+            if ($page->post_password !== '') {
+                $result['reason'] = 'page_' . $code . '_password';
+                return $result;
+            }
+            $page_lang = pll_get_post_language($page_id, 'slug');
+            if ($page_lang !== $code) {
+                $result['reason'] = 'page_' . $code . '_language_mismatch';
+                $result['checks']['page_language_' . $code] = $page_lang;
+                return $result;
+            }
+            $mapped = (int) pll_get_post($id, $code);
+            if ($mapped !== $page_id) {
+                $result['reason'] = 'page_' . $code . '_translation_mismatch';
+                $result['checks']['mapped_' . $code] = $mapped;
+                return $result;
             }
         }
-        return $lang;
+        $result['language'] = $lang;
+        return $result;
     }
 
     private static function city_url(string $slug, string $lang): string {
@@ -172,6 +227,15 @@ final class HMT_Shell_Cities {
         return $html . '</ul>';
     }
 
+    /** Return a verified HMT-managed photo URL, or '' when the asset is absent. */
+    private static function central_photo(string $province): string {
+        if (!isset(self::PHOTO_OVERRIDES[$province])) { return ''; }
+        $plugin = WP_PLUGIN_DIR . '/hmt-central-map/hmt-central-map.php';
+        $relative = self::PHOTO_OVERRIDES[$province];
+        if (!is_readable(dirname($plugin) . '/' . $relative)) { return ''; }
+        return (string) plugins_url($relative, $plugin);
+    }
+
     private static function photo(DOMXPath $source, string $card_class, int $index, string $alt, bool $local_only = false): string {
         $images = $source->query('//*[contains(concat(" ",normalize-space(@class)," "), " '
             . $card_class . ' ")]//img[@src]');
@@ -302,6 +366,13 @@ final class HMT_Shell_Cities {
                     continue;
                 }
                 $photo = isset($classes[$key]) ? self::photo($media, $card_class, $i, $card['title']) : '';
+                if ($key === 'memorable-places' && isset($card['province'])) {
+                    $central = self::central_photo($card['province']);
+                    if ($central !== '') {
+                        $photo = '<img loading="lazy" decoding="async" src="' . esc_url($central)
+                            . '" alt="' . esc_attr($card['title']) . '">';
+                    }
+                }
                 if ($photo && $key !== 'seasons') {
                     $photo = '<div class="' . esc_attr($card_class) . '-img">' . $photo . '</div>';
                 }
@@ -329,24 +400,38 @@ final class HMT_Shell_Cities {
         return $html . self::text($section['tail'] ?? array()) . '</div></section>';
     }
 
+    /** Record the first silent fallback without changing public output. */
+    private static function blocked(string $reason, int $id, string $lang, string $fallback): string {
+        self::$last_block_reason = $reason;
+        do_action('hmt_cities_render_blocked', $reason, $id, $lang);
+        return $fallback;
+    }
+
     public static function render(int $id, string $lang, string $fallback): string {
         if (!class_exists('DOMDocument') || !class_exists('HMT_Registry')
             || !class_exists('HMT_Central_Banner_Pilot') || !class_exists('HMT_IP_Motion_City')
             || !shortcode_exists('hmt_central_map')) {
-            return $fallback;
+            $missing = array();
+            foreach (array('DOMDocument', 'HMT_Registry', 'HMT_Central_Banner_Pilot', 'HMT_IP_Motion_City') as $class) {
+                if (!class_exists($class)) { $missing[] = $class; }
+            }
+            if (!shortcode_exists('hmt_central_map')) { $missing[] = 'hmt_central_map'; }
+            return self::blocked('missing_dependencies:' . implode(',', $missing), $id, $lang, $fallback);
         }
         $data = self::editorial($lang);
-        if (count($data['sections'] ?? array()) !== 15) { return $fallback; }
+        if (count($data['sections'] ?? array()) !== 15) {
+            return self::blocked('editorial_sections:' . count($data['sections'] ?? array()), $id, $lang, $fallback);
+        }
         $raw = (string) get_post_field('post_content', $id, 'raw');
         $tr = (string) get_post_field('post_content', self::PAGES['tr'], 'raw');
         if (!preg_match('~\.ht-hero-img\{[^}]*background-image:url\([\x22\x27]([^\x22\x27]+)[\x22\x27]\)~', $tr, $photo)) {
-            return $fallback;
+            return self::blocked('hero_source_regex', $id, $lang, $fallback);
         }
 
         $doc = new DOMDocument();
         $source = self::archive($doc, $id);
         $media = $id === self::PAGES['tr'] ? $source : self::archive(new DOMDocument(), self::PAGES['tr']);
-        if (!$source || !$media) { return $fallback; }
+        if (!$source || !$media) { return self::blocked('archive_source_or_media', $id, $lang, $fallback); }
         $hero = $doc->getElementById('top');
         $selector = $doc->getElementById('at-sehir-sec');
         $image = $source->query('//div[@class="ht-hero-img"]')->item(0);
@@ -355,7 +440,9 @@ final class HMT_Shell_Cities {
         $cover_desc = $source->query('//*[@id="top"]//div[@class="ht-hero-content"]/p')->item(0);
         $picker_desc = $source->query('//*[@id="at-sehir-sec"]//*[contains(concat(" ",normalize-space(@class)," "), " ht-section-subtitle ")]')->item(0);
         $picker_title = $source->query('//*[@id="at-sehir-sec"]//h2')->item(0);
-        if (!$hero || !$selector || !$image || !$badge || !$title) { return $fallback; }
+        if (!$hero || !$selector || !$image || !$badge || !$title) {
+            return self::blocked('hero_selector_image_badge_title', $id, $lang, $fallback);
+        }
 
         $intro = $data['sections'][0];
         $en = $lang === 'en';
@@ -386,7 +473,13 @@ final class HMT_Shell_Cities {
         $top = HMT_Central_Banner_Pilot::render('turkiye', 'home', 'top', $lang);
         $bottom = HMT_Central_Banner_Pilot::render('turkiye', 'home', 'bottom', $lang);
         $map = do_shortcode('[hmt_central_map]');
-        if (!$top || !$bottom || !$map) { return $fallback; }
+        if (!$top || !$bottom || !$map) {
+            $empty = array();
+            if (!$top) { $empty[] = 'top'; }
+            if (!$bottom) { $empty[] = 'bottom'; }
+            if (!$map) { $empty[] = 'map'; }
+            return self::blocked('banner_or_map_empty:' . implode(',', $empty), $id, $lang, $fallback);
+        }
         $navigation = $en
             ? array('at-sehir-sec' => 'Choose a City', 'at-bolgeler' => 'Regions', 'at-mevsimler' => 'Four Seasons', 'at-ulasim' => 'Travel Guide', 'at-harita' => 'Map')
             : array('at-sehir-sec' => 'Şehir Seç', 'at-bolgeler' => 'Bölgeler', 'at-mevsimler' => 'Dört Mevsim', 'at-ulasim' => 'Seyahat Rehberi', 'at-harita' => 'Harita');
@@ -418,4 +511,159 @@ final class HMT_Shell_Cities {
             . '"><div class="ht-container">'
             . $map . '</div></section></div>' . $footer . '</div>';
     }
+
+    /** CLI-only diagnostic; does not change content, but runs the normal render path. */
+    public static function diagnose(int $id = 0, string $lang = ''): array {
+        if (!defined('WP_CLI') || !WP_CLI) {
+            return array('ok' => false, 'stage' => 'guard', 'reason' => 'cli_only');
+        }
+        $id = $id > 0 ? $id : self::PAGES['tr'];
+        if ($lang === '') { $lang = (string) array_search($id, self::PAGES, true); }
+        $gate = self::language_gate($id);
+        $result = array(
+            'ok' => false,
+            'stage' => 'language',
+            'id' => $id,
+            'requested_language' => $lang,
+            'language_gate' => $gate,
+            'render_gate' => array('reason' => 'not_run'),
+            'last_block_reason' => self::$last_block_reason,
+            'assets' => self::diagnose_assets(),
+            'home_bridge' => self::diagnose_home_bridge($id),
+            'photo_overrides' => self::diagnose_photo_overrides(),
+        );
+        if ($gate['language'] === '') { return $result; }
+
+        $result['language'] = $gate['language'];
+        $result['stage'] = 'render';
+        $sentinel = '__HMT_CITIES_DIAGNOSTIC_FALLBACK__';
+        self::$last_block_reason = '';
+        $restore = self::diagnostic_page_context($id);
+        try {
+            $html = self::render($id, $gate['language'], $sentinel);
+        } catch (Throwable $e) {
+            $result['render_gate'] = array('reason' => 'exception:' . get_class($e) . ':' . $e->getMessage());
+            $result['last_block_reason'] = self::$last_block_reason;
+            self::restore_page_context($restore);
+            return $result;
+        }
+        self::restore_page_context($restore);
+        $result['last_block_reason'] = self::$last_block_reason;
+        if ($html === $sentinel) {
+            $result['render_gate'] = array('reason' => self::$last_block_reason ?: 'unknown');
+            return $result;
+        }
+        $result['ok'] = true;
+        $result['render_gate'] = array('reason' => '');
+        $result['markers'] = array(
+            'cities_view' => substr_count($html, 'hmt-cities-view'),
+            'editorial_sections' => substr_count($html, 'data-cities-section='),
+            'banner_cards' => substr_count($html, 'hmtcb-card'),
+            'map' => substr_count($html, 'hmt-central-map'),
+            'footer' => substr_count($html, 'hmtmotion__footer'),
+            'home_monthly_leak' => substr_count($html, 'hmt-home-monthly'),
+        );
+        return $result;
+    }
+
+    private static function diagnose_assets(): array {
+        $paths = array(
+            'cities_css' => dirname(__DIR__) . '/assets/cities.css',
+            'cities_js' => dirname(__DIR__) . '/assets/cities.js',
+            'cities_json' => dirname(__DIR__) . '/data/cities-content.json',
+            'home_css' => dirname(__DIR__) . '/assets/home.css',
+            'shell_css' => dirname(__DIR__) . '/assets/shell.css',
+            'ornament_js' => dirname(__DIR__) . '/assets/ornament.js',
+            'restaurant_ornaments' => WP_PLUGIN_DIR . '/hmt-design-center/assets/restaurant-ornaments.css',
+            'topic_design_library' => WP_PLUGIN_DIR . '/hmt-design-center/assets/topic-design-library.css',
+        );
+        $out = array();
+        foreach ($paths as $key => $path) {
+            $readable = is_readable($path);
+            $out[$key] = array('readable' => $readable, 'bytes' => $readable ? (int) filesize($path) : 0);
+        }
+        return $out;
+    }
+
+    private static function diagnose_home_bridge(int $id): array {
+        return array(
+            'home_class' => class_exists('HMT_Shell_Home'),
+            'banner_language_method' => class_exists('HMT_Shell_Home') && method_exists('HMT_Shell_Home', 'banner_language'),
+            'home_include' => is_readable(dirname(__DIR__) . '/includes/home.php'),
+            'outside_home_context' => class_exists('HMT_Shell_Home') ? HMT_Shell_Home::banner_language($id) : '',
+            'note' => 'banner_language is expected to be empty outside the home renderer.',
+        );
+    }
+
+    private static function diagnose_photo_overrides(): array {
+        $out = array();
+        foreach (self::PHOTO_OVERRIDES as $province => $relative) {
+            $plugin = WP_PLUGIN_DIR . '/hmt-central-map/hmt-central-map.php';
+            $path = dirname($plugin) . '/' . $relative;
+            $readable = is_readable($path);
+            $out[$province] = array(
+                'relative' => $relative,
+                'readable' => $readable,
+                'bytes' => $readable ? (int) filesize($path) : 0,
+                'url' => $readable ? (string) plugins_url($relative, $plugin) : '',
+            );
+        }
+        return $out;
+    }
+
+    /** Simulate the queried page so banner/map gates see 1738/1519 in WP-CLI. */
+    private static function diagnostic_page_context(int $id): array {
+        global $wp_query, $post;
+        $restore = array('query' => array(), 'post' => $post ?? null, 'setup_postdata' => false);
+        $page = get_post($id);
+        if (isset($wp_query) && $wp_query instanceof WP_Query) {
+            foreach (array('queried_object_id', 'queried_object', 'post', 'posts', 'post_count', 'is_page', 'is_singular', 'is_front_page') as $key) {
+                $restore['query'][$key] = $wp_query->$key ?? null;
+            }
+            $wp_query->queried_object_id = $id;
+            $wp_query->queried_object = $page;
+            $wp_query->post = $page;
+            $wp_query->posts = $page ? array($page) : array();
+            $wp_query->post_count = $page ? 1 : 0;
+            $wp_query->is_page = true;
+            $wp_query->is_singular = true;
+            $wp_query->is_front_page = false;
+        }
+        if ($page) {
+            $post = $page;
+            setup_postdata($page);
+            $restore['setup_postdata'] = true;
+        }
+        return $restore;
+    }
+
+    private static function restore_page_context(array $restore): void {
+        global $wp_query, $post;
+        if (isset($wp_query) && $wp_query instanceof WP_Query) {
+            foreach ($restore['query'] as $key => $value) { $wp_query->$key = $value; }
+        }
+        if (!empty($restore['setup_postdata'])) { wp_reset_postdata(); }
+        if (array_key_exists('post', $restore)) { $post = $restore['post']; }
+    }
+}
+
+/* CLI-only diagnostic. No visitor route and no output on normal requests. */
+if (defined('WP_CLI') && WP_CLI) {
+    WP_CLI::add_command('hmt cities diagnose', static function (array $args, array $assoc): void {
+        $id = isset($assoc['id']) ? (int) $assoc['id'] : 0;
+        $lang = isset($assoc['lang']) ? (string) $assoc['lang'] : '';
+        $result = HMT_Shell_Cities::diagnose($id, $lang);
+        WP_CLI::line((string) wp_json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        if (empty($result['ok'])) { WP_CLI::halt(1); }
+    });
+}
+
+/* Optional, opt-in, rate-limited logger. Silent unless the constant is set. */
+if (defined('HMT_CITIES_DIAGNOSTIC') && HMT_CITIES_DIAGNOSTIC) {
+    add_action('hmt_cities_render_blocked', static function (string $reason, int $id, string $lang): void {
+        $key = 'hmt_cities_block_' . md5($reason . '|' . $id . '|' . $lang);
+        if (get_transient($key)) { return; }
+        set_transient($key, 1, HOUR_IN_SECONDS);
+        error_log(sprintf('HMT Cities render blocked: %s (id=%d, lang=%s)', $reason, $id, $lang));
+    }, 10, 3);
 }
