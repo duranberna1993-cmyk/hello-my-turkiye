@@ -410,11 +410,17 @@ final class HMT_IP_Motion_City {
         $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
         if (($city !== 'zonguldak' && !$is_shared) || !(class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core', 'staging_base_path') && HMT_Central_Core::staging_base_path() !== null) || !in_array($lang, array('tr','en'), true)) { return; }
         $en = $lang === 'en';
+        // Onaylı ana sayfa (province) düzeninde editoryal intro ve aday kartları bulunmaz;
+        // yalnız affiliate bannerlar ve boş reklam alanları kalır. Konu sayfaları
+        // topic_shortcode ile ayrı render edilir ve bu koşuldan etkilenmez.
+        $province_home = ($topic === 'province');
         $root_id = $city === 'zonguldak' ? ($en ? 6985 : 6984) : (class_exists('HMT_Registry') ? HMT_Registry::verified_page_id($city, $lang) : 0);
         $root_url = $root_id && get_post_status($root_id) === 'publish' ? get_permalink($root_id) : '';
         echo '<section class="hmtmotion__commercial-zones" aria-label="' . esc_attr($en ? 'Local discoveries and partner links' : 'Yerel keşifler ve ortaklıklar') . '">';
-        echo '<div class="hmtmotion__editorial-intro"><span>HELLO MY TÜRKİYE</span><h2>' . esc_html($en ? 'Hello My Recommendations' : 'Hello My Önerileri') . '</h2>';
-        echo '<p>' . esc_html($en ? 'Discover local businesses from the directory. These are not paid advertisements or approved endorsements.' : 'İlgili konudaki yerel işletmeleri keşfet. Bu kartlar ücretli reklam veya özel onay anlamına gelmez.') . '</p></div>';
+        if (!$province_home) {
+            echo '<div class="hmtmotion__editorial-intro"><span>HELLO MY TÜRKİYE</span><h2>' . esc_html($en ? 'Hello My Recommendations' : 'Hello My Önerileri') . '</h2>';
+            echo '<p>' . esc_html($en ? 'Discover local businesses from the directory. These are not paid advertisements or approved endorsements.' : 'İlgili konudaki yerel işletmeleri keşfet. Bu kartlar ücretli reklam veya özel onay anlamına gelmez.') . '</p></div>';
+        }
         // A limited set of existing non-promotional directory candidates is featured
         // for browsing only, never as a paid/sponsored or formally endorsed listing.
         $suggest_topic = array(
@@ -436,7 +442,7 @@ final class HMT_IP_Motion_City {
             $selection[] = $candidate;
             if (count($selection) === 3) { break; }
         }
-        if ($root_url && $selection) {
+        if (!$province_home && $root_url && $selection) {
             $art = $city === 'zonguldak' ? self::url('zonguldak-hmt-original/' . $selected_topic . '.webp') : (class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $selected_topic) : '');
             $cover_id = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $selected_topic, $lang);
             if ($cover_id > 0 && self::public_image_attachment($cover_id)) {
