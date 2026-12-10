@@ -1,9 +1,108 @@
 <?php
 if (!defined('ABSPATH')) exit;
+
+/**
+ * Gerçek ana sayfa tanıtım fotoğrafı alanları. Panel (Design Center home_gallery
+ * sağlayıcısı) ve gerçek renderer aynı kimlik ve kaynak üzerinde çalışır: her
+ * slot kalıcı bir içerik kimliği taşır (hmth-story-*), seçim TR/EN ortaktır,
+ * alt metin dile özgüdür. Öncelik: panel seçimi → şehrin mevcut temel fotoğrafı
+ * → güvenli varsayılan. Eski galeri seçimlerine dokunulmaz.
+ */
+function hmth_story_photo_ids() {
+    return array('wave', 'mining', 'food', 'factory', 'city');
+}
+
+function hmth_story_photo_labels($lang = 'tr') {
+    $en = $lang === 'en';
+    return $en ? array(
+        'wave' => 'Geography and nature', 'mining' => 'History', 'food' => 'Gastronomy',
+        'factory' => 'Economy and industry', 'city' => 'Life in the city',
+    ) : array(
+        'wave' => 'Coğrafya ve doğa', 'mining' => 'Tarih', 'food' => 'Gastronomi',
+        'factory' => 'Ekonomi ve üretim', 'city' => 'Şehirde yaşam',
+    );
+}
+
+function hmth_story_photo_topics() {
+    return array('wave' => 'places', 'mining' => 'history', 'food' => 'restaurants', 'factory' => 'economy', 'city' => 'transport');
+}
+
+/** Onaylı Zonguldak profil fotoğrafları (hmth_profile_html kaynaklarıyla birebir). */
+function hmth_story_static_photos() {
+    $base = esc_url(trailingslashit(wp_get_upload_dir()['baseurl']));
+    return array(
+        'wave' => array('src' => $base.'2026/11/hmt-zonguldak-yesil-kiyi-pexels-33144855-scaled.jpg', 'alt' => 'Zonguldak Karadeniz kıyısı, ormanlık tepeler ve deniz'),
+        'mining' => array('src' => $base.'2026/11/hmt-zonguldak-kara-elmas-komur-pexels-10117133.jpg', 'alt' => 'Taşkömürünün doğal yapısını gösteren madencilik temalı fotoğraf, temsili'),
+        'food' => array('src' => $base.'2026/11/hmt-zonguldak-yerel-mutfak-balik-pazari-pexels.jpg', 'alt' => 'Türkiye balık pazarında taze balık tezgâhı, yöresel mutfak için temsilî görsel'),
+        'factory' => array('src' => $base.'2026/11/hmt-zonguldak-liman-pexels-37291535.jpg', 'alt' => 'Zonguldak limanı, Karadeniz kıyısı ve yamaçlara yayılan kent yapıları'),
+        'city' => array('src' => $base.'2026/11/hmt-zonguldak-ulasim-gercek-20081438.jpg', 'alt' => 'Zonguldak şehir merkezindeki sokaklar ve günlük kent yaşamı'),
+    );
+}
+
+/** Renderer'ın override'sız kullandığı gerçek varsayılan fotoğraf. */
+function hmth_story_default_photo_url($city, $key) {
+    $topics = hmth_story_photo_topics();
+    $topic = $topics[$key] ?? '';
+    if ((string) $city === 'zonguldak') {
+        $static = hmth_story_static_photos();
+        return (string) ($static[$key]['src'] ?? '');
+    }
+    $img = ($topic !== '' && class_exists('HMT_Registry')) ? HMT_Registry::card_url($city, $topic) : '';
+    if ($img === '' && class_exists('HMT_Registry')) { $img = HMT_Registry::card_url($city, 'home'); }
+    if ($img === '' && class_exists('HMT_IP_Motion_City')) { $img = HMT_IP_Motion_City::topic_hero_url($city, 'home', 'tr'); }
+    return is_string($img) ? $img : '';
+}
+
+/** Panel için 5 gerçek tanıtım fotoğrafı alanı (kapak ayrı bir slot'tur). */
+function hmth_story_photo_slots($city, $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $labels = hmth_story_photo_labels($lang);
+    $slots = array();
+    foreach (hmth_story_photo_ids() as $key) {
+        $default = hmth_story_default_photo_url($city, $key);
+        if ($default === '') { continue; }
+        $slots[] = array('id' => 'hmth-story-' . $key, 'label' => (string) ($labels[$key] ?? $key), 'default_url' => $default);
+    }
+    return $slots;
+}
+
+/** Kullanıcının merkezî seçimi; panel ile aynı kalıcı anahtar üzerinden okunur. */
+function hmth_story_photo_override_url($city, $key) {
+    if (!function_exists('hmt_dc_cm_section_store_value') || !function_exists('hmt_dc_cm_ctx_gallery') || !function_exists('hmt_dc_cm_editorial_key')) { return ''; }
+    $city = sanitize_key((string) $city);
+    $key = sanitize_key((string) $key);
+    if ($city === '' || $key === '') { return ''; }
+    $store_key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, 'hmth-story-' . $key));
+    if ($store_key === '') { return ''; }
+    $id = (int) hmt_dc_cm_section_store_value('home_gallery', $city, 'home', $store_key);
+    if ($id < 1) { return ''; }
+    $valid = function_exists('hmt_dc_cm_is_valid_media') ? hmt_dc_cm_is_valid_media($id) : wp_attachment_is_image($id);
+    if (!$valid) { return ''; }
+    $url = wp_get_attachment_image_url($id, 'large');
+    return is_string($url) && $url !== '' ? $url : '';
+}
+
+/** Onaylı statik Zonguldak profiline merkezî seçimleri uygular (seçim yoksa dokunmaz). */
+function hmth_profile_apply_media_overrides($html, $city) {
+    $labels = hmth_story_photo_labels('tr');
+    $city_name = (string) $city === 'zonguldak' ? 'Zonguldak' : ucfirst((string) $city);
+    foreach (hmth_story_photo_ids() as $key) {
+        $url = hmth_story_photo_override_url($city, $key);
+        if ($url === '') { continue; }
+        $alt = $city_name . ' — ' . (string) ($labels[$key] ?? $key);
+        $html = preg_replace(
+            '~(id="hmth-story-' . $key . '"[^>]*>\s*<figure class="hmth-story-photo"><img src=")[^"]*(" alt=")[^"]*(")~',
+            '${1}' . esc_url($url) . '${2}' . esc_attr($alt) . '${3}',
+            $html, 1, $count
+        );
+    }
+    return $html;
+}
+
 function hmth_profile_html(){
 $uploads = wp_get_upload_dir();
 $base = esc_url(trailingslashit($uploads['baseurl']));
-return <<<HMT_PROFILE_HTML
+$html = <<<HMT_PROFILE_HTML
 <section id="hmtip-profile" class="hmtip__profile hmth-home-profile" aria-labelledby="hmth-profile-title">
 <div class="hmth-profile-intro"><span class="hmth-profile-decor" aria-hidden="true"></span><h2 id="hmth-profile-title" class="hmtip__sectiontitle hmth-profile-title">Şehri tanıyın</h2><p class="hmtmotion__lead">Batı Karadeniz’de bulunan Zonguldak sekiz ilçeden oluşur: Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu.</p></div>
 <div class="hmth-stories"><article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--wave" id="hmth-story-wave">
@@ -23,6 +122,7 @@ return <<<HMT_PROFILE_HTML
    <div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">Şehirde yaşam</span><h3>Zonguldak’ta kalmak, dolaşmak ve günlük işleri görmek</h3>
    <p>Zonguldak'ta yaşam, <strong>eğimli kıyı yerleşiminin</strong> ritmine göre akar. Evler yamaçlara tırmanır, merdivenli sokaklar denize iner ve şehrin bir köşesinden diğerine bakmak çoğu zaman yukarıdan aşağıya bakmak demektir. Bu yapı, şehre hem fotoğraflık bir silüet hem de kendine özgü bir gündelik tempo kazandırır.</p><p>Madencilik geçmişi, toplumsal dokuyu da şekillendirmiştir. <strong>Madenci dayanışma kültürü</strong>, komşuluk bağlarında, esnafla ilişkilerde ve zor zamanlarda birbirine destek olma alışkanlığında hissedilir. Ocakların tehlikesiyle büyüyen bu dayanışma, şehrin en güçlü ortak değerlerinden biridir.</p><p><strong>Bülent Ecevit Üniversitesi</strong>, genç nüfusuyla şehre canlılık katar; kafeler, kitabevleri ve kültürel etkinlikler bu dinamizmden beslenir. Ulaşım ağırlıklı olarak karayoluna dayanır; şehir kıyı boyunca dar bir koridora yayıldığından konaklama tercihi de ziyaretin amacına ve kalınmak istenen bölgenin doğasına göre şekillenir. Kısacası Zonguldak, hızlı geçilecek değil, biraz zaman ayırıp tanınacak bir şehirdir.</p></div></article></div></section>
 HMT_PROFILE_HTML;
+return hmth_profile_apply_media_overrides($html, 'zonguldak');
 }
 
 /** Preserve the Core's English copy and attach the existing Turkish profile's media and layout. */
@@ -90,15 +190,22 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         list($pkey, $kicker, $heading, $media_topic) = $spec;
         $body = trim((string) ($prof[$pkey] ?? ''));
         if ($body === '') { continue; }
-        $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
-        if ($img_url === '') { $img_url = $cover; }
-        if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
-            $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
+        $img_url = hmth_story_photo_override_url($city, $style_key);
+        if ($img_url !== '') {
+            // Merkezî seçim: eski fotoğrafın kaynak/lisans açıklaması taşınmaz;
+            // alt metin karta ve dile özgü nötr metinle üretilir.
+            $img_alt = $city_name . ' — ' . $kicker;
+        } else {
+            $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
+            if ($img_url === '') { $img_url = $cover; }
+            if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
+                $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
+            }
+            $img_alt = (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt'))
+                ? HMT_Registry::card_alt($city, $media_topic, $lang)
+                : '';
+            if ($img_alt === '') { $img_alt = $city_name . ' — ' . $kicker; }
         }
-        $img_alt = (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt'))
-            ? HMT_Registry::card_alt($city, $media_topic, $lang)
-            : '';
-        if ($img_alt === '') { $img_alt = $city_name . ' — ' . $kicker; }
         $img_tag = $img_url !== ''
             ? '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($img_alt) . '" loading="lazy" decoding="async">'
             : '';
@@ -120,10 +227,13 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
                 $style_key = $fallback_keys[$idx % 5];
                 $media_topic = $fallback_topics[$idx % 5];
                 $kicker = trim(wp_strip_all_tags($m[1]));
-                $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
-                if ($img_url === '') { $img_url = $cover; }
-                if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
-                    $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
+                $img_url = hmth_story_photo_override_url($city, $style_key);
+                if ($img_url === '') {
+                    $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
+                    if ($img_url === '') { $img_url = $cover; }
+                    if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
+                        $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
+                    }
                 }
                 $img_tag = $img_url !== '' ? '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($city_name . ' — ' . $kicker) . '" loading="lazy" decoding="async">' : '';
                 $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($style_key) . '" id="hmth-story-' . esc_attr($style_key) . '">'

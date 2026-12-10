@@ -892,6 +892,104 @@ sandbox'tan doğrulanamaz (NOT RUN).
   `?hmtshop_probe=qa-20261124` ile EN kapı işaretinin izlenmesi, 13 slotun
   panel envanterinde görünmesi, panel kaydet/geri al akışı.
 
+## 15. Onuncu tur — ana sayfa tasarım paritesi ve gerçek fotoğraf yönetimi
+
+### 15.1 Üç gereksiz ana sayfa bölümünün kaldırılması (ortak renderer koşulu)
+
+Canlı doğrulama (web_fetch, salt-okunur):
+- `https://staging.hellomyturkiye.com/sehirler/bartin/`: `hmtip-photos`
+  ("Fotoğraflarla keşfedin"), `hmtmotion__editorial-intro` +
+  `hmtmotion__editorial-grid` ("Yerel İşletmeleri Keşfet"), `hmtip__extras`
+  (6 işletme bağlantısı) üçe bölüm de canlıda mevcuttu.
+- `https://staging.hellomyturkiye.com/sehirler/zonguldak/`: galeri bölümü yok
+  (vitrinle değiştirilmiş), `hmtip__extras` yok; ancak editoryal intro + aday
+  kartları (Ali Usta Et Lokantası, Nazar-ı Âlâ Izgara, Botanik Park) CANLIYDI.
+
+Kök nedenler ve düzeltmeler:
+1. `hmt-zonguldak-home-refine.php` ~211: vitrin↔galeri değişimi
+   `if ($is_zng && $gallery)` ile Zonguldak'a sabitlenmişti. → `if ($gallery)`
+   yapıldı: her şehirde vitrin galerinin yerine geçer (galeri yoksa profil
+   sonrası ekleme fallback'i korunur). Zonguldak akışı değişmedi.
+2. `motion-city.php::editorial_and_ad_slots()`: intro + aday kartları ana sayfa
+   ('province') bağlamında bastırıldı (`$province_home` koşulu); affiliate
+   bannerlar, banner başlığı ve boş reklam alanları KORUNDU. Fonksiyon yalnız
+   `hmt-integrated-pilot.php:986`'dan 'province' ile çağrılır; konu sayfaları
+   `topic_shortcode` ile ayrı render edilir (etkilenmez).
+3. `hmt-integrated-pilot.php` ~999: `hmtip__extras` işletme listesi ana sayfa
+   renderer'ından kaldırıldı. `$businesses` filtre çağrısı ve doğrulaması
+   korundu (alttaki boş durum mesajı koşulu kullanıyor). Directorist
+   kayıtlarına ve konu sayfalarının işletme bölümlerine dokunulmadı.
+   1042. satırdaki sponsorlu bilet listesi (affiliate) korundu.
+
+### 15.2 Beş gerçek tanıtım fotoğrafının Tasarım Merkezi'ne bağlanması
+
+Kök neden: Zonguldak'ın 5 tanıtım fotoğrafı `profile.php` heredoc'unda sabit;
+shared illerde `hmth_profile_shared()` Registry `card_url` zincirinden okuyor.
+Hiçbiri panel seçimini kullanmıyordu; panelin `home_gallery` sağlayıcısı ise
+`HMT_IP_Motion_City::gallery_defaults()` (3 galeri slotu) listeleyordu.
+
+Yeni sözleşme (`profile-preview.php`):
+- `hmth_story_photo_ids()`: wave/mining/food/factory/city → kalıcı slot
+  kimlikleri `hmth-story-wave`, `hmth-story-mining`, `hmth-story-food`,
+  `hmth-story-factory`, `hmth-story-city`.
+- `hmth_story_photo_slots($city,$lang)`: panel kayıt keşfi; default_url
+  renderer ile AYNI kaynaktan (`hmth_story_default_photo_url`): Zonguldak'ta
+  onaylı uploads fotoğrafları; shared'te Registry card_url(topic) → cover →
+  topic_hero_url zinciri (hmth_profile_shared birebir).
+- `hmth_story_photo_override_url($city,$key)`: panel seçimi
+  `hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city,'hmth-story-<key>'))`
+  = `gallery--hmth-story-<key>--0` anahtarıyla
+  `hmt_dc_cm_section_store_value('home_gallery',$city,'home',...)` üzerinden
+  okunur — panel ile renderer aynı kalıcı anahtarı kullanır.
+- `hmth_profile_shared()`: öncelik panel seçimi → mevcut Registry zinciri.
+  Seçim varsa alt metin kart+dil özgü nötr metinle üretilir; eski fotoğrafın
+  kaynak/lisans açıklaması taşınmaz.
+- `hmth_profile_html()` (Zonguldak statik): çıkışta
+  `hmth_profile_apply_media_overrides()` seçim varsa ilgili article'ın
+  img src+alt'ını değiştirir; seçim yoksa onaylı HTML'e dokunmaz.
+  `hmth_profile_en()` TR figure'lerinden türettiği için EN'e otomatik yansır.
+- Panel `home_gallery` dalı (`central-content-management.php`): önce
+  `hmth_story_photo_slots()`; yoksa eski `gallery_defaults` fallback.
+
+### 15.3 Zonguldak merkezî kapak önizlemesi (Medya ID 0) kök nedeni
+
+`hmt_dc_cm_base_cover_url('zonguldak','home')`: Registry card_url boş dönüyor,
+son halka `HMT_IP_Motion_City::asset('home')` →
+`assets/zonguldak/home.webp`. Bu dizin depoda (ve staging kaynak ağacında)
+YOK → kırık önizleme. Gerçek renderer (`hmth_config`) ise
+`HMT_IP_Motion_City::topic_hero_url('zonguldak','home',$lang)` kullanıyor
+(panel filtresi, yoksa doğrulanmış medya 9812).
+
+Düzeltme: `base_cover_url`'e `$topic === 'home'` için `topic_hero_url($city,
+'home','tr')` halkası eklendi (Registry'den sonra, asset'ten önce); asset
+fallback'i `$topic !== 'home'` ile ana sayfadan dışlandı. Zonguldak'ın mevcut
+kapağı (cover_value override'ı) değişmedi; Bartın kapağı (medya 10525)
+korundu.
+
+### 15.4 Korunanlar ve eski seçimler
+- Eski 3 galeri slotu panel listesinden çıkarıldı; `gallery--art-*--0` gibi
+  eski seçimler DB'de bırakıldı (silinmedi, taşınmadı, reset kapsamı dışında).
+- Vitrin, affiliate bannerlar, ilçe butonları, gezi rotaları, 15 konu kartı,
+  FAQ, footer, harita, SEO zinciri (hmth_home_head/schema) dokunulmadan korundu.
+- Tur 9 Alışveriş 13 slot sistemi değiştirilmedi.
+
+### 15.5 Testler
+- `/tmp/phpcheck.py` parantez-denge: 5 değişen dosyadan 4'ü OK;
+  `central-content-management.php` 6 bulgu = bilinen CSS yanlış-pozitifi
+  baseline'ı ile birebir (HEAD: aynı 6 bulgu, +17 satır kayma). YENİ HATA YOK.
+- PHP 8.3 CLI lint: NOT RUN (sandbox'ta PHP CLI yok). Staging komutu:
+  `/opt/cpanel/ea-php83/root/usr/bin/php -l` (değişen 5 dosya).
+- Staging kabul (NOT RUN — ChatGPT/kullanıcı yapacak):
+  1) Bartın + Zonguldak TR/EN ana sayfa: `hmtip-photos`,
+     `hmtmotion__editorial-intro/grid`, `hmtip__extras` YOK;
+     vitrin (`hmtip-home-showcase`), affiliate bannerlar, 5 story kartı VAR.
+  2) Panel Ana Sayfa: Zonguldak ve Bartın için 1 kapak + 5 tanıtım alanı;
+     kapak önizlemesi gerçek ana sayfa fotoğrafıyla aynı (Medya ID 0 yok).
+  3) Bartın Gastronomi değiştirme: Bartın TR+EN ana sayfa + panel önizleme
+     değişmeli; restoranlar kapağı, diğer 4 kart, Zonguldak etkilenmemeli.
+  4) Varsayılana dönüş ve geri al; eski galeri seçimlerinin DB'de kalması.
+  5) Konu sayfası (`?hmt_konu=places` vb.) işletme bölümleri etkilenmemeli.
+
 ## Korunan sistemler (dokunulmadı)
 
 

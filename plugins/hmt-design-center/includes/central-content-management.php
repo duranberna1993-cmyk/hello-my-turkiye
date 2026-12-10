@@ -202,7 +202,12 @@ function hmt_dc_cm_base_cover_url($city, $topic) {
         $u = HMT_Registry::card_url($city, 'home');
         if (is_string($u) && $u !== '') { $url = $u; }
     }
-    if ($url === '' && $city === 'zonguldak' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'asset')) {
+    if ($url === '' && $topic === 'home' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
+        // Gerçek ana sayfa renderer'ının (hmth_config → hmth_hero) kullandığı kapak.
+        $u = HMT_IP_Motion_City::topic_hero_url($city, 'home', 'tr');
+        if (is_string($u) && $u !== '') { $url = $u; }
+    }
+    if ($url === '' && $city === 'zonguldak' && $topic !== 'home' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'asset')) {
         $u = HMT_IP_Motion_City::asset($topic === 'health' ? 'medical' : $topic);
         if (is_string($u) && $u !== '') { $url = $u; }
     }
@@ -666,7 +671,19 @@ function hmt_dc_cm_records($city, $topic, $provider) {
         }
         }
     } elseif ($provider === 'home_gallery') {
-        if (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
+        if (function_exists('hmth_story_photo_slots')) {
+            // Gerçek ana sayfa tanıtım fotoğrafları: hmth-story-* kalıcı içerik
+            // kimlikleri; Zonguldak onaylı fotoğrafları ve shared illerin gerçek
+            // varsayılanları renderer ile aynı kaynaktan (hmth_story_photo_slots) okunur.
+            foreach ((array) hmth_story_photo_slots($city, 'tr') as $slot) {
+                if (!is_array($slot) || ($slot['id'] ?? '') === '' || ($slot['default_url'] ?? '') === '') { continue; }
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, (string) $slot['id']));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['label'] ?? $slot['id']),
+                    'sub' => 'Ana sayfa tanıtım fotoğrafı', 'default_url' => (string) $slot['default_url']);
+            }
+        } elseif (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
             $intro = apply_filters('hmt_integrated_city_profile', array(), $city, 'tr');
             foreach (HMT_IP_Motion_City::gallery_defaults(is_array($intro) ? $intro : array(), $city, 'tr') as $slot) {
                 if (!is_array($slot) || ($slot['src'] ?? '') === '') { continue; }
