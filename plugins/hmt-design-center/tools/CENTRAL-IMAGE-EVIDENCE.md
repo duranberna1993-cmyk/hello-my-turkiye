@@ -1227,3 +1227,45 @@ kütüphane ALT'i; o da yoksa boş (EN tarih'te nötr); (4) varsayılana dönü�
 
 Doğrulama: phpcheck — history/beaches/tarih-veri temiz; ccm aynı 6 bilinen
 CSS yanlış-pozitifi (1377–1384). PHP 8.3 lint, WP kabulü, staging HTTP: NOT RUN.
+
+### 16.9 Tur 12 üçüncü düzeltme (d8c461e denetimi sonrası)
+
+1. ALT entry'leri gerçek attachment kimliğine bağlandı: option deposunda
+   `<record>--alt-<lang>` artık `array('media_id' => X, 'text' => '...')`
+   yazar (legacy string okuma korunur). `hmt_dc_cm_media_alt()` bağlama
+   kontrolü yapar: entry `media_id` değeri gerçekten gösterilen medyadan
+   farklıysa ALT döndürülmez. `hmt_dc_cm_media_alt_set()` imzasına
+   `$attachment_id` eklendi; yeni `hmt_dc_cm_media_alt_set_raw()` /
+   `hmt_dc_cm_media_alt_raw()` yardımcıları ham entry okuma/yazma yapar.
+2. Kaydetme zinciri (handle_post): medya kaydedildikten sonra efektif medya
+   `hmt_dc_cm_section_store_value()` ile okunur; medyası olmayan kayda ALT
+   yazılmaz; snapshot `'old'` ham entry'dir; skip karşılaştırması
+   text+media_id düzeyinde yapılır; medya değişen kayıtta eski ALT metniyle
+   gelen POST stale sayılır, bilinçli yeni ALT kaydedilir. Undo `kind=alt`
+   dalı `hmt_dc_cm_media_alt_set_raw()` ile ham entry'yi (medya + TR/EN
+   birlikte) geri yükler. Panel prefill, satırın güncel
+   `override_id`'sine bağlı olmayan eski ALT'yi göstermez.
+3. Renderer çağrıcıları bağlamaya uyumlu: `hmt-zonguldak-tarih-veri.php`
+   (shared tarih) ve `hmt_dc_beaches_card_alt()` artık EN'de de gerçek
+   `$ov['id']` geçirir (0 değil); meta yedeği `hmt_dc_cm_media_alt` içinde
+   yalnız TR için kapılı olduğundan TR kütüphane ALT'i yine EN'e taşınmaz.
+4. Geçerlilik zinciri birleşti: `hmt_beaches_record_image_url` filtresi
+   (priority 20) `wp_attachment_is_image` yerine `hmt_dc_cm_is_valid_media`
+   kullanır; görsel filtresi ile `hmt_dc_beaches_override_media()` artık
+   aynı çözücüyü paylaşır (history tarafı zaten `hmt_dc_history_is_valid_image`
+   ile tutarlıydı).
+5. Doğrulanmamış EN fallback kaldırıldı: Zonguldak tarih content_finish()
+   override dalındaki `'Historic site in Zonguldak'` sabiti silindi; override
+   etkinken EN sayfa yalnız panel EN ALT'ini alır (boşsa `alt=""`).
+   Override-yok dalındaki onaylı sabit EN map aynen korundu.
+
+Doğrulama: phpcheck — beaches-editorial ve tarih-veri temiz; ccm aynı 6 bilinen
+CSS yanlış-pozitifi (1406–1413, +~29 satırla kaydı). PHP 8.3 lint, WP kabulü,
+staging HTTP: NOT RUN.
+
+Hedefli staging kabul (NOT RUN): (1) medya değiştir → eski ALT yeni görsele
+uygulanmıyor (panel + renderer, TR/EN); (2) aynı medya + değişen ALT →
+kaydediliyor; (3) tekil reset → özgün fotoğraf + özgün ALT; undo → önceki
+medya + ALT birlikte; (4) plaj görsel filtresi ile ALT çözücüsü aynı
+geçerlilik zinciri; (5) ZG tarih EN override'da panel ALT boşsa sayfa alt=""
+(nötr metin yok); override yokken onaylı sabit EN map aynen.

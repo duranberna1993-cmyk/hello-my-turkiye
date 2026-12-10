@@ -479,9 +479,13 @@ function hmt_dc_cm_media_alt($store, $city, $record, $lang = 'tr', $attachment_i
     $lang = $lang === 'en' ? 'en' : 'tr';
     if ($city === '' || $record === '') { return ''; }
     $ov = hmt_dc_cm_option_array($store);
-    $alt = '';
-    if (isset($ov[$city][$record . '--alt-' . $lang]) && is_string($ov[$city][$record . '--alt-' . $lang])) {
-        $alt = trim(wp_strip_all_tags($ov[$city][$record . '--alt-' . $lang]));
+    $entry = isset($ov[$city][$record . '--alt-' . $lang]) ? $ov[$city][$record . '--alt-' . $lang] : '';
+    if (is_array($entry)) {
+        $alt = trim(wp_strip_all_tags((string) ($entry['text'] ?? '')));
+        $mid = absint($entry['media_id'] ?? 0);
+        if ($alt !== '' && $mid > 0 && $mid !== absint($attachment_id)) { return ''; }
+    } else {
+        $alt = trim(wp_strip_all_tags((string) $entry));
     }
     if ($alt === '' && $lang === 'tr' && absint($attachment_id) > 0) {
         $alt = trim((string) get_post_meta(absint($attachment_id), '_wp_attachment_image_alt', true));
@@ -489,7 +493,13 @@ function hmt_dc_cm_media_alt($store, $city, $record, $lang = 'tr', $attachment_i
     return $alt;
 }
 
-function hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt) {
+function hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt, $attachment_id = 0) {
+    $alt = trim(wp_strip_all_tags((string) $alt));
+    $raw = $alt === '' ? '' : array('media_id' => absint($attachment_id), 'text' => $alt);
+    hmt_dc_cm_media_alt_set_raw($store, $city, $record, $lang, $raw);
+}
+
+function hmt_dc_cm_media_alt_set_raw($store, $city, $record, $lang, $raw) {
     $store = (string) $store;
     if (!in_array($store, array('hmt_history_media_overrides', 'hmt_beaches_media_overrides'), true)) { return; }
     $city = sanitize_key((string) $city);
@@ -499,9 +509,23 @@ function hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt) {
     $ov = hmt_dc_cm_option_array($store);
     if (!isset($ov[$city]) || !is_array($ov[$city])) { $ov[$city] = array(); }
     $key = $record . '--alt-' . $lang;
-    $alt = trim(wp_strip_all_tags((string) $alt));
-    if ($alt === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = $alt; }
+    if (is_array($raw)) {
+        $text = trim(wp_strip_all_tags((string) ($raw['text'] ?? '')));
+        if ($text === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = array('media_id' => absint($raw['media_id'] ?? 0), 'text' => $text); }
+    } else {
+        $text = trim(wp_strip_all_tags((string) $raw));
+        if ($text === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = $text; }
+    }
     update_option($store, $ov, false);
+}
+
+function hmt_dc_cm_media_alt_raw($store, $city, $record, $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return ''; }
+    $ov = hmt_dc_cm_option_array($store);
+    return isset($ov[$city][$record . '--alt-' . $lang]) ? $ov[$city][$record . '--alt-' . $lang] : '';
 }
 
 function hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value) {
@@ -961,7 +985,7 @@ function hmt_dc_cm_handle_post() {
             if (($entry['kind'] ?? '') === 'cover') {
                 hmt_dc_cm_cover_set($city, $topic, (int) ($entry['old'] ?? 0));
             } elseif (($entry['kind'] ?? '') === 'alt') {
-                hmt_dc_cm_media_alt_set((string) ($entry['store'] ?? ''), $city, (string) ($entry['record'] ?? ''), (string) ($entry['lang'] ?? 'tr'), (string) ($entry['old'] ?? ''));
+                hmt_dc_cm_media_alt_set_raw((string) ($entry['store'] ?? ''), $city, (string) ($entry['record'] ?? ''), (string) ($entry['lang'] ?? 'tr'), $entry['old'] ?? '');
             } else {
                 hmt_dc_cm_section_store_set((string) ($entry['store'] ?? ''), $city, $topic, (string) ($entry['record'] ?? ''), (int) ($entry['old'] ?? 0));
             }
@@ -1070,6 +1094,7 @@ function hmt_dc_cm_handle_post() {
         foreach ($allowed as $record => $provider) {
             $store = hmt_dc_cm_alt_store($provider);
             if ($store === '') { continue; }
+            $mid = hmt_dc_cm_section_store_value($provider, $city, $topic, $record);
             foreach (array('tr', 'en') as $lang) {
                 if ($reset) {
                     $alt = '';
@@ -1078,13 +1103,17 @@ function hmt_dc_cm_handle_post() {
                 } else {
                     continue;
                 }
-                $old = hmt_dc_cm_media_alt($store, $city, $record, $lang);
-                if (!$reset && !empty($media_changed[$record]) && $alt === $old && $alt !== '') {
+                $old = hmt_dc_cm_media_alt_raw($store, $city, $record, $lang);
+                $old_text = is_array($old) ? trim(wp_strip_all_tags((string) ($old['text'] ?? ''))) : trim(wp_strip_all_tags((string) $old));
+                if (!$reset && !empty($media_changed[$record]) && $alt !== '' && $alt === $old_text) {
                     $alt = '';
                 }
-                if ($old === $alt) { continue; }
+                if ($alt !== '' && $mid < 1) { $alt = ''; }
+                $new_raw = $alt === '' ? '' : array('media_id' => $mid, 'text' => $alt);
+                $old_cmp = is_array($old) ? array('media_id' => absint($old['media_id'] ?? 0), 'text' => $old_text) : $old_text;
+                if ($old_cmp === $new_raw) { continue; }
                 $snapshot['alt:' . $provider . ':' . $record . ':' . $lang] = array('kind' => 'alt', 'store' => $store, 'record' => $record, 'lang' => $lang, 'old' => $old);
-                hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt);
+                hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt, $mid);
             }
         }
     }
@@ -1304,7 +1333,7 @@ function hmt_dc_cm_render_row($slot, $city = '') {
         echo '<td>';
         foreach (array('tr' => 'ALT (TR)', 'en' => 'ALT (EN)') as $lk => $ll) {
             echo '<label class="hcm-muted" style="display:block">' . esc_html($ll)
-                . ' <input type="text" class="regular-text hmt-cm-alt" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk)) . '"></label>';
+                . ' <input type="text" class="regular-text hmt-cm-alt" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk, ($slot['kind'] !== 'cover' ? (int) $slot['override_id'] : 0))) . '"></label>';
         }
         echo '</td>';
     } else {

@@ -199,7 +199,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                         : array('id' => 0, 'key' => '');
                     if ($ov['id'] > 0) {
                         if (function_exists('hmt_dc_cm_media_alt') && $ov['key'] !== '') {
-                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', $s['city'], $ov['key'], $s['lang'], $s['lang'] === 'tr' ? $ov['id'] : 0);
+                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', $s['city'], $ov['key'], $s['lang'], $ov['id']);
                         } elseif ($s['lang'] === 'tr') {
                             $alt = trim((string) get_post_meta($ov['id'], '_wp_attachment_image_alt', true));
                         }
@@ -305,7 +305,6 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                             $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', 'zonguldak', $identity, $en ? 'en' : 'tr', $photo_id);
                         }
                     }
-                    if ($alt === '' && $en) { $alt = 'Historic site in Zonguldak'; }
                 } else {
                     $alt = $en
                         ? ($photo_alts[$i] ?? 'Historic site in Zonguldak')

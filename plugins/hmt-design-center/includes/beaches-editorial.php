@@ -230,7 +230,7 @@ function hmt_dc_beaches_card_alt($c, $fallback_alt, $province = '', $lang = 'tr'
     }
     $ov = hmt_dc_beaches_override_media($c, $province);
     if ($ov['id'] < 1 || $ov['key'] === '') { return $c['image_context'] ?? $fallback_alt; }
-    return (string) hmt_dc_cm_media_alt('hmt_beaches_media_overrides', $province, $ov['key'], $lang, $lang === 'tr' ? $ov['id'] : 0);
+    return (string) hmt_dc_cm_media_alt('hmt_beaches_media_overrides', $province, $ov['key'], $lang, $ov['id']);
 }
 function hmt_dc_beaches_card_image($c,$fallback_alt,$eager=false,$province=''){
     $lang = function_exists('hmt_g15_lang') ? hmt_g15_lang() : 'tr';
@@ -709,7 +709,7 @@ add_filter('hmt_beaches_record_image_url', function($url, $province, $record, $l
     ))));
     foreach ($keys as $key) {
         $att_id = absint($ov[$province][$key] ?? 0);
-        if ($att_id > 0 && wp_attachment_is_image($att_id)) {
+        if ($att_id > 0 && hmt_dc_cm_is_valid_media($att_id)) {
             $att_url = wp_get_attachment_image_url($att_id, 'large');
             if (is_string($att_url) && $att_url !== '') return $att_url;
         }
