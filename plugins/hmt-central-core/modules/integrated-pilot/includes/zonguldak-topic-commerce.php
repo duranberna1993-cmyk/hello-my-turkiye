@@ -102,13 +102,15 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
         $u = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $topic) : '';
         if ($u !== '') { return $u; }
         $h = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, 'home') : '';
-        return $h !== '' ? $h : self::image($topic);
+        if ($h !== '') { return $h; }
+        return class_exists('HMT_IP_Health_Guide') && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true)
+            ? '' : self::image($topic);
     }
     private static function free_showcase($topic,$lang,$city='zonguldak') {
         $en=$lang==='en';
         $contact=home_url($en?'/en/contact-us/':'/iletisim/'); ?>
         <article class="hmtfood__featured-card hmtfood__featured-card--free">
-            <img src="<?php echo esc_url(self::topic_image_for($city, $topic)); ?>" loading="eager" alt="<?php echo esc_attr($en?'Illustrative business category':'Temsili işletme kategorisi'); ?>">
+            <?php if ($image = self::topic_image_for($city, $topic)) : ?><img src="<?php echo esc_url($image); ?>" loading="eager" alt="<?php echo esc_attr($en?'Illustrative business category':'Temsili işletme kategorisi'); ?>"><?php endif; ?>
             <span><?php echo esc_html($en?'FREE DIRECTORY LISTING':'ÜCRETSİZ REHBER KAYDI'); ?></span>
             <div><h3><?php echo esc_html($en?'Let visitors discover you':'İşletmeniz keşfedilsin'); ?></h3>
             <p><?php echo esc_html($en?'Basic business card with district, category, call and map access':'İsim, ilçe, kategori, arama ve harita ile temel kayıt'); ?></p>
@@ -124,7 +126,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
             ($en?'Claim your basic listing to request updates and new details.':'Temel rehber kaydını sahiplenerek bilgi güncellemesi talep et.');
         ?>
         <article class="hmtfood__featured-card hmtfood__featured-card--free hmtfood__featured-card--guidance">
-          <img loading="lazy" src="<?php echo esc_url(self::topic_image_for($city, $topic)); ?>" alt="<?php echo esc_attr($en?'Illustrative service category':'Temsili hizmet kategorisi görseli'); ?>">
+          <?php if ($image = self::topic_image_for($city, $topic)) : ?><img loading="lazy" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($en?'Illustrative service category':'Temsili hizmet kategorisi görseli'); ?>"><?php endif; ?>
           <span><?php echo esc_html($caption); ?></span>
           <div><h3><?php echo esc_html($heading); ?></h3><p><?php echo esc_html($explain); ?></p>
           <a class="hmtfood__featured-link" href="<?php echo esc_url($contact); ?>"><?php echo esc_html($en?'Contact Hello My':'Bilgi al'); ?> →</a></div>
@@ -167,7 +169,17 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
         $shared_stay=$city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true);
         if (!$records && !$shared_stay) { return false; }
         $en = $lang === 'en';
-        $localize_catalog=$en && in_array($topic,array('accommodation','shopping','transport','economy'),true);
+        $shared_health = $city !== 'zonguldak' && class_exists('HMT_IP_Health_Guide')
+            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true);
+        if ($shared_health) {
+            foreach ($records as &$record) {
+                if (sanitize_title((string) ($record['district'] ?? '')) === $city . '-merkez') {
+                    $record['district'] = 'Merkez';
+                }
+            }
+            unset($record);
+        }
+        $localize_catalog=$en && ($shared_health || in_array($topic,array('accommodation','shopping','transport','economy'),true));
         $title = $info[$en?1:0];
         $summary = $info[$en?3:2];
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (class_exists('HMT_Registry') ? (HMT_Registry::province($city)[$lang] ?? ucfirst($city)) : ucfirst($city));
@@ -196,7 +208,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
                 </div></div>
                 <?php if (count($categories)>1) : ?><div class="hmtfood__filter-row"><strong><?php echo esc_html($en ? 'Service type' : 'Hizmet türü'); ?></strong><div class="hmtfood__pills" data-group="food">
                     <button type="button" class="is-active" data-filter="all" aria-pressed="true"><?php echo esc_html($en ? 'All' : 'Tümü'); ?></button>
-                    <?php foreach ($categories as $slug=>$label) : $category_label=$localize_catalog?HMT_Zonguldak_Listing_Tier_300::localized_text($label,'en-categories'):$label; ?><button type="button" data-filter="<?php echo esc_attr($slug); ?>" aria-pressed="false"><?php echo esc_html($category_label); ?></button><?php endforeach; ?>
+                    <?php foreach ($categories as $slug=>$label) : $category_label=$shared_health && $label === $topic ? $title : ($localize_catalog?HMT_Zonguldak_Listing_Tier_300::localized_text($label,'en-categories'):$label); ?><button type="button" data-filter="<?php echo esc_attr($slug); ?>" aria-pressed="false"><?php echo esc_html($category_label); ?></button><?php endforeach; ?>
                 </div></div><?php endif; ?>
             </nav>
             <section class="hmtfood__featured" aria-label="<?php echo esc_attr($en?'Featured business profiles':'Öne çıkan işletme profilleri'); ?>">
@@ -210,7 +222,12 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
             <section class="hmtfood__directory-intro"><span><?php echo esc_html($en ? 'LOCAL INFORMATION' : 'YEREL REHBER'); ?></span><h2><?php echo esc_html($en ? 'How to use this directory' : 'Bu rehberden nasıl yararlanabilirsiniz?'); ?></h2><p><?php echo esc_html($summary); ?></p><p><?php echo esc_html($en ? 'Choose a district and browse business categories. Basic listings show name, district, call and map access; richer details appear only for verified enhanced profiles. Confirm details before visiting.' : 'İlçenizi seçip işletmeleri kategoriye göre inceleyin. Temel kayıtlar ad, ilçe, arama ve harita erişimi sunar; ayrıntılı bilgiler özel vitrin profillerinde yer alır. Yola çıkmadan önce bilgileri teyit edin.'); ?></p></section>
             <?php $visible_records = $paged_mode ? array_slice($records, 0, 24) : $records; ?>
             <section class="hmtfood__list" id="hmtfood-list"><div class="hmtfood__section-head"><h2><?php echo esc_html($title . ' · ' . $city_name); ?></h2><span class="hmtfood__result-count" aria-live="polite"><?php echo (int) $total_count . ' ' . esc_html($en ? 'listings' : 'işletme'); ?></span></div>
-                <div class="hmtfood__grid"<?php if ($paged_mode) : ?> data-hmt-paged="1" data-hmt-city="<?php echo esc_attr($city); ?>" data-hmt-topic="<?php echo esc_attr($topic); ?>" data-hmt-lang="<?php echo esc_attr($lang); ?>" data-hmt-page="1" data-hmt-pages="<?php echo (int) $total_pages; ?>" data-hmt-endpoint="<?php echo esc_url(rest_url('hmt/v1/directory')); ?>"<?php endif; ?>><?php foreach ($visible_records as $row) { self::card($row,$topic,$en,$city); } ?></div>
+                <div class="hmtfood__grid"<?php if ($paged_mode) : ?> data-hmt-paged="1" data-hmt-city="<?php echo esc_attr($city); ?>" data-hmt-topic="<?php echo esc_attr($topic); ?>" data-hmt-lang="<?php echo esc_attr($lang); ?>" data-hmt-page="1" data-hmt-pages="<?php echo (int) $total_pages; ?>" data-hmt-endpoint="<?php echo esc_url(rest_url('hmt/v1/directory')); ?>"<?php endif; ?>><?php foreach ($visible_records as $row) {
+                    if ($shared_health && ($row['category'] ?? '') === $topic) {
+                        $row['category_label'] = $title;
+                    }
+                    self::card($row, $topic, $en, $city);
+                } ?></div>
                 <?php if ($paged_mode) : ?><div class="hmtfood__pager" style="margin-top:16px;text-align:center"><button type="button" class="hmtfood__load-more button"><?php echo esc_html($en ? 'Load more listings' : 'Daha fazla işletme göster'); ?></button></div><?php endif; ?>
                 <p class="hmtfood__photo-note"><?php echo esc_html($en ? 'Images illustrate the type of service, not the specific business. Please confirm before visiting.' : 'Görseller işletmelere ait değil; ilgili hizmet alanını temsil eder. Gitmeden önce işletme bilgilerini teyit ediniz.'); ?></p>
                 <p class="hmtfood__empty" hidden><?php echo esc_html($en ? 'No listings match the selected filters.' : 'Bu filtrelere uygun işletme bulunamadı.'); ?></p>
@@ -254,6 +271,12 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
                     <?php foreach ((array)($data['sections'] ?? array()) as $section) : if (!is_array($section) || empty($section['heading'])) { continue; } ?>
                         <h3><?php echo esc_html((string)$section['heading']); ?></h3>
                         <?php foreach ((array)($section['paragraphs'] ?? array()) as $text) : if (is_string($text)) : ?><p><?php echo esc_html($text); ?></p><?php endif; endforeach; ?>
+                        <?php if ($shared_health) : foreach ((array) ($section['links'] ?? array()) as $link) :
+                            if (!is_array($link) || !is_string($link['url'] ?? null) || !is_string($link['label'] ?? null)) { continue; }
+                            $url = esc_url($link['url'], array('https'));
+                            if (strpos($url, 'https://') !== 0 || trim($link['label']) === '') { continue; }
+                            ?><p><a href="<?php echo $url; ?>"><?php echo esc_html($link['label']); ?> ↗</a></p><?php
+                        endforeach; endif; ?>
                     <?php endforeach; ?>
                 </details>
             <?php endif; ?>

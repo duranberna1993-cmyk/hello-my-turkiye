@@ -103,3 +103,21 @@ body.hmt-registry-health :is(#hmt-health-related, #hmt-medical-related-guides, #
         #hmt-clinic-related, #hmt-den-related, #hmt-psy-related, #hmt-opt-related, #hmt-hear-related)
         a[href*="hmt_konu="] { transform: none !important; transition: none !important; }
 }
+
+/* The central cover owns the horizontal gutter. Topic styles can set block spacing. */
+body.hmt-registry-health-shared .hmtip--topic > .hmtmotion__cover {
+    justify-items: start;
+    min-width: 0;
+}
+
+body.hmt-registry-health-shared .hmtip--topic > .hmtmotion__cover > .hmtmotion__covertext {
+    box-sizing: border-box;
+    justify-self: start;
+    width: min(100%, 60rem) !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    text-align: start !important;
+    overflow-wrap: anywhere;
+}

@@ -4,6 +4,9 @@ if (!defined('ABSPATH')) { exit; }
 final class HMT_IP_Health_Guide {
     public const TOPICS = array('hospitals','dentistry','pharmacies','private_clinics','opticians','hearing_aids','medical','psychology');
 
+    public const SHARED_TOPICS = array('health', 'pharmacies', 'private_clinics', 'dentistry',
+        'psychology', 'opticians', 'hearing_aids', 'medical');
+
     public static function labels($lang) {
         return $lang === 'en'
             ? array('health'=>'Healthcare Guide', 'hospitals'=>'Hospitals')
@@ -18,7 +21,26 @@ final class HMT_IP_Health_Guide {
         }
         $row = $pool[$city][$key][$lang] ?? null;
         if (!is_array($row) || ($row['editorial_status'] ?? '') !== 'approved') { return null; }
-        return $row + array('city'=>$city, 'topic'=>$key, 'lang'=>$lang);
+        foreach (array('city' => $city, 'topic' => $key, 'lang' => $lang) as $field => $value) {
+            if (array_key_exists($field, $row) && $row[$field] !== $value) {
+                return null;
+            }
+            $row[$field] = $value;
+        }
+        return $row;
+    }
+
+    /** Empty guide copy is localised and deliberately contains no local claims. */
+    public static function empty_guide($city, $key, $lang) {
+        if (!in_array($key, self::SHARED_TOPICS, true) || !in_array($lang, array('tr', 'en'), true)
+            || !class_exists('HMT_Registry') || !HMT_Registry::province($city)) {
+            return null;
+        }
+        return array(
+            'city' => $city, 'topic' => $key, 'lang' => $lang,
+            'content' => $lang === 'en' ? 'Local information for this guide is being prepared.'
+                : 'Bu rehberin yerel bilgileri hazırlanıyor.',
+        );
     }
 
     public static function cards($root, $lang, $rows) {

@@ -238,8 +238,12 @@ final class HMT_Zonguldak_Listing_Tier_300 {
         $district_filter=sanitize_title($district_display);
         $category_filter=$food_filter!==''?$food_filter:sanitize_title($category);
         $localize_catalog=$en && (in_array($topic,array('accommodation','shopping','transport','economy'),true) || ($topic==='restaurants' && $city!=='zonguldak'));
-        $district_label=$localize_catalog?self::localized_text($district_display,'en-districts'):$district_display;
-        $category_label=$localize_catalog?self::localized_text($category,'en-categories'):$category;
+        $shared_health = $city !== 'zonguldak' && class_exists('HMT_IP_Health_Guide')
+            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true);
+        $district_label = ($localize_catalog || ($shared_health && $en))
+            ? self::localized_text($district_display, 'en-districts') : $district_display;
+        $category_label = $shared_health && is_string($row['category_label'] ?? null)
+            ? $row['category_label'] : ($localize_catalog ? self::localized_text($category, 'en-categories') : $category);
         $phone=preg_replace('/[^0-9+]/','',(string)($row['phone']??''));
         if (strlen($phone)<7 || strlen($phone)>16) { $phone=''; }
         $map=self::map_url($name,$district_display,$city);

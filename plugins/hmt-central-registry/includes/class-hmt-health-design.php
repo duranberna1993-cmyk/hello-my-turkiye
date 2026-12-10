@@ -5,33 +5,51 @@ final class HMT_Registry_Health_Design {
 
     public static function register(string $plugin_file): void {
         add_action('wp_enqueue_scripts', static function () use ($plugin_file) {
-            if (get_option(self::OPTION, 'off') !== 'on' || !is_page() || is_preview()) {
+            if (!is_page() || is_preview()) {
                 return;
             }
-            $page_id = (int) get_queried_object_id();
-            $topic = $_GET['hmt_konu'] ?? null;
-            $scope = self::scope('zonguldak', 'tr', $page_id, $topic);
-            if ($scope === null && function_exists('pll_get_post_language')) {
-                $lang = pll_get_post_language($page_id, 'slug');
-                if (in_array($lang, array('tr', 'en'), true)) {
-                    $tr_id = $lang === 'en' && function_exists('pll_get_post') ? (int) pll_get_post($page_id, 'tr') : $page_id;
-                    $slug = $tr_id > 0 ? sanitize_title((string) get_post_field('post_name', $tr_id)) : '';
-                    $prov = $slug !== '' ? HMT_Registry::province($slug) : null;
-                    if ($slug === 'zonguldak' || (is_array($prov) && !empty($prov['shared_guide']))) {
-                        $scope = self::scope($slug, $lang, $page_id, $topic);
-                    }
-                }
-            }
+            $scope = self::request($_GET['hmt_konu'] ?? null);
             if ($scope === null) {
                 return;
             }
-            add_filter('body_class', static function (array $classes): array {
+            $shared = !empty(HMT_Registry::province($scope['province'])['shared_guide']);
+            if (!$shared && get_option(self::OPTION, 'off') !== 'on') {
+                return;
+            }
+            add_filter('body_class', static function (array $classes) use ($shared): array {
                 $classes[] = 'hmt-registry-health';
+                if ($shared) {
+                    $classes[] = 'hmt-registry-health-shared';
+                }
                 return $classes;
             });
             wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin_file),
-                array(), '0.4.2');
+                array(), '0.4.3');
         }, 2000);
+    }
+
+    /** Resolve the current shared health route without a city or page ID condition. */
+    public static function request($topic): ?array {
+        if (!class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path() === null
+            || is_admin() || !is_page() || !is_main_query() || is_preview() || is_feed() || is_embed()
+            || !function_exists('pll_get_post_language') || !function_exists('pll_get_post')) {
+            return null;
+        }
+        $id = (int) get_queried_object_id();
+        if ($id <= 0 || !has_shortcode((string) get_post_field('post_content', $id), 'hmt_integrated_province')) {
+            return null;
+        }
+        $lang = pll_get_post_language($id, 'slug');
+        if (!in_array($lang, array('tr', 'en'), true)) {
+            return null;
+        }
+        $tr = $lang === 'tr' ? $id : (int) pll_get_post($id, 'tr');
+        $city = $tr ? (string) get_post_field('post_name', $tr) : '';
+        $scope = self::scope($city, $lang, $id, $topic);
+        if ($scope === null || !HMT_Registry::translation_id($city, $lang)) {
+            return null;
+        }
+        return $scope + array('id' => $id);
     }
 
     // The common component accepts a verified province/language pair (excludes hospitals).

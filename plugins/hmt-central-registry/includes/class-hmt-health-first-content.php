@@ -83,11 +83,15 @@ final class HMT_Registry_Health_First_Content {
         add_action('wp_enqueue_scripts', static function () use ($topic, $source) {
             // Outside the loop get_the_ID() is not a reliable page identity; use queried object only.
             if (!self::en_scope($topic, false)) {
-                return;
-            }
-            $path = self::source_path($source, $topic, 'en');
-            if ($path === null || self::load_layout($path, $topic, 'en') === null) {
-                return;
+                $shared = self::shared_scope($topic, false);
+                if ($shared === null || self::shared_layout($shared, $topic, $source) === null) {
+                    return;
+                }
+            } else {
+                $path = self::source_path($source, $topic, 'en');
+                if ($path === null || self::load_layout($path, $topic, 'en') === null) {
+                    return;
+                }
             }
             // The shared palette is scoped by this body class; the old design gate is TR-only.
             add_filter('body_class', static function (array $classes): array {
@@ -103,6 +107,7 @@ final class HMT_Registry_Health_First_Content {
                 return $html;
             }
 
+            $shared = null;
             // The original TR path is unchanged: original target, original file.
             if ($matches()) {
                 $lang = 'tr';
@@ -114,20 +119,24 @@ final class HMT_Registry_Health_First_Content {
                     return $html;
                 }
             } else {
-                return $html;
+                $shared = self::shared_scope($topic, true);
+                if ($shared === null) {
+                    return $html;
+                }
+                $lang = $shared['lang'];
             }
 
-            $layout = self::load_layout($path, $topic, $lang);
+            $layout = $shared === null ? self::load_layout($path, $topic, $lang) : self::shared_layout($shared, $topic, $source);
             if ($layout === null) {
                 return $html;
             }
             $photo_key = $topic === 'health' ? 'photo' : 'hero';
-            if (isset($layout[$photo_key]) && is_array($layout[$photo_key])) {
+            if ($shared === null && isset($layout[$photo_key]) && is_array($layout[$photo_key])) {
                 $layout[$photo_key] = array_replace($layout[$photo_key], self::cover($topic, $lang));
             }
-            $updated = self::render($html, $topic, $layout, $lang);
+            $updated = self::render($html, $topic, $layout, $lang, $shared['city'] ?? '');
             if ($updated === $html) {
-                if ($lang === 'en') {
+                if ($shared === null && $lang === 'en') {
                     self::dequeue_style($topic);
                     self::dequeue_common_style();
                 }
@@ -218,6 +227,93 @@ final class HMT_Registry_Health_First_Content {
             && ($context['city'] ?? '') === 'zonguldak'
             && ($context['topic'] ?? '') === $topic
             && ($context['lang'] ?? '') === 'en';
+    }
+
+    /** Previously published editorial compositions use the same verified route. */
+    private static function shared_scope(string $topic, bool $check_post_id): ?array {
+        if (!self::guard(false, $check_post_id) || !class_exists('HMT_Registry_Health_Design')) {
+            return null;
+        }
+        $scope = HMT_Registry_Health_Design::request($_GET['hmt_konu'] ?? null);
+        if ($scope === null || $scope['topic'] !== $topic) {
+            return null;
+        }
+        $city = $scope['province'];
+        $province = HMT_Registry::province($city);
+        if (empty($province['shared_guide'])) {
+            return null;
+        }
+        return array('city' => $city, 'lang' => $scope['lang'], 'id' => $scope['id'],
+            'district_count' => count((array) ($province['districts'] ?? array())));
+    }
+
+    /** The original TR renderer contract validates both translations; there is no city-specific PHP. */
+    private static function shared_layout(array $scope, string $topic, string $source): ?array {
+        $dir = dirname(__DIR__) . '/data/health-layouts/' . $scope['city'] . '/' . $topic;
+        if (!is_readable($dir . '/tr.json') || !is_readable($dir . '/en.json')) {
+            return null;
+        }
+        $ref = is_readable($source) ? json_decode((string) file_get_contents($source), true) : null;
+        if (!is_array($ref)) {
+            return null;
+        }
+        $pair = array();
+        foreach (array('tr', 'en') as $lang) {
+            $path = $dir . '/' . $lang . '.json';
+            $layout = is_readable($path) ? json_decode((string) file_get_contents($path), true) : null;
+            if (!is_array($layout)) {
+                return null;
+            }
+            $shape = $layout;
+            unset($shape['i18n']);
+            if (!self::same_layout_shape($ref, $shape, null, $topic)
+                || ($layout['hero']['src'] ?? '') !== '__HMT_KEEP_CURRENT_COVER__') {
+                return null;
+            }
+            if ($lang === 'en') {
+                foreach (self::required_i18n($topic) as $key) {
+                    if (!is_string($layout['i18n'][$key] ?? null) || trim($layout['i18n'][$key]) === '') {
+                        return null;
+                    }
+                }
+                if ($layout['i18n']['lang'] !== 'en') {
+                    return null;
+                }
+            }
+            $pair[$lang] = $layout;
+        }
+        $json = wp_json_encode($pair[$scope['lang']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (!is_string($json)) {
+            return null;
+        }
+        $json = str_replace('{{district_count}}', (string) $scope['district_count'], $json);
+        $json = preg_replace_callback('/\{\{(topic|page):([a-z0-9_-]+)\}\}/', static function (array $m) use ($scope): string {
+            $url = '';
+            if ($m[1] === 'topic' && in_array($m[2], self::TOPICS, true)) {
+                $url = add_query_arg('hmt_konu', $m[2], get_permalink($scope['id']));
+            } elseif ($m[1] === 'page' && in_array($m[2], array('iletisim', 'listeleme-ekle', 'sign-in-2'), true)) {
+                $tr = get_page_by_path($m[2], OBJECT, 'page');
+                if (!$tr || $tr->post_status !== 'publish' || $tr->post_password !== ''
+                    || pll_get_post_language($tr->ID, 'slug') !== 'tr') {
+                    return $m[0];
+                }
+                $id = $scope['lang'] === 'tr' ? (int) $tr->ID : (int) pll_get_post($tr->ID, 'en');
+                $page = $id ? get_post($id) : null;
+                if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish'
+                    || $page->post_password !== '' || pll_get_post_language($id, 'slug') !== $scope['lang']
+                    || ($scope['lang'] === 'en' && (int) pll_get_post($id, 'tr') !== (int) $tr->ID)) {
+                    return $m[0];
+                }
+                $url = get_permalink($id);
+            }
+            $url = is_string($url) ? esc_url($url, array('https')) : '';
+            return $url !== '' ? $url : $m[0];
+        }, $json);
+        if (!is_string($json) || strpos(str_replace('{{listing_count}}', '', $json), '{{') !== false) {
+            return null;
+        }
+        $layout = json_decode($json, true);
+        return is_array($layout) ? $layout : null;
     }
 
     /** Fixed, user-input-free source mapping. EN files are the opt-in switch. */
@@ -443,7 +539,7 @@ final class HMT_Registry_Health_First_Content {
     private static function enqueue_common_style(): void {
         if (function_exists('wp_enqueue_style') && function_exists('plugins_url')) {
             $plugin = dirname(__DIR__) . '/hmt-central-registry.php';
-            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.2');
+            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.3');
         }
     }
 
@@ -453,7 +549,7 @@ final class HMT_Registry_Health_First_Content {
         }
     }
 
-    public static function render(string $html, string $topic, array $layout, string $lang = 'tr'): string {
+    public static function render(string $html, string $topic, array $layout, string $lang = 'tr', string $shared_city = ''): string {
         if (!class_exists('DOMDocument') || strpos($html, 'hmtip-topic-guide') === false) {
             return $html;
         }
@@ -498,6 +594,22 @@ final class HMT_Registry_Health_First_Content {
 
         $nodes = array('top' => $top, 'list' => $list, 'district' => $district, 'more' => $more, 'bottom' => $bottom);
         $cards = $xpath->query('.//*[' . self::has_class('hmtfood__card') . ']', $list);
+        if ($shared_city !== '') {
+            $label = $topic === 'private_clinics' ? ($lang === 'en' ? 'Private clinics' : 'Özel Klinikler')
+                : ($lang === 'en' ? 'Dental care' : 'Diş Sağlığı');
+            foreach ($cards as $card) {
+                $meta = self::one($xpath, './/*[' . self::has_class('hmtfood__meta') . ']', $card);
+                if (!$meta) { continue; }
+                $parts = explode(' · ', $meta->textContent, 2);
+                if (count($parts) !== 2) { continue; }
+                if ($card->getAttribute('data-district') === $shared_city . '-merkez') {
+                    $card->setAttribute('data-district', 'merkez');
+                    $parts[0] = $lang === 'en' ? 'Central district' : 'Merkez';
+                }
+                if ($parts[1] === $topic) { $parts[1] = $label; }
+                self::set_text($meta, implode(' · ', $parts));
+            }
+        }
         $photo = $layout['hero'];
         $photo['html'] = str_replace('{{listing_count}}', (string) $cards->length, $photo['html']);
         if (!self::hero($xpath, $hero, $photo)) {
@@ -570,6 +682,11 @@ final class HMT_Registry_Health_First_Content {
             return $html;
         }
         $slot->appendChild($filter);
+        // Shared guides already own a lower banner; do not discard it simply because the
+        // original pilot layout omits that slot. Keep the existing node, not a duplicate.
+        if ($shared_city !== '' && $bottom && !$bottom->parentNode) {
+            $guide->appendChild($bottom);
+        }
 
         $after = $more->nextSibling;
         if (!isset($layout['district'])) {
@@ -847,7 +964,9 @@ final class HMT_Registry_Health_First_Content {
             return false;
         }
         self::add_class($hero, $photo['class']);
-        self::hero_image($image, $photo);
+        if (($photo['src'] ?? '') !== '__HMT_KEEP_CURRENT_COVER__') {
+            self::hero_image($image, $photo);
+        }
         return true;
     }
 

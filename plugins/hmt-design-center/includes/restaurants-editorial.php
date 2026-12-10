@@ -16,6 +16,11 @@ function hmt_dc_restaurants_target() {
 
 function hmt_dc_restaurants_shared_scope() {
     if (($_GET['hmt_konu']??null)!=='restaurants' || !hmt_dc_shared_food_card_scope()) return null;
+    $topic = $_GET['hmt_konu'] ?? null;
+    if (!in_array($topic, array('restaurants', 'accommodation'), true)
+        && (!class_exists('HMT_Registry_Health_Design') || !HMT_Registry_Health_Design::request($topic))) {
+        return false;
+    }
     $id=(int)get_queried_object_id(); $lang=pll_get_post_language($id,'slug');
     $tr=$lang==='tr'?$id:(int)pll_get_post($id,'tr'); $city=(string)get_post_field('post_name',$tr);
     if ($city==='zonguldak') return null;
@@ -524,11 +529,10 @@ add_filter('default_option_hmtcb_v13_group_zonguldak_restaurants_bottom', functi
 }, 20);
 
 
-/** Shared restaurant/accommodation directory card presentation. Scope only verified published city pages. */
+/** Shared directory card presentation. Scope only verified published city pages. */
 function hmt_dc_shared_food_card_scope() {
     if (!hmt_dc_enabled() || is_admin() || wp_doing_ajax() || !is_page() || !is_main_query()
         || is_preview() || is_feed() || is_embed() || strtoupper((string)($_SERVER['REQUEST_METHOD']??''))!=='GET'
-        || !in_array($_GET['hmt_konu']??null,array('restaurants','accommodation'),true)
         || !class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path()===null
         || !class_exists('HMT_Registry') || !function_exists('pll_get_post_language') || !function_exists('pll_get_post')) return false;
     if (strtolower((string)($_SERVER['HTTP_HOST']??''))!==strtolower((string)wp_parse_url(home_url('/'),PHP_URL_HOST))) return false;
@@ -537,8 +541,7 @@ function hmt_dc_shared_food_card_scope() {
     $tr=$lang==='tr'?$id:(int)pll_get_post($id,'tr');
     $city=(string)get_post_field('post_name',$tr); $profile=HMT_Registry::province($city);
     if (!preg_match('/^[a-z0-9-]+$/D',$city) || !is_array($profile) || ($city!=='zonguldak' && empty($profile['shared_guide']))) return false;
-    if ($city==='zonguldak') { if ($id!==($lang==='en'?6985:6984)) return false; }
-    elseif ((int)HMT_Registry::verified_page_id($city,$lang)!==$id || !HMT_Registry::translation_id($city,$lang)) return false;
+    if (HMT_Registry::verified_page_id($city, $lang) !== $id || !HMT_Registry::translation_id($city, $lang)) return false;
     $page=get_post($id); if (!$page || $page->post_type!=='page' || $page->post_status!=='publish' || $page->post_password!=='') return false;
     $path=rtrim((string)wp_parse_url((string)($_SERVER['REQUEST_URI']??''),PHP_URL_PATH),'/');
     $canonical=rtrim((string)wp_parse_url(get_permalink($id),PHP_URL_PATH),'/');
@@ -548,9 +551,9 @@ add_filter('body_class',static function($classes){if(hmt_dc_shared_food_card_sco
 add_action('wp_enqueue_scripts',static function(){
     if (!hmt_dc_shared_food_card_scope()) return;
     // Accommodation already enqueues the shared file under this handle.
-    // Restaurant uses the same file after the existing restaurant styles.
-    if (($_GET['hmt_konu']??'')==='restaurants') {
+    // Other directories use the same file after their own editorial styles.
+    if (($_GET['hmt_konu']??'')!=='accommodation') {
         $deps=wp_style_is('hmt-dc-restaurants-ornaments','enqueued')?array('hmt-dc-restaurants-ornaments'):array();
         wp_enqueue_style('hmt-dc-accommodation-card-parity',plugins_url('assets/accommodation-card-parity.css',HMT_DC_DIR.'hmt-design-center.php'),$deps,HMT_DC_VERSION.'-business-card-parity-2');
     }
-},1300);
+},2100);

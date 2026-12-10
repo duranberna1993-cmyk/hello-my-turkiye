@@ -537,14 +537,19 @@ final class HMT_Integrated_Pilot_020 {
     }
 
     private static function topic_data($bridge, $city, $topic, $lang, $preview) {
-        if (isset(HMT_IP_Health_Guide::labels($lang)[$topic])) { return HMT_IP_Health_Guide::data($city, $topic, $lang); }
+        $shared_health = !$preview && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true)
+            && self::shared_province($city, $lang);
+        if (isset(HMT_IP_Health_Guide::labels($lang)[$topic]) || $shared_health) {
+            $health = HMT_IP_Health_Guide::data($city, $topic, $lang);
+            if ($health || !$shared_health) { return $health; }
+        }
         $data = $bridge->content($city, $topic, $lang);
         if (!self::matches_requested_scope($data, $city, $topic, $lang)) { $data = null; }
         if (self::is_publicly_verified($data)) { return $data; }
         if ($preview) {
             return $data ?? HMT_IP_Pools_100::draft_preview($city, $topic, $lang);
         }
-        return null;
+        return $shared_health ? HMT_IP_Health_Guide::empty_guide($city, $topic, $lang) : null;
     }
 
     public static function topic_shortcode($atts) {
@@ -582,7 +587,7 @@ final class HMT_Integrated_Pilot_020 {
         }
         $health = $key === 'health';
         $health_child = in_array($key, HMT_IP_Health_Guide::TOPICS, true);
-        $health_url = $health_child && $root && HMT_IP_Health_Guide::data($city, 'health', $lang)
+        $health_url = $health_child && $root && ($shared || HMT_IP_Health_Guide::data($city, 'health', $lang))
             ? add_query_arg('hmt_konu', 'health', get_permalink($root)) : '';
         $sources = array();
         foreach (array_filter((array) ($data['sources'] ?? array()), 'is_string') as $source) {

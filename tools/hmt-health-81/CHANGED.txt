@@ -1,0 +1,8 @@
+plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php
+plugins/hmt-central-core/modules/integrated-pilot/includes/health-guide.php
+plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-listing-tier.php
+plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-topic-commerce.php
+plugins/hmt-central-registry/assets/health-guides.css
+plugins/hmt-central-registry/includes/class-hmt-health-design.php
+plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+plugins/hmt-design-center/includes/restaurants-editorial.php

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+cd "$(dirname "$0")"
+source ./kurulum-ortak.sh
+
+[[ ! -e BACKUP-original && ! -e INSTALLED ]]
+(cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
+(cd "$wp"; sha256sum --strict -c "$package/REQUIRED.sha256")
+for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
+for file in "${changed[@]}" "${created[@]}"; do
+    if [[ "$file" == *.php ]]; then "$php" -l "payload/$file"; fi
+done
+mkdir -m 700 BACKUP-original
+for file in "${changed[@]}"; do
+    mkdir -p "BACKUP-original/$(dirname "$file")"
+    cp -p -- "$wp/$file" "BACKUP-original/$file"
+done
+(cd BACKUP-original; sha256sum --strict -c "$package/BASE.sha256")
+trap 'status=$?; trap - ERR INT TERM; restore; exit "$status"' ERR
+trap 'trap - ERR INT TERM; restore; exit 1' INT TERM
+for file in "${changed[@]}"; do replace_file "payload/$file" "$wp/$file"; done
+for file in "${created[@]}"; do
+    mkdir -p "$(dirname "$wp/$file")"
+    replace_file "payload/$file" "$wp/$file"
+done
+(cd "$wp"; sha256sum --strict -c "$package/CANDIDATE.sha256")
+"$php" staging.php "$root"
+touch INSTALLED
+trap - ERR INT TERM
+echo "PASS staging install and installed SHA-256"
