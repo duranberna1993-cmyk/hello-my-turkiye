@@ -787,6 +787,12 @@ function hmt_dc_cm_handle_post() {
     $slots = hmt_dc_cm_slots($city, $topic)['images'];
     $allowed = array();
     foreach ($slots as $slot) { $allowed[$slot['key']] = (string) $slot['provider']; }
+    $legacy_keys = array();
+    if ($topic === 'restaurants') {
+        foreach (hmt_dc_cm_records($city, $topic, 'restaurants') as $r) {
+            if (!empty($r['legacy_key']) && isset($allowed[(string) $r['key']])) { $legacy_keys[(string) $r['key']] = (string) $r['legacy_key']; }
+        }
+    }
     $posted = isset($_POST['hmt_dc_cm_sections']) && is_array($_POST['hmt_dc_cm_sections']) ? wp_unslash($_POST['hmt_dc_cm_sections']) : array();
     foreach ($posted as $record => $value) {
         $record = sanitize_key((string) $record);
@@ -798,6 +804,14 @@ function hmt_dc_cm_handle_post() {
         if ($old === $value) { continue; }
         $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
         hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value);
+        if (isset($legacy_keys[$record])) {
+            $lk = $legacy_keys[$record];
+            $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
+            if ($lold !== 0) {
+                $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
+                hmt_dc_cm_section_store_set($provider, $city, $topic, $lk, 0);
+            }
+        }
     }
     if ($reset) {
         foreach ($allowed as $record => $provider) {
@@ -806,6 +820,32 @@ function hmt_dc_cm_handle_post() {
             if ($old === 0) { continue; }
             $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
             hmt_dc_cm_section_store_set($provider, $city, $topic, $record, 0);
+            if (isset($legacy_keys[$record])) {
+                $lk = $legacy_keys[$record];
+                $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
+                if ($lold !== 0) {
+                    $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
+                    hmt_dc_cm_section_store_set($provider, $city, $topic, $lk, 0);
+                }
+            }
+        }
+        if ($topic === 'restaurants') {
+            foreach (array('', '.en') as $suffix) {
+                $file = HMT_DC_DIR . 'data/restaurants/' . sanitize_file_name($city) . $suffix . '.json';
+                if (!is_readable($file)) { continue; }
+                $d = json_decode((string) file_get_contents($file), true);
+                foreach (array('featured_dishes', 'scene_photos') as $group) {
+                    foreach ((array) (($d['editorial'] ?? array())[$group] ?? array()) as $scene) {
+                        if (!is_array($scene) || empty($scene['title'])) { continue; }
+                        $lk = sanitize_key((string) $scene['title']);
+                        if ($lk === '' || isset($allowed[$lk])) { continue; }
+                        $lold = hmt_dc_cm_section_store_value('restaurants', $city, $topic, $lk);
+                        if ($lold === 0) { continue; }
+                        $snapshot['section:restaurants:' . $lk] = array('kind' => 'section', 'store' => 'restaurants', 'record' => $lk, 'old' => $lold);
+                        hmt_dc_cm_section_store_set('restaurants', $city, $topic, $lk, 0);
+                    }
+                }
+            }
         }
     }
 
@@ -1191,7 +1231,9 @@ function hmt_dc_cm_registry_slots($record) {
     $out = array();
     if (!is_array($record)) { return $out; }
     $ids = array_values((array) ($record['image_ids'] ?? array()));
-    foreach ((array) ($record['image_slots'] ?? array()) as $i => $s) {
+    $named = array_values((array) ($record['image_slots'] ?? array()));
+    if ($named && count($named) !== count($ids)) { $named = array(); }
+    foreach ($named as $i => $s) {
         $id = '';
         $att = 0;
         if (is_array($s)) {
