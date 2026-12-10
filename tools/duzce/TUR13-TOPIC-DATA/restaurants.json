@@ -1,0 +1,19 @@
+{
+  "tur13_candidate_meta": {
+    "generated_from_commit": "adef030",
+    "city_slug": "duzce",
+    "topic": "restaurants",
+    "status": "DELIBERATELY_EMPTY",
+    "reason": "Kaynak dışa aktarımında 736/479 ve EN 9059/9060 gövde içeriği yok (missing_dynamic_sources: hmt_alt_sayfa / hmt_konaklama_liste dinamik kaynakları). İşletme/kayıt verisi uydurulmaz; dinamik liste kaynakları ayrıca tedarik edilmeli.",
+    "directorist_note": "Directorist işletme kayıtları kapsam dışıdır ve bu adayla yönetilmez."
+  },
+  "photo_references": [],
+  "tr": {
+    "title": "Düzce Restoranlar",
+    "summary": "",
+    "content": "",
+    "sections": [],
+    "sources": []
+  },
+  "en": null
+}

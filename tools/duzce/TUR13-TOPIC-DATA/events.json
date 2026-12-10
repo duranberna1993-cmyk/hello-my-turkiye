@@ -1,0 +1,893 @@
+{
+  "tur13_candidate_meta": {
+    "generated_from_commit": "adef030",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Duzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
+    "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
+    "topic": "events",
+    "schema_target": "hmt-events-city-v1",
+    "contract_reference": "data/events/bartin.json",
+    "tr_source": {
+      "page_id": 374,
+      "slug": "duzce-etkinlik-deneyimler",
+      "title": "Düzce Etkinlik & Deneyimler",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "note": "cards[] bilinçli boş: kaynakta doğrulanmış etkinlik kartı verisi (tarih/durum/mekan) yok; uydurulmadı. Metinler experience_sections altında korundu."
+  },
+  "photo_references": [
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2400&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzceresim.com/wp-content/uploads/2022/11/Akcakoca-Liman.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/253474,samandere-selalesi-tabiat-aniti.png?0",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://cdn.kod8.in/duzceyegelsene.com/k82965b.png",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/309536,5jpg.png?0",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://okuldisiogrenme-cdn-small.eba.gov.tr/uploads/places/68e7752fbc1d7.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/thumb_1767860823_695f6a571186a.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1600&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [],
+  "tr": {
+    "hero_eyebrow": "HELLO MY TÜRKİYE · DÜZCE",
+    "hero_title": "Düzce Etkinlik & Deneyimler",
+    "hero_lead": "Düzce'yi sadece gezme; deneyimle. Doğa, macera, deniz, kültür, tarih ve aile aktiviteleri için keşfedilecek seçenekleri bir arada bul. KEŞFET",
+    "intro_eyebrow": "",
+    "intro_title": "Düzce'de Neler Yapılır?",
+    "intro_lead": "İster doğada sakin bir gün geçir, ister macera dolu bir aktiviteye katıl. Düzce'nin farklı deneyimlerini keşfet.",
+    "intro_context": "",
+    "panels": [
+      {
+        "kicker": "",
+        "title": "Düzce Etkinlik & Deneyimler",
+        "text": "Düzce'yi sadece gezme; deneyimle. Doğa, macera, deniz, kültür, tarih ve aile aktiviteleri için keşfedilecek seçenekleri bir arada bul. KEŞFET",
+        "id": "81-events-001"
+      },
+      {
+        "kicker": "",
+        "title": "Düzce'de Neler Yapılır?",
+        "text": "İster doğada sakin bir gün geçir, ister macera dolu bir aktiviteye katıl. Düzce'nin farklı deneyimlerini keşfet.",
+        "id": "81-events-002"
+      },
+      {
+        "kicker": "",
+        "title": "Doğa & Şelaleler",
+        "text": "Şelaleler, ormanlar, göller ve doğal alanlarda yürüyüş ve keşif deneyimleri.",
+        "id": "81-events-003"
+      },
+      {
+        "kicker": "",
+        "title": "Macera & Spor",
+        "text": "Rafting, doğa sporları ve açık hava aktiviteleri için Düzce'nin doğal ortamlarını keşfet. Karadeniz kıyısında deniz, sahil, gün batımı ve yaz aktiviteleri.",
+        "id": "81-events-004"
+      },
+      {
+        "kicker": "",
+        "title": "Tarih & Kültür",
+        "text": "Konuralp ve Düzce'nin tarihi mirasını, müzelerini ve kültürel noktalarını keşfet. 👨‍👩‍👧",
+        "id": "81-events-005"
+      },
+      {
+        "kicker": "",
+        "title": "Aile Aktiviteleri",
+        "text": "Ailece vakit geçirmek, piknik yapmak ve açık havada keyifli zaman geçirmek için seçenekler.",
+        "id": "81-events-006"
+      }
+    ],
+    "experience_sections": [
+      {
+        "title": "Fotoğraf Rotaları",
+        "tag": "",
+        "paragraphs": [
+          "Doğa, şehir, sahil ve tarihi alanlarda fotoğraf çekmek isteyenler için keşif rotaları.",
+          "KARADENİZ"
+        ],
+        "links": [],
+        "id": "81-events-007"
+      },
+      {
+        "title": "Akçakoca Deneyimi",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'nin denize açılan yüzü Akçakoca; sahilleri, tarihi yapıları, gün batımı ve Karadeniz atmosferiyle farklı bir deneyim sunar."
+        ],
+        "links": [],
+        "id": "81-events-008"
+      },
+      {
+        "title": "Akçakoca'da Bir Gün",
+        "tag": "",
+        "paragraphs": [
+          "38 Km Sahil uzunluguna sahip Akçakoca'da sabah sahilde yürüyüşle başlayıp gün içinde deniz keyfi yapabilir, Akçakoca'nın tarihi ve yerel noktalarını keşfedebilir, akşam ise Karadeniz manzarasında gün batımını izleyebilirsin.",
+          "🗺️ Akçakoca'yı Haritada Aç",
+          "DOĞA"
+        ],
+        "links": [],
+        "id": "81-events-009"
+      },
+      {
+        "title": "Düzce'nin Doğa Deneyimleri",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'nin ormanları, şelaleleri, yaylaları ve gölleri açık hava deneyimleri için güçlü bir rota oluşturur.",
+          "DOĞA"
+        ],
+        "links": [],
+        "id": "81-events-010"
+      },
+      {
+        "title": "Samandere Şelalesi",
+        "tag": "",
+        "paragraphs": [
+          "Türkiye'nin tescil edilen ilk tabiat anıtı olma unvanına sahip, Düzce'nin Merkez ilçesine bağlı Samandere Köyü sınırlarında yer alan büyüleyici bir doğa harikasıdır. Yaklaşık 10 hektarlık zengin ve bakir bir bitki örtüsüyle kaplı alanda yer alan bu anıt, coşkun suları ve benzersiz jeolojik oluşumlarıyla öne çıkmaktadır.",
+          "🗺️ Haritada Aç",
+          "GÖL"
+        ],
+        "links": [],
+        "id": "81-events-011"
+      },
+      {
+        "title": "Efteni Gölü",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'nin Gölyaka ilçesi sınırlarında yer alan, 150'den fazla göçmen kuş türüne ev sahipliği yapmasıyla bilinen ve \"Kuş Cenneti\" olarak anılan tektonik oluşumlu büyüleyici bir tatlı su gölüdür. Av ve yaban hayatını korumak adına 1992 yılından bu yana sit alanı statüsündedir ve bölgede avlanmak kesinlikle yasaktır.",
+          "🗺️ Haritada Aç",
+          "YAYLA"
+        ],
+        "links": [],
+        "id": "81-events-012"
+      },
+      {
+        "title": "Topuk Yaylası",
+        "tag": "",
+        "paragraphs": [
+          "Düzce’nin Kaynaşlı ilçesi Bıçkıyanı Köyü mevkisinde yer alan 38 km mesafede olan, 1.280 metre rakıma sahip, etrafı sarıçam, köknar ve kayın ormanlarıyla çevrili göz alıcı bir doğa ve spor merkezidir. Özellikle Fenerbahçe Spor Kulübü’nün dünyaca ünlü Serkan Acar Resort & Sport Tesisleri ile entegre olmasıyla tanınan yayla, hem profesyonel spor kamplarına hem de günübirlik doğa kaçamaklarına ev sahipliği yapmaktadır.",
+          "🗺️ Haritada Aç",
+          "ŞELALE"
+        ],
+        "links": [],
+        "id": "81-events-013"
+      },
+      {
+        "title": "Aydınpınar Şelaleleri",
+        "tag": "",
+        "paragraphs": [
+          "Düzce şehir merkezine sadece 10 kilometre mesafede, merkeze bağlı Aydınpınar Köyü sınırlarında yer alan ve arka arkaya sıralanan 5 ayrı şelale kümesinden oluşan muazzam bir doğa sığınağıdır. Güzeldere ve Samandere Şelaleleri arasında, Düzce'nin \"Şelaleler Vadisi\" olarak adlandırılan rotasının tam ortasında, oldukça stratejik ve ulaşımı kolay bir konumda bulunur.",
+          "🗺️ Haritada Aç",
+          "TARİH & KÜLTÜR"
+        ],
+        "links": [],
+        "id": "81-events-014"
+      },
+      {
+        "title": "Konuralp'te Tarihin İzinde",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'nin tarihî mirasını keşfetmek isteyenler için Konuralp önemli bir kültür rotasıdır."
+        ],
+        "links": [],
+        "id": "81-events-015"
+      },
+      {
+        "title": "Konuralp Antik Kenti",
+        "tag": "",
+        "paragraphs": [
+          "Konuralp Antik Kenti (tarihî adıyla Prusias ad Hypium), Düzce il merkezinin yaklaşık 8 kilometre kuzeyinde yer alan ve kökleri MÖ 3. yüzyıla kadar uzanan kadim bir yerleşimdir. \"Batı Karadeniz'in Efes'i\" olarak da anılan bu bölge, zengin tarihî dokusu ve gün yüzüne çıkarılan devasa yapılarıyla Anadolu'nun en önemli arkeolojik miraslarından biridir.",
+          "🗺️ Haritada Aç",
+          "MACERA"
+        ],
+        "links": [],
+        "id": "81-events-016"
+      },
+      {
+        "title": "Macera ve Açık Hava",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'nin doğal yapısı, açık hava ve macera sporları için farklı olanaklar sunar."
+        ],
+        "links": [],
+        "id": "81-events-017"
+      },
+      {
+        "title": "Rafting",
+        "tag": "",
+        "paragraphs": [
+          "Melen Çayı çevresinde doğa ve macera odaklı rafting deneyimleri."
+        ],
+        "links": [],
+        "id": "81-events-018"
+      },
+      {
+        "title": "Doğa Yürüyüşü",
+        "tag": "",
+        "paragraphs": [
+          "Orman ve yayla rotalarında yürüyüş ve keşif deneyimi."
+        ],
+        "links": [],
+        "id": "81-events-019"
+      },
+      {
+        "title": "Bisiklet",
+        "tag": "",
+        "paragraphs": [
+          "Doğa ve şehir çevresinde farklı seviyelere uygun bisiklet rotaları."
+        ],
+        "links": [],
+        "id": "81-events-020"
+      },
+      {
+        "title": "Kamp",
+        "tag": "",
+        "paragraphs": [
+          "Doğayla iç içe vakit geçirmek isteyenler için kamp alanları ve çevre rotaları."
+        ],
+        "links": [],
+        "id": "81-events-021"
+      },
+      {
+        "title": "Macera Rotaları",
+        "tag": "",
+        "paragraphs": [
+          "Açık hava sporları ve keşif odaklı farklı doğa deneyimleri."
+        ],
+        "links": [],
+        "id": "81-events-022"
+      },
+      {
+        "title": "Gün Batımı",
+        "tag": "",
+        "paragraphs": [
+          "Özellikle Akçakoca sahilinde günün sonunda manzaranın tadını çıkar.",
+          "ETKİNLİK TAKVİMİ"
+        ],
+        "links": [],
+        "id": "81-events-023"
+      },
+      {
+        "title": "Düzce'de Yaklaşan Etkinlikler",
+        "tag": "",
+        "paragraphs": [
+          "Konser, festival, sergi, kültür ve spor etkinlikleri için bu alan ileride güncel etkinlik takvimi olarak kullanılabilir.",
+          "YAKINDA"
+        ],
+        "links": [],
+        "id": "81-events-024"
+      },
+      {
+        "title": "Düzce Etkinlikleri",
+        "tag": "",
+        "paragraphs": [
+          "Güncel etkinlikler yayınlandıkça etkinlik adı, tarih, saat, mekan ve detay bağlantısı burada gösterilecek.",
+          "Detay",
+          "TAKVİM"
+        ],
+        "links": [],
+        "id": "81-events-025"
+      },
+      {
+        "title": "Festival & Kültür Etkinlikleri",
+        "tag": "",
+        "paragraphs": [
+          "Düzce ve ilçelerinde düzenlenen festival, kültür, sanat ve yerel etkinlikler için ayrı alan.",
+          "Detay",
+          "YAKINDA"
+        ],
+        "links": [],
+        "id": "81-events-026"
+      },
+      {
+        "title": "Spor & Açık Hava Etkinlikleri",
+        "tag": "",
+        "paragraphs": [
+          "Koşu, bisiklet, doğa sporları ve açık hava organizasyonları için etkinlik alanı.",
+          "Detay",
+          "AİLE"
+        ],
+        "links": [],
+        "id": "81-events-027"
+      },
+      {
+        "title": "Ailece Düzce",
+        "tag": "",
+        "paragraphs": [
+          "Çocuklarla ve aileyle yapılabilecek sakin, eğlenceli ve açık hava aktivitelerini keşfet.",
+          "AİLE"
+        ],
+        "links": [],
+        "id": "81-events-028"
+      },
+      {
+        "title": "Piknik & Doğa",
+        "tag": "",
+        "paragraphs": [
+          "Doğayla iç içe bir gün geçirmek isteyen aileler için piknik ve açık hava rotaları.",
+          "ÇOCUKLAR"
+        ],
+        "links": [],
+        "id": "81-events-029"
+      },
+      {
+        "title": "Açık Hava Keşfi",
+        "tag": "",
+        "paragraphs": [
+          "Çocuklarla birlikte doğayı tanımak, yürüyüş yapmak ve açık havada zaman geçirmek için seçenekler.",
+          "HELLO MY TÜRKİYE"
+        ],
+        "links": [],
+        "id": "81-events-030"
+      },
+      {
+        "title": "HMT Etkinlik & Deneyim Köşesi",
+        "tag": "",
+        "paragraphs": [
+          "Düzce'deki etkinlikler, aktiviteler ve deneyim sunan işletmeler için Hello My Türkiye üzerinde görünürlük alanı.",
+          "ÖRNEK"
+        ],
+        "links": [],
+        "id": "81-events-031"
+      },
+      {
+        "title": "Düzce Etkinlik Merkezi",
+        "tag": "",
+        "paragraphs": [
+          "Konser, gösteri, kültür ve sanat etkinlikleri için örnek işletme tanıtım alanı.",
+          "📍 Düzce Merkez",
+          "📞 [iletişim/özel değer çıkarıldı]",
+          "İncele",
+          "ÖRNEK"
+        ],
+        "links": [],
+        "id": "81-events-032"
+      },
+      {
+        "title": "Düzce Doğa & Macera",
+        "tag": "",
+        "paragraphs": [
+          "Doğa sporları, açık hava aktiviteleri ve macera deneyimleri için örnek tanıtım alanı.",
+          "📍 Düzce",
+          "📞 [iletişim/özel değer çıkarıldı]",
+          "İncele",
+          "ÖRNEK"
+        ],
+        "links": [],
+        "id": "81-events-033"
+      },
+      {
+        "title": "Düzce Organizasyon",
+        "tag": "",
+        "paragraphs": [
+          "Festival, özel etkinlik ve organizasyonlar için örnek işletme tanıtım alanı.",
+          "📍 Düzce Merkez",
+          "📞 [iletişim/özel değer çıkarıldı]",
+          "İncele",
+          "ÖRNEK"
+        ],
+        "links": [],
+        "id": "81-events-034"
+      },
+      {
+        "title": "Aile & Aktivite Merkezi",
+        "tag": "",
+        "paragraphs": [
+          "Aileler ve çocuklar için eğlence ve aktivite seçeneklerini tanıtan örnek işletme.",
+          "📍 Düzce",
+          "📞 [iletişim/özel değer çıkarıldı]",
+          "İncele",
+          "ÖRNEK"
+        ],
+        "links": [],
+        "id": "81-events-035"
+      },
+      {
+        "title": "Düzce Doğa Turları",
+        "tag": "",
+        "paragraphs": [
+          "Doğa gezileri, keşif rotaları ve rehberli deneyimler için örnek işletme alanı.",
+          "📍 Düzce",
+          "📞 [iletişim/özel değer çıkarıldı]",
+          "İncele",
+          "REKLAM VER"
+        ],
+        "links": [],
+        "id": "81-events-036"
+      },
+      {
+        "title": "Etkinliğinizi Burada Tanıtın",
+        "tag": "",
+        "paragraphs": [
+          "Etkinlik veya işletmenizin fotoğrafı, adı, açıklaması, tarih bilgisi, adresi, iletişim bilgileri ve bağlantısı burada yayınlanabilir.",
+          "📩 [iletişim/özel değer çıkarıldı]",
+          "Reklam Bilgisi Al",
+          "Not:",
+          "Bu alandaki işletmeler ve etkinlikler şu anda örnek amaçlıdır. Gerçek etkinlik ve reklam verenler için fotoğraf/logo, etkinlik adı, açıklama, tarih, mekan, iletişim ve yönlendirme bağlantısı kullanılabilir."
+        ],
+        "links": [],
+        "id": "81-events-037"
+      }
+    ],
+    "cards": [],
+    "foot_note": "",
+    "more_title": "",
+    "seo": null
+  },
+  "en": {
+    "hero_eyebrow": null,
+    "hero_title": null,
+    "hero_lead": null,
+    "intro_eyebrow": null,
+    "intro_title": null,
+    "intro_lead": null,
+    "intro_context": null,
+    "panels": [
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-001"
+      },
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-002"
+      },
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-003"
+      },
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-004"
+      },
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-005"
+      },
+      {
+        "kicker": null,
+        "title": null,
+        "text": null,
+        "id": "81-events-006"
+      }
+    ],
+    "experience_sections": [
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-007"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-008"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-009"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-010"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-011"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-012"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-013"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-014"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-015"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-016"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-017"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-018"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-019"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-020"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-021"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "id": "81-events-022"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-023"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-024"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-025"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-026"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-027"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-028"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-029"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-030"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-031"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-032"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-033"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-034"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-035"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-036"
+      },
+      {
+        "title": null,
+        "tag": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "id": "81-events-037"
+      }
+    ],
+    "cards": [],
+    "foot_note": null,
+    "more_title": null,
+    "seo": null
+  }
+}

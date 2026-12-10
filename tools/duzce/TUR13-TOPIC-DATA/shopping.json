@@ -1,0 +1,827 @@
+{
+  "tur13_candidate_meta": {
+    "generated_from_commit": "adef030",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Duzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
+    "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
+    "topic": "shopping",
+    "schema_target": "hmt-pool-shard-v1 record",
+    "contract_reference": "data/shopping/part-01.json cities.bartin",
+    "tr_source": {
+      "page_id": 384,
+      "slug": "duzce-alisveris",
+      "title": "Düzce Alışveriş",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+  },
+  "photo_references": [
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/458898,findikhasan-zerjpg.png?0",
+      "source_context": "img:src",
+      "source_alt": "Akçakoca fındığı",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80",
+      "source_context": "img:src",
+      "source_alt": "Konuralp pirinci",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/471550,kestane-60jpg.png?0",
+      "source_context": "img:src",
+      "source_alt": "Kestane",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/459587,duzce-kabagi-lezzet-senligi-28-30-aralik-2018-belediye-.png?0",
+      "source_context": "img:src",
+      "source_alt": "Kestane kabağı",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://www.kulturportali.gov.tr/repoKulturPortali/large/SehirRehberi//NeAlinir/20180801133235063_Finfik%20Helvasi%20(2).jpg?format=jpg&quality=50",
+      "source_context": "img:src",
+      "source_alt": "Yöresel yiyecekler",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=80",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2200&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/necikan-2026-04-03t130303848-1775210613.webp",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/k83146g.webd_.webp",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/sb3150.webd_.webp",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/img_20260518_a5e23a34.webd_-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1000&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/247047234-740x420.webd_.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [
+    {
+      "url": "https://www.google.com/search?q=D%C3%BCzce+y%C3%B6resel+%C3%BCr%C3%BCnler",
+      "source_label": "Diğer Ürünleri Keşfet →"
+    }
+  ],
+  "tr": {
+    "title": "Düzce Alışveriş",
+    "summary": "Düzce merkezde alışveriş yapmak, mağazaları gezmek, yeme-içme seçeneklerini değerlendirmek ve ailece vakit geçirmek için öne çıkan alışveriş noktalarını inceleyin.",
+    "content": "Düzce merkezde alışveriş yapmak, mağazaları gezmek, yeme-içme seçeneklerini değerlendirmek ve ailece vakit geçirmek için öne çıkan alışveriş noktalarını inceleyin.",
+    "editorial_status": "draft_unverified_facts",
+    "sections": [
+      {
+        "id": "81-shopping-001",
+        "heading": "Düzce Alışveriş Merkezleri (AVM)",
+        "paragraphs": [
+          "Düzce merkezde alışveriş yapmak, mağazaları gezmek, yeme-içme seçeneklerini değerlendirmek ve ailece vakit geçirmek için öne çıkan alışveriş noktalarını inceleyin.",
+          "İSTANBUL CADDESİ · ŞEHİR MERKEZİ · AVM"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-002",
+        "heading": "Krempark AVM Düzce",
+        "paragraphs": [
+          "Krempark AVM, Düzce şehir merkezinde, İstanbul Caddesinde bulunan, bilinen alışveriş merkezlerinden biridir. Merkezi konumu sayesinde şehir içindeki alışveriş planınıza kolayca ekleyebilirsiniz. Giyim, günlük ihtiyaçlar ve farklı mağaza seçeneklerini değerlendirmek isteyen ziyaretçiler için ideal konumdadır. Çevresindeki cadde ve merkez işletmeleriyle birlikte alışveriş yapmak, şehir merkezinde vakit geçirmek ve diğer noktalara devam etmek isteyenler için kullanışlı bir başlangıç noktasıdır.",
+          "Adres: Kültür Mahallesi, İstanbul Caddesi No: 116, Düzce Merkez",
+          "Yol Tarifi Al →",
+          "AKÇAKOCA · ZONGULDAK · YOLU · AVM"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-003",
+        "heading": "ÖzdilekPark AVM Düzce",
+        "paragraphs": [
+          "ÖzdilekPark AVM Düzce AVM, Hamidiye Mahallesinde yer alır. Düzce–Akçakoca-Zonguldak yolu güzergâhındaki konumuyla araçla ulaşım planlayanların değerlendirebileceği alışveriş merkezlerinden biridir. Özdilek’in alışveriş konseptinde giyim ve ev tekstili ürünlerinin yanı sıra market, kafe ve restoran gibi yeme-içme seçenekleri bulunur. Düzce şubesinde sinema seçeneği de ziyaretçilerin ilgisini çekmektedir. Alışverişi yemek veya film planıyla birleştirmek isteyen aileler ve arkadaş grupları için farklı ihtiyaçları aynı ziyaret içinde değerlendirme imkânı sunar. Film seanslarını, mağaza listesini ve güncel çalışma saatlerini gitmeden önce kontrol edin.",
+          "Adres: Hamidiye Mahallesi, 1247. Sokak No: 7, Düzce",
+          "Yol Tarifi Al →",
+          "İSTANBUL CADDESİ · ŞEHIR MERKEZI · AVM"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-004",
+        "heading": "Royal Gold AVM Düzce",
+        "paragraphs": [
+          "Royal Gold AVM, Düzce şehir merkezindeki İstanbul Caddesi üzerinde bulunan alışveriş noktalarındandır. Merkezi konumu, cadde üzerindeki diğer işletmelerle birlikte alışveriş planı yapmak isteyen ziyaretçiler için avantaj sağlar. Giyim, aksesuar ve farklı perakende kategorilerindeki mağazaları keşfetmek isteyenler, ziyaret öncesinde güncel mağaza listesini kontrol ederek kendi alışveriş rotasını oluşturabilir. Tanınmış markaların mağazalarını arayan ziyaretçiler için de mağaza bazında doğrulama yapmak faydalıdır; markaların bulunabilirliği zaman içinde değişebilir. Yakın çevredeki mağazaları ve şehir merkezindeki diğer alışveriş duraklarını da aynı geziye ekleyebilirsiniz.",
+          "Konum: İstanbul Caddesi, Düzce Merkez",
+          "Yol Tarifi Al →",
+          "AKINLAR · ŞEHIR MERKEZI · AVM"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-005",
+        "heading": "DMall AVM Düzce",
+        "paragraphs": [
+          "DMall AVM, Düzce’nin Akınlar bölgesinde, bulunan BATI KARADENIZIN EN BÜYÜK alışveriş merkezidir. Farklı mağaza kategorilerini, alışveriş seçeneklerini ve yeme-içme noktalarını tek bir ziyaret içinde değerlendirmek isteyenler için öne çıkan adreslerden biridir. Batı Karadeniz’de geniş kapsamlı bir alışveriş deneyimi arayan ziyaretçiler için incelenebilecek önemli merkezler arasındadır. Mağaza sayısı ve marka listesi zamanla değişebileceğinden doğrulanmamış bir sayı vermek yerine, ziyaret öncesinde güncel mağaza rehberini kontrol etmenizi öneriyoruz. Böylece aradığınız markanın veya ürün kategorisinin merkezde bulunup bulunmadığını önceden öğrenebilirsiniz.",
+          "Adres: Akınlar Mahallesi, 2580. Cadde, Düzce",
+          "Yol Tarifi Al →",
+          "ŞEHİR MERKEZİ VE YEREL PAZARLAR"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-006",
+        "heading": "Düzce Çarşıları ve Alışveriş Sokakları",
+        "paragraphs": [
+          "Cadde mağazalarını, günlük alışveriş noktalarını ve yöresel pazarları keşfedin.",
+          "ŞEHİR MERKEZİ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-007",
+        "heading": "İstanbul Caddesi ve Düzce Çarşısı",
+        "paragraphs": [
+          "İstanbul Caddesi, Düzce merkezde mağazaları ve çeşitli şehir işletmelerini keşfetmek isteyenler için önemli alışveriş güzergâhlarından biridir. Cadde boyunca alışveriş yapabilir, çevredeki işletmeleri inceleyebilir ve gezi rotanızı şehir merkezindeki diğer duraklarla birleştirebilirsiniz. İşletmelerin adresleri ve çalışma saatleri değişebileceğinden ziyaret öncesinde kontrol etmeniz önerilir.",
+          "Caddeye Yol Tarifi →",
+          "GÜNLÜK ALIŞVERİŞ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-008",
+        "heading": "Tuhafiyeciler ve Semt Pazarları",
+        "paragraphs": [
+          "Düzce’de semt pazarları ve tuhafiyeciler; günlük ihtiyaçlar, ev ürünleri, giyim ürünleri ve mevsime göre değişen yerel ürünler için değerlendirilebilir. Pazarların kurulduğu günler ve konumlar mahalleye göre farklılık gösterebilir. Alışveriş planınızı yaparken güncel pazar yerlerini ve çalışma günlerini kontrol edin.",
+          "Yakındaki Pazarları Ara →",
+          "AKÇAKOCA"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-009",
+        "heading": "Akçakoca Yukarı Mahalle Yöresel Pazarı",
+        "paragraphs": [
+          "Akçakoca’da Geleneksel mimarisiyle dikkat çeken tarihi pazar, el emeği ürünleri ve yöresel lezzetleriyle hem ilçe sakinlerinin hem de Akçakoca’yı ziyaret edenlerin uğrak noktaları arasında yer alıyor. Geçmişten günümüze yaşatılan geleneklerin de önemli adreslerinden biri olan Yukarı Mahalle Yöresel Pazarı, Akçakoca’nın kültürel mirasını ve yöresel değerlerini ziyaretçileriyle buluşturuyor.",
+          "Yol Tarifi Al →",
+          "YEREL ÜRETİM"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-010",
+        "heading": "Düzce Yöresel Ürün Satış Noktaları",
+        "paragraphs": [
+          "Fındık, pirinç, bal, yöresel yiyecekler ve el emeği ürünler için şehir merkezindeki satış noktalarını ve ilçelerdeki yerel üreticileri araştırabilirsiniz. Ürünün üretim yeri ve içeriği hakkında satıcıdan bilgi almanız, yöresel alışveriş deneyiminizi daha bilinçli hâle getirir.",
+          "Yöresel Ürünleri Gör →",
+          "DÜZCE’DEN EVE NE GÖTÜRÜLÜR?"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-011",
+        "heading": "Düzce’nin Yöresel Ürünleri",
+        "paragraphs": [
+          "Düzce gezinizde tadabileceğiniz, sevdiklerinize hediye edebileceğiniz veya yerel üreticilerden araştırabileceğiniz ürünleri tanıyın."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-012",
+        "heading": "Akçakoca Sarı Fındığı",
+        "paragraphs": [
+          "Akçakoca Sarı Fındığı (diğer adıyla Mincane), Düzce’nin Akçakoca ilçesi ile sınırlı alanlarda yetişen, 27.02.2019 tarihinde menşe adı türünde coğrafi işaret tescili almış özel bir fındık çeşididir. Akçakoca' ya gittiğinizde mutlaka yemelisiniz."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-013",
+        "heading": "Konuralp Pirinci",
+        "paragraphs": [
+          "Düzce'nin Merkez (Konuralp, Taşköprü, Kaymakçı, Kadıoğlu) ve Çilimli (Esenli, Dikmeli) 'de yetiştirilen, halk arasında \"kasaba pirinci\" olarak bilinen coğrafi işaretli bir pirinç türüdür. Geçmişi 19. yüzyıla (ve Osmanlı Saray Mutfağına) kadar uzanır. 25 Haziran 2019 tarihinde Türk Patent ve Marka Kurumu tarafından menşe adı olarak tescillenmiştir. İnce, uzun taneli ve aromatik bir yapısı vardır. Genellikle mayıs ayında ekilir; eylül ile ekim ayları arasında hasat edilir. Bu pirinçle yapılan, üzerine ince yufka katmanları serilerek sunulan Konuralp pilavı (Kasaba pilavı) yörenin en meşhur şölen yemeğidir.Konuralp'te mutlaka denemelisiniz."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-014",
+        "heading": "Düzce Kestanesi",
+        "paragraphs": [
+          "Düzce Kestanesi (halk arasında bilinen adıyla Kuzu Kestanesi), Düzce ormanlarında doğal olarak yetişen veya aşılama yöntemiyle üretilen, 01.12.2022 tarihinde Türk Patent ve Marka Kurumu tarafından \"Menşe Adı\" türünde tescillenmiş coğrafi işaretli bir tarım ürünüdür.Kolay soyulma, Tatlılık oranı yüksek ve aroması diğer bölgelerin kestanelerine kıyasla oldukça keskindir."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-015",
+        "heading": "Düzce Kestane Kabağı",
+        "paragraphs": [
+          "Düzce Kestane Kabağı (halk arasında bilinen adıyla meşhur Düzce Bal Kabağı), Düzce Ovası'nın alüvyonlu, organik ve mineral maddelerce zengin humuslu topraklarında yetişen ve 27.10.2020 tarihinde Türk Patent ve Marka Kurumu tarafından \"Menşe Adı\" ile tescillenen coğrafi işaretli bir tarım ürünüdür. Düzce kabağına o benzersiz tatlılığını ve kendine has lezzetini veren şey, Batı Karadeniz'in mineral deposu olan killi ve humuslu toprak yapısıdır."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-016",
+        "heading": "Fındıklı Tahin Helvası",
+        "paragraphs": [
+          "Düzce Fındıklı Tahin Helvası (bölgede özellikle Akçakoca ilçesiyle de özdeşleştiği için Akçakoca Fındıklı Helvası olarak da bilinir), 10.02.2022 tarihinde Türk Patent ve Marka Kurumu tarafından \"Mahreç İşareti\" türünde tescillenmiş coğrafi işaretli bir Düzce Lezzetidir.",
+          "Diğer Ürünleri Keşfet →",
+          "Diğer yöresel ürünler:",
+          "Düzce Şırası, Şeker Kamışı Pekmezi, Düzce Acıkası ve yerel üreticilerde bulabileceğiniz farklı yöresel lezzetler.",
+          "Özel ürün:",
+          "Düzce Bıçağı hakkında bilgi edinirken ürünün kullanım amacını ve satış koşullarını kontrol edin.",
+          "DÜZCE’NİN İLÇELERİ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-017",
+        "heading": "İlçelere Göre Alışveriş ve Yöresel Ürünler",
+        "paragraphs": [
+          "Her ilçenin kartına tıklayarak harita üzerinden konum araması ve yol tarifi açabilirsiniz. Yerel üreticileri, pazarları ve yöresel ürün satış noktalarını araştırın."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-018",
+        "heading": "Akçakoca →",
+        "paragraphs": [
+          "Fındık, yöresel gıdalar, el emeği ürünler ve yerel pazarlar. Sahil gezinizle alışveriş rotanızı birleştirebilir, güncel satış noktalarını haritadan araştırabilirsiniz.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-019",
+        "heading": "Konuralp →",
+        "paragraphs": [
+          "Konuralp pirinci ve yerel tarım ürünleri. Üreticileri, satış noktalarını ve yöresel ürün temin edebileceğiniz işletmeleri araştırın.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-020",
+        "heading": "Yığılca →",
+        "paragraphs": [
+          "Bal, köy ürünleri ve yerel üreticiler. Ürünün üretim yeri ve içeriği hakkında satıcıdan bilgi alarak alışverişinizi planlayın.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-021",
+        "heading": "Cumayeri →",
+        "paragraphs": [
+          "Yerel üretim, mevsimlik tarım ürünleri ve yöresel alışveriş seçenekleri. İlçe merkezindeki işletmeleri ve pazarları inceleyin.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-022",
+        "heading": "Gölyaka →",
+        "paragraphs": [
+          "Köy ürünleri, yerel üreticiler ve bölgesel alışveriş seçenekleri. Gezi rotanız üzerindeki satış noktalarını haritadan kontrol edin.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-023",
+        "heading": "Gümüşova →",
+        "paragraphs": [
+          "Yerel üretim ve yöresel ürün seçeneklerini araştırın. İlçe merkezindeki işletmeleri ve çevredeki satış noktalarını keşfedin.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-024",
+        "heading": "Çilimli →",
+        "paragraphs": [
+          "Yerel tarım, mevsimlik ürünler ve yöresel alışveriş seçenekleri. Satıcı ve üreticilerin güncel konumlarını araştırın.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-025",
+        "heading": "Kaynaşlı →",
+        "paragraphs": [
+          "Bölgesel üretim ve yerel ürünler. İlçedeki işletmeleri, pazarları ve alışveriş noktalarını gezi planınıza ekleyin.",
+          "Haritada Aç ve Yol Tarifi Al ↗"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-026",
+        "heading": "Düzce Merkez →",
+        "paragraphs": [
+          "AVM’ler, İstanbul Caddesi, çarşılar, mağazalar ve günlük alışveriş noktaları. Şehir merkezinde alışveriş rotanızı oluşturun.",
+          "Haritada Aç ve Yol Tarifi Al ↗",
+          "DÜZCE’Yİ DAHA FAZLA KEŞFET"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-027",
+        "heading": "Alışverişten Sonra Nereye Gidelim?",
+        "paragraphs": [
+          "Hello My Türkiye’de Düzce gezinizi tamamlayacak diğer rehber sayfalarına geçin.",
+          "YEME İÇME"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-028",
+        "heading": "Düzce Restoranları",
+        "paragraphs": [
+          "Kahvaltı, yöresel yemekler, kebap, pide, kafeler ve farklı yeme-içme seçeneklerini inceleyin.",
+          "Restoranları Keşfet →",
+          "KONAKLAMA"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-029",
+        "heading": "Düzce Otelleri",
+        "paragraphs": [
+          "Gezi planınıza uygun konaklama seçeneklerini ve konumlarını araştırın.",
+          "Otelleri Keşfet →",
+          "GEZİ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-030",
+        "heading": "Düzce Gezilecek Yerler",
+        "paragraphs": [
+          "Doğa, tarih, ilçe gezileri ve ziyaret edilebilecek yerleri keşfedin.",
+          "Gezilecek Yerleri Gör →",
+          "ARAMA"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-031",
+        "heading": "Aradığınız Bilgiyi Bulun",
+        "paragraphs": [
+          "İşletme, otel, restoran veya gezilecek yer adını üstteki site içi arama alanına yazın.",
+          "Site Ana Sayfası →"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-shopping-032",
+        "heading": "Düzce’de İşletmeniz mi Var?",
+        "paragraphs": [
+          "Mağazalar, yerel üreticiler ve yöresel ürün satıcıları için Hello My Türkiye’de tanıtım fırsatlarını değerlendirin.",
+          "İletişime Geç →",
+          "İşletme bilgileri, mağaza sayıları, ürünler ve çalışma saatleri zamanla değişebilir. Yayına almadan önce işletme bilgilerini doğrulayın. Fotoğraflar temsili olabilir."
+        ],
+        "links": [],
+        "source_motifs": []
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.google.com/search?q=D%C3%BCzce+y%C3%B6resel+%C3%BCr%C3%BCnler",
+        "source_label": "Diğer Ürünleri Keşfet →"
+      }
+    ]
+  },
+  "en": {
+    "title": null,
+    "summary": null,
+    "content": null,
+    "editorial_status": null,
+    "sections": [
+      {
+        "id": "81-shopping-001",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-002",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-003",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-004",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-005",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-006",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-007",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-008",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-009",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-010",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-011",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-012",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-013",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-014",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-015",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-016",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-017",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-018",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-019",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-020",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-021",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-022",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-023",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-024",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-025",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-026",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-027",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-028",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-029",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-030",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-031",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-shopping-032",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.google.com/search?q=D%C3%BCzce+y%C3%B6resel+%C3%BCr%C3%BCnler",
+        "source_label": null
+      }
+    ]
+  }
+}

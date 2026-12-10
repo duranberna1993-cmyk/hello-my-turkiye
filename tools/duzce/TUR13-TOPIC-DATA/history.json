@@ -1,0 +1,3955 @@
+{
+  "tur13_candidate_meta": {
+    "generated_from_commit": "adef030",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Duzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
+    "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
+    "topic": "history",
+    "schema_target": "hmt-history-city-v1",
+    "contract_reference": "data/history/bartin.json",
+    "tr_source": {
+      "page_id": 1003,
+      "slug": "duzce-tarih-kultur",
+      "title": "Düzce Tarih & Kültür",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "section_count": 120,
+    "note": "Kaynak 120+ başlık olduğu için bölüm sayısı yüksektir; editoryal birleştirme sonraki veri aşamasında yapılabilir."
+  },
+  "photo_references": [
+    {
+      "path_or_url": "uploads/2026/10/duzce-tarih.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Konuralp_village_7441-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Prusias_ad_Hypium_07-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Prusias_ad_Hypium_03-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Prusias_ad_Hypium_02-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Konuralp_village_7444-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Prusias_ad_Hypium_04-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Prusias_ad_Hypium_05-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Konuralp_Grave_of_Haci_Ali_and_Konuralp_Bey_7417-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/Konuralp_museum_7446-scaled.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/357439%2Cakcakoca-ceneviz-kalesi-2jpg.png",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/254285%2Csu-kemerleri-13jpg.png",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.ktb.gov.tr/Resim/249965%2Chemsin-camiiduzce-il-kultur-ve-turizm-mudurlugu-38jpg.png",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "uploads/2026/10/DUZCE-SARIKAYA-MAGARASI-GULCAN-ACAR-3-kopya.jpeg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [
+    {
+      "url": "https://muze.gov.tr/MuseumPass",
+      "source_label": "🎫 MüzeKart Al"
+    }
+  ],
+  "tr": {
+    "hero_title": "Düzce'nin Binlerce Yıllık Tarihine Hoş Geldiniz",
+    "hero_lead": "Düzce, bugünkü modern şehir kimliğinin altında Helenistik, Roma, Bizans, Osmanlı ve Cumhuriyet dönemlerinin izlerini taşıyan özel bir coğrafyadır. Özellikle Konuralp'teki Prusias ad Hypium Antik Kenti, Düzce tarihinin en önemli arkeolojik miraslarından biridir. Antik tiyatro, surlar, Atlı Kapı, Roma Köprüsü ve su kemerleri bu geçmişin günümüzde görülebilen parçalarıdır.",
+    "intro": "Düzce Tarihine Hızlı Bakış",
+    "closing": "",
+    "sections": [
+      {
+        "id": "81-history-001",
+        "heading": "Geçmişten Bugüne",
+        "paragraphs": [
+          "MÖ 3. yy",
+          "Prusias ad Hypium tarihinin uzandığı dönem",
+          "Helenistik",
+          "Antik kent ve kültürel gelişim dönemi",
+          "Roma",
+          "Tiyatro, köprü, surlar ve su yapıları",
+          "9 Aralık 1999",
+          "Düzce'nin Türkiye'nin 81. ili olması",
+          "Tarih Yolculuğu"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "🇹🇷"
+        ]
+      },
+      {
+        "id": "81-history-002",
+        "heading": "Düzce'nin Tarihi Dönemleri",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-003",
+        "heading": "🏺 Antik Çağ ve Bitinya",
+        "paragraphs": [
+          "Düzce ve çevresi antik dönemde Bitinya coğrafyasının önemli yerleşim alanlarından biri oldu. Bugünkü Konuralp'te gelişen Prusias ad Hypium kenti, bölgenin en önemli antik merkezlerinden biri haline geldi."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-004",
+        "heading": "🏛️ Helenistik Dönem",
+        "paragraphs": [
+          "Prusias ad Hypium'un gelişiminde Helenistik dönem önemli bir yere sahiptir. Antik kentte tiyatro, surlar ve farklı kamusal yapılar bu dönemin şehirleşme izlerini günümüze taşımaktadır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-005",
+        "heading": "🦅 Roma Dönemi",
+        "paragraphs": [
+          "Roma döneminde kent önemli bir gelişim gösterdi. Tiyatro yeniden düzenlendi, mimari yapılar zenginleşti ve Roma Köprüsü, su tesisleri ile sur yapıları kentin gelişmiş şehir kimliğini ortaya koydu."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-006",
+        "heading": "✝️ Bizans Dönemi",
+        "paragraphs": [
+          "Roma İmparatorluğu'nun bölünmesinden sonra bölge Doğu Roma yani Bizans yönetiminde kaldı. Konuralp çevresinde yapılan arkeolojik çalışmalar, antik kentin Bizans döneminde de önemini koruduğunu gösteren buluntular ortaya çıkarmıştır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-007",
+        "heading": "⚔️ Osmanlı Dönemi",
+        "paragraphs": [
+          "Düzce ve çevresi Osmanlı döneminde yeni bir siyasi ve kültürel kimlik kazandı. Konuralp Bey'in bölgeyi Osmanlı hakimiyetine katmasıyla birlikte yerleşimlerde yeni bir dönem başladı."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-008",
+        "heading": "🇹🇷 Cumhuriyet Dönemi",
+        "paragraphs": [
+          "Cumhuriyet döneminde Düzce hızla gelişti. 17 Ağustos ve 12 Kasım 1999 depremlerinin ardından şehir yeniden yapılanma sürecine girdi ve 9 Aralık 1999 tarihinde Türkiye'nin 81. ili oldu.",
+          "Düzce'nin Arkeolojik Kalbi"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-009",
+        "heading": "Prusias ad Hypium Antik Kenti",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-010",
+        "heading": "🏛️ Konuralp'in Antik Kenti",
+        "paragraphs": [
+          "Konuralp'te bulunan Prusias ad Hypium Antik Kenti'nin tarihi MÖ 3. yüzyıla kadar uzanmaktadır. Kentin geçmişte Hypios ve Kieros adlarıyla anıldığı, daha sonra Prusias adını aldığı bilinmektedir.",
+          "Günümüzde antik kentte tiyatro, akropol, su kemerleri, Atlı Kapı, surlar, Roma Köprüsü ve başka arkeolojik kalıntılar görülebilmektedir.",
+          "🏛️ Antik tiyatro",
+          "🏰 Atlı Kapı ve surlar"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-011",
+        "heading": "🌉 Roma Köprüsü",
+        "paragraphs": [
+          "💧 Su kemerleri",
+          "🏺 Arkeolojik buluntular",
+          "📸 Fotoğraf noktaları",
+          "📍 Antik Kente Git",
+          "Antik Kentin Yapıları"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-012",
+        "heading": "Geçmişten Kalan Taş İzler",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-013",
+        "heading": "🏛️ Antik Tiyatro",
+        "paragraphs": [
+          "Helenistik dönemde başlayan ve Roma döneminde geliştirilen tiyatro, Prusias ad Hypium'un en önemli yapılarından biridir.",
+          "Helenistik",
+          "Roma",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-014",
+        "heading": "🏰 Atlı Kapı & Surlar",
+        "paragraphs": [
+          "Antik kentin giriş kapısı ve surları, farklı dönemlerden izler taşıyan önemli kültür varlıkları arasındadır.",
+          "Antik Kent",
+          "Surlar",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-015",
+        "heading": "🏘️ Tarihi Konuralp",
+        "paragraphs": [
+          "Günümüz Konuralp yerleşimi, antik kentin bulunduğu tarihi coğrafyanın üzerinde yaşayan kültür mirasını günümüze taşır.",
+          "Konuralp",
+          "Kültür",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-016",
+        "heading": "🎨 Orpheus Mozaiği",
+        "paragraphs": [
+          "Konuralp'in arkeolojik mirasında Roma dönemine ait mozaikler önemli bir yer tutar. Orpheus ve mevsim tasvirleri dikkat çeken eserler arasındadır.",
+          "Roma",
+          "Mozaik",
+          "📍 Müzeye Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-017",
+        "heading": "⚔️ Osmanlı İzleri",
+        "paragraphs": [
+          "Konuralp'teki antik mirasın yanında Osmanlı dönemine ait tarihsel izler de bölgenin kültürel katmanlarını tamamlamaktadır.",
+          "Osmanlı",
+          "Tarih",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-018",
+        "heading": "🕌 Konuralp Bey & Hacı Ali",
+        "paragraphs": [
+          "Konuralp'te bulunan mezar alanı, bölgenin Osmanlı dönemine uzanan tarihsel hafızasının önemli noktalarından biridir.",
+          "Osmanlı",
+          "Konuralp",
+          "📍 Konuma Git",
+          "Arkeoloji & Etnografya"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-019",
+        "heading": "Konuralp Müzesi",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-020",
+        "heading": "🏺 Düzce'nin Hafızası",
+        "paragraphs": [
+          "Konuralp Müzesi, Prusias ad Hypium Antik Kenti'nden çıkan eserlerin yanı sıra bölgenin arkeolojik ve etnografik mirasını ziyaretçilere tanıtır.",
+          "Müzede arkeoloji, etnografya ve taş eserler salonlarının yanı sıra sikke bölümleri bulunmaktadır. Tykhe Heykeli ve Orpheus Mozaiği müzenin öne çıkan eserleri arasındadır.",
+          "🎫 Müze Giriş Bilgileri",
+          "MüzeKart:",
+          "Girişte kullanılabilir. Kartsız ziyaretçiler için T.C. Kültür ve Turizm Bakanlığı bilet tarifesi uygulanır.",
+          "Ücretsiz Giriş:",
+          "18 yaş ve altı ile 65 yaş ve üstü T.C. vatandaşları müzeyi ücretsiz ziyaret edebilir.",
+          "📍 Konuralp Müzesi'ne Git",
+          "Sadece Antik Kent Değil"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-021",
+        "heading": "Düzce Kültürünü Oluşturan Değerler",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-022",
+        "heading": "Arkeoloji",
+        "paragraphs": [
+          "Antik kentler, arkeolojik kazılar, mozaikler ve tarihi eserler."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-023",
+        "heading": "Dini Miras",
+        "paragraphs": [
+          "Camiler, türbeler, mezarlıklar ve farklı dönemlerden dini yapılar."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "🏘️"
+        ]
+      },
+      {
+        "id": "81-history-024",
+        "heading": "Geleneksel Yaşam",
+        "paragraphs": [
+          "Köy yaşamı, geleneksel evler, yerel üretim ve günlük kültür."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-025",
+        "heading": "Yöresel Mutfak",
+        "paragraphs": [
+          "Düzce'nin farklı topluluklardan beslenen zengin yemek kültürü."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-026",
+        "heading": "Halk Kültürü",
+        "paragraphs": [
+          "Gelenekler, halk oyunları, el sanatları ve yerel kültürel etkinlikler."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-027",
+        "heading": "Köy Kültürü",
+        "paragraphs": [
+          "Tarım, hayvancılık, yerel ürünler ve kırsal yaşam kültürü."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-028",
+        "heading": "Sanat",
+        "paragraphs": [
+          "Geleneksel sanatlar ve modern kültür etkinlikleri Düzce'nin kültürünü zenginleştirir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-029",
+        "heading": "Kültürel Hafıza",
+        "paragraphs": [
+          "Geçmişten bugüne aktarılan hikâyeler, kişiler, yapılar ve yerel değerler.",
+          "Kültür Envanteri"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-030",
+        "heading": "Düzce'de Görülebilecek Tarihi Noktalar",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-031",
+        "heading": "🏛️ Prusias ad Hypium",
+        "paragraphs": [
+          "Antik tiyatro, surlar, Atlı Kapı, Roma Köprüsü ve diğer arkeolojik kalıntılarıyla Düzce'nin en önemli tarih duraklarından biridir.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-032",
+        "heading": "💧 Kemerkasım Su Kemerleri",
+        "paragraphs": [
+          "Antik dönemin su altyapısına ilişkin önemli kalıntılardan biri olan su kemerleri Kemerkasım çevresinde bulunmaktadır.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-033",
+        "heading": "🌉 Roma Köprüsü",
+        "paragraphs": [
+          "Prusias ad Hypium çevresindeki Roma döneminden kalan önemli mimari kalıntılardan biridir.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-034",
+        "heading": "🏰 Atlı Kapı",
+        "paragraphs": [
+          "Antik kentin giriş kapısı olan Atlı Kapı, üzerinde at tasviri ve Grekçe yazıt bulunan önemli bir kültür varlığıdır.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-035",
+        "heading": "🕌 Konuralp Bey Türbesi",
+        "paragraphs": [
+          "Düzce'nin Osmanlı dönemine ilişkin tarihsel hafızasının önemli duraklarından biridir.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-036",
+        "heading": "🏺 Konuralp Müzesi",
+        "paragraphs": [
+          "Arkeolojik ve etnografik eserleri incelemek, antik kentin hikâyesini daha yakından anlamak isteyenler için önemli bir duraktır.",
+          "📍 Konuma Git"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-037",
+        "heading": "🏘️ Konuralp: Antik Kentten Yaşayan Kültüre",
+        "paragraphs": [
+          "Konuralp yalnızca arkeolojik kalıntılarıyla değil, günümüzde yaşayan mahalle dokusu, geleneksel yaşam izleri ve çevresindeki kültürel mirasla da Düzce'nin özel bölgelerinden biridir. Antik tiyatrodan müzeye, tarihi yapılardan günlük yaşama uzanan bu bütünlük, ziyaretçiye farklı dönemleri aynı gezi içinde görme fırsatı sunar.",
+          "Tarih Meraklıları İçin"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-038",
+        "heading": "Düzce'de Tarih Gezisi Nasıl Yapılır?",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-039",
+        "heading": "🕘 Sabah",
+        "paragraphs": [
+          "Güne Konuralp'te başlayın. Antik kent çevresini ve Prusias ad Hypium tiyatrosunu keşfedin."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-040",
+        "heading": "🏺 Öğle Öncesi",
+        "paragraphs": [
+          "Atlı Kapı, surlar ve Roma döneminden kalan yapıların bulunduğu alanları gezerek antik kentin hikâyesini tamamlayın."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-041",
+        "heading": "🍴 Öğle",
+        "paragraphs": [
+          "Konuralp ve Düzce merkezde yöresel yemekleri deneyerek kültür gezisine gastronomi molası ekleyin."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-042",
+        "heading": "🏺 Öğleden Sonra",
+        "paragraphs": [
+          "Konuralp Müzesi'ni ziyaret ederek antik kentte bulunan eserleri ve bölgenin kültürel geçmişini inceleyin."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-043",
+        "heading": "🌆 Akşam",
+        "paragraphs": [
+          "Düzce merkezde şehir yaşamını keşfedin; ardından restoran veya kafelerde günü tamamlayın."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-044",
+        "heading": "📸 Fotoğraf",
+        "paragraphs": [
+          "Antik tiyatro, tarihi taş yapılar, Konuralp çevresi ve geleneksel yerleşim dokusu fotoğraf için değerlendirilebilir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-045",
+        "heading": "🏛️ Kültürel Mirası Koruyalım",
+        "paragraphs": [
+          "Tarihi alanları ziyaret ederken yapıların üzerine yazı yazmamak, taşlara zarar vermemek, arkeolojik eserleri yerinden oynatmamak ve ziyaret alanlarının kurallarına uymak önemlidir. Tarihi miras yalnızca bugünün değil, gelecek nesillerin de ortak değeridir.",
+          "⚠️ Ziyaret Öncesi",
+          "Müze, ören yeri ve tarihi alanların ziyaret saatleri ile giriş koşulları dönemsel olarak değişebilir. Ziyaret öncesinde ilgili resmi kurumların güncel bilgilerini kontrol edin.",
+          "Düzce'deki Konuralp Müzesi girişinde MüzeKart geçerlidir.",
+          "MüzeKart:",
+          "Girişte kullanılabilir, kartsız ziyaretçiler için ise T.C. Kültür ve Turizm Bakanlığı bilet tarifesi uygulanır.",
+          "Ücretsiz Giriş:",
+          "18 yaş ve altı ile 65 yaş ve üstü T.C. vatandaşları müzeyi ücretsiz ziyaret edebilir.",
+          "🎫 MüzeKart Al",
+          "Karadeniz'in Tarihi Kapısı"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-046",
+        "heading": "Akçakoca Ceneviz Kalesi",
+        "paragraphs": [
+          "Düzce'nin Karadeniz kıyısındaki en güçlü tarihî simgelerinden biri olan Ceneviz Kalesi, deniz ulaşımı, savunma ve kıyı yerleşimi tarihini aynı noktada buluşturur.",
+          "Akçakoca • Karadeniz"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-047",
+        "heading": "Ceneviz Kalesi ve denize açılan tarih",
+        "paragraphs": [
+          "Kale, Akçakoca'nın batısında, iki koy arasında denize hâkim kayalık bir alan üzerinde yer alır. Yapının kesin inşa tarihi bugün için kesin olarak belirlenmiş değildir.",
+          "13. yüzyılın başlarında Cenevizlilerin bölgede yaptığı düzenlemelerle kale yeniden güçlendirilmiş ve Karadeniz ticaret yollarının önemli savunma noktalarından biri hâline gelmiştir.",
+          "📍 Haritada Gör",
+          "🏛️ UNESCO Dünya Mirası Geçici Listesi",
+          "Akçakoca Ceneviz Kalesi, 15 Nisan 2013 tarihinde “Akdeniz'den Karadeniz'e Kadar Ceneviz Ticaret Yolu Üzerindeki Tahkimat ve Surlu Yerleşimler” başlığı altında UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır.",
+          "Roma Dönemi"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-048",
+        "heading": "Kemerkasım Su Kemerleri & Roma Köprüsü",
+        "paragraphs": [
+          "Konuralp çevresindeki antik su sistemi, Prusias ad Hypium'un mühendislik seviyesini gösteren en önemli kalıntılar arasındadır.",
+          "Antik Prusias ad Hypium"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-049",
+        "heading": "Suyu taşıyan Roma mühendisliği",
+        "paragraphs": [
+          "Kemerkasım mevkiindeki su kemerleri, antik kentin su ihtiyacını karşılayan sistemin önemli parçalarındandır. Günümüze ulaşan bölümde 11 kemer ayağı görülebilmektedir.",
+          "Konuralp'teki Roma Köprüsü ise Roma dönemine tarihlenen, beyaz mermer blokların harç kullanılmadan birbirine geçirilmesiyle oluşturulmuş dikkat çekici bir yapıdır.",
+          "📍 Kemerkasım'ı Haritada Gör",
+          "Konuralp Arkeolojisi"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-050",
+        "heading": "Orpheus Mozaiği & Tykhe",
+        "paragraphs": [
+          "Prusias ad Hypium'un Roma dönemine ait sanat eserleri, Konuralp'in yalnızca bir antik tiyatrodan ibaret olmadığını gösteren önemli arkeolojik miraslar arasındadır.",
+          "ROMA DÖNEMİ"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-051",
+        "heading": "Orpheus Mozaiği",
+        "paragraphs": [
+          "Yaklaşık 45 m² büyüklüğündeki Roma dönemi taban mozaiğinde Orpheus, çevresindeki hayvanlar ve mevsimleri temsil eden figürler yer alır. Konuralp arkeolojisinin en dikkat çekici eserlerinden biridir.",
+          "ANTİK KENT"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-052",
+        "heading": "Prusias ad Hypium",
+        "paragraphs": [
+          "Antik tiyatro, Roma köprüsü, Atlı Kapı, su kemerleri ve arkeolojik eserleriyle Konuralp, Düzce'nin antik geçmişini yerinde keşfetmek için en önemli duraklardan biridir.",
+          "ARKEOLOJİ"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-053",
+        "heading": "Tykhe",
+        "paragraphs": [
+          "Prusias ad Hypium'un önemli heykel buluntularından Tykhe'nin orijinali İstanbul Arkeoloji Müzeleri'nde korunmaktadır. Düzce'deki müzede ise eserin kalıp/kopya uygulaması sergilenmektedir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-054",
+        "heading": "🍇 Prusias ad Hypium'da Dionysos İzleri",
+        "paragraphs": [
+          "Antik tiyatro kazıları sırasında Dionysos kültüyle ilişkili bir alanın ortaya çıkarılması, Prusias ad Hypium'un yalnızca tiyatro mimarisi açısından değil, antik dönemin sosyal ve dinsel hayatı açısından da araştırılmaya devam eden önemli bir merkez olduğunu göstermektedir.",
+          "Ahşap Mimari"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-055",
+        "heading": "Düzce'nin Çantı Camileri",
+        "paragraphs": [
+          "Düzce'nin özellikle Akçakoca çevresinde görülen çantı camileri, ahşap yapı geleneğinin günümüze ulaşmış değerli örnekleridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-056",
+        "heading": "Hemşin Köyü Camii",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-057",
+        "heading": "Çivi kullanılmadan kurulan ahşap mimari",
+        "paragraphs": [
+          "Çantı tekniğinde ahşap kütükler birbirine geçme ve kertme yöntemleriyle bağlanır. Bu nedenle geleneksel yapılarda taşıyıcı sistemde çivi kullanımına ihtiyaç duyulmaz.",
+          "Hemşin Köyü Camii, 1877 Osmanlı-Rus Savaşı sonrasında Artvin yöresinden bölgeye gelen Hemşin topluluğunun kültürel mirasıyla ilişkilendirilen yaklaşık 150 yıllık önemli bir ahşap mimari örneğidir.",
+          "📍 Hemşin Camii'ni Gör",
+          "AKÇAKOCA"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-058",
+        "heading": "Orhan Gazi Camii",
+        "paragraphs": [
+          "Düzce'nin ahşap cami geleneği içerisinde anılan tarihî yapılardan biridir.",
+          "KÖY MİMARİSİ"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-059",
+        "heading": "Uğurlu Köyü Yeni Meze Camii",
+        "paragraphs": [
+          "Geleneksel ahşap yapı tekniğinin Düzce'deki örnekleri arasında yer alır.",
+          "AHŞAP MİRAS"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-060",
+        "heading": "Cumayeri ve çevresindeki camiler",
+        "paragraphs": [
+          "Cumayeri Yeni Camii, Büyük Yeni Camii, Tepeköy Camii ve Göktepe Köyü Camii gibi yapılar geleneksel ahşap mimari mirasının izlerini taşır.",
+          "Yığılca • Doğal Miras"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-061",
+        "heading": "Sarıkaya Mağarası",
+        "paragraphs": [
+          "Düzce'nin tarihî mirası yalnızca insan yapımı eserlerden oluşmaz. Yığılca'nın mağaraları ve kanyonları da bölgenin milyonlarca yıllık doğal geçmişinin bir parçasıdır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-062",
+        "heading": "Karstik dünyanın derinliklerinde",
+        "paragraphs": [
+          "Sarıkaya Mağarası'nın toplam uzunluğu yaklaşık 717 metre, ana galerisi ise yaklaşık 510 metredir. Mağaranın bazı bölümlerinde genişlik yaklaşık 80 metreye, yükseklik ise 75 metreye ulaşabilmektedir.",
+          "Mağarada fosil ve genç damlataş oluşumları birlikte görülebilir. Alan, doğal sit ve hassas korunacak alan statüleriyle koruma altındadır.",
+          "📍 Sarıkaya Mağarası",
+          "⚠️ Doğal alanları koruyarak ziyaret edin",
+          "Mağara ve kanyonlarda doğal oluşumlara dokunmamak, işaretli güzergâhların dışına çıkmamak ve çevreye atık bırakmamak, bu hassas doğal mirasın gelecek nesillere aktarılması için önemlidir.",
+          "Dağlar • Ormanlar • Kanyonlar"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-063",
+        "heading": "Yığılca'nın Doğal ve Kültürel Mirası",
+        "paragraphs": [
+          "Düzce'nin ormanlarla kaplı ilçelerinden Yığılca; mağaraları, kanyonları, akarsuları, yaşlı ağaçları ve köy kültürüyle keşfedilmeyi bekleyen doğal bir miras alanıdır.",
+          "KALE"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-064",
+        "heading": "Asar Kalesi",
+        "paragraphs": [
+          "Kayalık bir yükselti üzerinde yer alan Asar Kalesi, Yığılca'nın tarihî ve doğal peyzajını birlikte deneyimleyebileceğiniz noktalardan biridir.",
+          "📍 Haritada Gör",
+          "MAĞARA"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-065",
+        "heading": "Gökçeağaç Mağarası",
+        "paragraphs": [
+          "Yığılca'nın mağara zenginliğinin önemli parçalarından biri olan Gökçeağaç çevresi doğal keşif rotalarıyla birlikte değerlendirilebilir.",
+          "KANYON"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-066",
+        "heading": "Geyiklibel & Yılançatı",
+        "paragraphs": [
+          "Kanyonlar, ormanlık vadiler ve akarsu peyzajları Yığılca'nın doğa turizmi potansiyelinin önemli parçalarını oluşturur.",
+          "🗣️ Asar Kalesi hakkında yerel rivayetler",
+          "Asar Kalesi çevresinde gizli geçitler, tüneller, saklı hazineler veya su düzenekleriyle ilgili çeşitli yerel anlatılar bulunabilir. Bu anlatılar kültürel hafızanın bir parçası olarak aktarılmalı; arkeolojik olarak doğrulanmış bilgilerle karıştırılmamalıdır.",
+          "Gölyaka • Sulak Alan"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-067",
+        "heading": "Efteni Gölü ve Doğal Yaşam",
+        "paragraphs": [
+          "Efteni Gölü, Düzce'nin doğal mirasında özel bir yere sahip sulak alanlardan biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-068",
+        "heading": "🦆 Kuşların göç yolundaki önemli durak",
+        "paragraphs": [
+          "Efteni Gölü, özellikle göçmen kuşlar açısından önemli bir sulak alan ve gözlem noktasıdır. Alan 1992 yılından itibaren yaban hayatının korunmasına yönelik koruma statüleriyle değerlendirilmiş; kuş ve bitki gözlemi açısından önemli bir doğal ortam oluşturmuştur.",
+          "📍 Efteni Gölü'nü Haritada Gör",
+          "Düzce'nin İlçeleri"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-069",
+        "heading": "Her İlçede Farklı Bir Hikâye",
+        "paragraphs": [
+          "Düzce'nin tarihî ve kültürel mirası merkezle sınırlı değildir. İlçelerin köyleri, mimarisi, üretim gelenekleri ve doğal alanları ilin kültürel mozaiğini tamamlar."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-070",
+        "heading": "🌲 Yığılca",
+        "paragraphs": [
+          "Ormanları, Sarıkaya ve Gökçeağaç mağaraları, kanyonları, yaşlı ağaçları ve doğal yaşam alanlarıyla öne çıkar."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-071",
+        "heading": "🌊 Gölyaka",
+        "paragraphs": [
+          "Efteni Gölü, göçmen kuşlar, sulak alan ekosistemi ve Kafkas kültür mirasının izleriyle farklı bir karakter taşır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-072",
+        "heading": "🪵 Cumayeri",
+        "paragraphs": [
+          "Melen Nehri, geleneksel köy dokusu, ahşap mimari ve geçmişte kullanılan su değirmenleriyle kültürel birikime sahiptir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-073",
+        "heading": "🌿 Gümüşova",
+        "paragraphs": [
+          "Dedekoru çevresi, orman dokusu ve kırsal yerleşim kültürü ilçenin tarihî ve doğal karakterinin parçalarıdır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-074",
+        "heading": "🏔️ Kaynaşlı",
+        "paragraphs": [
+          "Bolu Dağı geçişi, tarihî ulaşım güzergâhları, yaylalar ve dağ kültürü ilçenin kimliğinde önemli yer tutar."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-075",
+        "heading": "💧 Çilimli",
+        "paragraphs": [
+          "Akarsular, eski su değirmenleri, köy yaşamı ve geleneksel üretim zanaatları ilçenin kırsal kültürünün parçalarıdır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-076",
+        "heading": "🏖️ Akçakoca",
+        "paragraphs": [
+          "Karadeniz kıyısı, antik Dia/Diapolis geçmişi, Ceneviz Kalesi, Fakıllı Mağarası, Hemşin Köyü Camii ve tarihî Yukarı Mahalle ile Düzce'nin deniz ve kültür turizminin merkezlerinden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-077",
+        "heading": "🏛️ Konuralp",
+        "paragraphs": [
+          "Prusias ad Hypium antik kenti, tiyatro, Roma köprüsü, su kemerleri, müze ve arkeolojik buluntularıyla Düzce'nin antik geçmişinin kalbidir.",
+          "Yaşayan Kültür"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-078",
+        "heading": "Düzce'nin Kültürel Mozaiği",
+        "paragraphs": [
+          "Düzce'nin bugünkü kültürel yapısı, farklı dönemlerde bölgeye yerleşen toplulukların geleneklerinin bir araya gelmesiyle şekillenmiştir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-079",
+        "heading": "Çerkes Kültürü",
+        "paragraphs": [
+          "Müzik, dans, mutfak ve sosyal geleneklerde güçlü izler bırakan kültürel miras."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-080",
+        "heading": "Abhaz Kültürü",
+        "paragraphs": [
+          "Düzce'nin kültürel çeşitliliğinde önemli yer tutan Kafkas topluluklarından biri."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-081",
+        "heading": "Laz Kültürü",
+        "paragraphs": [
+          "Karadeniz bağlantılı göçlerin ve toplulukların oluşturduğu kültürel çeşitliliğin bir parçası."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "⛰️"
+        ]
+      },
+      {
+        "id": "81-history-082",
+        "heading": "Gürcü Kültürü",
+        "paragraphs": [
+          "Geleneksel mutfak, aile kültürü ve yerleşim dokusunda izleri görülen topluluk mirası."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-083",
+        "heading": "Hemşin Kültürü",
+        "paragraphs": [
+          "Özellikle Akçakoca çevresindeki mimari ve topluluk tarihinin önemli unsurlarından biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-084",
+        "heading": "Manav Kültürü",
+        "paragraphs": [
+          "Düzce ve özellikle Akçakoca çevresinin yerleşik yerel kültürünün önemli unsurlarındandır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-085",
+        "heading": "Yöresel Mutfak",
+        "paragraphs": [],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-086",
+        "heading": "Düzce'nin Tarihi Mutfağı",
+        "paragraphs": [
+          "Düzce mutfağı; Karadeniz, Kafkas, Balkan ve yerel Anadolu geleneklerinin buluştuğu zengin bir gastronomi kültürüne sahiptir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-087",
+        "heading": "İsli Abhaz Peyniri",
+        "paragraphs": [
+          "Kafkas mutfak kültürünün Düzce'deki önemli lezzetlerinden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "🌶️"
+        ]
+      },
+      {
+        "id": "81-history-088",
+        "heading": "Acıka",
+        "paragraphs": [
+          "Kafkas mutfak kültürünün baharatlı ve yoğun aromalı geleneksel ürünlerinden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-089",
+        "heading": "Haluj",
+        "paragraphs": [
+          "Kafkas mutfağının hamur işi geleneklerinden biri olan haluj, Düzce'de yaşayan kültürlerin mutfak mirasını yansıtır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-090",
+        "heading": "Çerkes Tavuğu",
+        "paragraphs": [
+          "Düzce'nin Kafkas mutfağı mirası içinde en bilinen geleneksel yemeklerden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-091",
+        "heading": "Düzce Köftesi",
+        "paragraphs": [
+          "2017 yılında coğrafi işaretle tescillenen Düzce Köftesi, hazırlanışında ekmek yerine mısır unu kullanılmasıyla dikkat çeker."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-092",
+        "heading": "Akçakoca Melengücceği",
+        "paragraphs": [
+          "Akçakoca'nın coğrafi işaretli geleneksel tatlısıdır. Yüzyıllara uzanan yerel mutfak geleneğiyle ilişkilendirilir ve dartı, ceviz/fındık gibi yöresel ürünlerle hazırlanır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-093",
+        "heading": "🍚 Konuralp Pirinci ve Yerel Ürünler",
+        "paragraphs": [
+          "Düzce'nin gastronomik mirası yalnızca yemeklerden oluşmaz. Konuralp Pirinci, Düzce Kestane Kabağı, Düzce Kestane Balı, Düzce Şırası, Akçakoca Mancarlı Pide, Akçakoca Sarı Fındığı ve farklı yöresel ürünler ilin gastronomik kimliğini oluşturur."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-094",
+        "heading": "Dia / Diapolis'ten Günümüze",
+        "paragraphs": [
+          "Akçakoca'nın tarihî geçmişi antik dönemlere kadar uzanır. Karadeniz kıyısındaki konumu, burayı farklı dönemlerde önemli bir kıyı yerleşimi hâline getirmiştir.",
+          "ANTİK DÖNEM"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-095",
+        "heading": "Dia / Diapolis",
+        "paragraphs": [
+          "Akçakoca çevresi antik dönem kaynaklarında Dia veya Diapolis adıyla ilişkilendirilen tarihî kıyı yerleşim alanlarından biridir.",
+          "TARİHÎ MAHALLE"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-096",
+        "heading": "Yukarı Mahalle",
+        "paragraphs": [
+          "Cumbalı geleneksel evleri, yerel pazar kültürü, Melengücceği, mancarlı pide ve el sanatlarıyla Akçakoca'nın yaşayan tarihî dokusunu yansıtır.",
+          "DOĞAL MİRAS"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-097",
+        "heading": "Fakıllı Mağarası",
+        "paragraphs": [
+          "Akçakoca'nın doğal miras rotalarının önemli duraklarından biri olan Fakıllı Mağarası, ilçe tarihini doğal çevreyle birlikte keşfetmek isteyen ziyaretçilere farklı bir deneyim sunar."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-098",
+        "heading": "🏛️ Konuralp Bey ve Düzce'nin Türk-İslam Dönemi",
+        "paragraphs": [
+          "Düzce'nin tarihî gelişiminde Konuralp Bey önemli bir yere sahiptir. Resmî tarih anlatımında Konuralp Bey'in 1323 yılında bölgeyi Türk-İslam hâkimiyetine kattığı belirtilmektedir.",
+          "Akçakoca Bey'in ise Akçakoca çevresini 1319 yılında aldığı belirtilmektedir. Böylece Düzce'nin bugünkü yerleşim coğrafyasında Türk hâkimiyetinin oluşum sürecinin önemli aşamaları ortaya çıkar.",
+          "Hello My Türkiye Önerisi"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-099",
+        "heading": "Düzce Kültür Mirası Rotası",
+        "paragraphs": [
+          "Tarih, arkeoloji, mimari, doğa ve yöresel mutfağı tek rotada birleştirmek isteyenler için örnek bir keşif planı.",
+          "09:00"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-100",
+        "heading": "Konuralp Antik Tiyatro",
+        "paragraphs": [
+          "Prusias ad Hypium'un antik tiyatrosu ve çevresindeki arkeolojik alanlarla güne başlayın.",
+          "10:30"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-101",
+        "heading": "Konuralp Müzesi",
+        "paragraphs": [
+          "Antik kentten çıkarılan arkeolojik eserleri ve Düzce'nin tarihî koleksiyonlarını keşfedin.",
+          "12:30"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-102",
+        "heading": "Konuralp Mutfağı",
+        "paragraphs": [
+          "Yerel yemekler ve özellikle Konuralp yöresinin gastronomik ürünleriyle öğle molası verin.",
+          "14:00"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-103",
+        "heading": "Hemşin Köyü Camii",
+        "paragraphs": [
+          "Geleneksel çantı tekniğinin önemli örneklerinden birini yerinde görün.",
+          "16:00"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-104",
+        "heading": "Akçakoca Ceneviz Kalesi",
+        "paragraphs": [
+          "Karadeniz kıyısında tarihî kale, koylar ve deniz manzarasını birlikte keşfedin.",
+          "19:00"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-105",
+        "heading": "Akçakoca Akşamı",
+        "paragraphs": [
+          "Sahil, yerel mutfak ve Melengücceği gibi yöresel tatlarla kültür rotasını tamamlayın.",
+          "Somut Olmayan Kültürel Miras"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-106",
+        "heading": "Düzce'de Yaşayan Gelenekler",
+        "paragraphs": [
+          "Düzce'nin kültürel mirası müzelerde ve tarihî yapılarda olduğu kadar günlük yaşamda, mutfakta, müzikte ve el sanatlarında da yaşamaya devam eder."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-107",
+        "heading": "Çerkez Kemençesi",
+        "paragraphs": [
+          "Düzce'nin yaşayan müzik kültürü içerisinde önemli geleneksel enstrümanlardan biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-108",
+        "heading": "Sepetçilik",
+        "paragraphs": [
+          "Doğal malzemelerle üretim geleneğini yaşatan geleneksel el sanatlarından biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-109",
+        "heading": "Düzce Bıçakçılığı",
+        "paragraphs": [
+          "Düzce'nin geleneksel zanaat kültürünün dikkat çeken üretim alanlarından biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-110",
+        "heading": "Isırgan Otu Yemeği",
+        "paragraphs": [
+          "Yerel mutfak kültürünün doğal ürünlerle şekillenen geleneksel örneklerinden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-111",
+        "heading": "Mamursa",
+        "paragraphs": [
+          "Kafkas mutfak kültürünün Düzce'de yaşayan geleneksel lezzetlerinden biridir."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-112",
+        "heading": "Şıra Yapımı",
+        "paragraphs": [
+          "Düzce'nin geleneksel gıda ve içecek üretim kültürünün önemli örneklerinden biridir.",
+          "📌 Hello My Türkiye Tarih & Kültür Notu",
+          "Düzce'nin tarihî mirasını anlatırken arkeolojik olarak doğrulanmış bilgiler ile yerel rivayetleri birbirinden ayırmak önemlidir. Hello My Türkiye'de doğrulanmış tarihî bilgiler ayrı, yerel anlatılar ve efsaneler ise açıkça belirtilerek sunulacaktır."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-113",
+        "heading": "Düzce'nin Hikâyesi Burada Bitmiyor",
+        "paragraphs": [
+          "Antik Prusias ad Hypium'dan Ceneviz Kalesi'ne, çantı camilerinden Kafkas mutfağına, Sarıkaya Mağarası'ndan Efteni Gölü'ne kadar Düzce; tarih, kültür, doğa ve gastronominin aynı şehirde buluştuğu özel bir keşif rotasıdır.",
+          "Düzce'yi Keşfetmeye Devam Et →",
+          "Hello My Türkiye"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-114",
+        "heading": "Düzce'yi Tamamıyla Keşfedin",
+        "paragraphs": [
+          "Şelaleler, yaylalar, göller, doğal alanlar, tarihi noktalar ve gezi rotaları."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-115",
+        "heading": "🌊 Düzce Deniz & Plajlar",
+        "paragraphs": [
+          "Akçakoca'nın plajları, sahilleri, deniz aktiviteleri ve kıyı rotaları."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-116",
+        "heading": "🏨 Düzce Konaklama",
+        "paragraphs": [
+          "Oteller, pansiyonlar, bungalovlar ve konaklama seçenekleri."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-117",
+        "heading": "🍽️ Düzce Restoranlar",
+        "paragraphs": [
+          "Restoranlar, kafeler, yöresel yemekler ve gastronomi."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-118",
+        "heading": "🚗 Düzce Ulaşım",
+        "paragraphs": [
+          "Otobüs, taksi, özel araç ve şehir içi ulaşım seçenekleri."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-119",
+        "heading": "🗓️ Düzce Tatil Planlayıcı",
+        "paragraphs": [
+          "Kaç gün kalacağınıza göre kişiselleştirilmiş gezi planı oluşturun."
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      },
+      {
+        "id": "81-history-120",
+        "heading": "Düzce'nin Hikâyesini Keşfedin",
+        "paragraphs": [
+          "Antik tiyatrolardan Osmanlı izlerine, müzelerden yaşayan kültüre kadar Düzce'nin geçmişini keşfedin ve kendi tarih rotanızı oluşturun.",
+          "Tarih Rotanı Oluştur →"
+        ],
+        "kicker": "",
+        "motif": "",
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://muze.gov.tr/MuseumPass",
+        "source_label": "🎫 MüzeKart Al"
+      }
+    ],
+    "hero": {
+      "image_file": "",
+      "alt": ""
+    }
+  },
+  "en": {
+    "hero_title": null,
+    "hero_lead": null,
+    "intro": null,
+    "closing": null,
+    "sections": [
+      {
+        "id": "81-history-001",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-002",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-003",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-004",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-005",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-006",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-007",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-008",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-009",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-010",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-011",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-012",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-013",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-014",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-015",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-016",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-017",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-018",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-019",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-020",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-021",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-022",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-023",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-024",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-025",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-026",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-027",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-028",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-029",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-030",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-031",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-032",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-033",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-034",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-035",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-036",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-037",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-038",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-039",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-040",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-041",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-042",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-043",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-044",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-045",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-046",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-047",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-048",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-049",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-050",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-051",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-052",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-053",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-054",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-055",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-056",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-057",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-058",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-059",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-060",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-061",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-062",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-063",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-064",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-065",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-066",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-067",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-068",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-069",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-070",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-071",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-072",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-073",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-074",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-075",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-076",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-077",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-078",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-079",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-080",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-081",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-082",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-083",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-084",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-085",
+        "heading": null,
+        "paragraphs": [],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-086",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-087",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-088",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-089",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-090",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-091",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-092",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-093",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-094",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-095",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-096",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-097",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-098",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-099",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-100",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-101",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-102",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-103",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-104",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-105",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-106",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-107",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-108",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-109",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-110",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-111",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-112",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-113",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-114",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-115",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-116",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-117",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-118",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-119",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      },
+      {
+        "id": "81-history-120",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "kicker": null,
+        "motif": null,
+        "button": {},
+        "image_file": "",
+        "is_ai_generated": false,
+        "image_alt": null,
+        "image_caption": null,
+        "source_motifs": null
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://muze.gov.tr/MuseumPass",
+        "source_label": null
+      }
+    ],
+    "hero": {
+      "image_file": "",
+      "alt": null
+    }
+  }
+}

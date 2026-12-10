@@ -1,0 +1,1129 @@
+{
+  "tur13_candidate_meta": {
+    "generated_from_commit": "adef030",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Duzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
+    "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
+    "topic": "transport",
+    "schema_target": "hmt-pool-shard-v1 record",
+    "contract_reference": "data/transport/part-01.json cities.bartin",
+    "tr_source": {
+      "page_id": 370,
+      "slug": "duzce-ulasim",
+      "title": "Düzce Ulaşım",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+  },
+  "photo_references": [
+    {
+      "path_or_url": "https://duzce.bel.tr/uploads/projeler/project_1767619236_695bbaa451deb.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [
+    {
+      "url": "https://duzceyanimda.com/duzce-otobus-saatleri.html",
+      "source_label": "Otobüs Saatlerini Gör"
+    },
+    {
+      "url": "https://duzceulasim.com/kart-dolumu/",
+      "source_label": "Kent Kart Dolum"
+    },
+    {
+      "url": "https://duzceulasim.com/",
+      "source_label": "Düzce Ulaşım'ı Aç"
+    },
+    {
+      "url": "https://www.obilet.com/",
+      "source_label": "Bilet Ara"
+    },
+    {
+      "url": "https://duzcearackiralama.com/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://duzcerentacar.com/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://vivacar.com.tr/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://bygrentacar.com/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://inteperentacar.com/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://yagmurgrup.com.tr/",
+      "source_label": "Web Sitesi"
+    },
+    {
+      "url": "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri",
+      "source_label": "Tren Saatleri"
+    },
+    {
+      "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+      "source_label": "TCDD Bilet"
+    },
+    {
+      "url": "https://www.skyscanner.com.tr/",
+      "source_label": "Uçuş Ara"
+    }
+  ],
+  "tr": {
+    "title": "Düzce Ulaşım",
+    "summary": "Düzce merkez ve çevresinde şehir içi ulaşımın ana unsuru belediye otobüsleridir. Hat, güzergâh ve hareket saatlerini güncel olarak Düzce Ulaşım üzerinden takip edebilirsiniz.",
+    "content": "Düzce merkez ve çevresinde şehir içi ulaşımın ana unsuru belediye otobüsleridir. Hat, güzergâh ve hareket saatlerini güncel olarak Düzce Ulaşım üzerinden takip edebilirsiniz.",
+    "editorial_status": "draft_unverified_facts",
+    "sections": [
+      {
+        "id": "81-transport-001",
+        "heading": "Şehir İçi Toplu Taşıma",
+        "paragraphs": [
+          "Düzce merkez ve çevresinde şehir içi ulaşımın ana unsuru belediye otobüsleridir. Hat, güzergâh ve hareket saatlerini güncel olarak Düzce Ulaşım üzerinden takip edebilirsiniz."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-002",
+        "heading": "🚌 Şehir İçi Otobüsler",
+        "paragraphs": [
+          "Düzce Ulaşım'ın güncel hat ve hareket bilgilerine ulaşın.",
+          "Otobüs Saatlerini Gör"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-003",
+        "heading": "💳 Kent Kart",
+        "paragraphs": [
+          "Düzce Kent Kart bakiye ve kart dolum işlemlerine ulaşın.",
+          "Kent Kart Dolum"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-004",
+        "heading": "📍 Düzce Ulaşım",
+        "paragraphs": [
+          "Düzce şehir içi ulaşım sisteminin resmi web sitesini açın.",
+          "Düzce Ulaşım'ı Aç",
+          "02 · ŞEHİRLERARASI"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-005",
+        "heading": "Otogar / Şehirlerarası Ulaşım",
+        "paragraphs": [
+          "Düzce Şehirlerarası Otobüs Terminali, şehirlerarası otobüs yolculukları için ana ulaşım noktasıdır. Bilet ve sefer seçeneklerini otobüs firmalarının güncel sistemlerinden kontrol edebilirsiniz."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-006",
+        "heading": "🚌 Düzce Otogarı",
+        "paragraphs": [
+          "Düzce Şehirlerarası Otobüs Terminali",
+          "📍 Haritada Aç"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-007",
+        "heading": "🎫 Otobüs Bileti",
+        "paragraphs": [
+          "Şehirlerarası otobüs seferlerini ve bilet seçeneklerini karşılaştırın.",
+          "Bilet Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-008",
+        "heading": "🧭 Düzce'nin Konumu",
+        "paragraphs": [
+          "Düzce, İstanbul ve Ankara arasında önemli bir kara ulaşım güzergâhı üzerinde bulunur.",
+          "İstanbul yaklaşık 217 km",
+          "Ankara yaklaşık 236 km",
+          "Bolu yaklaşık 52 km",
+          "03 · TAKSİ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-009",
+        "heading": "Taksi",
+        "paragraphs": [
+          "Düzce merkez ve ilçelerinde farklı taksi duraklarından ulaşım sağlayabilirsiniz. Telefonla ulaşmadan önce güncel çalışma ve ücret bilgisini teyit etmeniz önerilir."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-010",
+        "heading": "Yeni Emniyet Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-011",
+        "heading": "Park Taksi Durağı",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-012",
+        "heading": "Konak Taksi Durağı",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-013",
+        "heading": "Komit Taksi Durağı",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-014",
+        "heading": "Valilik Taksi Durağı",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-015",
+        "heading": "As Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-016",
+        "heading": "Akçakoca · Ak Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-017",
+        "heading": "Cumayeri · Merkez Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-018",
+        "heading": "Gölyaka · Hastane Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-019",
+        "heading": "Gümüşova · Merkez Taksi",
+        "paragraphs": [
+          "Ara"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-020",
+        "heading": "Çilimli · Taksi",
+        "paragraphs": [
+          "Çilimli'deki taksi seçeneklerini haritada görüntüleyin.",
+          "Haritada Bul"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-021",
+        "heading": "Kaynaşlı · Taksi",
+        "paragraphs": [
+          "Kaynaşlı'daki taksi seçeneklerini haritada görüntüleyin.",
+          "Haritada Bul"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-022",
+        "heading": "Yığılca · Taksi",
+        "paragraphs": [
+          "Yığılca'daki taksi seçeneklerini haritada görüntüleyin.",
+          "Haritada Bul",
+          "04 · ARAÇ KİRALAMA"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-023",
+        "heading": "Araç Kiralama",
+        "paragraphs": [
+          "Düzce'de şehir içi ve çevre ilçelere kendi programınızla ulaşmak istiyorsanız araç kiralama seçeneklerini değerlendirebilirsiniz."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-024",
+        "heading": "Emir Rent A Car",
+        "paragraphs": [
+          "Düzce merkez araç kiralama hizmeti.",
+          "Web Sitesi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-025",
+        "heading": "Vizyon Rent A Car",
+        "paragraphs": [
+          "Düzce'de araç kiralama seçenekleri.",
+          "Web Sitesi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-026",
+        "heading": "vİVA Car Rental",
+        "paragraphs": [
+          "Rezervasyon ve araç kiralama seçenekleri.",
+          "Web Sitesi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-027",
+        "heading": "BYG Rent A Car",
+        "paragraphs": [
+          "Düzce araç kiralama hizmeti.",
+          "Web Sitesi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-028",
+        "heading": "İntepe Rent A Car",
+        "paragraphs": [
+          "Araç kiralama ve ulaşım seçenekleri.",
+          "Web Sitesi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-029",
+        "heading": "Yağmur Auto",
+        "paragraphs": [
+          "Düzce'de araç kiralama seçenekleri.",
+          "Web Sitesi",
+          "05 · TREN"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-030",
+        "heading": "Tren",
+        "paragraphs": [
+          "Düzce'de aktif şehirlerarası yolcu treni istasyonu bulunmadığından, tren yolculuklarında yakın bağlantı noktalarından yararlanılabilir. Arifiye, Düzce'ye tren bağlantısı için öne çıkan seçeneklerden biridir."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-031",
+        "heading": "🚆 Arifiye Tren İstasyonu",
+        "paragraphs": [
+          "Düzce'den kara yolu ile Arifiye'ye geçerek demiryolu bağlantılarını kullanabilirsiniz.",
+          "Tren Saatleri"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-032",
+        "heading": "🎫 TCDD Bilet",
+        "paragraphs": [
+          "Güncel tren seferlerini ve bilet seçeneklerini resmi TCDD sistemi üzerinden kontrol edin.",
+          "TCDD Bilet",
+          "06 · HAVA YOLU"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-033",
+        "heading": "Havalimanı",
+        "paragraphs": [
+          "Düzce'den hava yoluyla seyahat etmek isteyenler çevredeki büyük havalimanlarını kullanabilir. Yolculuk süresi seçilen güzergâha, trafik durumuna ve uçuş saatine göre değişebilir."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-034",
+        "heading": "✈️ Sabiha Gökçen",
+        "paragraphs": [
+          "Düzce'den İstanbul Anadolu Yakası yönünde hava ulaşımı için kullanılan önemli seçeneklerden biridir.",
+          "Yaklaşık 156 km"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-035",
+        "heading": "✈️ Ankara Esenboğa",
+        "paragraphs": [
+          "Ankara yönüne seyahatlerde ve iç/dış hat bağlantılarında değerlendirilebilir.",
+          "Yaklaşık 175 km"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-036",
+        "heading": "✈️ İstanbul Havalimanı",
+        "paragraphs": [
+          "İstanbul Avrupa Yakası üzerinden gerçekleştirilen iç ve dış hat uçuşları için alternatif havalimanıdır.",
+          "Düzce'den kara yolu bağlantısı"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-037",
+        "heading": "Uçuşunu Karşılaştır",
+        "paragraphs": [
+          "Farklı havayollarının uçuş seçeneklerini ve fiyatlarını karşılaştır.",
+          "Uçuş Ara",
+          "07 · KARADENİZ"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-038",
+        "heading": "Deniz",
+        "paragraphs": [
+          "Düzce'nin Karadeniz kıyısındaki ilçesi Akçakoca'dır. Deniz ulaşımı açısından bölgenin kıyı noktasıdır; ancak düzenli şehirlerarası yolcu feribotu gibi bir ulaşım hattı bulunmamaktadır."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-039",
+        "heading": "🌊 Akçakoca",
+        "paragraphs": [
+          "Düzce merkezden yaklaşık 38 km uzaklıktaki Akçakoca, Düzce'nin Karadeniz kıyısındaki ilçesidir.",
+          "Haritada Aç",
+          "08 · İLÇELER"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-040",
+        "heading": "İlçeler Arası Ulaşım",
+        "paragraphs": [
+          "Düzce merkezden ilçelere ulaşımda şehir içi ve ilçeler arası toplu taşıma seçenekleri kullanılabilir. Mesafeler yaklaşık değerlerdir.",
+          "Merkez → Akçakoca",
+          "38 km",
+          "Merkez → Çilimli",
+          "15 km",
+          "Merkez → Cumayeri",
+          "21 km",
+          "Merkez → Gölyaka",
+          "20 km",
+          "Merkez → Gümüşova",
+          "20 km",
+          "Merkez → Kaynaşlı",
+          "15 km",
+          "Merkez → Yığılca",
+          "36 km",
+          "09 · KARAYOLU"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-041",
+        "heading": "Özel Araçla Ulaşım",
+        "paragraphs": [
+          "Düzce, İstanbul ile Ankara arasındaki önemli karayolu güzergâhlarından biri üzerinde yer alır. D-100 ve TEM Otoyolu üzerinden şehre ulaşım sağlanabilir."
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-042",
+        "heading": "🚗 İstanbul → Düzce",
+        "paragraphs": [
+          "Yaklaşık 217 km.",
+          "Yol Tarifi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-043",
+        "heading": "🚗 Ankara → Düzce",
+        "paragraphs": [
+          "Yaklaşık 236 km.",
+          "Yol Tarifi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-044",
+        "heading": "🚗 Bolu → Düzce",
+        "paragraphs": [
+          "Yaklaşık 52 km.",
+          "Yol Tarifi"
+        ],
+        "links": [],
+        "source_motifs": []
+      },
+      {
+        "id": "81-transport-045",
+        "heading": "🚗 Sakarya → Düzce",
+        "paragraphs": [
+          "Yaklaşık 75 km.",
+          "Yol Tarifi",
+          "HELLO MY TÜRKİYE",
+          "Düzce ulaşım rehberi · Şehir içi ulaşım · Otogar · Taksi · Araç kiralama · Tren · Havalimanı · Deniz · İlçeler arası ulaşım · Özel araç"
+        ],
+        "links": [],
+        "source_motifs": []
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://duzceyanimda.com/duzce-otobus-saatleri.html",
+        "source_label": "Otobüs Saatlerini Gör"
+      },
+      {
+        "url": "https://duzceulasim.com/kart-dolumu/",
+        "source_label": "Kent Kart Dolum"
+      },
+      {
+        "url": "https://duzceulasim.com/",
+        "source_label": "Düzce Ulaşım'ı Aç"
+      },
+      {
+        "url": "https://www.obilet.com/",
+        "source_label": "Bilet Ara"
+      },
+      {
+        "url": "https://duzcearackiralama.com/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://duzcerentacar.com/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://vivacar.com.tr/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://bygrentacar.com/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://inteperentacar.com/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://yagmurgrup.com.tr/",
+        "source_label": "Web Sitesi"
+      },
+      {
+        "url": "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri",
+        "source_label": "Tren Saatleri"
+      },
+      {
+        "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+        "source_label": "TCDD Bilet"
+      },
+      {
+        "url": "https://www.skyscanner.com.tr/",
+        "source_label": "Uçuş Ara"
+      }
+    ]
+  },
+  "en": {
+    "title": null,
+    "summary": null,
+    "content": null,
+    "editorial_status": null,
+    "sections": [
+      {
+        "id": "81-transport-001",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-002",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-003",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-004",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-005",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-006",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-007",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-008",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-009",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-010",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-011",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-012",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-013",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-014",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-015",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-016",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-017",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-018",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-019",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-020",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-021",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-022",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-023",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-024",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-025",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-026",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-027",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-028",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-029",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-030",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-031",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-032",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-033",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-034",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-035",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-036",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-037",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-038",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-039",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-040",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-041",
+        "heading": null,
+        "paragraphs": [
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-042",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-043",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-044",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      },
+      {
+        "id": "81-transport-045",
+        "heading": null,
+        "paragraphs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "links": [],
+        "source_motifs": null
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://duzceyanimda.com/duzce-otobus-saatleri.html",
+        "source_label": null
+      },
+      {
+        "url": "https://duzceulasim.com/kart-dolumu/",
+        "source_label": null
+      },
+      {
+        "url": "https://duzceulasim.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://www.obilet.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://duzcearackiralama.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://duzcerentacar.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://vivacar.com.tr/",
+        "source_label": null
+      },
+      {
+        "url": "https://bygrentacar.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://inteperentacar.com/",
+        "source_label": null
+      },
+      {
+        "url": "https://yagmurgrup.com.tr/",
+        "source_label": null
+      },
+      {
+        "url": "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri",
+        "source_label": null
+      },
+      {
+        "url": "https://ebilet.tcddtasimacilik.gov.tr/",
+        "source_label": null
+      },
+      {
+        "url": "https://www.skyscanner.com.tr/",
+        "source_label": null
+      }
+    ]
+  }
+}

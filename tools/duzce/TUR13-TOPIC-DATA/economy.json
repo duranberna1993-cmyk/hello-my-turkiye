@@ -1,0 +1,1020 @@
+{
+  "tur13_candidate_meta": {
+    "topic": "economy",
+    "schema_target": "hmt-economy-page (bartin contract)",
+    "contract_reference": "data/economy/bartin.json",
+    "tr_source": {
+      "page_id": 388,
+      "slug": "duzce-ekonomi-osb",
+      "title": "Düzce Ekonomi & OSB",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "generated_from_commit": "adef030",
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (EN 9064 kaynakta boş; en=null, uydurulmadı)",
+    "id_pattern": "permanent source_id 81-economy-NNN in source_sections",
+    "note": "stats/bars/chambers gibi sayısal yapılar bağımsız TÜİK doğrulaması olmadan doldurulmaz; metinler source_sections altında aynen korundu."
+  },
+  "photo_references": [
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2400&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2400&q=90",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://images.unsplash.com/photo-1524666041070-9cff1c4b0c48?auto=format&fit=crop&w=1800&q=85",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [],
+  "meta": {
+    "topic": "economy",
+    "schema_target": "hmt-economy-page (bartin contract)",
+    "contract_reference": "data/economy/bartin.json",
+    "tr_source": {
+      "page_id": 388,
+      "slug": "duzce-ekonomi-osb",
+      "title": "Düzce Ekonomi & OSB",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+  },
+  "section_A_hero": {
+    "eyebrow": {
+      "tr": "HELLO MY TÜRKİYE · DÜZCE",
+      "en": null
+    },
+    "title": {
+      "tr": "Üreten Bir Şehir",
+      "en": null
+    },
+    "description": {
+      "tr": "Düzce ekonomisi; organize sanayi bölgeleri, büyük üretim tesisleri, KOBİ'ler, tarım, ticaret ve lojistik faaliyetlerinin birlikte oluşturduğu çok katmanlı bir yapıya sahip. Şehrin İstanbul ve Ankara arasındaki konumu, üretim ve ticaret bağlantılarını destekleyen önemli unsurlardan biri.",
+      "en": null
+    },
+    "background_photo": null,
+    "actions": [],
+    "claim": {
+      "tr": "",
+      "en": null
+    }
+  },
+  "nav": {
+    "intro": {
+      "tr": "",
+      "en": null
+    },
+    "items": []
+  },
+  "section_rakamlar": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "stats": [],
+    "fineprint": {
+      "tr": "",
+      "en": null
+    }
+  },
+  "section_osb": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "districts": []
+  },
+  "section_sanayi": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "cards": [],
+    "fineprint": {
+      "tr": "",
+      "en": null
+    }
+  },
+  "section_filyos": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "buttons": [],
+    "photo_url": "",
+    "photo_alt": "",
+    "photo_caption": "",
+    "photo_credit": "",
+    "photo_credit_url": ""
+  },
+  "section_istihdam": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "bars": [],
+    "fineprint": {
+      "tr": "",
+      "en": null
+    }
+  },
+  "section_kurumlar": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "chambers": [],
+    "support_kicker": {
+      "tr": "",
+      "en": null
+    },
+    "support_title": {
+      "tr": "",
+      "en": null
+    },
+    "support_description": {
+      "tr": "",
+      "en": null
+    },
+    "support_links": []
+  },
+  "section_sss": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "cards": []
+  },
+  "source_sections": [
+    {
+      "id": "81-economy-001",
+      "heading": "Üreten Bir Şehir",
+      "paragraphs": [
+        "Düzce ekonomisi; organize sanayi bölgeleri, büyük üretim tesisleri, KOBİ'ler, tarım, ticaret ve lojistik faaliyetlerinin birlikte oluşturduğu çok katmanlı bir yapıya sahip. Şehrin İstanbul ve Ankara arasındaki konumu, üretim ve ticaret bağlantılarını destekleyen önemli unsurlardan biri."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-002",
+      "heading": "Sanayi",
+      "paragraphs": [
+        "Otomotiv, cam, metal, boru, kimya, ilaç, mobilya, güneş enerjisi ve gıda gibi farklı üretim alanları."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-003",
+      "heading": "Tarım",
+      "paragraphs": [
+        "Fındık, mısır, çeltik ve buğdayın yanında hayvancılık, kanatlı üretimi ve su ürünleri."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-004",
+      "heading": "Ticaret",
+      "paragraphs": [
+        "Yerel işletmeler, perakende, toptan ticaret ve tarım-gıda ürünlerinin ticari hareketliliği."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-005",
+      "heading": "Lojistik",
+      "paragraphs": [
+        "Üretim tesislerinin hammadde ve ürün hareketinde kullanılan karayolu ve dağıtım bağlantıları."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-006",
+      "heading": "İstihdam",
+      "paragraphs": [
+        "Sanayi, üretim, ticaret, tarım ve hizmet sektörleri farklı meslek grupları için iş alanı oluşturuyor."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-007",
+      "heading": "İhracat",
+      "paragraphs": [
+        "Düzce'de üretilen sanayi ürünleri ulusal pazarın yanında dış pazarlara da ulaşıyor.",
+        "DÜZCE NE ÜRETİYOR?"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-008",
+      "heading": "Üretim Gücü",
+      "paragraphs": [
+        "Düzce'nin üretim yapısı tek bir sektöre bağlı değil. Büyük sanayi kuruluşlarının yanında farklı büyüklüklerde üreticiler ve tedarikçiler birçok sektörde faaliyet gösteriyor.",
+        "01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-009",
+      "heading": "Otomotiv",
+      "paragraphs": [
+        "Otomotiv yan sanayi ve yedek parça üretimi Düzce sanayisinin öne çıkan alanlarından.",
+        "02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-010",
+      "heading": "Metal & Çelik",
+      "paragraphs": [
+        "Çelik boru, profil ve farklı metal ürünleri Düzce'nin güçlü üretim başlıkları arasında.",
+        "03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-011",
+      "heading": "Cam",
+      "paragraphs": [
+        "Düzce Cam'ın üretim faaliyetleri cam sanayisinin şehirdeki önemli temsilini oluşturuyor.",
+        "04"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-012",
+      "heading": "İlaç",
+      "paragraphs": [
+        "Nobel'in Düzce üretim ve Ar-Ge kampüsü yüksek katma değerli ilaç üretiminin önemli örneklerinden.",
+        "05"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-013",
+      "heading": "Kimya",
+      "paragraphs": [
+        "Poliüretan ve kimyasal ürünler alanında faaliyet gösteren büyük sanayi kuruluşları bulunuyor.",
+        "06"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-014",
+      "heading": "Güneş Enerjisi",
+      "paragraphs": [
+        "Güneş enerji sistemleri ve ilgili üretim altyapısı Düzce'nin yeni nesil üretim alanlarından.",
+        "07"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-015",
+      "heading": "Mobilya",
+      "paragraphs": [
+        "Mobilya ve ahşap üretimi, Düzce'nin orman ürünleriyle bağlantılı sanayi alanlarından.",
+        "08"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-016",
+      "heading": "Gıda",
+      "paragraphs": [
+        "Et, beyaz et ve tarımsal ürünlerin işlenmesine dayalı gıda ekonomisi şehirde önemli bir yere sahip.",
+        "09"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-017",
+      "heading": "Orman Ürünleri",
+      "paragraphs": [
+        "Düzce'nin geniş orman varlığı, ahşap ve orman ürünleriyle bağlantılı üretim için güçlü bir altyapı oluşturuyor.",
+        "ORGANİZE SANAYİ BÖLGELERİ"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-018",
+      "heading": "Düzce OSB Haritası",
+      "paragraphs": [
+        "OSBÜK güncel kayıtlarında Düzce'de işletmede olan Düzce OSB, Düzce II. OSB, Gümüşova OSB ve Çilimli OSB ile altyapı hazırlığı süren Akçakoca Demir-Çelik İhtisas OSB bulunuyor.",
+        "İŞLETMEDE"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-019",
+      "heading": "Düzce OSB",
+      "paragraphs": [
+        "Merkezde bulunan ana organize sanayi bölgelerinden biri.",
+        "469,1 ha",
+        "Alan",
+        "95",
+        "Sanayi parseli",
+        "İŞLETMEDE"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-020",
+      "heading": "Düzce II. OSB",
+      "paragraphs": [
+        "Beyköy çevresindeki organize sanayi yapılanması.",
+        "81 ha",
+        "Alan",
+        "16",
+        "Sanayi parseli",
+        "İŞLETMEDE"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-021",
+      "heading": "Gümüşova OSB",
+      "paragraphs": [
+        "Gümüşova'daki geniş sanayi alanı. 2026 yılında yönetim ve süreç değerlendirmeleri devam ediyor.",
+        "323 ha",
+        "Alan",
+        "157",
+        "Sanayi parseli",
+        "İŞLETMEDE"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-022",
+      "heading": "Çilimli OSB",
+      "paragraphs": [
+        "Çilimli'deki organize sanayi bölgesi. 2026 yılında kamulaştırma ve bütçe çalışmaları gündemde.",
+        "85,29 ha",
+        "Alan",
+        "40",
+        "Sanayi parseli",
+        "ALTYAPI HAZIRLANIYOR"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-023",
+      "heading": "Akçakoca Demir-Çelik İhtisas OSB",
+      "paragraphs": [
+        "Demir-çelik ihtisas alanında planlanan ve altyapı hazırlıkları sürdürülen organize sanayi bölgesi.",
+        "88,5 ha",
+        "Alan",
+        "36",
+        "Sanayi parseli",
+        "ÖNEMLİ NOT"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-024",
+      "heading": "Parsel = Fabrika Değildir",
+      "paragraphs": [
+        "OSBÜK verilerindeki sanayi parseli sayısı doğrudan fabrika sayısı anlamına gelmez. Bu nedenle HMT'de doğrulanmamış şekilde “şu OSB'de şu kadar fabrika var” ifadesi kullanılmıyor.",
+        "BÜYÜK SANAYİ"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-025",
+      "heading": "Düzce'nin Öne Çıkan 9 Kuruluşu",
+      "paragraphs": [
+        "2025 İSO 500 verilerinde Düzce'de üretimi bulunan dokuz kuruluş yer aldı. Aşağıdaki sıralama şirketlerin İSO Türkiye sırasıdır; Düzce'deki fabrika büyüklüğü sıralaması değildir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-026",
+      "heading": "Namet Gıda",
+      "paragraphs": [
+        "İSO 67",
+        "Gıda ve et sektörünün büyük kuruluşlarından. Düzce'deki yatırım, şehrin gıda sanayisi kapasitesinin önemli örneklerinden."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-027",
+      "heading": "Gıda",
+      "paragraphs": [
+        "Et ürünleri",
+        "Büyük yatırım"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-028",
+      "heading": "Nobel İlaç",
+      "paragraphs": [
+        "İSO 206",
+        "Düzce'deki üretim ve Ar-Ge kampüsü yüksek katma değerli ilaç üretimi gerçekleştiriyor. Tesis 210 milyon kutu toplam üretim kapasitesine ve 1.750 farklı ürün üretme kabiliyetine sahip."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-029",
+      "heading": "İlaç",
+      "paragraphs": [
+        "Ar-Ge",
+        "210 M kutu/yıl"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-030",
+      "heading": "Kimteks Poliüretan",
+      "paragraphs": [
+        "İSO 225",
+        "Kimya ve poliüretan alanında faaliyet gösteren büyük sanayi kuruluşlarından biri."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-031",
+      "heading": "Kimya",
+      "paragraphs": [
+        "Poliüretan"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-032",
+      "heading": "Sanayi",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-033",
+      "heading": "Teknorot Otomotiv",
+      "paragraphs": [
+        "İSO 241",
+        "Otomotiv yedek parça ve otomotiv yan sanayisi açısından Düzce'nin güçlü üretim kuruluşlarından."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-034",
+      "heading": "Otomotiv",
+      "paragraphs": [
+        "Yedek parça",
+        "Yan sanayi"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-035",
+      "heading": "Düzce Cam",
+      "paragraphs": [
+        "İSO 326",
+        "Düzce’den dünyaya uzanan bir endüstri devi olan Düzce Cam (Düzce Float Cam), ileri teknoloji üretim kapasitesiyle küresel pazarın en güçlü oyuncuları arasında yer alıyor."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-036",
+      "heading": "Cam",
+      "paragraphs": [
+        "Üretim"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-037",
+      "heading": "Sanayi",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-038",
+      "heading": "Schmid Pekintaş",
+      "paragraphs": [
+        "İSO 336",
+        "Güneş enerji sistemleri alanındaki üretimiyle Düzce'nin yenilenebilir enerji sanayisini temsil eden kuruluşlardan.",
+        "Güneş enerjisi",
+        "Teknoloji"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-039",
+      "heading": "İhracat",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-040",
+      "heading": "Çınar Boru Profil",
+      "paragraphs": [
+        "İSO 401",
+        "Boru ve profil üretimiyle metal sanayisinin Düzce'deki önemli kuruluşlarından.",
+        "Çelik",
+        "Boru",
+        "Profil"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-041",
+      "heading": "Erciyas Çelik Boru",
+      "paragraphs": [
+        "İSO 497",
+        "Düzce tesisi 26.972 m² alanda SSAW/HSAW çelik boru üretimi ve kaplama faaliyetleri yürütüyor. Şirket Düzce tesisi için 450.000 ton/yıl üretim kapasitesi açıklıyor.",
+        "Çelik boru",
+        "450.000 ton/yıl",
+        "Laboratuvar"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-042",
+      "heading": "Doğanlar Mobilya",
+      "paragraphs": [
+        "İSO 500",
+        "2025 İSO 500 listesinde Türkiye’nin en büyük sanayi gruplarından biri olan Doğanlar Holding bünyesinde faaliyet gösteren Doğanlar Mobilya Grubu devasa üretim kapasitesiyle Türkiye'yi küresel arenada temsil etmektedir. Şirket, Çanakkale Biga'nın yanı sıra Düzce’de bulunan dev entegre üretim tesisiyle Düzce ekonomisinin ve istihdamının en büyük lokomotiflerinden biridir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-043",
+      "heading": "Mobilya",
+      "paragraphs": [
+        "Ahşap",
+        "Üretim",
+        "TARIM"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-044",
+      "heading": "Tarımda Öne Çıkan 3 Güç",
+      "paragraphs": [
+        "Düzce'nin tarım ekonomisi yalnızca tarla bitkilerinden oluşmuyor. Fındık, kanatlı üretimi, yumurta, hayvancılık ve su ürünleri birlikte önemli bir ekonomik yapı oluşturuyor.",
+        "01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-045",
+      "heading": "Fındık",
+      "paragraphs": [
+        "Düzce'nin geleneksel ve ekonomik açıdan önemli tarımsal ürünlerinden. Fındık üretimi şehir tarımının temel unsurlarından.",
+        "02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-046",
+      "heading": "Beyaz Et & Kanatlı",
+      "paragraphs": [
+        "Valilik verilerinde 7.042.939 broiler tavuğu ve 103.000 ton/yıl beyaz et üretimi bilgisi yer alıyor.",
+        "03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-047",
+      "heading": "Yumurta & Hayvancılık",
+      "paragraphs": [
+        "Valilik verilerinde 336.531 yumurta tavuğu ve 95 milyon adet/yıl yumurta üretimi belirtiliyor.",
+        "SANAYİ"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-048",
+      "heading": "Sanayide Öne Çıkan 3 Güç",
+      "paragraphs": [
+        "01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-049",
+      "heading": "Otomotiv",
+      "paragraphs": [
+        "Teknorot gibi kuruluşlarla otomotiv yan sanayi ve yedek parça üretimi Düzce'nin güçlü sanayi alanlarından biri.",
+        "02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-050",
+      "heading": "Metal & Çelik",
+      "paragraphs": [
+        "Erciyas Çelik Boru, Çınar Boru Profil ve diğer üreticilerle boru, profil ve metal üretimi güçlü bir sanayi alanı oluşturuyor.",
+        "03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-051",
+      "heading": "Kimya & İlaç",
+      "paragraphs": [
+        "Nobel İlaç ve Kimteks Poliüretan gibi kuruluşlar Düzce'de yüksek katma değerli kimya ve ilaç üretiminin örneklerini oluşturuyor.",
+        "TİCARET"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-052",
+      "heading": "Ticarette Öne Çıkan 3 Alan",
+      "paragraphs": [
+        "01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-053",
+      "heading": "Toptan Ticaret",
+      "paragraphs": [
+        "Sanayi üretiminin, tarım ürünlerinin ve ticari malların bölgesel dolaşımında önemli rol oynuyor.",
+        "02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-054",
+      "heading": "Perakende",
+      "paragraphs": [
+        "Düzce merkez ve ilçelerde mağazalar, yerel işletmeler, AVM'ler ve hizmet sektörü ticari hayatın temel parçaları.",
+        "03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-055",
+      "heading": "Tarım & Gıda Ticareti",
+      "paragraphs": [
+        "Fındık, beyaz et, yumurta ve diğer tarımsal ürünlerin üretimden pazara ulaşması ticari ekonomiyi destekliyor.",
+        "LOJİSTİK"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-056",
+      "heading": "Lojistikte Öne Çıkan 3 Alan",
+      "paragraphs": [
+        "01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-057",
+      "heading": "Karayolu",
+      "paragraphs": [
+        "Düzce'nin Marmara ve İç Anadolu arasındaki konumu, üretim ve ticaret ürünlerinin karayoluyla taşınmasında avantaj sağlıyor.",
+        "02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-058",
+      "heading": "Sanayi Lojistiği",
+      "paragraphs": [
+        "OSB'lerdeki üretim tesislerinin hammadde, yarı mamul ve nihai ürün hareketleri lojistik ekosistemi oluşturuyor.",
+        "03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-059",
+      "heading": "Dağıtım & Depolama",
+      "paragraphs": [
+        "Üretim ve ticaret işletmelerinin depolama, dağıtım ve tedarik zinciri ihtiyaçları şehir ekonomisinin tamamlayıcı alanlarından.",
+        "FABRİKALARIN ŞEHRE KATKISI"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-060",
+      "heading": "Bir Fabrika Sadece Fabrika Değildir",
+      "paragraphs": [
+        "Büyük bir üretim tesisinin ekonomik etkisi yalnızca kendi çalışanlarıyla sınırlı kalmaz. Tedarikçilerden lojistik firmalarına, bakım hizmetlerinden yeme-içme sektörüne kadar geniş bir ekonomik zincir oluşturabilir.",
+        "01",
+        "Doğrudan istihdam",
+        "02",
+        "Yan sanayi ve tedarik",
+        "03",
+        "Lojistik hareketliliği",
+        "04",
+        "Yerel ticaret",
+        "05",
+        "İhracat geliri",
+        "06",
+        "Nitelikli iş gücü",
+        "07",
+        "Teknoloji ve bilgi",
+        "08",
+        "Vergi ve ekonomik hareket",
+        "EKONOMİK ZİNCİR"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-061",
+      "heading": "Fabrika → Tedarik → Lojistik → Şehir",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-062",
+      "heading": "🏭 Üretim",
+      "paragraphs": [
+        "Fabrika hammadde satın alır, üretim yapar, makine ve teknik ekipman kullanır, çalışan istihdam eder ve ürününü pazara hazırlar.",
+        "Hammadde",
+        "Makine ve ekipman",
+        "Enerji",
+        "Çalışanlar",
+        "Üretim teknolojisi"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-063",
+      "heading": "🚛 Tedarik & Lojistik",
+      "paragraphs": [
+        "Üretimin devam etmesi için çok sayıda tedarikçi ve hizmet sağlayıcıya ihtiyaç duyulur. Bu da şehirde dolaylı ekonomik faaliyet oluşturur.",
+        "Nakliye",
+        "Depolama",
+        "Bakım ve servis",
+        "Güvenlik",
+        "Yemek ve hizmet"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-064",
+      "heading": "👨‍👩‍👧‍👦 Şehir Ekonomisi",
+      "paragraphs": [
+        "Çalışanların ve işletmelerin oluşturduğu gelir hareketi perakende, konut, ulaşım, yeme-içme ve diğer hizmet sektörlerine de yansıyabilir.",
+        "Esnaf",
+        "Mağazalar",
+        "Restoranlar",
+        "Ulaşım",
+        "Hizmet sektörü"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-065",
+      "heading": "🌍 Dış Pazar",
+      "paragraphs": [
+        "İhracat yapan üreticiler Düzce'deki üretimi ulusal sınırların dışına taşıyarak şehrin küresel ekonomik bağlantılarını güçlendirir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-066",
+      "heading": "İhracat",
+      "paragraphs": [
+        "Uluslararası müşteriler",
+        "Döviz geliri",
+        "Global tedarik zinciri",
+        "Marka değeri",
+        "YÜKSEK KATMA DEĞER"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-067",
+      "heading": "Düzce'de Hangi Üretim Daha Yüksek Katma Değer Sağlıyor?",
+      "paragraphs": [
+        "Katma değeri yalnızca fabrika büyüklüğü belirlemez. Teknoloji, Ar-Ge, uzmanlaşmış iş gücü, üretim kapasitesi ve ürünün pazardaki değeri birlikte değerlendirilir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-068",
+      "heading": "İlaç & Ar-Ge",
+      "paragraphs": [
+        "Nobel'in Düzce kampüsü yüksek teknoloji, Ar-Ge ve büyük ölçekli ilaç üretimini aynı yapıda buluşturuyor."
+      ],
+      "source_motifs": [
+        "☀️"
+      ]
+    },
+    {
+      "id": "81-economy-069",
+      "heading": "Güneş Teknolojileri",
+      "paragraphs": [
+        "Güneş enerjisi sistemleri üretimi Düzce'nin yeni nesil enerji teknolojileri alanındaki gücünü gösteriyor."
+      ],
+      "source_motifs": [
+        "⚙️"
+      ]
+    },
+    {
+      "id": "81-economy-070",
+      "heading": "Otomotiv",
+      "paragraphs": [
+        "Otomotiv yan sanayi, uluslararası tedarik zincirlerine bağlanabilen teknik üretim alanlarından biri."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-071",
+      "heading": "Çelik Boru",
+      "paragraphs": [
+        "Erciyas'ın Düzce tesisinde açıklanan 450.000 ton/yıl kapasite, büyük ölçekli metal üretiminin somut örneklerinden."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-072",
+      "heading": "Cam",
+      "paragraphs": [
+        "Düzce Cam'ın üretim faaliyetleri, cam sanayisinin şehirdeki güçlü temsilini oluşturuyor."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-073",
+      "heading": "Kimya",
+      "paragraphs": [
+        "Poliüretan ve kimyasal ürünler, sanayiye ara mal sağlayan yüksek uzmanlaşma gerektiren üretim alanlarından."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-074",
+      "heading": "📍 Düzce OSB'lerini Haritada Gör",
+      "paragraphs": [
+        "Organize sanayi bölgelerinin konumlarını Google Haritalar üzerinden açın."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-075",
+      "heading": "Düzce OSB",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-076",
+      "heading": "Düzce II. OSB",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-077",
+      "heading": "Gümüşova OSB",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-078",
+      "heading": "Çilimli OSB",
+      "paragraphs": [
+        "Akçakoca OSB",
+        "HMT İŞ DÜNYASI"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-079",
+      "heading": "Düzce'de İşletmeniz Mi Var?",
+      "paragraphs": [
+        "Hello My Türkiye üzerinde Düzce'nin üreticileri, sanayicileri, KOBİ'leri, ticaret işletmeleri ve hizmet firmaları için görünürlük alanları.",
+        "REKLAM ALANI 01"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-080",
+      "heading": "🏭 Büyük Sanayi",
+      "paragraphs": [
+        "Fabrikanızı, üretim gücünüzü ve faaliyet alanlarınızı Düzce'nin şehir portalında tanıtın.",
+        "Reklam Başvurusu",
+        "REKLAM ALANI 02"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-081",
+      "heading": "⚙️ Yerel Üretici",
+      "paragraphs": [
+        "Ürünlerinizi ve üretim markanızı Düzce'de yaşayan ve Düzce'yi keşfeden kullanıcılara ulaştırın.",
+        "Reklam Başvurusu",
+        "REKLAM ALANI 03"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-082",
+      "heading": "🚚 Lojistik",
+      "paragraphs": [
+        "Nakliye, lojistik, depolama ve tedarik zinciri hizmetlerinizi HMT iş dünyası bölümünde öne çıkarın.",
+        "Reklam Başvurusu",
+        "REKLAM ALANI 04"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-083",
+      "heading": "🛒 Ticaret & KOBİ",
+      "paragraphs": [
+        "Mağazanızı, işletmenizi veya yerel markanızı Düzce'nin dijital şehir rehberinde tanıtın.",
+        "Reklam Başvurusu",
+        "REKLAM ALANI 05"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-084",
+      "heading": "⭐ Kurumsal Sponsor",
+      "paragraphs": [
+        "Markanızı HMT'nin ekonomi, şehir ve iş dünyası içerikleriyle birlikte kurumsal görünürlük alanında konumlandırın.",
+        "Reklam Başvurusu",
+        "HMT İŞ DÜNYASI"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-085",
+      "heading": "📣 Firma Tanıtım Sayfası",
+      "paragraphs": [
+        "Firmanız için özel tanıtım içeriği, fotoğraflar, ürünler, hizmetler ve iletişim bilgileriyle kapsamlı görünürlük oluşturun.",
+        "Başvuru Yap"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-economy-086",
+      "heading": "📩 HMT'de Reklam Vermek İstiyorum",
+      "paragraphs": [
+        "Reklam alanları, firma tanıtımı veya kurumsal sponsorluk hakkında bilgi almak için doğrudan e-posta başvurusu yapabilirsiniz.",
+        "Doğrudan E-posta Gönder",
+        "OSB parsel bilgileri OSBÜK kayıtlarına göre; büyük sanayi kuruluşları 2025 İSO 500 verilerinde Düzce'de üretimi bulunan kuruluşlara göre hazırlanmıştır. Firma sıralaması Düzce fabrika büyüklüğü sıralaması değildir. Ekonomik ve üretim verileri zaman içinde güncellenebilir."
+      ],
+      "source_motifs": []
+    }
+  ]
+}

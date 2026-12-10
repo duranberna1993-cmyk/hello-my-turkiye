@@ -1,0 +1,732 @@
+{
+  "tur13_candidate_meta": {
+    "topic": "about",
+    "schema_target": "hmt-about-page (bartin contract)",
+    "contract_reference": "data/about/bartin.json",
+    "tr_source": {
+      "page_id": 995,
+      "slug": "duzce-hakkinda",
+      "title": "Düzce Hakkında",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "generated_from_commit": "adef030",
+    "content_status": "unverified_source_segmentation (mechanical; no facts added)",
+    "en_status": "pending_translation (bilingual {tr,en} objects: en=null, not invented)",
+    "id_pattern": "permanent source_id 81-about-NNN in source_sections",
+    "note": "photo_strip/facts/events/kartlar kaynakta doğrulanmış yapısal veri olmadığından boş; ilçeler merkezi homepage.district_details üzerinden kullanılır (use_central=true). Metinler source_sections altında aynen korundu."
+  },
+  "photo_references": [
+    {
+      "path_or_url": "https://res.cloudinary.com/turna/image/upload/v1657220760/efteni_gölü_efsanesi.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.bel.tr/zl_site/dosya/icerik/7/22751-dji202409101119560029d.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    },
+    {
+      "path_or_url": "https://duzce.bel.tr/zl_site/dosya/icerik/7/22736-dji0066.jpg",
+      "source_context": "CSS background",
+      "source_alt": "",
+      "verified": false
+    }
+  ],
+  "external_source_links": [],
+  "meta": {
+    "topic": "about",
+    "schema_target": "hmt-about-page (bartin contract)",
+    "contract_reference": "data/about/bartin.json",
+    "tr_source": {
+      "page_id": 995,
+      "slug": "duzce-hakkinda",
+      "title": "Düzce Hakkında",
+      "source_status": "published_in_export_unverified_facts"
+    },
+    "en_source": null,
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+  },
+  "section_A_hero": {
+    "eyebrow": {
+      "tr": "HELLO MY TÜRKİYE · DÜZCE",
+      "en": null
+    },
+    "title": {
+      "tr": "Düzce Hakkında",
+      "en": null
+    },
+    "description": {
+      "tr": "Karadeniz'in yeşili, Düzce Ovası'nın bereketi, dağları, yaylaları, tarihi ve şehir yaşamıyla Düzce'yi yakından tanıyın.",
+      "en": null
+    },
+    "background_photo": null,
+    "actions": []
+  },
+  "section_intro": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "facts": [],
+    "feature": null
+  },
+  "section_history": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "events": [],
+    "feature": null
+  },
+  "section_geography": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "cards": [],
+    "photo_strip": []
+  },
+  "section_districts": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "items": [],
+    "use_central": true
+  },
+  "section_culture": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "feature": null,
+    "cards": []
+  },
+  "section_daily": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "cards": []
+  },
+  "section_faq": {
+    "kicker": {
+      "tr": "",
+      "en": null
+    },
+    "title": {
+      "tr": "",
+      "en": null
+    },
+    "description": {
+      "tr": "",
+      "en": null
+    },
+    "cards": []
+  },
+  "source_sections": [
+    {
+      "id": "81-about-001",
+      "heading": "Düzce Hakkında",
+      "paragraphs": [
+        "Karadeniz'in yeşili, Düzce Ovası'nın bereketi, dağları, yaylaları, tarihi ve şehir yaşamıyla Düzce'yi yakından tanıyın."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-002",
+      "heading": "Düzce'yi Tanıyın",
+      "paragraphs": [
+        "Düzce; Batı Karadeniz'in doğal güzellikleri, verimli ovası, dağları, yaylaları, Karadeniz kıyısı, tarihi geçmişi ve gelişen şehir yaşamını bir arada sunan özel bir Anadolu kentidir. İstanbul ile Ankara arasındaki ulaşım koridorunda yer alması, Karadeniz'e açılan Akçakoca ilçesi ve çevresindeki doğal alanları sayesinde farklı amaçlarla ziyaret edilebilen bir şehirdir.",
+        "Düzce'yi Bir Bakışta"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-003",
+      "heading": "Temel Bilgiler",
+      "paragraphs": [
+        "81",
+        "Türkiye'nin 81. ili",
+        "415.622",
+        "2025 toplam nüfus",
+        "22 km",
+        "Karadeniz kıyı uzunluğu",
+        "1.830 m",
+        "Kardüz Yaylası / en yüksek nokta"
+      ],
+      "source_motifs": [
+        "⛰️"
+      ]
+    },
+    {
+      "id": "81-about-004",
+      "heading": "Düzce Nerede?",
+      "paragraphs": [
+        "Düzce, Türkiye'nin Batı Karadeniz bölümünde yer alır. Kuzeyinde Karadeniz, batı ve kuzey yönlerinde Bolu, doğusunda Sakarya ve güneybatısında Zonguldak bulunmaktadır.",
+        "Şehir merkezi yaklaşık 150 metre rakımda, dağlarla çevrili Düzce Ovası'nın merkezinde konumlanır. Efteni Gölü ve Büyük Melen çevresinde rakım yaklaşık 112 metreye kadar iner.",
+        "Düzce'nin konumu, hem Marmara Bölgesi'ne hem Batı Karadeniz'e hem de İç Anadolu'ya ulaşım açısından önemli bir geçiş noktası oluşturur."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-005",
+      "heading": "Önemli Coğrafi Bilgiler",
+      "paragraphs": [
+        "📍 Batı Karadeniz",
+        "🌊 Karadeniz'e kıyısı var",
+        "📐 Yüzölçümü: 2.492 km²",
+        "📏 Yaklaşık rakım: 150 m",
+        "🏔️ En yüksek nokta: Kardüz Yaylası",
+        "⛰️ Kardüz yüksekliği: 1.830 m",
+        "🌊 Kıyı uzunluğu: 22 km",
+        "🌾 Düzce Ovası ilin merkezinde",
+        "Geçmişten Günümüze"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-006",
+      "heading": "Düzce'nin Tarihçesi",
+      "paragraphs": [
+        "Antik Çağ"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-007",
+      "heading": "Prusias ad Hypium",
+      "paragraphs": [
+        "Bugünkü Konuralp çevresinde gelişen Prusias ad Hypium antik yerleşimi, Düzce'nin en önemli tarihsel miraslarından biridir.",
+        "Antik Çağ"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-008",
+      "heading": "Diapolis",
+      "paragraphs": [
+        "Bugünkü Akçakoca çevresi tarih boyunca Karadeniz kıyısındaki önemli yerleşimlerden biri olmuş, antik dönemde Diapolis adıyla anılmıştır.",
+        "1319"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-009",
+      "heading": "Akçakoca Bey Dönemi",
+      "paragraphs": [
+        "Akçakoca çevresinin Türk hâkimiyetine geçişinde Akçakoca Bey önemli bir isim olarak öne çıkar.",
+        "1323"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-010",
+      "heading": "Konuralp Bey",
+      "paragraphs": [
+        "Konuralp Bey'in bölgedeki hâkimiyeti, Düzce çevresinin Türk-İslam dönemindeki tarihsel gelişiminde önemli bir aşamadır.",
+        "1981"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-011",
+      "heading": "Belediye Dönemi",
+      "paragraphs": [
+        "Düzce 1981 yılında belediye statüsüne kavuşmuştur.",
+        "9 Aralık 1999"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-012",
+      "heading": "Türkiye'nin 81. İli",
+      "paragraphs": [
+        "Düzce, 9 Aralık 1999 tarihinde Türkiye'nin 81. ili olmuştur.",
+        "Doğal Yapı"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-013",
+      "heading": "Düzce'nin Coğrafyası",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-014",
+      "heading": "🏞️ Düzce Ovası",
+      "paragraphs": [
+        "İlin merkezinde yer alan Düzce Ovası, tarımsal üretim ve yerleşim açısından ilin en önemli coğrafi alanlarından biridir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-015",
+      "heading": "⛰️ Dağlar",
+      "paragraphs": [
+        "Kuzeyde Akçakoca Dağları, doğuda Bolu Dağları ve güneyde Elmacık Dağları Düzce'nin doğal çevresini şekillendirir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-016",
+      "heading": "🌊 Akarsular",
+      "paragraphs": [
+        "Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi ve Büyük Melen ilin önemli akarsuları arasındadır."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-017",
+      "heading": "💧 Efteni Gölü",
+      "paragraphs": [
+        "Düzce'nin su sisteminde önemli bir yere sahip olan Efteni Gölü, çevredeki akarsuların birleştiği doğal alanlardan biridir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-018",
+      "heading": "🌊 Büyük Melen",
+      "paragraphs": [
+        "Büyük Melen, Düzce'nin önemli su sisteminin ana unsurlarından biridir ve sularını Karadeniz'e taşır."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-019",
+      "heading": "🌊 Karadeniz Kıyısı",
+      "paragraphs": [
+        "Akçakoca üzerinden Karadeniz'e açılan Düzce'nin yaklaşık 22 kilometrelik kıyı şeridi bulunmaktadır.",
+        "2025 ADNKS"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-020",
+      "heading": "Düzce Nüfusu",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-021",
+      "heading": "Toplam Nüfus",
+      "paragraphs": [
+        "415.622",
+        "31 Aralık 2025 itibarıyla Düzce ilinde kayıtlı toplam nüfus."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-022",
+      "heading": "Cinsiyet Dağılımı",
+      "paragraphs": [
+        "207.675",
+        "Erkek nüfus",
+        "207.947",
+        "Kadın nüfus",
+        "Kadın nüfusu erkek nüfusundan 272 kişi fazladır.",
+        "167 kişi/km²",
+        "Nüfus yoğunluğu yaklaşık değeri",
+        "36,8",
+        "Ortanca yaş",
+        "+7,9‰",
+        "2025 yıllık nüfus artış hızı",
+        "%50 / %50",
+        "Erkek-kadın nüfusu yaklaşık dengesi"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-023",
+      "heading": "Düzce'nin Nüfusu Artıyor mu?",
+      "paragraphs": [
+        "Düzce'nin nüfusu son yıllarda genel olarak yükselen bir eğilim göstermektedir. 2024 yılında 412.344 olan il nüfusu, 2025 yılında 415.622'ye ulaşmıştır.",
+        "2007 yılında 323.328 olan nüfusun 2025 yılında 415.622'ye çıkması, uzun vadede ilin nüfusunun belirgin şekilde büyüdüğünü göstermektedir.",
+        "Bu değişimde Düzce'nin İstanbul-Ankara ulaşım aksındaki konumu, üniversite ve eğitim yapısı, sanayi faaliyetleri, konut gelişimi ve çevre illerle olan ekonomik bağlantıları gibi faktörler birlikte değerlendirilebilir.",
+        "2007 → 2025"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-024",
+      "heading": "Yıllara Göre Düzce Nüfusu",
+      "paragraphs": [
+        "Yıl"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-025",
+      "heading": "Toplam Nüfus",
+      "paragraphs": [
+        "Erkek",
+        "Kadın",
+        "2025",
+        "415.622",
+        "207.675",
+        "207.947",
+        "2024",
+        "412.344",
+        "206.008",
+        "206.336",
+        "2023",
+        "409.865",
+        "204.734",
+        "205.131",
+        "2022",
+        "405.131",
+        "202.950",
+        "202.181",
+        "2021",
+        "400.976",
+        "200.612",
+        "200.364",
+        "2020",
+        "395.679",
+        "198.032",
+        "197.647",
+        "2019",
+        "392.166",
+        "196.494",
+        "195.672",
+        "2018",
+        "387.844",
+        "194.051",
+        "193.793",
+        "2017",
+        "377.610",
+        "188.855",
+        "188.755",
+        "2016",
+        "370.371",
+        "185.775",
+        "184.596",
+        "2015",
+        "360.388",
+        "181.197",
+        "179.191",
+        "2014",
+        "355.549",
+        "178.342",
+        "177.207",
+        "2013",
+        "351.509",
+        "176.071",
+        "175.438",
+        "2012",
+        "346.493",
+        "173.226",
+        "173.267",
+        "2011",
+        "342.146",
+        "170.306",
+        "171.840",
+        "2010",
+        "338.188",
+        "168.075",
+        "170.113",
+        "2009",
+        "335.156",
+        "167.696",
+        "167.460",
+        "2008",
+        "328.611",
+        "163.656",
+        "164.955",
+        "2007",
+        "323.328",
+        "160.823",
+        "162.505",
+        "8 İlçe"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-026",
+      "heading": "Düzce İlçeleri ve Nüfusları",
+      "paragraphs": [
+        "267.249",
+        "İlin en kalabalık ilçesi",
+        "41.134",
+        "Karadeniz kıyısındaki ilçe",
+        "20.840",
+        "2025 nüfusu",
+        "20.379",
+        "2025 nüfusu",
+        "19.022",
+        "2025 nüfusu",
+        "17.344",
+        "2025 nüfusu",
+        "16.162",
+        "2025 nüfusu",
+        "13.492",
+        "İlin en az nüfuslu ilçesi",
+        "Şehir Profili"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-027",
+      "heading": "İlçeleriyle Düzce",
+      "paragraphs": [
+        "Düzce'nin idari, ticari, eğitim ve şehir yaşamının ana merkezidir. İl nüfusunun büyük bölümü Merkez ilçede yaşamaktadır.",
+        "Düzce'nin Karadeniz'e açılan kapısıdır. Sahilleri, kıyı yaşamı, balıkçılık ve turizm kimliğiyle ilin en bilinen ilçelerindendir.",
+        "Göl, yayla, orman ve doğa turizmi açısından Düzce'nin dikkat çeken ilçelerinden biridir.",
+        "Dağlık çevresi ve İstanbul-Ankara ulaşım güzergâhına yakınlığı ile öne çıkar.",
+        "Düzce Ovası çevresindeki yerleşim yapısı, tarım ve sanayi faaliyetleriyle birlikte gelişen ilçelerden biridir.",
+        "Ulaşım bağlantıları ve sanayi faaliyetleri açısından Düzce'nin ekonomik yapısında önemli bir yere sahiptir.",
+        "Düzce'nin batı kesimindeki ilçelerinden biri olup doğa ve kırsal yaşam karakterini şehir bağlantılarıyla birlikte taşır.",
+        "Daha düşük nüfus yoğunluğu, ormanlık alanları ve kırsal karakteriyle Düzce'nin doğa ağırlıklı ilçelerinden biridir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-028",
+      "heading": "İlçeler Arası Fark",
+      "paragraphs": [
+        "Düzce'de şehir merkezi yoğun nüfuslu ve kentsel bir yapıya sahipken, çevre ilçelerde tarım, orman, kırsal yerleşim, yayla ve turizm özellikleri daha belirgin hale gelir.",
+        "Yaşam Koşulları"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-029",
+      "heading": "Düzce'nin İklimi",
+      "paragraphs": [],
+      "source_motifs": [
+        "🌧️"
+      ]
+    },
+    {
+      "id": "81-about-030",
+      "heading": "Yağışlı",
+      "paragraphs": [
+        "Karadeniz etkisi nedeniyle yıl boyunca yağış görülebilen bir iklim yapısı vardır."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-031",
+      "heading": "Yeşil Doğa",
+      "paragraphs": [
+        "Yağış ve ormanlık alanlar ilin yeşil görünümünü destekler."
+      ],
+      "source_motifs": [
+        "❄️"
+      ]
+    },
+    {
+      "id": "81-about-032",
+      "heading": "Kış",
+      "paragraphs": [
+        "Yüksek kesimlerde kış şartları şehir merkezine göre daha belirgin yaşanabilir."
+      ],
+      "source_motifs": [
+        "☀️"
+      ]
+    },
+    {
+      "id": "81-about-033",
+      "heading": "Yaz",
+      "paragraphs": [
+        "Yaz aylarında özellikle Akçakoca kıyıları deniz turizmi açısından hareketlenir.",
+        "Şehir Ekonomisi"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-034",
+      "heading": "Düzce'de Yaşam ve Ekonomi",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-035",
+      "heading": "🌾 Tarım",
+      "paragraphs": [
+        "Düzce Ovası ve çevresindeki tarım alanları ilin ekonomik yapısında önemli yer tutar. Fındık başta olmak üzere çeşitli tarımsal ürünler yetiştirilir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-036",
+      "heading": "🏭 Sanayi",
+      "paragraphs": [
+        "Düzce, İstanbul-Ankara ulaşım aksındaki konumu sayesinde üretim ve sanayi açısından gelişmiş bir yapıya sahiptir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-037",
+      "heading": "🌲 Ormancılık",
+      "paragraphs": [
+        "Dağlık ve ormanlık alanlar Düzce'nin doğal yapısında büyük yer tutar. Orman ürünleri ve ilgili faaliyetler bölgesel ekonomide önemlidir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-038",
+      "heading": "🏖️ Turizm",
+      "paragraphs": [
+        "Akçakoca sahilleri, yaylalar, göller, şelaleler, ormanlar ve doğa rotaları Düzce'nin turizm potansiyelini oluşturur."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-039",
+      "heading": "🎓 Eğitim",
+      "paragraphs": [
+        "Düzce Üniversitesi ve şehirdeki eğitim kurumları, Düzce'nin genç nüfus ve öğrenci yaşamına katkı sağlayan önemli unsurlardır."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-040",
+      "heading": "🚗 Ulaşım",
+      "paragraphs": [
+        "Düzce'nin İstanbul-Ankara hattına yakınlığı, şehrin ticari ve sosyal bağlantılarını güçlendiren en önemli avantajlarından biridir.",
+        "Detaylı Keşif"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-041",
+      "heading": "Düzce'nin Doğasını Ayrı Sayfada Keşfedin",
+      "paragraphs": [
+        "Şelaleler, yaylalar, göller, mesire alanları, doğal güzellikler, yürüyüş rotaları, manzara noktaları ve Düzce'nin diğer keşif duraklarının ayrıntılı listesine buradan ulaşabilirsiniz.",
+        "Gezilecek Yerleri Keşfet →"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-042",
+      "heading": "🏡 Düzce Köyleri",
+      "paragraphs": [
+        "Köy nüfusları, konumları, köy yaşamı, doğal alanlar, yerel ürünler, köy kahvaltıları, mesire alanları ve kırsal keşif noktaları için hazırlanacak özel köyler sayfasına geçebilirsiniz.",
+        "Düzce Köylerini Gör →",
+        "Şehri Anlatan Unsurlar"
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-043",
+      "heading": "Düzce'nin Simgeleri",
+      "paragraphs": [],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-044",
+      "heading": "Karadeniz",
+      "paragraphs": [
+        "Akçakoca üzerinden Düzce'nin denizle buluşmasını temsil eder."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-045",
+      "heading": "Düzce Ovası",
+      "paragraphs": [
+        "Şehrin merkezindeki verimli ova, Düzce'nin doğal ve ekonomik kimliğinin önemli parçalarındandır."
+      ],
+      "source_motifs": [
+        "⛰️"
+      ]
+    },
+    {
+      "id": "81-about-046",
+      "heading": "Dağlar ve Yaylalar",
+      "paragraphs": [
+        "Düzce'yi çevreleyen dağlar ve yüksek yaylalar şehrin doğa kimliğini oluşturur."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-047",
+      "heading": "Yeşil Düzce",
+      "paragraphs": [
+        "Ormanları, su kaynakları ve doğal alanları Düzce'nin en belirgin özelliklerindendir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-048",
+      "heading": "Düzce Hakkında Bilmeniz Gerekenler",
+      "paragraphs": [
+        "Düzce, 9 Aralık 1999 tarihinde Türkiye'nin 81. ili olmuştur.",
+        "2025 ADNKS sonuçlarına göre ilin toplam nüfusu 415.622 kişidir.",
+        "Düzce'de erkek ve kadın nüfusu birbirine oldukça yakındır.",
+        "Merkez ilçenin nüfusu 267.249 kişi ile diğer ilçelerin tamamından belirgin şekilde daha yüksektir.",
+        "Akçakoca, Düzce'nin Karadeniz kıyısındaki ilçesidir.",
+        "Düzce'nin yaklaşık 22 kilometrelik Karadeniz kıyısı bulunmaktadır.",
+        "Düzce Ovası, dağlarla çevrili ilin merkezindeki önemli tarım ve yerleşim alanlarından biridir.",
+        "Kardüz Yaylası yaklaşık 1.830 metre yüksekliğiyle ilin en yüksek noktasıdır.",
+        "Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi ve Büyük Melen ilin önemli akarsuları arasındadır.",
+        "Düzce'nin doğa, deniz, tarih, kültür, gastronomi, spor ve kırsal turizm potansiyeli aynı il sınırları içerisinde bir araya gelir."
+      ],
+      "source_motifs": []
+    },
+    {
+      "id": "81-about-049",
+      "heading": "Düzce'yi Sadece Okumayın, Keşfedin.",
+      "paragraphs": [
+        "Düzce'nin gezilecek yerlerini, restoranlarını, konaklama seçeneklerini, ulaşımını, alışveriş noktalarını, etkinliklerini ve tatil planlarını Hello My Türkiye üzerinden keşfedin.",
+        "Düzce'yi Keşfetmeye Başla →"
+      ],
+      "source_motifs": []
+    }
+  ]
+}
