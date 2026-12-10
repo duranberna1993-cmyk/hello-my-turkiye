@@ -43,6 +43,32 @@ function hmt_acc_img_contains(string $html, string $url): bool {
     return stripos($html, 'src="' . $url . '"') !== false
         || stripos($html, "src='" . $url . "'") !== false;
 }
+function hmt_acc_img_tags(string $html): array {
+    preg_match_all('~<img\b[^>]*>~i', $html, $m);
+    return is_array($m[0] ?? null) ? $m[0] : array();
+}
+function hmt_acc_img_attr(string $tag, string $name): string {
+    if (preg_match('~\b' . $name . '="([^"]*)"~i', $tag, $m)) { return (string) $m[1]; }
+    if (preg_match("~\b" . $name . "='([^']*)'~i", $tag, $m)) { return (string) $m[1]; }
+    return '';
+}
+/** Kalıcı slot kimliğini taşıyan gerçek <img> elemanı (data-hmt-img). */
+function hmt_acc_slot_element(string $html, string $identity): ?string {
+    if ($identity === '') { return null; }
+    foreach (hmt_acc_img_tags($html) as $tag) {
+        if (strcasecmp(hmt_acc_img_attr($tag, 'data-hmt-img'), $identity) === 0) { return $tag; }
+    }
+    return null;
+}
+/** YALNIZ verilen <img> elemanının src/srcset değerinde tam URL arar.
+ * URL başka bir elemanda bulunsa bile false döner (yanlış kart = FAIL). */
+function hmt_acc_img_elem_has(string $tag, string $url): bool {
+    if ($url === '') { return false; }
+    $src = hmt_acc_img_attr($tag, 'src');
+    if ($src !== '' && strcasecmp(trim($src), $url) === 0) { return true; }
+    $srcset = hmt_acc_img_attr($tag, 'srcset');
+    return $srcset !== '' && stripos($srcset, $url) !== false;
+}
 
 $wp_load = null; $only_city = null; $only_topic = null;
 $write_test = false; $http_check = false; $batch = 1; $batch_size = 12;
@@ -73,7 +99,7 @@ if ($wp_load === null || !is_readable($wp_load)) {
 require $wp_load;
 if (!defined('ABSPATH')) { fwrite(STDERR, "HATA: WordPress yüklenemedi.\n"); exit(2); }
 
-echo "== HMT Merkezî Görsel Kabul Denetimi v3 ==\n";
+echo "== HMT Merkezî Görsel Kabul Denetimi v5 ==\n";
 echo "wp-load: $wp_load\n";
 echo "WordPress: " . get_bloginfo('version') . " | PHP: " . PHP_VERSION . " | Mod: "
     . ($write_test ? "YAZMA TESTİ AÇIK (--write-test)" : "SALT OKUNUR") . "\n\n";
@@ -299,7 +325,7 @@ if ($http_check && $staging_ok) {
         $base = $page_id ? get_permalink($page_id) : '';
         if ($base === '') { hmt_acc('NOT RUN', "HTTP $city/$lang: sayfa URL yok"); continue; }
         $slots = hmt_dc_cm_slots($city, $topic);
-        $img_slots = array_slice((array) ($slots['images'] ?? array()), 0, 6);
+        $img_slots = (array) ($slots['images'] ?? array());
         if (!$img_slots) { continue; }
         $url = $topic === 'home' ? $base : add_query_arg('hmt_konu', $topic, $base);
         $requests++;
@@ -310,17 +336,26 @@ if ($http_check && $staging_ok) {
         }
         $html = (string) wp_remote_retrieve_body($res);
         $http_pages++;
-        $checked = 0; $verified = 0;
+        $has_ident_html = strpos($html, 'data-hmt-img=') !== false;
+        $checked = 0; $verified = 0; $elem_verified = 0;
         foreach ($img_slots as $slot) {
             $oid = (int) ($slot['override_id'] ?? 0);
             $target = $oid > 0 ? (string) wp_get_attachment_image_url($oid, 'large') : (string) ($slot['preview_url'] ?? '');
             if ($target === '' || !preg_match('~^https?://~i', $target)) { continue; }
             $checked++;
-            if (hmt_acc_img_contains($html, $target)) { $verified++; }
+            $parts = explode('--', (string) $slot['key']);
+            $identity = sanitize_key((string) ($parts[1] ?? ''));
+            $el = ($has_ident_html && $identity !== '') ? hmt_acc_slot_element($html, $identity) : null;
+            if ($el !== null) {
+                if (hmt_acc_img_elem_has($el, $target)) { $verified++; $elem_verified++; }
+                else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "': data-hmt-img=\"$identity\" elemanı bulundu ama src/srcset bu görseli İÇERMİYOR: $target"); }
+            } elseif ($has_ident_html && $identity !== '' && hmt_acc_img_contains($html, $target)) {
+                hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "': hedef görsel HTML'de VAR ama kalıcı kimlikli eleman (data-hmt-img=\"$identity\") YOK — URL yanlış kartta olabilir");
+            } elseif (hmt_acc_img_contains($html, $target)) { $verified++; }
             else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "' hedef görsel bir <img> src özniteliği olarak YOK: $target"); }
         }
         hmt_acc($checked === 0 ? 'NOT RUN' : ($verified === $checked ? 'PASS' : 'FAIL'),
-            "HTTP $city/$lang/$topic: $checked panel slotunun $verified tanesi gerçek <img> src özniteliğinde doğrulandı");
+            "HTTP $city/$lang/$topic: $checked panel slotunun $verified tanesi gerçek <img> özniteliğinde doğrulandı ($elem_verified tanesi kalıcı kimlikli eleman içinde)");
         $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, $lang);
         if ($selected > 0) {
             $sel_url = (string) wp_get_attachment_image_url($selected, 'full');
