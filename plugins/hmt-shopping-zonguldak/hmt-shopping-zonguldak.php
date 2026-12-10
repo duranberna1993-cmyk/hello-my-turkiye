@@ -28,6 +28,39 @@ function hmtshop_route_language() {
     return $id===6984?'tr':'en';
 }
 function hmtshop_scope() { return hmtshop_route_language()!==false; }
+/** Onaylı guide.php/guide.en.php bölümleri: TR/EN ortak kalıcı kimlikler ve
+ * varsayılan görseller. Panel (hmt_dc_cm_records) aynı kaynağı okur. */
+function hmtshop_chapter_slots() {
+ return array(
+  array('id'=>'hmtshop-avm','title'=>'Modern AVM’ler ve canlı çarşılar','kicker'=>'01 · ŞEHRİN ALIŞVERİŞ NOKTALARI','image_url'=>'https://images.pexels.com/photos/11412766/pexels-photo-11412766.jpeg?auto=compress&cs=tinysrgb&w=1000'),
+  array('id'=>'hmtshop-zanaat','title'=>'Devrek bastonu ve geleneksel el sanatları','kicker'=>'02 · USTALARIN İZİNDE','image_url'=>'https://images.pexels.com/photos/33925037/pexels-photo-33925037.jpeg?auto=compress&cs=tinysrgb&w=1000'),
+  array('id'=>'hmtshop-pazar','title'=>'Yöresel gıda ürünleri ve ilçe pazarları','kicker'=>'03 · KARADENİZ’İN BEREKETİ','image_url'=>'https://images.pexels.com/photos/2448523/pexels-photo-2448523.jpeg?auto=compress&cs=tinysrgb&w=1000'),
+ );
+}
+/** Panel seçimini onaylı bölüm fotoğraflarına uygular: hmt_dc_topic_images_
+ * zonguldak['shopping_chapters'][id] deposu, ortak şehir renderer'ı
+ * (shopping-editorial.php) ile aynıdır. Seçim yoksa HTML birebir kalır. */
+function hmtshop_centralize_chapter_photos($html){
+ if (!is_string($html) || strpos($html,'id="hmtshop-')===false) return $html;
+ $ov=get_option('hmt_dc_topic_images_zonguldak',array());
+ $imgs=(is_array($ov) && !empty($ov['shopping_chapters']) && is_array($ov['shopping_chapters']))?$ov['shopping_chapters']:array();
+ if (!$imgs) return $html;
+ foreach (hmtshop_chapter_slots() as $ch){
+  $cid=(string)$ch['id'];
+  $mid=(int)($imgs[$cid] ?? 0);
+  if ($mid<1 || !function_exists('wp_attachment_is_image') || !wp_attachment_is_image($mid)) continue;
+  if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City','public_image_attachment') && !HMT_IP_Motion_City::public_image_attachment($mid)) continue;
+  $u=wp_get_attachment_image_url($mid,'large');
+  if (!is_string($u) || $u==='') continue;
+  if (!preg_match('~<article\b[^>]*\bid="'.preg_quote($cid,'~').'"~i',$html,$m,PREG_OFFSET_CAPTURE)) continue;
+  $start=$m[0][1]+strlen($m[0][0]);
+  $end=strpos($html,'</article>',$start);
+  if ($end===false) continue;
+  if (!preg_match('~<img\b[^>]*\bsrc="([^"]*)"~i',substr($html,$start,$end-$start),$im,PREG_OFFSET_CAPTURE)) continue;
+  $html=substr_replace($html,esc_url($u),$start+$im[1][1],strlen($im[1][0]));
+ }
+ return $html;
+}
 function hmtshop_title(){return hmtshop_route_language()==='en'?'Zonguldak Shopping Guide | Malls, Bazaars and Regional Products':'Zonguldak Alışveriş Rehberi | AVM, Çarşı ve Yöresel Ürünler';}
 function hmtshop_desc(){return hmtshop_route_language()==='en'?'Explore malls, bazaars, Devrek walking sticks, Ereğli elpek cloth and regional products across the eight districts of Zonguldak.':'Zonguldak’ın AVM’lerini, çarşılarını, Devrek bastonunu, elpek bezini, yöresel ürünlerini ve sekiz ilçedeki alışveriş seçeneklerini keşfedin.';}
 function hmtshop_url(){return add_query_arg('hmt_konu','shopping',get_permalink(hmtshop_route_language()==='en'?6985:6984));}
@@ -112,7 +145,7 @@ function hmtshop_replace($html){
   if(!$seenCanonical)$head=str_replace('</head>','<link rel="canonical" href="'.$url.'"></head>',$head);
   return $head;
  },$html,1);
- return $html;
+ return hmtshop_centralize_chapter_photos($html);
 }
 add_action('wp_enqueue_scripts',function(){if(hmtshop_scope()) wp_enqueue_style('hmtshop-isolated',plugins_url('guide.css',__FILE__),array(),'0.3.0');},99);
 foreach(array('rank_math/frontend/title','rank_math/opengraph/facebook/title','rank_math/opengraph/twitter/title') as $hook) add_filter($hook,function($v){return hmtshop_scope()?hmtshop_title():$v;},99);

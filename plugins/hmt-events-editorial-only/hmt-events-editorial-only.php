@@ -130,6 +130,36 @@ function hmt_events_zonguldak_photo_identity($file) {
 function hmt_events_shared_card_identities() {
     return array('event-festival', 'event-theatre', 'event-nature', 'event-waterfront', 'event-crafts', 'event-local-food', 'event-children', 'event-budget', 'event-evening', 'event-seasonal');
 }
+/** Panel fotoğraf etiketi: ortak şehirlerde experience_sections başlığı
+ * (image_id eşleşmesiyle), aksi halde onaylı sabit TR etiket haritası. */
+function hmt_events_photo_label($identity, $city = '') {
+    $identity = sanitize_key((string) $identity);
+    if ($identity === '') { return ''; }
+    $city = sanitize_key((string) $city);
+    if ($city !== '' && $city !== 'zonguldak') {
+        $cd = hmt_events_shared_city_data($city, 'tr');
+        foreach ((array) ($cd['experience_sections'] ?? array()) as $s) {
+            if (!is_array($s) || empty($s['image_id'])) { continue; }
+            if (sanitize_key((string) $s['image_id']) === $identity) {
+                $t = trim((string) ($s['title'] ?? ''));
+                if ($t !== '') { return $t; }
+            }
+        }
+    }
+    $labels = array(
+        'event-festival' => 'Festivaller ve geleneksel şenlikler',
+        'event-theatre' => 'Kültür, sanat ve sahne etkinlikleri',
+        'event-nature' => 'Doğa, macera ve açık hava deneyimleri',
+        'event-waterfront' => 'Açık hava ve su kıyısı deneyimleri',
+        'event-crafts' => 'Geleneksel el sanatları ve atölyeler',
+        'event-local-food' => 'Yöresel lezzet deneyimleri',
+        'event-children' => 'Çocuklar ve aileler için etkinlikler',
+        'event-budget' => 'Ücretsiz ve bütçe dostu etkinlikler',
+        'event-evening' => 'Akşam deneyimleri',
+        'event-seasonal' => 'Mevsimlere göre deneyimler',
+    );
+    return (string) ($labels[$identity] ?? $identity);
+}
 /**
  * Statik Zonguldak HTML gövdesindeki <img> elemanlarını merkezî sözleşmeye
  * bağlar: kalıcı kimlik üzerinden seçili medya varsa src/srcset/boyut/alt
@@ -179,7 +209,7 @@ function hmt_events_central_photos($city = '', $lang = 'tr') {
     $out = array();
     if ($city === '' || $city === 'zonguldak') {
         foreach (hmt_events_zonguldak_photo_identities() as $name => $identity) {
-            $out[] = array('identity' => $identity, 'src' => content_url('/uploads/2026/11/' . $name), 'alt' => '');
+            $out[] = array('identity' => $identity, 'src' => content_url('/uploads/2026/11/' . $name), 'alt' => hmt_events_photo_label($identity, 'zonguldak'));
         }
         return $out;
     }
@@ -198,7 +228,7 @@ function hmt_events_central_photos($city = '', $lang = 'tr') {
         if ($idx === 3 && empty($cd_tr['experience_sections'][5] ?? null)) { $file = 'hmt-events-butce-dostu-pixabay-1280-768x512.jpg'; }
         if ($file === '') { $file = $defaults[$idx]; }
         $media = hmt_events_city_media($city, $file);
-        $out[] = array('identity' => $identity, 'src' => $media ? $media['url'] : content_url('/uploads/2026/11/' . $file), 'alt' => '');
+        $out[] = array('identity' => $identity, 'src' => $media ? $media['url'] : content_url('/uploads/2026/11/' . $file), 'alt' => hmt_events_photo_label($identity, $city));
     }
     return $out;
 }

@@ -94,6 +94,54 @@ function hmtedu2_resolve_image($img) {
     return trailingslashit(content_url('/uploads/2026/11/')) . ltrim($img, '/');
 }
 
+/**
+ * Onaylı Zonguldak eğitim sayfasının 8 editoryal bölümü: kalıcı anchor
+ * (hmtedu2-*) + onaylı görsel dosyası. Panel keşfi ve statik HTML geçişi
+ * aynı kalıcı kimlikleri kullanır; TR/EN ortaktır.
+ */
+function hmtedu2_zonguldak_photo_slots() {
+    $slots = array(
+        array('hmtedu2-okul-oncesi', 'Okul Öncesi ve İlkokul Eğitimi', 'hmt-zonguldak-education-child.webp'),
+        array('hmtedu2-koklu-liseler', 'Köklü Liseler, Ortaokullar ve Tercihler', 'hmt-zonguldak-education-classroom.jpeg'),
+        array('hmtedu2-universite', 'Yükseköğretim ve Üniversite Yaşamı', 'hmt-zonguldak-egitim-university-7972502.jpg'),
+        array('hmtedu2-mesleki-teknik', 'Mesleki ve Teknik Eğitim', 'hmt-zonguldak-egitim-vocational-14382529.jpg'),
+        array('hmtedu2-halk-egitimi', 'Halk Eğitimi ve Hayat Boyu Öğrenme', 'hmt-zonguldak-egitim-courses-7983560.jpg'),
+        array('hmtedu2-ozel-egitim', 'Özel Eğitim ve Rehberlik', 'hmt-zonguldak-egitim-special-5212350.jpg'),
+        array('hmtedu2-sinavlar-burslar', 'Sınavlar, Kayıtlar, Burslar ve Yurtlar', 'hmt-zonguldak-egitim-exam-37811262.jpg'),
+        array('hmtedu2-kutuphaneler-bilim', 'Kütüphaneler, BİLSEM ve Bilim Atölyeleri', 'hmt-zonguldak-egitim-library-9572545.jpg'),
+    );
+    $out = array();
+    foreach ($slots as $s) {
+        $out[] = array('anchor' => (string) $s[0], 'title' => (string) $s[1], 'src' => hmtedu2_resolve_image((string) $s[2]));
+    }
+    return $out;
+}
+
+/**
+ * Zonguldak statik HTML gövdesindeki bölüm fotoğraflarını merkezî sözleşmeye
+ * bağlar: kalıcı anchor üzerinden seçili medya varsa img src değişir; seçim
+ * yoksa onaylı kaynak HTML birebir korunur.
+ */
+function hmtedu2_centralize_zonguldak_photos($html) {
+    if (!is_string($html) || $html === '' || strpos($html, 'id="hmtedu2-') === false
+        || !function_exists('hmt_dc_cm_ctx_educ')) {
+        return $html;
+    }
+    foreach (hmtedu2_zonguldak_photo_slots() as $slot) {
+        $anchor = (string) $slot['anchor'];
+        if (!preg_match('~<article\b[^>]*\bid="' . preg_quote($anchor, '~') . '"~i', $html, $m, PREG_OFFSET_CAPTURE)) { continue; }
+        $start = $m[0][1] + strlen($m[0][0]);
+        $end = strpos($html, '</article>', $start);
+        if ($end === false) { continue; }
+        if (!preg_match('~<img\b[^>]*\bsrc="([^"]*)"~i', substr($html, $start, $end - $start), $im, PREG_OFFSET_CAPTURE)) { continue; }
+        $src = html_entity_decode($im[1][0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $new = apply_filters('hmt_editorial_image_src', $src, hmt_dc_cm_ctx_educ('zonguldak', $anchor, (string) $slot['title']));
+        if (!is_string($new) || $new === '' || $new === $src) { continue; }
+        $html = substr_replace($html, esc_url($new), $start + $im[1][1], strlen($im[1][0]));
+    }
+    return $html;
+}
+
 function hmtedu2_render_city_html($city, $lang, $scope) {
     $data = hmtedu2_load_city_json($city);
     if (!is_array($data) || empty($data[$lang]['sections']) || !is_array($data[$lang]['sections'])) {
@@ -327,6 +375,7 @@ function hmtedu2_rewrite_html($html){
             static function($match){return hmt_g15_canonical(sanitize_key($match[1]));},
             $replacement
         );
+        $replacement=hmtedu2_centralize_zonguldak_photos($replacement);
         if (class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
             $hero=HMT_IP_Motion_City::topic_hero_url('zonguldak','education',$english?'en':'tr','');
             if (is_string($hero) && $hero !== '') {
