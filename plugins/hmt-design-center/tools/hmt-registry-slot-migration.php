@@ -91,6 +91,26 @@ if (!$staging_ok) {
     exit(1);
 }
 
+/* ---- Harita yükleme (yalnız migrasyon modu) ----
+ * Mevcut Registry verileri için migrasyon YAPILMAYACAKTIR; --map yalnız
+ * gelecekteki JSON yüklemelerinin kalıcı kimlik altyapısı içindir. */
+$map = array();
+if ($map_file !== null) {
+    if (!is_readable($map_file)) {
+        hmt_mig('FAIL', "Harita dosyası okunamadı: $map_file");
+        exit(1);
+    }
+    $decoded = json_decode((string) file_get_contents($map_file), true);
+    if (!is_array($decoded)) {
+        hmt_mig('FAIL', 'Harita dosyası geçerli JSON değil.');
+        exit(1);
+    }
+    $map = $decoded;
+    hmt_mig('PASS', 'Kimlik haritası yüklü: ' . count($map) . ' bölüm girdisi');
+} else {
+    hmt_mig('NOT RUN', 'Kimlik haritası verilmedi (--map=...): yalnız durum raporu üretilir');
+}
+
 /* ---- Option tarama (get_option ile gerçek kayıt) ---- */
 $names = $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'hmt_registry_content_%'");
 if (!is_array($names) || !$names) {
