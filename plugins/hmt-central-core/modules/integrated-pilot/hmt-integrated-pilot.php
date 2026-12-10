@@ -995,9 +995,22 @@ final class HMT_Integrated_Pilot_020 {
                 return $id && !get_post_field('post_password', $id) && HMT_Registry_Directory::listing_belongs_to($city, $id);
             });
         }
-        // Onaylı ana sayfa düzeninde işletme bağlantı listesi (hmtip__extras) yoktur;
-        // Directorist kayıtları ve konu sayfalarındaki işletme bölümleri aynen kalır.
-        // $businesses yalnız aşağıdaki boş durum mesajı koşulu için tutulur.
+        // Onaylı referans düzeninde (Zonguldak + shared_guide) ana sayfada işletme
+        // bağlantı listesi (hmtip__extras) yoktur; Directorist kayıtları ve konu
+        // sayfalarındaki işletme bölümleri aynen kalır. Eski şehir sistemlerinin
+        // mevcut çıktısı değişmez.
+        $approved_home_layout = $city === 'zonguldak'
+            || (class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']));
+        if (!$approved_home_layout && is_array($businesses) && $businesses) {
+            echo '<section class="hmtip__extras"><h3>' . esc_html($lang === 'en' ? 'Local businesses' : 'Yerel işletmeler') . '</h3><ul>';
+            foreach (array_slice($businesses, 0, 6) as $business) {
+                if (!is_array($business) || empty($business['title']) || empty($business['url'])) { continue; }
+                $url = esc_url($business['url']);
+                if (!$url) { continue; }
+                echo '<li><a href="' . $url . '">' . esc_html($business['title']) . '</a></li>';
+            }
+            echo '</ul></section>';
+        }
         // Test v21 renders exactly one pair of affiliate banners in the shared commercial area.
         $affiliate_available = $city !== 'zonguldak' || is_callable(array('HMT_Central_Core', 'staging_base_path'));
         $hmt_test_zonguldak = $city === 'zonguldak' && $affiliate_available

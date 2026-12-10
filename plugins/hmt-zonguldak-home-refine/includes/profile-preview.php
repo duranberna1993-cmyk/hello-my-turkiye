@@ -53,12 +53,25 @@ function hmth_story_default_photo_url($city, $key) {
     return is_string($img) ? $img : '';
 }
 
-/** Panel için 5 gerçek tanıtım fotoğrafı alanı (kapak ayrı bir slot'tur). */
+/** Panel için 5 gerçek tanıtım fotoğrafı alanı (kapak ayrı bir slot'tur).
+ * Yalnız gerçek story renderer'ın kullanıldığı şehirlerde ve ilgili kartın
+ * gerçekten render edildiği durumlarda alan üretilir; sıra numarası kimlik
+ * olarak kullanılmaz. */
 function hmth_story_photo_slots($city, $lang = 'tr') {
     $city = sanitize_key((string) $city);
+    if ($city === '') { return array(); }
+    $prov = $city !== 'zonguldak' && class_exists('HMT_Registry') ? HMT_Registry::province($city) : null;
+    if ($city !== 'zonguldak' && (!is_array($prov) || empty($prov['shared_guide']))) { return array(); }
+    $prof_tr = is_array($prov) ? (array) ($prov['profile']['tr'] ?? array()) : array();
+    $prof_en = is_array($prov) ? (array) ($prov['profile']['en'] ?? array()) : array();
+    $body_keys = array('wave' => 'geography', 'mining' => 'history', 'food' => 'gastronomy', 'factory' => 'economy', 'city' => 'life');
     $labels = hmth_story_photo_labels($lang);
     $slots = array();
     foreach (hmth_story_photo_ids() as $key) {
+        if ($city !== 'zonguldak') {
+            // hmth_profile_shared yalnız profil gövdesi dolu kartı basar; panel aynısını listeler.
+            if (trim((string) ($prof_tr[$body_keys[$key]] ?? '')) === '' || trim((string) ($prof_en[$body_keys[$key]] ?? '')) === '') { continue; }
+        }
         $default = hmth_story_default_photo_url($city, $key);
         if ($default === '') { continue; }
         $slots[] = array('id' => 'hmth-story-' . $key, 'label' => (string) ($labels[$key] ?? $key), 'default_url' => $default);
@@ -142,7 +155,12 @@ function hmth_profile_en($profile) {
         $article = '~<article class="hmtip__profilecard hmtmotion__story">\s*<span class="hmtmotion__story-label">'
             .preg_quote($labels[0],'~').'</span>(.*?)</article>~s';
         if (preg_match_all($article, $profile, $copy) !== 1) return false;
-        $photo = preg_replace('~\balt="[^"]*"~', 'alt="'.esc_attr($labels[1]).'"', $figure[0], 1);
+        // Merkezî seçim varsa eski fotoğrafın EN açıklaması taşınmaz;
+        // yeni görsel için dile özgü nötr alt metin kullanılır.
+        $alt_en = hmth_story_photo_override_url('zonguldak', $key) !== ''
+            ? 'Zonguldak — ' . $labels[0]
+            : $labels[1];
+        $photo = preg_replace('~\balt="[^"]*"~', 'alt="'.esc_attr($alt_en).'"', $figure[0], 1);
         $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--'.$key.'" id="hmth-story-'.$key.'">'
             .$photo.'<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">'.esc_html($labels[0]).'</span>'
             .$copy[1][0].'</div></article>';
@@ -227,13 +245,12 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
                 $style_key = $fallback_keys[$idx % 5];
                 $media_topic = $fallback_topics[$idx % 5];
                 $kicker = trim(wp_strip_all_tags($m[1]));
-                $img_url = hmth_story_photo_override_url($city, $style_key);
-                if ($img_url === '') {
-                    $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
-                    if ($img_url === '') { $img_url = $cover; }
-                    if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
-                        $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
-                    }
+                // Sıra numarasına dayalı fallback kimliklerine merkezî seçim
+                // UYGULANMAZ; yalnız gerçek defaults korunur.
+                $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
+                if ($img_url === '') { $img_url = $cover; }
+                if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
+                    $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
                 }
                 $img_tag = $img_url !== '' ? '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($city_name . ' — ' . $kicker) . '" loading="lazy" decoding="async">' : '';
                 $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($style_key) . '" id="hmth-story-' . esc_attr($style_key) . '">'

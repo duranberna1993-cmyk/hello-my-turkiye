@@ -202,10 +202,14 @@ function hmt_dc_cm_base_cover_url($city, $topic) {
         $u = HMT_Registry::card_url($city, 'home');
         if (is_string($u) && $u !== '') { $url = $u; }
     }
-    if ($url === '' && $topic === 'home' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'topic_hero_url')) {
-        // Gerçek ana sayfa renderer'ının (hmth_config → hmth_hero) kullandığı kapak.
-        $u = HMT_IP_Motion_City::topic_hero_url($city, 'home', 'tr');
-        if (is_string($u) && $u !== '') { $url = $u; }
+    if ($url === '' && $topic === 'home' && $city === 'zonguldak' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'public_image_attachment')) {
+        // Onaylı varsayılan kapak (9812): renderer'ın override'sız zincirinin son
+        // halkası. Bilinçli olarak hero filtresi (kullanıcı override'ı) devreye
+        // sokulmaz; "Varsayılana dön" her zaman gerçek onaylı kapağı gösterir.
+        if (HMT_IP_Motion_City::public_image_attachment(9812)) {
+            $u = wp_get_attachment_image_url(9812, 'full');
+            if (is_string($u) && $u !== '') { $url = $u; }
+        }
     }
     if ($url === '' && $city === 'zonguldak' && $topic !== 'home' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'asset')) {
         $u = HMT_IP_Motion_City::asset($topic === 'health' ? 'medical' : $topic);

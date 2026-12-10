@@ -990,6 +990,32 @@ korundu.
   4) Varsayılana dönüş ve geri al; eski galeri seçimlerinin DB'de kalması.
   5) Konu sayfası (`?hmt_konu=places` vb.) işletme bölümleri etkilenmemeli.
 
+### 15.6 Onuncu tur son hedefli düzeltmeler (02508ce denetimi sonrası)
+
+1. Kapak: `base_cover_url('zonguldak','home')` artık `topic_hero_url`
+   (hero filtresi = kullanıcı override'ı) üzerinden ÇÖZÜLMÜYOR; onaylı
+   varsayılan zincirin son halkası olan doğrulanmış medya 9812 doğrudan,
+   override'dan bağımsız çözülüyor. "Varsayılana dön" gerçek onaylı kapağı
+   gösterir; panel ve renderer aynı temel kaynağı kullanır. Shared illerin
+   temel kapağı Registry card_url (override'sız) olarak korunur.
+2. `hmtip__extras` kaldırma koşulu `$approved_home_layout` (Zonguldak +
+   shared_guide) ile sınırlandı; eski şehir sistemlerinin mevcut çıktısı
+   aynen korunur. `editorial_and_ad_slots` zaten zaten yalnız bu iki kapsamda
+   çalışır (fonksiyon başındaki return koşulu); `hmth_home_transform` da
+   yalnız bu kapsamlarda tetiklenir.
+3. `hmth_story_photo_slots()`: yalnız story renderer'ın gerçekten kullanıldığı
+   şehirlerde (zonguldak veya Registry `shared_guide`) ve ilgili kartın
+   TR+EN profil gövdesi dolu olduğu durumlarda (hmth_profile_shared'ın render
+   koşuluyla birebir) alan üretir. Sıra numarasına dayalı fallback
+   kimliklerine merkezî seçim uygulanmaz; fallback yalnız defaults kullanır.
+4. Bartın Ekonomi (Erdemir) seçimi kullanıcının bilinçli seçimidir; kod veya
+   veri tarafında HİÇBİR değişiklik yapılmadı.
+5. Zonguldak EN profili (`hmth_profile_en`): merkezî seçim varken eski
+   fotoğrafın EN alt açıklaması artık taşınmaz; 'Zonguldak — <EN kart adı>'
+   nötr alt metni yazılır. TR profili zaten nötr alt metin üretir.
+- Denge kontrolü: 3 değişen dosya OK; ccm'deki 6 bulgu bilinen CSS
+  yanlış-pozitifi baseline'ı. PHP 8.3 lint: NOT RUN.
+
 ## Korunan sistemler (dokunulmadı)
 
 
