@@ -121,6 +121,9 @@ function hmtshop_replace($html){
  $edits[]=[$bottom,$bottom,$parts2[1]];
  usort($edits,function($a,$b){return $b[0]<=>$a[0] ?: $b[1]<=>$a[1];});
  foreach($edits as $edit){$html=substr_replace($html,$edit[2],$edit[0],$edit[1]-$edit[0]);}
+ // Merkezî bölüm seçimi EN sayı doğrulamasından ÖNCE uygulanır; aksi halde EN
+ // kapısı return $html ile seçimsiz (eski Pexels) bölüm fotoğraflarını döndürür.
+ $html=hmtshop_centralize_chapter_photos($html);
  if($en && (substr_count($html,'class="hmtshop-chapter ')!==3
   || substr_count($html,'class="hmtfood__card ')!==3
   || substr_count($html,'data-hmtcb-topic="shopping"')!==2
@@ -145,7 +148,7 @@ function hmtshop_replace($html){
   if(!$seenCanonical)$head=str_replace('</head>','<link rel="canonical" href="'.$url.'"></head>',$head);
   return $head;
  },$html,1);
- return hmtshop_centralize_chapter_photos($html);
+ return $html;
 }
 add_action('wp_enqueue_scripts',function(){if(hmtshop_scope()) wp_enqueue_style('hmtshop-isolated',plugins_url('guide.css',__FILE__),array(),'0.3.0');},99);
 foreach(array('rank_math/frontend/title','rank_math/opengraph/facebook/title','rank_math/opengraph/twitter/title') as $hook) add_filter($hook,function($v){return hmtshop_scope()?hmtshop_title():$v;},99);
