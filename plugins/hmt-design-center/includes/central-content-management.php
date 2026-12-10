@@ -287,13 +287,38 @@ function hmt_dc_cm_restaurant_scene_stored_id($city, $scene) {
     if ($key === '') { return 0; }
     $id = absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $key));
     if ($id > 0) { return $id; }
-    if (!empty($scene['id']) && !empty($scene['title'])) {
-        $legacy = sanitize_key((string) $scene['title']);
-        if ($legacy !== '' && $legacy !== $key) {
-            return absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $legacy));
-        }
+    if (empty($scene['id'])) { return 0; }
+    foreach (hmt_dc_cm_restaurant_scene_legacy_titles($city, sanitize_key((string) $scene['id'])) as $lk) {
+        $v = absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $lk));
+        if ($v > 0) { return $v; }
     }
     return 0;
+}
+
+/**
+ * Tek ortak efektif çözümleme: aynı sahnenin TR ve EN JSON başlıklarından
+ * türeyen TÜM eski anahtarları (kalıcı id sabit) deterministik sırayla dener
+ * (önce TR, sonra EN). Böylece TR ve EN renderer'ları farklı eski başlık
+ * anahtarlarından farklı medya döndüremez; hiçbir eski seçim ezilmez.
+ */
+function hmt_dc_cm_restaurant_scene_legacy_titles($city, $identity) {
+    $out = array();
+    if ($city === '' || $identity === '') { return $out; }
+    foreach (array('', '.en') as $suffix) {
+        $file = HMT_DC_DIR . 'data/restaurants/' . sanitize_file_name($city) . $suffix . '.json';
+        if (!is_readable($file)) { continue; }
+        $d = json_decode((string) file_get_contents($file), true);
+        $ed = is_array($d) ? ($d['editorial'] ?? array()) : array();
+        foreach (array('featured_dishes', 'scene_photos') as $group) {
+            foreach ((array) ($ed[$group] ?? array()) as $scene) {
+                if (!is_array($scene) || empty($scene['id']) || empty($scene['title'])) { continue; }
+                if (sanitize_key((string) $scene['id']) !== $identity) { continue; }
+                $t = sanitize_key((string) $scene['title']);
+                if ($t !== '' && $t !== $identity && !in_array($t, $out, true)) { $out[] = $t; }
+            }
+        }
+    }
+    return $out;
 }
 
 function hmt_dc_cm_restaurant_scene_base_url($city, $scene) {
@@ -1231,8 +1256,11 @@ function hmt_dc_cm_registry_slots($record) {
     $out = array();
     if (!is_array($record)) { return $out; }
     $ids = array_values((array) ($record['image_ids'] ?? array()));
-    $named = array_values((array) ($record['image_slots'] ?? array()));
-    if ($named && count($named) !== count($ids)) { $named = array(); }
+    $raw_slots = array_values((array) ($record['image_slots'] ?? array()));
+    $has_slots = $raw_slots !== array();
+    if ($has_slots && count($raw_slots) > count($ids)) { $raw_slots = array(); $has_slots = false; }
+    $named = $raw_slots;
+    while (count($named) < count($ids)) { $named[] = ''; }
     foreach ($named as $i => $s) {
         $id = '';
         $att = 0;
@@ -1242,11 +1270,12 @@ function hmt_dc_cm_registry_slots($record) {
         } else {
             $id = sanitize_key((string) $s);
         }
-        if ($id === '') { continue; }
         if ($att < 1) { $att = absint($ids[$i] ?? 0); }
+        if ($att < 1) { continue; }
         $out[] = array('id' => $id, 'attachment' => $att, 'slot' => (int) $i);
     }
-    if ($out) { return $out; }
+    if ($has_slots && $out) { return $out; }
+    $out = array();
     foreach ($ids as $i => $att) {
         $att = absint($att);
         if ($att < 1) { continue; }
@@ -1277,10 +1306,10 @@ function hmt_dc_cm_registry_merge_lang(&$tr, $en) {
         $named = array();
         foreach ($slots as $s) {
             $ids[] = $s['attachment'];
-            if ($s['id'] !== '') { $named[] = array('id' => $s['id'], 'attachment' => $s['attachment']); }
+            $named[] = $s['id'] !== '' ? array('id' => $s['id'], 'attachment' => $s['attachment']) : '';
         }
         $tr['image_ids'] = $ids;
-        if ($named) { $tr['image_slots'] = $named; }
+        if (count(array_filter($named, 'is_array')) > 0) { $tr['image_slots'] = $named; }
         return;
     }
     $ids = array_values((array) ($tr['image_ids'] ?? array()));
