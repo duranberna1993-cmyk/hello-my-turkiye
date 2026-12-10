@@ -2,12 +2,12 @@
 /**
  * Plugin Name: HMT Zonguldak Alışveriş — Native Editorial Bridge
  * Description: HMT shopping 0.2.0 ve Tasarım Merkezi tasarımına eklenen, yalnız Zonguldak TR/EN alışveriş URL'leri için özgün ilk-HTML editoryal iyileştirme. İşletme, banner, filtre ve mevcut kayıtlar korunur.
- * Version: 0.2.1
+ * Version: 0.3.0
  * Requires PHP: 7.4
  * Text Domain: hmt-shopping-native-bridge
  */
 if (!defined('ABSPATH')) { exit; }
-if (!defined('HMT_SHOP_NATIVE_VERSION')) define('HMT_SHOP_NATIVE_VERSION', '0.2.1');
+if (!defined('HMT_SHOP_NATIVE_VERSION')) define('HMT_SHOP_NATIVE_VERSION', '0.3.0');
 
 function hmt_shop_native_language() {
     if (is_admin() || wp_doing_ajax() || strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET'
@@ -39,7 +39,7 @@ function hmt_shop_native_target() {
 /** Additional 04–13 shopping cards. Pexels originals have been imported into
  * WordPress media library; do not print photo source, caption, or photo credit.
  * Generic category imagery must not imply a specific local shop was photographed. */
-function hmt_shop_native_additional_chapters() {
+function hmt_shop_native_chapter_rows($lang) {
     $chapters = array(
       array(4, 'DENİZİN BEREKETİ VE KIYI LEZZETLERİ', 'Taze balık tezgâhları ve deniz ürünleri', 'Karadeniz kıyısı boyunca uzanan Zonguldak sahil hattında, mevsimine göre palamut, hamsi, mezgit ve istavrit gibi taze deniz ürünlerine ulaşabilirsiniz. Merkez liman çevresi ile Karadeniz Ereğli ve Kilimli’deki balıkçı barınakları yakınındaki satış noktalarında günlük ürünleri araştırabilirsiniz. Balık alışverişinde ürünün tazeliğine ve av yasağı dönemlerine dikkat edin.', 9846, 'Taze balıkların sıralandığı pazar tezgâhı', 'wave'),
       array(5, 'ZONGULDAK’IN TESCİLLİ DEĞERLERİ', 'Coğrafi işaretli ürünlerle şehrin imzası', 'Zonguldak’ın kültürel ve gastronomik mirasını yansıtan coğrafi işaretli ürünler, şehirden alınabilecek nitelikli hatıralardandır. Karadeniz Ereğli Osmanlı çileği ve Devrek beyaz baklavası tescilli örneklerdir; Alaplı fındığı da bölgenin üretim kültüründe yer alır ancak burada coğrafi işaret tescilli olarak sunulmaz. Ürünü yerel üreticiden veya kooperatif satış noktasından alırken etiketi ve varsa tescil amblemini kontrol edin.', 9847, 'Türkiye’de hasat edilmiş kabuklu fındıklar', 'seal'),
@@ -52,7 +52,7 @@ function hmt_shop_native_additional_chapters() {
       array(12, 'KIŞ HAZIRLIKLARI VE DOĞAL KİLER', 'Kurutulmuş meyveler, pekmez ve turşu çeşitleri', 'Karadeniz ikliminin sunduğu meyve ve sebzeler geleneksel yöntemlerle kışlık kiler ürünlerine dönüştürülür. Kızılcık tarhanası, armut ve elma kurusu, pekmez ile ev yapımı turşular yöresel şarküterilerin raflarında yer alabilir. Satın alırken içerik, üretim tarihi, muhafaza koşulları ve üretici bilgilerini kontrol edin.', 9854, 'Pazar tezgâhında çeşitli turşu kavanozları', 'pantry'),
       array(13, 'AKILLI VE GÜVENLİ ALIŞVERİŞ REHBERİ', 'Çalışma saatleri, ulaşım ve ödeme ipuçları', 'Zonguldak’taki alışveriş merkezlerinde çalışma saatleri işletmeye göre değişir; birçok AVM yaklaşık 10.00–22.00 saatleri arasında hizmet verirken, ilçe çarşıları ve yerel esnaf daha erken kapanabilir. Küçük atölyelerde ve semt pazarlarında kartlı ödeme imkânı sınırlı olabileceğinden yanınızda bir miktar nakit bulundurmak faydalıdır. İlçeler arası alışveriş rotası için toplu taşıma ve dolmuş saatlerini yola çıkmadan kontrol edin.', 9855, 'Mağazada ödeme terminali ile kartlı ödeme yapan müşteri', 'tip'),
     );
-    if (hmt_shop_native_language() === 'en') {
+    if ($lang === 'en') {
       $chapters = array(
         array(4, 'SEA BOUNTY AND COASTAL FLAVOURS', 'Fresh fish stalls and seafood', 'Along Zonguldak’s Black Sea coastline, seasonal seafood may include horse mackerel, anchovy, whiting and Atlantic mackerel. Explore sales points around the central harbour and near the fishing shelters in Karadeniz Ereğli and Kilimli. Check freshness and fishing-ban periods when buying fish.', 9846, 'Fresh fish arranged on a market stall', 'wave'),
         array(5, 'ZONGULDAK’S REGISTERED SPECIALITIES', 'Products carrying a geographical indication', 'Geographical-indication products reflect part of Zonguldak’s cultural and culinary heritage and can make distinctive gifts. Karadeniz Ereğli Ottoman strawberry and Devrek white baklava are registered examples. Alaplı hazelnut belongs to the region’s production culture but is not presented here as a geographical-indication product. Check labels and registration marks when buying from a producer or cooperative.', 9847, 'Shelled hazelnuts harvested in Türkiye', 'seal'),
@@ -66,15 +66,45 @@ function hmt_shop_native_additional_chapters() {
         array(13, 'SMART AND SAFE SHOPPING GUIDE', 'Opening hours, transport and payment tips', 'Opening hours at Zonguldak’s shopping centres vary by business. While many malls operate roughly from 10:00 to 22:00, district bazaars and small shops may close earlier. Card payment can be limited in small workshops and neighbourhood markets, so carrying some cash is useful. Check public-transport and minibus times before setting out on a shopping route between districts.', 9855, 'A customer paying by card at a shop terminal', 'tip'),
       );
     }
-    $html = '';
-    foreach ($chapters as $row) {
+    return $chapters;
+}
+
+/** Panel (Tasarım Merkezi) slot tanımları: kalıcı bölüm kimlikleri ve TR/EN ortak varsayılan medya. */
+function hmt_shop_native_chapter_slot_defs() {
+    $defs = array();
+    foreach (hmt_shop_native_chapter_rows('tr') as $row) {
         list($num, $eyebrow, $title, $description, $photo_id, $alt, $motif) = $row;
+        $defs[] = array(
+            'id' => sprintf('hmtshop-chapter-%02d', $num),
+            'title' => $title,
+            'kicker' => sprintf('%02d · %s', $num, $eyebrow),
+            'media_id' => (int) $photo_id,
+        );
+    }
+    return $defs;
+}
+
+/** Merkezî seçim: hmtshop'in 3 bölümüyle aynı TR/EN ortak depo sözleşmesi. */
+function hmt_shop_native_selected_chapter_media($id) {
+    if (!function_exists('hmt_dc_cm_section_store_value')) { return 0; }
+    return (int) hmt_dc_cm_section_store_value('shopping_chapters', 'zonguldak', 'shopping', $id);
+}
+
+function hmt_shop_native_additional_chapters() {
+    $html = '';
+    foreach (hmt_shop_native_chapter_rows(hmt_shop_native_language() === 'en' ? 'en' : 'tr') as $row) {
+        list($num, $eyebrow, $title, $description, $photo_id, $alt, $motif) = $row;
+        $id = sprintf('hmtshop-chapter-%02d', $num);
+        $selected = hmt_shop_native_selected_chapter_media($id);
+        if ($selected > 0 && $selected !== $photo_id && wp_attachment_is_image($selected)
+            && (!class_exists('HMT_IP_Motion_City') || !method_exists('HMT_IP_Motion_City', 'public_image_attachment') || HMT_IP_Motion_City::public_image_attachment($selected))) {
+            $photo_id = $selected;
+        }
         if (!wp_attachment_is_image($photo_id)) return ''; // Fail closed: require all ten verified media assets.
         $img = wp_get_attachment_image($photo_id, 'large', false, array(
             'alt' => $alt, 'loading' => 'lazy', 'decoding' => 'async',
         ));
         if (!$img) return '';
-        $id = sprintf('hmtshop-chapter-%02d', $num);
         $html .= '<article id="' . esc_attr($id) . '" class="hmtshop-chapter hmtshop-extra-chapter hmtshop-motif-' . esc_attr($motif) . '">'
                . '<div class="hmtshop-copy"><span class="hmtshop-kicker">' . esc_html(sprintf('%02d', $num) . ' · ' . $eyebrow) . '</span>'
                . '<h3>' . esc_html($title) . '</h3><p>' . esc_html($description) . '</p></div>'
@@ -281,12 +311,20 @@ function hmt_shop_native_rewrite($content) {
         || hmt_shop_native_banner_count($next,'bottom')!==1
         || strpos($next,'id="hmt-zng-ZNG-068"')===false || strpos($next,'id="hmt-zng-ZNG-069"')===false || strpos($next,'id="hmt-zng-ZNG-070"')===false
         || strpos($next,'listing_id=9220')===false || strpos($next,'listing_id=9221')===false || strpos($next,'listing_id=9222')===false
-        || preg_match('~{{[\s\S]*?}}~',$visibleNext))) return $content;
+        || preg_match('~{{[\s\S]*?}}~',$visibleNext))) {
+        if (isset($_GET['hmtshop_probe']) && is_string($_GET['hmtshop_probe'])
+            && wp_unslash($_GET['hmtshop_probe']) === 'qa-20261124') {
+            return $content . '<h6>HMT-QA en_validation_gate=FAIL</h6>';
+        }
+        return $content;
+    }
 
     // Opt-in server-only acceptance probe. Never adds anything to the normal page.
-    if ($lang==='tr' && isset($_GET['hmtshop_probe']) && is_string($_GET['hmtshop_probe'])
+    if (isset($_GET['hmtshop_probe']) && is_string($_GET['hmtshop_probe'])
         && wp_unslash($_GET['hmtshop_probe']) === 'qa-20261124') {
         $qa = array(
+          'lang' => $lang,
+          'extra_chapters' => substr_count($next, 'id="hmtshop-chapter-'),
           'intro_removed' => strpos($next, 'ZONGULDAK YEREL REHBER') === false,
           'filters_kept' => strpos($next, 'hmtfood__filter') !== false,
           'duplicated_photo_removed' => strpos($next, 'pexels-photo-15068211') === false,
