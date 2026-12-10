@@ -1,0 +1,10 @@
+{
+  "plugins/hmt-design-center/tools/CENTRAL-IMAGE-EVIDENCE.md": "referans: sunucuda YOKTU (ea811e8); aday: HEAD",
+  "plugins/hmt-design-center/tools/hmt-acceptance-audit.php": "referans: sunucuda YOKTU (ea811e8); aday: HEAD",
+  "plugins/hmt-design-center/tools/hmt-deploy-manifest.php": "referans: sunucuda YOKTU (ea811e8); aday: HEAD",
+  "plugins/hmt-design-center/tools/hmt-registry-slot-migration.php": "referans: sunucuda YOKTU (ea811e8); aday: HEAD",
+  "plugins/hmt-events-editorial-only/assets/events-en-server.html": "referans: 3c84a95 (özgün staging kaynağı); aday: HEAD (data-hmt-img kimlik öznitelikleriyle)",
+  "plugins/hmt-events-editorial-only/assets/events-first-five-server.html": "referans: 3c84a95 (özgün staging kaynağı); aday: HEAD (data-hmt-img kimlik öznitelikleriyle)",
+  "plugins/hmt-events-editorial-only/assets/events-last-two-server.html": "referans: 3c84a95 (özgün staging kaynağı); aday: HEAD (data-hmt-img kimlik öznitelikleriyle)",
+  "plugins/hmt-events-editorial-only/assets/events-next-five-server.html": "referans: 3c84a95 (özgün staging kaynağı); aday: HEAD (data-hmt-img kimlik öznitelikleriyle)"
+}
