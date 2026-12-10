@@ -28,7 +28,7 @@ replace_file() {
 }
 
 restore() {
-    (cd BACKUP-original; sha256sum --strict -c "$package/BASE.sha256") || return
+    (cd BACKUP-original; sha256sum --strict -c "$package/BACKUP.sha256") || return
     local file failed=0
     for file in "${changed[@]}"; do
         replace_file "BACKUP-original/$file" "$wp/$file" || failed=1

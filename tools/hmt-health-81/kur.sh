@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 cd "$(dirname "$0")"
+repo="${1:?Kullanim: bash kur.sh <repo-koku>}"
+[[ -e "$repo/tools/hmt-health-81/test-shared-layout.php" && -e "$repo/tools/hmt-health-81/test-local.php" ]]
 source ./kurulum-ortak.sh
 
 [[ ! -e BACKUP-original && ! -e INSTALLED ]]
@@ -10,6 +12,8 @@ for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
 for file in "${changed[@]}" "${created[@]}"; do
     if [[ "$file" == *.php ]]; then "$php" -l "payload/$file"; fi
 done
+(cd "$repo" && "$php" tools/hmt-health-81/test-shared-layout.php)
+(cd "$repo" && "$php" tools/hmt-health-81/test-local.php)
 script_mode=$(stat -c '%a' "$wp/$public_script")
 [[ "$script_mode" == 600 || "$script_mode" == 644 ]]
 mkdir -m 700 BACKUP-original
@@ -18,7 +22,7 @@ for file in "${changed[@]}"; do
     mkdir -p "BACKUP-original/$(dirname "$file")"
     cp -p -- "$wp/$file" "BACKUP-original/$file"
 done
-(cd BACKUP-original; sha256sum --strict -c "$package/BASE.sha256")
+(cd BACKUP-original; sha256sum --strict -c "$package/BACKUP.sha256")
 trap 'status=$?; trap - ERR INT TERM; restore; exit "$status"' ERR
 trap 'trap - ERR INT TERM; restore; exit 1' INT TERM
 for file in "${changed[@]}"; do replace_file "payload/$file" "$wp/$file"; done

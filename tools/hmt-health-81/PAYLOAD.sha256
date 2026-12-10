@@ -1,0 +1,14 @@
+844a6fab52cd016c574e0c3ccbc80f43b6901764cf48526487d6080d526df8e3  plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+9e526f93823145a1349a06c9aad5093be9b5f8802176337395b9a96f6da106be  plugins/hmt-central-registry/data/health-layouts/bartin/dentistry/en.json
+d8e34665d93cfe9ae7585b6e772e2677d5fcfd919768a4fd049d3dd2bf42ae55  plugins/hmt-central-registry/data/health-layouts/bartin/health/tr.json
+54f3817eed895ba55bcf82a9c43633a72cba4900cd75fe354ae5a81da6e92a39  plugins/hmt-central-registry/data/health-layouts/bartin/health/en.json
+0707451b8b9cd65f3c7b0d94602c736d5c2ce85bdc249a6966939576f2cb92d6  plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/tr.json
+a1b8198d977e39c13c946836807051c9f3f3090fe3690d9a68a79bd4dbba0ffe  plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/en.json
+79a86539387dc0c2c4ba4193186bc342d7f2ba743ab361e626a5872c9757aacf  plugins/hmt-central-registry/data/health-layouts/bartin/psychology/tr.json
+872bfa0e54b128191243ebc6948e70ce7b423d227b00c745b6da454aaee4dfa5  plugins/hmt-central-registry/data/health-layouts/bartin/psychology/en.json
+5d195fb652ca1947bf967bdf476ac238064fe2b085edeb2e04cfdcf23e50d9bf  plugins/hmt-central-registry/data/health-layouts/bartin/opticians/tr.json
+2c900d67ac177844b4996aebccddb9bbe6843251a3a07203d6f7a839b9af3a9a  plugins/hmt-central-registry/data/health-layouts/bartin/opticians/en.json
+1a5815d747b395a816ccfdaaf563f617b574574f7a9f6275d854155977470ad9  plugins/hmt-central-registry/data/health-layouts/bartin/hearing_aids/tr.json
+f8e8f2c7011ca4afd04a2bbfaef12aaadba93f30895ce13271f4dbcde0f3bb1b  plugins/hmt-central-registry/data/health-layouts/bartin/hearing_aids/en.json
+c5ff1b8a3a51f456c89f9b538d982e7f0d238b636ddab1bc8072f0488baf515b  plugins/hmt-central-registry/data/health-layouts/bartin/medical/tr.json
+d1b6d661ff0c9fa928e264ad798206d065e8cf3bd17d82f85e6cb0bd314d145d  plugins/hmt-central-registry/data/health-layouts/bartin/medical/en.json
