@@ -128,7 +128,7 @@ final class HMT_Registry_Health_First_Content {
 
             $layout = $shared === null ? self::load_layout($path, $topic, $lang) : self::shared_layout($shared, $topic, $source);
             if ($layout === null) {
-                return $html;
+                return $shared === null ? $html : self::missing_layout($html, $topic, $lang, (string) $shared['city']);
             }
             $photo_key = $topic === 'health' ? 'photo' : 'hero';
             if ($shared === null && isset($layout[$photo_key]) && is_array($layout[$photo_key])) {
@@ -139,6 +139,8 @@ final class HMT_Registry_Health_First_Content {
                 if ($shared === null && $lang === 'en') {
                     self::dequeue_style($topic);
                     self::dequeue_common_style();
+                } else {
+                    return self::missing_layout($html, $topic, $lang, (string) ($shared['city'] ?? ''));
                 }
                 return $html;
             }
@@ -266,8 +268,10 @@ final class HMT_Registry_Health_First_Content {
             }
             $shape = $layout;
             unset($shape['i18n']);
-            if (!self::same_layout_shape($ref, $shape, null, $topic)
-                || ($layout['hero']['src'] ?? '') !== '__HMT_KEEP_CURRENT_COVER__') {
+            // Health keeps its cover under photo.src; every other topic under hero.src.
+            $cover_key = $topic === 'health' ? 'photo' : 'hero';
+            if (!self::same_layout_shape(self::strip_city_district_slots($ref, $topic), self::strip_city_district_slots($shape, $topic), null, $topic)
+                || ($layout[$cover_key]['src'] ?? '') !== '__HMT_KEEP_CURRENT_COVER__') {
                 return null;
             }
             if ($lang === 'en') {
@@ -281,6 +285,11 @@ final class HMT_Registry_Health_First_Content {
                 }
             }
             $pair[$lang] = $layout;
+        }
+        // District records are city data: validate them against the city's own registry districts.
+        if (!self::validate_city_districts($pair['tr'], $topic, $scope['city'])
+            || !self::validate_city_districts($pair['en'], $topic, $scope['city'])) {
+            return null;
         }
         $json = wp_json_encode($pair[$scope['lang']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if (!is_string($json)) {
@@ -506,16 +515,110 @@ final class HMT_Registry_Health_First_Content {
         return $reference === $candidate;
     }
 
-    /** EN returns only supplied values; an EN-to-TR fallback is never used. */
-    private static function i18n(array $layout, string $lang, array $defaults): array {
-        if ($lang !== 'en') {
-            return $defaults;
+    /** Name-keyed district maps are city data; design-shape parity applies to the skeleton around them. */
+    private static function strip_city_district_slots(array $layout, string $topic): array {
+        if ($topic === 'health' || $topic === 'medical') {
+            unset($layout['districts']);
         }
+        if ($topic === 'pharmacies' && isset($layout['district']) && is_array($layout['district'])) {
+            unset($layout['district']['cards']);
+        }
+        return $layout;
+    }
+
+    /** District records must mirror the city's own registry districts and carry the required fields. */
+    private static function validate_city_districts(array $layout, string $topic, string $city): bool {
+        if (!class_exists('HMT_Registry')) {
+            return false;
+        }
+        $province = HMT_Registry::province($city);
+        $districts = is_array($province) ? array_values((array) ($province['districts'] ?? array())) : array();
+        if ($topic === 'health') {
+            $map = $layout['districts'] ?? null;
+            if (!is_array($map) || ($districts !== array() && count($map) !== count($districts))) {
+                return false;
+            }
+            foreach ($districts as $name) {
+                if (!is_array($map[$name] ?? null) || !self::non_empty_strings($map[$name], array('summary', 'body'))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if ($topic === 'medical') {
+            $group = $layout['districts'] ?? null;
+            if (!is_array($group) || !self::non_empty_strings($group, array('title', 'description'))) {
+                return false;
+            }
+            $map = $group['entries'] ?? null;
+            if (!is_array($map) || ($districts !== array() && count($map) !== count($districts))) {
+                return false;
+            }
+            foreach ($districts as $name) {
+                if (!isset($map[$name]) || !is_string($map[$name]) || trim($map[$name]) === '') {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if ($topic === 'pharmacies') {
+            $map = is_array($layout['district'] ?? null) ? ($layout['district']['cards'] ?? null) : null;
+            if (!is_array($map) || ($districts !== array() && count($map) !== count($districts))) {
+                return false;
+            }
+            foreach ($districts as $name) {
+                if (!isset($map[$name]) || !is_string($map[$name]) || trim($map[$name]) === '') {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return true;
+    }
+
+    private static function non_empty_strings(array $record, array $keys): bool {
+        foreach ($keys as $key) {
+            if (!isset($record[$key]) || !is_string($record[$key]) || trim($record[$key]) === '') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Central registry topic labels; unknown topics keep the base label instead of a wrong one. */
+    private static function topic_label(string $topic, string $lang): string {
+        if (class_exists('HMT_Registry')) {
+            $topic_data = HMT_Registry::topic($topic);
+            if (is_array($topic_data) && isset($topic_data[$lang]) && is_string($topic_data[$lang]) && trim($topic_data[$lang]) !== '') {
+                return $topic_data[$lang];
+            }
+        }
+        return '';
+    }
+
+    /** A missing or rejected shared layout never falls back silently to the bare listing. */
+    private static function missing_layout(string $html, string $topic, string $lang, string $city): string {
+        if (function_exists('error_log')) {
+            error_log('hmt-health: missing shared layout ' . implode('/', array_filter(array($city, $topic, $lang))));
+        }
+        $safe = preg_replace('/[^a-z0-9_\-\/]/', '', implode('/', array_filter(array($city, $topic, $lang))));
+        return $html . '<!-- HMT_HEALTH_LAYOUT_MISSING: ' . $safe . ' -->';
+    }
+
+    /** EN returns only supplied values; an EN-to-TR fallback is never used. TR may supply city copy. */
+    private static function i18n(array $layout, string $lang, array $defaults): array {
         $values = $layout['i18n'] ?? array();
         $result = array();
         foreach ($defaults as $key => $default) {
-            $result[$key] = isset($values[$key]) && is_string($values[$key]) && trim($values[$key]) !== ''
-                ? $values[$key] : '';
+            $supplied = isset($values[$key]) && is_string($values[$key]) && trim($values[$key]) !== ''
+                ? $values[$key] : null;
+            if ($supplied !== null) {
+                $result[$key] = $supplied;
+            } elseif ($lang === 'en') {
+                $result[$key] = '';
+            } else {
+                $result[$key] = $default;
+            }
         }
         return $result;
     }
@@ -572,7 +675,7 @@ final class HMT_Registry_Health_First_Content {
         }
 
         if ($topic === 'health') {
-            if (!self::render_overview($xpath, $shell, $hero, $guide, $more, $layout, $lang)) {
+            if (!self::render_overview($xpath, $shell, $hero, $guide, $more, $layout, $lang, $shared_city)) {
                 return $html;
             }
             return self::serialize($fragment, $shell, $topic);
@@ -595,8 +698,8 @@ final class HMT_Registry_Health_First_Content {
         $nodes = array('top' => $top, 'list' => $list, 'district' => $district, 'more' => $more, 'bottom' => $bottom);
         $cards = $xpath->query('.//*[' . self::has_class('hmtfood__card') . ']', $list);
         if ($shared_city !== '') {
-            $label = $topic === 'private_clinics' ? ($lang === 'en' ? 'Private clinics' : 'Özel Klinikler')
-                : ($lang === 'en' ? 'Dental care' : 'Diş Sağlığı');
+            // Central registry topic labels; an unknown topic keeps its base label.
+            $label = self::topic_label($topic, $lang);
             foreach ($cards as $card) {
                 $meta = self::one($xpath, './/*[' . self::has_class('hmtfood__meta') . ']', $card);
                 if (!$meta) { continue; }
@@ -606,7 +709,7 @@ final class HMT_Registry_Health_First_Content {
                     $card->setAttribute('data-district', 'merkez');
                     $parts[0] = $lang === 'en' ? 'Central district' : 'Merkez';
                 }
-                if ($parts[1] === $topic) { $parts[1] = $label; }
+                if ($label !== '' && $parts[1] === $topic) { $parts[1] = $label; }
                 self::set_text($meta, implode(' · ', $parts));
             }
         }
@@ -704,12 +807,25 @@ final class HMT_Registry_Health_First_Content {
     }
 
     private static function render_overview(
-        DOMXPath $xpath, DOMElement $shell, DOMElement $hero, DOMElement $guide, DOMElement $more, array $layout, string $lang = 'tr'
+        DOMXPath $xpath, DOMElement $shell, DOMElement $hero, DOMElement $guide, DOMElement $more, array $layout, string $lang = 'tr',
+        string $shared_city = ''
     ): bool {
-        $i18n = self::i18n($layout, $lang, array(
+        $defaults = array(
             'district_title' => 'Zonguldak’ın 8 İlçesinde Sağlık Hizmetleri',
             'district_intro' => 'Her ilçede hastane, aile sağlığı ve muayene seçenekleri farklıdır. İlçe kartlarını açarak başvuru yolunu, resmi sağlık birimlerini ve merkeze ulaşım bağlantısını inceleyin.',
-        ));
+        );
+        // Shared cities derive the heading from central registry city data, never from a fixed name.
+        if ($shared_city !== '' && class_exists('HMT_Registry')) {
+            $province = HMT_Registry::province($shared_city);
+            if (is_array($province)) {
+                $city_name = is_string($province[$lang] ?? null) ? $province[$lang] : '';
+                $district_count = count((array) ($province['districts'] ?? array()));
+                if ($city_name !== '' && $district_count > 0) {
+                    $defaults['district_title'] = $city_name . ' · ' . $district_count . ' ' . ($lang === 'en' ? 'districts health guide' : 'ilçede sağlık hizmetleri');
+                }
+            }
+        }
+        $i18n = self::i18n($layout, $lang, $defaults);
         $district = self::one($xpath, './*[@id="hmtip-district-guide"]', $shell);
         $title = $district ? self::one($xpath, './/*[@id="hmt-district-title"]', $district) : null;
         if (!$title || !$district || !isset($layout['photo'], $layout['hero'], $layout['guide'], $layout['districts'],
@@ -799,7 +915,10 @@ final class HMT_Registry_Health_First_Content {
         $document = $shell->ownerDocument;
         $photo = $layout['hero'];
         self::add_class($hero, $photo['class']);
-        self::hero_image($image, $photo);
+        // Same cover-preservation contract as hero(): the Design Center cover stays untouched.
+        if (($photo['src'] ?? '') !== '__HMT_KEEP_CURRENT_COVER__') {
+            self::hero_image($image, $photo);
+        }
         self::set_text(self::one($xpath, './h2', $cover), $photo['title']);
         self::set_text(self::one($xpath, './h2/following-sibling::*[1][self::p]', $cover), $photo['description']);
         self::set_text(self::one($xpath, './/*[' . self::has_class('hmtip__eyebrow') . ']', $cover), $photo['eyebrow']);
