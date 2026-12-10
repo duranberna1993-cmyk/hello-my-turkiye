@@ -206,6 +206,15 @@ function hmt_dc_cm_base_cover_url($city, $topic) {
         $u = HMT_IP_Motion_City::asset($topic === 'health' ? 'medical' : $topic);
         if (is_string($u) && $u !== '') { $url = $u; }
     }
+    if ($url === '' && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'catalog')) {
+        // Gerçek sayfa zincirindeki son halka (shared_cover): il kapak fallback'i.
+        $prov = HMT_Registry::catalog()['provinces'][$city] ?? null;
+        $cover = is_array($prov) ? (string) ($prov['cover'] ?? '') : '';
+        if ($cover !== '' && preg_match('~\Aplugins/[a-z0-9/_-]+\.(?:jpg|jpeg|png|webp)\z~iD', $cover)
+            && is_readable(WP_CONTENT_DIR . '/' . $cover)) {
+            $url = content_url($cover);
+        }
+    }
     $cache[$key] = $url;
     return $url;
 }
@@ -244,19 +253,55 @@ function hmt_dc_cm_places_record_base_url($city, $record) {
         if (is_string($u) && $u !== '') { return $u; }
     }
     $file = (string) ($record['image_file'] ?? '');
-    if ($file === '') { return ''; }
     if ($city === 'zonguldak') {
-        $rel = 'assets/' . ltrim(basename($file), '/');
-        if (is_readable(WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/' . $rel)) {
-            return plugins_url($rel, WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
+        if ($file !== '') {
+            $rel = 'assets/' . ltrim(basename($file), '/');
+            if (is_readable(WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/' . $rel)) {
+                return plugins_url($rel, WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
+            }
+        }
+        // Gerçek sayfa varsayılanı (hmt-zonguldak-places-data.php): assets/{RAW_ID}.webp
+        $id = (string) ($record['id'] ?? '');
+        if ($id !== '' && preg_match('/^[a-zA-Z0-9-]+$/D', $id)) {
+            return plugins_url('assets/' . rawurlencode($id) . '.webp', WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
         }
         return '';
     }
-    return hmt_dc_cm_pool_media_url($city, 'places', $file);
+    if ($file !== '') {
+        $u = hmt_dc_cm_pool_media_url($city, 'places', $file);
+        if (is_string($u) && $u !== '') { return $u; }
+    }
+    return function_exists('hmt_places_city_fallback_image') ? (string) hmt_places_city_fallback_image($city) : '';
+}
+
+/**
+ * Panel kayıt anahtarı (sanitize_title(id)) → gerçek renderer'ın okuduğu RAW id
+ * (ör. 'ZNG-POI-001'). hmt_places_media_overrides RAW id ile yazılır; parite
+ * bu eşleme üzerinden sağlanır.
+ */
+function hmt_dc_cm_places_store_id($city, $record_key) {
+    static $cache = array();
+    $city = sanitize_key((string) $city);
+    $record_key = sanitize_key((string) $record_key);
+    if ($city === '' || $record_key === '') { return ''; }
+    $ck = $city . '|' . $record_key;
+    if (array_key_exists($ck, $cache)) { return $cache[$ck]; }
+    $raw = '';
+    foreach ((array) (hmt_dc_cm_places_payload($city)['records'] ?? array()) as $r) {
+        if (!is_array($r)) { continue; }
+        $id = (string) ($r['id'] ?? '');
+        if ($id !== '' && preg_match('/^[a-zA-Z0-9-]+$/D', $id) && sanitize_key($id) === $record_key) { $raw = $id; break; }
+    }
+    $cache[$ck] = $raw;
+    return $raw;
 }
 
 function hmt_dc_cm_beaches_card_base_url($card, $city) {
     if (!is_array($card)) { return ''; }
+    if (function_exists('hmt_dc_beaches_resolve_card_image_url')) {
+        $u = hmt_dc_beaches_resolve_card_image_url($card, $city, 'tr');
+        if (is_string($u) && $u !== '') { return $u; }
+    }
     if (!empty($card['image_url']) && is_string($card['image_url'])) { return $card['image_url']; }
     if (!empty($card['image_id'])) {
         $u = wp_get_attachment_image_url(absint($card['image_id']), 'large');
@@ -394,7 +439,9 @@ function hmt_dc_cm_section_store_value($provider, $city, $topic, $record) {
     $record = sanitize_key((string) $record);
     if ($record === '') { return 0; }
     switch ($provider) {
-        case 'places': return absint(hmt_dc_cm_option_array('hmt_places_media_overrides')[$city][$record] ?? 0);
+        case 'places':
+            $raw = hmt_dc_cm_places_store_id($city, $record);
+            return $raw === '' ? 0 : absint(hmt_dc_cm_option_array('hmt_places_media_overrides')[$city][$raw] ?? 0);
         case 'beaches': return absint(hmt_dc_cm_option_array('hmt_beaches_media_overrides')[$city][$record] ?? 0);
         case 'history': return absint(hmt_dc_cm_option_array('hmt_history_media_overrides')[$city][$record] ?? 0);
         case 'shopping_chapters': return absint(hmt_dc_cm_option_array('hmt_dc_topic_images_' . $city)['shopping_chapters'][$record] ?? 0);
@@ -418,9 +465,16 @@ function hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value) 
     $value = (int) $value;
     switch ($provider) {
         case 'places':
+            // Gerçek renderer hmt_places_shared_image() RAW id ile okur.
+            $raw = hmt_dc_cm_places_store_id($city, $record);
+            if ($raw === '') { return; }
+            $ov = hmt_dc_cm_option_array('hmt_places_media_overrides');
+            if ($value === 0) { unset($ov[$city][$raw]); } else { $ov[$city][$raw] = $value; }
+            update_option('hmt_places_media_overrides', $ov, false);
+            return;
         case 'beaches':
         case 'history':
-            $name = array('places' => 'hmt_places_media_overrides', 'beaches' => 'hmt_beaches_media_overrides', 'history' => 'hmt_history_media_overrides')[$provider];
+            $name = array('beaches' => 'hmt_beaches_media_overrides', 'history' => 'hmt_history_media_overrides')[$provider];
             $ov = hmt_dc_cm_option_array($name);
             if ($value === 0) { unset($ov[$city][$record]); } else { $ov[$city][$record] = $value; }
             update_option($name, $ov, false);
@@ -486,11 +540,21 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 'default_url' => hmt_dc_cm_places_record_base_url($city, $r));
         }
     } elseif ($provider === 'beaches') {
-        $d = function_exists('hmt_dc_beaches_shared_data') ? hmt_dc_beaches_shared_data($city, 'tr') : array();
         $cards = array();
-        if (is_array($d)) {
-            if (!empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
-            else { foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } } }
+        if ($city === 'zonguldak' && function_exists('hmt_dc_beaches_data')) {
+            // Onaylı Zonguldak plaj kaynağı: featured + more + additional.cards.
+            $d = hmt_dc_beaches_data('zonguldak');
+            if (is_array($d)) {
+                foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } }
+                if (!empty($d['additional']['cards']) && is_array($d['additional']['cards'])) { $cards = array_merge($cards, $d['additional']['cards']); }
+                if (!$cards && !empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
+            }
+        } else {
+            $d = function_exists('hmt_dc_beaches_shared_data') ? hmt_dc_beaches_shared_data($city, 'tr') : array();
+            if (is_array($d)) {
+                if (!empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
+                else { foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } } }
+            }
         }
         foreach ($cards as $c) {
             if (!is_array($c) || hmt_dc_cm_is_business_record($c)) { continue; }
@@ -511,15 +575,35 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 'sub' => (string) ($s['id'] ?? ''), 'default_url' => hmt_dc_cm_base_cover_url($city, 'history'));
         }
     } elseif ($provider === 'shopping_chapters') {
-        $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
-        $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-        foreach ((array) ((is_array($d) ? ($d['chapters'] ?? array()) : array())) as $i => $ch) {
-            if (!is_array($ch) || empty($ch['title'])) { continue; }
+        $chapters = array();
+        if ($city === 'zonguldak' && function_exists('hmtshop_chapter_slots')) {
+            // Onaylı Zonguldak alışveriş renderer'ının 3 kalıcı bölümü.
+            foreach ((array) hmtshop_chapter_slots() as $ch) {
+                if (is_array($ch) && !empty($ch['id'])) { $chapters[] = $ch; }
+            }
+        } else {
+            // Gerçek hmt_dc_shop_data zinciri: {city}.json → shared.json fallback.
+            $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
+            $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            if (!is_array($d) || empty($d['chapters'])) {
+                $file = HMT_DC_DIR . 'data/shopping/shared.json';
+                $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            }
+            foreach ((array) ((is_array($d) ? ($d['chapters'] ?? array()) : array())) as $ch) {
+                if (is_array($ch) && !empty($ch['title'])) { $chapters[] = $ch; }
+            }
+        }
+        foreach ($chapters as $i => $ch) {
             $key = !empty($ch['id']) ? (string) $ch['id'] : 'hmtshop-chapter-' . sprintf('%02d', $i + 1);
             if ($key !== sanitize_key($key) || isset($seen[$key])) { continue; }
             $seen[$key] = 1;
             $mid = absint($ch['media_id'] ?? 0);
-            $def = $mid > 0 ? (string) wp_get_attachment_image_url($mid, 'large') : hmt_dc_cm_base_cover_url($city, 'shopping');
+            if ($mid > 0) {
+                $def = (string) wp_get_attachment_image_url($mid, 'large');
+            } else {
+                // Gerçek sayfada media'sız bölüm nötr SVG gösterir; panel aynı kaynağı gösterir.
+                $def = plugins_url('assets/hmt-neutral-card.svg', WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
+            }
             $rows[] = array('key' => $key, 'label' => (string) $ch['title'],
                 'sub' => (string) ($ch['kicker'] ?? ''), 'default_url' => $def);
         }
@@ -541,6 +625,19 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             }
         }
     } elseif ($provider === 'education_editorial') {
+        if ($city === 'zonguldak' && function_exists('hmtedu2_zonguldak_photo_slots')) {
+            // Onaylı Zonguldak eğitim sayfasının 8 editoryal bölümü (statik branch);
+            // part-*.json'daki başlık-only kayıtlar gerçek sayfa bölümü değildir.
+            foreach ((array) hmtedu2_zonguldak_photo_slots() as $slot) {
+                if (!is_array($slot) || ($slot['anchor'] ?? '') === '') { continue; }
+                $anchor = sanitize_key((string) $slot['anchor']);
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_educ($city, $anchor));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['title'] ?? $anchor),
+                    'sub' => 'Eğitim bölümü · ' . $anchor, 'default_url' => (string) ($slot['src'] ?? ''));
+            }
+        } else {
         $payload = hmt_dc_cm_read_city_payload($city, 'education');
         $sections = (array) ($payload['tr']['sections'] ?? $payload['sections'] ?? array());
         foreach ($sections as $i => $sec) {
@@ -556,6 +653,7 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             }
             $rows[] = array('key' => $key, 'label' => (string) ($sec['title'] ?? $anchor),
                 'sub' => 'Eğitim bölümü · ' . $anchor, 'default_url' => $default);
+        }
         }
     } elseif ($provider === 'home_gallery') {
         if (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
