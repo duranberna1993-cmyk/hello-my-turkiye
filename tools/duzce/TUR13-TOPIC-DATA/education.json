@@ -138,7 +138,24 @@
     "guide_lead": "",
     "divider_1": "",
     "divider_2": "",
-    "official_links": [],
+    "official_links": [
+      {
+        "label": "Düzce İl Millî Eğitim Müdürlüğü",
+        "url": "https://duzce.meb.gov.tr/"
+      },
+      {
+        "label": "MEB Okul Dizini",
+        "url": "https://www.meb.gov.tr/baglantilar/okullar/"
+      },
+      {
+        "label": "Düzce Üniversitesi",
+        "url": "https://www.duzce.edu.tr/"
+      },
+      {
+        "label": "Düzce İl Halk Kütüphanesi",
+        "url": "https://duzce.kutuphane.gov.tr/"
+      }
+    ],
     "sections": [
       {
         "slug": "duzcede-egitim",
@@ -262,7 +279,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Düzce Üniversitesi",
+            "url": "https://www.duzce.edu.tr/"
+          }
+        ],
         "id": "81-education-007",
         "source_motifs": []
       },
@@ -460,7 +482,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Kampüsler",
+            "url": "https://www.duzce.edu.tr/sayfa/17c9/kampuslerimiz"
+          }
+        ],
         "id": "81-education-018",
         "source_motifs": []
       },
@@ -658,7 +685,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Resmî Site",
+            "url": "https://duzce.kutuphane.gov.tr/"
+          }
+        ],
         "id": "81-education-029",
         "source_motifs": []
       },
@@ -676,7 +708,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Kütüphane",
+            "url": "https://kutuphane.duzce.edu.tr/"
+          }
+        ],
         "id": "81-education-030",
         "source_motifs": []
       },
@@ -730,7 +767,16 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Düzce İl MEM",
+            "url": "https://duzce.meb.gov.tr/"
+          },
+          {
+            "label": "Resmî Özel Okullar Listesi",
+            "url": "https://duzce.meb.gov.tr/www/merkez-ilce-ozel-okulllar/icerik/1389"
+          }
+        ],
         "id": "81-education-033",
         "source_motifs": []
       },
@@ -748,7 +794,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "MEB Okul Dizini",
+            "url": "https://www.meb.gov.tr/baglantilar/okullar/"
+          }
+        ],
         "id": "81-education-034",
         "source_motifs": []
       },
@@ -883,7 +934,24 @@
     "guide_lead": "",
     "divider_1": "",
     "divider_2": "",
-    "official_links": [],
+    "official_links": [
+      {
+        "label": "Düzce Provincial Directorate of National Education",
+        "url": "https://duzce.meb.gov.tr/"
+      },
+      {
+        "label": "MEB School Directory",
+        "url": "https://www.meb.gov.tr/baglantilar/okullar/"
+      },
+      {
+        "label": "Düzce University",
+        "url": "https://www.duzce.edu.tr/"
+      },
+      {
+        "label": "Düzce Provincial Public Library",
+        "url": "https://duzce.kutuphane.gov.tr/"
+      }
+    ],
     "sections": [
       {
         "slug": "duzcede-egitim",
@@ -1007,7 +1075,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Düzce University",
+            "url": "https://www.duzce.edu.tr/"
+          }
+        ],
         "id": "81-education-007",
         "source_motifs": []
       },
@@ -1205,7 +1278,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Campuses",
+            "url": "https://www.duzce.edu.tr/sayfa/17c9/kampuslerimiz"
+          }
+        ],
         "id": "81-education-018",
         "source_motifs": []
       },
@@ -1403,7 +1481,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Official Website",
+            "url": "https://duzce.kutuphane.gov.tr/"
+          }
+        ],
         "id": "81-education-029",
         "source_motifs": []
       },
@@ -1421,7 +1504,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Library",
+            "url": "https://kutuphane.duzce.edu.tr/"
+          }
+        ],
         "id": "81-education-030",
         "source_motifs": []
       },
@@ -1475,7 +1563,16 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "Düzce Provincial Education Directorate",
+            "url": "https://duzce.meb.gov.tr/"
+          },
+          {
+            "label": "Official Private Schools List",
+            "url": "https://duzce.meb.gov.tr/www/merkez-ilce-ozel-okulllar/icerik/1389"
+          }
+        ],
         "id": "81-education-033",
         "source_motifs": []
       },
@@ -1493,7 +1590,12 @@
         "image_alt": "",
         "motif": "",
         "variant": "",
-        "actions": [],
+        "actions": [
+          {
+            "label": "MEB School Directory",
+            "url": "https://www.meb.gov.tr/baglantilar/okullar/"
+          }
+        ],
         "id": "81-education-034",
         "source_motifs": []
       },

@@ -72,6 +72,34 @@ sunucuya kurulum yapılmamıştır. ChatGPT bağımsız denetimi ve kullanıcı 
 - Chrome (sayfa mobilyası) metinleri 5+ sayfada tekrar eden 11 dize olarak filtrelenmiştir;
   emoji süslemeleri bölüm `source_motifs` alanında ayrı tutulur.
 
+## Tur 14 (55fb60e sonrası hedefli düzeltmeler)
+
+- **beaches.json:** Düzce özgün 999 sayfasındaki 15 plaj, Bartın plaj kartı sözleşmesine
+  (`hmt-beaches-city-v1`) aktarıldı. TR+EN `cards` (15), `featured` (cards[:6]), `more`
+  (cards[6:]); kimlikler `81-beaches-001..015` (TR/EN ortak). Mavi Bayrak 2026 yalnız
+  Ceneviz Kalesi ve Kadınlar (kaynak satır 28; kaynakta sayılan Martı, 15 plaj listesinde
+  yoktur — uydurulmadı). Yüzey/ücret/duş/WC/otopark dahil tüm tesis öznitelikleri kaynakta
+  bulunmadığı için `'—'` ("kurulmamış", "yok" değil); `image_file` boş (doğrulanmış fotoğraf
+  yok). Kaynak sırası: Çuhallı, Ceneviz Kalesi, Kadınlar, Değirmenağzı, Çınar, Edilli,
+  Kalkın, Paşalar, Akevler, Ayazlı, Limoncuk, Akkaya, Çayağzı, Karaburun, Melenağzı (hepsi
+  Akçakoca). Mevcut 53 story ve diğer bölümler değişmedi.
+- **education.json:** Kaynaktaki gerçek resmî bağlantılar aktarıldı — `official_links` 4+4
+  (İl Millî Eğitim Müdürlüğü → duzce.meb.gov.tr, MEB Okul Dizini, Düzce Üniversitesi,
+  İl Halk Kütüphanesi → duzce.kutuphane.gov.tr; EN aynı URL, İngilizce etiket) ve 6 bölümde
+  `actions` (dil başına 7 buton; 81-education-007/018/029/030/033/034, 033 iki bağlantı
+  taşır). Kaynaktaki 2 haber görsel URL'si ve 8 Google arama bağlantısı bilinçli dışlandı.
+- **İlçe eşleme doğrulaması (değişiklik yok):** about.json `section_districts.items` (8 kayıt)
+  995 sayfası "İlçeleriyle Düzce" bölümüyle birebir doğrulandı — kaynak sırası Merkez,
+  Akçakoca, Gölyaka, Kaynaşlı, Çilimli, Gümüşova, Cumayeri, Yığılca değildir ve mevcut
+  eşleme alfabetik varsayımı değil, gerçek başlık/açıklama çiftlerini taşımaktadır; tüm
+  isim→açıklama çiftleri satır bazında eşleşti. municipality.json `section_G` ilçe kartları
+  381 sayfasının alfabetik sırasıyla (Akçakoca, Cumayeri, Çilimli, Gölyaka, Gümüşova,
+  Kaynaşlı, Yığılca) ve açıklama metinleriyle birebir doğrulandı; belde kartları (Beyköy,
+  Boğaziçi) da kaynak satır 170/173 ile eşleşir. Her iki dosyada da düzeltme gerekmedi.
+- Doğrulama: 13/13 JSON parse; beaches TR/EN 15/6/9, `81-beaches-NNN` benzersiz; education
+  OL 4+4, actions 6 bölüm/dil; about 8 ilçe kaydı. Diğer adaylara ve mevcut çevirilere
+  dokunulmadı.
+
 ## Kapsam dışı
 
 - Sağlık işletme/dizin kayıtları (medical, pharmacies, private_clinics, dentistry, psychology,
