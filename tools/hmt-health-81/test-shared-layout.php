@@ -77,6 +77,9 @@ $zng = HMT_Registry::province('zonguldak')['districts'] ?? array();
 $zng_records = array();
 foreach ($zng as $name) { $zng_records[$name] = array('summary' => 's', 'body' => 'b'); }
 check(invoke('validate_city_districts', array('districts' => $zng_records), 'health', 'zonguldak') === true, 'health districts: Zonguldak 8 districts still accepted');
+check(invoke('validate_city_districts', array('districts' => $records), 'health', 'bilinmeyen-sehir') === false, 'health districts: empty/invalid registry district data never bypasses validation');
+check(invoke('validate_city_districts', array('districts' => array('title' => 'T', 'description' => 'D', 'entries' => $entries)), 'medical', 'bilinmeyen-sehir') === false, 'medical entries: empty/invalid registry district data rejected');
+check(invoke('validate_city_districts', array('district' => array('cards' => $cards)), 'pharmacies', 'bilinmeyen-sehir') === false, 'pharmacies cards: empty/invalid registry district data rejected');
 
 $ref_path = $plugins . '/hmt-health-zonguldak/health-sections.json';
 check(is_readable($ref_path), 'Zonguldak health reference readable');

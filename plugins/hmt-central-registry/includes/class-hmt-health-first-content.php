@@ -536,6 +536,13 @@ final class HMT_Registry_Health_First_Content {
         }
         $province = HMT_Registry::province($city);
         $districts = is_array($province) ? array_values((array) ($province['districts'] ?? array())) : array();
+        // Empty or invalid registry districts must never let validation pass through.
+        if ($topic !== 'health' && $topic !== 'medical' && $topic !== 'pharmacies') {
+            return true;
+        }
+        if ($districts === array()) {
+            return false;
+        }
         if ($topic === 'health') {
             $map = $layout['districts'] ?? null;
             if (!is_array($map) || ($districts !== array() && count($map) !== count($districts))) {
@@ -818,15 +825,19 @@ final class HMT_Registry_Health_First_Content {
             'district_intro' => 'Her ilçede hastane, aile sağlığı ve muayene seçenekleri farklıdır. İlçe kartlarını açarak başvuru yolunu, resmi sağlık birimlerini ve merkeze ulaşım bağlantısını inceleyin.',
         );
         // Shared cities derive the heading from central registry city data, never from a fixed name.
-        if ($shared_city !== '' && class_exists('HMT_Registry')) {
-            $province = HMT_Registry::province($shared_city);
-            if (is_array($province)) {
-                $city_name = is_string($province[$lang] ?? null) ? $province[$lang] : '';
-                $district_count = count((array) ($province['districts'] ?? array()));
-                if ($city_name !== '' && $district_count > 0) {
-                    $defaults['district_title'] = $city_name . ' · ' . $district_count . ' ' . ($lang === 'en' ? 'districts health guide' : 'ilçede sağlık hizmetleri');
+        if ($shared_city !== '') {
+            $city_name = '';
+            $district_count = 0;
+            if (class_exists('HMT_Registry')) {
+                $province = HMT_Registry::province($shared_city);
+                if (is_array($province)) {
+                    $city_name = is_string($province[$lang] ?? null) ? $province[$lang] : '';
+                    $district_count = count((array) ($province['districts'] ?? array()));
                 }
             }
+            $defaults['district_title'] = $city_name !== '' && $district_count > 0
+                ? $city_name . ' · ' . $district_count . ' ' . ($lang === 'en' ? 'districts health guide' : 'ilçede sağlık hizmetleri')
+                : ($lang === 'en' ? 'Districts health guide' : 'İlçede sağlık hizmetleri');
         }
         $i18n = self::i18n($layout, $lang, $defaults);
         $district = self::one($xpath, './*[@id="hmtip-district-guide"]', $shell);
