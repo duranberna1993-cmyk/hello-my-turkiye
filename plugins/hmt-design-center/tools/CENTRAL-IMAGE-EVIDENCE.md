@@ -801,6 +801,97 @@ DEĞİŞTİRİLMEDİ.
   (galeri yerine vitrin geçmeye devam eder); Zonguldak Alışveriş panelinde
   3 gerçek fotoğraf önizlemesi; Bartın EN galeri açıklamaları EN metin.
 
+## 14. Dokuzuncu tur — Zonguldak Alışveriş EN fail kök nedeni ve 13 bölümün merkezileştirilmesi
+
+### 14.1 Gerçek çıktı zinciri (tampon kayıt sırası, kanıtlı)
+
+Aynı 6984/6985 `?hmt_konu=shopping` rotasında üç `template_redirect` tamponu
+açılır; PHP LIFO olarak Son açılan tamponun callback'i İLK çalışır:
+
+1. `hmt-shopping-native-bridge.php:361` — `ob_start('hmt_shop_native_rewrite')`,
+   öncelik `-1000000` → EN SON çalışır (en dış tampon).
+2. `class-hmt-zonguldak-en-images.php:50` — `ob_start(...)`, öncelik `-101` →
+   EN'de ikinci çalışır (`apply()`: yalnız `staging.../wp-content/...` ile birebir
+   eşleşen `src` değerlerini yazar; uploads/attachment `src`'lerine dokunmaz).
+3. `hmt-shopping-zonguldak.php:72` — `ob_start('hmtshop_replace')`, öncelik `0` →
+   İLK çalışır; rehberi enjekte eder, head'i yazar ve SON ADIMDA
+   `hmtshop_centralize_chapter_photos()` ile bölüm fotoğraflarını değiştirirdi.
+
+### 14.2 EN fail kök nedeni (kod düzeyinde kanıt)
+
+`hmt-shopping-zonguldak.php` (9882cb5) içinde `hmtshop_replace()` akışı:
+
+- Satır ~124: EN'e ÖZEL sayı doğrulama kapısı
+  (`class="hmtshop-chapter `=3, `hmtfood__card`=3, banner 2/1/1, ZNG-068/69/70,
+  listing_id 9220–9222). Bu kapı TR dalında YOKTUR (dil asimetrisi).
+- Kapı başarısız olursa `return $html` — ve bu noktaya kadar `$html` REHBER
+  ENJEKTE EDİLMİŞ ama `hmtshop_centralize_chapter_photos()` HENÜZ ÇALIŞMAMIŞ
+  eski içeriktir (merkezileştirme eski konumda fonksiyonun SON return'ündeydi,
+  satır ~148).
+- Sonuç: EN sayfasında editoryal bölüm 01–03 GÖRÜNÜR ama `hmtshop-avm`
+  fotoğrafı eski Pexels `src`'de kalır; TR'de kapı olmadığı için seçim her
+  zaman uygulanır. Köprüdeki EN kapısı (`hmt_shop_native_rewrite`, satır ~299)
+  `return $content` ile GİRDİYİ (hmtshop çıktısını) korur; fotoğraf kaybı
+  üretmez, ancak EN kapısı düşerse 04–13 bölümleri ve native hero da atılır.
+
+Bu, gözlemlenen "Zonguldak Alışveriş EN: FAIL (eski Pexels)" belirtisinin
+kod düzeyindeki tek dil-asimetrik mekanizmasıdır; kapıyı tetikleyen ham sayfa
+içerik koşulu (kart/banner/listing sayıları) sunucu verisine bağlıdır ve
+sandbox'tan doğrulanamaz (NOT RUN).
+
+### 14.3 Düzeltme (3 dosya, minimal)
+
+1. `hmt-shopping-zonguldak.php` — `hmtshop_centralize_chapter_photos($html)`
+   çağrısı, EN doğrulama kapısının ÖNCESİNE taşındı (edit uygulandıktan hemen
+   sonra). EN kapısı düşse bile bölüm fotoğrafları panel seçimini taşır;
+   kapının saydığı sınıf/metin değerleri değişmediği için kapı davranışı aynı
+   kalır. Fonksiyon sonu artık `return $html`.
+2. `hmt-shopping-native-bridge.php` (v0.3.0) — bölüm verisi
+   `hmt_shop_native_chapter_rows($lang)`'a ayrıştırıldı; yeni
+   `hmt_shop_native_chapter_slot_defs()` panel için kalıcı
+   `hmtshop-chapter-04…13` kimlikleri + TR/EN ortak varsayılan medya
+   9846–9855 döndürür; `hmt_shop_native_additional_chapters()` her bölüm için
+   `hmt_dc_cm_section_store_value('shopping_chapters','zonguldak','shopping',id)
+   üzerinden merkezî seçimi okur (geçerli medya + public_image_attachment
+   şartı), seçim yoksa 9846–9855 varsayılanı, fail-closed korunur.
+   `hmtshop_probe` artık EN'de de çalışır ve EN kapısı düşerse
+   `HMT-QA en_validation_gate=FAIL` işareti basar (yalnız gizli probe
+   parametresiyle; normal sayfaya hiçbir çıktı eklemez).
+3. `central-content-management.php` — alışveriş sağlayıcısının Zonguldak dalı,
+   3 onaylı bölümün ARDINDAN `hmt_shop_native_chapter_slot_defs()` 10 slotu
+   ekler; panel önizleme/override `media_id` dalıyla 9846–9855 ek URL'lerinden
+   gelir. Kaydet/sıfırla/geri al mevcut `shopping_chapters` deposunu kullanır
+   (TR/EN ortak tek seçim).
+
+### 14.4 Panel ↔ renderer parite sözleşmesi (13 slot)
+
+- Slot anahtarları: `hmtshop-avm`, `hmtshop-zanaat`, `hmtshop-pazar` (statik
+  rehber makale id'leri) + `hmtshop-chapter-04`…`hmtshop-chapter-13` (köprü
+  makale id'leri). Anahtarlar içerik kaydına sabittir; sıra, başlık, dosya
+  adı ve attachment ID anahtar değildir.
+- Depo: `hmt_dc_topic_images_zonguldak['shopping_chapters'][id]` — hmtshop
+  01–03 (`hmtshop_centralize_chapter_photos`) ve köprü 04–13
+  (`hmt_shop_native_selected_chapter_media`) AYNI depoyu okur; panel AYNI
+  depoya yazar (`hmt_dc_cm_section_store_value/set`). TR/EN ortak seçim;
+  alt metin köprüde dile özgü kalır.
+- Geri alma/sıfırlama: değer 0 → anahtar silinir → varsayılan medya
+  (01–03 Pexels `image_url`, 04–13 attachment 9846–9855).
+- Köprü EN doğrulama sayıları (`class="hmtshop-chapter `=13,
+  `id="hmtshop-chapter-`=10) seçimden etkilenmez (yalnız `src` değişir).
+
+### 14.5 Doğrulama durumu
+
+- Parantez dengesi (/tmp/phpcheck.py): hmt-shopping-zonguldak.php OK,
+  hmt-shopping-native-bridge.php OK, central-content-management.php baseline
+  ile AYNI 6 bilinen CSS yanlış-pozitifi (satır kayması +7). `php -l`
+  (PHP 8.3) staging'de çalıştırılmalı — NOT RUN.
+- Canlı doğrulama (salt okunur GET): EN shopping sayfası editoryal 01–13
+  bölümünü ve native hero'yu üretiyor (zincir EN'de çalışıyor); varsayılan
+  durumda tüm bölüm fotoğrafları Pexels (seçim yok) — beklenen.
+- Staging kabul (NOT RUN): medya 10526 swap testinin TR+EN tekrarı,
+  `?hmtshop_probe=qa-20261124` ile EN kapı işaretinin izlenmesi, 13 slotun
+  panel envanterinde görünmesi, panel kaydet/geri al akışı.
+
 ## Korunan sistemler (dokunulmadı)
 
 

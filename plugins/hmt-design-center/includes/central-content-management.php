@@ -581,6 +581,13 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             foreach ((array) hmtshop_chapter_slots() as $ch) {
                 if (is_array($ch) && !empty($ch['id'])) { $chapters[] = $ch; }
             }
+            // Native bridge 04–13 bölümleri: kalıcı hmtshop-chapter-NN kimlikleri,
+            // TR/EN ortak varsayılan medya 9846–9855 (hmt_shop_native_additional_chapters aynı depoyu okur).
+            if (function_exists('hmt_shop_native_chapter_slot_defs')) {
+                foreach ((array) hmt_shop_native_chapter_slot_defs() as $ch) {
+                    if (is_array($ch) && !empty($ch['id'])) { $chapters[] = $ch; }
+                }
+            }
         } else {
             // Gerçek hmt_dc_shop_data zinciri: {city}.json → shared.json fallback.
             $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
