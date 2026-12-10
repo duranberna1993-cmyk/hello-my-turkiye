@@ -197,6 +197,7 @@
   ],
   "stories": [
     {
+      "id": "beach-story-children",
       "motif": "shell",
       "kicker": "AİLECE SAHİL GÜNÜ",
       "title": "Çocuklarla Denize Giderken Küçük Ayrıntılar",
@@ -207,6 +208,7 @@
       "image_file": "ailece-sahil-gunu.jpg"
     },
     {
+      "id": "beach-story-walks",
       "motif": "compass",
       "kicker": "DENİZE GİRMEDEN DE GÜZEL",
       "title": "Sahil Yürüyüşleri ve Manzara Molaları",
@@ -217,6 +219,7 @@
       "image_file": "denize-girmeden-de-guzel.png"
     },
     {
+      "id": "beach-story-sunsets",
       "motif": "sun",
       "kicker": "GÜNÜN SON IŞIKLARI",
       "title": "Gün Batımına Yakışan Kıyılar",

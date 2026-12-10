@@ -383,6 +383,7 @@
   },
   "stories": [
     {
+      "id": "beach-story-children",
       "motif": "shell",
       "kicker": "A FAMILY DAY BY THE SEA",
       "title": "Small Things to Know When Going to the Beach with Children",
@@ -393,6 +394,7 @@
       "image_file": "ailece-sahil-gunu.jpg"
     },
     {
+      "id": "beach-story-walks",
       "motif": "compass",
       "kicker": "BEAUTIFUL EVEN WITHOUT A SWIM",
       "title": "Coastal Walks and Scenic Breaks",
@@ -403,6 +405,7 @@
       "image_file": "denize-girmeden-de-guzel.png"
     },
     {
+      "id": "beach-story-sunsets",
       "motif": "sun",
       "kicker": "THE LAST LIGHT OF THE DAY",
       "title": "Coasts Made for Sunset",
@@ -508,6 +511,6 @@
     "https://www.mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1971",
     "https://www.kdzeregli.bel.tr/yayin/3478-yaz-sezonunun-ardindan-plajlar-kapaniyor",
     "https://ebilet.tcddtasimacilik.gov.tr/",
-      "https://www.zonguldak.bel.tr/"
-    ]
+    "https://www.zonguldak.bel.tr/"
+  ]
 }

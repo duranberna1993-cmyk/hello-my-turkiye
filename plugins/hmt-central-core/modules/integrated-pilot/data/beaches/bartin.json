@@ -748,6 +748,7 @@
     },
     "stories": [
       {
+        "id": "beach-story-children",
         "motif": "shell",
         "kicker": "AİLECE SAHİL GÜNÜ",
         "title": "Çocuklarla Denize Giderken Küçük Ayrıntılar",
@@ -757,6 +758,7 @@
         "image_context": "İnkumu Plajı sahil şeridi"
       },
       {
+        "id": "beach-story-walks",
         "motif": "compass",
         "kicker": "DENİZE GİRMEDEN DE GÜZEL",
         "title": "Sahil Yürüyüşleri ve Manzara Molaları",
@@ -766,6 +768,7 @@
         "image_context": "Amasra Küçük Liman kıyısı"
       },
       {
+        "id": "beach-story-sunsets",
         "motif": "sun",
         "kicker": "GÜNÜN SON IŞIKLARI",
         "title": "Gün Batımına Yakışan Kıyılar",
@@ -1621,6 +1624,7 @@
     },
     "stories": [
       {
+        "id": "beach-story-children",
         "motif": "shell",
         "kicker": "FAMILY BEACH DAY",
         "title": "Small Details for a Beach Day with Children",
@@ -1630,6 +1634,7 @@
         "image_context": "İnkumu Beach coastline"
       },
       {
+        "id": "beach-story-walks",
         "motif": "compass",
         "kicker": "WORTH VISITING WITHOUT SWIMMING",
         "title": "Coastal Walks and Scenery Stops",
@@ -1639,6 +1644,7 @@
         "image_context": "Amasra Küçük Liman shoreline"
       },
       {
+        "id": "beach-story-sunsets",
         "motif": "sun",
         "kicker": "LAST LIGHT OF THE DAY",
         "title": "Shores Made for Sunset",

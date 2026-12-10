@@ -200,6 +200,7 @@ final class HMT_Transport_Beach_Parity {
         };
         if($city==='zonguldak'){
             foreach(self::photo_ids() as $i=>$identity){
+                if($identity==='zg-kent-sahil')continue; // No real page consumer: route/info cards render no photo.
                 $img=self::photos()[$i]??null;
                 if(!is_array($img)||($img[0]??'')==='')continue;
                 $out[]=array('identity'=>$identity,'src'=>$img[0],'alt'=>$lang==='en'?(string)$img[2]:(string)$img[1]);

@@ -56,6 +56,48 @@ function hmt_dc_history_city_sections($city, $lang = 'tr') {
     return array();
 }
 
+function hmt_dc_history_zonguldak_photo_slots() {
+    $sections = array(
+        'zng-history-cehennemagzi' => array(9686, 'Cehennemağzı Mağaraları'),
+        'zng-history-eregli-muzesi' => array(9672, 'Ereğli Müzesi'),
+        'zng-history-filyos-kalesi' => array(9687, 'Filyos Kalesi'),
+        'zng-history-maden-ocaklari' => array(9673, 'Maden Ocakları ve Liman'),
+        'zng-history-devrek-bastonu' => array(9432, 'Devrek Bastonu'),
+        'zng-history-elpek-bezi' => array(9694, 'Elpek Bezi'),
+    );
+    $out = array();
+    foreach ($sections as $key => $s) {
+        $id = absint($s[0]);
+        $out[] = array(
+            'key' => $key,
+            'attachment_id' => $id,
+            'label' => (string) $s[1],
+            'default_url' => ($id > 0 && hmt_dc_history_is_valid_image($id)) ? (string) wp_get_attachment_image_url($id, 'large') : '',
+        );
+    }
+    return $out;
+}
+
+function hmt_dc_history_section_base_url($city, $sec, $lang = 'tr') {
+    if (!is_array($sec)) { return ''; }
+    $city = sanitize_key((string) $city);
+    $url = '';
+    if ($city !== '' && !empty($sec['image_file'])) {
+        $url = hmt_dc_cm_pool_media_url($city, 'history', (string) $sec['image_file']);
+    }
+    if ($url === '' && $city !== '' && !empty($sec['ai_image_file'])) {
+        $url = hmt_dc_cm_pool_media_url($city, 'history', (string) $sec['ai_image_file']);
+    }
+    if ($url === '' && !empty($sec['image_url']) && is_string($sec['image_url'])) {
+        $url = (string) $sec['image_url'];
+    }
+    if ($url === '' && !empty($sec['image_id']) && hmt_dc_history_is_valid_image((int) $sec['image_id'])) {
+        $u = wp_get_attachment_image_url((int) $sec['image_id'], 'large');
+        if (is_string($u) && $u !== '') { $url = $u; }
+    }
+    return $url;
+}
+
 function hmt_dc_history_resolve_cover_url($city, $lang = 'tr') {
     $city = sanitize_key((string) $city);
     $lang = $lang === 'en' ? 'en' : 'tr';

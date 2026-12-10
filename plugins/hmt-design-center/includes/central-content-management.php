@@ -573,15 +573,34 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             $rows[] = array('key' => $key, 'label' => (string) ($c['title'] ?? $key),
                 'sub' => (string) ($c['district'] ?? ''), 'default_url' => hmt_dc_cm_beaches_card_base_url($c, $city));
         }
-    } elseif ($provider === 'history') {
-        $secs = function_exists('hmt_dc_history_city_sections') ? hmt_dc_history_city_sections($city, 'tr') : array();
-        foreach ((array) $secs as $s) {
-            if (!is_array($s) || hmt_dc_cm_is_business_record($s)) { continue; }
-            $key = hmt_dc_history_record_key($s);
+        $stories = (is_array($d ?? null) && !empty($d['stories']) && is_array($d['stories'])) ? $d['stories'] : array();
+        foreach ($stories as $s) {
+            if (!is_array($s)) { continue; }
+            $key = hmt_dc_beaches_record_key($s);
             if ($key === '' || isset($seen[$key])) { continue; }
             $seen[$key] = 1;
-            $rows[] = array('key' => $key, 'label' => (string) ($s['heading'] ?? $s['title'] ?? $key),
-                'sub' => (string) ($s['id'] ?? ''), 'default_url' => hmt_dc_cm_base_cover_url($city, 'history'));
+            $rows[] = array('key' => $key, 'label' => (string) ($s['title'] ?? $key),
+                'sub' => 'Plaj editoryal bölümü', 'default_url' => hmt_dc_beaches_resolve_card_image_url($s, $city, 'tr'));
+        }
+    } elseif ($provider === 'history') {
+        if ($city === 'zonguldak' && function_exists('hmt_dc_history_zonguldak_photo_slots')) {
+            // Onaylı Zonguldak tarih renderer'ındaki 6 fotoğraflı bölüm (attachment map birebir).
+            foreach (hmt_dc_history_zonguldak_photo_slots() as $slot) {
+                if (!is_array($slot) || ($slot['key'] ?? '') === '' || isset($seen[$slot['key']])) { continue; }
+                $seen[$slot['key']] = 1;
+                $rows[] = array('key' => $slot['key'], 'label' => (string) $slot['label'],
+                    'sub' => 'Zonguldak onaylı bölüm fotoğrafı', 'default_url' => (string) $slot['default_url']);
+            }
+        } else {
+            $secs = function_exists('hmt_dc_history_city_sections') ? hmt_dc_history_city_sections($city, 'tr') : array();
+            foreach ((array) $secs as $s) {
+                if (!is_array($s) || hmt_dc_cm_is_business_record($s)) { continue; }
+                $key = hmt_dc_history_record_key($s);
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($s['heading'] ?? $s['title'] ?? $key),
+                    'sub' => (string) ($s['id'] ?? ''), 'default_url' => hmt_dc_history_section_base_url($city, $s));
+            }
         }
     } elseif ($provider === 'shopping_chapters') {
         $chapters = array();

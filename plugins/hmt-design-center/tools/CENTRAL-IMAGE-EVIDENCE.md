@@ -1041,3 +1041,96 @@ Faz C ve G18 kapsamları.
 
 
 Tüketici olmayan kartlara fotoğraf alanı AÇILMAYACAKTIR.
+
+## 16. On birinci tur — tarih, plaj editoryal ve transport gerçek fotoğraf alanları
+
+Baz: 7604978. Kapsam: yalnız Tur 11'de istenen üç konu; ana sayfa ve Alışveriş sistemleri değiştirilmedi.
+
+### 16.1 Tarih ve Kültür — panel listing gerçek renderer kaynaklarına bağlandı
+
+Kök neden (A): `hmt_dc_cm_records()` history dalı her kaydın `default_url`'ini
+`hmt_dc_cm_base_cover_url($city,'history')` (sayfa kapağı) veriyordu; Zonguldak için
+`hmt_dc_history_city_sections('zonguldak')` `icerik.json` yerine part-*.json'dan 10 kayıt
+listeliyordu (gerçek sayfada 15 bölümün 6'sında fotoğraf).
+
+Düzeltme:
+
+- `includes/history-media.php`: `hmt_dc_history_zonguldak_photo_slots()` — 6 sabit kalıcı
+  kimlik + renderer attachment map birebir (cehennemagzi→9686, eregli-muzesi→9672,
+  filyos-kalesi→9687, maden-ocaklari→9673, devrek-bastonu→9432, elpek-bezi→9694);
+  `default_url` = `wp_get_attachment_image_url($id,'large')` (renderer ile aynı boyut).
+  Sıra/başlık/dosya adı kimlik değil; kimlikler kodda sabit.
+- `includes/history-media.php`: `hmt_dc_history_section_base_url($city,$sec,$lang)` —
+  shared şehirler (Bartın dahil) için kaydın kendi `image_file`'ını
+  `hmt_dc_cm_pool_media_url($city,'history',$file)` ile çözer
+  (`modules/integrated-pilot/data/history/media/{city}/{file}` — gerçek renderer
+  `shared_section_image_meta()` zinciriyle aynı temel kaynak; override filtresi
+  uygulanmaz, böylece `default_url` override-bağımsız temel görseldir).
+- `includes/central-content-management.php` history dalı: Zonguldak'ta 6 sabit slot;
+  diğer şehirlerde kayıt-bazlı temel görsel. Kapak slotu ve `hmt_history_media_overrides`
+  store mekanizması değişmedi.
+
+Bilinçli durum: Zonguldak tarih renderer'ı (onaylı tasarım) override okumaz; panel
+seçimi Zonguldak tarih iç fotoğraflarına renderer'a yansımaz (yalnız listeleme/önizleme).
+Bartın'da override `hmt_history_record_image_url` (priority 20) ile renderer'a yansır;
+panel anahtarı `74-history-001..015` = renderer record key (TR/EN ortak id).
+
+### 16.2 Deniz ve Plajlar — 3 editoryal bölüm panele eklendi
+
+Kök neden (B): Panel beaches dalı yalnız plaj kartlarını (featured/more/additional/cards)
+listeliyordu; `hmt_dc_beaches_body()` içindeki `stories` bölümü (3 editoryal kart)
+panelden yönetilemiyordu.
+
+Düzeltme:
+
+- Veri: `data/beaches/zonguldak.json`, `zonguldak-en.json` ve
+  `modules/integrated-pilot/data/beaches/bartin.json` (tr+en) stories kayıtlarına
+  değişmez `id` eklendi: `beach-story-children`, `beach-story-walks`,
+  `beach-story-sunsets` (TR/EN ortak; sıra, başlık, dosya adı kimlik değil).
+- `includes/central-content-management.php` beaches dalı: kartlardan sonra aynı
+  veri kaynağından story slotları; `default_url` =
+  `hmt_dc_beaches_resolve_card_image_url($s,$city,'tr')` (gerçek stories renderer'ı
+  `hmt_dc_beaches_card_image()` ile aynı çözüm zinciri).
+- İzolasyon: renderer override filtresi `hmt_dc_beaches_record_key($record)` artık
+  story `id`'sini kullanır; plaj kartı anahtarlarından (id/image_file stem) bağımsız.
+  Bartın'da aynı fotoğraflı kartın seçimi story'yi, story seçimi kartı etkilemez.
+  Eski image_file-stem fallback'i uyumluluk için korundu; mevcut kart seçimleri
+  değişmedi.
+
+Hedef panel sayımı: Zonguldak 1 kapak + 15 iç fotoğraf (12 kart + 3 story),
+Bartın 1 kapak + 23 iç fotoğraf (20 kart + 3 story).
+
+### 16.3 Ulaşım — `transport--zg-kent-sahil--0` gerçek tüketiciye sahip değil
+
+Kök neden (C): `HMT_Transport_Beach_Parity` gerçek sayfada fotoğrafı yalnız
+`photo_card` (indeks 0–5) ve `story_card` (indeks 6–8) basar; `route_card`/`info_card`
+(indeks 9–11 bölümleri) fotoğraf çağırmaz. İndeks 9 (`zg-kent-sahil`,
+`hmt-zonguldak-kent-sahil-pexels.jpg`) hiçbir bölümde render edilmiyor —
+panelde 10, gerçekte 9 fotoğraf.
+
+Düzeltme: `central_photos()` Zonguldak dalı `zg-kent-sahil` identity'sini atlar
+(panel listesi 9'a düşer); renderer photo map'i ve kayıtlı override seçimi korunur.
+Bartın 7/7 eşleşmesi değişmedi.
+
+### 16.4 Doğrulama
+
+- `python3 /tmp/phpcheck.py` (parantez-denge):
+  - `central-content-management.php`: 6 bulgu — HEAD baseline'daki bilinen 6 CSS
+    yanlış-pozitifiyle aynı (satır kayması 1278–1285 → 1297–1304, +19 satır bölge ile uyumlu).
+  - `history-media.php`, `hmt-zonguldak-ulasim-rehberi.php`: temiz.
+- JSON: 4 veri dosyası yalnız stories `id` alanlarıyla değişti (diff +3/+6/+7 satır).
+- PHP CLI 8.3 lint, gerçek WP kabulü, staging HTTP: NOT RUN (sandbox'ta yok).
+  Sunucuda: `/opt/cpanel/ea-php83/root/usr/bin/php -l <dosya>`.
+
+### 16.5 Hedefli staging kabul testleri (NOT RUN)
+
+1. Panel envanter: Zonguldak Tarih 1+6 (öndizleme gerçek bölüm fotoğrafları),
+   Bartın Tarih 1+15 (her kayıt kendi image_file'ı).
+2. Panel envanter: Zonguldak Plaj 1+15, Bartın Plaj 1+23 (3 story slotu,
+   öndizleme renderer kaynağıyla aynı).
+3. Panel envanter: Zonguldak Ulaşım 9 slot (zg-kent-sahil yok).
+4. Bağımsızlık: Bartın `beach-story-walks` seçimi → sadece stories bölümündeki
+   Amasra Küçük Liman fotoğrafı değişir; aynı fotoğraflı plaj kartı değişmez (TR+EN).
+5. Varsayılana dönüş: story ve tarih seçimleri override-bağımsız temel kaynağa döner.
+6. TR/EN: tarih `74-history-*` ve story `beach-story-*` seçimleri iki dilde de etkili,
+   medya kimliği ortak.
