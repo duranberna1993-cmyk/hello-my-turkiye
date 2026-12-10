@@ -193,7 +193,20 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                     return $m[1] . $seal . $eyebrow;
                 }, $html, 1) ?: $html;
                 if ($has_photo) {
-                    $alt = !empty($sec_arr['image_alt']) ? (string)$sec_arr['image_alt'] : (string)($sec_arr['heading'] ?? '');
+                    $alt = '';
+                    $rkey = function_exists('hmt_dc_history_record_key') ? (string) hmt_dc_history_record_key($sec_arr) : '';
+                    $ov_id = ($rkey !== '' && function_exists('hmt_dc_cm_section_store_value'))
+                        ? (int) hmt_dc_cm_section_store_value('history', $s['city'], 'history', $rkey)
+                        : 0;
+                    if ($ov_id > 0) {
+                        if (function_exists('hmt_dc_cm_media_alt')) {
+                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', $s['city'], $rkey, $s['lang'], $ov_id);
+                        } else {
+                            $alt = trim((string) get_post_meta($ov_id, '_wp_attachment_image_alt', true));
+                        }
+                    } else {
+                        $alt = !empty($sec_arr['image_alt']) ? (string)$sec_arr['image_alt'] : (string)($sec_arr['heading'] ?? '');
+                    }
                     $caption = $meta['is_ai']
                         ? (!empty($sec_arr['image_caption']) ? (string)$sec_arr['image_caption'] : ($en ? 'Representative historical illustration; not an archival photograph.' : 'Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir.'))
                         : '';
@@ -285,11 +298,20 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                     $ov_id = (int) hmt_dc_history_zonguldak_override_id($photos[$i]);
                     if ($ov_id > 0) { $photo_id = $ov_id; $overridden = true; }
                 }
-                $alt = $en
-                    ? ($overridden
-                        ? (trim((string)get_post_meta($photo_id,'_wp_attachment_image_alt',true)) ?: 'Historic site in Zonguldak')
-                        : ($photo_alts[$i] ?? 'Historic site in Zonguldak'))
-                    : (string)get_post_meta($photo_id,'_wp_attachment_image_alt',true);
+                if ($overridden) {
+                    $alt = '';
+                    if (function_exists('hmt_dc_cm_media_alt') && function_exists('hmt_dc_history_zonguldak_identity')) {
+                        $identity = (string) hmt_dc_history_zonguldak_identity($photos[$i]);
+                        if ($identity !== '') {
+                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', 'zonguldak', $identity, $en ? 'en' : 'tr', $photo_id);
+                        }
+                    }
+                    if ($alt === '' && $en) { $alt = 'Historic site in Zonguldak'; }
+                } else {
+                    $alt = $en
+                        ? ($photo_alts[$i] ?? 'Historic site in Zonguldak')
+                        : (string)get_post_meta($photo_id,'_wp_attachment_image_alt',true);
+                }
                 $img = wp_get_attachment_image($photo_id, 'large', false, [
                     'loading' => 'lazy', 'decoding'=>'async',
                     'alt'=>$alt

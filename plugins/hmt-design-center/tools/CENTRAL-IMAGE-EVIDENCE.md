@@ -1163,3 +1163,45 @@ Bartın 7/7 eşleşmesi değişmedi.
 Doğrulama: phpcheck — beaches-editorial/history-media/tarih-veri temiz;
 ccm aynı 6 bilinen CSS yanlış-pozitifi (1299–1306). PHP 8.3 lint, WP kabulü,
 staging HTTP: NOT RUN (sandbox'ta yok).
+
+### 16.7 On ikinci tur — ALT metin ayrıştırma ve merkezî düzenleme
+
+Tespit: Override'lı fotoğrafa eski kaydın ALT'i taşıyor (Bartın tarih image_alt,
+Bartın plaj image_context); Zonguldak tarih TR boş / EN genel metin; panelde
+ALT düzenleme alanı yok.
+
+Ortak çözüm (tek zincir, yeni depo yok):
+
+- `hmt_dc_cm_media_alt($store,$city,$record,$lang,$attachment_id)` —
+  `hmt_dc_cm_media_alt_set()` — `hmt_dc_cm_alt_store($provider)`.
+  ALT, mevcut override option'ının aynı `[city][record]` uzayında
+  `<record>--alt-tr` / `<record>--alt-en` kardeş anahtarında saklanır
+  (history: `hmt_history_media_overrides`, beaches: `hmt_beaches_media_overrides`).
+  Medya ID okuyan tüm mevcut okuyucular `absint` yaptığından bu anahtarlar
+  onları etkilemez. Öncelik: panel ALT (dile özgü) > seçili attachment'ın
+  `_wp_attachment_image_alt` meta'sı > renderer fallback. Doğrulanmamış
+  açıklama üretilmez; eski kaydın açıklaması override etkinken hiçbir yolda
+  kullanılmaz.
+- Panel: Görseller tablosuna "ALT metin (TR/EN)" sütunu (yalnız history/beaches
+  slotları); kaydetme `handle_post` içinde aynı snapshot/undo zinciriyle
+  (`kind=alt`), "Bu sayfayı varsayılana döndür" panel ALT'lerini de temizler
+  (özgün veri ALT'ine dönüş). POST'a girmeyen kayıtların ALT'leri korunur.
+- Tüketim:
+  - Zonguldak tarih: override etkinken ALT = panel TR/EN → seçili medya meta'sı
+    (EN son çare nötr 'Historic site in Zonguldak'); override yokken onaylı
+    sabit map/meta aynen. `hmt_dc_history_zonguldak_identity()` yardımcısı.
+  - Shared tarih (Bartın): override etkinken eski `image_alt`/heading
+    kullanılmaz; ALT = panel TR/EN → seçili medya meta'sı. Override yokken
+    mevcut davranış aynen.
+  - Plajlar (kart + story): override etkinken eski `image_context`/başlık
+    taşınmaz; ALT = panel TR/EN → seçili medya meta'sı. Override yokken
+    `image_context` aynen.
+
+Doğrulama: phpcheck — üç dosya temiz; ccm aynı 6 bilinen CSS yanlış-pozitifi
+(1369–1376). PHP 8.3 lint, WP kabulü, staging HTTP: NOT RUN (sandbox'ta yok).
+
+Hedefli staging kabul (NOT RUN): (1) ZG tarih override + panel TR/EN ALT →
+iki dilde sayfa ALT'i panel değerine eşit; (2) Bartın tarih/plaj override +
+panel ALT → eski açıklama taşınmadığı; (3) ALT boş bırakılırsa seçili medyanın
+kütüphane ALT'i; o da yoksa boş (EN tarih'te nötr); (4) varsayılana dönüş →
+özgün fotoğraf + özgün veri ALT'i; (5) geri al → önceki ALT/fotoğraf.

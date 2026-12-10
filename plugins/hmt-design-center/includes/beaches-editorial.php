@@ -202,13 +202,28 @@ function hmt_dc_beaches_resolve_card_image_url($c, $province = '', $lang = 'tr')
     $filtered = apply_filters('hmt_beaches_record_image_url', $url, $province, $c, $lang);
     return is_string($filtered) && $filtered !== '' ? $filtered : $url;
 }
+function hmt_dc_beaches_card_alt($c, $fallback_alt, $province = '', $lang = 'tr') {
+    if ($province === '') {
+        $scope = hmt_dc_beaches_scope();
+        $province = $scope ? $scope['city'] : 'zonguldak';
+    }
+    $province = sanitize_key((string) $province);
+    $key = hmt_dc_beaches_record_key($c);
+    if ($province === '' || $key === '' || !function_exists('hmt_dc_cm_section_store_value') || !function_exists('hmt_dc_cm_media_alt')) {
+        return $c['image_context'] ?? $fallback_alt;
+    }
+    $ov_id = (int) hmt_dc_cm_section_store_value('beaches', $province, 'beaches', $key);
+    if ($ov_id < 1) { return $c['image_context'] ?? $fallback_alt; }
+    return (string) hmt_dc_cm_media_alt('hmt_beaches_media_overrides', $province, $key, $lang, $ov_id);
+}
 function hmt_dc_beaches_card_image($c,$fallback_alt,$eager=false,$province=''){
     $lang = function_exists('hmt_g15_lang') ? hmt_g15_lang() : 'tr';
+    $alt = hmt_dc_beaches_card_alt($c, $fallback_alt, $province, $lang);
     $url = hmt_dc_beaches_resolve_card_image_url($c, $province, $lang);
     if ($url !== '') {
-        return hmt_dc_beaches_img($url, $c['image_context'] ?? $fallback_alt, $eager);
+        return hmt_dc_beaches_img($url, $alt, $eager);
     }
-    return hmt_dc_beaches_img($c['image_id']??0,$c['image_context']??$fallback_alt,$eager);
+    return hmt_dc_beaches_img($c['image_id']??0,$alt,$eager);
 }
 function hmt_dc_beaches_resolve_cover_url(array $d) {
     $prov_slug = sanitize_key((string) ($d['province'] ?? 'zonguldak'));

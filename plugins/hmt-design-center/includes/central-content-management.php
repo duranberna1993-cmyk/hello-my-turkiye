@@ -468,6 +468,42 @@ function hmt_dc_cm_section_store_value($provider, $city, $topic, $record) {
     return 0;
 }
 
+function hmt_dc_cm_alt_store($provider) {
+    $map = array('history' => 'hmt_history_media_overrides', 'beaches' => 'hmt_beaches_media_overrides');
+    return isset($map[(string) $provider]) ? $map[(string) $provider] : '';
+}
+
+function hmt_dc_cm_media_alt($store, $city, $record, $lang = 'tr', $attachment_id = 0) {
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return ''; }
+    $ov = hmt_dc_cm_option_array($store);
+    $alt = '';
+    if (isset($ov[$city][$record . '--alt-' . $lang]) && is_string($ov[$city][$record . '--alt-' . $lang])) {
+        $alt = trim(wp_strip_all_tags($ov[$city][$record . '--alt-' . $lang]));
+    }
+    if ($alt === '' && absint($attachment_id) > 0) {
+        $alt = trim((string) get_post_meta(absint($attachment_id), '_wp_attachment_image_alt', true));
+    }
+    return $alt;
+}
+
+function hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt) {
+    $store = (string) $store;
+    if (!in_array($store, array('hmt_history_media_overrides', 'hmt_beaches_media_overrides'), true)) { return; }
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return; }
+    $ov = hmt_dc_cm_option_array($store);
+    if (!isset($ov[$city]) || !is_array($ov[$city])) { $ov[$city] = array(); }
+    $key = $record . '--alt-' . $lang;
+    $alt = trim(wp_strip_all_tags((string) $alt));
+    if ($alt === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = $alt; }
+    update_option($store, $ov, false);
+}
+
 function hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value) {
     $record = sanitize_key((string) $record);
     if ($record === '') { return; }
@@ -924,6 +960,8 @@ function hmt_dc_cm_handle_post() {
             if (!is_array($entry)) { continue; }
             if (($entry['kind'] ?? '') === 'cover') {
                 hmt_dc_cm_cover_set($city, $topic, (int) ($entry['old'] ?? 0));
+            } elseif (($entry['kind'] ?? '') === 'alt') {
+                hmt_dc_cm_media_alt_set((string) ($entry['store'] ?? ''), $city, (string) ($entry['record'] ?? ''), (string) ($entry['lang'] ?? 'tr'), (string) ($entry['old'] ?? ''));
             } else {
                 hmt_dc_cm_section_store_set((string) ($entry['store'] ?? ''), $city, $topic, (string) ($entry['record'] ?? ''), (int) ($entry['old'] ?? 0));
             }
@@ -996,7 +1034,6 @@ function hmt_dc_cm_handle_post() {
             $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
             hmt_dc_cm_section_store_set($provider, $city, $topic, $record, 0);
             if (isset($legacy_keys[$record])) {
-                $lk = $legacy_keys[$record];
                 $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
                 if ($lold !== 0) {
                     $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
@@ -1020,6 +1057,28 @@ function hmt_dc_cm_handle_post() {
                         hmt_dc_cm_section_store_set('restaurants', $city, $topic, $lk, 0);
                     }
                 }
+            }
+        }
+    }
+
+    $alt_stores = array_filter(array_map('hmt_dc_cm_alt_store', array_unique(array_values($allowed))));
+    if ($alt_stores) {
+        $alts_posted = isset($_POST['hmt_dc_cm_alts']) && is_array($_POST['hmt_dc_cm_alts']) ? wp_unslash($_POST['hmt_dc_cm_alts']) : array();
+        foreach ($allowed as $record => $provider) {
+            $store = hmt_dc_cm_alt_store($provider);
+            if ($store === '') { continue; }
+            foreach (array('tr', 'en') as $lang) {
+                if ($reset) {
+                    $alt = '';
+                } elseif (isset($alts_posted[$record][$lang]) && is_string($alts_posted[$record][$lang])) {
+                    $alt = sanitize_text_field($alts_posted[$record][$lang]);
+                } else {
+                    continue;
+                }
+                $old = hmt_dc_cm_media_alt($store, $city, $record, $lang);
+                if ($old === $alt) { continue; }
+                $snapshot['alt:' . $provider . ':' . $record . ':' . $lang] = array('kind' => 'alt', 'store' => $store, 'record' => $record, 'lang' => $lang, 'old' => $old);
+                hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt);
             }
         }
     }
@@ -1186,9 +1245,9 @@ function hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo) {
         . '<input type="hidden" name="hmt_dc_cm_city" value="' . esc_attr($city) . '">'
         . '<input type="hidden" name="hmt_dc_cm_main" value="' . esc_attr($main) . '">'
         . '<input type="hidden" name="hmt_dc_cm_topic" value="' . esc_attr($topic) . '">';
-    echo '<table class="hmt-cm-table"><thead><tr><th>Bölüm / kayıt</th><th>Önizleme</th><th>Durum</th><th>Medya ID</th><th>İşlem</th></tr></thead><tbody>';
-    hmt_dc_cm_render_row($slots['cover']);
-    foreach ($slots['images'] as $slot) { hmt_dc_cm_render_row($slot); }
+    echo '<table class="hmt-cm-table"><thead><tr><th>Bölüm / kayıt</th><th>Önizleme</th><th>Durum</th><th>Medya ID</th><th>ALT metin (TR/EN)</th><th>İşlem</th></tr></thead><tbody>';
+    hmt_dc_cm_render_row($slots['cover'], $city);
+    foreach ($slots['images'] as $slot) { hmt_dc_cm_render_row($slot, $city); }
     echo '</tbody></table>';
     echo '<p class="hmt-cm-actions">';
     submit_button('Görselleri kaydet', 'primary', 'submit', false);
@@ -1216,7 +1275,7 @@ function hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo) {
     hmt_dc_cm_admin_script();
 }
 
-function hmt_dc_cm_render_row($slot) {
+function hmt_dc_cm_render_row($slot, $city = '') {
     $id = (int) $slot['override_id'];
     if ($slot['kind'] === 'cover') {
         $state = $id === -1 ? 'Tematik görsel' : ($id > 0 ? (hmt_dc_cm_is_valid_media($id) ? 'WordPress medyası #' . $id : 'Geçersiz medya #' . $id . ' · varsayılan gösteriliyor') : 'Otomatik / temel veri');
@@ -1234,6 +1293,17 @@ function hmt_dc_cm_render_row($slot) {
     echo '<td><span class="hmt-cm-state hmt-cm-badge' . ($badge === 'ok' ? ' hmt-cm-badge--ok' : '') . '">' . esc_html($state) . '</span></td>';
     $name = $slot['kind'] === 'cover' ? 'hmt_dc_cm_cover' : 'hmt_dc_cm_sections[' . $slot['key'] . ']';
     echo '<td><input class="hmt-cm-media-id" type="number" name="' . esc_attr($name) . '" value="' . esc_attr($id) . '" readonly></td>';
+    $alt_store = ($slot['kind'] !== 'cover') ? hmt_dc_cm_alt_store((string) ($slot['provider'] ?? '')) : '';
+    if ($alt_store !== '' && $city !== '') {
+        echo '<td>';
+        foreach (array('tr' => 'ALT (TR)', 'en' => 'ALT (EN)') as $lk => $ll) {
+            echo '<label class="hcm-muted" style="display:block">' . esc_html($ll)
+                . ' <input type="text" class="regular-text" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk)) . '"></label>';
+        }
+        echo '</td>';
+    } else {
+        echo '<td>—</td>';
+    }
     echo '<td><button type="button" class="button hmt-cm-pick">Medya Seç</button> '
         . '<button type="button" class="button hmt-cm-default">Varsayılan</button>';
     if ($slot['kind'] === 'cover') {

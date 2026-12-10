@@ -78,6 +78,13 @@ function hmt_dc_history_zonguldak_photo_slots() {
     return $out;
 }
 
+function hmt_dc_history_zonguldak_identity($attachment_id) {
+    foreach (hmt_dc_history_zonguldak_photo_slots() as $slot) {
+        if (absint($slot['attachment_id']) === absint($attachment_id)) { return (string) $slot['key']; }
+    }
+    return '';
+}
+
 function hmt_dc_history_zonguldak_override_id($attachment_id) {
     $attachment_id = absint($attachment_id);
     if ($attachment_id < 1) { return 0; }
