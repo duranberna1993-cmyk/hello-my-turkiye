@@ -515,10 +515,13 @@ final class HMT_Registry_Health_First_Content {
         return $reference === $candidate;
     }
 
-    /** Name-keyed district maps are city data; design-shape parity applies to the skeleton around them. */
+    /** Name-keyed district maps and city listing IDs are city data; design-shape parity applies to the skeleton around them. */
     private static function strip_city_district_slots(array $layout, string $topic): array {
         if ($topic === 'health' || $topic === 'medical') {
             unset($layout['districts']);
+        }
+        if ($topic === 'medical') {
+            unset($layout['neutral_listing_ids']);
         }
         if ($topic === 'pharmacies' && isset($layout['district']) && is_array($layout['district'])) {
             unset($layout['district']['cards']);

@@ -99,6 +99,14 @@ check(invoke('same_layout_shape', $ph_ref, $ph_shape, null, 'pharmacies') === fa
 check(invoke('same_layout_shape', invoke('strip_city_district_slots', $ph_ref, 'pharmacies'), invoke('strip_city_district_slots', $ph_shape, 'pharmacies'), null, 'pharmacies') === true, 'pharmacies shape: stripped comparison accepts the 4-district city skeleton');
 check(invoke('validate_city_districts', $ph_shape, 'pharmacies', 'bartin') === true, 'pharmacies layout: Bartın record validated');
 
+$med_ref = json_decode((string) file_get_contents($plugins . '/hmt-medical-zonguldak/first-render.json'), true);
+check(is_array($med_ref) && count($med_ref['neutral_listing_ids'] ?? array()) === 3, 'Zonguldak medical reference readable with 3 neutral listing IDs');
+$med_shape = $med_ref;
+$med_shape['neutral_listing_ids'] = array();
+$med_shape['registration_url'] = '{{page:listeleme-ekle}}';
+check(invoke('same_layout_shape', $med_ref, $med_shape, null, 'medical') === false, 'medical shape: empty neutral_listing_ids fails the raw Zonguldak reference shape');
+check(invoke('same_layout_shape', invoke('strip_city_district_slots', $med_ref, 'medical'), invoke('strip_city_district_slots', $med_shape, 'medical'), null, 'medical') === true, 'medical shape: stripped comparison accepts a city without neutral listing IDs');
+
 $missing = invoke('missing_layout', '<main>x</main>', 'health', 'tr', 'bartin');
 check(strpos($missing, '<!-- HMT_HEALTH_LAYOUT_MISSING: bartin/health/tr -->') !== false, 'missing layout: explicit HTML marker, no silent bare fallback');
 check(invoke('missing_layout', 'x', 'health', 'tr', 'b\'ar/"tin') === '<!-- HMT_HEALTH_LAYOUT_MISSING: bar/tin/health/tr -->', 'missing layout: marker value sanitized');
