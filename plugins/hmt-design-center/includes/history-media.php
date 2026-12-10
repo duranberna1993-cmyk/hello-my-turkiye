@@ -78,6 +78,24 @@ function hmt_dc_history_zonguldak_photo_slots() {
     return $out;
 }
 
+function hmt_dc_history_override_media($city, $record) {
+    $city = sanitize_key((string) $city);
+    if ($city === '' || !is_array($record) || !function_exists('hmt_dc_cm_section_store_value')) {
+        return array('id' => 0, 'key' => '');
+    }
+    $keys = array_values(array_unique(array_filter(array(
+        hmt_dc_history_record_key($record),
+        sanitize_title((string) ($record['heading'] ?? $record['title'] ?? '')),
+    ))));
+    foreach ($keys as $k) {
+        $id = (int) hmt_dc_cm_section_store_value('history', $city, 'history', $k);
+        if ($id > 0 && hmt_dc_history_is_valid_image($id)) {
+            return array('id' => $id, 'key' => (string) $k);
+        }
+    }
+    return array('id' => 0, 'key' => '');
+}
+
 function hmt_dc_history_zonguldak_identity($attachment_id) {
     foreach (hmt_dc_history_zonguldak_photo_slots() as $slot) {
         if (absint($slot['attachment_id']) === absint($attachment_id)) { return (string) $slot['key']; }

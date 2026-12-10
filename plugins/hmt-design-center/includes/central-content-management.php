@@ -483,7 +483,7 @@ function hmt_dc_cm_media_alt($store, $city, $record, $lang = 'tr', $attachment_i
     if (isset($ov[$city][$record . '--alt-' . $lang]) && is_string($ov[$city][$record . '--alt-' . $lang])) {
         $alt = trim(wp_strip_all_tags($ov[$city][$record . '--alt-' . $lang]));
     }
-    if ($alt === '' && absint($attachment_id) > 0) {
+    if ($alt === '' && $lang === 'tr' && absint($attachment_id) > 0) {
         $alt = trim((string) get_post_meta(absint($attachment_id), '_wp_attachment_image_alt', true));
     }
     return $alt;
@@ -1007,6 +1007,7 @@ function hmt_dc_cm_handle_post() {
         }
     }
     $posted = isset($_POST['hmt_dc_cm_sections']) && is_array($_POST['hmt_dc_cm_sections']) ? wp_unslash($_POST['hmt_dc_cm_sections']) : array();
+    $media_changed = array();
     foreach ($posted as $record => $value) {
         $record = sanitize_key((string) $record);
         if (!isset($allowed[$record])) { continue; }
@@ -1015,6 +1016,7 @@ function hmt_dc_cm_handle_post() {
         if ($value > 0 && !hmt_dc_cm_is_valid_media($value)) { $rejected[] = $record . ' (ID ' . $value . ')'; continue; }
         $old = hmt_dc_cm_section_store_value($provider, $city, $topic, $record);
         if ($old === $value) { continue; }
+        $media_changed[$record] = true;
         $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
         hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value);
         if (isset($legacy_keys[$record])) {
@@ -1034,6 +1036,7 @@ function hmt_dc_cm_handle_post() {
             $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
             hmt_dc_cm_section_store_set($provider, $city, $topic, $record, 0);
             if (isset($legacy_keys[$record])) {
+                $lk = $legacy_keys[$record];
                 $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
                 if ($lold !== 0) {
                     $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
@@ -1076,6 +1079,9 @@ function hmt_dc_cm_handle_post() {
                     continue;
                 }
                 $old = hmt_dc_cm_media_alt($store, $city, $record, $lang);
+                if (!$reset && !empty($media_changed[$record]) && $alt === $old && $alt !== '') {
+                    $alt = '';
+                }
                 if ($old === $alt) { continue; }
                 $snapshot['alt:' . $provider . ':' . $record . ':' . $lang] = array('kind' => 'alt', 'store' => $store, 'record' => $record, 'lang' => $lang, 'old' => $old);
                 hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt);
@@ -1298,7 +1304,7 @@ function hmt_dc_cm_render_row($slot, $city = '') {
         echo '<td>';
         foreach (array('tr' => 'ALT (TR)', 'en' => 'ALT (EN)') as $lk => $ll) {
             echo '<label class="hcm-muted" style="display:block">' . esc_html($ll)
-                . ' <input type="text" class="regular-text" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk)) . '"></label>';
+                . ' <input type="text" class="regular-text hmt-cm-alt" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk)) . '"></label>';
         }
         echo '</td>';
     } else {
@@ -1343,6 +1349,7 @@ function hmt_dc_cm_admin_script() {
                 var url = (att.sizes && att.sizes.medium) ? att.sizes.medium.url : att.url;
                 input.val(att.id);
                 thumb.attr('src', url);
+                row.find('.hmt-cm-alt').val('');
                 state.text('Seçildi: #' + att.id + ' · kaydetmeyi unutmayın');
             });
             frame.open();
@@ -1353,6 +1360,7 @@ function hmt_dc_cm_admin_script() {
             var row = $(this).closest('tr');
             row.find('.hmt-cm-media-id').val(0);
             row.find('.hmt-cm-thumb').attr('src', row.data('default-url') || '');
+            row.find('.hmt-cm-alt').val('');
             row.find('.hmt-cm-state').text('Varsayılan · kaydetmeyi unutmayın');
         });
         $(document).on('click', '.hmt-cm-thematic', function (e) {

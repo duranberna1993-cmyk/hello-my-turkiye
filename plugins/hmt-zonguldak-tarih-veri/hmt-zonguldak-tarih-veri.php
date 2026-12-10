@@ -194,15 +194,14 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                 }, $html, 1) ?: $html;
                 if ($has_photo) {
                     $alt = '';
-                    $rkey = function_exists('hmt_dc_history_record_key') ? (string) hmt_dc_history_record_key($sec_arr) : '';
-                    $ov_id = ($rkey !== '' && function_exists('hmt_dc_cm_section_store_value'))
-                        ? (int) hmt_dc_cm_section_store_value('history', $s['city'], 'history', $rkey)
-                        : 0;
-                    if ($ov_id > 0) {
-                        if (function_exists('hmt_dc_cm_media_alt')) {
-                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', $s['city'], $rkey, $s['lang'], $ov_id);
-                        } else {
-                            $alt = trim((string) get_post_meta($ov_id, '_wp_attachment_image_alt', true));
+                    $ov = function_exists('hmt_dc_history_override_media')
+                        ? hmt_dc_history_override_media($s['city'], $sec_arr)
+                        : array('id' => 0, 'key' => '');
+                    if ($ov['id'] > 0) {
+                        if (function_exists('hmt_dc_cm_media_alt') && $ov['key'] !== '') {
+                            $alt = (string) hmt_dc_cm_media_alt('hmt_history_media_overrides', $s['city'], $ov['key'], $s['lang'], $s['lang'] === 'tr' ? $ov['id'] : 0);
+                        } elseif ($s['lang'] === 'tr') {
+                            $alt = trim((string) get_post_meta($ov['id'], '_wp_attachment_image_alt', true));
                         }
                     } else {
                         $alt = !empty($sec_arr['image_alt']) ? (string)$sec_arr['image_alt'] : (string)($sec_arr['heading'] ?? '');

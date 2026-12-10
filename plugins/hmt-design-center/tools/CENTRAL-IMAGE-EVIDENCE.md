@@ -1205,3 +1205,25 @@ iki dilde sayfa ALT'i panel değerine eşit; (2) Bartın tarih/plaj override +
 panel ALT → eski açıklama taşınmadığı; (3) ALT boş bırakılırsa seçili medyanın
 kütüphane ALT'i; o da yoksa boş (EN tarih'te nötr); (4) varsayılana dönüş →
 özgün fotoğraf + özgün veri ALT'i; (5) geri al → önceki ALT/fotoğraf.
+
+### 16.8 Tur 12 zorunlu son düzeltme (76a1bd6 denetimi sonrası)
+
+1. Regresyon giderildi: reset bloğundaki `$lk = $legacy_keys[$record];` satırı
+   özgün yerine geri kondu; restoran zincirinde başka değişiklik yok.
+2. ALT fotoğraf kimliğine bağlandı: panelde medya seçimi veya satır bazlı
+   "Varsayılan" `.hmt-cm-alt` girişlerini temizler; sunucuda medya ID değişen
+   kayıtlar için eski ALT değeriyle (`$old === $alt`) gelen POST stale sayılıp
+   temizlenir, kullanıcı yeni fotoğraf için bilinçli yazdığı farklı ALT korunur.
+3. Tekil varsayılana dönüş: satır "Varsayılan" medya ID + iki ALT girişini
+   birlikte temizler; geri al, aynı snapshot içindeki `section` + iki `alt`
+   kaydını birlikte döndürür (medya + TR/EN ALT), diğer bölümler etkilenmez.
+4. Gerçek seçili medya doğrulaması: `hmt_dc_history_override_media()` /
+   `hmt_dc_beaches_override_media()` override filtreleriyle aynı anahtar
+   sırasını (record key → başlık key) izler, `public_image_attachment` /
+   `hmt_dc_cm_is_valid_media` ile geçerlilik doğrular; geçersiz medyada ALT
+   temel kaynağın (özgün veri ALT'i) zincirine döner. `hmt_dc_cm_media_alt`
+   kütüphane meta yedeği yalnız TR için uygulanır; TR kütüphane ALT'i asla
+   EN ALT olarak kabul edilmez, doğrulanmamış açıklama üretilmez.
+
+Doğrulama: phpcheck — history/beaches/tarih-veri temiz; ccm aynı 6 bilinen
+CSS yanlış-pozitifi (1377–1384). PHP 8.3 lint, WP kabulü, staging HTTP: NOT RUN.
