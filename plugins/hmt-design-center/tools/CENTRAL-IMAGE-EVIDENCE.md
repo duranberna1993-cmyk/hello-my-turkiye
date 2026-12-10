@@ -398,7 +398,160 @@ Referans: 3c84a95 (dört statik etkinlik HTML kaynağı repoya alındı).
 - Staging'de çalıştırılacak gerçek kontrol:
   `for f in plugins/hmt-events-editorial-only/hmt-events-editorial-only.php plugins/hmt-design-center/includes/central-content-management.php plugins/hmt-design-center/tools/hmt-acceptance-audit.php plugins/hmt-design-center/tools/hmt-registry-slot-migration.php plugins/hmt-design-center/tools/hmt-deploy-manifest.php; do /opt/cpanel/ea-php83/root/usr/bin/php -l "$f"; done`
 
+## 10. Beşinci tur — ChatGPT 6bee5ae denetim düzeltmeleri
+
+### 10.1 Dağıtım aracı yeniden yazıldı (ÇALIŞTIRILMADI)
+
+`plugins/hmt-design-center/tools/hmt-deploy-manifest.php`:
+
+- Gerçek staging doğrulaması: `hmt_dep_verify_staging()` :115-158 — kök
+  `realpath` birebir `/home/hellomyt/public_html/hmt-test`, wp-config.php'den
+  DB_NAME=`hellomyt_hmttest` ve prefix=`wpjm_` çözümlemesi, home/siteurl
+  birebir `https://staging.hellomyturkiye.com` ve blog_public=0 wp_options'tan
+  (mysqli) doğrulanır; uyuşmazlıkta exit(1). PRE_PATCH, PROTECTED, INSTALL,
+  ROLLBACK, VERIFY modlarında zorunlu.
+- Yol eşleme ve gezinme koruması: `hmt_dep_target()` :75-94 — repo yolları
+  yalnız `plugins/`, `mu-plugins/`, `themes/` önekli kabul edilir ve staging
+  `wp-content/` altına eşlenir; `..`, ters eğik çizgi ve realpath ile hedef
+  wp-content dışına çıkan sembolik bağlantı reddedilir (exit(2)).
+- PROTECTED SHA-256 manifesti: `--mode=PROTECTED` :201-218 — wp-content
+  altındaki tüm korunan dosyaların (HMT_PROTECTED_PREFIXES) hash'ini üretir.
+- INSTALL ön koşulları :220-268: (1) sunucu PRE_PATCH manifestiyle birebir
+  (sapmada "kurulum başlamaz"), (2) repo CANDIDATE manifestiyle birebir,
+  (3) korunan dosyalar PROTECTED manifestiyle birebir, (4) HER aday .php
+  gerçek PHP CLI ile lint (`PHP_BINARY -l` :259-268). Herhangi bir hata →
+  exit(1), hiçbir dosyaya dokunulmaz.
+- PRE_PATCH kaynağı ea811e8 gerçek staging referansıdır; dört etkinlik HTML
+  dosyası staging'de zaten mevcut olduğundan PRE_PATCH bunları mevcut sunucu
+  dosyası olarak kaydeder (başlık notu).
+- İki fazlı atomik kurulum: Faz A :270-293 tüm adaylar hedef kök İÇİNDEKİ
+  `.hmt-deploy-<tx>` geçici dizinine kopyalanır ve SHA-256 doğrulanır (hedefe
+  dokunulmaz; "hedefte geçici boşluk" sorunu ortadan kalkar). Faz B :326-361
+  yalnız `rename()` ile yerleştirir; her adım tx.json işlem kaydına yazılır.
+  Hata halinde shutdown kapanışı YALNIZ bu işlemin yaptığı değişiklikleri
+  geri alır: replaced dosyalar yedekten restore edilir, added dosyalar
+  KALDIRILIR (:299-312 rollback closure) — "eklenen dosyalar kalıyor" sorunu
+  kapandı.
+- Kurulum kilidi `flock` :296-298, benzersiz işlem yedeği (`yedek/<tx_id>`),
+  `tx.json` işlem kaydı ve kesinti güvenliği (register_shutdown_function).
+- ROLLBACK :364-… yalnız tx.json'daki dosyaları geri yükler; eklenenleri
+  kaldırır; `--pre-patch` verilirse PRE_PATCH hash karşılaştırması yapar;
+  committed=false ise "zaten geri alınmış" NOT RUN.
+
+### 10.2 Registry migrasyon aracı: envanter modu + get_option + eski seçim taşıma (ÇALIŞTIRILMADI)
+
+`plugins/hmt-design-center/tools/hmt-registry-slot-migration.php`:
+
+- Kayıtlar artık `get_option()` ile okunur :112 (update_option PHP-serialize
+  uyumu; option adları `$wpdb->options` LIKE taramasıyla bulunur :99).
+- VARSAYILAN SALT OKUNUR JSON ENVANTER modu (--map GEREKTİRMEZ): şehir/konu/
+  dil/bölüm, mevcut `image_ids`/`image_slots`, fotoğraf kayıt bilgileri
+  (index, attachment, valid_media, slot_id), eski kullanıcı override
+  anahtarları (`registryimg--<section>--<slot>` :85-93), kayıt içi duplicate
+  attachment belirsizliği ve TR/EN karşılaştırması (:243-257: `exact`,
+  `mismatch_count`, `mismatch_slots`, `missing_pair`). `--inventory=/yol`
+  ile dosyaya yazılır; manuel harita isteği ORTADAN KALDIRILDI.
+- Deterministik öneri alanı `suggested_ids` :258-264 (yalnız hizalı,
+  belirsizliği olmayan bölümler için `{section}-foto-{n}`); alan AÇIKÇA
+  "ÖNERİDİR; ChatGPT denetiminden geçmeden haritaya yazılmamalıdır" notu
+  taşır; kimlikler araç tarafından ZORLA uygulanmaz (--map yine kesin
+  attachment eşleşmesi ister).
+- Eski override seçimleri kaybolmaz: --write sırasında slotun pozisyonel eski
+  anahtarındaki seçim yeni kalıcı id anahtarına KOPYALANIR (taşınmaz; eski
+  anahtar yerinde kalır) :204-217; değer slot attachment'ından farklıysa
+  WARN ile "kullanıcı seçimi korundu" bildirilir. Özet sayaç
+  `taşınan eski seçim` :231.
+- Veritabanına yazma yalnız --write + kesin eşleşme + staging kapısı ile;
+  bu turda ÇALIŞTIRILMADI.
+- Mixed-slot hizalama senaryosunun renderer tarafındaki düzeltmesi §10.4'te.
+
+### 10.3 Etkinlikler: HTML kayıtlarında kalıcı kimlik öznitelikleri
+
+- Dört gerçek HTML kaynağına `data-hmt-img="event-*"` değişmez kimlik
+  öznitelikleri eklendi (onaylı içerik, src/alt/tasarım korunarak):
+  `events-first-five-server.html` 3, `events-next-five-server.html` 5,
+  `events-last-two-server.html` 2, `events-en-server.html` 10 — toplam 20
+  `<img>`, 10 ortak kalıcı kimlik (TR/EN aynı). Mevcut 10 kimlik KORUNDU.
+- Renderer artık kimliği ÖNCE HTML kaydının `data-hmt-img` özniteliğinden
+  çözer :147; dosya adı haritası yalnız özniteliği olmayan eski kullanım
+  için yedek kaldı :148-149.
+- Ortak şehirlerde kimlik dizi indeksine bağlanmadı: kart verisine açık
+  `image_id` alanı eklendi (`bartin.json` experience_sections 5-11, tr+en =
+  14 alan); renderer `$s['image_id']` varsa onu kullanır, yoksa şablon
+  haritasına düşer :320. Panel sağlayıcısı aynı önceliği uygular :192-196.
+- İç bölge fallback'i panelde de aynen yansıtıldı: `idx===3` (bölüm 5) için
+  `experience_sections[5]` boşsa kıyı fotoğrafı yerine onaylı iç bölge
+  görseli (`butce-dostu`) :198 — renderer'daki :312 özel durumuyla birebir.
+- Fotoğraf açıklamaları ve TR/EN alt metinler korundu (HTML diff yalnız
+  öznitelik ekleme; alt/caption satırları değişmedi).
+
+### 10.4 Registry mixed-slot hizalama düzeltmesi
+
+`central-content-management.php`:
+
+- `hmt_dc_cm_registry_slots()` :1255-1281: `image_slots` `image_ids`'den
+  KISA olduğunda artık TÜM kalıcı kimlikler düşmüyor — eksik pozisyonlar ''
+  dolgu ile tamamlanıyor :1263, kimlikli slotlar kendi id/attachment'ıyla,
+  kimliksiz slotlar pozisyonel olarak dönmeye devam ediyor :1265-1276
+  (hizasız UZUN dizi hâlâ tamamen pozisyonele düşer :1261).
+- `hmt_dc_cm_registry_merge_lang()` :1303-1315: birleşik `image_slots`
+  dizisi artık `image_ids` ile HİZALI üretiliyor (kimliksiz slotlar için ''
+  yer tutucu) — daha kısa image_slots üretimi kaynağında engellendi.
+- Panel/read filter zinciri (`hmt_registry_verified_records` :1178-1192)
+  karma kayıtlarda kimlikli slotları id anahtarıyla, kimliksizleri indeks
+  anahtarıyla güncellemeye devam eder.
+- Gerçek DB senaryoları (TR/EN farklı sıra, farklı kayıt sayısı, yeni kayıt,
+  silinen kayıt, değişen attachment) staging kabul aracıyla NOT RUN.
+
+### 10.5 Kabul aracı: gerçek eleman doğrulaması + tam slot kapsamı
+
+`hmt-acceptance-audit.php` (v5):
+
+- Yeni yardımcılar: `hmt_acc_slot_element()` :56-62 (HTML'de
+  `data-hmt-img="<kimlik>"` taşıyan gerçek `<img>` elemanını bulur),
+  `hmt_acc_img_elem_has()` :65-72 (YALNIZ o elemanın src/srcset değerinde
+  tam URL arar), `hmt_acc_img_tags()`/`hmt_acc_img_attr()`.
+- HTTP doğrulama döngüsü :339-358: sayfa HTML'i `data-hmt-img` içeriyorsa
+  (etkinlik sayfaları) slot, kimlikli ELEMAN içinde doğrulanır; doğru URL
+  başka bir kartta bulunuyorsa FAIL yazılır (:352-353 "URL yanlış kartta
+  olabilir"). Kimlikli eleman hiç yoksa FAIL; `data-hmt-img` içermeyen
+  sayfalarda (registry vb.) önceki src-özniteliği araması korunur.
+- Sayfa başına ilk 6 slot sınırı KALDIRILDI :334 — aynı sayfanın BÜTÜN
+  gerçek slotları tek HTML çıktısından doğrulanır.
+- `--batch`/`--batch-size`, kesin staging kapısı ve salt-okunur varsayılan
+  korundu; gerçek çalışma zamanı testi yapılmadığında NOT RUN bildirilir.
+- Bu turda araç ÇALIŞTIRILMADI (sandbox'ta PHP/WP yok).
+
+### 10.6 Restoranlar: tek ortak efektif seçim çözümlemesi
+
+`central-content-management.php`:
+
+- `hmt_dc_cm_restaurant_scene_legacy_titles()` :304-322: kalıcı sahne id'si
+  sabitken aynı sahnenin TR **ve** EN JSON başlıklarından türeyen TÜM eski
+  anahtarları deterministik sırayla döndürür (önce TR, sonra EN).
+- `hmt_dc_cm_restaurant_scene_stored_id()` :285-299: tek ortak efektif
+  çözümleme — kalıcı id anahtarı → TR/EN eski başlık anahtarları. TR ve EN
+  renderer'larının farklı eski başlık anahtarlarından FARKLI medya
+  döndürmesi artık imkânsız; belirsiz (çift farklı) eski seçim HİÇBİR yerde
+  ezilmez (okuma deterministik, yazma yok) ve panel kaydet/sıfırl/geri al
+  zinciri (dördüncü tur §9.4) iki anahtarı birlikte yönetmeye devam eder.
+- Panel kaydetme/sıfırlama/geri alma testleri gerçek staging akışında
+  NOT RUN'dır.
+
+### 10.7 Sözdizimi kontrolü durumu
+
+- Sandbox'ta PHP CLI YOK → gerçek `php -l` NOT RUN.
+- Yapısal parantez-dengesi kontrolü: `hmt-events-editorial-only.php`,
+  `hmt-acceptance-audit.php`, `hmt-registry-slot-migration.php`,
+  `hmt-deploy-manifest.php` — OK.
+- `central-content-management.php`'deki 6 işaret :1149-1156'da; push edilmiş
+  temel 6bee5ae'de aynı 6 işaret :1124-1131'de (25 satır kayma) — bilinen
+  inline `<script>` lexer kör noktası, kod hatası DEĞİL (§9.7 ile aynı).
+- Dört HTML dosyası: 20 `<img>` ↔ 20 `data-hmt-img` eşleşmesi Python ile
+  doğrulandı; `bartin.json` geçerli JSON.
+
 ## Korunan sistemler (dokunulmadı)
+
 
 
 Tatil Planlayıcı, Directorist, Polylang, hastane tasarımı, banner, footer,
@@ -413,8 +566,8 @@ Faz C ve G18 kapsamları.
   kayıtları pozisyonel fallback'te kalır ve kabul aracında kırılgan
   işaretlenir. Mevcut kayıtlara `image_slots` alanının eklenmesi staging
   veri işidir; repo verisi olmadığından bu turda veri yazılmadı.
-- Etkinlik Zonguldak HTML kaynakları 3c84a95 ile geldi ve §9.1'deki zincire
-  bağlandı; ortak şehir kartları da §9.1'deki sabit kart kimliklerine geçti.
+- Etkinlik Zonguldak HTML kaynakları 3c84a95 ile geldi; §9.1 zinciri ve
+  §10.3'teki `data-hmt-img` kalıcı kimlik öznitelikleriyle tamamlandı.
   Kalan: dönüşümün gerçek WP çalışma zamanı çıktısının staging kabul aracıyla
   doğrulanması (NOT RUN).
 - Sözdizimi doğrulaması sandbox'ta PHP CLI bulunmadığından NOT RUN'dır;
