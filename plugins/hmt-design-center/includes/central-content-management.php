@@ -600,8 +600,11 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             $mid = absint($ch['media_id'] ?? 0);
             if ($mid > 0) {
                 $def = (string) wp_get_attachment_image_url($mid, 'large');
+            } elseif (!empty($ch['image_url']) && is_string($ch['image_url'])) {
+                // Onaylı Zonguldak bölümünün kendi varsayılan fotoğrafı (hmtshop_chapter_slots).
+                $def = (string) $ch['image_url'];
             } else {
-                // Gerçek sayfada media'sız bölüm nötr SVG gösterir; panel aynı kaynağı gösterir.
+                // Ortak şehirlerde media'sız bölüm nötr SVG gösterir; panel aynı kaynağı gösterir.
                 $def = plugins_url('assets/hmt-neutral-card.svg', WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
             }
             $rows[] = array('key' => $key, 'label' => (string) $ch['title'],
