@@ -9,8 +9,14 @@ source ./kurulum-ortak.sh
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
 (cd "$wp"; sha256sum --strict -c "$package/REQUIRED.sha256")
 for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
+"$php" staging.php "$root"
+run_php_lint() {
+    local out
+    out=$("$php" -l "$1" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    grep -q 'No syntax errors detected' <<<"$out" || { printf '%s\n' "$out"; return 1; }
+}
 for file in "${changed[@]}" "${created[@]}"; do
-    if [[ "$file" == *.php ]]; then "$php" -l "payload/$file"; fi
+    if [[ "$file" == *.php ]]; then run_php_lint "payload/$file"; fi
 done
 (cd payload && sha256sum --strict -c "$package/PAYLOAD.sha256")
 for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
@@ -19,9 +25,15 @@ for test in test-shared-layout.php test-local.php; do
     actual=$(sha256sum "$repo/tools/hmt-health-81/$test" | cut -d' ' -f1)
     [[ "$expected" == "$actual" ]]
 done
-(cd "$repo" && sha256sum --strict -c "$package/REQUIRED.sha256")
-(cd "$repo" && "$php" tools/hmt-health-81/test-shared-layout.php)
-(cd "$repo" && "$php" tools/hmt-health-81/test-local.php)
+(cd "$repo" && sha256sum --strict -c "$package/TEST-DEPS.sha256")
+run_php_test() {
+    local out
+    out=$("$php" "$1" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    if grep -q '^FAIL' <<<"$out"; then printf '%s\n' "$out"; return 1; fi
+    printf '%s\n' "$out"
+}
+run_php_test "$repo/tools/hmt-health-81/test-shared-layout.php"
+run_php_test "$repo/tools/hmt-health-81/test-local.php"
 script_mode=$(stat -c '%a' "$wp/$public_script")
 [[ "$script_mode" == 600 || "$script_mode" == 644 ]]
 mkdir -m 700 BACKUP-original

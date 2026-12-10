@@ -7,3 +7,4 @@ source ./kurulum-ortak.sh
 (cd "$wp"; sha256sum --strict -c "$package/REQUIRED.sha256")
 restore
 "$php" staging.php "$root"
+rm -rf BACKUP-original

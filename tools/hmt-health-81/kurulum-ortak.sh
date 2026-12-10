@@ -2,14 +2,14 @@
 package="$PWD"
 root=/home/hellomyt/public_html/hmt-test
 wp="$root/wp-content"
-php=/opt/cpanel/ea-php83/root/usr/bin/php
+php=${HMT_PHP:-/opt/cpanel/ea-php83/root/usr/bin/php}
 public_script=plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-food.js
 mode_backup=BACKUP-original/hmt-food-js.mode
 [[ "$(realpath "$wp")" == "$wp" ]]
 exec 9>/home/hellomyt/.hmt-health-81-install.lock
 flock -n 9
 sha256sum --strict -c SHA256SUMS
-"$php" staging.php "$root"
+source "$package/staging-fiziksel.sh"
 [[ "$(realpath "$wp/$public_script")" == "$wp/$public_script" ]]
 mapfile -t changed < CHANGED.txt
 mapfile -t created < CREATED.txt

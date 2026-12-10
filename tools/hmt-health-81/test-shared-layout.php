@@ -73,10 +73,8 @@ check(invoke('validate_city_districts', array('district' => array('cards' => $ca
 check(invoke('validate_city_districts', array('district' => array('cards' => array_slice($cards, 0, 2, true))), 'pharmacies', 'bartin') === false, 'pharmacies cards: incomplete map rejected');
 
 check(invoke('validate_city_districts', array('guide' => 'x'), 'dentistry', 'bartin') === true, 'other topics: no district map required');
-$zng = HMT_Registry::province('zonguldak')['districts'] ?? array();
-$zng_records = array();
-foreach ($zng as $name) { $zng_records[$name] = array('summary' => 's', 'body' => 'b'); }
-check(invoke('validate_city_districts', array('districts' => $zng_records), 'health', 'zonguldak') === true, 'health districts: Zonguldak 8 districts still accepted');
+check(HMT_Registry::province('zonguldak')['districts'] ?? array() === array(), 'Zonguldak bespoke city carries no shared registry districts (guard precondition)');
+check(invoke('validate_city_districts', array('districts' => array('Merkez' => array('summary' => 's', 'body' => 'b'))), 'health', 'zonguldak') === false, 'health districts: bespoke city without registry districts never validates');
 check(invoke('validate_city_districts', array('districts' => $records), 'health', 'bilinmeyen-sehir') === false, 'health districts: empty/invalid registry district data never bypasses validation');
 check(invoke('validate_city_districts', array('districts' => array('title' => 'T', 'description' => 'D', 'entries' => $entries)), 'medical', 'bilinmeyen-sehir') === false, 'medical entries: empty/invalid registry district data rejected');
 check(invoke('validate_city_districts', array('district' => array('cards' => $cards)), 'pharmacies', 'bilinmeyen-sehir') === false, 'pharmacies cards: empty/invalid registry district data rejected');
@@ -97,7 +95,7 @@ check(invoke('validate_city_districts', $shape, 'health', 'zonguldak') === false
 $ph_ref = json_decode((string) file_get_contents($plugins . '/hmt-pharmacies-zonguldak/first-render.json'), true);
 check(is_array($ph_ref), 'Zonguldak pharmacies reference readable');
 $ph_shape = $ph_ref;
-$ph_shape['district'] = array('class' => 'x', 'title' => 'T', 'motif' => 'm', 'style' => 's', 'description' => 'D', 'cards' => $cards);
+$ph_shape['district'] = array('class' => $ph_ref['district']['class'], 'title' => 'T', 'motif' => 'm', 'style' => 's', 'description' => 'D', 'cards' => $cards);
 check(invoke('same_layout_shape', $ph_ref, $ph_shape, null, 'pharmacies') === false, 'pharmacies shape: 4-district city fails the raw 8-district reference shape');
 check(invoke('same_layout_shape', invoke('strip_city_district_slots', $ph_ref, 'pharmacies'), invoke('strip_city_district_slots', $ph_shape, 'pharmacies'), null, 'pharmacies') === true, 'pharmacies shape: stripped comparison accepts the 4-district city skeleton');
 check(invoke('validate_city_districts', $ph_shape, 'pharmacies', 'bartin') === true, 'pharmacies layout: Bartın record validated');
