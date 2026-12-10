@@ -1134,3 +1134,32 @@ Bartın 7/7 eşleşmesi değişmedi.
 5. Varsayılana dönüş: story ve tarih seçimleri override-bağımsız temel kaynağa döner.
 6. TR/EN: tarih `74-history-*` ve story `beach-story-*` seçimleri iki dilde de etkili,
    medya kimliği ortak.
+
+### 16.6 Zorunlu son düzeltme (919fc52 denetimi sonrası)
+
+1. Zonguldak tarih renderer merkezî bağlantısı:
+   `hmt_dc_history_zonguldak_override_id($attachment_id)` (history-media.php) —
+   attachment ID'yi `hmt_dc_history_zonguldak_photo_slots()` üzerindeki sabit
+   kalıcı kimliğe çevirip `hmt_history_media_overrides['zonguldak'][<kimlik>]`
+   okur; geçerli seçim yoksa 0. Tek kimlik/temel tanım kaynağı panel ile aynıdır,
+   ikinci harita yoktur.
+   `hmt-zonguldak-tarih-veri.php` content_finish(): `$photo_id` override varsa
+   seçili medyaya, yoksa özgün attachment ID'ye çözülür (function_exists guard;
+   fotoğrafsız 9 bölümde kod yolu hiç çalışmaz). TR alt/caption override'ın
+   kendi medya meta'sından gelir; EN'de override varsa yeni görselin alt metni,
+   boşsa nötr 'Historic site in Zonguldak' kullanılır — eski fotoğrafın alt
+   metni/lisansı yeni görsle taşınmaz. Override yokken EN sabit map aynen korunur.
+2. Plaj base/selected ayrımı: `hmt_dc_beaches_base_card_image_url()`
+   (filtresiz temel) + `hmt_dc_beaches_resolve_card_image_url()` (temel +
+   `hmt_beaches_record_image_url` filtresi). Panel story slotları ve
+   `hmt_dc_cm_beaches_card_base_url()` artık base fonksiyonunu kullanır →
+   panel default_url her zaman override-bağımsız gerçek temel görsel; renderer
+   seçimi filtreyle uygular. Story article'a `data-hmt-record-id` eklendi
+   (`hmt_dc_beaches_record_key`) → HTTP kabulü doğru bölüm üzerinden yapılabilir.
+3. 81 il güvenliği: shared history dalında base URL çözülemeyen kayıtlar için
+   panel slotu üretilmez (`if ($base === '') { continue; }`); Bartın'ın 15
+   çalışan kaydı ve tüm mevcut seçimler korunur.
+
+Doğrulama: phpcheck — beaches-editorial/history-media/tarih-veri temiz;
+ccm aynı 6 bilinen CSS yanlış-pozitifi (1299–1306). PHP 8.3 lint, WP kabulü,
+staging HTTP: NOT RUN (sandbox'ta yok).

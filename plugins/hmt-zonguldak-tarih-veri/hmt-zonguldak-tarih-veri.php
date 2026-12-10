@@ -280,8 +280,15 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             }, $html, 1) ?: $html;
             if ($has_photo) {
                 $photo_id = $photos[$i];
+                $overridden = false;
+                if (function_exists('hmt_dc_history_zonguldak_override_id')) {
+                    $ov_id = (int) hmt_dc_history_zonguldak_override_id($photos[$i]);
+                    if ($ov_id > 0) { $photo_id = $ov_id; $overridden = true; }
+                }
                 $alt = $en
-                    ? ($photo_alts[$i] ?? 'Historic site in Zonguldak')
+                    ? ($overridden
+                        ? (trim((string)get_post_meta($photo_id,'_wp_attachment_image_alt',true)) ?: 'Historic site in Zonguldak')
+                        : ($photo_alts[$i] ?? 'Historic site in Zonguldak'))
                     : (string)get_post_meta($photo_id,'_wp_attachment_image_alt',true);
                 $img = wp_get_attachment_image($photo_id, 'large', false, [
                     'loading' => 'lazy', 'decoding'=>'async',

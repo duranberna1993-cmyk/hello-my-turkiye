@@ -172,7 +172,7 @@ function hmt_dc_beaches_img($id_or_src,$alt,$eager=false){
     if ($eager) $wp_attrs['fetchpriority']='high';
     return (string)wp_get_attachment_image($id,'large',false,$wp_attrs);
 }
-function hmt_dc_beaches_resolve_card_image_url($c, $province = '', $lang = 'tr') {
+function hmt_dc_beaches_base_card_image_url($c, $province = '', $lang = 'tr') {
     if ($province === '') {
         $scope = hmt_dc_beaches_scope();
         $province = $scope ? $scope['city'] : 'zonguldak';
@@ -195,6 +195,10 @@ function hmt_dc_beaches_resolve_card_image_url($c, $province = '', $lang = 'tr')
             $url = $att;
         }
     }
+    return $url;
+}
+function hmt_dc_beaches_resolve_card_image_url($c, $province = '', $lang = 'tr') {
+    $url = hmt_dc_beaches_base_card_image_url($c, $province, $lang);
     $filtered = apply_filters('hmt_beaches_record_image_url', $url, $province, $c, $lang);
     return is_string($filtered) && $filtered !== '' ? $filtered : $url;
 }
@@ -457,7 +461,7 @@ function hmt_dc_beaches_body($d) {
             .'<div class="hmt-beach-stories-grid">';
         foreach((array)$d['stories'] as $i=>$s) {
             $motif=sanitize_html_class($s['motif']??'wave');
-            $out.='<article class="hmt-beach-story" data-beach-motif="'.esc_attr($motif).'">'
+            $out.='<article class="hmt-beach-story" data-hmt-record-id="'.esc_attr(hmt_dc_beaches_record_key($s)).'" data-beach-motif="'.esc_attr($motif).'">'
                 .'<button type="button" class="hmt-beach-story-media" aria-pressed="false" aria-label="'.esc_attr($en?'Animate photo of '.$s['title']:$s['title'].' fotoğrafını hareketlendir').'">'.hmt_dc_beaches_card_image($s,$s['title'],false,$prov).'</button>'
                 .'<div class="hmt-beach-story-body"><span class="hmt-beach-story-stamp" aria-hidden="true"></span>'
                 .hmt_dc_beaches_kicker($s['kicker']??($en?'COASTAL GUIDE':'KIYI REHBERİ'))

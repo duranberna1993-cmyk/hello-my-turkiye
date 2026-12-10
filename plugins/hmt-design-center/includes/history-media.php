@@ -78,6 +78,19 @@ function hmt_dc_history_zonguldak_photo_slots() {
     return $out;
 }
 
+function hmt_dc_history_zonguldak_override_id($attachment_id) {
+    $attachment_id = absint($attachment_id);
+    if ($attachment_id < 1) { return 0; }
+    $identity = '';
+    foreach (hmt_dc_history_zonguldak_photo_slots() as $slot) {
+        if (absint($slot['attachment_id']) === $attachment_id) { $identity = (string) $slot['key']; break; }
+    }
+    if ($identity === '') { return 0; }
+    $ov = get_option('hmt_history_media_overrides', array());
+    $id = absint(is_array($ov) ? ($ov['zonguldak'][$identity] ?? 0) : 0);
+    return ($id > 0 && hmt_dc_history_is_valid_image($id)) ? $id : 0;
+}
+
 function hmt_dc_history_section_base_url($city, $sec, $lang = 'tr') {
     if (!is_array($sec)) { return ''; }
     $city = sanitize_key((string) $city);

@@ -307,8 +307,8 @@ function hmt_dc_cm_places_store_id($city, $record_key) {
 
 function hmt_dc_cm_beaches_card_base_url($card, $city) {
     if (!is_array($card)) { return ''; }
-    if (function_exists('hmt_dc_beaches_resolve_card_image_url')) {
-        $u = hmt_dc_beaches_resolve_card_image_url($card, $city, 'tr');
+    if (function_exists('hmt_dc_beaches_base_card_image_url')) {
+        $u = hmt_dc_beaches_base_card_image_url($card, $city, 'tr');
         if (is_string($u) && $u !== '') { return $u; }
     }
     if (!empty($card['image_url']) && is_string($card['image_url'])) { return $card['image_url']; }
@@ -580,7 +580,7 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             if ($key === '' || isset($seen[$key])) { continue; }
             $seen[$key] = 1;
             $rows[] = array('key' => $key, 'label' => (string) ($s['title'] ?? $key),
-                'sub' => 'Plaj editoryal bölümü', 'default_url' => hmt_dc_beaches_resolve_card_image_url($s, $city, 'tr'));
+                'sub' => 'Plaj editoryal bölümü', 'default_url' => hmt_dc_beaches_base_card_image_url($s, $city, 'tr'));
         }
     } elseif ($provider === 'history') {
         if ($city === 'zonguldak' && function_exists('hmt_dc_history_zonguldak_photo_slots')) {
@@ -597,9 +597,11 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 if (!is_array($s) || hmt_dc_cm_is_business_record($s)) { continue; }
                 $key = hmt_dc_history_record_key($s);
                 if ($key === '' || isset($seen[$key])) { continue; }
+                $base = hmt_dc_history_section_base_url($city, $s);
+                if ($base === '') { continue; }
                 $seen[$key] = 1;
                 $rows[] = array('key' => $key, 'label' => (string) ($s['heading'] ?? $s['title'] ?? $key),
-                    'sub' => (string) ($s['id'] ?? ''), 'default_url' => hmt_dc_history_section_base_url($city, $s));
+                    'sub' => (string) ($s['id'] ?? ''), 'default_url' => $base);
             }
         }
     } elseif ($provider === 'shopping_chapters') {
