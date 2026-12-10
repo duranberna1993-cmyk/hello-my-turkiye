@@ -1,0 +1,629 @@
+{
+  "tur13_candidate_meta": {
+    "candidate_for": "registry.json provinces.duzce (yalnız ana sayfa; registry.json'a uygulanmadı)",
+    "source": "tools/duzce/TUR13-HOMEPAGE-SOURCE.md (commit c5c58b7)",
+    "shared_guide": false,
+    "field_mapping": {
+      "slogan.tr": "Kaynak 'TR slogan' (nokta kaldırıldı, eyebrow kullanımı için).",
+      "slogan.en": "Kaynak 'EN başlık' (EN sayfanın özgün slogan satırı).",
+      "heading.tr": "Kaynak 'TR tanıtım başlığı'.",
+      "heading.en": "Kaynak 'EN bölüm başlığı'.",
+      "intro.tr/en": "Kaynak 'TR giriş' / 'EN giriş' (aynen).",
+      "profile.tr": "Kaynak profil özetleri aynen; coğrafya son cümlesi kaynakta listelenen sayfa öğelerinden (Düzce Ovası, Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi, Büyük Melen, Efteni Gölü) derlendi.",
+      "profile.en": "Kaynak talimatı gereği anlam korunarak çevrildi ('eksik EN'yi anlamı değiştirmeden çevir').",
+      "topic_cards": "Bartın 15 kart sırası + registry konu başlıkları; açıklamalar kaynak 'Konu kartları için özgün içerik' TR/EN aynen (beaches EN ve sub-topic açıklamaları anlam korunarak çevrildi).",
+      "district_details": "Kaynak 8 ilçe TR/EN aynen; name_en Merkez için Bartın konvansiyonu. destination/official bilinçli boş (renderer 'İlçe, Düzce' fallback kullanır); adres uydurulmadı.",
+      "seo.title.tr/meta_description.tr": "219 Rank Math kaydı aynen ('4 +' Rank Math ön eki atıldı).",
+      "seo.meta_description.en": "1723 açıklaması Türkçe olduğundan anlam korunarak EN çeviri adayı.",
+      "seo.title.en": "TR başlığın çevirisi adayı; 1723 kaydı şablon değişkeni (%sitename%…) olduğu için gerçek metin yok.",
+      "identity.plate_code/coastal/region": "Genel bilgi; kaynak profil metni Batı Karadeniz'i teyit eder."
+    },
+    "omitted_fields_and_reasons": {
+      "facts.population/area_km2/altitude_m/geo_extent/neighbors/visit_seasons": "Kaynak 'DOĞRULAMA BEKLİYOR' işaretli (bağımsız TÜİK doğrulaması yok); talimat gereği aday veriye eklenmedi. 995 sayfasındaki 2025 ADNKS 415.622 (e 207.675/k 207.947), 2024 412.344, yüzölçümü 2.492 km², rakım ~150 m, yoğunluk ~167, medyan yaş 36,8, artış +7,9‰ ve ilçe nüfusları TÜİK doğrulaması sonrası eklenecek.",
+      "kıyı uzunluğu": "995'te 22 km, 999'da ~35 km çelişkisi çözülmeden yayınlanmayacak.",
+      "faqs": "Kaynakta FAQ içeriği yok; uydurulmadı (FAQ bölümü render edilmez).",
+      "sources": "Kaynakça doğrulaması yapılmadı; eklemedi.",
+      "social_share": "Kaynakta yok.",
+      "routes": "Kaynakta Düzce rota içeriği yok; Bartın'daki 2 rota uyarlanmadı.",
+      "story_headings": "Kaynakta 5 kart başlığı yok; renderer varsayılan başlıklarına düşer.",
+      "province_identity": "Kaynakta ayrı metin yok.",
+      "cover + registry media": "Fotoğraf adaylarının hiçbiri doğrulanmadı; registry media/cover girişi bu adayla açılmadı (aşağıda verified=false aday listesi).",
+      "health/economy görselleri": "Doğrulanmış Düzce görseli bulunmadan asla verified=true yazılmaz."
+    },
+    "unused_original_content_for_topic_phase": [
+      "Meşhur tatlar: Düzce köftesi, Düzce şırası, Konuralp pirinci, kestane balı (restoranlar konu verisi aşamasında).",
+      "İlgi noktaları listesi: Efteni Gölü, Akçakoca kıyıları, Konuralp Antik Kenti, Yığılca doğa rotaları, Dokuzdeğirmen rafting, Topuk Yaylası ve Gölleti, merkez şehir yaşamı (places/events konu verisi aşamasında).",
+      "Akçakoca alt tanıtım metni (beaches konu verisi aşamasında).",
+      "Hero 'TR başlık: Düzce'yi Keşfedin.' / 'EN başlık: Discover Düzce, Live a New Story.' — ortak hero renderer şehir adını kullanır; ana sayfada doğrudan karşılığı yok, slogan/intro'ya aktarıldı."
+    ],
+    "old_page_mapping_reference": {
+      "home": [
+        219,
+        1723
+      ],
+      "places": [
+        358,
+        5037
+      ],
+      "holiday_planner": [
+        392,
+        5038
+      ],
+      "events": [
+        374,
+        0
+      ],
+      "restaurants": [
+        736,
+        9059
+      ],
+      "accommodation": [
+        479,
+        9060
+      ],
+      "beaches": [
+        999,
+        5039
+      ],
+      "transport": [
+        370,
+        0
+      ],
+      "history": [
+        1003,
+        5040
+      ],
+      "shopping": [
+        384,
+        0
+      ],
+      "education": [
+        1028,
+        5041
+      ],
+      "economy": [
+        388,
+        9064
+      ],
+      "municipality": [
+        381,
+        0
+      ],
+      "sports": [
+        1166,
+        0
+      ],
+      "about": [
+        995,
+        5042
+      ],
+      "health_home": 1127,
+      "medical": [
+        1158,
+        0
+      ],
+      "pharmacies": [
+        1135,
+        0
+      ],
+      "private_clinics": [
+        1144,
+        0
+      ],
+      "dentistry": [
+        1140,
+        0
+      ],
+      "psychology": [
+        1162,
+        0
+      ],
+      "opticians": [
+        1151,
+        0
+      ],
+      "hearing_aids": [
+        1155,
+        0
+      ],
+      "note": "5037–5042 ihracatta yok (durum bilinmiyor); 9059/9060/9064 içerikleri kısa. Bu eşlemeler yalnız referanstır."
+    },
+    "photo_candidates_verified_false": [
+      {
+        "slot": "home-cover",
+        "media_id": 1718,
+        "file": "duzceyi-kesfet.jpeg",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/duzceyi-kesfet.jpeg",
+        "usage": "EN 1723 CSS hero",
+        "verified": false,
+        "note": "Erişim/içerik/lisans doğrulanmadı; staging URL karşılığı sunucuda doğrulanmalı."
+      },
+      {
+        "slot": "home-cover-alt",
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+        "usage": "TR 219 CSS",
+        "verified": false,
+        "note": "Stok Unsplash görseli; Düzce fotoğrafı olduğu doğrulanmadı. Aday olarak taşınmaz, yalnız kayıt."
+      },
+      {
+        "slot": "history",
+        "media_id": 1710,
+        "file": "duzce-tarih.jpeg",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/duzce-tarih.jpeg",
+        "verified": false
+      },
+      {
+        "slot": "history",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Prusias_ad_Hypium_05-scaled.jpeg",
+        "usage": "TR 219",
+        "verified": false
+      },
+      {
+        "slot": "history",
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/Konuralp_village_7441-scaled.jpeg",
+        "verified": false
+      },
+      {
+        "slot": "gastronomy",
+        "media_id": 1954,
+        "file": "duzce-yemekleri.jpeg",
+        "verified": false
+      },
+      {
+        "slot": "gastronomy",
+        "url": "https://koftesi.net/wp-content/uploads/2025/09/duzce-koftesi.webp",
+        "usage": "TR 219",
+        "verified": false
+      },
+      {
+        "slot": "gastronomy",
+        "url": "https://duzce.ktb.gov.tr/Resim/458898,findikhasan-zerjpg.png?0",
+        "usage": "384",
+        "verified": false
+      },
+      {
+        "slot": "places/about",
+        "media_id": 358,
+        "url": "https://www.kulturportali.gov.tr/repoKulturPortali/large/SehirRehberi/GezilecekYer/20170223124150117_Efteni%20Golu%20%2834%29.JPG?format=jpg&quality=50",
+        "usage": "Efteni Gölü",
+        "verified": false
+      },
+      {
+        "slot": "places/about",
+        "url": "https://duzce.bel.tr/zl_site/dosya/icerik/7/22751-dji202409101119560029d.jpg",
+        "usage": "995",
+        "verified": false
+      },
+      {
+        "slot": "places/about",
+        "url": "https://duzce.bel.tr/zl_site/dosya/icerik/7/22736-dji0066.jpg",
+        "usage": "995",
+        "verified": false
+      },
+      {
+        "slot": "beaches",
+        "url": "https://duzce.ktb.gov.tr/Resim/254145,akcakoca.png?0",
+        "usage": "TR 219; dönüştürme parametreleri temizlendi",
+        "verified": false,
+        "note": "Erişim doğrulaması gerekli."
+      },
+      {
+        "slot": "beaches",
+        "media_id": 999,
+        "url": "https://duzceresim.com/wp-content/uploads/2026/05/Nisan-2026-Duzce-Akcakoca-Fotograflari-3.jpg",
+        "verified": false
+      },
+      {
+        "slot": "events",
+        "media_id": 374,
+        "url": "https://duzce.ktb.gov.tr/Resim/253474,samandere-selalesi-tabiat-aniti.png?0",
+        "verified": false
+      },
+      {
+        "slot": "sports",
+        "media_id": 1166,
+        "url": "https://duzce.ktb.gov.tr/Resim/255051,cumayeri-dokuzdegirmen-koyu-rafting.png?0",
+        "verified": false
+      },
+      {
+        "slot": "sports",
+        "url": "https://duzceresim.com/wp-content/uploads/2023/10/DuzceSpor-Yeni-Stad-4-1.jpg",
+        "verified": false
+      },
+      {
+        "slot": "transport",
+        "media_id": 370,
+        "url": "https://duzce.bel.tr/uploads/projeler/project_1767619236_695bbaa451deb.jpg",
+        "verified": false
+      },
+      {
+        "slot": "municipality",
+        "media_id": 381,
+        "url": "https://duzce.bel.tr/uploads/breaking_news/5e20ae5575761d9c7e03f922697b2d73.jpg",
+        "note": "Kaynak ALT: Cedidiye Kent Meydanı",
+        "verified": false
+      },
+      {
+        "slot": "shopping",
+        "media_id": 384,
+        "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/necikan-2026-04-03t130303848-1775210613.webp",
+        "verified": false
+      },
+      {
+        "slot": "education",
+        "media_id": 1028,
+        "url": "https://www.sakaryamedya.com.tr/images/haberler/2026/08/duzce-universitesi-yuzde-100-doluluk-oranina-ulasti-20260819AW77-9630.webp",
+        "note": "Hak ve içerik doğrulaması gerekli",
+        "verified": false
+      },
+      {
+        "slot": "accommodation",
+        "media_id": 454,
+        "file": "ramada-by-wyndham-duzce-kapilarini-acti-4661.webp",
+        "note": "İşletme görselinin editoryal kapak olarak kullanımı ayrıca onaylanmalı",
+        "verified": false
+      },
+      {
+        "slot": "accommodation",
+        "media_id": 433,
+        "file": "hizel-duzce-one-cikan-resim-76593756.jpeg",
+        "note": "İşletme görselinin editoryal kapak olarak kullanımı ayrıca onaylanmalı",
+        "verified": false
+      },
+      {
+        "slot": "media_id_ref_only",
+        "media_id": 1018,
+        "file": "DUZCE-SARIKAYA-MAGARASI-GULCAN-ACAR-3-kopya.jpeg",
+        "note": "Kaynak dosyada ID referansı; URL/slot eşlemesi yok",
+        "verified": false
+      }
+    ],
+    "protected": [
+      "Zonguldak",
+      "Bartın",
+      "Tatil Planlayıcı",
+      "Directorist",
+      "Polylang",
+      "mevcut SEO kayıtları",
+      "harita status"
+    ]
+  },
+  "province": {
+    "tr": "Düzce",
+    "en": "Duzce",
+    "pages": {
+      "tr": 219,
+      "en": 1723
+    },
+    "districts": [
+      "Merkez",
+      "Akçakoca",
+      "Yığılca",
+      "Cumayeri",
+      "Gölyaka",
+      "Kaynaşlı",
+      "Çilimli",
+      "Gümüşova"
+    ],
+    "profile": {
+      "tr": {
+        "geography": "Düzce; Batı Karadeniz'in doğal güzellikleri, verimli ovası, dağları, yaylaları, Karadeniz kıyısı, tarihi geçmişi ve gelişen şehir yaşamını bir arada sunan özel bir Anadolu kentidir. İstanbul ile Ankara arasındaki ulaştırma koridorunda yer alması, Karadeniz'e açılan Akçakoca ilçesi ve çevresindeki doğal alanları sayesinde farklı amaçlarla ziyaret edilebilen bir şehirdir. Düzce Ovası, Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi, Büyük Melen ve Efteni Gölü ilin öne çıkan doğal değerleri arasındadır.",
+        "history": "Düzce, bugünkü modern şehir kimliğinin altında Helenistik, Roma, Bizans, Osmanlı ve Cumhuriyet dönemlerinin izlerini taşıyan özel bir coğrafyadır. Özellikle Konuralp'teki Prusias ad Hypium Antik Kenti, Düzce tarihinin en önemli arkeolojik miraslarından biridir. Antik tiyatro, surlar, Atlı Kapı, Roma Köprüsü ve su kemerleri bu geçmişin günümüzde görülebilen parçalarıdır. Düzce, 9 Aralık 1999'da Türkiye'nin 81. ili olmuştur.",
+        "culture": "Antik Prusias ad Hypium, Osmanlı mirası, Konuralp'in tarihî çevresi ve yaşayan yerel kültür Düzce'nin kültürel kimliğini oluşturur.",
+        "gastronomy": "Düzce mutfağında Düzce köftesi, pide, kebap, balık, kahvaltı sofraları ve kafeler öne çıkar; Düzce şırası, Konuralp pirinci, kestane balı ve Akçakoca fındığı yöresel tatların başlıcalarıdır.",
+        "economy": "Düzce ekonomisi; organize sanayi bölgeleri, büyük üretim tesisleri, KOBİ'ler, tarım, ticaret ve lojistik faaliyetlerinin birlikte oluşturduğu çok katmanlı bir yapıya sahiptir. Şehrin İstanbul ve Ankara arasındaki konumu, üretim ve ticaret bağlantılarını destekleyen önemli unsurlardan biridir. Üretimde otomotiv, cam, metal, boru, kimya, ilaç, mobilya, güneş enerjisi ve gıda; tarımda fındık, mısır, çeltik ve buğday öne çıkar.",
+        "climate": "Karadeniz etkisi nedeniyle yıl boyunca yağış görülebilen bir iklim yapısı vardır. Yağış ve ormanlık alanlar ilin yeşil görünümünü destekler. Yüksek kesimlerde kış koşulları şehir merkezine göre daha belirgin yaşanabilir. Yaz aylarında özellikle Akçakoca kıyıları deniz turizmi açısından hareketlenir.",
+        "life": "Merkez yoğun nüfuslu ve kentsel yapılıdır; çevre ilçelerde tarım, orman, kırsal yerleşim, yayla ve turizm özellikleri belirgindir. Düzce Üniversitesi ve eğitim kurumları öğrenci yaşamına katkı sağlar. İstanbul–Ankara hattı ticari ve sosyal bağlantıları güçlendirir."
+      },
+      "en": {
+        "geography": "Düzce is a distinctive Anatolian city that brings together the natural beauty of the Western Black Sea, a fertile plain, mountains, plateaus, the Black Sea coastline, a historic past and a developing urban life. Its position on the transport corridor between Istanbul and Ankara, the Akçakoca district opening onto the Black Sea and the surrounding natural areas make it a city that can be visited for many different purposes. The Düzce Plain, Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi, Büyük Melen and Lake Efteni are among the province's leading natural features.",
+        "history": "Beneath Düzce's modern city identity lies a landscape bearing the traces of the Hellenistic, Roman, Byzantine, Ottoman and Republican eras. The Prusias ad Hypium Ancient City at Konuralp is one of the most important archaeological heritages of Düzce's history. The ancient theatre, city walls, the Monumental Gate, the Roman bridge and the aqueducts are visible remnants of this past today. On 9 December 1999 Düzce became Türkiye's 81st province.",
+        "culture": "Ancient Prusias ad Hypium, the Ottoman heritage, Konuralp's historic surroundings and living local culture shape Düzce's cultural identity.",
+        "gastronomy": "Düzce's kitchen features Düzce köfte, pide, kebab, fish, breakfast tables and cafés; Düzce şıra, Konuralp rice, chestnut honey and Akçakoca hazelnuts lead the local flavours.",
+        "economy": "Düzce's economy has a multi-layered structure combining organised industrial zones, large production facilities, SMEs, agriculture, trade and logistics. The city's position between Istanbul and Ankara is a key factor supporting its production and trade links. Manufacturing spans automotive, glass, metal, pipes, chemicals, pharmaceuticals, furniture, solar energy and food, while agriculture centres on hazelnut, corn, rice and wheat.",
+        "climate": "Under the influence of the Black Sea, rainfall is possible throughout the year. Precipitation and forested land sustain the province's green appearance. In higher elevations, winter conditions are more pronounced than in the city centre. In summer, the Akçakoca coastline in particular comes alive with sea tourism.",
+        "life": "The centre is densely populated and urban, while the surrounding districts are marked by agriculture, forestry, rural settlement, plateaus and tourism. Düzce University and educational institutions contribute to student life. The Istanbul–Ankara corridor strengthens commercial and social connections."
+      }
+    },
+    "homepage": {
+      "schema_version": "hmt-city-research-1.0",
+      "identity": {
+        "slug": "duzce",
+        "name": {
+          "tr": "Düzce",
+          "en": "Duzce"
+        },
+        "plate_code": 81,
+        "country": {
+          "tr": "Türkiye",
+          "en": "Türkiye"
+        },
+        "region": {
+          "tr": "Karadeniz Bölgesi – Batı Karadeniz",
+          "en": "Black Sea Region – Western Black Sea"
+        },
+        "coastal": true
+      },
+      "slogan": {
+        "tr": "Batı Karadeniz'in Yeşil Sakin Şehri",
+        "en": "Discover Düzce, Live a New Story."
+      },
+      "heading": {
+        "tr": "Yeşil ile Mavinin Kesiştiği Şehir: Düzce",
+        "en": "What Awaits You in Düzce?"
+      },
+      "cover_image_text": {
+        "overlay_text": {
+          "tr": "Batı Karadeniz'in Yeşil Sakin Şehri",
+          "en": "The green, calm city of the Western Black Sea"
+        },
+        "suggestion": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      "intro": {
+        "tr": "Karadeniz kıyılarından yemyeşil yaylalara, şelalelerden tarihî Konuralp'e kadar Düzce'yi keşfedin. Gezilecek yerleri, yöresel lezzetleri, konaklama seçeneklerini ve seyahat rehberlerini tek yerde bul.",
+        "en": "From the shores of the Black Sea to lush plateaus, from waterfalls to historical Konuralp… Discover places to visit in Düzce, plan your holiday, and find venues that suit you."
+      },
+      "facts": {
+        "districts": {
+          "count": 8,
+          "list": [
+            "Merkez",
+            "Akçakoca",
+            "Yığılca",
+            "Cumayeri",
+            "Gölyaka",
+            "Kaynaşlı",
+            "Çilimli",
+            "Gümüşova"
+          ]
+        }
+      },
+      "topic_cards": [
+        {
+          "topic": "places",
+          "title": {
+            "tr": "Gezilecek Yerler",
+            "en": "Places to Visit"
+          },
+          "description": {
+            "tr": "Efteni Gölü, şelaleler, yaylalar, mağaralar ve tarihî alanlarla Düzce'yi adım adım keşfedin.",
+            "en": "Explore Düzce with lakes, waterfalls, plateaus, caves, and historical areas."
+          }
+        },
+        {
+          "topic": "holiday_planner",
+          "title": {
+            "tr": "Tatil Planlayıcı",
+            "en": "Holiday Planner"
+          },
+          "description": {
+            "tr": "Kaç gün kalacağınızı ve neler yapmak istediğinizi belirleyin. Gezi, yemek, dinlenme ve konaklama adımlarını planlamak için Düzce Tatil Planlayıcı sayfasını açın.",
+            "en": "Decide how long you will stay and what you want to do. Open the Düzce Holiday Planner to plan your routes, dining, rest and accommodation."
+          }
+        },
+        {
+          "topic": "events",
+          "title": {
+            "tr": "Etkinlik & Deneyimler",
+            "en": "Events & Experiences"
+          },
+          "description": {
+            "tr": "Rafting, yürüyüş, kamp, fotoğraf rotaları ve hafta sonu etkinlikleri için fikirler bulun.",
+            "en": "Find ideas for rafting, hiking, camping, photography routes, and weekend activities."
+          }
+        },
+        {
+          "topic": "restaurants",
+          "title": {
+            "tr": "Restoranlar",
+            "en": "Restaurants"
+          },
+          "description": {
+            "tr": "Köfte, pide, kebap, balık, kahvaltı, kafeler ve yöresel lezzetleri keşfedin.",
+            "en": "Meatballs, pita, kebab, fish, breakfast, cafes, and local delicacies."
+          }
+        },
+        {
+          "topic": "accommodation",
+          "title": {
+            "tr": "Konaklama",
+            "en": "Accommodation"
+          },
+          "description": {
+            "tr": "Otel, bungalov, pansiyon ve farklı konaklama seçeneklerini inceleyin.",
+            "en": "Check out hotels, bungalows, hostels, and various accommodation options."
+          }
+        },
+        {
+          "topic": "beaches",
+          "title": {
+            "tr": "Deniz & Plajlar",
+            "en": "Beaches"
+          },
+          "description": {
+            "tr": "Karadeniz'in mavisiyle Düzce'nin yeşilinin buluştuğu Akçakoca kıyılarını keşfedin.",
+            "en": "Discover the Akçakoca shores where the blue of the Black Sea meets the green of Düzce."
+          }
+        },
+        {
+          "topic": "transport",
+          "title": {
+            "tr": "Ulaşım",
+            "en": "Transport"
+          },
+          "description": {
+            "tr": "Şehir içi ulaşım, otogar, taksi, araç kiralama ve transfer seçenekleri hakkında bilgi edinin.",
+            "en": "City buses, bus terminal, taxi, car rental, and transfer options."
+          }
+        },
+        {
+          "topic": "history",
+          "title": {
+            "tr": "Tarih & Kültür",
+            "en": "History & Culture"
+          },
+          "description": {
+            "tr": "Konuralp Antik Kenti, müze, antik tiyatro ve kültürel miras hakkında bilgi edinin.",
+            "en": "Konuralp Ancient City, museum, ancient theater, and cultural heritage."
+          }
+        },
+        {
+          "topic": "shopping",
+          "title": {
+            "tr": "Alışveriş",
+            "en": "Shopping"
+          },
+          "description": {
+            "tr": "AVM'ler, yerel mağazalar, tarihi çarşılar, semt pazarları ve yöresel ürün satış noktaları.",
+            "en": "Malls, local shops, historic bazaars, neighbourhood markets, and local product outlets."
+          }
+        },
+        {
+          "topic": "education",
+          "title": {
+            "tr": "Eğitim",
+            "en": "Education"
+          },
+          "description": {
+            "tr": "Okullardan üniversiteye, kütüphanelerden mesleki eğitime kadar Düzce'de eğitim hayatına dair bilgiler.",
+            "en": "Education life in Düzce, from schools to the university, and from libraries to vocational training."
+          }
+        },
+        {
+          "topic": "health",
+          "title": {
+            "tr": "Sağlık",
+            "en": "Health"
+          },
+          "description": {
+            "tr": "Hastanelerden özel kliniklere, diş hekimlerinden eczanelere, optiklerden işitme cihazı merkezlerine kadar Düzce'deki sağlık hizmetleri.",
+            "en": "Health services in Düzce, from hospitals and private clinics to dentists, pharmacies, opticians and hearing-aid centres."
+          }
+        },
+        {
+          "topic": "economy",
+          "title": {
+            "tr": "Ekonomi",
+            "en": "Economy"
+          },
+          "description": {
+            "tr": "Düzce'nin üretim gücü, sanayisi, tarımı, ticareti, lojistiği ve iş dünyası.",
+            "en": "Düzce's production power, industry, agriculture, trade, logistics, and business world."
+          }
+        },
+        {
+          "topic": "municipality",
+          "title": {
+            "tr": "Belediyecilik",
+            "en": "Municipal Services"
+          },
+          "description": {
+            "tr": "Belediye hizmetleri, devam eden ve tamamlanan projeler, imar çalışmaları, sosyal belediyecilik faaliyetleri ve ilçe belediyeleri.",
+            "en": "Municipal services, ongoing and completed projects, zoning works, social municipal services, and district municipalities."
+          }
+        },
+        {
+          "topic": "sports",
+          "title": {
+            "tr": "Spor",
+            "en": "Sports"
+          },
+          "description": {
+            "tr": "Futboldan basketbola, voleyboldan yüzmeye, okçuluktan dövüş sporlarına, bisikletten trekkinge kadar şehir, salon ve doğa sporları.",
+            "en": "City, indoor, and outdoor sports, from football and basketball to volleyball, swimming, archery, martial arts, cycling, and trekking."
+          }
+        },
+        {
+          "topic": "about",
+          "title": {
+            "tr": "Düzce Hakkında",
+            "en": "About Düzce"
+          },
+          "description": {
+            "tr": "Karadeniz'in yeşili, Düzce Ovası'nın bereketi, dağları, yaylaları, tarihi ve şehir yaşamıyla Düzce'yi yakından tanıyın.",
+            "en": "Get to know Düzce up close: the green of the Black Sea, the bounty of the Düzce Plain, its mountains, plateaus, history, and city life."
+          }
+        }
+      ],
+      "seo": {
+        "title": {
+          "tr": "Düzce Gezilecek Yerler ve Gezi Rehberi | Hello My Türkiye",
+          "en": "Düzce Travel Guide – Places to Visit | Hello My Türkiye"
+        },
+        "meta_description": {
+          "tr": "Düzce gezilecek yerler rehberi ile Güzeldere Şelalesi, Efteni Gölü, Konuralp ve Akçakoca sahillerini keşffedin. Düzce'de ne yapılır, nerede kalınır?",
+          "en": "From the shores of the Black Sea to lush plateaus, from waterfalls to historic Konuralp… Discover the places to visit in Düzce and plan your holiday."
+        }
+      },
+      "district_details": [
+        {
+          "name": "Merkez",
+          "name_en": "Central district",
+          "destination": "",
+          "official": "",
+          "tr": "Konuralp Antik Kenti ve tarihî çevresi; ilin idari, ticari, eğitim ve şehir yaşamı merkezi.",
+          "en": "Konuralp Ancient City and its historical surroundings; the administrative, commercial, educational and city-life centre of the province."
+        },
+        {
+          "name": "Akçakoca",
+          "name_en": "Akçakoca",
+          "destination": "",
+          "official": "",
+          "tr": "Ceneviz Kalesi, plajlar ve sahil; balıkçılık ve turizm.",
+          "en": "Genoese Castle, beaches, and coastline; fishing and tourism."
+        },
+        {
+          "name": "Yığılca",
+          "name_en": "Yığılca",
+          "destination": "",
+          "official": "",
+          "tr": "Şelaleler ve doğa rotaları; ormanlık alanlar ve kırsal karakter.",
+          "en": "Waterfalls and nature routes; forested land and a rural character."
+        },
+        {
+          "name": "Cumayeri",
+          "name_en": "Cumayeri",
+          "destination": "",
+          "official": "",
+          "tr": "Dokuzdeğirmen ve rafting deneyimi.",
+          "en": "Dokuzdeğirmen and rafting experience."
+        },
+        {
+          "name": "Gölyaka",
+          "name_en": "Gölyaka",
+          "destination": "",
+          "official": "",
+          "tr": "Efteni Gölü ve çevre keşifleri; göl, yayla, orman ve doğa turizmi.",
+          "en": "Efteni Lake and surrounding explorations; lake, plateau, forest, and nature tourism."
+        },
+        {
+          "name": "Kaynaşlı",
+          "name_en": "Kaynaşlı",
+          "destination": "",
+          "official": "",
+          "tr": "Topuk Yaylası ve gölet çevresi; dağlık çevre ve İstanbul–Ankara ulaşım güzergâhı.",
+          "en": "Topuk Plateau and Pond; mountainous surroundings and the Istanbul–Ankara transport route."
+        },
+        {
+          "name": "Çilimli",
+          "name_en": "Çilimli",
+          "destination": "",
+          "official": "",
+          "tr": "Doğa ve yerel yaşam; tarım ve sanayi.",
+          "en": "Nature and local life stops of the district; agriculture and industry."
+        },
+        {
+          "name": "Gümüşova",
+          "name_en": "Gümüşova",
+          "destination": "",
+          "official": "",
+          "tr": "Yerel çevre rotaları; ulaşım bağlantıları ve sanayi.",
+          "en": "Local environment routes and surroundings explorations; transport links and industry."
+        }
+      ]
+    }
+  }
+}
