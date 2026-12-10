@@ -58,13 +58,17 @@ $empty['Merkez'] = array('summary' => ' ', 'body' => 'x');
 check(invoke('validate_city_districts', array('districts' => $empty), 'health', 'bartin') === false, 'health districts: empty summary rejected');
 
 $entries = array();
-foreach ($districts as $name) { $entries[$name] = $name . ' eczane nöbet bilgisi'; }
+foreach ($districts as $name) {
+    $entries[$name] = array('preview' => $name . ' önizleme', 'text' => $name . ' medikal metin', 'destination' => $name . ', Bartın, Türkiye');
+}
 check(invoke('validate_city_districts', array('districts' => array('title' => 'T', 'description' => 'D', 'entries' => $entries)), 'medical', 'bartin') === true, 'medical entries: Bartın 4 districts accepted');
 check(invoke('validate_city_districts', array('districts' => array('title' => 'T', 'description' => 'D', 'entries' => array_slice($entries, 0, 2, true))), 'medical', 'bartin') === false, 'medical entries: incomplete map rejected');
 check(invoke('validate_city_districts', array('districts' => array('title' => '', 'description' => 'D', 'entries' => $entries)), 'medical', 'bartin') === false, 'medical entries: empty title rejected');
 
 $cards = array();
-foreach ($districts as $name) { $cards[$name] = '<div>' . $name . '</div>'; }
+foreach ($districts as $name) {
+    $cards[$name] = array('preview' => '<span class="hmt-ph-district-preview">' . $name . '</span>', 'html' => '<span class="hmt-ph-district-badge">' . $name . '</span><p>' . $name . ' metin</p>');
+}
 check(invoke('validate_city_districts', array('district' => array('cards' => $cards)), 'pharmacies', 'bartin') === true, 'pharmacies cards: Bartın 4 districts accepted');
 check(invoke('validate_city_districts', array('district' => array('cards' => array_slice($cards, 0, 2, true))), 'pharmacies', 'bartin') === false, 'pharmacies cards: incomplete map rejected');
 

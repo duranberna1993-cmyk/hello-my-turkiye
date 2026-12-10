@@ -555,7 +555,7 @@ final class HMT_Registry_Health_First_Content {
                 return false;
             }
             foreach ($districts as $name) {
-                if (!isset($map[$name]) || !is_string($map[$name]) || trim($map[$name]) === '') {
+                if (!is_array($map[$name] ?? null) || !self::non_empty_strings($map[$name], array('preview', 'text', 'destination'))) {
                     return false;
                 }
             }
@@ -567,7 +567,7 @@ final class HMT_Registry_Health_First_Content {
                 return false;
             }
             foreach ($districts as $name) {
-                if (!isset($map[$name]) || !is_string($map[$name]) || trim($map[$name]) === '') {
+                if (!is_array($map[$name] ?? null) || !self::non_empty_strings($map[$name], array('preview', 'html'))) {
                     return false;
                 }
             }
