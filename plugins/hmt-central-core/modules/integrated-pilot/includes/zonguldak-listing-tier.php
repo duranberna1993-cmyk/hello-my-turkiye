@@ -262,7 +262,8 @@ final class HMT_Zonguldak_Listing_Tier_300 {
         if ($listing_id > 0 && class_exists('HMT_Isletme_Sahiplenme') && method_exists('HMT_Isletme_Sahiplenme', 'page_url')) {
             $claim = HMT_Isletme_Sahiplenme::page_url($listing_id, $lang);
         } else {
-            $claim = add_query_arg(array('hmt_basvuru'=>'isletme-sahiplenme','hmt_isletme'=>$name),$claim_base);
+            $claim_name = $shared_health ? rawurlencode($name) : $name;
+            $claim = add_query_arg(array('hmt_basvuru'=>'isletme-sahiplenme','hmt_isletme'=>$claim_name),$claim_base);
         }
         $type=($status['show_enhanced']||$status['gift_profile'])?'enhanced':($status['model']===self::MODEL_VERIFIED?'verified':'basic');
         $tone=$status['model'];
