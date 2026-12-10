@@ -14,13 +14,35 @@ final class HMT_IP_Health_Guide {
     }
 
     public static function data($city, $key, $lang) {
-        static $pool;
-        if ($pool === null) {
-            $path = dirname(__DIR__) . '/data/health-directory.json';
-            $pool = is_readable($path) ? json_decode(file_get_contents($path), true) : array();
+        if (!in_array($lang, array('tr', 'en'), true)
+            || !is_string($city) || !preg_match('/^[a-z0-9-]+$/D', $city)
+            || !in_array($key, array_merge(self::SHARED_TOPICS, array('hospitals')), true)) {
+            return null;
         }
-        $row = $pool[$city][$key][$lang] ?? null;
-        if (!is_array($row) || ($row['editorial_status'] ?? '') !== 'approved') { return null; }
+        static $pool;
+        static $topic_files = array();
+        $dir = dirname(__DIR__) . '/data/';
+        $file_key = $key . ':' . $city;
+        if (!array_key_exists($file_key, $topic_files)) {
+            $path = $dir . $key . '/' . $city . '.json';
+            $topic_files[$file_key] = in_array($key, self::SHARED_TOPICS, true) && is_readable($path)
+                ? json_decode((string) file_get_contents($path), true) : null;
+        }
+        $file = $topic_files[$file_key];
+        if (is_array($file) && ($file['province'] ?? null) === $city && ($file['topic'] ?? null) === $key
+            && array_key_exists($lang, $file)) {
+            $row = $file[$lang];
+        } else {
+            if ($pool === null) {
+                $path = $dir . 'health-directory.json';
+                $pool = is_readable($path) ? json_decode((string) file_get_contents($path), true) : array();
+            }
+            $row = $pool[$city][$key][$lang] ?? null;
+        }
+        if (!is_array($row) || ($row['editorial_status'] ?? '') !== 'approved'
+            || !is_string($row['content'] ?? null) || trim($row['content']) === '') {
+            return null;
+        }
         foreach (array('city' => $city, 'topic' => $key, 'lang' => $lang) as $field => $value) {
             if (array_key_exists($field, $row) && $row[$field] !== $value) {
                 return null;

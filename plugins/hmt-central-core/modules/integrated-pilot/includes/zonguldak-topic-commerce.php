@@ -16,15 +16,29 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
             && in_array($lang, array('tr','en'), true)
             && $staging;
     }
+    private static function shared_health($city, $topic) {
+        return $city !== 'zonguldak' && class_exists('HMT_IP_Health_Guide')
+            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true);
+    }
     private static function entries($topic, $city = 'zonguldak') {
         if ($city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true)) return class_exists('HMT_Directorist_Topic_Bridge_100') ? HMT_Directorist_Topic_Bridge_100::shared_business_rows($city,$topic) : array();
+        $shared_health = self::shared_health($city, $topic);
+        if ($shared_health && class_exists('HMT_Directorist_Topic_Bridge_100')) {
+            $primary = HMT_Directorist_Topic_Bridge_100::shared_business_rows($city, $topic);
+            if ($primary) {
+                return $primary;
+            }
+        }
         $file = $city === 'zonguldak'
             ? __DIR__ . '/zonguldak-73-candidates.json'
             : dirname(__DIR__) . '/data/candidates/' . sanitize_file_name($city) . '.json';
         $records = is_readable($file) ? json_decode((string) file_get_contents($file), true) : array();
         if (!is_array($records)) { return array(); }
-        return array_values(array_filter($records, static function ($row) use ($topic) {
-            return is_array($row) && ($row['topic'] ?? '') === $topic && !empty($row['title']) && (($row['verification_status'] ?? '') !== 'hold');
+        return array_values(array_filter($records, static function ($row) use ($topic, $city, $shared_health) {
+            return is_array($row) && ($row['topic'] ?? '') === $topic && !empty($row['title'])
+                && ($row['verification_status'] ?? '') !== 'hold'
+                && (!$shared_health || (($row['province'] ?? '') === $city
+                    && in_array($row['verification_status'] ?? '', array('verified', 'partial'), true)));
         }));
     }
     public static function business_count($city, $topic, $lang) {
@@ -134,7 +148,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
         <?php
     }
     private static function card($row, $topic, $en, $city = 'zonguldak') {
-        if ($city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true) && !empty($row['listing_id'])) {
+        if ($city!=='zonguldak' && (in_array($topic,array('accommodation','shopping'),true) || self::shared_health($city, $topic)) && !empty($row['listing_id'])) {
             ob_start(); HMT_Zonguldak_Listing_Tier_300::render_card($row,$topic,$en?'en':'tr','',$city); $card=(string)ob_get_clean();
             $id=(int)$row['listing_id'];
             if (function_exists('hmt_claim_link_for_listing')) {
@@ -169,8 +183,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
         $shared_stay=$city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true);
         if (!$records && !$shared_stay) { return false; }
         $en = $lang === 'en';
-        $shared_health = $city !== 'zonguldak' && class_exists('HMT_IP_Health_Guide')
-            && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true);
+        $shared_health = self::shared_health($city, $topic);
         if ($shared_health) {
             foreach ($records as &$record) {
                 if (sanitize_title((string) ($record['district'] ?? '')) === $city . '-merkez') {
@@ -215,7 +228,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
                 <div class="hmtfood__section-head"><h2><?php echo esc_html($en?'Local businesses in focus':(function_exists('hmt_tr_locative') ? hmt_tr_locative($city_name) : $city_name . '’da') . ' Öne Çıkan İşletmeler'); ?></h2>
                     <span><?php echo esc_html($en?'Editorial · HMT visibility · free entry':'HMT seçkisi · Tanıtım · Ücretsiz kayıt'); ?></span></div>
                 <div class="hmtfood__featured-grid">
-                    <?php if (!$shared_stay) { self::showcase($records[0],$topic,$lang,$regulated?'monthly':'editorial',$city); if (count($records)>1) self::showcase($records[1],$topic,$lang,'sponsor',$city); } else { self::plan_showcase($topic,$lang,'upgrade',$city); self::plan_showcase($topic,$lang,'claim',$city); } ?>
+                    <?php if (!$shared_stay && !$shared_health) { self::showcase($records[0],$topic,$lang,$regulated?'monthly':'editorial',$city); if (count($records)>1) self::showcase($records[1],$topic,$lang,'sponsor',$city); } else { self::plan_showcase($topic,$lang,'upgrade',$city); self::plan_showcase($topic,$lang,'claim',$city); } ?>
                     <?php self::free_showcase($topic,$lang,$city); ?>
                 </div>
             </section>
@@ -241,7 +254,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
                     // Upper showcases use indexes 0/1. Never repeat them here.
                     // For sparse three-entry directories there is only one additional
                     // enterprise; the other slots explain profile and claim options.
-                    $more = $shared_stay ? array() : array_slice($records, 2, 3);
+                    $more = ($shared_stay || $shared_health) ? array() : array_slice($records, 2, 3);
                     $more_types = $regulated ? array('monthly','sponsor','monthly') : array('monthly','editorial','sponsor');
                     foreach ($more as $index=>$record) {
                         self::showcase($record,$topic,$lang,$more_types[$index],$city);
