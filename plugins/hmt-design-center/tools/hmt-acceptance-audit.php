@@ -337,7 +337,7 @@ if ($http_check && $staging_ok) {
         $html = (string) wp_remote_retrieve_body($res);
         $http_pages++;
         $has_ident_html = strpos($html, 'data-hmt-img=') !== false;
-        $checked = 0; $verified = 0; $elem_verified = 0;
+        $checked = 0; $verified = 0; $elem_verified = 0; $noproof = 0;
         foreach ($img_slots as $slot) {
             $oid = (int) ($slot['override_id'] ?? 0);
             $target = $oid > 0 ? (string) wp_get_attachment_image_url($oid, 'large') : (string) ($slot['preview_url'] ?? '');
@@ -351,11 +351,18 @@ if ($http_check && $staging_ok) {
                 else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "': data-hmt-img=\"$identity\" elemanı bulundu ama src/srcset bu görseli İÇERMİYOR: $target"); }
             } elseif ($has_ident_html && $identity !== '' && hmt_acc_img_contains($html, $target)) {
                 hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "': hedef görsel HTML'de VAR ama kalıcı kimlikli eleman (data-hmt-img=\"$identity\") YOK — URL yanlış kartta olabilir");
-            } elseif (hmt_acc_img_contains($html, $target)) { $verified++; }
-            else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "' hedef görsel bir <img> src özniteliği olarak YOK: $target"); }
+            } elseif (hmt_acc_img_contains($html, $target)) {
+                $noproof++;
+                hmt_acc('NOT RUN', "HTTP $city/$lang/$topic '" . $slot['key'] . "': URL genel HTML'de bulundu AMA kalıcı kimlikli eleman olmadığından doğru kart kanıtlanamıyor — PASS YAZILMADI");
+            } else { hmt_acc('FAIL', "HTTP $city/$lang/$topic '" . $slot['key'] . "' hedef görsel bir <img> src özniteliği olarak YOK: $target"); }
         }
-        hmt_acc($checked === 0 ? 'NOT RUN' : ($verified === $checked ? 'PASS' : 'FAIL'),
-            "HTTP $city/$lang/$topic: $checked panel slotunun $verified tanesi gerçek <img> özniteliğinde doğrulandı ($elem_verified tanesi kalıcı kimlikli eleman içinde)");
+        if ($checked === 0) { $verdict = 'NOT RUN'; }
+        elseif ($noproof === $checked) { $verdict = 'NOT RUN'; }
+        elseif ($verified === $checked) { $verdict = 'PASS'; }
+        elseif ($verified + $noproof === $checked) { $verdict = 'NOT RUN'; }
+        else { $verdict = 'FAIL'; }
+        hmt_acc($verdict,
+            "HTTP $city/$lang/$topic: $checked slotun $verified tanesi kalıcı kimlikli <img> elemanında doğrulandı, $noproof tanesi yalnız genel URL eşleşmesi (kart kanıtı YOK)");
         $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, $topic, $lang);
         if ($selected > 0) {
             $sel_url = (string) wp_get_attachment_image_url($selected, 'full');
