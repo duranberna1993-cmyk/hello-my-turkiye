@@ -278,7 +278,7 @@ function hmt_dc_topic_image_labels() {
         'accommodation'=>'Konaklama', 'beaches'=>'Deniz & Plajlar',
         'transport'=>'Ulaşım', 'history'=>'Tarih & Kültür',
         'shopping'=>'Alışveriş', 'education'=>'Eğitim',
-        'health'=>'Sağlık', 'medical'=>'Medikal', 'pharmacies'=>'Eczaneler',
+        'health'=>'Sağlık', 'hospitals'=>'Hastaneler', 'medical'=>'Medikal', 'pharmacies'=>'Eczaneler',
         'private_clinics'=>'Özel Klinikler', 'dentistry'=>'Diş Sağlığı',
         'psychology'=>'Psikoloji', 'opticians'=>'Optikler',
         'hearing_aids'=>'İşitme Cihazları', 'economy'=>'Ekonomi & OSB',

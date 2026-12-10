@@ -575,19 +575,29 @@ final class HMT_IP_Motion_City {
         }
         $slots = array();
         foreach (array_slice((array) ($intro['gallery'] ?? array()), 0, 3) as $photo) {
-            if (!is_array($photo) || empty($photo['image_id']) || empty($photo['caption'])) { continue; }
-            $id = absint($photo['image_id']);
-            $src = wp_attachment_is_image($id) ? wp_get_attachment_image_url($id, 'large') : '';
-            if (!$src) { continue; }
-            $identity = !empty($photo['id'])
-                ? 'rec-' . sanitize_title((string) $photo['id'])
-                : 'photo-' . $id; // Legacy: yalnız id'siz eski veri; kabul aracı WARN verir.
-            $slots[] = array(
-                'identity' => $identity,
-                'src' => $src,
-                'caption' => (string) $photo['caption'],
-                'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
-            );
+            if (!is_array($photo)) { continue; }
+            $caption = (string) ($photo['caption'] ?? '');
+            if ($caption === '') { continue; }
+            $src = '';
+            $identity = '';
+            $alt = '';
+            $id = absint($photo['image_id'] ?? 0);
+            $pid = sanitize_title((string) ($photo['id'] ?? ''));
+            if ($id > 0) {
+                $src = wp_attachment_is_image($id) ? wp_get_attachment_image_url($id, 'large') : '';
+                $identity = $pid !== '' ? 'rec-' . $pid : 'photo-' . $id; // Legacy: yalnız id'siz eski veri; kabul aracı WARN verir.
+                $alt = (string) get_post_meta($id, '_wp_attachment_image_alt', true);
+            } else {
+                // URL tabanlı doğrulanmış fotoğraf: yalnız kalıcı id ile kabul edilir.
+                $u = (string) ($photo['src'] ?? '');
+                if ($pid !== '' && $u !== '' && preg_match('~^https?://~i', $u)) {
+                    $src = $u;
+                    $identity = 'rec-' . $pid;
+                    $alt = (string) ($photo['alt'] ?? '');
+                }
+            }
+            if ($src === '' || $identity === '') { continue; }
+            $slots[] = array('identity' => $identity, 'src' => $src, 'caption' => $caption, 'alt' => $alt);
         }
         return $slots;
     }

@@ -299,3 +299,40 @@ function hmta_shared_banner($data, $city, $position, $lang = 'tr') {
     $out .= '</div></section></div>';
     return $out;
 }
+
+/**
+ * Ortak şehir ana sayfa galerisi: Hakkında verisindeki doğrulanmış
+ * fotoğraflar (photo_strip kalıcı id'leri + bölüm feature görselleri).
+ * Zonguldak hariçtir; onun onaylı özgün galeri çizimleri korunur.
+ */
+function hmta_city_gallery_photos($city, $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    if ($city === '' || $city === 'zonguldak') { return array(); }
+    $data = hmta_shared_data($city);
+    if (!is_array($data)) { return array(); }
+    $out = array();
+    $seen = array();
+    foreach ((array) ($data['section_geography']['photo_strip'] ?? array()) as $ps) {
+        if (!is_array($ps)) { continue; }
+        $psid = sanitize_key((string) ($ps['id'] ?? ''));
+        $u = hmta_safe_url($ps['photo_url'] ?? '');
+        if ($psid === '' || $u === '' || isset($seen[$psid])) { continue; }
+        $seen[$psid] = 1;
+        $out[] = array('id' => $psid, 'src' => $u, 'caption' => hmta_pick($ps['photo_caption'] ?? '', 'tr'), 'alt' => hmta_pick($ps['photo_alt'] ?? '', $lang));
+    }
+    foreach (array('section_intro' => 'hakkinda-giris-ozel', 'section_history' => 'hakkinda-tarih-ozel', 'section_culture' => 'hakkinda-kultur-ozel') as $sec => $ident) {
+        $f = is_array($data[$sec]['feature'] ?? null) ? $data[$sec]['feature'] : array();
+        $u = hmta_safe_url($f['photo_url'] ?? '');
+        if ($u === '' || isset($seen[$ident])) { continue; }
+        $seen[$ident] = 1;
+        $out[] = array('id' => $ident, 'src' => $u, 'caption' => hmta_pick($data[$sec]['title'] ?? '', 'tr'), 'alt' => hmta_pick($f['photo_alt'] ?? '', $lang));
+    }
+    return $out;
+}
+
+add_filter('hmt_integrated_city_profile', function ($intro, $city, $lang) {
+    if (!is_array($intro) || !empty($intro['gallery'])) { return $intro; }
+    $photos = hmta_city_gallery_photos($city, (string) $lang);
+    if ($photos) { $intro['gallery'] = array_slice($photos, 0, 3); }
+    return $intro;
+}, 90, 3);
