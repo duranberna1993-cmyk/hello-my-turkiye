@@ -16,6 +16,6 @@ Daha önce yayımlanan TUR15A editoryal düzenleri dört Bartın dosyasında kor
 
 ## Kurulum ve geri dönüş
 
-Doğrulanmış başlangıç sürümü TUR15A. Paketi staging hesabında web kökü dışında yeni bir klasöre açın. `bash kur.sh` önce paket ve kurulu kaynak özetlerini doğrular, ayrı yedek alır ve PHP 8.3 CLI ile kontrol eder. `bash geri-al.sh` aynı klasördeki yedekten geri döner. Canlı site adresi WordPress doğrulamasından geçemez. WP-CLI ve Bash process substitution kullanılmaz.
+Doğrulanmış başlangıç sürümü TUR15A. Paketi staging hesabında web kökü dışında yeni bir klasöre açın. `bash kur.sh` önce paket ve kurulu kaynak özetlerini doğrular, ayrı yedek alır ve PHP 8.3 CLI ile kontrol eder. `bash geri-al.sh` aynı klasördeki yedekten geri döner. Canlı site adresi WordPress doğrulamasından geçemez. WP-CLI ve Bash process substitution kullanılmaz. Dosya içeriği doğrulanan ortak filtre varlığı 0644 olarak sunulur. İlk dosya izni geri dönüş yedeğinde tutulur.
 
 Yerel matris için repo kökünde `php tools/hmt-health-81/test-local.php` çalıştırılır. Matris mevcut Registry envanterini ve test amaçlı Polylang eşlerini kullanır. 81 ilde gerçek yayına alınmış içerik veya 1.296 canlı sayfa anlamına gelmez.

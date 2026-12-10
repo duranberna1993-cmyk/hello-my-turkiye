@@ -4,5 +4,6 @@ cd "$(dirname "$0")"
 source ./kurulum-ortak.sh
 [[ -f INSTALLED && -d BACKUP-original ]]
 (cd "$wp"; sha256sum --strict -c "$package/CANDIDATE.sha256")
+(cd "$wp"; sha256sum --strict -c "$package/REQUIRED.sha256")
 restore
 "$php" staging.php "$root"

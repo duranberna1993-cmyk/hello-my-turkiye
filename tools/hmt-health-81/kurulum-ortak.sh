@@ -3,11 +3,14 @@ package="$PWD"
 root=/home/hellomyt/public_html/hmt-test
 wp="$root/wp-content"
 php=/opt/cpanel/ea-php83/root/usr/bin/php
+public_script=plugins/hmt-central-core/modules/integrated-pilot/assets/zonguldak-food.js
+mode_backup=BACKUP-original/hmt-food-js.mode
 [[ "$(realpath "$wp")" == "$wp" ]]
 exec 9>/home/hellomyt/.hmt-health-81-install.lock
 flock -n 9
 sha256sum --strict -c SHA256SUMS
 "$php" staging.php "$root"
+[[ "$(realpath "$wp/$public_script")" == "$wp/$public_script" ]]
 mapfile -t changed < CHANGED.txt
 mapfile -t created < CREATED.txt
 for file in "${changed[@]}" "${created[@]}"; do
@@ -31,6 +34,10 @@ restore() {
         replace_file "BACKUP-original/$file" "$wp/$file" || failed=1
     done
     for file in "${created[@]}"; do rm -f -- "$wp/$file" || failed=1; done
+    local script_mode
+    script_mode=$(cat "$mode_backup") || return
+    [[ "$script_mode" == 600 || "$script_mode" == 644 ]] || return 1
+    chmod "$script_mode" "$wp/$public_script" || failed=1
     ((failed == 0)) || return 1
     (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256") || return
     rm -f -- INSTALLED

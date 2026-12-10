@@ -10,7 +10,10 @@ for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
 for file in "${changed[@]}" "${created[@]}"; do
     if [[ "$file" == *.php ]]; then "$php" -l "payload/$file"; fi
 done
+script_mode=$(stat -c '%a' "$wp/$public_script")
+[[ "$script_mode" == 600 || "$script_mode" == 644 ]]
 mkdir -m 700 BACKUP-original
+printf '%s\n' "$script_mode" > "$mode_backup"
 for file in "${changed[@]}"; do
     mkdir -p "BACKUP-original/$(dirname "$file")"
     cp -p -- "$wp/$file" "BACKUP-original/$file"
@@ -23,6 +26,7 @@ for file in "${created[@]}"; do
     mkdir -p "$(dirname "$wp/$file")"
     replace_file "payload/$file" "$wp/$file"
 done
+chmod 0644 "$wp/$public_script"
 (cd "$wp"; sha256sum --strict -c "$package/CANDIDATE.sha256")
 "$php" staging.php "$root"
 touch INSTALLED
