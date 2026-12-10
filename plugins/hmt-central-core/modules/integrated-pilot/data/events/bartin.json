@@ -295,7 +295,8 @@
             "?hmt_konu=places"
           ]
         ],
-        "audience": "Sahil yürüyüşü sevenler ve fotoğraf meraklıları."
+        "audience": "Sahil yürüyüşü sevenler ve fotoğraf meraklıları.",
+        "image_id": "event-waterfront"
       },
       {
         "title": "Geleneksel El Sanatları ve Atölyeler",
@@ -314,7 +315,8 @@
             "?hmt_konu=history"
           ]
         ],
-        "audience": "El emeğine ve yerel kültüre ilgi duyanlar."
+        "audience": "El emeğine ve yerel kültüre ilgi duyanlar.",
+        "image_id": "event-crafts"
       },
       {
         "title": "Yöresel Lezzet ve Pazar Deneyimleri",
@@ -333,7 +335,8 @@
             "?hmt_konu=shopping"
           ]
         ],
-        "audience": "Yöresel lezzet ve pazarları keşfetmek isteyenler."
+        "audience": "Yöresel lezzet ve pazarları keşfetmek isteyenler.",
+        "image_id": "event-local-food"
       },
       {
         "title": "Çocuklar ve Aileler İçin Etkinlikler",
@@ -352,7 +355,8 @@
             "https://www.bartin.bel.tr/"
           ]
         ],
-        "audience": "Çocuklarıyla etkinlik arayan aileler."
+        "audience": "Çocuklarıyla etkinlik arayan aileler.",
+        "image_id": "event-children"
       },
       {
         "title": "Ücretsiz ve Bütçe Dostu Etkinlikler",
@@ -367,7 +371,8 @@
             "?hmt_konu=places"
           ]
         ],
-        "audience": "Öğrenciler, yerel halk ve ekonomik gezi planlayanlar."
+        "audience": "Öğrenciler, yerel halk ve ekonomik gezi planlayanlar.",
+        "image_id": "event-budget"
       },
       {
         "title": "Bartın’da Akşam Ne Yapılır?",
@@ -384,7 +389,8 @@
             "Ulaşım",
             "?hmt_konu=transport"
           ]
-        ]
+        ],
+        "image_id": "event-evening"
       },
       {
         "title": "Mevsimlere Göre Bartın Etkinlikleri",
@@ -407,7 +413,8 @@
           "Amasra, Kurucaşile ve İnkumu kıyıları; ilan edilen festivaller.",
           "Drahna ve Ulus çevresinde doğa keşifleri.",
           "Müze, sergi, konser ve tiyatro duyuruları."
-        ]
+        ],
+        "image_id": "event-seasonal"
       }
     ],
     "intro_context": [
@@ -710,7 +717,8 @@
             "?hmt_konu=places"
           ]
         ],
-        "audience": "Coastal walkers and photography enthusiasts."
+        "audience": "Coastal walkers and photography enthusiasts.",
+        "image_id": "event-waterfront"
       },
       {
         "title": "Traditional Crafts and Workshops",
@@ -729,7 +737,8 @@
             "?hmt_konu=history"
           ]
         ],
-        "audience": "Visitors interested in local crafts and culture."
+        "audience": "Visitors interested in local crafts and culture.",
+        "image_id": "event-crafts"
       },
       {
         "title": "Local Food and Market Experiences",
@@ -748,7 +757,8 @@
             "?hmt_konu=shopping"
           ]
         ],
-        "audience": "Visitors exploring local food and markets."
+        "audience": "Visitors exploring local food and markets.",
+        "image_id": "event-local-food"
       },
       {
         "title": "Activities for Children and Families",
@@ -767,7 +777,8 @@
             "https://www.bartin.bel.tr/"
           ]
         ],
-        "audience": "Families looking for activities with children."
+        "audience": "Families looking for activities with children.",
+        "image_id": "event-children"
       },
       {
         "title": "Free and Budget-Friendly Activities",
@@ -782,7 +793,8 @@
             "?hmt_konu=places"
           ]
         ],
-        "audience": "Students, residents and budget-conscious visitors."
+        "audience": "Students, residents and budget-conscious visitors.",
+        "image_id": "event-budget"
       },
       {
         "title": "What to Do in Bartın in the Evening?",
@@ -799,7 +811,8 @@
             "Transport",
             "?hmt_konu=transport"
           ]
-        ]
+        ],
+        "image_id": "event-evening"
       },
       {
         "title": "Bartın Experiences by Season",
@@ -822,7 +835,8 @@
           "Amasra, Kurucaşile and İnkumu shores; announced festivals.",
           "Nature visits around Drahna and Ulus.",
           "Museum, exhibition, concert and theatre programmes."
-        ]
+        ],
+        "image_id": "event-seasonal"
       }
     ],
     "intro_context": [

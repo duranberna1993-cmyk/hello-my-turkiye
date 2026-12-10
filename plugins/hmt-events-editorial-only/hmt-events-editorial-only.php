@@ -143,7 +143,9 @@ function hmt_events_centralize_photos($html) {
     return preg_replace_callback('~<img\b[^>]*>~i', function ($m) {
         $tag = $m[0];
         if (!preg_match('~src="([^"]+)"~i', $tag, $src)) { return $tag; }
-        $identity = hmt_events_zonguldak_photo_identity($src[1]);
+        $identity = '';
+        if (preg_match('~data-hmt-img="([a-z0-9-]+)"~i', $tag, $mident)) { $identity = sanitize_key((string) $mident[1]); }
+        if ($identity === '') { $identity = hmt_events_zonguldak_photo_identity($src[1]); }
         if ($identity === '') { return $tag; }
         $context = hmt_dc_cm_editorial_context('events', $identity, 0, array('city' => 'zonguldak', 'topic' => 'events', 'size' => 'large', 'mode' => 'id'));
         if (hmt_dc_cm_editorial_key($context) === '') { return $tag; }
@@ -183,12 +185,17 @@ function hmt_events_central_photos($city = '', $lang = 'tr') {
     }
     $cards = hmt_events_shared_card_identities();
     $defaults = array('hmt-events-pixabay-festival-768x512.jpg','hmt-events-pixabay-tiyatro-768x415.jpg','hmt-events-pixabay-orman-768x512.jpg','hmt-events-kiyi-pixabay-1280-768x512.jpg','hmt-events-zanaat-pixabay-1280-768x512.jpg','hmt-events-yogurt-pixabay-1280-768x512.jpg','hmt-events-cocuk-atolye-pixabay-1280-768x497.jpg','hmt-events-butce-dostu-pixabay-1280-768x512.jpg','hmt-events-gece-konser-pixabay-1280-768x512.jpg','hmt-events-sonbahar-orman-pixabay-1280-768x512.jpg');
-    $sec_files = array();
-    foreach ((array) (hmt_events_shared_city_data($city, 'tr')['experience_sections'] ?? array()) as $i => $s) {
-        if (is_array($s) && !empty($s['image_file'])) { $sec_files[(int) $i] = (string) $s['image_file']; }
+    $cd_tr = hmt_events_shared_city_data($city, 'tr');
+    $sec_files = array(); $sec_ids = array();
+    foreach ((array) ($cd_tr['experience_sections'] ?? array()) as $i => $s) {
+        if (!is_array($s)) { continue; }
+        if (!empty($s['image_file'])) { $sec_files[(int) $i] = (string) $s['image_file']; }
+        if (!empty($s['image_id'])) { $sec_ids[(int) $i] = sanitize_key((string) $s['image_id']); }
     }
     foreach ($cards as $idx => $identity) {
+        if (isset($sec_ids[$idx + 2]) && $sec_ids[$idx + 2] !== '') { $identity = $sec_ids[$idx + 2]; }
         $file = $idx >= 3 ? (string) ($sec_files[$idx + 2] ?? '') : '';
+        if ($idx === 3 && empty($cd_tr['experience_sections'][5] ?? null)) { $file = 'hmt-events-butce-dostu-pixabay-1280-768x512.jpg'; }
         if ($file === '') { $file = $defaults[$idx]; }
         $media = hmt_events_city_media($city, $file);
         $out[] = array('identity' => $identity, 'src' => $media ? $media['url'] : content_url('/uploads/2026/11/' . $file), 'alt' => '');
@@ -310,7 +317,7 @@ function hmt_events_render_shared($city, $lang, $prov) {
         // A generic coast photo is not used in an unconfigured inland city.
         $photo=$i===5 && empty($cd['experience_sections'][5])?'hmt-events-butce-dostu-pixabay-1280-768x512.jpg':$photos[$i-5];
         $local=hmt_events_city_media($city,$s['image_file'] ?? '');
-        $out.=hmt_events_shared_photo($photo,$local ? ($s['image_alt'] ?? $s['title']) : $s['tag'].' · '.$rep,'',$local,hmt_events_shared_card_identities()[$i-2]).'<span class="'.$pfx.($i<10?'-overlay-label':'-photo-label').'">'.$tag.'</span><span class="'.$pfx.($i<10?'-corner hmt-e2-corner--b':'-photo-deco').'" aria-hidden="true"></span></div><div class="'.$pfx.'-content"><div class="'.$pfx.($i<10?'-topline':'-line').'"><span class="'.$pfx.($i<10?'-num':'-number').'">'.sprintf('%02d',$i+1).'</span><span class="'.$pfx.'-tag">'.$tag.'</span></div><h3>'.esc_html($s['title']).'</h3>';
+        $out.=hmt_events_shared_photo($photo,$local ? ($s['image_alt'] ?? $s['title']) : $s['tag'].' · '.$rep,'',$local,(!empty($s['image_id']) ? sanitize_key((string) $s['image_id']) : hmt_events_shared_card_identities()[$i-2])).'<span class="'.$pfx.($i<10?'-overlay-label':'-photo-label').'">'.$tag.'</span><span class="'.$pfx.($i<10?'-corner hmt-e2-corner--b':'-photo-deco').'" aria-hidden="true"></span></div><div class="'.$pfx.'-content"><div class="'.$pfx.($i<10?'-topline':'-line').'"><span class="'.$pfx.($i<10?'-num':'-number').'">'.sprintf('%02d',$i+1).'</span><span class="'.$pfx.'-tag">'.$tag.'</span></div><h3>'.esc_html($s['title']).'</h3>';
         foreach((array)$s['paragraphs'] as $p)$out.='<p>'.esc_html($p).'</p>';
         if($i<10 && !empty($s['audience']))$out.='<p class="hmt-e2-context"><strong>'.($en?'Who is it for?':'Kimler için?').'</strong> '.esc_html($s['audience']).'</p>';
         if($i===11){$seasons=$s['seasons']??($en?array('Spring walks if conditions allow.','Summer outdoor programmes if announced.','Autumn nature visits.','Winter indoor programmes.'):array('Koşullar uygunsa ilkbahar yürüyüşleri.','İlan edilmiş yaz açık hava programları.','Sonbahar doğa ziyaretleri.','Kış kapalı alan programları.'));$names=$en?array('Spring','Summer','Autumn','Winter'):array('İlkbahar','Yaz','Sonbahar','Kış');$months=$en?array('March–May','June–August','September–November','December–February'):array('Mart–Mayıs','Haziran–Ağustos','Eylül–Kasım','Aralık–Şubat');$out.='<div class="hmt-e3-seasons">';foreach(array('spring','summer','autumn','winter') as $j=>$season)$out.='<div class="hmt-e3-season hmt-e3-season--'.$season.'"><span aria-hidden="true">'.array('✿','☀','❧','❄')[$j].'</span><div><strong>'.$names[$j].'</strong><small>'.$months[$j].'</small><p>'.esc_html($seasons[$j]??'').'</p></div></div>';$out.='</div>';}
