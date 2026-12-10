@@ -14,20 +14,43 @@ Dal: `dev/hmt-vibecode-final`, sonraki commit. Referans: Zonguldak özgün sayfa
 - **Şehir katmanı:** `data/health-layouts/<şehir>/<konu>/{tr,en}.json` yalnızca şehre özgü veriyi taşır: şehir adı, ilçe kayıtları (registry doğrulamalı), kurum adları/bağlantıları, hero metinleri. HTML iskeleti serbesttir ama iskelet sözleşmesi referansla birebir denetlenir.
 - **Ayrım kuralı:** kalıcı kimlikler (bölüm id'leri) ortak; şehir adı/ilçe/kurum/fotoğraf yalnız şehir JSON'unda; kapaklar `__HMT_KEEP_CURRENT_COVER__` ile merkezî fotoğraf yönetiminde.
 
-## 3. Bölüm envanteri karşılaştırması (referans → Bartın)
-- `health/tr`: referans bölüm/çapa 15, Bartın 15; eksik: yok; eklenen: yok
-- `health/en`: referans bölüm/çapa 15, Bartın 15; eksik: yok; eklenen: yok
-- `pharmacies/tr`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `pharmacies/en`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `psychology/tr`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `psychology/en`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `opticians/tr`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `opticians/en`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `hearing_aids/tr`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `hearing_aids/en`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `medical/tr`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `medical/en`: referans bölüm/çapa 0, Bartın 0; eksik: yok; eklenen: yok
-- `hospitals` alt sayfa yönlendirmesi dışında bölüm/çapa kaybı yok. Sağlık kökte `hospitals` içeren çapalar yalnız ana sayfa içi bölüm kimlikleridir (hmt-health-hospitals, hmt-health-private).
+### Ortak renderer ile ortak editoryal içeriğin ayrımı — gerçek durum
+
+| Katman | Yaşadığı yer | Merkezden değişince tüm şehirlerde güncellenir mi? |
+| --- | --- | --- |
+| Renderer (PHP), CSS, tasarım kabuğu, kart/motif bileşenleri | `class-hmt-health-first-content.php`, `health-guides.css`, `hmtip-topic-guide` | **Evet** — tek kaynak, tüm shared_guide şehirlerine anında yansır |
+| Genel editoryal metinler (rehber bölümleri, başlıklar, SSS) | **Her şehrin kendi JSON kopyasında** (`health-layouts/<şehir>/<konu>/{tr,en}.json`; Zonguldak bespoke plugin JSON) | **Hayır** — bugün tek noktadan değiştirilemez; her şehrin JSON'u ayrı güncellenmeli |
+| Şehir verisi (ad, ilçe, kurum, resmî linkler) | Şehir JSON + `registry.json` | Zaten şehir bazlı tasarım; ortaklaştırılmaz |
+| Kapak/bölüm fotoğrafları | Tasarım Merkezi + `__HMT_KEEP_CURRENT_COVER__` | **Evet** — mevcut merkezî fotoğraf yönetimi |
+
+Bu, bilinen bir sınırlamadır: genel bir sağlık açıklaması merkezî olarak düzeltildiğinde Bartın ve gelecekteki şehirlerin JSON dosyalarına ayrıca uygulanması gerekir. Tek şehirli aşamada etkisi sınırlıdır; ikinci/üçüncü shared_guide şehri eklenmeden önce tek noktadan ortak içerik katmanı (renderer'daki şehir-bağımsız metin birleşimi) gerekecektir. Bu yeni mimari geliştirmesidir ve bu turda kullanıcı talebiyle yapılmamıştır.
+
+## 3. İçerik paritesi — gerçek guide/after envanteri (referans → Bartın)
+
+Her konu için Zonguldak referans JSON (`hmt-health-zonguldak/health-sections*.json`, `<konu>-zonguldak/first-render*.json`) ile Bartın JSON'unun `guide`/`after` blokları blok blok karşılaştırıldı: bölüm id'leri, `<h2>`, `<h3>`, `<article>` ve bağlantı sayıları.
+
+| Konu / Dil | guide | after | h2 | h3 | article | Bağlantı | Eksik id | Fazla id |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| health TR | 13/13 | — | 13/13 | 42/42 | 34/34 | birebir | yok | yok |
+| health EN | 13/13 | — | 13/13 | 42/42 | 34/34 | birebir | yok | yok |
+| pharmacies TR | 8/8 | 6/6 | 6/6 + 3/3 | 20/20 + 15/15 | 19/19 + 8/8 | 13/13 + 9/9 | yok | yok |
+| pharmacies EN | 8/8 | 6/6 | 6/6 + 3/3 | 20/20 + 15/15 | 19/19 + 8/8 | 13/13 + 9/9 | yok | yok |
+| private_clinics TR | 11/11 | 2/2 | 9/9 + 1/1 | 40/40 | 32/32 | 19/19 | yok | yok |
+| private_clinics EN | 11/11 | 2/2 | 9/9 + 1/1 | 40/40 | 32/32 | 19/19 | yok | yok |
+| dentistry TR | 11/11 | 2/2 | 9/9 + 1/1 | 39/43 | 31/35 | 18/23 | yok | yok |
+| dentistry EN | 11/11 | 2/2 | 9/9 + 1/1 | 39/43 | 31/35 | 18/23 | yok | yok |
+| psychology TR | 11/11 | 2/2 | 9/9 + 1/1 | 40/40 | 32/32 | 19/19 | yok | yok |
+| psychology EN | 11/11 | 2/2 | 9/9 + 1/1 | 40/40 | 32/32 | 19/19 | yok | yok |
+| opticians TR | 12/12 | 2/2 | 10/10 + 1/1 | 43/43 | 35/35 | 21/21 | yok | yok |
+| opticians EN | 12/12 | 2/2 | 10/10 + 1/1 | 43/43 | 35/35 | 21/21 | yok | yok |
+| hearing_aids TR | 12/12 | 2/2 | 10/10 + 1/1 | 43/43 | 35/35 | 21/21 | yok | yok |
+| hearing_aids EN | 12/12 | 2/2 | 10/10 + 1/1 | 43/43 | 35/35 | 21/21 | yok | yok |
+| medical TR | 4/4 | 5/5 | 3/3 + 3/3 | 14/14 + 8/8 | 14/14 + 8/8 | 7/7 + 9/9 | yok | yok |
+| medical EN | 4/4 | 5/5 | 3/3 + 3/3 | 14/14 + 8/8 | 14/14 + 8/8 | 7/7 + 9/9 | yok | yok |
+
+**Tek içerik farkı — dentistry `hmt-den-public` (kasıtlı şehir verisi farkı):** Zonguldak referansı 6 kamu kurumu kartı içerir (Zonguldak Ağız ve Diş Sağlığı Merkezi, Karadeniz Ereğli ADSM, Çaycuma DH, Gökçebey DH, Devrek DH, Alaplı DH). Bartın'da doğrulanmış kamu kaydı 2 karttır: Şehit Cem Kanbur Ağız ve Diş Sağlığı Merkezi (bartinism.saglik.gov.tr) + MHRS randevu bağlantısı. Bölüm iskeleti (id, class, kart yapısı) korunmuştur; Zonguldak kurumları Bartın'a kopyalanmamıştır — kullanıcı kuralı gereği doğru davranış, içerik kaybı değildir.
+
+**medical `top` alanı:** tek satırlık başlıktır; sayı farkı yalnızca şehir adı uzunluğudur ("Bartın'da öne çıkan medikal işletmeler").
 
 ## 4. Editoryal denetim taramaları (tüm 14 Bartın dosyası)
 - Şehir sızıntısı / editoryal not / test ifadesi taraması: TEMİZ (0 eşleşme)

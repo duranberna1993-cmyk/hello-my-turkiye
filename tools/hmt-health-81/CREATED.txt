@@ -1,0 +1,12 @@
+plugins/hmt-central-registry/data/health-layouts/bartin/health/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/health/en.json
+plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/en.json
+plugins/hmt-central-registry/data/health-layouts/bartin/psychology/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/psychology/en.json
+plugins/hmt-central-registry/data/health-layouts/bartin/opticians/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/opticians/en.json
+plugins/hmt-central-registry/data/health-layouts/bartin/hearing_aids/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/hearing_aids/en.json
+plugins/hmt-central-registry/data/health-layouts/bartin/medical/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/medical/en.json

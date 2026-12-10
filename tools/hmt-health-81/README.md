@@ -16,6 +16,15 @@ Daha önce yayımlanan TUR15A editoryal düzenleri dört Bartın dosyasında kor
 
 ## Kurulum ve geri dönüş
 
+### 16e1aaf adayı (TUR15A üstü delta)
+
+TUR15A kurulu baseline'ın üzerindeki delta: 2 değişen dosya (`CHANGED.txt`: `class-hmt-health-first-content.php`, `bartin/dentistry/en.json`) + 12 yeni dosya (`CREATED.txt`: Bartın health/pharmacies/psychology/opticians/hearing_aids/medical TR/EN JSON'ları). `BASE.sha256` doğrulanmış TUR15A sunucu durumudur (kurulum öncesi çakışma kontrolü), `CANDIDATE.sha256` kurulum sonrası beklenen 22 dosyalık durumdur, `REQUIRED.sha256` korunması gereken mevcut dosyaları tanımlar.
+
+Paketi hazırlama (sunucuda, repo klonundan): `bash hazirla.sh <repo-kökü>` — payload/'u oluşturur, her PHP'yi 8.3 CLI ile lint eder ve CANDIDATE.sha256'yı doğrular. Kurulum: `bash kur.sh` (staging kimlik doğrulaması, BASE/REQUIRED kontrolü, ayrı yedek, atomik değişim, hata halinde otomatik geri dönüş, INSTALLED işareti). Geri dönüş: `bash geri-al.sh`. WP-CLI ve process substitution kullanılmaz.
+
+## Kurulum ve geri dönüş
+
+
 Doğrulanmış başlangıç sürümü TUR15A. Paketi staging hesabında web kökü dışında yeni bir klasöre açın. `bash kur.sh` önce paket ve kurulu kaynak özetlerini doğrular, ayrı yedek alır ve PHP 8.3 CLI ile kontrol eder. `bash geri-al.sh` aynı klasördeki yedekten geri döner. Canlı site adresi WordPress doğrulamasından geçemez. WP-CLI ve Bash process substitution kullanılmaz. Dosya içeriği doğrulanan ortak filtre varlığı 0644 olarak sunulur. İlk dosya izni geri dönüş yedeğinde tutulur.
 
 Yerel matris için repo kökünde `php tools/hmt-health-81/test-local.php` çalıştırılır. Matris mevcut Registry envanterini ve test amaçlı Polylang eşlerini kullanır. 81 ilde gerçek yayına alınmış içerik veya 1.296 canlı sayfa anlamına gelmez.
