@@ -269,7 +269,137 @@ için boş dizi döndürmeye devam eder (sahte kapsam YOK). Dosyalar geldiğinde
 `<img>` elemanları kalıcı `event-*` kimlikleriyle `hmt_events_shared_photo()`
 zincirine bağlanacaktır.
 
+## 9. Dördüncü tur — Faz B kalan kesin eksikler
+
+Referans: 3c84a95 (dört statik etkinlik HTML kaynağı repoya alındı).
+
+### 9.1 Zonguldak etkinlikler: 10 kalıcı kimlik, statik HTML zinciri
+
+- 10 kalıcı kimlik sabit harita: `hmt_events_zonguldak_photo_identities()`
+  `plugins/hmt-events-editorial-only/hmt-events-editorial-only.php:111-122`
+  (`event-festival` … `event-seasonal`). Kimlik içerik kaydına sabittir;
+  dosya adından veya sıradan çalışma zamanında TÜRETİLMEZ.
+- Basename araması: `hmt_events_zonguldak_photo_identity()` :124-127.
+- Ortak şehir kart kimlikleri (sabit sıra): `hmt_events_shared_card_identities()`
+  :132-134.
+- Statik HTML dönüşümü: `hmt_events_centralize_photos()` :141-172. Her `<img>`
+  etiketinin src basename'i haritada aranır; bulunan kimlik `mode=id` context
+  (`city='zonguldak'`) ile `hmt_editorial_image_id` filtresinden çözülür
+  (:155-156), `HMT_IP_Motion_City::public_image_attachment()` ile doğrulanır
+  (:157), sonra src/width/height `wp_get_attachment_image_src($id,'large')`
+  ile, srcset/sizes kaldırılarak, medya alt'ı varsa alt değiştirilerek
+  güncellenir (:158-168). Seçim yoksa onaylı kaynak HTML birebir korunur.
+- Zincir bağlantısı: `hmt_events_resolve_legacy_urls()` :24 — `{{UPLOADS}}`
+  değişiminin HEMEN sonrasına `hmt_events_centralize_photos()` eklendi. Böylece
+  TR 3 dosya + EN 1 dosyanın TAMAMI (20 HTML görseli → 10 ortak kimlik) tek
+  noktadan geçer. `{{UPLOADS}}` ve eski `/hmt-test/` adreslerinin mevcut
+  dönüşümü KORUNDU; yeni sabit sunucu adresi OLUŞTURULMADI.
+- Panel sağlayıcısı: `hmt_events_central_photos()` :176-203 yeniden yazıldı.
+  Zonguldak artık 10 kalıcı kimlikli slot döndürür (önce boş diziyle kapsam
+  dışıydı — üçüncü tur §8.4 bulgusu kapatıldı). Ortak şehirler kart-bazlı:
+  `hmt_events_shared_card_identities()` sırası + `experience_sections`
+  şehir medyası tercihi (`hmt_events_shared_city_data($city,'tr')` →
+  `hmt_events_city_media()`), dosya yoksa onaylı varsayılan.
+- Render çağrı noktaları: galeri döngüsü :301 ve kart döngüsü :313 —
+  `hmt_events_shared_photo(..., hmt_events_shared_card_identities()[...])`
+  ile kart kimliği geçildi; aynı görsel farklı kartta kullanılsa seçimler
+  birbirini etkilemez.
+- NOT RUN: dönüşümün gerçek WP çalışma zamanı çıktısı (sandbox'ta PHP/WP yok).
+
+### 9.2 Registry: hizalama koruması
+
+- `hmt_dc_cm_registry_slots()` `central-content-management.php:1231-1235`:
+  `image_slots`/`image_ids` uzunlukları farklıysa adlandırılmış slotlar
+  tamamen düşer ve kayıt pozisyonel fallback'e döner (`$named = array();`).
+  Hizasız paralel dizide yanlış attachment'a yazma İMKANSIZ hale getirildi.
+- TR/EN farklı sıra, farklı kayıt sayısı, yeni kayıt, silinen kayıt ve
+  değişen attachment ID senaryoları gerçek DB olmadığından staging kabul
+  aracıyla NOT RUN'dır.
+
+### 9.3 Registry migrasyon aracı (YENİ — ÇALIŞTIRILMADI)
+
+- `plugins/hmt-design-center/tools/hmt-registry-slot-migration.php`: yalnız
+  CLI; staging kapısı kesin eşleşme (ABSPATH kökü `hmt-test`, home/siteurl
+  `https://staging.hellomyturkiye.com`, DB_NAME `hellomyt_hmttest`, prefix
+  `wpjm_`, blog_public=0; :58-74, uyuşmazlıkta exit(1)).
+- Varsayılan dry-run; `--write` ile yazma. Kimlikleri ARAÇ ÜRETMEZ:
+  `--map=/yol/slot-ids.json` zorunlu (format:
+  `{"<city>/<topic>/<lang>/<section>": [{"attachment":N,"id":"..."}]}`).
+- Yalnız kesin attachment eşleşmesi; sayı veya tek slot eşleşmezse kayda
+  HİÇ yazılmaz (kısmi taşıma yok); `image_ids` hiç değiştirilmez, yalnız
+  paralel `image_slots` eklenir (:118-152); hizasız kayıtlar WARN ile
+  atlanır (:118-122). `--city`/`--topic` filtreleri; özet satırı :159.
+- BEKLEYEN GİRDİ: kullanıcının kesin attachment→kalıcı-id eşleşme haritası
+  (JSON). Araç bu turda ÇALIŞTIRILMADI.
+
+### 9.4 Restoran kaydetme/sıfırlama/geri alma eski anahtar tutarlılığı
+
+- Save handler `central-content-management.php:790-796`: restoran kayıtlarının
+  `legacy_key` alanından eski anahtar haritası kurulur.
+- Kaydetme :807-814: bir restoran kaydına seçim yazıldığında eşleşen eski
+  anahtar da 0'a çekilir; snapshot'a `section:restaurants:<legacy>` girdisi
+  yazılır → geri alma (undo) eski anahtarı da kurtarır.
+- Sıfırlama :823-830: reset döngüsünde aynı eşzamanlı temizlik.
+- Reset sonu :831-846: TR (`.json`) VE EN (`.en.json`) restoran JSON'larının
+  `featured_dishes`/`scene_photos` başlıklarından türeyen TÜM eski anahtarlar
+  (`sanitize_key(title)`, `$allowed`'da yoksa) snapshot'lı olarak 0'a çekilir
+  → "varsayılana dön" sonrası eski başlık seçimi yeniden etkinleşemez; TR/EN
+  eski anahtarlarının farklı olması güvenli yönetilir.
+- NOT RUN: gerçek panel POST akışı staging kabul aracına bağlıdır.
+
+### 9.5 Kabul aracı v4
+
+- Staging kapısı kesin eşleşme: `hmt-acceptance-audit.php:99-104` —
+  `rtrim(ABSPATH,'/') === '/home/hellomyt/public_html/hmt-test'`,
+  `$home`/`$siteurl === 'https://staging.hellomyturkiye.com'` (substring
+  arama YOK); DB_NAME/prefix/blog_public korundu; uyuşmazlıkta :112 exit(1).
+- `hmt_acc_img_contains()` :41-46 basitleştirildi: yalnız tam `src="<url>"`
+  (çift/tek tırnak) özniteliği arar — hedef URL'nin önceki herhangi bir img
+  etiketiyle yanlış ilişkilendirilmesi İMKANSIZ; hedef görsel `<img src`
+  özniteliğinde aranır, kapak override'ı aynı şekilde.
+- Yazma testi geri alma kapanışı eşzamanlılık korumalı :247-251: anahtarın
+  güncel değeri hâlâ test ID'si değilse geri alma ATLANIR ve WARN yazılır
+  ("eşzamanlı değişiklik ezilmedi").
+- Batch kapsamı :54-55: `--batch=N` (varsayılan 1), `--batch-size=M`
+  (varsayılan 12). TÜM şehirler × tr/en × 7 konu görev listesi kurulur
+  (`--city`/`--topic` filtreleri korunur); plan bilgisi NOT RUN olarak
+  yazılır :293; bitmemiş kapsam :333'te "N sayfa görevi bu çalıştırmada
+  çalıştırılmadı; --batch=N+1 ile devam edin (PASS yazılmadı)" diye
+  bildirilir. Sayfa başına en fazla 6 slot.
+- Yeni altı konu tüketicileri gerçek çalışma zamanı kanıtı olmadan PASS
+  ALMAZ; yalnız gerçek HTTP çıktısı + doğru slot + değişen medya kanıtı
+  ile PASS yazılır.
+
+### 9.6 Dağıtım manifest aracı (YENİ — ÇALIŞTIRILMADI)
+
+- `plugins/hmt-design-center/tools/hmt-deploy-manifest.php`: PHP CLI, WP
+  gerektirmez. Modlar: `PRE_PATCH` (sunucu mevcut dosyaların SHA-256
+  manifesti, :76-86), `CANDIDATE` (repo aday manifesti, :88-94), `INSTALL`
+  (atomik: geçici adla kopyala → SHA-256 doğrula → mevcut dosyayı
+  `--backup` dizinine rename et → `rename()` ile yerleştir; hata halinde
+  hedef geri alınır, :96-131), `ROLLBACK` (:133-147), `VERIFY` (:149-166).
+- `HMT_PROTECTED_PREFIXES` :24-32: `plugins/directorist`, `plugins/polylang`,
+  `plugins/hmt-holiday-planner`, `plugins/hmt-hospitals`, `themes/`,
+  `plugins/hmt-asistan-veri-koprusu` — hiçbir modda değiştirilemez; dosya
+  listesinde korunabilir yol varsa exit(2) (:41-45).
+- Bu araç bu turda ÇALIŞTIRILMADI; ChatGPT son denetiminden önce sunucuya
+  kurulum YAPILMAYACAKTIR.
+
+### 9.7 Sözdizimi kontrolü durumu
+
+- Sandbox'ta PHP CLI YOK → gerçek `php -l` NOT RUN.
+- Yapısal parantez-dengesi kontrolü (dizge/yorum/heredoc duyarlı betik)
+  uygulandı: `hmt-events-editorial-only.php`, `hmt-acceptance-audit.php`,
+  `hmt-registry-slot-migration.php`, `hmt-deploy-manifest.php` — OK.
+- `central-content-management.php` betiği :1124-1131'de 6 "unclosed brace"
+  işareti verir; aynı işaretler push edilmiş temel 5827e06 sürümünde
+  :1084-1091'de (aynı 6 işaret, 40 satır kayma) VARDIR — inline `<script>`
+  bölgesindeki bilinen lexer kör noktası, kod hatası DEĞİLDİR.
+- Staging'de çalıştırılacak gerçek kontrol:
+  `for f in plugins/hmt-events-editorial-only/hmt-events-editorial-only.php plugins/hmt-design-center/includes/central-content-management.php plugins/hmt-design-center/tools/hmt-acceptance-audit.php plugins/hmt-design-center/tools/hmt-registry-slot-migration.php plugins/hmt-design-center/tools/hmt-deploy-manifest.php; do /opt/cpanel/ea-php83/root/usr/bin/php -l "$f"; done`
+
 ## Korunan sistemler (dokunulmadı)
+
 
 Tatil Planlayıcı, Directorist, Polylang, hastane tasarımı, banner, footer,
 harita, affiliate bağlantıları, onaylı Zonguldak tasarımları, SEO sistemi,
@@ -283,9 +413,10 @@ Faz C ve G18 kapsamları.
   kayıtları pozisyonel fallback'te kalır ve kabul aracında kırılgan
   işaretlenir. Mevcut kayıtlara `image_slots` alanının eklenmesi staging
   veri işidir; repo verisi olmadığından bu turda veri yazılmadı.
-- Etkinlik şehir medya dosyaları (`data/events/media/{city}/`) dosya adı
-  kökünden kimlik alır (`event-{kök}`); şehir JSON'una `id` alanı eklendiğinde
-  buna geçilmelidir. Ayrıca §8.6'daki üç eksik Zonguldak HTML kaynağı gerekir.
+- Etkinlik Zonguldak HTML kaynakları 3c84a95 ile geldi ve §9.1'deki zincire
+  bağlandı; ortak şehir kartları da §9.1'deki sabit kart kimliklerine geçti.
+  Kalan: dönüşümün gerçek WP çalışma zamanı çıktısının staging kabul aracıyla
+  doğrulanması (NOT RUN).
 - Sözdizimi doğrulaması sandbox'ta PHP CLI bulunmadığından NOT RUN'dır;
   `/opt/cpanel/ea-php83/root/usr/bin/php -l` ile staging'de çalıştırılmalıdır.
 
