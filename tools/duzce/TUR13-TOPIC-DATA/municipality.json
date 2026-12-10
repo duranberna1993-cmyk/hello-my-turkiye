@@ -13,7 +13,7 @@
     "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
     "generated_from_commit": "adef030",
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (bilingual {tr,en} objects: en=null, not invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent source_id 81-municipality-NNN in source_sections",
     "note": "Belediye başkanı kartı, proje vitrini, ilçe belediye kartları gibi yapılar kaynakta doğrulanmış yapısal veri olmadığından boş; metinler source_sections altında aynen korundu."
   },
@@ -269,115 +269,484 @@
     },
     "en_source": null,
     "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
-    "reference_template": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=municipality"
+    "reference_template": "https://staging.hellomyturkiye.com/sehirler/zonguldak/?hmt_konu=municipality",
+    "province": "duzce",
+    "plate": "81",
+    "languages": [
+      "tr",
+      "en"
+    ]
   },
   "section_A_hero": {
     "eyebrow": {
       "tr": "HELLO MY TÜRKİYE · DÜZCE",
-      "en": null
+      "en": "HELLO MY TÜRKİYE · DÜZCE"
     },
     "description": {
       "tr": "Düzce'nin belediye hizmetlerini, devam eden ve tamamlanan projelerini, imar çalışmalarını, sosyal belediyecilik faaliyetlerini ve ilçe belediyelerini tek yerde keşfedin.",
-      "en": null
+      "en": "Discover Düzce's municipal services, ongoing and completed projects, development works, social municipal activities and district municipalities in one place."
     },
     "background_photo": null,
     "actions": [],
     "title_h1": {
       "tr": "Düzce Belediyesi",
-      "en": null
+      "en": "Düzce Municipality"
     },
     "badges": [],
     "buttons": []
   },
   "section_B_mayor_card": {
     "left_column": null,
-    "right_column": null
+    "right_column": {
+      "eyebrow": {
+        "tr": "DÜZCE BELEDİYE BAŞKANI",
+        "en": "MAYOR OF DÜZCE"
+      },
+      "name": "Dr. Faruk Özlü",
+      "bio_paragraphs": {
+        "tr": [
+          "Düzce Belediyesi'nin güncel resmî kaynaklarında Dr. Faruk Özlü, Düzce Belediye Başkanı olarak yer almaktadır.",
+          "Belediye yönetiminde şehir altyapısı, şehir merkezinin dönüşümü, spor, kültür, tarih, ulaşım ve çeşitli yatırım projeleri öne çıkmaktadır."
+        ],
+        "en": [
+          "In current official sources of Düzce Municipality, Dr. Faruk Özlü is listed as Mayor of Düzce.",
+          "Under his administration, city infrastructure, the transformation of the city centre, sport, culture, history, transport and various investment projects stand out."
+        ]
+      }
+    }
   },
   "section_C_direct_services": {
     "eyebrow": {
-      "tr": "",
-      "en": null
+      "tr": "ÖNCE İŞİNİZİ HALLEDİN",
+      "en": "SORT OUT YOUR BUSINESS FIRST"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Belediyesi Neler Yapıyor?",
+      "en": "What Does Düzce Municipality Do?"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Belediyesi; şehir altyapısı, üstyapı, ulaşım, çevre, temizlik, sosyal hizmetler, kültür, spor, şehir planlama ve vatandaş hizmetleri gibi çok sayıda alanda faaliyet yürütür.",
+      "en": "Düzce Municipality works in many fields, from city infrastructure and superstructure to transport, environment, cleaning, social services, culture, sport, urban planning and citizen services."
     },
-    "cards": []
+    "cards": [
+      {
+        "number": "01",
+        "title": {
+          "tr": "İmar ve Şehircilik",
+          "en": "Zoning and Urban Planning"
+        },
+        "description": {
+          "tr": "İmar planları, şehir planlama, yapı ve parsel bilgileri.",
+          "en": "Zoning plans, urban planning, building and parcel information."
+        },
+        "button_label": {
+          "tr": "İmar Sayfasını Aç →",
+          "en": "Open the zoning page →"
+        },
+        "url": ""
+      },
+      {
+        "number": "02",
+        "title": {
+          "tr": "Kent Rehberi",
+          "en": "City Guide"
+        },
+        "description": {
+          "tr": "Ada/parsel, imar, sit alanları ve şehir haritası.",
+          "en": "Block/parcel, zoning, protected areas and the city map."
+        },
+        "button_label": {
+          "tr": "Kent Rehberini Aç →",
+          "en": "Open the city guide →"
+        },
+        "url": ""
+      },
+      {
+        "number": "03",
+        "title": {
+          "tr": "153 Çözüm Merkezi",
+          "en": "153 Solution Centre"
+        },
+        "description": {
+          "tr": "Vatandaş talepleri, şikâyetler ve belediye iletişimi.",
+          "en": "Citizen requests, complaints and municipal communication."
+        },
+        "button_label": {
+          "tr": "",
+          "en": ""
+        },
+        "url": ""
+      },
+      {
+        "number": "04",
+        "title": {
+          "tr": "E-Belediye",
+          "en": "E-Municipality"
+        },
+        "description": {
+          "tr": "Belediye işlemlerine internet üzerinden erişim.",
+          "en": "Access municipal services online."
+        },
+        "button_label": {
+          "tr": "E-Belediyeye Git →",
+          "en": "Go to E-Municipality →"
+        },
+        "url": ""
+      },
+      {
+        "number": "05",
+        "title": {
+          "tr": "Faaliyet Raporları",
+          "en": "Activity Reports"
+        },
+        "description": {
+          "tr": "Belediye faaliyetleri ve kurumsal çalışmalar.",
+          "en": "Municipal activities and institutional work."
+        },
+        "button_label": {
+          "tr": "Resmî Site →",
+          "en": "Official website →"
+        },
+        "url": ""
+      },
+      {
+        "number": "06",
+        "title": {
+          "tr": "Meclis",
+          "en": "City Council"
+        },
+        "description": {
+          "tr": "Belediye meclisi, kararlar ve toplantılar.",
+          "en": "Municipal council, decisions and meetings."
+        },
+        "button_label": {
+          "tr": "",
+          "en": ""
+        },
+        "url": ""
+      },
+      {
+        "number": "07",
+        "title": {
+          "tr": "Sosyal Hizmetler",
+          "en": "Social Services"
+        },
+        "description": {
+          "tr": "Sosyal destek, kültür ve vatandaş odaklı çalışmalar.",
+          "en": "Social support, culture and citizen-focused work."
+        },
+        "button_label": {
+          "tr": "",
+          "en": ""
+        },
+        "url": ""
+      },
+      {
+        "number": "08",
+        "title": {
+          "tr": "Hayvan Hizmetleri",
+          "en": "Animal Services"
+        },
+        "description": {
+          "tr": "Sahiplendirme ve belediyenin ilgili hayvan hizmetleri.",
+          "en": "Adoption and the municipality's related animal services."
+        },
+        "button_label": {
+          "tr": "",
+          "en": ""
+        },
+        "url": ""
+      }
+    ]
   },
   "section_E_overview_and_info_cards": {
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Belediyecilik & Projeler · Düzce",
+      "en": "Municipalities & Projects · Düzce"
     },
     "callout_box": null,
     "cards": []
   },
   "section_F_municipal_works_showcase": {
     "eyebrow": {
-      "tr": "",
-      "en": null
+      "tr": "KENTTEKİ SOMUT HİZMETLER",
+      "en": "CONCRETE SERVICES IN THE CITY"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de belediye çalışmaları",
+      "en": "Municipal work in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Hizmete sunulan projelerle süren yatırımları belediyenin resmî duyuruları üzerinden izleyin.",
+      "en": "Follow completed projects and ongoing investments through the municipality's official announcements."
     },
     "left_grid_4_cards": [],
     "right_showcase_card": null,
-    "additional_verified_projects": []
+    "additional_verified_projects": [
+      {
+        "name": "Cedidiye Kent Meydanı 2. Etap",
+        "status": ""
+      },
+      {
+        "name": "Anıt Eser",
+        "status": ""
+      },
+      {
+        "name": "19 Mayıs Spor Kampüsü",
+        "status": ""
+      },
+      {
+        "name": "Millet Bahçesi - 2",
+        "status": ""
+      },
+      {
+        "name": "İçme Suyu Altyapı Yenilemesi",
+        "status": ""
+      },
+      {
+        "name": "Konuralp Antik Kenti Çalışmaları",
+        "status": ""
+      },
+      {
+        "name": "Konuralp Yeni Müze",
+        "status": ""
+      },
+      {
+        "name": "Zincirlikuyu İş Merkezi & Kütüphane",
+        "status": ""
+      },
+      {
+        "name": "BELTAŞ Yatırımları",
+        "status": ""
+      },
+      {
+        "name": "Kokoreççiler Çarşısı",
+        "status": ""
+      },
+      {
+        "name": "Fibrobeton Kütüphanesi",
+        "status": ""
+      }
+    ]
   },
   "section_G_municipalities": {
     "eyebrow": {
-      "tr": "",
-      "en": null
+      "tr": "İLÇE VE BELDE BELEDİYELERİ · RESMÎ BAĞLANTILAR",
+      "en": "DISTRICT AND TOWN MUNICIPALITIES · OFFICIAL LINKS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Belediyenizi seçin, hizmete ulaşın",
+      "en": "Choose your municipality, reach the service"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "İlçe ve belde bilgileri bu tek Düzce sayfasında; güncel duyurular için belediyelerin resmî kanallarını kullanın.",
+      "en": "District and town information on this single Düzce page; use the municipalities' official channels for current announcements."
     },
-    "district_cards": [],
-    "town_municipalities_belde_cards": []
+    "district_cards": [
+      {
+        "index": "01 / 08",
+        "name": {
+          "tr": "Merkez (Düzce Belediyesi)",
+          "en": "Centre (Düzce Municipality)"
+        },
+        "description": {
+          "tr": "Düzce il merkezindeki belediye hizmetleri ve yerel işlemler.",
+          "en": "Municipal services and local procedures in Düzce city centre."
+        },
+        "buttons": []
+      },
+      {
+        "index": "02 / 08",
+        "name": {
+          "tr": "Akçakoca",
+          "en": "Akçakoca"
+        },
+        "description": {
+          "tr": "Karadeniz kıyısındaki ilçe. Sahiller, turizm, kültür ve belediye hizmetleri.",
+          "en": "Coastal district on the Black Sea. Beaches, tourism, culture and municipal services."
+        },
+        "buttons": []
+      },
+      {
+        "index": "03 / 08",
+        "name": {
+          "tr": "Cumayeri",
+          "en": "Cumayeri"
+        },
+        "description": {
+          "tr": "Düzce'nin batısındaki ilçe belediyesinin resmî e-belediye sistemi.",
+          "en": "The official e-municipality system of the district municipality in western Düzce."
+        },
+        "buttons": []
+      },
+      {
+        "index": "04 / 08",
+        "name": {
+          "tr": "Çilimli",
+          "en": "Çilimli"
+        },
+        "description": {
+          "tr": "Belediye projeleri, imar, hizmetler ve ilçe bilgileri.",
+          "en": "Municipal projects, zoning, services and district information."
+        },
+        "buttons": []
+      },
+      {
+        "index": "05 / 08",
+        "name": {
+          "tr": "Gölyaka",
+          "en": "Gölyaka"
+        },
+        "description": {
+          "tr": "Efteni Gölü, doğa, turizm, sosyal tesisler ve belediye projeleriyle öne çıkan ilçe.",
+          "en": "A district known for Lake Efteni, nature, tourism, social facilities and municipal projects."
+        },
+        "buttons": []
+      },
+      {
+        "index": "06 / 08",
+        "name": {
+          "tr": "Gümüşova",
+          "en": "Gümüşova"
+        },
+        "description": {
+          "tr": "Belediye duyuruları, imar ilanları, projeler ve şehir hizmetleri.",
+          "en": "Municipal announcements, zoning notices, projects and city services."
+        },
+        "buttons": []
+      },
+      {
+        "index": "07 / 08",
+        "name": {
+          "tr": "Kaynaşlı",
+          "en": "Kaynaşlı"
+        },
+        "description": {
+          "tr": "Turizm, spor, eğitim, ulaşım, imar ve belediye projeleri.",
+          "en": "Tourism, sport, education, transport, zoning and municipal projects."
+        },
+        "buttons": []
+      },
+      {
+        "index": "08 / 08",
+        "name": {
+          "tr": "Yığılca",
+          "en": "Yığılca"
+        },
+        "description": {
+          "tr": "Doğa, turizm, belediye yatırımları ve ilçe hizmetleri.",
+          "en": "Nature, tourism, municipal investments and district services."
+        },
+        "buttons": []
+      }
+    ],
+    "town_municipalities_belde_cards": [
+      {
+        "index": "BELDE 01",
+        "name": {
+          "tr": "Beyköy Belediyesi",
+          "en": "Beyköy Town Municipality"
+        },
+        "description": {
+          "tr": "İmar, ruhsat, projeler, kent rehberi ve belediye hizmetleri.",
+          "en": "Zoning, licensing, projects, the city guide and municipal services in Beyköy."
+        },
+        "buttons": []
+      },
+      {
+        "index": "BELDE 02",
+        "name": {
+          "tr": "Boğaziçi Belediyesi",
+          "en": "Boğaziçi Town Municipality"
+        },
+        "description": {
+          "tr": "Düzce'nin belde belediyelerinden Boğaziçi hakkında resmî Düzce kaynaklarına ulaşın.",
+          "en": "Access official Düzce sources about Boğaziçi, one of the town municipalities of Düzce."
+        },
+        "buttons": []
+      }
+    ]
   },
   "section_H_red_banner": {
     "eyebrow": {
-      "tr": "",
-      "en": null
+      "tr": "RESMÎ KANALLAR",
+      "en": "OFFICIAL CHANNELS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Belediyesi'ne Ulaşın",
+      "en": "Contact Düzce Municipality"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Güncel duyuru, haber, proje ve kurumsal bilgiler için belediyenin resmî internet sitesini kullanın.",
+      "en": "Use the municipality's official website for current announcements, news, projects and corporate information."
     },
-    "button": null
+    "button": {
+      "label": {
+        "tr": "Siteye Git",
+        "en": "Visit the website"
+      },
+      "url": "https://duzce.bel.tr/"
+    }
   },
   "section_I_find_services_easily": {
     "eyebrow": {
-      "tr": "",
-      "en": null
+      "tr": "GÜNLÜK İŞLEMLER VE TAKİP",
+      "en": "DAILY PROCEDURES AND FOLLOW-UP"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Belediye hizmetlerini kolayca bulun",
+      "en": "Find municipal services easily"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Belediyeye ait güncel duyuruları ve iletişim kanallarını tek yerden takip edin.",
+      "en": "Follow the municipality's current announcements and contact channels in one place."
     },
-    "cards": []
+    "cards": [
+      {
+        "number": "01",
+        "title": {
+          "tr": "Adres",
+          "en": "Address"
+        },
+        "description": {
+          "tr": "Çiftepınarlar Mahallesi Konuralp Ali Hamza Sokak No:18 Konuralp / Düzce",
+          "en": "Çiftepınarlar Mah. Konuralp Ali Hamza St. No:18 Konuralp / Düzce"
+        },
+        "buttons": []
+      },
+      {
+        "number": "02",
+        "title": {
+          "tr": "153 Çözüm Merkezi",
+          "en": "153 Solution Centre"
+        },
+        "description": {
+          "tr": "Vatandaş talepleri, şikâyetler ve belediye iletişimi.",
+          "en": "Citizen requests, complaints and municipal communication."
+        },
+        "buttons": []
+      },
+      {
+        "number": "03",
+        "title": {
+          "tr": "Resmî İnternet",
+          "en": "Official Website"
+        },
+        "description": {
+          "tr": "Düzce Belediyesi'nin güncel duyuru, haber, proje ve kurumsal bilgileri.",
+          "en": "Current announcements, news, projects and corporate information of Düzce Municipality."
+        },
+        "buttons": [
+          {
+            "label": {
+              "tr": "Siteye Git",
+              "en": "Visit the website"
+            },
+            "url": "https://duzce.bel.tr/"
+          }
+        ]
+      }
+    ]
   },
   "section_J_other_city_services": {
     "eyebrow": {

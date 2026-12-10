@@ -1,4 +1,6 @@
 {
+  "schema": "hmt-events-city-v1",
+  "province": "duzce",
   "tur13_candidate_meta": {
     "generated_from_commit": "adef030",
     "city_slug": "duzce",
@@ -11,7 +13,7 @@
       "en"
     ],
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
     "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
     "topic": "events",
@@ -506,388 +508,394 @@
     "cards": [],
     "foot_note": "",
     "more_title": "",
-    "seo": null
+    "seo": {
+      "title": "Düzce Etkinlikleri ve Festivalleri | Hello My Türkiye",
+      "description": "Düzce ve ilçelerindeki kültür-sanat etkinliklerini, doğa sporu organizasyonlarını ve yıl boyu süren deneyimleri keşfedin."
+    }
   },
   "en": {
-    "hero_eyebrow": null,
-    "hero_title": null,
-    "hero_lead": null,
-    "intro_eyebrow": null,
-    "intro_title": null,
-    "intro_lead": null,
-    "intro_context": null,
+    "hero_eyebrow": "HELLO MY TÜRKİYE · DÜZCE",
+    "hero_title": "Düzce Events & Experiences",
+    "hero_lead": "Don't just see Düzce — experience it. Find together the options to discover for nature, adventure, sea, culture, history and family activities. DISCOVER",
+    "intro_eyebrow": "",
+    "intro_title": "What to Do in Düzce?",
+    "intro_lead": "Whether you spend a calm day in nature or join an activity full of adventure, discover Düzce's different experiences.",
+    "intro_context": "",
     "panels": [
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "Düzce Events & Experiences",
+        "text": "Don't just see Düzce — experience it. Find together the options to discover for nature, adventure, sea, culture, history and family activities. DISCOVER",
         "id": "81-events-001"
       },
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "What to Do in Düzce?",
+        "text": "Whether you spend a calm day in nature or join an activity full of adventure, discover Düzce's different experiences.",
         "id": "81-events-002"
       },
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "Nature & Waterfalls",
+        "text": "Walking and discovery experiences among waterfalls, forests, lakes and natural areas.",
         "id": "81-events-003"
       },
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "Adventure & Sports",
+        "text": "Explore Düzce's natural settings for rafting, nature sports and outdoor activities. On the Black Sea coast: sea, shore, sunsets and summer activities.",
         "id": "81-events-004"
       },
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "History & Culture",
+        "text": "Discover the historic heritage, museums and cultural spots of Konuralp and Düzce. 👨‍👩‍👧",
         "id": "81-events-005"
       },
       {
-        "kicker": null,
-        "title": null,
-        "text": null,
+        "kicker": "",
+        "title": "Family Activities",
+        "text": "Options for spending time as a family, picnicking and enjoying the outdoors.",
         "id": "81-events-006"
       }
     ],
     "experience_sections": [
       {
-        "title": null,
-        "tag": null,
+        "title": "Photography Routes",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Discovery routes for those who want to take photos in nature, the city, the shore and historic areas.",
+          "BLACK SEA"
         ],
         "links": [],
         "id": "81-events-007"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "The Akçakoca Experience",
+        "tag": "",
         "paragraphs": [
-          null
+          "Akçakoca, Düzce's face opening to the sea, offers a different experience with its shores, historic buildings, sunsets and Black Sea atmosphere."
         ],
         "links": [],
         "id": "81-events-008"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "A Day in Akçakoca",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "In Akçakoca, with its 38 km coastline, you can start the morning with a walk on the shore, enjoy the sea during the day, explore the historic and local spots of Akçakoca, and in the evening watch the sunset over the Black Sea.",
+          "🗺️ Open Akçakoca on the Map",
+          "NATURE"
         ],
         "links": [],
         "id": "81-events-009"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce's Nature Experiences",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Düzce's forests, waterfalls, highlands and lakes form a strong route for outdoor experiences.",
+          "NATURE"
         ],
         "links": [],
         "id": "81-events-010"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Samandere Waterfall",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Holding the title of Turkey's first registered natural monument, it is a captivating natural wonder within the boundaries of Samandere Village in Düzce's central district. Situated in an area of about 10 hectares covered with rich, pristine vegetation, the monument stands out with its rushing waters and unique geological formations.",
+          "🗺️ Open on the Map",
+          "LAKE"
         ],
         "links": [],
         "id": "81-events-011"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Lake Efteni",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "It is a fascinating tectonic freshwater lake within the boundaries of Düzce's Gölyaka district, known for hosting more than 150 migratory bird species and called the \"Bird Paradise\". To protect game and wildlife it has held protected-area status since 1992, and hunting in the region is strictly prohibited.",
+          "🗺️ Open on the Map",
+          "HIGHLAND"
         ],
         "links": [],
         "id": "81-events-012"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Topuk Highland",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Located in the Bıçkıyanı Village area of Düzce's Kaynaşlı district, 38 km away at an altitude of 1,280 metres, it is a stunning nature and sports centre surrounded by Scots pine, fir and beech forests. Known especially for its integration with Fenerbahçe Sports Club's world-famous Serkan Acar Resort & Sport facilities, the highland hosts both professional sports camps and day-long nature getaways.",
+          "🗺️ Open on the Map",
+          "WATERFALL"
         ],
         "links": [],
         "id": "81-events-013"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Aydınpınar Waterfalls",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "",
+          "🗺️ Open on the Map",
+          "HISTORY & CULTURE"
         ],
         "links": [],
         "id": "81-events-014"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "In the Footsteps of History in Konuralp",
+        "tag": "",
         "paragraphs": [
-          null
+          "For those who want to discover Düzce's historic heritage, Konuralp is an important culture route."
         ],
         "links": [],
         "id": "81-events-015"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Konuralp Ancient City",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "The ancient city of Konuralp (historically Prusias ad Hypium) is an ancient settlement about 8 kilometres north of Düzce city centre, with roots reaching back to the 3rd century BC. Also called \"the Ephesus of the Western Black Sea\", this region, with its rich historic fabric and the colossal structures brought to light, is one of Anatolia's most important archaeological heritages.",
+          "🗺️ Open on the Map",
+          "ADVENTURE"
         ],
         "links": [],
         "id": "81-events-016"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Adventure and Outdoors",
+        "tag": "",
         "paragraphs": [
-          null
+          "Düzce's natural make-up offers varied opportunities for outdoor and adventure sports."
         ],
         "links": [],
         "id": "81-events-017"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Rafting",
+        "tag": "",
         "paragraphs": [
-          null
+          "Nature- and adventure-focused rafting experiences along the Melen River."
         ],
         "links": [],
         "id": "81-events-018"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Nature Walk",
+        "tag": "",
         "paragraphs": [
-          null
+          "Walking and discovery experience on forest and highland routes."
         ],
         "links": [],
         "id": "81-events-019"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Cycling",
+        "tag": "",
         "paragraphs": [
-          null
+          "Cycling routes in nature and around the city suitable for different levels."
         ],
         "links": [],
         "id": "81-events-020"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Camping",
+        "tag": "",
         "paragraphs": [
-          null
+          "Camping areas and surrounding routes for those who want to spend time close to nature."
         ],
         "links": [],
         "id": "81-events-021"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Adventure Routes",
+        "tag": "",
         "paragraphs": [
-          null
+          "Outdoor sports and discovery-focused nature experiences of different kinds."
         ],
         "links": [],
         "id": "81-events-022"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Sunset",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Especially enjoy the view at the end of the day on Akçakoca beach.",
+          "EVENT CALENDAR"
         ],
         "links": [],
         "id": "81-events-023"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Upcoming Events in Düzce",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "For concerts, festivals, exhibitions, cultural and sports events, this area can later be used as a current event calendar.",
+          "COMING SOON"
         ],
         "links": [],
         "id": "81-events-024"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce Events",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "As current events are published, the event name, date, time, venue and details link will be shown here.",
+          "Details",
+          "CALENDAR"
         ],
         "links": [],
         "id": "81-events-025"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Festival & Cultural Events",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "A separate area for festivals, cultural, artistic and local events held in Düzce and its districts.",
+          "Details",
+          "COMING SOON"
         ],
         "links": [],
         "id": "81-events-026"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Sports & Outdoor Events",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null
+          "An events area for running, cycling, nature sports and outdoor organizations.",
+          "Details",
+          "FAMILY"
         ],
         "links": [],
         "id": "81-events-027"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce with the Family",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Discover calm, fun and outdoor activities to do with children and family.",
+          "FAMILY"
         ],
         "links": [],
         "id": "81-events-028"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Picnics & Nature",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Picnic and outdoor routes for families who want to spend a day close to nature.",
+          "CHILDREN"
         ],
         "links": [],
         "id": "81-events-029"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Outdoor Discovery",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "Options for getting to know nature with children, walking and spending time outdoors.",
+          "HELLO MY TÜRKİYE"
         ],
         "links": [],
         "id": "81-events-030"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "HMT Events & Experiences Corner",
+        "tag": "",
         "paragraphs": [
-          null,
-          null
+          "A visibility space on Hello My Türkiye for events, activities and experience providers in Düzce.",
+          "SAMPLE"
         ],
         "links": [],
         "id": "81-events-031"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce Event Centre",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sample business promotion area for concerts, shows, cultural and artistic events.",
+          "📍 Central Düzce",
+          "📞 [contact/private value removed]",
+          "Explore",
+          "SAMPLE"
         ],
         "links": [],
         "id": "81-events-032"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce Nature & Adventure",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sample promotion area for nature sports, outdoor activities and adventure experiences.",
+          "📍 Düzce",
+          "📞 [contact/private value removed]",
+          "Explore",
+          "SAMPLE"
         ],
         "links": [],
         "id": "81-events-033"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce Organization",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sample business promotion area for festivals, special events and organizations.",
+          "📍 Central Düzce",
+          "📞 [contact/private value removed]",
+          "Explore",
+          "SAMPLE"
         ],
         "links": [],
         "id": "81-events-034"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Family & Activity Centre",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sample business showcasing entertainment and activity options for families and children.",
+          "📍 Düzce",
+          "📞 [contact/private value removed]",
+          "Explore",
+          "SAMPLE"
         ],
         "links": [],
         "id": "81-events-035"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Düzce Nature Tours",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sample business area for nature trips, discovery routes and guided experiences.",
+          "📍 Düzce",
+          "📞 [contact/private value removed]",
+          "Explore",
+          "ADVERTISE"
         ],
         "links": [],
         "id": "81-events-036"
       },
       {
-        "title": null,
-        "tag": null,
+        "title": "Promote Your Event Here",
+        "tag": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Your event's or business's photo, name, description, date information, address, contact details and link can be published here.",
+          "📩 [contact/private value removed]",
+          "Get Advertising Information",
+          "Note:",
+          "The businesses and events in this area are currently for illustration purposes. For real events and advertisers, a photo/logo, event name, description, date, venue, contact details and a referral link can be used."
         ],
         "links": [],
         "id": "81-events-037"
       }
     ],
     "cards": [],
-    "foot_note": null,
-    "more_title": null,
-    "seo": null
+    "foot_note": "",
+    "more_title": "",
+    "seo": {
+      "title": "Events and Festivals in Düzce | Hello My Türkiye",
+      "description": "Discover culture and art events, nature sports events and year-round experiences in Düzce and its districts."
+    }
   }
 }

@@ -11,7 +11,7 @@
       "en"
     ],
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
     "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
     "topic": "transport",
@@ -608,521 +608,521 @@
     ]
   },
   "en": {
-    "title": null,
-    "summary": null,
-    "content": null,
-    "editorial_status": null,
+    "title": "Düzce Transport",
+    "summary": "In and around central Düzce, the main element of city transport is municipal buses. You can follow routes, itineraries and departure times currently via Düzce Transport.",
+    "content": "In and around central Düzce, the main element of city transport is municipal buses. You can follow routes, itineraries and departure times currently via Düzce Transport.",
+    "editorial_status": "draft_unverified_facts",
     "sections": [
       {
         "id": "81-transport-001",
-        "heading": null,
+        "heading": "City Public Transport",
         "paragraphs": [
-          null
+          "In and around central Düzce, the main element of city transport is municipal buses. You can follow routes, itineraries and departure times currently via Düzce Transport."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-002",
-        "heading": null,
+        "heading": "🚌 City Buses",
         "paragraphs": [
-          null,
-          null
+          "Access the current route and departure information of Düzce Transport.",
+          "See Bus Times"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-003",
-        "heading": null,
+        "heading": "💳 Kent Kart",
         "paragraphs": [
-          null,
-          null
+          "Access Düzce Kent Kart balance and card top-up transactions.",
+          "Kent Kart Top-up"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-004",
-        "heading": null,
+        "heading": "📍 Düzce Transport",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Open the official website of Düzce's city transport system.",
+          "Open Düzce Transport",
+          "02 · INTERCITY"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-005",
-        "heading": null,
+        "heading": "Bus Terminal / Intercity Transport",
         "paragraphs": [
-          null
+          "Düzce Intercity Bus Terminal is the main transport point for intercity bus journeys. You can check ticket and service options from the bus companies' current systems."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-006",
-        "heading": null,
+        "heading": "🚌 Düzce Bus Terminal",
         "paragraphs": [
-          null,
-          null
+          "Düzce Intercity Bus Terminal",
+          "📍 Open on the Map"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-007",
-        "heading": null,
+        "heading": "🎫 Bus Ticket",
         "paragraphs": [
-          null,
-          null
+          "Compare intercity bus services and ticket options.",
+          "Search Tickets"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-008",
-        "heading": null,
+        "heading": "🧭 Düzce's Location",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "Düzce lies on an important land transport route between Istanbul and Ankara.",
+          "Istanbul approximately 217 km",
+          "Ankara approximately 236 km",
+          "Bolu approximately 52 km",
+          "03 · TAXI"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-009",
-        "heading": null,
+        "heading": "Taxi",
         "paragraphs": [
-          null
+          "You can get around from different taxi stands in central Düzce and its districts. Before calling, it is recommended to confirm current operating and fare information."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-010",
-        "heading": null,
+        "heading": "Yeni Emniyet Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-011",
-        "heading": null,
+        "heading": "Park Taxi Stand",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-012",
-        "heading": null,
+        "heading": "Konak Taxi Stand",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-013",
-        "heading": null,
+        "heading": "Komit Taxi Stand",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-014",
-        "heading": null,
+        "heading": "Valilik Taxi Stand",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-015",
-        "heading": null,
+        "heading": "As Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-016",
-        "heading": null,
+        "heading": "Akçakoca · Ak Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-017",
-        "heading": null,
+        "heading": "Cumayeri · Merkez Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-018",
-        "heading": null,
+        "heading": "Gölyaka · Hastane Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-019",
-        "heading": null,
+        "heading": "Gümüşova · Merkez Taksi",
         "paragraphs": [
-          null
+          "Search"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-020",
-        "heading": null,
+        "heading": "Çilimli · Taxi",
         "paragraphs": [
-          null,
-          null
+          "View the taxi options in Çilimli on the map.",
+          "Find on the Map"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-021",
-        "heading": null,
+        "heading": "Kaynaşlı · Taxi",
         "paragraphs": [
-          null,
-          null
+          "View the taxi options in Kaynaşlı on the map.",
+          "Find on the Map"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-022",
-        "heading": null,
+        "heading": "Yığılca · Taxi",
         "paragraphs": [
-          null,
-          null,
-          null
+          "View the taxi options in Yığılca on the map.",
+          "Find on the Map",
+          "04 · CAR RENTAL"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-023",
-        "heading": null,
+        "heading": "Car Rental",
         "paragraphs": [
-          null
+          "If you want to reach the city and surrounding districts on your own schedule in Düzce, you can consider car rental options."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-024",
-        "heading": null,
+        "heading": "Emir Rent A Car",
         "paragraphs": [
-          null,
-          null
+          "Car rental service in central Düzce.",
+          "Website"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-025",
-        "heading": null,
+        "heading": "Vizyon Rent A Car",
         "paragraphs": [
-          null,
-          null
+          "Car rental options in Düzce.",
+          "Website"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-026",
-        "heading": null,
+        "heading": "vİVA Car Rental",
         "paragraphs": [
-          null,
-          null
+          "Reservation and car rental options.",
+          "Website"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-027",
-        "heading": null,
+        "heading": "BYG Rent A Car",
         "paragraphs": [
-          null,
-          null
+          "Car rental service in Düzce.",
+          "Website"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-028",
-        "heading": null,
+        "heading": "İntepe Rent A Car",
         "paragraphs": [
-          null,
-          null
+          "Car rental and transport options.",
+          "Website"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-029",
-        "heading": null,
+        "heading": "Yağmur Auto",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Car rental options in Düzce.",
+          "Website",
+          "05 · TRAIN"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-030",
-        "heading": null,
+        "heading": "Train",
         "paragraphs": [
-          null
+          "Since there is no active intercity passenger train station in Düzce, nearby connection points can be used for train journeys. Arifiye is one of the standout options for a rail connection to Düzce."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-031",
-        "heading": null,
+        "heading": "🚆 Arifiye Train Station",
         "paragraphs": [
-          null,
-          null
+          "You can travel by road to Arifiye from Düzce and use the rail connections.",
+          "Train Times"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-032",
-        "heading": null,
+        "heading": "🎫 TCDD Ticket",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Check current train services and ticket options through the official TCDD system.",
+          "TCDD Ticket",
+          "06 · AIR"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-033",
-        "heading": null,
+        "heading": "Airport",
         "paragraphs": [
-          null
+          "Those who want to travel by air from Düzce can use the major airports in the region. Travel time may vary depending on the chosen route, traffic conditions and flight time."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-034",
-        "heading": null,
+        "heading": "✈️ Sabiha Gökçen",
         "paragraphs": [
-          null,
-          null
+          "It is one of the important options used for air transport from Düzce towards the Anatolian side of Istanbul.",
+          "Approximately 156 km"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-035",
-        "heading": null,
+        "heading": "✈️ Ankara Esenboğa",
         "paragraphs": [
-          null,
-          null
+          "It can be considered for travel towards Ankara and for domestic/international flight connections.",
+          "Approximately 175 km"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-036",
-        "heading": null,
+        "heading": "✈️ Istanbul Airport",
         "paragraphs": [
-          null,
-          null
+          "It is an alternative airport for domestic and international flights via the European side of Istanbul.",
+          "Road connection from Düzce"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-037",
-        "heading": null,
+        "heading": "Compare Your Flight",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Compare flight options and prices of different airlines.",
+          "Search Flights",
+          "07 · BLACK SEA"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-038",
-        "heading": null,
+        "heading": "Sea",
         "paragraphs": [
-          null
+          "Akçakoca is Düzce's district on the Black Sea coast. It is the region's coastal point in terms of sea transport; however, there is no transport line such as a regular intercity passenger ferry."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-039",
-        "heading": null,
+        "heading": "🌊 Akçakoca",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Akçakoca, about 38 km from central Düzce, is Düzce's district on the Black Sea coast.",
+          "Open on the Map",
+          "08 · DISTRICTS"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-040",
-        "heading": null,
+        "heading": "Inter-District Transport",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "For travel from central Düzce to the districts, city and inter-district public transport options can be used. Distances are approximate values.",
+          "Centre → Akçakoca",
+          "38 km",
+          "Centre → Çilimli",
+          "15 km",
+          "Centre → Cumayeri",
+          "21 km",
+          "Centre → Gölyaka",
+          "20 km",
+          "Centre → Gümüşova",
+          "20 km",
+          "Centre → Kaynaşlı",
+          "15 km",
+          "Centre → Yığılca",
+          "36 km",
+          "09 · HIGHWAY"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-041",
-        "heading": null,
+        "heading": "Travel by Private Car",
         "paragraphs": [
-          null
+          "Düzce lies on one of the important road routes between Istanbul and Ankara. The city can be reached via the D-100 and the TEM Motorway."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-042",
-        "heading": null,
+        "heading": "🚗 Istanbul → Düzce",
         "paragraphs": [
-          null,
-          null
+          "Approximately 217 km.",
+          "Directions"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-043",
-        "heading": null,
+        "heading": "🚗 Ankara → Düzce",
         "paragraphs": [
-          null,
-          null
+          "Approximately 236 km.",
+          "Directions"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-044",
-        "heading": null,
+        "heading": "🚗 Bolu → Düzce",
         "paragraphs": [
-          null,
-          null
+          "Approximately 52 km.",
+          "Directions"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-transport-045",
-        "heading": null,
+        "heading": "🚗 Sakarya → Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Approximately 75 km.",
+          "Directions",
+          "HELLO MY TÜRKİYE",
+          ""
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       }
     ],
     "sources": [
       {
         "url": "https://duzceyanimda.com/duzce-otobus-saatleri.html",
-        "source_label": null
+        "source_label": "See Bus Times"
       },
       {
         "url": "https://duzceulasim.com/kart-dolumu/",
-        "source_label": null
+        "source_label": "Kent Kart Top-up"
       },
       {
         "url": "https://duzceulasim.com/",
-        "source_label": null
+        "source_label": "Open Düzce Transport"
       },
       {
         "url": "https://www.obilet.com/",
-        "source_label": null
+        "source_label": "Search Tickets"
       },
       {
         "url": "https://duzcearackiralama.com/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://duzcerentacar.com/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://vivacar.com.tr/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://bygrentacar.com/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://inteperentacar.com/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://yagmurgrup.com.tr/",
-        "source_label": null
+        "source_label": "Website"
       },
       {
         "url": "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri",
-        "source_label": null
+        "source_label": "Train Times"
       },
       {
         "url": "https://ebilet.tcddtasimacilik.gov.tr/",
-        "source_label": null
+        "source_label": "TCDD Ticket"
       },
       {
         "url": "https://www.skyscanner.com.tr/",
-        "source_label": null
+        "source_label": "Search Flights"
       }
     ]
   }

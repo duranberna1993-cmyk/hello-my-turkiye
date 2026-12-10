@@ -1,4 +1,6 @@
 {
+  "schema": "hmt-history-city-v1",
+  "province": "duzce",
   "tur13_candidate_meta": {
     "generated_from_commit": "adef030",
     "city_slug": "duzce",
@@ -11,7 +13,7 @@
       "en"
     ],
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
     "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
     "topic": "history",
@@ -2041,1915 +2043,1923 @@
     }
   },
   "en": {
-    "hero_title": null,
-    "hero_lead": null,
-    "intro": null,
-    "closing": null,
+    "hero_title": "Welcome to Düzce's Millennia-Old History",
+    "hero_lead": "Beneath its modern urban identity, Düzce is a special geography bearing traces of the Hellenistic, Roman, Byzantine, Ottoman and Republican periods. In particular, the ancient city of Prusias ad Hypium in Konuralp is one of the most important archaeological heritages of Düzce's history. The ancient theatre, walls, Equestrian Gate, Roman Bridge and aqueducts are the visible parts of this past today.",
+    "intro": "A Quick Look at Düzce's History",
+    "closing": "",
     "sections": [
       {
         "id": "81-history-001",
-        "heading": null,
+        "heading": "From the Past to the Present",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "3rd century BC",
+          "The period to which the history of Prusias ad Hypium reaches back",
+          "Hellenistic",
+          "Ancient city and cultural development period",
+          "Rome",
+          "Theatre, bridge, walls and water structures",
+          "December 9, 1999",
+          "Düzce becoming Turkey's 81st province",
+          "A Journey Through History"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "🇹🇷"
+        ]
       },
       {
         "id": "81-history-002",
-        "heading": null,
+        "heading": "Düzce's Historic Periods",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-003",
-        "heading": null,
+        "heading": "🏺 Antiquity and Bithynia",
         "paragraphs": [
-          null
+          "In antiquity Düzce and its surroundings became one of the important settlement areas of the Bithynian geography. Prusias ad Hypium, which developed in present-day Konuralp, became one of the region's most important ancient centres."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-004",
-        "heading": null,
+        "heading": "🏛️ Hellenistic Period",
         "paragraphs": [
-          null
+          "The Hellenistic period holds an important place in the development of Prusias ad Hypium. In the ancient city, the theatre, walls and various public structures carry the urbanisation traces of this period to the present."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-005",
-        "heading": null,
+        "heading": "🦅 Roman Period",
         "paragraphs": [
-          null
+          "In the Roman period the city showed significant development. The theatre was rearranged, the architecture was enriched, and the Roman Bridge, water installations and walls reveal the city's developed urban identity."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-006",
-        "heading": null,
+        "heading": "✝️ Byzantine Period",
         "paragraphs": [
-          null
+          "After the division of the Roman Empire, the region remained under Eastern Roman, that is Byzantine, rule. Archaeological work around Konuralp has uncovered finds showing that the ancient city retained its importance in the Byzantine period as well."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-007",
-        "heading": null,
+        "heading": "⚔️ Ottoman Period",
         "paragraphs": [
-          null
+          "Düzce and its surroundings gained a new political and cultural identity in the Ottoman period. With Konuralp Bey bringing the region under Ottoman rule, a new era began in the settlements."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-008",
-        "heading": null,
+        "heading": "🇹🇷 Republican Period",
         "paragraphs": [
-          null,
-          null
+          "In the Republican era Düzce developed rapidly. After the earthquakes of August 17 and November 12, 1999, the city entered a rebuilding process and on December 9, 1999 it became Turkey's 81st province.",
+          "The Archaeological Heart of Düzce"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-009",
-        "heading": null,
+        "heading": "Prusias ad Hypium Ancient City",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-010",
-        "heading": null,
+        "heading": "🏛️ The Ancient City of Konuralp",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "The history of the ancient city of Prusias ad Hypium in Konuralp reaches back to the 3rd century BC. The city is known to have been called Hypios and Kieros in the past before taking the name Prusias.",
+          "Today, the theatre, acropolis, aqueducts, Equestrian Gate, walls, Roman Bridge and other archaeological remains can be seen in the ancient city.",
+          "🏛️ Ancient theatre",
+          "🏰 Equestrian Gate and walls"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-011",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "💧 Aqueducts",
+          "🏺 Archaeological finds",
+          "📸 Photo spots",
+          "📍 Go to the Ancient City",
+          "Structures of the Ancient City"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-012",
-        "heading": null,
+        "heading": "Stone Traces Left from the Past",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-013",
-        "heading": null,
+        "heading": "🏛️ Ancient Theatre",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "The theatre, begun in the Hellenistic period and developed in the Roman period, is one of the most important structures of Prusias ad Hypium.",
+          "Hellenistic",
+          "Rome",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-014",
-        "heading": null,
+        "heading": "🏰 Equestrian Gate & Walls",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "The ancient city's entrance gate and walls are among the important cultural assets bearing traces of different periods.",
+          "Ancient City",
+          "City Walls",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-015",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Today's Konuralp settlement carries the cultural heritage living on top of the historic geography of the ancient city into the present.",
+          "Konuralp",
+          "Culture",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-016",
-        "heading": null,
+        "heading": "🎨 Orpheus Mosaic",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Mosaics from the Roman period hold an important place in Konuralp's archaeological heritage. The Orpheus and seasons depictions are among the striking works.",
+          "Rome",
+          "Mosaic",
+          "📍 Go to the Museum"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-017",
-        "heading": null,
+        "heading": "⚔️ Ottoman Traces",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Alongside Konuralp's ancient heritage, historic traces from the Ottoman period also complete the region's cultural layers.",
+          "Ottoman",
+          "History",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-018",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null
+          "The burial ground in Konuralp is one of the important points of the region's historical memory reaching back to the Ottoman period.",
+          "Ottoman",
+          "Konuralp",
+          "📍 Go to the Location",
+          "Archaeology & Ethnography"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-019",
-        "heading": null,
+        "heading": "Konuralp Museum",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-020",
-        "heading": null,
+        "heading": "🏺 The Memory of Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "Konuralp Museum introduces visitors to the artifacts unearthed from the ancient city of Prusias ad Hypium as well as the region's archaeological and ethnographic heritage.",
+          "The museum houses archaeology, ethnography and stone artifacts halls as well as coin sections. The Tyche Statue and the Orpheus Mosaic are among the museum's standout works.",
+          "🎫 Museum Entry Information",
+          "MüzeKart:",
+          "It can be used at the entrance. For visitors without a card, the ticket tariff of the Republic of Türkiye Ministry of Culture and Tourism applies.",
+          "Free Admission:",
+          "Turkish citizens aged 18 and under and 65 and over can visit the museum free of charge.",
+          "📍 Go to Konuralp Museum",
+          "Not Just the Ancient City"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-021",
-        "heading": null,
+        "heading": "The Values That Shape Düzce's Culture",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-022",
-        "heading": null,
+        "heading": "Archaeology",
         "paragraphs": [
-          null
+          "Ancient cities, archaeological excavations, mosaics and historic artifacts."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-023",
-        "heading": null,
+        "heading": "Religious Heritage",
         "paragraphs": [
-          null
+          "Mosques, tombs, cemeteries and religious structures from different periods."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          ""
+        ]
       },
       {
         "id": "81-history-024",
-        "heading": null,
+        "heading": "Traditional Life",
         "paragraphs": [
-          null
+          "Village life, traditional houses, local production and everyday culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-025",
-        "heading": null,
+        "heading": "Local Cuisine",
         "paragraphs": [
-          null
+          "Düzce's rich food culture, nourished by different communities."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-026",
-        "heading": null,
+        "heading": "Folk Culture",
         "paragraphs": [
-          null
+          "Traditions, folk dances, handicrafts and local cultural events."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-027",
-        "heading": null,
+        "heading": "Village Culture",
         "paragraphs": [
-          null
+          "Agriculture, livestock, local products and rural life culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-028",
-        "heading": null,
+        "heading": "Art",
         "paragraphs": [
-          null
+          "Traditional arts and modern cultural events enrich Düzce's culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-029",
-        "heading": null,
+        "heading": "Cultural Memory",
         "paragraphs": [
-          null,
-          null
+          "Stories, figures, structures and local values passed down from the past.",
+          "Cultural Inventory"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-030",
-        "heading": null,
+        "heading": "Historic Sights to See in Düzce",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-031",
-        "heading": null,
+        "heading": "🏛️ Prusias ad Hypium",
         "paragraphs": [
-          null,
-          null
+          "With its ancient theatre, walls, Equestrian Gate, Roman Bridge and other archaeological remains, it is one of Düzce's most important historic stops.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-032",
-        "heading": null,
+        "heading": "💧 Kemerkasım Aqueducts",
         "paragraphs": [
-          null,
-          null
+          "The aqueducts, among the important remains of the ancient water infrastructure, are located around Kemerkasım.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-033",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null
+          "It is one of the important architectural remains left from the Roman period around Prusias ad Hypium.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-034",
-        "heading": null,
+        "heading": "🏰 Equestrian Gate",
         "paragraphs": [
-          null,
-          null
+          "The Equestrian Gate (Atlı Kapı), the ancient city's entrance gate, is an important cultural asset bearing an equine relief and a Greek inscription.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-035",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null
+          "It is one of the important stops of Düzce's historical memory of the Ottoman period.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-036",
-        "heading": null,
+        "heading": "🏺 Konuralp Museum",
         "paragraphs": [
-          null,
-          null
+          "It is an important stop for those who want to examine archaeological and ethnographic artifacts and understand the story of the ancient city more closely.",
+          "📍 Go to the Location"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-037",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null,
-          null
+          "Konuralp is one of Düzce's special areas not only for its archaeological remains but also for its living neighbourhood fabric, traces of traditional life and surrounding cultural heritage. This integrity, stretching from the ancient theatre to the museum and from historic buildings to daily life, offers visitors the chance to see different periods within a single trip.",
+          "For History Enthusiasts"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-038",
-        "heading": null,
+        "heading": "How to Plan a History Trip in Düzce?",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-039",
-        "heading": null,
+        "heading": "🕘 Morning",
         "paragraphs": [
-          null
+          "Start the day in Konuralp. Explore the surroundings of the ancient city and the theatre of Prusias ad Hypium."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-040",
-        "heading": null,
+        "heading": "🏺 Late Morning",
         "paragraphs": [
-          null
+          "Complete the story of the ancient city by touring the Equestrian Gate, the walls and the areas with structures remaining from the Roman period."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-041",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null
+          "Add a gastronomy break to your culture trip by tasting local dishes in Konuralp and central Düzce."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-042",
-        "heading": null,
+        "heading": "🏺 Afternoon",
         "paragraphs": [
-          null
+          "Visit Konuralp Museum to examine the artifacts found in the ancient city and the region's cultural past."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-043",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null
+          "Discover city life in central Düzce; then round off the day at restaurants or cafés."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-044",
-        "heading": null,
+        "heading": "📸 Photo",
         "paragraphs": [
-          null
+          "The ancient theatre, historic stone buildings, the surroundings of Konuralp and the traditional settlement fabric can be considered for photography."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-045",
-        "heading": null,
+        "heading": "🏛️ Let's Protect Cultural Heritage",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "When visiting historic areas, it is important not to write on the structures, not to damage the stones, not to move archaeological artifacts and to follow the rules of the visiting areas. Historic heritage is the common value not only of today but also of future generations.",
+          "⚠️ Before Visiting",
+          "Visiting hours and entry conditions of museums, excavation sites and historic areas may change seasonally. Check the current information of the relevant official institutions before your visit.",
+          "MüzeKart is accepted at the entrance of Konuralp Museum in Düzce.",
+          "MüzeKart:",
+          "It can be used at the entrance; for visitors without a card, the ticket tariff of the Republic of Türkiye Ministry of Culture and Tourism applies.",
+          "Free Admission:",
+          "Turkish citizens aged 18 and under and 65 and over can visit the museum free of charge.",
+          "🎫 Get MüzeKart",
+          "The Historic Gateway of the Black Sea"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-046",
-        "heading": null,
+        "heading": "Akçakoca Genoese Castle",
         "paragraphs": [
-          null,
-          null
+          "The Genoese Castle, one of the strongest historic landmarks on Düzce's Black Sea coast, brings together maritime transport, defence and coastal settlement history in a single place.",
+          "Akçakoca • Black Sea"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-047",
-        "heading": null,
+        "heading": "The Genoese Castle and a history opening to the sea",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "The castle stands west of Akçakoca on a rocky rise commanding the sea between two coves. Its exact construction date has not been definitively established to date.",
+          "In the early 13th century, rearrangements by the Genoese refortified the castle, making it one of the key defensive points on the Black Sea trade routes.",
+          "📍 See on the Map",
+          "🏛️ UNESCO World Heritage Tentative List",
+          "On April 15, 2013, Akçakoca Genoese Castle was added to the UNESCO World Heritage Tentative List under the title “Genoese Trade Route Fortifications and Walled Settlements from the Mediterranean to the Black Sea”.",
+          "Roman Period"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-048",
-        "heading": null,
+        "heading": "Kemerkasım Aqueducts & Roman Bridge",
         "paragraphs": [
-          null,
-          null
+          "The ancient water system around Konuralp is among the most important remains demonstrating the engineering level of Prusias ad Hypium.",
+          "Ancient Prusias ad Hypium"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-049",
-        "heading": null,
+        "heading": "Roman engineering carrying the water",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "The aqueducts at Kemerkasım are important parts of the system that met the ancient city's water needs. In the surviving section, 11 pier bases can be seen.",
+          "The Roman Bridge in Konuralp, dated to the Roman period, is a striking structure built by interlocking white marble blocks without mortar.",
+          "📍 See Kemerkasım on the Map",
+          "Konuralp Archaeology"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-050",
-        "heading": null,
+        "heading": "Orpheus Mosaic & Tyche",
         "paragraphs": [
-          null,
-          null
+          "The Roman-period works of art of Prusias ad Hypium are among the important archaeological heritages showing that Konuralp is not just an ancient theatre.",
+          "ROMAN PERIOD"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-051",
-        "heading": null,
+        "heading": "Orpheus Mosaic",
         "paragraphs": [
-          null,
-          null
+          "In the Roman-period floor mosaic of about 45 m², Orpheus appears with the animals around him and figures representing the seasons. It is one of the most striking works of Konuralp archaeology.",
+          "ANCIENT CITY"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-052",
-        "heading": null,
+        "heading": "Prusias ad Hypium",
         "paragraphs": [
-          null,
-          null
+          "With its ancient theatre, Roman bridge, Equestrian Gate, aqueducts and archaeological artifacts, Konuralp is one of the most important stops for exploring Düzce's ancient past on site.",
+          "ARCHAEOLOGY"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-053",
-        "heading": null,
+        "heading": "Tyche",
         "paragraphs": [
-          null
+          "The original of Tyche, one of the important sculptural finds of Prusias ad Hypium, is preserved in the Istanbul Archaeology Museums. The museum in Düzce displays a cast/replica of the work."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-054",
-        "heading": null,
+        "heading": "🍇 Traces of Dionysus at Prusias ad Hypium",
         "paragraphs": [
-          null,
-          null
+          "The uncovering of an area associated with the Dionysian cult during excavations of the ancient theatre shows that Prusias ad Hypium is an important centre still being researched not only for its theatre architecture but also for the social and religious life of antiquity.",
+          "Wooden Architecture"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-055",
-        "heading": null,
+        "heading": "Düzce's Çantı Mosques",
         "paragraphs": [
-          null
+          "The çantı mosques seen especially around Akçakoca are valuable surviving examples of the wooden building tradition."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-056",
-        "heading": null,
+        "heading": "Hemşin Village Mosque",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-057",
-        "heading": null,
+        "heading": "Wooden architecture built without nails",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "In the çantı technique, wooden logs are joined by interlocking and notching methods. For this reason, traditional structures do not require nails in the load-bearing system.",
+          "Hemşin Village Mosque is an important wooden architectural example of about 150 years, associated with the cultural heritage of the Hemşin community that came to the region from the Artvin area after the 1877 Ottoman-Russian War.",
+          "📍 See the Hemşin Mosque",
+          "AKÇAKOCA"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-058",
-        "heading": null,
+        "heading": "Orhan Gazi Mosque",
         "paragraphs": [
-          null,
-          null
+          "It is one of the historic buildings mentioned within Düzce's tradition of wooden mosques.",
+          "VILLAGE ARCHITECTURE"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-059",
-        "heading": null,
+        "heading": "Uğurlu Village Yeni Meze Mosque",
         "paragraphs": [
-          null,
-          null
+          "It stands among the local examples of traditional timber construction in Düzce.",
+          "WOODEN HERITAGE"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-060",
-        "heading": null,
+        "heading": "Cumayeri and the mosques in its surroundings",
         "paragraphs": [
-          null,
-          null
+          "Structures such as Cumayeri Yeni Mosque, Büyük Yeni Mosque, Tepeköy Mosque and Göktepe Village Mosque bear traces of the traditional wooden architectural heritage.",
+          "Yığılca • Natural Heritage"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-061",
-        "heading": null,
+        "heading": "Sarıkaya Cave",
         "paragraphs": [
-          null
+          "Düzce's historic heritage is not made up of human-made works alone. The caves and canyons of Yığılca are also part of the region's natural history spanning millions of years."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-062",
-        "heading": null,
+        "heading": "In the depths of the karstic world",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "Sarıkaya Cave has a total length of about 717 metres, with a main gallery of about 510 metres. In some sections the cave reaches a width of about 80 metres and a height of 75 metres.",
+          "Fossils and young dripstone formations can be seen together in the cave. The area is protected under natural site and sensitive-protection-area statuses.",
+          "📍 Sarıkaya Cave",
+          "⚠️ Visit protecting the natural areas",
+          "Not touching natural formations in caves and canyons, staying on marked routes and leaving no waste behind are important for passing this fragile natural heritage on to future generations.",
+          "Mountains • Forests • Canyons"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-063",
-        "heading": null,
+        "heading": "Yığılca's Natural and Cultural Heritage",
         "paragraphs": [
-          null,
-          null
+          "Yığılca, one of Düzce's forest-covered districts, is a natural heritage area waiting to be discovered with its caves, canyons, streams, ancient trees and village culture.",
+          "CASTLE"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-064",
-        "heading": null,
+        "heading": "Asar Castle",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Asar Castle, set on a rocky elevation, is one of the places where you can experience Yığılca's historic and natural landscape together.",
+          "📍 See on the Map",
+          "CAVE"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-065",
-        "heading": null,
+        "heading": "Gökçeağaç Cave",
         "paragraphs": [
-          null,
-          null
+          "It can be evaluated together with the natural discovery routes around Gökçeağaç, one of the important parts of Yığılca's cave richness.",
+          "CANYON"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-066",
-        "heading": null,
+        "heading": "Geyiklibel & Yılançatı",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Canyons, forested valleys and river landscapes form important parts of Yığılca's nature tourism potential.",
+          "🗣️ Local tales about Asar Castle",
+          "Various local tales about secret passages, tunnels, hidden treasures or water mechanisms may be found around Asar Castle. These tales should be conveyed as part of cultural memory and not confused with archaeologically verified information.",
+          "Gölyaka • Wetland"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-067",
-        "heading": null,
+        "heading": "Lake Efteni and Natural Life",
         "paragraphs": [
-          null
+          "Lake Efteni is one of the wetlands holding a special place in Düzce's natural heritage."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-068",
-        "heading": null,
+        "heading": "🦆 An important stop on the birds' migration route",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Lake Efteni is a wetland and observation point of particular importance for migratory birds. From 1992 onwards the area has been managed under protection statuses aimed at wildlife conservation, forming an important natural environment for bird and plant observation.",
+          "📍 See Lake Efteni on the Map",
+          "Düzce's Districts"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-069",
-        "heading": null,
+        "heading": "A Different Story in Every District",
         "paragraphs": [
-          null
+          "Düzce's historic and cultural heritage is not limited to the city centre. The villages, architecture, production traditions and natural areas of the districts complete the province's cultural mosaic."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-070",
-        "heading": null,
+        "heading": "🌲 Yığılca",
         "paragraphs": [
-          null
+          "It stands out with its forests, the Sarıkaya and Gökçeağaç caves, canyons, ancient trees and natural habitats."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-071",
-        "heading": null,
+        "heading": "🌊 Gölyaka",
         "paragraphs": [
-          null
+          "With its migratory birds, wetland ecosystem and traces of Caucasian cultural heritage, Lake Efteni has a distinctive character."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-072",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null
+          "The Melen River holds cultural accumulation with its traditional village fabric, wooden architecture and water mills used in the past."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-073",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null
+          "The Dedekoru surroundings, with their forest fabric and rural settlement culture, are part of the district's historic and natural character."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-074",
-        "heading": null,
+        "heading": "🏔️ Kaynaşlı",
         "paragraphs": [
-          null
+          "The Bolu Mountain crossing, historic transport routes, highlands and mountain culture hold an important place in the district's identity."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-075",
-        "heading": null,
+        "heading": "💧 Çilimli",
         "paragraphs": [
-          null
+          "Streams, old water mills, village life and traditional production crafts are part of the district's rural culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-076",
-        "heading": null,
+        "heading": "🏖️ Akçakoca",
         "paragraphs": [
-          null
+          "With its Black Sea shoreline, its ancient Dia/Diapolis past, the Genoese Castle, Fakıllı Cave, Hemşin Village Mosque and the historic Yukarı Mahalle, it is one of the centres of Düzce's coastal and cultural tourism."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-077",
-        "heading": null,
+        "heading": "🏛️ Konuralp",
         "paragraphs": [
-          null,
-          null
+          "With its theatre, Roman bridge, aqueducts, museum and archaeological finds, the ancient city of Prusias ad Hypium is the heart of Düzce's ancient past.",
+          "Living Culture"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-078",
-        "heading": null,
+        "heading": "Düzce's Cultural Mosaic",
         "paragraphs": [
-          null
+          "Düzce's present cultural fabric has been shaped by the coming together of the traditions of communities that settled in the region in different periods."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-079",
-        "heading": null,
+        "heading": "Circassian Culture",
         "paragraphs": [
-          null
+          "Cultural heritage leaving strong traces in music, dance, cuisine and social traditions."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-080",
-        "heading": null,
+        "heading": "Abkhaz Culture",
         "paragraphs": [
-          null
+          "One of the Caucasian communities holding an important place in Düzce's cultural diversity."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-081",
-        "heading": null,
+        "heading": "Laz Culture",
         "paragraphs": [
-          null
+          "Part of the cultural diversity formed by Black Sea-linked migrations and communities."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          "⛰️"
+        ]
       },
       {
         "id": "81-history-082",
-        "heading": null,
+        "heading": "Georgian Culture",
         "paragraphs": [
-          null
+          "Community heritage whose traces are seen in traditional cuisine, family culture and the settlement fabric."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-083",
-        "heading": null,
+        "heading": "Hemşin Culture",
         "paragraphs": [
-          null
+          "It is one of the important elements of the architecture and community history around Akçakoca in particular."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-084",
-        "heading": null,
+        "heading": "Manav Culture",
         "paragraphs": [
-          null
+          "It is among the important elements of the settled local culture of Düzce and especially the area around Akçakoca."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-085",
-        "heading": null,
+        "heading": "Local Cuisine",
         "paragraphs": [],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-086",
-        "heading": null,
+        "heading": "Düzce's Historic Cuisine",
         "paragraphs": [
-          null
+          "Düzce's cuisine has a rich gastronomic culture where Black Sea, Caucasian, Balkan and local Anatolian traditions meet."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-087",
-        "heading": null,
+        "heading": "Smoked Abkhaz Cheese",
         "paragraphs": [
-          null
+          "It is one of the notable flavours of Caucasian culinary culture in Düzce."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": [
+          ""
+        ]
       },
       {
         "id": "81-history-088",
-        "heading": null,
+        "heading": "Acıka",
         "paragraphs": [
-          null
+          "It is one of the spicy, intensely aromatic traditional products of Caucasian culinary culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-089",
-        "heading": null,
+        "heading": "Haluj",
         "paragraphs": [
-          null
+          "Haluj, one of the pastry traditions of Caucasian cuisine, reflects the culinary heritage of the cultures living in Düzce."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-090",
-        "heading": null,
+        "heading": "Circassian Chicken",
         "paragraphs": [
-          null
+          "It is one of the best-known traditional dishes within Düzce's Caucasian culinary heritage."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-091",
-        "heading": null,
+        "heading": "Düzce Köfte",
         "paragraphs": [
-          null
+          "Düzce Köfte, registered with a geographical indication in 2017, stands out for using cornmeal instead of bread in its preparation."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-092",
-        "heading": null,
+        "heading": "Akçakoca Melengücçe",
         "paragraphs": [
-          null
+          "It is the geographically indicated traditional sweet of Akçakoca. It is associated with a local culinary tradition reaching back centuries and is prepared with regional produce such as millet, walnuts and hazelnuts."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-093",
-        "heading": null,
+        "heading": "🍚 Konuralp Rice and Local Products",
         "paragraphs": [
-          null
+          "Düzce's gastronomic heritage is not made up of dishes alone. Konuralp Rice, Düzce Chestnut Gourd, Düzce Chestnut Honey, Düzce Grape Must, Akçakoca Mancarlı Pide, Akçakoca Yellow Hazelnut and other regional products form the province's gastronomic identity."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-094",
-        "heading": null,
+        "heading": "From Dia / Diapolis to Today",
         "paragraphs": [
-          null,
-          null
+          "Akçakoca's documented past reaches back to antiquity. Its position on the Black Sea coast made it an important coastal settlement in different periods.",
+          "ANCIENT PERIOD"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-095",
-        "heading": null,
+        "heading": "Dia / Diapolis",
         "paragraphs": [
-          null,
-          null
+          "The area around Akçakoca is one of the historic coastal settlement areas associated in ancient sources with the name Dia or Diapolis.",
+          "HISTORIC NEIGHBOURHOOD"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-096",
-        "heading": null,
+        "heading": "Yukarı Mahalle",
         "paragraphs": [
-          null,
-          null
+          "With its traditional bay-windowed houses, local market culture, Melengüceği, mancarlı pide and handicrafts, it reflects Akçakoca's living historic fabric.",
+          "NATURAL HERITAGE"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-097",
-        "heading": null,
+        "heading": "Fakıllı Cave",
         "paragraphs": [
-          null
+          "Fakıllı Cave, one of the important stops on Akçakoca's natural heritage routes, offers visitors a different experience for discovering the district's history together with its natural surroundings."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-098",
-        "heading": null,
+        "heading": "🏛️ Konuralp Bey and Düzce's Turkic-Islamic Period",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Konuralp Bey holds an important place in Düzce's historic development. The official historical account states that Konuralp Bey brought the region under Turkish-Islamic rule in 1323.",
+          "Akçakoca Bey is recorded as having taken the area around Akçakoca in 1319. Thus important stages emerge in the formation of Turkish rule across Düzce's present-day settlement geography.",
+          "Hello My Türkiye Suggestion"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-099",
-        "heading": null,
+        "heading": "Düzce Cultural Heritage Route",
         "paragraphs": [
-          null,
-          null
+          "An example discovery plan for those who want to combine history, archaeology, architecture, nature and local cuisine in a single route.",
+          "09:00"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-100",
-        "heading": null,
+        "heading": "Konuralp Ancient Theatre",
         "paragraphs": [
-          null,
-          null
+          "Start the day with the ancient theatre of Prusias ad Hypium and the archaeological areas around it.",
+          "10:30"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-101",
-        "heading": null,
+        "heading": "Konuralp Museum",
         "paragraphs": [
-          null,
-          null
+          "Discover the archaeological finds unearthed from the ancient city and Düzce's historic collections.",
+          "12:30"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-102",
-        "heading": null,
+        "heading": "Konuralp Cuisine",
         "paragraphs": [
-          null,
-          null
+          "Take a lunch break with local dishes and especially the gastronomic products of the Konuralp area.",
+          "14:00"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-103",
-        "heading": null,
+        "heading": "Hemşin Village Mosque",
         "paragraphs": [
-          null,
-          null
+          "See one of the important examples of the traditional çantı technique on site.",
+          "16:00"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-104",
-        "heading": null,
+        "heading": "Akçakoca Genoese Castle",
         "paragraphs": [
-          null,
-          null
+          "Discover the historic castle, the coves and sea views together on the Black Sea coast.",
+          "19:00"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-105",
-        "heading": null,
+        "heading": "Akçakoca Evening",
         "paragraphs": [
-          null,
-          null
+          "Complete the culture route with the shore, local cuisine and regional flavours such as Melengücçe.",
+          "Intangible Cultural Heritage"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-106",
-        "heading": null,
+        "heading": "Living Traditions in Düzce",
         "paragraphs": [
-          null
+          "Düzce's cultural heritage lives on not only in museums and historic buildings but also in daily life, in the kitchen, in music and in handicrafts."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-107",
-        "heading": null,
+        "heading": "Circassian Kemençe",
         "paragraphs": [
-          null
+          "It is one of the important traditional instruments within Düzce's living music culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-108",
-        "heading": null,
+        "heading": "Basketry",
         "paragraphs": [
-          null
+          "It is one of the traditional handicrafts that keep alive the tradition of production with natural materials."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-109",
-        "heading": null,
+        "heading": "Düzce Knife-Making",
         "paragraphs": [
-          null
+          "It is one of the notable production areas of Düzce's traditional craft culture."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-110",
-        "heading": null,
+        "heading": "Nettle Dish",
         "paragraphs": [
-          null
+          "It is one of the traditional examples of local culinary culture shaped by natural products."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-111",
-        "heading": null,
+        "heading": "Mamursa",
         "paragraphs": [
-          null
+          "It is one of the traditional flavours of Caucasian culinary culture living on in Düzce."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-112",
-        "heading": null,
+        "heading": "Grape Must Making",
         "paragraphs": [
-          null,
-          null,
-          null
+          "It is one of the notable examples of Düzce's traditional food and beverage production culture.",
+          "📌 Hello My Türkiye History & Culture Note",
+          "When telling the story of Düzce's historic heritage, it is important to separate archaeologically verified information from local accounts. On Hello My Türkiye, verified historical information is presented separately, while local narratives and legends are clearly indicated as such."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-113",
-        "heading": null,
+        "heading": "Düzce's Story Does Not End Here",
         "paragraphs": [
-          null,
-          null,
-          null
+          "From ancient Prusias ad Hypium to the Genoese Castle, from çantı mosques to Caucasian cuisine, and from Sarıkaya Cave to Lake Efteni, Düzce is a special discovery route where history, culture, nature and gastronomy meet in a single city.",
+          "Continue Exploring Düzce →",
+          "Hello My Türkiye"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-114",
-        "heading": null,
+        "heading": "Discover All of Düzce",
         "paragraphs": [
-          null
+          "Waterfalls, highlands, lakes, natural areas, historic sites and trip routes."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-115",
-        "heading": null,
+        "heading": "🌊 Düzce Sea & Beaches",
         "paragraphs": [
-          null
+          "Akçakoca's beaches, shores, sea activities and coastal routes."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-116",
-        "heading": null,
+        "heading": "🏨 Düzce Accommodation",
         "paragraphs": [
-          null
+          "Hotels, guesthouses, bungalows and accommodation options."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-117",
-        "heading": null,
+        "heading": "",
         "paragraphs": [
-          null
+          "Restaurants, cafés, local dishes and gastronomy."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-118",
-        "heading": null,
+        "heading": "🚗 Düzce Transport",
         "paragraphs": [
-          null
+          "Bus, taxi, private car and city transport options."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-119",
-        "heading": null,
+        "heading": "🗓️ Düzce Holiday Planner",
         "paragraphs": [
-          null
+          "Create a personalised trip plan according to how many days you will stay."
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       },
       {
         "id": "81-history-120",
-        "heading": null,
+        "heading": "Discover Düzce's Story",
         "paragraphs": [
-          null,
-          null
+          "From ancient theatres to Ottoman traces, and from museums to living culture, discover Düzce's past and create your own history route.",
+          "Create Your History Route →"
         ],
-        "kicker": null,
-        "motif": null,
+        "kicker": "",
+        "motif": "",
         "button": {},
         "image_file": "",
         "is_ai_generated": false,
-        "image_alt": null,
-        "image_caption": null,
-        "source_motifs": null
+        "image_alt": "",
+        "image_caption": "",
+        "source_motifs": []
       }
     ],
     "sources": [
       {
         "url": "https://muze.gov.tr/MuseumPass",
-        "source_label": null
+        "source_label": "🎫 Get MüzeKart"
       }
     ],
     "hero": {
       "image_file": "",
-      "alt": null
+      "alt": ""
     }
   }
 }

@@ -13,7 +13,7 @@
     "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
     "generated_from_commit": "adef030",
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (bilingual {tr,en} objects: en=null, not invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent source_id 81-about-NNN in source_sections",
     "note": "photo_strip/facts/events/kartlar kaynakta doğrulanmış yapısal veri olmadığından boş; ilçeler merkezi homepage.district_details üzerinden kullanılır (use_central=true). Metinler source_sections altında aynen korundu."
   },
@@ -49,131 +49,544 @@
       "source_status": "published_in_export_unverified_facts"
     },
     "en_source": null,
-    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Düzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ]
   },
   "section_A_hero": {
     "eyebrow": {
       "tr": "HELLO MY TÜRKİYE · DÜZCE",
-      "en": null
+      "en": "HELLO MY TÜRKİYE · DÜZCE"
     },
     "title": {
       "tr": "Düzce Hakkında",
-      "en": null
+      "en": "About Düzce"
     },
     "description": {
       "tr": "Karadeniz'in yeşili, Düzce Ovası'nın bereketi, dağları, yaylaları, tarihi ve şehir yaşamıyla Düzce'yi yakından tanıyın.",
-      "en": null
+      "en": "Get to know Düzce up close with the green of the Black Sea, the fertility of the Düzce Plain, its mountains, highlands, history and city life."
     },
     "background_photo": null,
     "actions": []
   },
   "section_intro": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "DÜZCE'Yİ TANIYIN",
+      "en": "GET TO KNOW DÜZCE"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Karadeniz'in Yeşili, Ovanın Bereketi",
+      "en": "The Green of the Black Sea, the Bounty of the Plain"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Karadeniz'in yeşili, Düzce Ovası'nın bereketi, dağları, yaylaları, tarihi ve şehir yaşamıyla Düzce'yi yakından tanıyın.",
+      "en": "Get to know Düzce up close: the green of the Black Sea, the bounty of the Düzce Plain, its mountains, plateaus, history and city life."
     },
-    "facts": [],
+    "facts": [
+      {
+        "value": "81",
+        "label": {
+          "tr": "Türkiye'nin 81. ili",
+          "en": "The 81st province of Türkiye"
+        }
+      },
+      {
+        "value": "415.622",
+        "label": {
+          "tr": "2025 toplam nüfus",
+          "en": "Total population in 2025"
+        }
+      },
+      {
+        "value": "22 km",
+        "label": {
+          "tr": "Karadeniz kıyı uzunluğu",
+          "en": "Black Sea coastline"
+        }
+      },
+      {
+        "value": "1.830 m",
+        "label": {
+          "tr": "Kardüz Yaylası / en yüksek nokta",
+          "en": "Kardüz Plateau / highest point"
+        }
+      }
+    ],
     "feature": null
   },
   "section_history": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "YÜZYILLARIN İZİ",
+      "en": "TRACES OF CENTURIES"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Prusias'tan Türkiye'nin 81. İline",
+      "en": "From Prusias to Türkiye's 81st Province"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'nin hikâyesi Prusias ad Hypium'dan Akçakoca Bey ve Konuralp Bey dönemine, oradan 9 Aralık 1999'da Türkiye'nin 81. iline uzanır.",
+      "en": "Düzce's story runs from Prusias ad Hypium through the eras of Akçakoca Bey and Konuralp Bey to 9 December 1999, when it became Türkiye's 81st province."
     },
-    "events": [],
+    "events": [
+      {
+        "period": {
+          "tr": "Antik Çağ",
+          "en": "ANCIENT ERA"
+        },
+        "title": {
+          "tr": "Prusias ad Hypium",
+          "en": "Prusias ad Hypium"
+        },
+        "description": {
+          "tr": "Bugünkü Konuralp çevresinde gelişen Prusias ad Hypium antik yerleşimi, Düzce'nin en önemli tarihsel miraslarından biridir.",
+          "en": "The ancient settlement of Prusias ad Hypium, which developed around present-day Konuralp, is one of Düzce's most important historical heritages."
+        }
+      },
+      {
+        "period": {
+          "tr": "Antik Çağ",
+          "en": "ANCIENT ERA"
+        },
+        "title": {
+          "tr": "Diapolis",
+          "en": "Diapolis"
+        },
+        "description": {
+          "tr": "Bugünkü Akçakoca çevresi tarih boyunca Karadeniz kıyısındaki önemli yerleşimlerden biri olmuş, antik dönemde Diapolis adıyla anılmıştır.",
+          "en": "The area around present-day Akçakoca was one of the important settlements on the Black Sea coast throughout history and was known in antiquity as Diapolis."
+        }
+      },
+      {
+        "period": {
+          "tr": "1319",
+          "en": "1319"
+        },
+        "title": {
+          "tr": "Akçakoca Bey Dönemi",
+          "en": "Era of Akçakoca Bey"
+        },
+        "description": {
+          "tr": "Akçakoca çevresinin Türk hâkimiyetine geçişinde Akçakoca Bey önemli bir isim olarak öne çıkar.",
+          "en": "Akçakoca Bey stands out as a key figure in the region's passing into Turkish rule."
+        }
+      },
+      {
+        "period": {
+          "tr": "1323",
+          "en": "1323"
+        },
+        "title": {
+          "tr": "Konuralp Bey",
+          "en": "Konuralp Bey"
+        },
+        "description": {
+          "tr": "Konuralp Bey'in bölgedeki hâkimiyeti, Düzce çevresinin Türk-İslam dönemindeki tarihsel gelişiminde önemli bir aşamadır.",
+          "en": "Konuralp Bey's dominance in the region marks an important stage in the historical development of the Düzce area during the Turkish-Islamic period."
+        }
+      },
+      {
+        "period": {
+          "tr": "1981",
+          "en": "1981"
+        },
+        "title": {
+          "tr": "Belediye Dönemi",
+          "en": "Municipality Era"
+        },
+        "description": {
+          "tr": "Düzce 1981 yılında belediye statüsüne kavuşmuştur.",
+          "en": "Düzce gained municipal status in 1981."
+        }
+      },
+      {
+        "period": {
+          "tr": "9 Aralık 1999",
+          "en": "9 December 1999"
+        },
+        "title": {
+          "tr": "Türkiye'nin 81. İli",
+          "en": "Türkiye's 81st Province"
+        },
+        "description": {
+          "tr": "Düzce, 9 Aralık 1999 tarihinde Türkiye'nin 81. ili olmuştur.",
+          "en": "On 9 December 1999, Düzce became the 81st province of Türkiye."
+        }
+      }
+    ],
     "feature": null
   },
   "section_geography": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "OVA · DAĞ · DENİZ",
+      "en": "PLAIN · MOUNTAIN · SEA"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Ova, Dağlar ve Karadeniz Kıyısı",
+      "en": "Plain, Mountains and the Black Sea Coast"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce, Türkiye'nin Batı Karadeniz bölümünde yer alır. Kuzeyinde Karadeniz, batı ve kuzey yönlerinde Bolu, doğusunda Sakarya ve güneybatısında Zonguldak bulunmaktadır.",
+      "en": "Düzce lies in the western Black Sea region of Türkiye. The Black Sea lies to the north, Bolu to the west and northwest, Sakarya to the east and Zonguldak to the southwest."
     },
-    "cards": [],
+    "cards": [
+      {
+        "icon": "",
+        "title": {
+          "tr": "Düzce Ovası",
+          "en": "The Düzce Plain"
+        },
+        "description": {
+          "tr": "İlin merkezinde yer alan Düzce Ovası, tarımsal üretim ve yerleşim açısından ilin en önemli coğrafi alanlarından biridir.",
+          "en": "The Düzce Plain at the centre of the province is one of its most important geographic areas for agricultural production and settlement."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Dağlar",
+          "en": "The Mountains"
+        },
+        "description": {
+          "tr": "Kuzeyde Akçakoca Dağları, doğuda Bolu Dağları ve güneyde Elmacık Dağları Düzce'nin doğal çevresini şekillendirir.",
+          "en": "The Akçakoca Mountains in the north, Bolu Mountains in the east and Elmacık Mountains in the south shape Düzce's natural environment."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Akarsular",
+          "en": "Rivers"
+        },
+        "description": {
+          "tr": "Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Deresi ve Büyük Melen ilin önemli akarsuları arasındadır.",
+          "en": "Küçük Melen, Asar Suyu, Uğur Suyu, Aksu Creek and Büyük Melen are among the province's important rivers."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Efteni Gölü",
+          "en": "Lake Efteni"
+        },
+        "description": {
+          "tr": "Düzce'nin su sisteminde önemli bir yere sahip olan Efteni Gölü, çevredeki akarsuların birleştiği doğal alanlardan biridir.",
+          "en": "Lake Efteni holds an important place in Düzce's water system as a natural area where surrounding rivers converge."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Büyük Melen",
+          "en": "The Büyük Melen"
+        },
+        "description": {
+          "tr": "Büyük Melen, Düzce'nin önemli su sisteminin ana unsurlarından biridir ve sularını Karadeniz'e taşır.",
+          "en": "The Büyük Melen is one of the main elements of Düzce's water system, carrying its waters to the Black Sea."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Karadeniz Kıyısı",
+          "en": "The Black Sea Coast"
+        },
+        "description": {
+          "tr": "Akçakoca üzerinden Karadeniz'e açılan Düzce'nin yaklaşık 22 kilometrelik kıyı şeridi bulunmaktadır.",
+          "en": "Through Akçakoca, Düzce has a roughly 22 km long coastline opening onto the Black Sea."
+        },
+        "url": "",
+        "label": {
+          "tr": "",
+          "en": ""
+        }
+      }
+    ],
     "photo_strip": []
   },
   "section_districts": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "8 İLÇE · 8 KARAKTER",
+      "en": "8 DISTRICTS · 8 CHARACTERS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'nin İlçeleri",
+      "en": "The Districts of Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de şehir merkezi yoğun nüfuslu ve kentsel bir yapıya sahipken, çevre ilçelerde tarım, orman, kırsal yerleşim, yayla ve turizm özellikleri daha belirgin hale gelir.",
+      "en": "While Düzce's city centre is densely populated and urban, agriculture, forest, rural settlement, plateau and tourism features become more pronounced in the surrounding districts."
     },
-    "items": [],
+    "items": [
+      {
+        "name": {
+          "tr": "Merkez",
+          "en": "Central"
+        },
+        "description": {
+          "tr": "Düzce'nin idari, ticari, eğitim ve şehir yaşamının ana merkezidir. İl nüfusunun büyük bölümü Merkez ilçede yaşamaktadır.",
+          "en": "The main centre of administration, commerce, education and city life in Düzce. Most of the province's population lives in the Central district."
+        }
+      },
+      {
+        "name": {
+          "tr": "Akçakoca",
+          "en": "Akçakoca"
+        },
+        "description": {
+          "tr": "Düzce'nin Karadeniz'e açılan kapısıdır. Sahilleri, kıyı yaşamı, balıkçılık ve turizm kimliğiyle ilin en bilinen ilçelerindendir.",
+          "en": "The gateway of Düzce to the Black Sea; one of the province's best-known districts with its beaches, coastal life, fishing and tourism identity."
+        }
+      },
+      {
+        "name": {
+          "tr": "Gölyaka",
+          "en": "Gölyaka"
+        },
+        "description": {
+          "tr": "Göl, yayla, orman ve doğa turizmi açısından Düzce'nin dikkat çeken ilçelerinden biridir.",
+          "en": "One of the notable districts of Düzce for lake, plateau, forest and nature tourism."
+        }
+      },
+      {
+        "name": {
+          "tr": "Kaynaşlı",
+          "en": "Kaynaşlı"
+        },
+        "description": {
+          "tr": "Dağlık çevresi ve İstanbul-Ankara ulaşım güzergâhına yakınlığı ile öne çıkar.",
+          "en": "Stands out with its mountainous surroundings and proximity to the Istanbul–Ankara transport corridor."
+        }
+      },
+      {
+        "name": {
+          "tr": "Çilimli",
+          "en": "Çilimli"
+        },
+        "description": {
+          "tr": "Düzce Ovası çevresindeki yerleşim yapısı, tarım ve sanayi faaliyetleriyle birlikte gelişen ilçelerden biridir.",
+          "en": "One of the districts developing around the Düzce Plain together with agriculture and industry."
+        }
+      },
+      {
+        "name": {
+          "tr": "Gümüşova",
+          "en": "Gümüşova"
+        },
+        "description": {
+          "tr": "Ulaşım bağlantıları ve sanayi faaliyetleri açısından Düzce'nin ekonomik yapısında önemli bir yere sahiptir.",
+          "en": "Holds an important place in Düzce's economic structure with its transport links and industrial activity."
+        }
+      },
+      {
+        "name": {
+          "tr": "Cumayeri",
+          "en": "Cumayeri"
+        },
+        "description": {
+          "tr": "Düzce'nin batı kesimindeki ilçelerinden biri olup doğa ve kırsal yaşam karakterini şehir bağlantılarıyla birlikte taşır.",
+          "en": "One of the districts in the western part of Düzce, combining a nature and rural life character with its connections to the city."
+        }
+      },
+      {
+        "name": {
+          "tr": "Yığılca",
+          "en": "Yığılca"
+        },
+        "description": {
+          "tr": "Daha düşük nüfus yoğunluğu, ormanlık alanları ve kırsal karakteriyle Düzce'nin doğa ağırlıklı ilçelerinden biridir.",
+          "en": "One of Düzce's nature-oriented districts, with lower population density, forested areas and a rural character."
+        }
+      }
+    ],
     "use_central": true
   },
   "section_culture": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "ŞEHRİ ANLATAN UNSURLAR",
+      "en": "ELEMENTS THAT TELL THE CITY"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'nin Simgeleri",
+      "en": "The Symbols of Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Karadeniz kıyısı, verimli ova, dağlar, yaylalar ve yeşil doğa Düzce'nin kimliğini birlikte oluşturur.",
+      "en": "The Black Sea coast, the fertile plain, mountains, plateaus and green nature together shape the identity of Düzce."
     },
     "feature": null,
-    "cards": []
+    "cards": [
+      {
+        "icon": "",
+        "title": {
+          "tr": "Karadeniz",
+          "en": "The Black Sea"
+        },
+        "description": {
+          "tr": "Akçakoca üzerinden Düzce'nin denizle buluşmasını temsil eder.",
+          "en": "Represents Düzce's meeting with the sea through Akçakoca."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Düzce Ovası",
+          "en": "The Düzce Plain"
+        },
+        "description": {
+          "tr": "Şehrin merkezindeki verimli ova, Düzce'nin doğal ve ekonomik kimliğinin önemli parçalarındandır.",
+          "en": "The fertile plain at the heart of the city is a key part of Düzce's natural and economic identity."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Dağlar ve Yaylalar",
+          "en": "Mountains and Plateaus"
+        },
+        "description": {
+          "tr": "Düzce'yi çevreleyen dağlar ve yüksek yaylalar şehrin doğa kimliğini oluşturur.",
+          "en": "The mountains and high plateaus surrounding Düzce form the city's natural identity."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Yeşil Düzce",
+          "en": "Green Düzce"
+        },
+        "description": {
+          "tr": "Ormanları, su kaynakları ve doğal alanları Düzce'nin en belirgin özelliklerindendir.",
+          "en": "Its forests, water sources and natural areas are among Düzce's most defining features."
+        }
+      }
+    ]
   },
   "section_daily": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "BUGÜNÜN DÜZCE'Sİ",
+      "en": "DÜZCE TODAY"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de Yaşam ve Ekonomi",
+      "en": "Life and Economy in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "İstanbul ile Ankara arasındaki ulaşım koridorunda yer alması, Karadeniz'e açılan Akçakoca ilçesi ve çevresindeki doğal alanları sayesinde farklı amaçlarla ziyaret edilebilen bir şehirdir.",
+      "en": "Located on the Istanbul–Ankara transport corridor, with the coastal district of Akçakoca opening onto the Black Sea and natural areas nearby, Düzce can be visited for many different purposes."
     },
-    "cards": []
+    "cards": [
+      {
+        "icon": "",
+        "title": {
+          "tr": "Tarım",
+          "en": "Agriculture"
+        },
+        "description": {
+          "tr": "Düzce Ovası ve çevresindeki tarım alanları ilin ekonomik yapısında önemli yer tutar. Fındık başta olmak üzere çeşitli tarımsal ürünler yetiştirilir.",
+          "en": "Agricultural areas in and around the Düzce Plain hold an important place in the provincial economy. Various crops, led by hazelnuts, are grown."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Sanayi",
+          "en": "Industry"
+        },
+        "description": {
+          "tr": "Düzce, İstanbul-Ankara ulaşım aksındaki konumu sayesinde üretim ve sanayi açısından gelişmiş bir yapıya sahiptir.",
+          "en": "Thanks to its position on the Istanbul–Ankara axis, Düzce has a developed structure in production and industry."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Ormancılık",
+          "en": "Forestry"
+        },
+        "description": {
+          "tr": "Dağlık ve ormanlık alanlar Düzce'nin doğal yapısında büyük yer tutar. Orman ürünleri ve ilgili faaliyetler bölgesel ekonomide önemlidir.",
+          "en": "Mountainous and forested areas occupy a large place in Düzce's natural makeup. Forest products and related activities matter to the regional economy."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Turizm",
+          "en": "Tourism"
+        },
+        "description": {
+          "tr": "Akçakoca sahilleri, yaylalar, göller, şelaleler, ormanlar ve doğa rotaları Düzce'nin turizm potansiyelini oluşturur.",
+          "en": "Akçakoca's beaches, plateaus, lakes, waterfalls, forests and nature routes form Düzce's tourism potential."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Eğitim",
+          "en": "Education"
+        },
+        "description": {
+          "tr": "Düzce Üniversitesi ve şehirdeki eğitim kurumları, Düzce'nin genç nüfus ve öğrenci yaşamına katkı sağlayan önemli unsurlardır.",
+          "en": "Düzce University and the city's educational institutions are important contributors to Düzce's young population and student life."
+        }
+      },
+      {
+        "icon": "",
+        "title": {
+          "tr": "Ulaşım",
+          "en": "Transport"
+        },
+        "description": {
+          "tr": "Düzce'nin İstanbul-Ankara hattına yakınlığı, şehrin ticari ve sosyal bağlantılarını güçlendiren en önemli avantajlarından biridir.",
+          "en": "Düzce's proximity to the Istanbul–Ankara line is one of the most important advantages strengthening the city's commercial and social connections."
+        }
+      }
+    ]
   },
   "section_faq": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "YOLA ÇIKMADAN",
+      "en": "BEFORE YOU SET OFF"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Hakkında Bilmeniz Gerekenler",
+      "en": "What You Should Know About Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "İlk kez ziyaret edeceklerin işine yarayan kısa ve net yanıt notları.",
+      "en": "Short, clear notes useful for first-time visitors."
     },
     "cards": []
   },

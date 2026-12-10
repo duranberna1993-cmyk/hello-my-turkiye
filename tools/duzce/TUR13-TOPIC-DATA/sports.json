@@ -17,7 +17,7 @@
       "en"
     ],
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (bilingual {tr,en} objects: en=null, not invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent source_id 81-sports-NNN on derived cards and source_sections",
     "note": "Yapılandırılmış kart alanları (kurslar, tesisler, üniversite, kulüpler, fikstür, başvuru) kaynakta doğrulanmış yapısal veri olmadığından boş; metinler source_sections altında aynen korundu. Branş/SSS kartları yalnız kaynak başlığıyla birebir eşleşenlerden türetildi."
   },
@@ -238,52 +238,61 @@
       "source_status": "published_in_export_unverified_facts"
     },
     "en_source": null,
-    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Düzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ]
   },
   "section_A_hero": {
     "eyebrow": {
       "tr": "HELLO MY TÜRKİYE · DÜZCE",
-      "en": null
+      "en": "HELLO MY TÜRKİYE · DÜZCE"
     },
     "title": {
       "tr": "Düzce'de Spor",
-      "en": null
+      "en": "Sports in Düzce"
     },
     "description": {
       "tr": "Futboldan basketbola, voleyboldan yüzmeye, okçuluktan dövüş sporlarına, bisikletten trekkinge kadar şehir, salon ve doğa sporlarının bir arada yaşandığı Düzce'yi sporun farklı branşlarıyla keşfedin. Spor Branşlarını Keşfet Spor Kurslarına Bak Düzce; şehir merkezindeki spor salonları, stadyum ve sahaların yanında ormanları, yaylaları, akarsuları, gölleri ve Karadeniz kıyısıyla farklı spor anlayışlarını aynı şehirde buluşturur. Profesyonel takım sporlarından bireysel branşlara, çocuk ve gençlik sporlarından açık hava aktivitelerine kadar geniş bir spor kültürü bulunmaktadır. Düzce'de spor yalnızca salonlarda yapılan bir aktivite değildir. Şehir çevresindeki orman yolları, yaylalar, yürüyüş parkurları, Melen havzası ve Akçakoca kıyıları doğa ve açık hava sporları açısından da önemli alanlar oluşturur. 25 Yaz Spor Okulu branşı 2026 Yaz Spor Okulları kapsamında Düzce'de 25 farklı branşta eğitim gerçekleştirildi. 75 Uzman antrenör 2026 Yaz Spor Okulları'nda 75 uzman antrenör görev aldı. 10.000 Çocuk ve genç Yaklaşık 10 bin çocuk ve gencin sporla buluşturulması hedeflendi. 13 km Büyük Melen rafting parkuru Cumayeri Dokuzdeğirmen'deki Büyük Melen üzerinde raftinge elverişli parkur. DÜZCE SPOR REHBERİ",
-      "en": null
+      "en": "Discover Düzce, where city, indoor and nature sports live side by side, through its different branches, from football to basketball, volleyball to swimming, archery to combat sports, cycling to trekking. Explore Sports Branches See Sports Courses Düzce, alongside the sports halls, stadium and pitches in the city centre, brings different understandings of sport together in one city with its forests, highlands, streams, lakes and Black Sea coast. There is a broad sports culture, from professional team sports to individual branches, from children's and youth sports to outdoor activities. Sport in Düzce is not only an indoor activity. The forest roads around the city, the highlands, walking trails, the Melen basin and the Akçakoca coast also form important areas for nature and outdoor sports. 25 Summer Sports School branches Under the 2026 Summer Sports Schools, training was carried out in 25 different branches in Düzce. 75 Expert coaches 75 expert coaches served in the 2026 Summer Sports Schools. 10,000 Children and young people Around 10 thousand children and young people were aimed to be brought together with sport. 13 km Büyük Melen rafting course A course suitable for rafting on the Büyük Melen at Dokuzdeğirmen, Cumayeri. DÜZCE SPORTS GUIDE"
     },
     "background_photo": null,
     "actions": []
   },
   "section_branches": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "BRANŞINI SEÇ · SPORA BAŞLA",
+      "en": "CHOOSE A SPORT · GET STARTED"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Spor Branşlarını Keşfet",
+      "en": "Which Sports Are Played in Düzce?"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de yapılabilen başlıca spor branşlarını ve bu branşların şehirdeki karşılığını tek sayfada keşfedin.",
+      "en": "Explore the main sports practised in Düzce and how each branch finds its place in the city, all on one page."
     },
     "cards": [
       {
         "icon": "",
         "title": {
           "tr": "Futbol",
-          "en": null
+          "en": "Football"
         },
         "description": {
           "tr": "Futbol, Düzce'nin en görünür takım sporlarından biridir. Düzcespor'un yanında altyapı, amatör kulüpler, okul takımları ve gençlik organizasyonları futbol kültürünü destekler.",
-          "en": null
+          "en": "Football is one of the most visible team sports in Düzce. Alongside Düzcespor, youth academies, amateur clubs, school teams and youth organizations support the football culture."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-003"
       },
@@ -291,16 +300,16 @@
         "icon": "",
         "title": {
           "tr": "Basketbol",
-          "en": null
+          "en": "Basketball"
         },
         "description": {
           "tr": "Basketbol; okul sporları, kulüpler, üniversite organizasyonları ve kapalı spor salonları üzerinden Düzce'de yapılan önemli salon sporlarından biridir.",
-          "en": null
+          "en": "Basketball is one of the notable indoor sports in Düzce, practised through school sports, clubs, university organizations and indoor sports halls."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-004"
       },
@@ -308,16 +317,16 @@
         "icon": "",
         "title": {
           "tr": "Voleybol",
-          "en": null
+          "en": "Volleyball"
         },
         "description": {
           "tr": "Voleybol okullarda, spor kulüplerinde, gençlik organizasyonlarında ve kapalı spor salonlarında yapılmaktadır.",
-          "en": null
+          "en": "Volleyball is played in schools, sports clubs, youth organizations and indoor sports halls."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-005"
       },
@@ -325,16 +334,16 @@
         "icon": "",
         "title": {
           "tr": "Karate, Tekvando ve Dövüş Sporları",
-          "en": null
+          "en": "Karate, Taekwondo and Combat Sports"
         },
         "description": {
           "tr": "Karate, taekwondo, judo, güreş, boks, kickboks, wushu, muay thai ve benzeri branşlar Düzce'nin kulüp ve gençlik sporları içinde yer almaktadır.",
-          "en": null
+          "en": "Karate, taekwondo, judo, wrestling, boxing, kickboxing, wushu, muay thai and similar branches take part in Düzce's club and youth sports."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-006"
       },
@@ -342,16 +351,16 @@
         "icon": "",
         "title": {
           "tr": "Okçuluk",
-          "en": null
+          "en": "Archery"
         },
         "description": {
           "tr": "Geleneksel ve modern okçuluk Düzce'de yapılan bireysel branşlar arasındadır. Düzce aynı zamanda ulusal düzeyde okçuluk organizasyonlarına ev sahipliği yapmaktadır.",
-          "en": null
+          "en": "Traditional and modern archery are among the individual branches practised in Düzce. Düzce also hosts archery organizations at national level."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-007"
       },
@@ -359,16 +368,16 @@
         "icon": "",
         "title": {
           "tr": "Bisiklet",
-          "en": null
+          "en": "Cycling"
         },
         "description": {
           "tr": "Düzce'nin kırsal yolları, ormanları ve doğal güzergâhları bisiklet kullanıcıları için farklı rotalar oluşturur.",
-          "en": null
+          "en": "Düzce's rural roads, forests and natural routes create different routes for cyclists."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-008"
       },
@@ -376,16 +385,16 @@
         "icon": "",
         "title": {
           "tr": "Atletizm ve Koşu",
-          "en": null
+          "en": "Athletics and Running"
         },
         "description": {
           "tr": "Şehir içindeki park alanlarından doğal parkurlara kadar koşu, yürüyüş ve atletizm için farklı ortamlar bulunmaktadır.",
-          "en": null
+          "en": "From park areas in the city to natural trails, there are different settings for running, walking and athletics."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-009"
       },
@@ -393,16 +402,16 @@
         "icon": "",
         "title": {
           "tr": "Yüzme",
-          "en": null
+          "en": "Swimming"
         },
         "description": {
           "tr": "Yüzme Düzce'de çocuklar, gençler ve yetişkinler tarafından yapılan önemli branşlardan biridir. Bahçeşehir Yüzme Havuzu ve Düzce Üniversitesi yarı olimpik yüzme havuzu öne çıkan tesislerdendir.",
-          "en": null
+          "en": "Swimming is one of the notable branches in Düzce, practised by children, young people and adults. Bahçeşehir Swimming Pool and the semi-Olympic pool of Düzce University are standout facilities."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-010"
       },
@@ -410,16 +419,16 @@
         "icon": "",
         "title": {
           "tr": "Kano ve Rafting",
-          "en": null
+          "en": "Canoeing and Rafting"
         },
         "description": {
           "tr": "Büyük Melen ve Melen havzası Düzce'nin su sporları açısından öne çıkan doğal alanlarıdır.",
-          "en": null
+          "en": "The Büyük Melen and the Melen basin are Düzce's standout natural areas for water sports."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-011"
       },
@@ -427,16 +436,16 @@
         "icon": "",
         "title": {
           "tr": "Tenis",
-          "en": null
+          "en": "Tennis"
         },
         "description": {
           "tr": "Düzce'de tenis kulüp, okul ve üniversite düzeyinde yapılmaktadır. Düzce Tenis Kulübü çeşitli organizasyonlara ev sahipliği yapmaktadır.",
-          "en": null
+          "en": "Tennis in Düzce is played at club, school and university level. Düzce Tennis Club hosts various organizations."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-014"
       },
@@ -444,16 +453,16 @@
         "icon": "",
         "title": {
           "tr": "🛶 Büyük Melen'de Rafting ve Kano",
-          "en": null
+          "en": "🛶 Rafting and Canoeing on the Büyük Melen"
         },
         "description": {
           "tr": "Düzce'nin en önemli doğa sporları noktalarından biri Cumayeri Dokuzdeğirmen'deki Büyük Melen Nehri'dir. DÜZCE • CUMAYERİ • DOKUZDEĞİRMEN",
-          "en": null
+          "en": "One of Düzce's most important nature sports spots is the Büyük Melen River at Dokuzdeğirmen, Cumayeri. DÜZCE • CUMAYERİ • DOKUZDEĞİRMEN"
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-023"
       },
@@ -461,16 +470,16 @@
         "icon": "",
         "title": {
           "tr": "🏟️ Stadyum ve Futbol Alanları",
-          "en": null
+          "en": "🏟️ Stadium and Football Grounds"
         },
         "description": {
           "tr": "Şıralık başta olmak üzere futbol müsabakaları ve spor organizasyonları için kullanılan alanlar.",
-          "en": null
+          "en": "Areas used for football matches and sports organizations, especially Şıralık."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-048"
       },
@@ -478,16 +487,16 @@
         "icon": "",
         "title": {
           "tr": "🏊 Yüzme Havuzları",
-          "en": null
+          "en": "🏊 Swimming Pools"
         },
         "description": {
           "tr": "Düzce'de kamu ve üniversite tesislerinde yüzme faaliyetleri gerçekleştirilmektedir.",
-          "en": null
+          "en": "Swimming activities in Düzce take place at public and university facilities."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-050"
       },
@@ -495,16 +504,16 @@
         "icon": "",
         "title": {
           "tr": "🎾 Tenis Kortları",
-          "en": null
+          "en": "🎾 Tennis Courts"
         },
         "description": {
           "tr": "Düzce'de tenis kulüpleri, okul sporları ve üniversite tesislerinde tenis faaliyetleri gerçekleştirilmektedir.",
-          "en": null
+          "en": "Tennis activities in Düzce take place in tennis clubs, school sports and university facilities."
         },
         "url": "",
         "label": {
-          "tr": "",
-          "en": null
+          "tr": "İncele",
+          "en": "Explore"
         },
         "source_id": "81-sports-051"
       }
@@ -512,96 +521,254 @@
   },
   "section_courses": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "SPORA İLK ADIM",
+      "en": "FIRST STEP INTO SPORT"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Spor Kursları ve Kayıtlar",
+      "en": "Sports Courses and Registrations"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de spor kurslarına ve gençlik spor faaliyetlerine başvururken resmi kurumların güncel duyurularını takip etmek en güvenli yöntemdir.",
+      "en": "The safest way to apply for sports courses and youth sports activities in Düzce is to follow the current announcements of the official institutions."
     },
     "cards": [],
     "hint": {
-      "tr": "",
-      "en": null
+      "label": {
+        "tr": "GSB Spor Okulları",
+        "en": "GSB Sports Schools"
+      },
+      "text": {
+        "tr": "2026 Yaz Spor Okulları 6-18 yaş arası çocuk ve gençlere yönelik ücretsiz spor eğitimleri sundu.",
+        "en": "The 2026 Summer Sports Schools offered free sports training for children and young people aged 6–18."
+      }
     }
   },
   "section_facilities": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "GERÇEK TESİSLER · KAPSAM VE KULLANIM",
+      "en": "REAL FACILITIES · SCOPE AND USE"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'deki Spor Tesisleri",
+      "en": "Sports Facilities in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Sporun gelişmesinde tesis altyapısı büyük önem taşır. Düzce'de kamu, belediye ve üniversite tarafından kullanılan farklı spor alanları bulunmaktadır.",
+      "en": "Facility infrastructure plays a major role in the development of sport. Düzce has different sports areas used by public institutions, the municipality and the university."
     },
-    "cards": []
+    "cards": [
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Stadyum ve Futbol Sahaları",
+          "en": "Stadium and Football Grounds"
+        },
+        "description": {
+          "tr": "Şıralık başta olmak üzere futbol müsabakaları ve spor organizasyonları için kullanılan alanlar.",
+          "en": "Areas used for football matches and sports events, led by the Şıralık area."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-048"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Salon Sporları Tesisleri",
+          "en": "Indoor Sports Halls"
+        },
+        "description": {
+          "tr": "Basketbol, voleybol, hentbol ve farklı salon sporlarının yapılabildiği tesisler.",
+          "en": "Venues where basketball, volleyball, handball and other indoor sports can be played."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-049"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Yüzme Havuzları",
+          "en": "Swimming Pools"
+        },
+        "description": {
+          "tr": "Düzce'de kamu ve üniversite tesislerinde yüzme faaliyetleri gerçekleştirilmektedir.",
+          "en": "Swimming activities in Düzce take place in public and university facilities."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-050"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Tenis Kortları",
+          "en": "Tennis Courts"
+        },
+        "description": {
+          "tr": "Düzce'de tenis kulüpleri, okul sporları ve üniversite tesislerinde tenis faaliyetleri gerçekleştirilmektedir.",
+          "en": "Tennis activities in Düzce take place at clubs, school sports and university facilities."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-051"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Fitness ve Spor Salonları",
+          "en": "Fitness Centres"
+        },
+        "description": {
+          "tr": "Merkez ve Konuralp çevresinde çok sayıda özel fitness ve spor salonu bulunmaktadır.",
+          "en": "There are many private fitness and sports centres around the centre and Konuralp."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-052"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Doğa Sporları Alanları",
+          "en": "Outdoor Sports Areas"
+        },
+        "description": {
+          "tr": "Yaylalar, ormanlar, parkurlar ve doğal alanlar yürüyüş, bisiklet, oryantiring ve outdoor faaliyetlerine olanak sağlar.",
+          "en": "Plateaus, forests, trails and natural areas allow walking, cycling, orienteering and outdoor activities."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-053"
+      },
+      {
+        "icon": "",
+        "band": "",
+        "location": "",
+        "title": {
+          "tr": "Çocuk ve Gençlik Sporları",
+          "en": "Children and Youth Sports"
+        },
+        "description": {
+          "tr": "Düzce'de çocuk ve gençlerin spora başlaması için Gençlik ve Spor İl Müdürlüğü, belediye ve kulüpler tarafından farklı çalışmalar yürütülmektedir.",
+          "en": "The Provincial Directorate of Youth and Sports, the municipality and clubs run various programmes to help children and young people take up sport in Düzce."
+        },
+        "url": "",
+        "label": {
+          "tr": "İncele",
+          "en": "Explore"
+        },
+        "source_id": "81-sports-054"
+      }
+    ]
   },
   "section_university": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "KAMPÜSTE HAREKET",
+      "en": "MOVEMENT ON CAMPUS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Üniversitesi Spor Tesisleri",
+      "en": "Düzce University Sports"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce Üniversitesi Konuralp Yerleşkesi içerisinde öğrencilerin ve personelin kullanabildiği geniş bir spor altyapısı bulunmaktadır.",
+      "en": "The Konuralp Campus of Düzce University offers a broad sports infrastructure available to students and staff."
     },
     "cards": []
   },
   "section_clubs": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "ŞEHRİN TAKIMLARI",
+      "en": "CITY TEAMS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'deki Spor Kulüpleri",
+      "en": "Clubs and Teams in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de farklı yaş ve seviyelerde faaliyet gösteren spor kulüpleri bulunmaktadır.",
+      "en": "Düzce is home to sports clubs active at different ages and levels."
     },
     "cards": [],
-    "story": null
+    "story": {
+      "kicker": {
+        "tr": "ŞEHRİN TAKIMI",
+        "en": "THE CITY TEAM"
+      },
+      "title": {
+        "tr": "Düzcespor",
+        "en": "Düzcespor"
+      },
+      "description": {
+        "tr": "Düzcespor, şehrin futbol kültürünün en önemli temsilcilerinden biridir. Kulübün profesyonel takımının yanında altyapı yapılanması da Düzce futbolunun geleceği açısından önem taşımaktadır.",
+        "en": "Düzcespor is one of the most important representatives of the city's football culture. Alongside the club's professional team, its youth structure is also important for the future of Düzce football."
+      },
+      "url": "",
+      "label": {
+        "tr": "",
+        "en": ""
+      }
+    }
   },
   "section_fixtures": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "MAÇ GÜNÜ · GÜNCEL BİLGİ",
+      "en": "MATCH DAY · CURRENT INFO"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de Spor Etkinlikleri",
+      "en": "Sports Events in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Spor etkinlikleri yıl boyunca değişmektedir. Okul sporları, gençlik müsabakaları, turnuvalar, yüzme etkinlikleri, tenis organizasyonları ve doğa sporları organizasyonları takip edilebilir.",
+      "en": "Sports events change throughout the year. School sports, youth competitions, tournaments, swimming events, tennis and outdoor sports events can be followed."
     },
     "cards": []
   },
   "section_outdoors": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "DENİZ VE NEHİR · SU SPORLARI",
+      "en": "SEA AND RIVER · WATER SPORTS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de Su Sporları ve Doğada Hareket",
+      "en": "Water Sports and Outdoor Activity in Düzce"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Büyük Melen ve Melen havzası Düzce'nin su sporları açısından öne çıkan doğal alanlarıdır.",
+      "en": "The Büyük Melen and the Melen basin are the standout natural areas for water sports in Düzce."
     },
     "cards": [],
     "photo_url": "",
@@ -610,27 +777,27 @@
   },
   "section_applications": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "HANGİ İŞLEM İÇİN NEREYE?",
+      "en": "WHICH PROCEDURE, WHERE?"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Hızlı Başvuru ve Sporcu İşlemleri",
+      "en": "Quick Applications and Athlete Procedures"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Hello My Türkiye olarak kayıt ve tesis bilgileri konusunda mümkün olduğunca resmî kurum bağlantılarını kullanıyoruz.",
+      "en": "As Hello My Türkiye, we use official institutional links wherever possible for registration and facility information."
     },
     "cards": []
   },
   "section_faq": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "PRATİK BİLGİLER",
+      "en": "PRACTICAL INFO"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'de Spor Hakkında Bilinmesi Gerekenler",
+      "en": "What You Should Know About Sport in Düzce"
     },
     "description": {
       "tr": "",
@@ -640,11 +807,11 @@
       {
         "question": {
           "tr": "Kimler İçin?",
-          "en": null
+          "en": "Who Is It For?"
         },
         "answer": {
           "tr": "Takım sporları",
-          "en": null
+          "en": "Team sports"
         },
         "source_id": "81-sports-060"
       }
@@ -652,16 +819,16 @@
   },
   "section_districts": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "8 İLÇE · TEK DÜZCE REHBERİ",
+      "en": "8 DISTRICTS · ONE DÜZCE GUIDE"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "İlçenizde Spor Yapabileceğiniz Yerleri Bulun",
+      "en": "Find Where to Do Sport in Your District"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'nin her ilçesinin doğal ve sportif karakteri birbirinden farklıdır.",
+      "en": "Each district of Düzce has its own natural and sporting character."
     },
     "items": []
   },

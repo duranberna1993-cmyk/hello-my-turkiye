@@ -24,7 +24,7 @@ sunucuya kurulum yapılmamıştır. ChatGPT bağımsız denetimi ve kullanıcı 
 | about.json | `data/about/bartin.json` (sayfa şeması) | 65+ kaynak bölümü | `81-about-NNN` |
 | economy.json | `data/economy/bartin.json` (sayfa şeması) | kaynak bölümleri | `81-economy-NNN` |
 | municipality.json | `data/municipality/bartin.json` (sayfa şeması, plate 81) | kaynak bölümleri | `81-municipality-NNN` |
-| places.json | 82 legacy kayıt aynen | 82 kayıt | `81-places-RNNN` |
+| places.json | `data/places/bartin.json` (hmt-places-city-v1) | 82 kayıt | `81-places-RNNN` |
 | restaurants.json | bilinçli boş (kaynak gövdesi yok; işletme uydurulmaz) | — | — |
 | accommodation.json | bilinçli boş (kaynak gövdesi yok; işletme uydurulmaz) | — | — |
 
@@ -39,10 +39,22 @@ sunucuya kurulum yapılmamıştır. ChatGPT bağımsız denetimi ve kullanıcı 
 
 ## TR/EN eşitlik durumu
 
-- Kaynak dışa aktarımda EN sayfa gövdeleri boştu (restaurants/accommodation/economy EN tamamen
-  boş; diğer konularda EN sayfa yok). Bu nedenle EN metinleri **üretilmedi** (`en` tarafında
-  metin alanları `null`, yapı ve kimlikler TR ile birebir aynadır; `en_status: pending_translation`).
-- EN çevirisi kullanıcı onaylı çeviri paketi veya sonraki turda yapılacaktır; otomatik uydurma yok.
+- **Tur 13 son aşama güncellemesi:** TR özgün metinlerin tamamı EN'ye çevrildi; dolu TR / boş EN
+  çifti kalmadı (doğrulama taraması: 0). Tüm 11 dosyada `tur13_candidate_meta.en_status:
+  translated_pending_review` (editoryal onay bekler; uydurma içerik yoktur).
+- places.json, Bartın'ın gerçek sözleşmesine dönüştürüldü: `{schema, province, total, records[],
+  editorial}`; record alanları `{id, name, district, category, description_tr, description_en,
+  source_row, distance_as_written, photo_candidate, photo_shared_by_source_rows, verified}`.
+  Kategori dağılımı: history 5, museum 1, culture 10, nature 66. `81-places-RNNN` kimlikleri korundu.
+- history/events/beaches/education kök şema alanları Bartın verisiyle karşılaştırılarak tamamlandı
+  (`schema`, `province`, beaches `coastal:true`, education `faq/numbers/seo/travel` — değer
+  uydurulmadan Bartın türlerinde boş).
+- economy/sports/about/municipality renderer'ın tükettiği gerçek alanlara yerleştirildi
+  (`section_A_hero`, facilities 7 kart, rakamlar 8 stats, osb 5 district, sanayi 9 İSO kartı,
+  about facts/events/cards/districts, municipality B/C/F/G/H/I bölümleri); `meta`'ya renderer
+  alanları eklendi (`city_slug/city_name/languages`, municipality `province/plate:81`).
+- Etkinlik kartları (`tr.cards`) bilinçli boştur: Düzce kaynağında tarih/mekân içeren gerçek
+  etkinlik kaydı yoktur; uydurma yapılmaz. Paneller ve 31 deneyim bölümü TR+EN doludur.
 
 ## Doğrulanmamış içerik işaretlemesi
 
@@ -51,6 +63,11 @@ sunucuya kurulum yapılmamıştır. ChatGPT bağımsız denetimi ve kullanıcı 
 - `photo_references` içindeki 185 fotoğraf referansı `verified:false` ile korunur; renderer
   `image_file` alanına, medya repo dizinine yerleştirilip içerik/lisans onayı verilmeden yazılmaz.
 - Sayısal yapılar (economy stats/bars, plaj tesis öznitelikleri, etkinlik tarih/durum kartları)
+- Diğer bilinçli boşlar: sports hero background_photo ve kart icon/url'leri, economy filyos
+  photo_*, about feature/photo_strip, municipality B left_column (başkan fotoğrafı yok),
+  E callout_box+cards, F left_grid/right_showcase, G/I button URL'leri (yalnız `duzce.bel.tr`
+  resmî alan adı kaynakta URL yokken kullanılmıştır), history hero image_file (doğrulanmış kapak
+  fotoğrafı yok), restaurants/accommodation stub'ları.
   bağımsız doğrulama olmadığından bilinçli boştur; metinler `source_sections` altında aynen saklanır.
 - Chrome (sayfa mobilyası) metinleri 5+ sayfada tekrar eden 11 dize olarak filtrelenmiştir;
   emoji süslemeleri bölüm `source_motifs` alanında ayrı tutulur.

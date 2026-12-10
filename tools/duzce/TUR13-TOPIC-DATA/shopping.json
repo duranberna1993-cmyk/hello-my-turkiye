@@ -11,7 +11,7 @@
       "en"
     ],
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (EN pages empty in source export; structure + record IDs mirrored, no EN text invented)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent, language-shared; 81-<topic>-NNN; file names, order, titles and URLs are not identities",
     "photos": "photo_references preserved as source candidates; verified=false; not mapped into renderer image_file until media is placed and approved",
     "topic": "shopping",
@@ -475,352 +475,352 @@
     ]
   },
   "en": {
-    "title": null,
-    "summary": null,
-    "content": null,
-    "editorial_status": null,
+    "title": "Düzce Shopping",
+    "summary": "Review the standout shopping points for shopping in central Düzce, touring the stores, evaluating dining options and spending time with the family.",
+    "content": "Review the standout shopping points for shopping in central Düzce, touring the stores, evaluating dining options and spending time with the family.",
+    "editorial_status": "draft_unverified_facts",
     "sections": [
       {
         "id": "81-shopping-001",
-        "heading": null,
+        "heading": "Düzce Shopping Centres (Malls)",
         "paragraphs": [
-          null,
-          null
+          "Review the standout shopping points for shopping in central Düzce, touring the stores, evaluating dining options and spending time with the family.",
+          "İSTANBUL CADDESİ · CITY CENTRE · SHOPPING MALL"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-002",
-        "heading": null,
+        "heading": "Krempark Shopping Mall Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Krempark Shopping Mall, on İstanbul Caddesi in central Düzce, is one of the known shopping centres. Thanks to its central location you can easily add it to your in-city shopping plan. It is ideally located for visitors who want to evaluate clothing, daily needs and different store options. Shopping together with the surrounding street and central businesses makes it a convenient starting point for those who want to spend time in the city centre and continue to other spots.",
+          "Address: Kültür Mahallesi, İstanbul Caddesi No: 116, Central Düzce",
+          "Get Directions →",
+          "AKÇAKOCA · ZONGULDAK · ROAD · SHOPPING MALL"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-003",
-        "heading": null,
+        "heading": "ÖzdilekPark Shopping Mall Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "ÖzdilekPark Shopping Mall Düzce is located in the Hamidiye neighbourhood. With its position on the Düzce–Akçakoca–Zonguldak road route, it is one of the shopping centres that those planning travel by car can consider. In Özdilek's shopping concept, alongside clothing and home textile products, there are dining options such as a supermarket, café and restaurant. The cinema option at the Düzce branch also attracts visitors' interest. For families and groups of friends who want to combine shopping with a meal or a film plan, it offers the chance to evaluate different needs within the same visit. Check the film showtimes, the store list and current opening hours before going.",
+          "Address: Hamidiye Mahallesi, 1247. Sokak No: 7, Düzce",
+          "Get Directions →",
+          "İSTANBUL CADDESİ · CITY CENTRE · SHOPPING MALL"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-004",
-        "heading": null,
+        "heading": "Royal Gold Shopping Mall Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "Royal Gold Shopping Mall is one of the shopping points on İstanbul Caddesi in central Düzce. Its central location is an advantage for visitors who want to plan shopping together with the other businesses on the street. Those who want to discover stores in clothing, accessories and different retail categories can create their own shopping route by checking the current store list before their visit. For visitors looking for stores of well-known brands, verification at store level is also useful; brand availability can change over time. You can also add the nearby stores and other shopping stops in the city centre to the same trip.",
+          "Location: İstanbul Caddesi, Central Düzce",
+          "Get Directions →",
+          "AKINLAR · CITY CENTRE · SHOPPING MALL"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-005",
-        "heading": null,
+        "heading": "DMall Shopping Mall Düzce",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null
+          "DMall Shopping Mall, located in Düzce's Akınlar area, is the LARGEST shopping centre in the Western Black Sea. It is one of the standout addresses for those who want to evaluate different store categories, shopping options and dining points within a single visit. It is among the notable centres that visitors looking for a comprehensive shopping experience in the Western Black Sea can examine. Since the number of stores and the brand list may change over time, instead of giving an unverified figure, we recommend checking the current store guide before your visit. That way you can find out in advance whether the brand or product category you are looking for is present in the mall.",
+          "Address: Akınlar Mahallesi, 2580. Cadde, Düzce",
+          "Get Directions →",
+          "CITY CENTRE AND LOCAL MARKETS"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-006",
-        "heading": null,
+        "heading": "Düzce Bazaars and Shopping Streets",
         "paragraphs": [
-          null,
-          null
+          "Discover the street stores, daily shopping points and local markets.",
+          "CITY CENTRE"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-007",
-        "heading": null,
+        "heading": "İstanbul Caddesi and Düzce Bazaar",
         "paragraphs": [
-          null,
-          null,
-          null
+          "İstanbul Caddesi is one of the important shopping routes in central Düzce for those who want to discover stores and various city businesses. You can shop along the street, examine the surrounding businesses and combine your trip route with the other stops in the city centre. Since business addresses and opening hours may change, it is recommended to check them before your visit.",
+          "Directions to the Street →",
+          "DAILY SHOPPING"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-008",
-        "heading": null,
+        "heading": "Drapers' Shops and Neighbourhood Markets",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Neighbourhood markets and drapers' shops in Düzce can be considered for daily needs, household goods, clothing and local products that vary by season. The days and locations of the markets may differ from one neighbourhood to another. When planning your shopping, check the current market locations and operating days.",
+          "Search Nearby Markets →",
+          "AKÇAKOCA"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-009",
-        "heading": null,
+        "heading": "Akçakoca Yukarı Mahalle Local Market",
         "paragraphs": [
-          null,
-          null,
-          null
+          "In Akçakoca, this historic market, notable for its traditional architecture, is a regular stop for both district residents and visitors to Akçakoca with its handicrafts and local flavours. The Yukarı Mahalle Local Market, one of the important addresses of traditions kept alive from the past to the present, brings Akçakoca's cultural heritage and regional values together with its visitors.",
+          "Get Directions →",
+          "LOCAL PRODUCTION"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-010",
-        "heading": null,
+        "heading": "Düzce Local Product Sales Points",
         "paragraphs": [
-          null,
-          null,
-          null
+          "For hazelnuts, rice, honey, local foods and handicrafts, you can research the sales points in the city centre and local producers in the districts. Asking the seller about the product's place of production and content makes your regional shopping experience more informed.",
+          "See Regional Products →",
+          "WHAT TO BRING HOME FROM DÜZCE?"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-011",
-        "heading": null,
+        "heading": "Düzce's Regional Products",
         "paragraphs": [
-          null
+          "Get to know the products you can taste on your Düzce trip, gift to your loved ones or research from local producers."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-012",
-        "heading": null,
+        "heading": "Akçakoca Yellow Hazelnut",
         "paragraphs": [
-          null
+          "Akçakoca Yellow Hazelnut (also known as Mincane) is a special hazelnut variety grown in limited areas of Düzce's Akçakoca district, registered as a geographical indication of the designation-of-origin type on 27.02.2019. When you visit Akçakoca, you must try it."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-013",
-        "heading": null,
+        "heading": "Konuralp Rice",
         "paragraphs": [
-          null
+          ""
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-014",
-        "heading": null,
+        "heading": "Düzce Chestnut",
         "paragraphs": [
-          null
+          ""
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-015",
-        "heading": null,
+        "heading": "Düzce Chestnut Gourd",
         "paragraphs": [
-          null
+          ""
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-016",
-        "heading": null,
+        "heading": "Hazelnut Tahini Halva",
         "paragraphs": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "",
+          "Discover Other Products →",
+          "Other regional products:",
+          "Düzce Grape Must, Sugarcane Molasses, Düzce Acıka and other regional flavours you can find from local producers.",
+          "Special product:",
+          "When learning about the Düzce Knife, check the product's intended use and terms of sale.",
+          "DÜZCE'S DISTRICTS"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-017",
-        "heading": null,
+        "heading": "Shopping and Regional Products by District",
         "paragraphs": [
-          null
+          "By clicking each district's card you can open location search and directions on the map. Research local producers, markets and regional product sales points."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-018",
-        "heading": null,
+        "heading": "Akçakoca →",
         "paragraphs": [
-          null,
-          null
+          "Hazelnuts, local foods, handicrafts and local markets. You can combine your shopping route with your shore trip and research current sales points on the map.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-019",
-        "heading": null,
+        "heading": "Konuralp →",
         "paragraphs": [
-          null,
-          null
+          "Konuralp rice and local agricultural products. Research the producers, sales points and businesses where you can obtain regional products.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-020",
-        "heading": null,
+        "heading": "Yığılca →",
         "paragraphs": [
-          null,
-          null
+          "Honey, village products and local producers. Plan your shopping by asking the seller about the product's place of production and content.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-021",
-        "heading": null,
+        "heading": "Cumayeri →",
         "paragraphs": [
-          null,
-          null
+          "Local production, seasonal agricultural products and regional shopping options. Review the businesses and markets in the district centre.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-022",
-        "heading": null,
+        "heading": "Gölyaka →",
         "paragraphs": [
-          null,
-          null
+          "Village products, local producers and regional shopping options. Check the sales points along your trip route on the map.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-023",
-        "heading": null,
+        "heading": "Gümüşova →",
         "paragraphs": [
-          null,
-          null
+          "Research local production and regional product options. Discover the businesses in the district centre and the surrounding sales points.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-024",
-        "heading": null,
+        "heading": "Çilimli →",
         "paragraphs": [
-          null,
-          null
+          "Local agriculture, seasonal products and regional shopping options. Research the current locations of sellers and producers.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-025",
-        "heading": null,
+        "heading": "Kaynaşlı →",
         "paragraphs": [
-          null,
-          null
+          "Regional production and local products. Add the district's businesses, markets and shopping points to your trip plan.",
+          "Open on the Map and Get Directions ↗"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-026",
-        "heading": null,
+        "heading": "Central Düzce →",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Shopping malls, İstanbul Caddesi, bazaars, stores and daily shopping points. Create your shopping route in the city centre.",
+          "Open on the Map and Get Directions ↗",
+          "EXPLORE MORE OF DÜZCE"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-027",
-        "heading": null,
+        "heading": "Where to Go After Shopping?",
         "paragraphs": [
-          null,
-          null
+          "Move on to the other guide pages on Hello My Türkiye that will complete your Düzce trip.",
+          "DINING"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-028",
-        "heading": null,
+        "heading": "Düzce Restaurants",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Review breakfast, local dishes, kebabs, pide, cafés and different dining options.",
+          "Discover Restaurants →",
+          "ACCOMMODATION"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-029",
-        "heading": null,
+        "heading": "Düzce Hotels",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Research accommodation options and their locations suitable for your trip plan.",
+          "Discover Hotels →",
+          "TRIPS"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-030",
-        "heading": null,
+        "heading": "Places to Visit in Düzce",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Discover nature, history, district trips and places worth visiting.",
+          "See Places to Visit →",
+          "SEARCH"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-031",
-        "heading": null,
+        "heading": "Find the Information You Are Looking For",
         "paragraphs": [
-          null,
-          null
+          "Type the name of the business, hotel, restaurant or place to visit into the site search field above.",
+          "Site Home Page →"
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       },
       {
         "id": "81-shopping-032",
-        "heading": null,
+        "heading": "Do You Have a Business in Düzce?",
         "paragraphs": [
-          null,
-          null,
-          null
+          "Take advantage of promotion opportunities on Hello My Türkiye for stores, local producers and regional product sellers.",
+          "Contact →",
+          "Business information, store numbers, products and opening hours may change over time. Verify business information before publishing. Photos may be representative."
         ],
         "links": [],
-        "source_motifs": null
+        "source_motifs": []
       }
     ],
     "sources": [
       {
         "url": "https://www.google.com/search?q=D%C3%BCzce+y%C3%B6resel+%C3%BCr%C3%BCnler",
-        "source_label": null
+        "source_label": "Discover Other Products →"
       }
     ]
   }

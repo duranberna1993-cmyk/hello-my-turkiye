@@ -13,7 +13,7 @@
     "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
     "generated_from_commit": "adef030",
     "content_status": "unverified_source_segmentation (mechanical; no facts added)",
-    "en_status": "pending_translation (EN 9064 kaynakta boş; en=null, uydurulmadı)",
+    "en_status": "translated_pending_review",
     "id_pattern": "permanent source_id 81-economy-NNN in source_sections",
     "note": "stats/bars/chambers gibi sayısal yapılar bağımsız TÜİK doğrulaması olmadan doldurulmaz; metinler source_sections altında aynen korundu."
   },
@@ -49,26 +49,35 @@
       "source_status": "published_in_export_unverified_facts"
     },
     "en_source": null,
-    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs"
+    "segmentation": "chrome-filtered (page furniture in >=5 exported pages removed); heading-aligned; standalone emoji kept in section source_motifs",
+    "city_slug": "duzce",
+    "city_name": {
+      "tr": "Düzce",
+      "en": "Düzce"
+    },
+    "languages": [
+      "tr",
+      "en"
+    ]
   },
   "section_A_hero": {
     "eyebrow": {
       "tr": "HELLO MY TÜRKİYE · DÜZCE",
-      "en": null
+      "en": "HELLO MY TÜRKİYE · DÜZCE"
     },
     "title": {
       "tr": "Üreten Bir Şehir",
-      "en": null
+      "en": "A City That Produces"
     },
     "description": {
       "tr": "Düzce ekonomisi; organize sanayi bölgeleri, büyük üretim tesisleri, KOBİ'ler, tarım, ticaret ve lojistik faaliyetlerinin birlikte oluşturduğu çok katmanlı bir yapıya sahip. Şehrin İstanbul ve Ankara arasındaki konumu, üretim ve ticaret bağlantılarını destekleyen önemli unsurlardan biri.",
-      "en": null
+      "en": "Düzce's economy has a multi-layered structure formed together by organized industrial zones, large production facilities, SMEs, agriculture, trade and logistics activities. The city's position between Istanbul and Ankara is one of the important elements supporting production and trade connections."
     },
     "background_photo": null,
     "actions": [],
     "claim": {
-      "tr": "",
-      "en": null
+      "tr": "Sanayi, tarım, ticaret ve lojistik bir arada üreten bir şehir.",
+      "en": "A city that produces with industry, agriculture, trade and logistics together."
     }
   },
   "nav": {
@@ -80,69 +89,406 @@
   },
   "section_rakamlar": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "RESMÎ VERİLERLE",
+      "en": "WITH OFFICIAL DATA"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Rakamlarla Düzce ekonomisi",
+      "en": "Düzce's economy in numbers"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce ekonomisinin ve üretim yapısının ölçeğini resmî kayıtlara dayanan temel göstergelerle tanıyın.",
+      "en": "Get to know the scale of Düzce's economy and production base through key indicators drawn from official records."
     },
-    "stats": [],
+    "stats": [
+      {
+        "value": "469,1 ha",
+        "label": {
+          "tr": "Düzce OSB alanı",
+          "en": "Düzce OIZ area"
+        },
+        "note": {
+          "tr": "95 sanayi parseli",
+          "en": "95 industrial parcels"
+        }
+      },
+      {
+        "value": "81 ha",
+        "label": {
+          "tr": "Düzce II. OSB alanı",
+          "en": "Düzce II. OIZ area"
+        },
+        "note": {
+          "tr": "16 sanayi parseli",
+          "en": "16 industrial parcels"
+        }
+      },
+      {
+        "value": "323 ha",
+        "label": {
+          "tr": "Gümüşova OSB alanı",
+          "en": "Gümüşova OIZ area"
+        },
+        "note": {
+          "tr": "157 sanayi parseli",
+          "en": "157 industrial parcels"
+        }
+      },
+      {
+        "value": "85,29 ha",
+        "label": {
+          "tr": "Çilimli OSB alanı",
+          "en": "Çilimli OIZ area"
+        },
+        "note": {
+          "tr": "40 sanayi parseli",
+          "en": "40 industrial parcels"
+        }
+      },
+      {
+        "value": "88,5 ha",
+        "label": {
+          "tr": "Akçakoca Demir-Çelik İhtisas OSB alanı",
+          "en": "Akçakoca Iron–Steel Specialized OIZ area"
+        },
+        "note": {
+          "tr": "36 sanayi parseli",
+          "en": "36 industrial parcels"
+        }
+      },
+      {
+        "value": "9",
+        "label": {
+          "tr": "2025 İSO 500 listesindeki Düzce kuruluşu",
+          "en": "Düzce companies on the 2025 ISO 500 list"
+        },
+        "note": {
+          "tr": "2025 verileri",
+          "en": "2025 data"
+        }
+      },
+      {
+        "value": "103.000 ton/yıl",
+        "label": {
+          "tr": "Beyaz et üretimi",
+          "en": "White meat production"
+        },
+        "note": {
+          "tr": "7.042.939 broiler tavuğu",
+          "en": "7,042,939 broiler chickens"
+        }
+      },
+      {
+        "value": "95 milyon adet/yıl",
+        "label": {
+          "tr": "Yumurta üretimi",
+          "en": "Egg production"
+        },
+        "note": {
+          "tr": "336.531 yumurta tavuğu",
+          "en": "336,531 laying hens"
+        }
+      }
+    ],
     "fineprint": {
-      "tr": "",
-      "en": null
+      "tr": "OSB parsel bilgileri OSBÜK kayıtlarına göre; büyük sanayi kuruluşları 2025 İSO 500 verilerinde Düzce'de üretimi bulunan kuruluşlara göre hazırlanmıştır. Firma sıralaması Düzce fabrika büyüklüğü sıralaması değildir. Ekonomik ve üretim verileri zaman içinde güncellenebilir.",
+      "en": "OSB parcel figures follow OSBÜK records; major industrial companies follow the 2025 ISO 500 list of companies with production in Düzce. The ordering is not a ranking of factory size in Düzce. Economic and production figures may be updated over time."
     }
   },
   "section_osb": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "5 OSB · ÜRETİM HARİTASI",
+      "en": "5 OIZs · PRODUCTION MAP"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "İlçeler, OSB ve üretim",
+      "en": "Districts, OIZs and production"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "OSBÜK güncel kayıtlarında Düzce'de işletmede olan Düzce OSB, Düzce II. OSB, Gümüşova OSB ve Çilimli OSB ile altyapı hazırlığı süren Akçakoca Demir-Çelik İhtisas OSB bulunuyor.",
+      "en": "Current OSBÜK records list Düzce OIZ, Düzce II. OIZ, Gümüşova OIZ and Çilimli OIZ in operation, plus the Akçakoca Iron–Steel Specialized OIZ under infrastructure preparation."
     },
-    "districts": []
+    "districts": [
+      {
+        "name": {
+          "tr": "Düzce OSB",
+          "en": "Düzce OIZ"
+        },
+        "subtitle": {
+          "tr": "Merkez · işletmede",
+          "en": "Central · in operation"
+        },
+        "description": {
+          "tr": "Merkezde bulunan ana organize sanayi bölgelerinden biri. Alan: 469,1 ha · 95 sanayi parseli.",
+          "en": "One of the main organized industrial zones in the central district. Area: 469.1 ha · 95 industrial parcels."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Düzce II. OSB",
+          "en": "Düzce II. OIZ"
+        },
+        "subtitle": {
+          "tr": "Beyköy çevresi · işletmede",
+          "en": "Around Beyköy · in operation"
+        },
+        "description": {
+          "tr": "Beyköy çevresindeki organize sanayi yapılanması. Alan: 81 ha · 16 sanayi parseli.",
+          "en": "Organized industrial structure around Beyköy. Area: 81 ha · 16 industrial parcels."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Gümüşova OSB",
+          "en": "Gümüşova OIZ"
+        },
+        "subtitle": {
+          "tr": "Gümüşova · işletmede",
+          "en": "Gümüşova · in operation"
+        },
+        "description": {
+          "tr": "Gümüşova'daki geniş sanayi alanı. 2026 yılında yönetim ve süreç değerlendirmeleri devam ediyor. Alan: 323 ha · 157 sanayi parseli.",
+          "en": "Large industrial area in Gümüşova. Management and process evaluations continue in 2026. Area: 323 ha · 157 industrial parcels."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Çilimli OSB",
+          "en": "Çilimli OIZ"
+        },
+        "subtitle": {
+          "tr": "Çilimli · işletmede",
+          "en": "Çilimli · in operation"
+        },
+        "description": {
+          "tr": "Çilimli'deki organize sanayi bölgesi. 2026 yılında kamulaştırma ve bütçe çalışmaları gündemde. Alan: 85,29 ha · 40 sanayi parseli.",
+          "en": "The organized industrial zone of Çilimli. Expropriation and budget studies are on the agenda in 2026. Area: 85.29 ha · 40 industrial parcels."
+        },
+        "zones": []
+      },
+      {
+        "name": {
+          "tr": "Akçakoca Demir-Çelik İhtisas OSB",
+          "en": "Akçakoca Iron–Steel Specialized OIZ"
+        },
+        "subtitle": {
+          "tr": "Akçakoca · altyapı hazırlığı",
+          "en": "Akçakoca · infrastructure preparation"
+        },
+        "description": {
+          "tr": "Demir-çelik ihtisas alanında planlanan ve altyapı hazırlıkları sürdürülen organize sanayi bölgesi. Alan: 88,5 ha · 36 sanayi parseli.",
+          "en": "An organized industrial zone planned for the iron–steel specialisation whose infrastructure preparations continue. Area: 88.5 ha · 36 industrial parcels."
+        },
+        "zones": []
+      }
+    ]
   },
   "section_sanayi": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "BÜYÜK SANAYİ · İSO 500",
+      "en": "MAJOR INDUSTRY · ISO 500"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Düzce'nin üretim omurgası",
+      "en": "The backbone of Düzce's production"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "2025 İSO 500 verilerinde Düzce'de üretimi bulunan dokuz kuruluş yer aldı. Aşağıdaki sıralama şirketlerin İSO Türkiye sırasıdır; Düzce'deki fabrika büyüklüğü sıralaması değildir.",
+      "en": "In the 2025 ISO 500 data, nine companies with production in Düzce were listed. The ordering below follows each company's ISO Türkiye ranking; it is not a ranking of factory size in Düzce."
     },
-    "cards": [],
+    "cards": [
+      {
+        "tag": "",
+        "title": {
+          "tr": "Namet Gıda",
+          "en": "Namet Gıda"
+        },
+        "description": {
+          "tr": "Gıda ve et sektörünün büyük kuruluşlarından. Düzce'deki yatırım, şehrin gıda sanayisi kapasitesinin önemli örneklerinden.",
+          "en": "One of the major companies of the meat and food sector. Its investment in Düzce is a notable example of the city's food industry capacity."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-026"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Nobel İlaç",
+          "en": "Nobel İlaç"
+        },
+        "description": {
+          "tr": "Düzce'deki üretim ve Ar-Ge kampüsü yüksek katma değerli ilaç üretimi gerçekleştiriyor. Tesis 210 milyon kutu toplam üretim kapasitesine ve 1.750 farklı ürün üretme kabiliyetine sahip.",
+          "en": "The production and R&D campus in Düzce carries out high value-added pharmaceutical manufacturing. The facility has a total production capacity of 210 million boxes and the capability to produce 1,750 different products."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-028"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Kimteks Poliüretan",
+          "en": "Kimteks Poliüretan"
+        },
+        "description": {
+          "tr": "Kimya ve poliüretan alanında faaliyet gösteren büyük sanayi kuruluşlarından biri.",
+          "en": "One of the major industrial companies active in chemicals and polyurethane."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-030"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Teknorot Otomotiv",
+          "en": "Teknorot Otomotiv"
+        },
+        "description": {
+          "tr": "Otomotiv yedek parça ve otomotiv yan sanayisi açısından Düzce'nin güçlü üretim kuruluşlarından.",
+          "en": "One of Düzce's strong production companies in automotive spare parts and the automotive supply industry."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-033"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Düzce Cam",
+          "en": "Düzce Cam"
+        },
+        "description": {
+          "tr": "Düzce’den dünyaya uzanan bir endüstri devi olan Düzce Cam (Düzce Float Cam), ileri teknoloji üretim kapasitesiyle küresel pazarın en güçlü oyuncuları arasında yer alıyor.",
+          "en": "Düzce Cam (Düzce Float Glass), an industrial giant reaching from Düzce to the world, ranks among the strongest players of the global market with its advanced technology production capacity."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-035"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Schmid Pekintaş",
+          "en": "Schmid Pekintaş"
+        },
+        "description": {
+          "tr": "Güneş enerji sistemleri alanındaki üretimiyle Düzce'nin yenilenebilir enerji sanayisini temsil eden kuruluşlardan.",
+          "en": "One of the companies representing Düzce's renewable energy industry with its production of solar energy systems."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-038"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Çınar Boru Profil",
+          "en": "Çınar Boru Profil"
+        },
+        "description": {
+          "tr": "Boru ve profil üretimiyle metal sanayisinin Düzce'deki önemli kuruluşlarından.",
+          "en": "One of the important metal industry companies in Düzce with its pipe and profile production."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-040"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Erciyas Çelik Boru",
+          "en": "Erciyas Çelik Boru"
+        },
+        "description": {
+          "tr": "Düzce tesisi 26.972 m² alanda SSAW/HSAW çelik boru üretimi ve kaplama faaliyetleri yürütüyor. Şirket Düzce tesisi için 450.000 ton/yıl üretim kapasitesi açıklıyor.",
+          "en": "The Düzce plant carries out SSAW/HSAW steel pipe production and coating on an area of 26,972 m². The company announces an annual production capacity of 450,000 tonnes for the Düzce plant."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-041"
+      },
+      {
+        "tag": "",
+        "title": {
+          "tr": "Doğanlar Mobilya",
+          "en": "Doğanlar Mobilya"
+        },
+        "description": {
+          "tr": "2025 İSO 500 listesinde Türkiye’nin en büyük sanayi gruplarından biri olan Doğanlar Holding bünyesinde faaliyet gösteren Doğanlar Mobilya Grubu devasa üretim kapasitesiyle Türkiye'yi küresel arenada temsil etmektedir. Şirket, Çanakkale Biga'nın yanı sıra Düzce’de bulunan dev entegre üretim tesisiyle Düzce ekonomisinin ve istihdamının en büyük lokomotiflerinden biridir.",
+          "en": "Doğanlar Furniture Group, part of Doğanlar Holding — one of Türkiye's largest industrial groups on the 2025 ISO 500 list — represents Türkiye on the global stage with its massive production capacity, and with its huge integrated production plant in Düzce, alongside Çanakkale Biga, it is one of the biggest drivers of the Düzce economy and employment."
+        },
+        "url": "",
+        "link_label": "",
+        "photo_url": "",
+        "photo_alt": "",
+        "photo_credit": "",
+        "photo_credit_url": "",
+        "id": "",
+        "source_id": "81-economy-042"
+      }
+    ],
     "fineprint": {
-      "tr": "",
-      "en": null
+      "tr": "OSB parsel bilgileri OSBÜK kayıtlarına göre; büyük sanayi kuruluşları 2025 İSO 500 verilerinde Düzce'de üretimi bulunan kuruluşlara göre hazırlanmıştır. Firma sıralaması Düzce fabrika büyüklüğü sıralaması değildir. Ekonomik ve üretim verileri zaman içinde güncellenebilir.",
+      "en": "OSB parcel figures follow OSBÜK records; major industrial companies follow the 2025 ISO 500 list of companies with production in Düzce. The ordering is not a ranking of factory size in Düzce. Economic and production figures may be updated over time."
     }
   },
   "section_filyos": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "DIŞ PAZARA AÇILAN KAPI",
+      "en": "GATEWAY TO FOREIGN MARKETS"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "İhracat: Düzce'den dünya pazarlarına",
+      "en": "Exports: from Düzce to world markets"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "İhracat yapan üreticiler Düzce'deki üretimi ulusal sınırların dışına taşıyarak şehrin küresel ekonomik bağlantılarını güçlendirir.",
+      "en": "Exporting producers carry Düzce's production beyond national borders, strengthening the city's global economic connections."
     },
     "buttons": [],
     "photo_url": "",
@@ -153,21 +499,21 @@
   },
   "section_istihdam": {
     "kicker": {
-      "tr": "",
-      "en": null
+      "tr": "HANGİ SEKTÖRLER ÖNE ÇIKIYOR?",
+      "en": "WHICH SECTORS STAND OUT?"
     },
     "title": {
-      "tr": "",
-      "en": null
+      "tr": "Sanayi, tarım ve hizmetlerde istihdam",
+      "en": "Employment across industry, agriculture and services"
     },
     "description": {
-      "tr": "",
-      "en": null
+      "tr": "Sanayi, üretim, ticaret, tarım ve hizmet sektörleri farklı meslek grupları için iş alanı oluşturuyor.",
+      "en": "Industry, production, trade, agriculture and service sectors create jobs for different occupational groups."
     },
     "bars": [],
     "fineprint": {
-      "tr": "",
-      "en": null
+      "tr": "İl düzeyinde doğrulanmış istihdam dağılım verisi bulunmadığı için oran listesi yer almıyor.",
+      "en": "No verified province-level employment distribution data is available, so no percentage list is shown."
     }
   },
   "section_kurumlar": {
