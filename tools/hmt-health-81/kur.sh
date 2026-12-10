@@ -14,6 +14,13 @@ for file in "${changed[@]}" "${created[@]}"; do
 done
 (cd "$repo" && "$php" tools/hmt-health-81/test-shared-layout.php)
 (cd "$repo" && "$php" tools/hmt-health-81/test-local.php)
+(cd payload && sha256sum --strict -c "$package/PAYLOAD.sha256")
+for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
+for test in test-shared-layout.php test-local.php; do
+    expected=$(grep " $test\$" "$package/SHA256SUMS" | cut -d' ' -f1)
+    actual=$(sha256sum "$repo/tools/hmt-health-81/$test" | cut -d' ' -f1)
+    [[ "$expected" == "$actual" ]]
+done
 script_mode=$(stat -c '%a' "$wp/$public_script")
 [[ "$script_mode" == 600 || "$script_mode" == 644 ]]
 mkdir -m 700 BACKUP-original
