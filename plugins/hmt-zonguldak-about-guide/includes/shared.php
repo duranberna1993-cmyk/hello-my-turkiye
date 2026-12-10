@@ -318,14 +318,14 @@ function hmta_city_gallery_photos($city, $lang = 'tr') {
         $u = hmta_safe_url($ps['photo_url'] ?? '');
         if ($psid === '' || $u === '' || isset($seen[$psid])) { continue; }
         $seen[$psid] = 1;
-        $out[] = array('id' => $psid, 'src' => $u, 'caption' => hmta_pick($ps['photo_caption'] ?? '', 'tr'), 'alt' => hmta_pick($ps['photo_alt'] ?? '', $lang));
+        $out[] = array('id' => $psid, 'src' => $u, 'caption' => hmta_pick($ps['photo_caption'] ?? '', $lang), 'alt' => hmta_pick($ps['photo_alt'] ?? '', $lang));
     }
     foreach (array('section_intro' => 'hakkinda-giris-ozel', 'section_history' => 'hakkinda-tarih-ozel', 'section_culture' => 'hakkinda-kultur-ozel') as $sec => $ident) {
         $f = is_array($data[$sec]['feature'] ?? null) ? $data[$sec]['feature'] : array();
         $u = hmta_safe_url($f['photo_url'] ?? '');
         if ($u === '' || isset($seen[$ident])) { continue; }
         $seen[$ident] = 1;
-        $out[] = array('id' => $ident, 'src' => $u, 'caption' => hmta_pick($data[$sec]['title'] ?? '', 'tr'), 'alt' => hmta_pick($f['photo_alt'] ?? '', $lang));
+        $out[] = array('id' => $ident, 'src' => $u, 'caption' => hmta_pick($data[$sec]['title'] ?? '', $lang), 'alt' => hmta_pick($f['photo_alt'] ?? '', $lang));
     }
     return $out;
 }

@@ -748,6 +748,59 @@ hospitals, `hmt_dc_topic_image_labels()` içinde tanımsız olduğundan
   hiçbir şey kurulmadı. Staging kabulü: Zonguldak + Bartın + üçüncü şehir
   için `hmt-acceptance-audit.php` küçük gruplarla (NOT RUN).
 
+## 13. Sekizinci tur — HTTP kabulü sonrası üç hedefli düzeltme
+
+Staging: c1b6f25 kurulumu 7/7 PASS; Zonguldak 113 / Bartın 116 iç fotoğraf
+alanı; 46/46 kapak adresi; boş önizleme ve boş etiket 0; 8/8 sayfa HTTP 200.
+Places TR/EN 84/84 ve Education TR/EN 16/16 doğru kart eşleşmesi — TEKRAR
+DEĞİŞTİRİLMEDİ.
+
+### 13.1 Bartın ana sayfa galerisi 0 — KÖK NEDEN KANITLANDI
+
+- Panel 3 galeri fotoğrafını görüyor çünkü `home_gallery` sağlayıcısı
+  `gallery_defaults()` zincirini doğrudan okur; gerçek sayfada ise galeri
+  render edildikten SONRA çalışan çıktı dönüşümü devreye giriyor.
+- `hmt-zonguldak-home-refine.php` (v1.1.0, başlık: "TR/EN Zonguldak VE
+  shared_guide il ana sayfaları") → `hmth_home_transform()`: `$middle`
+  (`hmtcb-zone--middle`) VE `$gallery` (`hmtip-photos`) aynı anda varken
+  `str_replace($gallery['text'], $middle_html, $html)` galeri bölümünü
+  vitrinle DEĞİŞTİRİP SİLİYOR. c1b6f25 öncesi paylaşılan şehirlerde galeri
+  bölümü hiç üretilmediği için bu dal onlar için hiç ateşlenmiyordu;
+  galeri gelince silinmeye başladı. Zonguldak'ta bu davranış onaylı
+  tasarımdır ve KORUNDU.
+- Düzeltme (aynı dosya, `$middle` bloğu): vitrin→galeri değişimi artık
+  yalnız `$is_zng && $gallery` koşulunda; shared_guide illerde vitrin eski
+  davranışındaki gibi profil bölümü sonrasına eklenir, galeri sayfada kalır.
+- Layout değeri değiştirilmedi; profil filtre zinciri (priority 90 galeri +
+  priority 99 tarih-veri hero, yalnız zonguldak) ayrıştırıldı ve sağlam
+  bulundu; önbellek bu düzeltmeyle birlikte staging'de yeniden test edilmelidir.
+
+### 13.2 Zonguldak Alışveriş panel önizlemesi
+
+- `central-content-management.php` shopping dalı: media'sız bölümde artık
+  önce `hmtshop_chapter_slots()`'un `image_url` değeri (guide.php'deki
+  onaylı pexels fotoğrafları) kullanılır; `image_url` taşımayan ortak şehir
+  bölümlerinde nötr SVG kalır (gerçek `shopping-editorial.php` davranışı).
+  Override sistemi ve gerçek renderer değişmedi.
+
+### 13.3 Galeri açıklamaları dil bağlamı
+
+- `hmta_city_gallery_photos()`: caption seçimleri sabit `'tr'` yerine
+  `$lang` bağlamını kullanır (EN veri yoksa `hmta_pick` tr'ye düşer).
+  Görsel kimlikleri (`id`), kaynak URL'leri ve lisans bilgileri
+  TR/EN ortak ve değişmeden korundu.
+
+### 13.4 Sözdizimi ve çalışma durumu
+
+- PHP CLI yok → `php -l` NOT RUN; üç değişen dosyanın yapısal parantez
+  dengesi OK (`central-content-management.php` HEAD taban çizgisiyle aynı
+  6 CSS-saçma uyarısı). Staging lint komutu:
+  `/opt/cpanel/ea-php83/root/usr/bin/php -l` × 3 dosya.
+- Staging kabulü (NOT RUN): Bartın TR/EN ana sayfada `hmtip-photos` içinde
+  3 fotoğraf; Zonguldak TR/EN ana sayfa vitrin düzeninde DEĞİŞİKLİK OLMADIĞI
+  (galeri yerine vitrin geçmeye devam eder); Zonguldak Alışveriş panelinde
+  3 gerçek fotoğraf önizlemesi; Bartın EN galeri açıklamaları EN metin.
+
 ## Korunan sistemler (dokunulmadı)
 
 
