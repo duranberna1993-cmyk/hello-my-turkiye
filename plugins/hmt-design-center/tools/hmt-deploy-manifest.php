@@ -49,8 +49,25 @@ const HMT_PROTECTED_PREFIXES = array(
     'plugins/polylang',
     'plugins/hmt-holiday-planner',
     'plugins/hmt-hospitals',
-    'themes/',
+    'plugins/hmt-medical-zonguldak',
+    'plugins/hmt-hospital-15-demo',
+    'plugins/hmt-health-zonguldak',
     'plugins/hmt-asistan-veri-koprusu',
+    'plugins/hmt-asistan-sohbet',
+    'plugins/hmt-zonguldak-holiday-bridge',
+    'plugins/hmt-travelpayouts-drive',
+    'plugins/hmt-topic-seo-center',
+    'plugins/hmt-seo-source-audit',
+    'plugins/hmt-central-banner',
+    'plugins/hmt-banner-audit',
+    'plugins/hmt-banner-planlayici',
+    'plugins/hmt-footer-bridge',
+    'plugins/hmt-central-map',
+    'plugins/hmt-svg-map-init-guard',
+    'plugins/hmt-shared-design-shell',
+    'plugins/hmt-directorist-konu-senkronu',
+    'plugins/hmt-directorist-photo-bridge',
+    'themes/',
 );
 const HMT_EXPECTED_ROOT = '/home/hellomyt/public_html/hmt-test';
 const HMT_EXPECTED_URL = 'https://staging.hellomyturkiye.com';
@@ -229,14 +246,19 @@ switch ($mode) {
         $cand_files = hmt_dep_load_manifest($candidate);
         $prot_files = hmt_dep_load_manifest($protected);
 
-        /* Ön koşul 1: sunucu PRE_PATCH ile birebir (sürüklenme yok). */
+        /* Ön koşul 1: sunucu PRE_PATCH ile birebir (sürüklenme yok).
+         * manifest değeri null = referans anında dosya YOKTU; array_key_exists
+         * ile 'kayıt yok' ile 'null kaydı' ayrıştırılır. */
         $drift = 0;
         foreach ($list as $rel) {
             $path = hmt_dep_target($root, $rel);
+            $has_ref = array_key_exists($rel, $pre_files);
             if (is_readable($path)) {
-                $want = $pre_files[$rel] ?? false;
-                if ($want === false || hash_file('sha256', $path) !== $want) { hmt_dep('FAIL', "PRE_PATCH sapması: $rel — kurulum başlamaz"); $drift++; }
-            } elseif (($pre_files[$rel] ?? 'missing') !== null) {
+                $want = $has_ref ? $pre_files[$rel] : false;
+                if (!is_string($want) || hash_file('sha256', $path) !== $want) {
+                    hmt_dep('FAIL', "PRE_PATCH sapması: $rel — kurulum başlamaz"); $drift++;
+                }
+            } elseif ($has_ref && $pre_files[$rel] !== null) {
                 hmt_dep('FAIL', "PRE_PATCH'te var olan dosya sunucuda kayıp: $rel — kurulum başlamaz"); $drift++;
             }
         }
@@ -292,10 +314,10 @@ switch ($mode) {
         }
         hmt_dep('PASS', 'Faz A: ' . count($stage) . ' aday geçici dizine kopyalandı ve SHA-256 doğrulandı (hedefe dokunulmadı)');
 
-        /* Kilit + işlem kaydı + kesinti güvenliği. */
-        $lock_path = $tx_dir . '/deploy.lock';
+        /* ORTAK SABİT kilit: bütün kurulum ve rollback işlemleri aynı kilidi kullanır. */
+        $lock_path = $root . '/.hmt-deploy.lock';
         $lock = fopen($lock_path, 'w');
-        if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { hmt_dep('FAIL', 'Kurulum kilidi alınamadı — başka bir kurulum sürüyor olabilir.'); exit(1); }
+        if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { hmt_dep('FAIL', "Kurulum kilidi alınamadı: $lock_path — başka bir işlem sürüyor olabilir."); exit(1); }
         $bdir = rtrim($backup, '/') . '/' . $tx_id;
         if (!is_dir($bdir) && !@mkdir($bdir, 0755, true)) { hmt_dep('FAIL', "Yedek dizini açılamadı: $bdir"); flock($lock, LOCK_UN); fclose($lock); @rmdir($tx_dir); exit(1); }
         $tx_file = $bdir . '/tx.json';
@@ -303,18 +325,25 @@ switch ($mode) {
         file_put_contents($tx_file, json_encode($tx, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
         $rolled_back = false;
-        $rollback_all = function () use (&$tx, $tx_file, $tx_dir, &$rolled_back) {
+        $tx_failures = 0;
+        /* Başarısız geri yükleme halinde işlem kaydı ve yedekler SİLİNMEZ —
+         * manuel kurtarma için korunur; yalnız geçici sahne temizlenir. */
+        $rollback_all = function () use (&$tx, $tx_file, $tx_dir, &$rolled_back, &$tx_failures) {
             if ($rolled_back) { return; }
             $rolled_back = true;
             foreach (array_reverse($tx['operations']) as $op) {
                 if ($op['action'] === 'replaced' && is_readable($op['backup'])) {
                     $tmp = $op['dst'] . '.hmt-rb-' . getmypid();
-                    if (@copy($op['backup'], $tmp) && @rename($tmp, $op['dst'])) { @unlink($op['backup']); }
+                    $ok = @copy($op['backup'], $tmp) && @rename($tmp, $op['dst']);
+                    if ($ok && isset($op['sha_old'])) { $ok = hash_file('sha256', $op['dst']) === $op['sha_old']; }
+                    if ($ok && !empty($op['perms_old'])) { @chmod($op['dst'], (int) $op['perms_old']); }
+                    if (!$ok) { $tx_failures++; }
                 } elseif ($op['action'] === 'added') {
-                    @unlink($op['dst']);
+                    if (!@unlink($op['dst']) && is_file($op['dst'])) { $tx_failures++; }
                 }
             }
-            $tx['operations'] = array();
+            $tx['rolled_back'] = true;
+            $tx['rollback_failures'] = $tx_failures;
             file_put_contents($tx_file, json_encode($tx, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
             foreach (glob($tx_dir . '/*') ?: array() as $f) { @unlink((string) $f); }
             @rmdir($tx_dir);
@@ -331,24 +360,42 @@ switch ($mode) {
             if (!is_dir($dir) && !@mkdir($dir, 0755, true)) { hmt_dep('FAIL', "Hedef dizin açılamadı: $rel — işlem geri alınıyor"); $rollback_all(); exit(1); }
             $existed = is_file($dst) && !is_link($dst);
             if ($existed) {
+                /* ÖNCE doğrulanmış yedek KOPYASI, SONRA atomik rename — hedef
+                 * asla boşluk/kaldırılmış durumda kalmaz. */
                 $bpath = $bdir . '/' . $rel;
                 $bfile_dir = dirname($bpath);
                 if (!is_dir($bfile_dir) && !@mkdir($bfile_dir, 0755, true)) { hmt_dep('FAIL', "Yedek alt dizini açılamadı: $rel"); $rollback_all(); exit(1); }
-                if (!@rename($dst, $bpath)) { hmt_dep('FAIL', "Mevcut dosya yedeğe taşınamadı: $rel — işlem geri alınıyor"); $rollback_all(); exit(1); }
-                $tx['operations'][] = array('action' => 'replaced', 'rel' => $rel, 'dst' => $dst, 'backup' => $bpath, 'sha_old' => hash_file('sha256', $bpath), 'sha_new' => $s['sha']);
-                if (!@rename($s['tmp'], $dst)) {
-                    @rename($bpath, $dst);
-                    array_pop($tx['operations']);
-                    hmt_dep('FAIL', "Yerleştirme başarısız (hedef eski hâline döndü): $rel — işlem geri alınıyor");
+                $sha_old = hash_file('sha256', $dst);
+                $perms_old = fileperms($dst);
+                if (!@copy($dst, $bpath) || hash_file('sha256', $bpath) !== $sha_old) {
+                    hmt_dep('FAIL', "Yedek kopyası doğrulanamadı: $rel — işlem geri alınıyor (hedefe dokunulmadı)");
                     $rollback_all();
                     exit(1);
                 }
+                if (!@rename($s['tmp'], $dst)) {
+                    hmt_dep('FAIL', "Atomik yerleştirme başarısız (hedef değişmedi): $rel — işlem geri alınıyor");
+                    $rollback_all();
+                    exit(1);
+                }
+                $tx['operations'][] = array('action' => 'replaced', 'rel' => $rel, 'dst' => $dst, 'backup' => $bpath, 'sha_old' => $sha_old, 'sha_new' => $s['sha'], 'perms_old' => $perms_old === false ? null : substr(sprintf('%o', $perms_old), -4));
+                if (hash_file('sha256', $dst) !== $s['sha']) {
+                    hmt_dep('FAIL', "Kurulum sonrası hash doğrulaması: $rel — işlem geri alınıyor");
+                    $rollback_all();
+                    exit(1);
+                }
+                if ($perms_old !== false) { @chmod($dst, $perms_old); }
             } else {
                 if (!@rename($s['tmp'], $dst)) { hmt_dep('FAIL', "Yeni dosya yerleştirilemedi: $rel — işlem geri alınıyor"); $rollback_all(); exit(1); }
-                $tx['operations'][] = array('action' => 'added', 'rel' => $rel, 'dst' => $dst, 'sha_new' => $s['sha']);
+                $tx['operations'][] = array('action' => 'added', 'rel' => $rel, 'dst' => $dst, 'sha_new' => $s['sha'], 'perms' => substr(sprintf('%o', fileperms($dst)), -4));
+                if (hash_file('sha256', $dst) !== $s['sha']) {
+                    hmt_dep('FAIL', "Kurulum sonrası hash doğrulaması: $rel — işlem geri alınıyor");
+                    $rollback_all();
+                    exit(1);
+                }
+                @chmod($dst, 0644);
             }
             file_put_contents($tx_file, json_encode($tx, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-            hmt_dep('PASS', "Kuruldu: $rel (sha256={$s['sha']}, " . ($existed ? 'yedekli' : 'yeni dosya') . ')');
+            hmt_dep('PASS', "Kuruldu: $rel (sha256={$s['sha']}, hash+izin doğrulandı, " . ($existed ? 'doğrulanmış yedek' : 'yeni dosya') . ')');
         }
 
         $tx['committed'] = true;
@@ -366,20 +413,34 @@ switch ($mode) {
         if (!hmt_dep_verify_staging($root)) { hmt_dep('FAIL', 'ROLLBACK: staging doğrulaması başarısız.'); exit(1); }
         $tx = json_decode((string) file_get_contents(rtrim($backup, '/') . '/tx.json'), true);
         if (!is_array($tx) || !is_array($tx['operations'] ?? null)) { fwrite(STDERR, "HATA: tx.json okunamadı: $backup\n"); exit(2); }
-        if (!empty($tx['committed'])) {
+        $lock_path = $root . '/.hmt-deploy.lock';
+        $lock = fopen($lock_path, 'w');
+        if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { hmt_dep('FAIL', "İşlem kilidi alınamadı: $lock_path — başka bir işlem sürüyor olabilir."); exit(1); }
+        $rb_failures = 0;
+        if (!empty($tx['committed']) && empty($tx['rolled_back'])) {
             foreach (array_reverse($tx['operations']) as $op) {
                 $rel = (string) $op['rel'];
-                if (hmt_dep_protected($rel)) { hmt_dep('FAIL', "Korunan yol işlem kaydında: $rel — geri yüklenmedi"); continue; }
+                if (hmt_dep_protected($rel)) { hmt_dep('FAIL', "Korunan yol işlem kaydında: $rel — geri yüklenmedi"); $rb_failures++; continue; }
                 $dst = hmt_dep_target($root, $rel);
                 if ($op['action'] === 'replaced' && is_readable((string) $op['backup'])) {
                     $tmp = $dst . '.hmt-rb-' . getmypid();
                     $okrb = @copy((string) $op['backup'], $tmp) && @rename($tmp, $dst);
                     if ($okrb && isset($op['sha_old'])) { $okrb = hash_file('sha256', $dst) === $op['sha_old']; }
-                    hmt_dep($okrb ? 'PASS' : 'FAIL', "Geri yüklendi: $rel");
+                    if ($okrb && !empty($op['perms_old'])) { @chmod($dst, octdec((string) $op['perms_old'])); }
+                    if (!$okrb) { $rb_failures++; }
+                    hmt_dep($okrb ? 'PASS' : 'FAIL', "Geri yüklendi (hash+izin doğrulamalı): $rel");
                 } elseif ($op['action'] === 'added') {
                     $okrm = is_file($dst) && @unlink($dst);
+                    if (!$okrm) { $rb_failures++; }
                     hmt_dep($okrm ? 'PASS' : 'FAIL', "Kurulumda eklenen dosya kaldırıldı: $rel");
                 }
+            }
+            if ($rb_failures === 0) {
+                $tx['rolled_back'] = true;
+                file_put_contents(rtrim($backup, '/') . '/tx.json', json_encode($tx, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            } else {
+                /* Başarısız geri yükleme: tx.json ve yedekler SİLİNMEZ. */
+                hmt_dep('FAIL', "$rb_failures geri yükleme başarısız — tx.json ve yedekler manuel kurtarma için korundu: $backup");
             }
             if ($pre_patch !== '') {
                 $pre_files = hmt_dep_load_manifest($pre_patch);
@@ -392,8 +453,10 @@ switch ($mode) {
                 }
             }
         } else {
-            hmt_dep('NOT RUN', 'Bu işlem zaten geri alınmış (committed=false): ' . (string) ($tx['tx_id'] ?? '?'));
+            hmt_dep('NOT RUN', 'Bu işlem zaten geri alınmış veya tamamlanmamış: ' . (string) ($tx['tx_id'] ?? '?'));
         }
+        flock($lock, LOCK_UN);
+        fclose($lock);
         break;
 
     case 'VERIFY':
