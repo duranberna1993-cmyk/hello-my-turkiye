@@ -628,6 +628,126 @@ kapsamlı `<img>` elemanı doğrulaması PASS yazabilir.
   ÇALIŞTIRILMADI. ChatGPT bağımsız denetimi tamamlanmadan sunucuya
   kurulum YAPILMAYACAK.
 
+## 12. Yedinci tur — staging envanteri sonrası panel/renderer parite düzeltmeleri
+
+Gerçek kök nedenler: (1) Zonguldak'ın onaylı renderer'ları repo kökünde
+statik HTML/plugin dosyaları olarak yaşadığından panel bunları
+`hmt_dc_cm_records()` içinde hiçbir sağlayıcıyla eşleştiremiyordu;
+(2) panel önizlemesi kendi uydurma URL üretiyordu; (3) override depoları,
+gerçek renderer'ların okuduğu RAW id/depo yapısıyla uyuşmuyordu; (4)
+hospitals, `hmt_dc_topic_image_labels()` içinde tanımsız olduğundan
+`hmt_dc_cm_topics()` envanterinde hiç görünmüyordu.
+
+### 12.1 Gezilecek Yerler — 42/42 boş önizleme
+
+- `central-content-management.php:248` — `hmt_dc_cm_places_record_base_url()`
+  Zonguldak için artık gerçek sayfa zincirini izler:
+  `image_id` → varsa `image_file` varlığı → **yoksa gerçek sayfa
+  varsayılanı** `hmt-zonguldak-places-data/assets/{RAW_ID}.webp`
+  (gerçek renderer `hmt-zonguldak-places-data.php:305` ile aynı URL, dosya
+  mevcudiyeti ŞART koşulmadan — staging'de dosyalar mevcut). Ortak şehirde
+  `image_file` pool URL'i + `hmt_places_city_fallback_image()` fallback'i.
+- `central-content-management.php:282` — YENİ
+  `hmt_dc_cm_places_store_id()`: panel anahtarı `sanitize_title(id)` →
+  gerçek renderer id'si (ör. `ZNG-POI-001`) eşlemesi.
+- `central-content-management.php:443,469` — `hmt_places_media_overrides`
+  OKUMA ve YAZMA artık RAW id üzerinden; gerçek tüketici
+  `hmt_places_shared_image()` (`hmt-zonguldak-places-data.php:117`) ile aynı
+  depo ve aynı anahtar. Panel seçimi artık gerçek sayfada mutlaka etki eder.
+
+### 12.2 Deniz & Plajlar — 0 iç fotoğraf alanı
+
+- `central-content-management.php:545` — Zonguldak dalı onaylı gerçek
+  kaynağı okur: `hmt_dc_beaches_data('zonguldak')` →
+  `data/beaches/zonguldak.json` (featured 3 + more 3 + additional.cards 6 =
+  12 kart); ortak şehirler mevcut `hmt_dc_beaches_shared_data` dalında kalır.
+- `central-content-management.php:299` — `hmt_dc_cm_beaches_card_base_url()`
+  gerçek çözücüyü çağırır: `hmt_dc_beaches_resolve_card_image_url($card,$city,'tr')`
+  (shared media URL → `beaches-real` varlığı → `image_url` → `image_id`),
+  fallback mevcut davranış korunur. Panel önizlemesi = gerçek sayfa fotoğrafı.
+
+### 12.3 Alışveriş — yanlış `zonguldak.json` araması
+
+- `hmt-shopping-zonguldak.php:33` — YENİ `hmtshop_chapter_slots()`:
+  onaylı `guide.php`/`guide.en.php` bölüm kimlikleri
+  (`hmtshop-avm`, `hmtshop-zanaat`, `hmtshop-pazar`), başlıkları ve
+  varsayılan görselleri tek kaynak.
+- `central-content-management.php:579` — panel Zonguldak'ta bu sağlayıcıyı
+  okur; `data/shopping/zonguldak.json` artık aranmaz. Ortak şehirlerde
+  gerçek `hmt_dc_shop_data` zinciri (city → `shared.json`) izlenir.
+- `hmt-shopping-zonguldak.php:43,148` — YENİ
+  `hmtshop_centralize_chapter_photos()`: panel seçimi
+  `hmt_dc_topic_images_zonguldak['shopping_chapters'][id]` deposundan (ortak
+  şehir renderer'ı `shopping-editorial.php:191-198` ile AYNI depo) okunur ve
+  ilgili `article[id=hmtshop-*]` içindeki ilk `<img>` src'si değiştirilir;
+  seçim yoksa onaylı HTML birebir kalır.
+
+### 12.4 Eğitim — 2 boş kayıt yerine 8 gerçek bölüm
+
+- `hmt-zonguldak-egitim-editorial.php:102` — YENİ
+  `hmtedu2_zonguldak_photo_slots()`: onaylı sayfanın 8 bölümü, kalıcı
+  `hmtedu2-*` anchor'ları ve onaylı görselleri (TR/EN ortak kimlik).
+- `central-content-management.php:628` — panel Zonguldak'ta bu sağlayıcıyı
+  okur; part-*.json'daki başlık-only 2 kayıt artık listede OLMAZ.
+  Ortak şehirler (Bartın) mevcut JSON dalında kalır.
+- `hmt-zonguldak-egitim-editorial.php:125,378` — YENİ
+  `hmtedu2_centralize_zonguldak_photos()`: Zonguldak statik HTML dalında,
+  her `article[id=hmtedu2-*]` içindeki img, `hmt_editorial_image_src` +
+  `hmt_dc_cm_ctx_educ('zonguldak', anchor)` sözleşmesinden geçer; override
+  yoksa HTML birebir korunur.
+
+### 12.5 Etkinlikler — boş panel etiketleri
+
+- `hmt-events-editorial-only.php:135` — YENİ `hmt_events_photo_label()`:
+  ortak şehirlerde `experience_sections` başlığı (image_id eşleşmesiyle),
+  fallback 10 kimlikli sabit TR etiket haritası.
+- `hmt-events-editorial-only.php:212,231` — `hmt_events_central_photos()`
+  Zonguldak ve ortak şehir dallarında slot `alt` alanı artık etiketlidir;
+  panel etiketi `$slot['alt']` üzerinden dolar (10/10).
+
+### 12.6 Hastaneler — envanterde görünmeme nedeni
+
+- `hmt-design-center.php:281` — kök neden: `hospitals` anahtarı
+  `hmt_dc_topic_image_labels()` içinde YOKTU; panel konu listesi
+  (`hmt_dc_cm_topics()`) bu haritadan türediği için Hastaneler konusu
+  hiçbir şehirde envanterde görünmüyordu. Etiket eklendi; hastane
+  tasarımına ve renderer'ına DOKUNULMADI (sadece mevcut kapak sözleşmesi
+  üzerinden yönetilebilir olur).
+
+### 12.7 Bartın ana sayfa — galeri 0
+
+- `hmt-zonguldak-about-guide/includes/shared.php:308,333` — YENİ
+  `hmta_city_gallery_photos()` + `hmt_integrated_city_profile` filtresi
+  (öncelik 90): ortak şehirlerin `about/<city>.json` verisindeki
+  doğrulanmış fotoğrafları (photo_strip kalıcı id'leri + bölüm feature
+  görselleri) `gallery` profili olarak sunar; Zonguldak HARIÇTİR.
+- `motion-city.php:564` — `gallery_defaults()` ortak şehir dalı artık
+  URL tabanlı (`src` + kalıcı `id`) fotoğrafları da kabul eder;
+  kimlik daima `rec-{id}` (legacy `photo-{attachment}` yalnız idsiz eski
+  attachment verisi için). Böylece Bartın, Zonguldak referansındaki üç
+  fotoğraf düzenini kendi doğrulanmış görselleri ve kalıcı
+  `rec-*` kayıt kimlikleriyle alır; panel `home_gallery` sağlayıcısı
+  aynı `gallery_defaults()` kaynağını okuduğundan parite otomatiktir.
+
+### 12.8 Kapak önizleme fallback zinciri
+
+- `central-content-management.php:210` — `hmt_dc_cm_base_cover_url()`
+  sonuna gerçek sayfa zincirinin son halkası eklendi: Registry il kapağı
+  (`provinces.<city>.cover`, `plugins/...` deseni + `is_readable`), ortak
+  şehirlerde tüm konular için konu kapağı boşken doğru varsayılanı gösterir.
+
+### 12.9 Sözdizimi ve çalışma durumu
+
+- Sandbox'ta PHP CLI YOK → gerçek `php -l` **NOT RUN**; değişen 7 PHP
+  dosyası için yapısal parantez-dengesi kontrolü:
+  `central-content-management.php` (HEAD taban çizgisiyle aynı 6 CSS-saçma
+  uyarısı — dengesizlik YOK), diğer 6 dosya tamamen OK.
+  Staging komutu:
+  `/opt/cpanel/ea-php83/root/usr/bin/php -l <dosya>` (7 dosyanın tamamı).
+- Bu turda migrasyon, dağıtım veya kabul aracı ÇALIŞTIRILMADI; sunucuya
+  hiçbir şey kurulmadı. Staging kabulü: Zonguldak + Bartın + üçüncü şehir
+  için `hmt-acceptance-audit.php` küçük gruplarla (NOT RUN).
+
 ## Korunan sistemler (dokunulmadı)
 
 
