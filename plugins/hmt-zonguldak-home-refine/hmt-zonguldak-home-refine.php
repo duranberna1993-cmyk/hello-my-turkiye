@@ -206,7 +206,9 @@ function hmth_home_transform($html) {
         $middle_html=$middle['text'];
         $middle_html=preg_replace('~<section\b~','<section id="hmtip-home-showcase"', $middle_html,1);
         $html=str_replace($middle['text'],'',$html);
-        if ($gallery) {
+        // Yalnızca Zonguldak onaylı düzeninde vitrin galerinin yerine geçer;
+        // shared_guide illerde galeri korunur, vitrin profil sonrasına eklenir.
+        if ($is_zng && $gallery) {
             $html=str_replace($gallery['text'],$middle_html,$html);
         } else {
             $anchor_profile = $editorial !== false ? $editorial : $profile['text'];
