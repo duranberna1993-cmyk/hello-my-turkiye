@@ -550,6 +550,84 @@ Referans: 3c84a95 (dört statik etkinlik HTML kaynağı repoya alındı).
 - Dört HTML dosyası: 20 `<img>` ↔ 20 `data-hmt-img` eşleşmesi Python ile
   doğrulandı; `bartin.json` geçerli JSON.
 
+## 11. Altıncı tur — staging envanteri sonrası kesin eksikler
+
+### 11.1 Registry migrasyonu İPTAL; `$map` yükleme hatası giderildi
+
+- Gerçek staging salt-okunur envanter sonuçları (bağımsız SQL kontrolü,
+  kullanıcı bildirimi): `hmt_registry_content_`: **0**, `hmt_registry_`: 5,
+  `hmt_dc_`: 3, `hmt_places_`/`hmt_beaches_`/`hmt_history_`: 0,
+  `hmt_dc_section_images`: **boş**.
+- **Karar:** Mevcut Registry verisi için migrasyon YAPILMAYACAK (taşınacak
+  kayıt yok). Kalıcı kayıt kimliği altyapısı (`image_slots` şeması, §8.2)
+  gelecekteki JSON yüklemeleri için KORUNUR; mevcut kapak seçimlerine
+  dokunulmadı.
+- `hmt-registry-slot-migration.php`: önceki yeniden yazımda unutulan
+  `--map` yükleme bloğu staging kapısından hemen sonra geri eklendi —
+  migrasyon modunda `$map[$key]` artık tanımlı (harita dosyası okunamaz /
+  geçersiz JSON ise `exit(1)`; harita verilmezse "NOT RUN — yalnız durum
+  raporu"). Araç BU TURDA ÇALIŞTIRILMADI; `--map` yalnız gelecekteki JSON
+  yüklemeleri içindir.
+
+### 11.2 Dağıtım aracı v3 — altı düzeltme (ÇALIŞTIRILMADI)
+
+`hmt-deploy-manifest.php`:
+
+1. **Ortak sabit kilit:** kilit dosyası işlem-başına dizin yerine
+   `$root/.hmt-deploy.lock`; INSTALL ve ROLLBACK aynı kilidi paylaşır.
+2. **Yedek-KOPYA + atomik rename:** Faz B mevcut hedefi rename ile
+   KALDIRMAZ; önce `copy()` + `hash_file` ile doğrulanmış yedek kopyası,
+   sonra `rename($tmp, $dst)` ile atomik üzerine yazma — hedef hiçbir
+   an boş kalmaz; kurulum sonrası `hash_file($dst) === $s['sha']`
+   doğrulaması.
+3. **PRE_PATCH `array_key_exists`:** manifestte hash olan dosya sunucuda
+   yoksa/hash uyuşmazsa FAIL; `null` referans (dosya referans anında
+   YOKTU) artık sapma SAYILMAZ.
+4. **İzin korunumu:** mevcut dosyaların `perms_old` (4 haneli oktal) tx'e
+   yazılır ve `chmod` ile geri yüklenir; yeni dosyalar `0644`.
+5. **Başarısız rollback'te kayıt koruma:** geri yüklemesi başarısız olan
+   dosyalarda `tx.json` ve yedekler SİLİNMEZ (manuel kurtarma için);
+   `$tx['rolled_back']`, `$tx['rollback_failures']` kaydedilir; yalnız
+   sahne dizini temizlenir.
+6. **PROTECTED kapsam:** 23 önek — önceki tüm korunan sistemler
+   (directorist, polylang, tatil planlayıcı, hastaneler, sağlık,
+   asistan/köprü, travelpayouts, SEO merkez, banner, footer, harita,
+   shared shell, senkron/foto köprüleri) + `themes/`.
+
+Ayrıca: ROLLBACK modu ortak kilit + `sha_old` hash + `perms_old`
+doğrulaması; `committed`/`rolled_back` çift-çalıştırma koruması.
+
+### 11.3 Kabul aracı — genel URL eşleşmesi PASS üretemez
+
+`hmt-acceptance-audit.php`: kimlik taşımayan slotlarda genel URL
+bulunması artık `$noproof` sayacına yazılır ve **PASS YAZILMAZ** ("URL
+general HTML'de bulundu AMA kalıcı kimlikli eleman olmadığından doğru
+kart kanıtlanamıyor — NOT RUN"). Karar mantığı: 0 slot → NOT RUN;
+tamamı noproof → NOT RUN; tamamı kalıcı kimlikli eleman doğrulaması →
+PASS; karışık → NOT RUN; doğrulanamayan → FAIL. Yalnız `data-hmt-img`
+kapsamlı `<img>` elemanı doğrulaması PASS yazabilir.
+
+### 11.4 Kurulum hazırlığı — manifest dizini
+
+`tools/manifests/` (YENİ, ÇALIŞTIRILMADI):
+
+- `install-files.list` — ea811e8..HEAD arası 28 değişen dosya.
+- `pre-patch-reference.json` — güvenilir referans: her dosya için
+  **ea811e8** blob SHA-256; dört etkinlik HTML'i için **3c84a95** blob
+  (sunucuda zaten mevcut); 4 yeni araç/kanıt dosyası için `null`.
+- `candidate.json` — HEAD (589935a) blob SHA-256'ları.
+- `notes.json` — dosya bazlı köken notları.
+- PROTECTED manifesti sunucuda çalışma anında `--mode=PROTECTED` ile
+  üretilmelidir (repo'ya konmaz).
+
+### 11.5 Sözdizimi ve çalışma durumu
+
+- Sandbox'ta PHP CLI YOK → üç değişen PHP dosyası için gerçek `php -l`
+  **NOT RUN**; yapısal parantez-dengesi kontrolü OK.
+- Migrasyon aracı, dağıtım aracı, kabul aracı ve kurulum BU TURDA
+  ÇALIŞTIRILMADI. ChatGPT bağımsız denetimi tamamlanmadan sunucuya
+  kurulum YAPILMAYACAK.
+
 ## Korunan sistemler (dokunulmadı)
 
 
