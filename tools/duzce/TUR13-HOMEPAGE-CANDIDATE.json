@@ -27,7 +27,7 @@
       "routes": "Kaynakta Düzce rota içeriği yok; Bartın'daki 2 rota uyarlanmadı.",
       "story_headings": "Kaynakta 5 kart başlığı yok; renderer varsayılan başlıklarına düşer.",
       "province_identity": "Kaynakta ayrı metin yok.",
-      "cover + registry media": "Fotoğraf adaylarının hiçbiri doğrulanmadı; registry media/cover girişi bu adayla açılmadı (aşağıda verified=false aday listesi).",
+      "cover + registry media": "Fotoğraf adaylarının çoğu hâlâ doğrulanmadı; registry media/cover girişi bu adayla açılmadı. Yalnız fiziksel doğrulaması PASS 4 fotoğraf (home/history/restaurants/places) media_map_merge_ready bölümünde verified=false aday olarak bağlandı; registry.json'a uygulanmadı.",
       "health/economy görselleri": "Doğrulanmış Düzce görseli bulunmadan asla verified=true yazılmaz."
     },
     "unused_original_content_for_topic_phase": [
@@ -178,14 +178,13 @@
       {
         "slot": "gastronomy",
         "url": "https://duzce.ktb.gov.tr/Resim/458898,findikhasan-zerjpg.png?0",
-        "usage": "384",
+        "usage": "TR sayfa 384 kaynağıdır (eski sayfa eşlemesi); medya ID değildir.",
         "verified": false
       },
       {
         "slot": "places/about",
-        "media_id": 358,
         "url": "https://www.kulturportali.gov.tr/repoKulturPortali/large/SehirRehberi/GezilecekYer/20170223124150117_Efteni%20Golu%20%2834%29.JPG?format=jpg&quality=50",
-        "usage": "Efteni Gölü",
+        "usage": "Efteni Gölü; TR sayfa 358 kaynağıdır (eski sayfa eşlemesi); medya ID değildir.",
         "verified": false
       },
       {
@@ -209,21 +208,21 @@
       },
       {
         "slot": "beaches",
-        "media_id": 999,
         "url": "https://duzceresim.com/wp-content/uploads/2026/05/Nisan-2026-Duzce-Akcakoca-Fotograflari-3.jpg",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 999 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "events",
-        "media_id": 374,
         "url": "https://duzce.ktb.gov.tr/Resim/253474,samandere-selalesi-tabiat-aniti.png?0",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 374 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "sports",
-        "media_id": 1166,
         "url": "https://duzce.ktb.gov.tr/Resim/255051,cumayeri-dokuzdegirmen-koyu-rafting.png?0",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 1166 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "sports",
@@ -232,29 +231,29 @@
       },
       {
         "slot": "transport",
-        "media_id": 370,
         "url": "https://duzce.bel.tr/uploads/projeler/project_1767619236_695bbaa451deb.jpg",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 370 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "municipality",
-        "media_id": 381,
         "url": "https://duzce.bel.tr/uploads/breaking_news/5e20ae5575761d9c7e03f922697b2d73.jpg",
         "note": "Kaynak ALT: Cedidiye Kent Meydanı",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 381 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "shopping",
-        "media_id": 384,
         "url": "https://hellomyturkiye.com/hmt-test/wp-content/uploads/2026/10/necikan-2026-04-03t130303848-1775210613.webp",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 384 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "education",
-        "media_id": 1028,
         "url": "https://www.sakaryamedya.com.tr/images/haberler/2026/08/duzce-universitesi-yuzde-100-doluluk-oranina-ulasti-20260819AW77-9630.webp",
         "note": "Hak ve içerik doğrulaması gerekli",
-        "verified": false
+        "verified": false,
+        "usage": "TR sayfa 1028 kaynağıdır (eski sayfa eşlemesi); medya ID değildir."
       },
       {
         "slot": "accommodation",
@@ -286,7 +285,57 @@
       "Polylang",
       "mevcut SEO kayıtları",
       "harita status"
-    ]
+    ],
+    "media_map_merge_ready": {
+      "note": "registry.json media.duzce ile birleştirmeye hazır. Path taşınabilir göreli uploads/ yolu (HMT_Registry::card_url content_url ile çözer). Fiziksel dosya doğrulaması staging 6/6 PASS; görsel içerik ve lisans onayı ayrıca bekliyor — onaylanmadan verified=true yazılmaz ve yayımlanabilir kayıt olarak gösterilmez. media_id alanı yalnız kaynak izleme içindir; registry runtime yalnız path okur. alt metinleri boş: doğrulanmamış açıklama üretilmez; içerik onayı sonrası Tur 12 merkezî ALT panelinden TR/EN girilir.",
+      "home": {
+        "path": "uploads/2026/10/duzceyi-kesfet.jpeg",
+        "media_id": 1718,
+        "verified": false,
+        "alt": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      "history": {
+        "path": "uploads/2026/10/duzce-tarih.jpeg",
+        "media_id": 1710,
+        "verified": false,
+        "alt": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      "restaurants": {
+        "path": "uploads/2026/10/duzce-yemekleri.jpeg",
+        "media_id": 1954,
+        "verified": false,
+        "alt": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      "places": {
+        "path": "uploads/2026/10/DUZCE-SARIKAYA-MAGARASI-GULCAN-ACAR-3-kopya.jpeg",
+        "media_id": 1018,
+        "verified": false,
+        "alt": {
+          "tr": "",
+          "en": ""
+        }
+      }
+    },
+    "staging_verification": {
+      "tr_page_219": "PASS",
+      "en_page_1723": "PASS",
+      "polylang_pair": "PASS (çift yönlü)",
+      "media_physical_check": "1718, 1710, 1954, 1018, 454, 433 → 6/6 fiziksel dosya ve medya geçerliliği PASS",
+      "map_photo_duzce_jpg": "YOK (harita asset adayda bulunmuyor; uydurulmadı)",
+      "existing_custom_photo_selections": "YOK",
+      "not_promoted": "454/433 konaklama işletme görselleri fiziksel PASS ancak editoryal kapak kullanım onayı bekliyor; media_map'e eklenmedi."
+    },
+    "page_id_correction_note": "photo_candidates_verified_false içindeki media_id alanlarından 358, 999, 374, 1166, 370, 381, 384, 1028 eski TR sayfa ID'leriydi (medya ID değil); alanlar kaldırıldı ve usage etiketlerinde sayfa kaynağı olarak işaretlendi. Geçerli medya ID'ler yalnız 1718, 1710, 1954, 1018, 454, 433.",
+    "empty_topic_safety_finding": "shared_guide etkinleşse bile verisi olmayan konular boş sayfa açmaz: resolve_topic_route(true) içeriği boş olan ?hmt_konu= rotasını reddeder (hmt-integrated-pilot.php:461-491), topic_data() matches_requested_scope + is_publicly_verified ile fail-closed (539-549). Ana sayfa 15 konu kartı yalnız yayınlanmış geçerli alt sayfa (page_link) veya doğrulanmış içerik varsa link üretir; aksi halde link yok + \"Rehber hazırlanıyor\" notu (~947-968). Discover kartları is-pending span olarak tıklanamaz basılır (motion-city.php:522-546). Kod değişikliği gerekmedi."
   },
   "province": {
     "tr": "Düzce",
@@ -554,7 +603,7 @@
           "en": "Düzce Travel Guide – Places to Visit | Hello My Türkiye"
         },
         "meta_description": {
-          "tr": "Düzce gezilecek yerler rehberi ile Güzeldere Şelalesi, Efteni Gölü, Konuralp ve Akçakoca sahillerini keşffedin. Düzce'de ne yapılır, nerede kalınır?",
+          "tr": "Düzce gezilecek yerler rehberi ile Güzeldere Şelalesi, Efteni Gölü, Konuralp ve Akçakoca sahillerini keşfedin. Düzce'de ne yapılır, nerede kalınır?",
           "en": "From the shores of the Black Sea to lush plateaus, from waterfalls to historic Konuralp… Discover the places to visit in Düzce and plan your holiday."
         }
       },
