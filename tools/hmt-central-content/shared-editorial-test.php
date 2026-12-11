@@ -51,6 +51,18 @@ foreach (array($class_file, $stay_file) as $file) {
 
 require $class_file;
 require $stay_file;
+$rest_file = $base . '/plugins/hmt-design-center/includes/restaurants-editorial.php';
+$shop_file = $base . '/plugins/hmt-design-center/includes/shopping-editorial.php';
+$cm_file = $base . '/plugins/hmt-design-center/includes/central-content-management.php';
+foreach (array($rest_file, $shop_file, $cm_file) as $file) {
+    if (!is_file($file) || !is_readable($file)) {
+        fwrite(STDERR, "FAIL bulunamadi: $file\n");
+        exit(1);
+    }
+}
+require $cm_file;
+require $rest_file;
+require $shop_file;
 
 $failures = 0;
 $checks = 0;
@@ -190,9 +202,9 @@ if (is_array($map_tr) && is_array($map_en)) {
 /* 4) DC Konaklama merge semantigi                                     */
 /* ------------------------------------------------------------------ */
 
-if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_is_list')) {
-    check(hmt_dc_stay_is_list(array()) && hmt_dc_stay_is_list(array('a', 'b'))
-        && !hmt_dc_stay_is_list(array('k' => 'v')),
+if (function_exists('hmt_dc_shared_merge') && function_exists('hmt_dc_shared_is_list')) {
+    check(hmt_dc_shared_is_list(array()) && hmt_dc_shared_is_list(array('a', 'b'))
+        && !hmt_dc_shared_is_list(array('k' => 'v')),
         'is_list: liste ve sozluk ayrimi dogru');
 
     $shared_syn = array(
@@ -207,7 +219,7 @@ if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_
         'editorial' => array(array('g' => 9)),
         'seo' => array('b' => 'z'),
     );
-    $merged_syn = hmt_dc_stay_shared_merge($shared_syn, $city_syn);
+    $merged_syn = hmt_dc_shared_merge($shared_syn, $city_syn);
     check($merged_syn['editorial'] === array(array('g' => 9)),
         'merge: sehir listesi butun olarak korunur, shared elemani sizmaz');
     check($merged_syn['seo'] == array('a' => 'x', 'b' => 'z'),
@@ -220,7 +232,7 @@ if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_
     $full['language'] = 'en';
     $full['intro'] = 'sehir';
     $full['seo'] = array('a' => 's', 'b' => 't');
-    $merged_full = hmt_dc_stay_shared_merge($shared_syn, $full);
+    $merged_full = hmt_dc_shared_merge($shared_syn, $full);
     check($merged_full == $full,
         'merge: sehir dosyasi tam ise cikti = sehir dosyasi');
 
@@ -230,7 +242,7 @@ if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_
         $city_dc = read_json($base . '/plugins/hmt-design-center/data/accommodation/' . $city_file);
         check(is_array($shared_dc) && is_array($city_dc), "DC $lang shared + bartin dosyalari okundu");
         if (is_array($shared_dc) && is_array($city_dc)) {
-            $merged_dc = hmt_dc_stay_shared_merge($shared_dc, $city_dc);
+            $merged_dc = hmt_dc_shared_merge($shared_dc, $city_dc);
             check(isset($merged_dc['schema_version'], $merged_dc['language'], $merged_dc['sources']),
                 "DC $lang: slim edilen schema_version/language/sources merged ciktada");
             check(($merged_dc['language'] ?? null) === ($shared_dc['language'] ?? null),
@@ -245,7 +257,7 @@ if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_
     }
 } else {
     $failures++;
-    echo "FAIL hmt_dc_stay_shared_merge / hmt_dc_stay_is_list tanimli degil\n";
+    echo "FAIL hmt_dc_shared_merge tanimli degil\n";
 }
 
 /* ------------------------------------------------------------------ */
@@ -337,7 +349,7 @@ foreach ($health_sources as $topic => $tpl) {
 /* 6) DC Restoranlar + Alisveris merge                                 */
 /* ------------------------------------------------------------------ */
 
-if (function_exists('hmt_dc_rest_shared_merge') && function_exists('hmt_dc_shop_shared_merge')) {
+if (function_exists('hmt_dc_shared_merge') && function_exists('hmt_dc_shared_merge')) {
     $shared_rest = read_json($base . '/plugins/hmt-design-center/data/restaurants/shared.json');
     $city_rest = read_json($base . '/plugins/hmt-design-center/data/restaurants/bartin.json');
     check(is_array($shared_rest) && is_array($city_rest), 'restoranlar shared + bartin dosyalari okundu');
@@ -346,7 +358,7 @@ if (function_exists('hmt_dc_rest_shared_merge') && function_exists('hmt_dc_shop_
         $whitelist = array_intersect_key(is_array($subst) ? $subst : array(), array(
             'seo' => 1, 'hero' => 1, 'schema_version' => 1, 'language' => 1, 'updated' => 1, 'province_name' => 1,
         ));
-        $merged = hmt_dc_rest_shared_merge($whitelist, $city_rest);
+        $merged = hmt_dc_shared_merge($whitelist, $city_rest);
         check(is_array($merged) && ($merged['seo']['title'] ?? null) === ($whitelist['seo']['title'] ?? null),
             'restoranlar merge: slim edilen seo.title sharedten geliyor');
         check(($merged['hero']['summary'] ?? null) === ($whitelist['hero']['summary'] ?? null),
@@ -364,7 +376,7 @@ if (function_exists('hmt_dc_rest_shared_merge') && function_exists('hmt_dc_shop_
     $city_shop = read_json($base . '/plugins/hmt-design-center/data/shopping/bartin.json');
     check(is_array($shared_shop) && is_array($city_shop), 'alisveris shared + bartin dosyalari okundu');
     if (is_array($shared_shop) && is_array($city_shop)) {
-        $merged = hmt_dc_shop_shared_merge($shared_shop, $city_shop);
+        $merged = hmt_dc_shared_merge($shared_shop, $city_shop);
         check(($merged['schema_version'] ?? null) === ($shared_shop['schema_version'] ?? null)
             && ($merged['language'] ?? null) === ($shared_shop['language'] ?? null),
             'alisveris merge: slim edilen schema_version/language sharedten geliyor');
@@ -379,15 +391,15 @@ if (function_exists('hmt_dc_rest_shared_merge') && function_exists('hmt_dc_shop_
 
     $shared_l = array('editorial' => array(array('g' => 1), array('g' => 2)), 'seo' => array('a' => 'x', 'b' => 'y'));
     $city_l = array('editorial' => array(array('g' => 9)), 'seo' => array('b' => 'z'));
-    $merged_l = hmt_dc_rest_shared_merge($shared_l, $city_l);
+    $merged_l = hmt_dc_shared_merge($shared_l, $city_l);
     check($merged_l['editorial'] === array(array('g' => 9)) && $merged_l['seo'] == array('a' => 'x', 'b' => 'z'),
         'restoranlar merge sentetik: liste butun, sozluk dolgulu');
-    $merged_l2 = hmt_dc_shop_shared_merge($shared_l, $city_l);
+    $merged_l2 = hmt_dc_shared_merge($shared_l, $city_l);
     check($merged_l2['editorial'] === array(array('g' => 9)) && $merged_l2['seo'] == array('a' => 'x', 'b' => 'z'),
         'alisveris merge sentetik: liste butun, sozluk dolgulu');
 } else {
     $failures++;
-    echo "FAIL hmt_dc_rest_shared_merge / hmt_dc_shop_shared_merge tanimli degil\n";
+    echo "FAIL hmt_dc_shared_merge tanimli degil\n";
 }
 
 echo "-----\n";

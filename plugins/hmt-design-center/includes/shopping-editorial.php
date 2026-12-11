@@ -48,22 +48,6 @@ function hmt_dc_shop_shared_scope() {
     );
 }
 
-/** Shared template is the base; city lists replace wholesale, only plain maps merge. */
-function hmt_dc_shop_is_list(array $value): bool {
-    return $value === array() || array_keys($value) === range(0, count($value) - 1);
-}
-function hmt_dc_shop_shared_merge(array $shared, array $city): array {
-    foreach ($shared as $key => $value) {
-        if (!array_key_exists($key, $city)) {
-            $city[$key] = $value;
-        } elseif (is_array($value) && is_array($city[$key])
-            && !hmt_dc_shop_is_list($value) && !hmt_dc_shop_is_list($city[$key])) {
-            $city[$key] = hmt_dc_shop_shared_merge($value, $city[$key]);
-        }
-    }
-    return $city;
-}
-
 function hmt_dc_shop_data($city, $lang, $city_name, $city_tr) {
     $dir = HMT_DC_DIR . 'data/shopping/';
     $suffix = $lang === 'en' ? '.en.json' : '.json';
@@ -82,7 +66,7 @@ function hmt_dc_shop_data($city, $lang, $city_name, $city_tr) {
     if ($file !== $shared_file && is_readable($shared_file)) {
         $shared = json_decode((string) file_get_contents($shared_file), true);
         if (is_array($shared)) {
-            $data = hmt_dc_shop_shared_merge($shared, $data);
+            $data = hmt_dc_shared_merge($shared, $data);
         }
     }
     $loc = function_exists('hmt_tr_locative') ? hmt_tr_locative($city_tr) : ($city_tr . '’da');

@@ -52,22 +52,6 @@ function hmt_dc_restaurants_shared_template($province, $lang) {
     return $cache[$key] = is_array($parsed) ? $parsed : null;
 }
 
-/** Shared template is the base; city lists replace wholesale, only plain maps merge. */
-function hmt_dc_rest_is_list(array $value): bool {
-    return $value === array() || array_keys($value) === range(0, count($value) - 1);
-}
-function hmt_dc_rest_shared_merge(array $shared, array $city): array {
-    foreach ($shared as $key => $value) {
-        if (!array_key_exists($key, $city)) {
-            $city[$key] = $value;
-        } elseif (is_array($value) && is_array($city[$key])
-            && !hmt_dc_rest_is_list($value) && !hmt_dc_rest_is_list($city[$key])) {
-            $city[$key] = hmt_dc_rest_shared_merge($value, $city[$key]);
-        }
-    }
-    return $city;
-}
-
 /** 81-province-capable schema, with only Zonguldak currently opt-in. */
 function hmt_dc_restaurants_city_data($province = 'zonguldak', $lang = 'tr') {
     $province = sanitize_title($province);
@@ -86,7 +70,7 @@ function hmt_dc_restaurants_city_data($province = 'zonguldak', $lang = 'tr') {
         $shared=hmt_dc_restaurants_shared_template($province, $lang);
         if (is_array($shared)) {
             $shared=array_intersect_key($shared, array('seo'=>1,'hero'=>1,'schema_version'=>1,'language'=>1,'updated'=>1,'province_name'=>1));
-            $parsed=hmt_dc_rest_shared_merge($shared, $parsed);
+            $parsed=hmt_dc_shared_merge($shared, $parsed);
         }
     }
     if (!is_array($parsed) || ($parsed['schema_version'] ?? 0) !== 1

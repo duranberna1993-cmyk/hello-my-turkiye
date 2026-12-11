@@ -12,6 +12,7 @@ plugins/hmt-central-registry/data/health-layouts/bartin/hearing_aids/en.json
 plugins/hmt-central-registry/data/health-layouts/bartin/dentistry/tr.json
 plugins/hmt-central-registry/data/health-layouts/bartin/dentistry/en.json
 plugins/hmt-design-center/includes/restaurants-editorial.php
+plugins/hmt-design-center/includes/central-content-management.php
 plugins/hmt-design-center/includes/shopping-editorial.php
 plugins/hmt-design-center/data/restaurants/bartin.json
 plugins/hmt-design-center/data/restaurants/bartin.en.json

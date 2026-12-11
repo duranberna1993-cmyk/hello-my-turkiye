@@ -6,19 +6,23 @@ yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamam�
 
 ## Kapsam
 
-`CHANGED.txt` (19 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu):
+`CHANGED.txt` (20 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
 
 - `plugins/hmt-central-registry/data/health-layouts/bartin/` — kalan 7 sağlık konusunun
   (health yalnız EN, medical, private_clinics, psychology, opticians, hearing_aids,
   dentistry) TR/EN layout'larında ortak metinler `{{shared:key}}` token'a çevrildi
   (class değişmedi; `resolve_shared_editorial` zaten tüm konulara genel)
+- `plugins/hmt-design-center/includes/central-content-management.php`
+  — tek ortak yardımcı: `hmt_dc_shared_is_list()` + `hmt_dc_shared_merge()`
+    (Konaklama, Restoranlar ve Alışveriş aynı fonksiyonu kullanır; konaklama/restoran/
+    alışveriş dosyalarındaki yerel kopyalar silindi, çağrılar ortak fonksiyona bağlandı)
 - `plugins/hmt-design-center/includes/restaurants-editorial.php`
-  — `hmt_dc_rest_shared_merge()` + `hmt_dc_restaurants_shared_template()` (istek başına tek okuma);
+  — `hmt_dc_restaurants_shared_template()` (istek başına tek okuma) + ortak merge çağrısı;
     şehir dosyası olan paylaşımlı illerde shared taban + şehir overlay. Güvenli dal beyaz
     listesi: yalnız `seo`, `hero`, `schema_version`, `language`, `updated`, `province_name`;
     `editorial`'daki Zonguldak `scene_*` bölümleri Bartın'a enjekte EDİLMEZ
 - `plugins/hmt-design-center/includes/shopping-editorial.php`
-  — `hmt_dc_shop_shared_merge()`: shared şablon `{city}` yer tutucularıyla taban, şehir
+  — ortak merge çağrısı: shared şablon `{city}` yer tutucularıyla taban, şehir
     üstüne yazar; yer tutucu değişimi mevcut `$replace` akışında tek noktada
 - `plugins/hmt-design-center/data/restaurants/bartin{,.en}.json` + `data/shopping/bartin{,.en}.json`
   — shared'ten gelen, şehirle birebir aynı değerler slim edildi (listeler korunur)

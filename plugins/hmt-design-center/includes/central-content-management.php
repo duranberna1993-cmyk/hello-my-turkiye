@@ -26,6 +26,30 @@ if (!defined('HMT_DC_CM_UNDO_OPTION')) { define('HMT_DC_CM_UNDO_OPTION', 'hmt_dc
 if (!defined('HMT_DC_CM_PAGE')) { define('HMT_DC_CM_PAGE', 'hmt-central-content'); }
 
 /* -------------------------------------------------------------------------
+ * 0. Ortak shared-merge yardımcısı: Konaklama, Restoranlar ve Alışveriş
+ *    aynı semantiği kullanır — shared taban, şehir overlay; listeler ve
+ *    skalerler bütün olarak şehirden, yalnız düz sözlükler derinlemesine.
+ * ---------------------------------------------------------------------- */
+if (!function_exists('hmt_dc_shared_is_list')) {
+    function hmt_dc_shared_is_list(array $value): bool {
+        return $value === array() || array_keys($value) === range(0, count($value) - 1);
+    }
+}
+if (!function_exists('hmt_dc_shared_merge')) {
+    function hmt_dc_shared_merge(array $shared, array $city): array {
+        foreach ($shared as $key => $value) {
+            if (!array_key_exists($key, $city)) {
+                $city[$key] = $value;
+            } elseif (is_array($value) && is_array($city[$key])
+                && !hmt_dc_shared_is_list($value) && !hmt_dc_shared_is_list($city[$key])) {
+                $city[$key] = hmt_dc_shared_merge($value, $city[$key]);
+            }
+        }
+        return $city;
+    }
+}
+
+/* -------------------------------------------------------------------------
  * 1. Katalog: onaylı 15 ana konu + Sağlık alt sayfaları
  * ---------------------------------------------------------------------- */
 
