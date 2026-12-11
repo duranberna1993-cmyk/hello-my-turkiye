@@ -13,6 +13,7 @@
 #   ./kurulum-tatil-planlayici.sh --root /path/to/wordpress --rollback /path/to/backup
 
 set -euo pipefail
+umask 077
 
 PLUGIN_REL="wp-content/plugins/hmt-zonguldak-holiday-bridge"
 
@@ -31,7 +32,7 @@ FROM_ROUTES_JS="76198139fed028aa95206a7c34b0face4d25ec7d5f655ed8bf3a3ce79f8f3f9c
 FROM_PLANNER_CSS="f36cc27389655759803cfb680cfce866440c9321011234dfbdbbcc1d22bb68c2"
 FROM_PLANNER_FORM="df4bbe16039ce385fcad36f03affab785d205381a3f349569556988f8179af1a"
 
-TO_PHP="6e639ecd835de48dac3b24d62e2f3c9b9b81255523441f3e4aab92a5a2a54b68"
+TO_PHP="f76145f4ee3d5d4d32c81f517b5ae896375fabc953c08d0a9ba33dc64a8f9066"
 TO_PLANNER_JS="18863a7daba175730ac3b9eadd313504d12afb7d090e2d48a76ba37da4f83908"
 TO_PLANNER_FORM="3fb35e97cfd71cfe1885ed308375a6b04125ffeb6c52ba51db23e9d440b31c84"
 TO_HOLIDAY_CSS="278f8a281d11c9ad1cc35672a1cfb21cfa352c1a7c6f957a9c12abf66b763eef"
@@ -71,6 +72,7 @@ ROOT="$(cd "$ROOT" && pwd -P)"
 
 [ -d "$STAGING_ROOT" ] || die "staging root not found on this server: $STAGING_ROOT"
 STAGING_ROOT_REAL="$(cd "$STAGING_ROOT" && pwd -P)"
+[ "$STAGING_ROOT_REAL" = "$STAGING_ROOT" ] || die "staging root must be a physical path"
 [ "$ROOT" = "$STAGING_ROOT_REAL" ] || die "physical path mismatch: $ROOT is not the staging root $STAGING_ROOT_REAL"
 PUBLIC_HTML="$(dirname "$STAGING_ROOT_REAL")"
 
@@ -130,13 +132,18 @@ read_identity() {
             "home" => untrailingslashit((string) get_option("home")),
             "siteurl" => untrailingslashit((string) get_option("siteurl")),
             "blog_public" => (string) get_option("blog_public"),
+            "planner_registry_ready" => function_exists("pll_get_post_language") && function_exists("pll_get_post")
+                && is_callable(array("HMT_Central_Core", "staging_base_path"))
+                && !array_filter(array("province_for_page","province","verified_page_id","translation_id","topic"), static function ($method) {
+                    return !is_callable(array("HMT_Registry", $method));
+                }),
         )) . "__HMT_IDENTITY_END__\n";
     '
 }
 
 check_identity() {
-    local identity="$1"
-    HMT_IDENTITY="$identity" \
+    local identity="$1" result
+    result="$(HMT_IDENTITY="$identity" \
     HMT_WANT_DB="$STAGING_DB_NAME" HMT_WANT_PREFIX="$STAGING_TABLE_PREFIX" \
     HMT_WANT_HOME="$STAGING_HOME" HMT_WANT_SITEURL="$STAGING_SITEURL" \
     HMT_WANT_BLOG_PUBLIC="$STAGING_BLOG_PUBLIC" \
@@ -155,8 +162,10 @@ check_identity() {
             if (($d[$key] ?? "") !== $value) { $bad[] = $key . "=" . ($d[$key] ?? ""); }
         }
         if ($bad) { fwrite(STDERR, "identity mismatch: " . implode(", ", $bad) . "\n"); exit(1); }
-        echo "Staging identity OK (path, DB, prefix, home/siteurl, noindex).\n";
-    '
+        echo "verified-staging";
+    ')" || return 1
+    [ "$result" = "verified-staging" ] || return 1
+    note "Staging identity OK (path, DB, prefix, home/siteurl, noindex)."
 }
 
 recheck_staging_identity() {
@@ -233,7 +242,16 @@ rollback_restore_files() {
 }
 
 check_server_state() {
-    local plugin="$ROOT/$PLUGIN_REL" rel hash
+    local plugin="$ROOT/$PLUGIN_REL" rel hash identity runtime
+    if ! identity="$(read_identity)"; then die "staging WordPress bootstrap failed"; fi
+    identity="$(printf '%s' "$identity" | sed -n 's/.*__HMT_IDENTITY__\(.*\)__HMT_IDENTITY_END__.*/\1/p' | tail -n 1)"
+    check_identity "$identity" || die "staging identity not verified"
+    runtime="$(HMT_IDENTITY="$identity" "$PHP_BIN" -r '
+        $identity = json_decode(getenv("HMT_IDENTITY"), true);
+        if (($identity["planner_registry_ready"] ?? false) === true) { echo "verified-registry-v2"; }
+    ')" || die "Registry V2, Polylang or Central Core planner API unavailable"
+    [ "$runtime" = "verified-registry-v2" ] || die "Registry V2, Polylang or Central Core planner API unavailable"
+    note "Registry V2 and Polylang planner API OK."
     note "WordPress root: $ROOT"
     note "Package source: $SOURCE"
     [ -d "$plugin" ] || die "plugin directory missing on the server: $plugin"
@@ -241,17 +259,17 @@ check_server_state() {
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         expect_hash "$plugin/$rel" "$hash" "staging $rel"
-    done < <(baseline_files)
+    done <<< "$(baseline_files)"
 
     while read -r rel; do
         [ -n "$rel" ] || continue
         [ ! -e "$plugin/$rel" ] || die "unexpected existing file (would be overwritten): $plugin/$rel"
-    done < <(created_files)
+    done <<< "$(created_files)"
 
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         expect_hash "$SOURCE/$rel" "$hash" "package $rel"
-    done < <(installed_files)
+    done <<< "$(installed_files)"
 
     lint_php "$SOURCE/hmt-zonguldak-holiday-bridge.php"
     note "CHECK OK: staging identity, deployed baseline, absent created files, package hashes and lint match."
@@ -286,7 +304,7 @@ create_backup() {
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         expect_hash "$BACKUP/$rel" "$hash" "backup $rel"
-    done < <(baseline_files)
+    done <<< "$(baseline_files)"
     {
         printf 'created=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         printf 'root=%s\n' "$ROOT"
@@ -323,7 +341,7 @@ rollback_from() {
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         verify_hash "$dir/$rel" "$hash" "backup $rel" || return 1
-    done < <(rollback_restore_files)
+    done <<< "$(rollback_restore_files)"
 
     while read -r rel hash; do
         [ -n "$rel" ] || continue
@@ -336,7 +354,7 @@ rollback_from() {
             note "rollback blocked: unexpected hash in $plugin/$rel; refusing to overwrite later changes"
             return 1
         fi
-    done < <(rollback_changed_files)
+    done <<< "$(rollback_changed_files)"
 
     while read -r rel hash; do
         [ -n "$rel" ] || continue
@@ -347,7 +365,7 @@ rollback_from() {
                 return 1
             fi
         fi
-    done < <(rollback_removed_files)
+    done <<< "$(rollback_removed_files)"
 
     while read -r rel; do
         [ -n "$rel" ] || continue
@@ -358,7 +376,7 @@ rollback_from() {
                 return 1
             fi
         fi
-    done < <(created_files)
+    done <<< "$(created_files)"
 
     # Restore only the files this package changed or removed, via temp + rename.
     while read -r rel hash; do
@@ -373,23 +391,23 @@ rollback_from() {
             return 1
         fi
         mv "$plugin/$rel.rollback.$$" "$plugin/$rel"
-    done < <(rollback_restore_files)
+    done <<< "$(rollback_restore_files)"
 
     # Remove only the files this package created.
     while read -r rel; do
         [ -n "$rel" ] || continue
         [ ! -f "$plugin/$rel" ] || rm -f "$plugin/$rel"
-    done < <(created_files)
+    done <<< "$(created_files)"
     rmdir "$plugin/assets/cities" 2>/dev/null || true
 
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         verify_hash "$plugin/$rel" "$hash" "restored $rel" || return 1
-    done < <(rollback_restore_files)
+    done <<< "$(rollback_restore_files)"
     while read -r rel; do
         [ -n "$rel" ] || continue
         [ ! -e "$plugin/$rel" ] || { note "rollback incomplete: $plugin/$rel still exists"; return 1; }
-    done < <(created_files)
+    done <<< "$(created_files)"
     return 0
 }
 
@@ -398,7 +416,7 @@ installed_hash_matches() { # rel actual
     while read -r r h; do
         [ "$r" = "$rel" ] || continue
         [ "$actual" = "$h" ] && return 0
-    done < <(installed_files)
+    done <<< "$(installed_files)"
     return 1
 }
 
@@ -407,7 +425,7 @@ install_all() {
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         install_file "$SOURCE/$rel" "$ROOT/$PLUGIN_REL/$rel" "$hash"
-    done < <(installed_files)
+    done <<< "$(installed_files)"
 }
 
 cleanup() {
@@ -433,6 +451,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
+for target in "$ROOT/$PLUGIN_REL" "$ROOT/$PLUGIN_REL/assets" "$ROOT/$PLUGIN_REL/assets/cities"; do
+    [ ! -L "$target" ] || die "symbolic link in deployment path: $target"
+    if [ -d "$target" ]; then
+        [ "$(cd "$target" && pwd -P)" = "$target" ] || die "deployment path escapes staging: $target"
+    fi
+done
 acquire_lock
 
 case "$ACTION" in

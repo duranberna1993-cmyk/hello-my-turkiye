@@ -19,6 +19,14 @@ function hmtzhb_staging_gate() {
         && HMT_Central_Core::staging_base_path() !== null;
 }
 
+/** Keep the bridge inert when the installed Registry predates the reverse index. */
+function hmtzhb_registry_ready() {
+    foreach (array('province_for_page', 'province', 'verified_page_id', 'translation_id', 'topic') as $method) {
+        if (!is_callable(array('HMT_Registry', $method))) { return false; }
+    }
+    return function_exists('pll_get_post_language') && function_exists('pll_get_post');
+}
+
 /** Resolve the current verified city holiday route through Registry + Polylang. */
 function hmtzhb_route() {
     static $route = null;
@@ -26,19 +34,14 @@ function hmtzhb_route() {
     if (!is_singular('page') || is_preview() || is_feed() || is_embed()) { return null; }
     if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
         || sanitize_key(wp_unslash($_GET['hmt_konu'])) !== 'holiday_planner') { return null; }
-    if (!hmtzhb_staging_gate()) { return null; }
-    if (!class_exists('HMT_Registry') || !function_exists('pll_get_post_language')) { return null; }
+    if (!hmtzhb_staging_gate() || !hmtzhb_registry_ready()) { return null; }
     $id = (int) get_queried_object_id();
     $owner = HMT_Registry::province_for_page($id);
     $city = is_array($owner) ? (string) ($owner[0] ?? '') : '';
     $lang = is_array($owner) ? (string) ($owner[1] ?? '') : '';
     if ($city === '' || !in_array($lang, array('tr', 'en'), true)) { return null; }
-    if (HMT_Registry::verified_page_id($city, $lang) !== $id || HMT_Registry::translation_id($city, $lang) < 1) { return null; }
-    if (!HMT_Registry::topic('holiday_planner')) { return null; }
-    $data = hmtzhb_city_data($city);
-    if (!$data) { return null; }
-    $record = $data['topic'][$lang] ?? null;
-    if (!hmtzhb_valid_topic($record)) { return null; }
+    $data = hmtzhb_available_city($city);
+    if (!$data || HMT_Registry::verified_page_id($city, $lang) !== $id) { return null; }
     $route = array('city' => $city, 'lang' => $lang, 'id' => $id, 'data' => $data);
     return $route;
 }
@@ -72,7 +75,8 @@ function hmtzhb_city_data($city) {
 /** Only an editorially approved, HTTPS-sourced record may activate the topic route. */
 function hmtzhb_valid_topic($record) {
     if (!is_array($record) || ($record['editorial_status'] ?? '') !== 'approved') { return false; }
-    if (empty($record['title']) || empty($record['content']) || empty($record['sources']) || !is_array($record['sources'])) { return false; }
+    if (!hmtzhb_nonempty_text($record['title'] ?? null) || !hmtzhb_nonempty_text($record['content'] ?? null)
+        || empty($record['sources']) || !is_array($record['sources'])) { return false; }
     if (isset($record['sections']) && !is_array($record['sections'])) { return false; }
     foreach ($record['sources'] as $source) {
         if (!is_string($source) || !filter_var($source, FILTER_VALIDATE_URL)
@@ -82,19 +86,103 @@ function hmtzhb_valid_topic($record) {
     return true;
 }
 
-/** Supply the approved city holiday record to the shared topic renderer. */
+/** Validate publishable city data once, independently of the page being rendered. */
+function hmtzhb_available_city($city) {
+    static $verified = array();
+    if (!hmtzhb_staging_gate() || !hmtzhb_registry_ready()
+        || !is_string($city) || !preg_match('/^[a-z0-9-]+$/D', $city)) { return null; }
+    if (array_key_exists($city, $verified)) { return $verified[$city]; }
+
+    $verified[$city] = null;
+    $province = HMT_Registry::province($city);
+    if (!$province || !HMT_Registry::topic('holiday_planner') || !HMT_Registry::translation_id($city, 'tr')) { return null; }
+    $data = hmtzhb_city_data($city);
+    return $verified[$city] = ($data && hmtzhb_valid_city($data, $city, $province)) ? $data : null;
+}
+
+function hmtzhb_valid_city(array $data, string $city, array $province): bool {
+    $districts = (array) ($province['districts'] ?? array());
+    $district_keys = array_map('sanitize_title', array_filter($districts, 'is_string'));
+    $areas = array();
+    foreach ((array) ($data['areas'] ?? array()) as $area) {
+        $key = $area['key'] ?? null;
+        if (!is_string($key) || !preg_match('/^[a-z0-9-]+$/D', $key) || isset($areas[$key])
+            || ($district_keys && !in_array($key, $district_keys, true))) { return false; }
+        foreach (array('tr', 'en') as $lang) {
+            if (!hmtzhb_nonempty_text($area['name'][$lang] ?? null)) { return false; }
+        }
+        $areas[$key] = true;
+    }
+    if (!$areas || count($data['routes']) < 30) { return false; }
+
+    foreach (array('tr', 'en') as $lang) {
+        $topic = $data['topic'][$lang] ?? null;
+        if (!hmtzhb_valid_topic($topic) || !hmtzhb_nonempty_text($data['names'][$lang] ?? null)) { return false; }
+        foreach (array('city' => $city, 'topic' => 'holiday_planner', 'lang' => $lang) as $field => $expected) {
+            if (array_key_exists($field, $topic) && $topic[$field] !== $expected) { return false; }
+        }
+        foreach (array('intro_title', 'intro_lead', 'aria') as $field) {
+            if (!hmtzhb_nonempty_text($data['planner'][$field][$lang] ?? null)) { return false; }
+        }
+        $seen = array();
+        foreach ($data['routes'] as $route) {
+            if (!is_array($route) || !is_string($route['area'] ?? null) || !isset($areas[$route['area']])) { return false; }
+            foreach (array('name', 'breakfast', 'lunch', 'dinner', 'hotel', 'bungalow', 'camp', 'nature') as $field) {
+                if (!hmtzhb_nonempty_text($route[$field][$lang] ?? null)) { return false; }
+            }
+            $places = $route['places'][$lang] ?? null;
+            if (!is_array($places) || !$places || count(array_filter($places, 'hmtzhb_nonempty_text')) !== count($places)) { return false; }
+            $name = trim($route['name'][$lang]);
+            if (isset($seen[$name])) { return false; }
+            $seen[$name] = true;
+        }
+    }
+    return true;
+}
+
+function hmtzhb_nonempty_text($value): bool {
+    return is_string($value) && trim($value) !== '';
+}
+
+/** Supply approved data to the existing renderer and its navigation lookups. */
 function hmtzhb_bridge_content($current, $city, $topic, $lang) {
     if (is_array($current) || $topic !== 'holiday_planner' || !in_array($lang, array('tr', 'en'), true)) { return $current; }
-    $route = hmtzhb_route();
-    if (!$route || $route['city'] !== $city || $route['lang'] !== $lang) { return $current; }
-    $record = $route['data']['topic'][$lang] ?? null;
-    if (!hmtzhb_valid_topic($record)) { return $current; }
+    $data = hmtzhb_available_city($city);
+    if (!$data) { return $current; }
+    $record = $data['topic'][$lang];
     $record['city'] = $city;
     $record['topic'] = $topic;
     $record['lang'] = $lang;
     return $record;
 }
 add_filter('hmt_bridge_content', 'hmtzhb_bridge_content', 9, 4);
+
+/** Keep the canonical and alternates on the verified planner pair. */
+function hmtzhb_canonical($url) {
+    $route = hmtzhb_route();
+    if (!$route) { return $url; }
+    $root = get_permalink($route['id']);
+    return $root ? add_query_arg('hmt_konu', 'holiday_planner', $root) : $url;
+}
+
+function hmtzhb_hreflang($links) {
+    $route = hmtzhb_route();
+    if (!$route || !is_array($links)) { return $links; }
+    foreach ($links as $locale => $url) {
+        if (!is_string($locale) || !preg_match('/^(tr|en)(?:-|$)/i', $locale, $match)) { continue; }
+        $id = HMT_Registry::verified_page_id($route['city'], strtolower($match[1]));
+        $root = $id ? get_permalink($id) : false;
+        if ($root) { $links[$locale] = add_query_arg('hmt_konu', 'holiday_planner', $root); }
+    }
+    return $links;
+}
+add_action('wp', static function () {
+    if (!hmtzhb_route()) { return; }
+    foreach (array('get_canonical_url', 'rank_math/frontend/canonical', 'thinkrank_canonical_url', 'wpseo_canonical') as $hook) {
+        add_filter($hook, 'hmtzhb_canonical', PHP_INT_MAX);
+    }
+    add_filter('pll_rel_hreflang_attributes', 'hmtzhb_hreflang', PHP_INT_MAX);
+});
 
 /** Form labels are generic; city names and route text come from the city record. */
 function hmtzhb_i18n($lang) {

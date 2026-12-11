@@ -1,5 +1,4 @@
-branch=feature/hmt-shared-holiday-planner
-base=751f2b9
+branch=fix/hmt-planner-acceptance
+base=f4e13da7065406feb90e15fd3dd5d6bcbace8231
 package=PAKET/
 installed=false
-pushed=false
