@@ -1,0 +1,253 @@
+<?php
+/**
+ * Merkezî içerik adayı (c962576) kabul testi — salt okunur, CLI.
+ *
+ * Kullanim: php shared-editorial-test.php <plugins-ust-dizini>
+ * Ornek:    php shared-editorial-test.php /home/hellomyt/public_html/hmt-test/wp-content
+ *
+ * Dogrular:
+ *  1. Eczane token sistemi: paylasilan metinler tek kaynaktan (health-shared/pharmacies.json)
+ *     gelir, Bartin TR/EN cozumlemesi Zonguldak onayli first-render degerleriyle birebir aynidir.
+ *  2. Fail-closed: eksik, bos, gecersiz token cozumlenemezse layout null olur.
+ *  3. Dil korumasi: map yalnizca istenen dilin shared bloklarindan uretilir.
+ *  4. DC Konaklama merge: shared taban + sehir overlay; listeler butun olarak sehirden,
+ *     yalniz duz sozlukler derinlemesine birlesir; sehir dosyasi tam ise cikti = sehir.
+ */
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(2);
+}
+
+$base = (string) ($argv[1] ?? '');
+if ($base === '' || !is_dir($base . '/plugins')) {
+    fwrite(STDERR, "Kullanim: php shared-editorial-test.php <plugins-ust-dizini>\n");
+    exit(2);
+}
+$base = realpath($base);
+if ($base === false) {
+    exit(2);
+}
+
+if (!defined('ABSPATH')) {
+    define('ABSPATH', $base . '/');
+}
+if (!function_exists('add_filter')) {
+    function add_filter(...$args) { return true; }
+}
+if (!function_exists('add_action')) {
+    function add_action(...$args) { return true; }
+}
+
+$class_file = $base . '/plugins/hmt-central-registry/includes/class-hmt-health-first-content.php';
+$stay_file = $base . '/plugins/hmt-design-center/includes/accommodation-editorial.php';
+foreach (array($class_file, $stay_file) as $file) {
+    if (!is_file($file) || !is_readable($file)) {
+        fwrite(STDERR, "FAIL bulunamadi: $file\n");
+        exit(1);
+    }
+}
+
+require $class_file;
+require $stay_file;
+
+$failures = 0;
+$checks = 0;
+
+function check(bool $condition, string $label): void {
+    global $failures, $checks;
+    $checks++;
+    if ($condition) {
+        echo "PASS $label\n";
+    } else {
+        $failures++;
+        echo "FAIL $label\n";
+    }
+}
+
+/** Private static metotlara Reflection ile erisim. */
+function invoke_private(string $method, array $args) {
+    $reflection = new ReflectionMethod('HMT_Registry_Health_First_Content', $method);
+    $reflection->setAccessible(true);
+    return $reflection->invoke(null, ...$args);
+}
+
+function read_json(string $path) {
+    $raw = is_file($path) && is_readable($path) ? file_get_contents($path) : false;
+    return is_string($raw) ? json_decode($raw, true) : null;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1) Paylasilan metinler tek kaynakta; Zonguldak onayli degerler      */
+/* ------------------------------------------------------------------ */
+
+$shared_path = $base . '/plugins/hmt-central-registry/data/health-shared/pharmacies.json';
+$shared = read_json($shared_path);
+check(is_array($shared) && isset($shared['shared']['tr'], $shared['shared']['en']),
+    'health-shared/pharmacies.json tr/en bloklari mevcut');
+
+foreach (array('tr' => 'first-render.json', 'en' => 'first-render.en.json') as $lang => $zng_file) {
+    $map = invoke_private('shared_editorial_texts', array('pharmacies', $lang));
+    check(is_array($map) && count($map) === 4,
+        "$lang map 4 anahtar iceriyor");
+
+    $expected_keys = array(
+        '{{shared:top_p}}',
+        '{{shared:guide_hmt-ph-emergency}}',
+        '{{shared:guide_hmt-ph-receipt}}',
+        '{{shared:guide_hmt-ph-checklist}}',
+    );
+    check(is_array($map) && count(array_diff($expected_keys, array_keys($map))) === 0,
+        "$lang map anahtarlari dogru");
+
+    foreach ($map as $token => $value) {
+        check(is_string($value) && $value !== '' && !str_contains($token, ' '), "$lang token degeri bos degil");
+    }
+
+    $zng = read_json($base . '/plugins/hmt-pharmacies-zonguldak/' . $zng_file);
+    check(is_array($zng), "Zonguldak $lang first-render okundu");
+    if (!is_array($zng) || !is_array($map)) {
+        continue;
+    }
+
+    check($map['{{shared:guide_hmt-ph-emergency}}'] === ($zng['guide'][1]['html'] ?? null),
+        "$lang guide_hmt-ph-emergency == Zonguldak guide[1].html");
+    check($map['{{shared:guide_hmt-ph-receipt}}'] === ($zng['guide'][4]['html'] ?? null),
+        "$lang guide_hmt-ph-receipt == Zonguldak guide[4].html");
+    check($map['{{shared:guide_hmt-ph-checklist}}'] === ($zng['guide'][5]['html'] ?? null),
+        "$lang guide_hmt-ph-checklist == Zonguldak guide[5].html (hmt-ph-checklist)");
+    check($map['{{shared:top_p}}'] === ($zng['top']['labels']['p'] ?? null),
+        "$lang top_p == Zonguldak top.labels.p");
+
+    /* Bartin layout'unun token cozumlemesi onayli Zonguldak degerlerine esit */
+    $bartin = read_json($base . '/plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/' . $lang . '.json');
+    check(is_array($bartin), "Bartin $lang pharmacies layout okundu");
+    if (is_array($bartin)) {
+        $resolved = invoke_private('resolve_shared_editorial', array($bartin, $map));
+        check(is_array($resolved), "$lang Bartin token cozumlemesi null degil");
+        if (is_array($resolved)) {
+            check(($resolved['guide'][1]['html'] ?? null) === $map['{{shared:guide_hmt-ph-emergency}}'],
+                "$lang cozumlenen guide[1] onayli metinle birebir");
+            check(($resolved['guide'][4]['html'] ?? null) === $map['{{shared:guide_hmt-ph-receipt}}'],
+                "$lang cozumlenen guide[4] onayli metinle birebir");
+            check(($resolved['guide'][5]['html'] ?? null) === $map['{{shared:guide_hmt-ph-checklist}}'],
+                "$lang cozumlenen guide[5] onayli metinle birebir");
+            check(($resolved['top']['labels']['p'] ?? null) === $map['{{shared:top_p}}'],
+                "$lang cozumlenen top.labels.p onayli metinle birebir");
+            check(!preg_grep('/\{\{shared:/', array_map('strval', array_column($resolved['guide'] ?? array(), 'html'))),
+                "$lang cozumlenen ciktada token kalmadi");
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2) Fail-closed yollari                                              */
+/* ------------------------------------------------------------------ */
+
+$bartin_tr = read_json($base . '/plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/tr.json');
+$map_tr = invoke_private('shared_editorial_texts', array('pharmacies', 'tr'));
+if (is_array($bartin_tr) && is_array($map_tr)) {
+    $missing = $map_tr;
+    unset($missing['{{shared:top_p}}']);
+    check(invoke_private('resolve_shared_editorial', array($bartin_tr, $missing)) === null,
+        'eksik token -> layout null (fail-closed)');
+
+    $empty = $map_tr;
+    $empty['{{shared:top_p}}'] = '';
+    check(invoke_private('resolve_shared_editorial', array($bartin_tr, $empty)) === null,
+        'bos deger -> layout null (fail-closed)');
+    $regex_ok = true;
+    foreach (array_keys($map_tr) as $token) {
+        if (!preg_match('/\A\{\{shared:[a-z0-9_-]{1,60}\}\}\z/', (string) $token)) {
+            $regex_ok = false;
+        }
+    }
+    check($regex_ok, 'map token anahtarlari regex disi anahtar uretmez');
+
+    $bad = $bartin_tr;
+    $bad['top']['labels']['p'] = '{{shared:Kotu Anahtar}}';
+    check(invoke_private('resolve_shared_editorial', array($bad, $map_tr)) === null,
+        'gecersiz token -> layout null (fail-closed)');
+
+    $bad2 = $bartin_tr;
+    $bad2['top']['labels']['p'] = '{{shared:yok_boyle_anahtar}}';
+    check(invoke_private('resolve_shared_editorial', array($bad2, $map_tr)) === null,
+        'bilinmeyen token -> layout null (fail-closed)');
+}
+
+/* ------------------------------------------------------------------ */
+/* 3) Dil korumasi                                                     */
+/* ------------------------------------------------------------------ */
+
+$map_en = invoke_private('shared_editorial_texts', array('pharmacies', 'en'));
+if (is_array($map_tr) && is_array($map_en)) {
+    check(count(array_intersect($map_tr, $map_en)) === 0,
+        'tr ve en map degerleri ayrik (map yalnizca istenen dilden uretilir)');
+}
+
+/* ------------------------------------------------------------------ */
+/* 4) DC Konaklama merge semantigi                                     */
+/* ------------------------------------------------------------------ */
+
+if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_is_list')) {
+    check(hmt_dc_stay_is_list(array()) && hmt_dc_stay_is_list(array('a', 'b'))
+        && !hmt_dc_stay_is_list(array('k' => 'v')),
+        'is_list: liste ve sozluk ayrimi dogru');
+
+    $shared_syn = array(
+        'schema_version' => 2,
+        'language' => 'tr',
+        'editorial' => array(array('g' => 1), array('g' => 2), array('g' => 3), array('g' => 4)),
+        'seo' => array('a' => 'x', 'b' => 'y'),
+        'intro' => 'paylasilan',
+    );
+    $city_syn = array(
+        'province' => 'bartin',
+        'editorial' => array(array('g' => 9)),
+        'seo' => array('b' => 'z'),
+    );
+    $merged_syn = hmt_dc_stay_shared_merge($shared_syn, $city_syn);
+    check($merged_syn['editorial'] === array(array('g' => 9)),
+        'merge: sehir listesi butun olarak korunur, shared elemani sizmaz');
+    check($merged_syn['seo'] === array('a' => 'x', 'b' => 'z'),
+        'merge: sozlukte city kazanir, eksik anahtar sharedten dolar');
+    check($merged_syn['schema_version'] === 2 && $merged_syn['language'] === 'tr' && $merged_syn['intro'] === 'paylasilan',
+        'merge: shared-yezgiller sehir dosyasinda yoksa sharedten gelir');
+
+    $full = $city_syn;
+    $full['schema_version'] = 3;
+    $full['language'] = 'en';
+    $full['intro'] = 'sehir';
+    $full['seo'] = array('a' => 's', 'b' => 't');
+    $merged_full = hmt_dc_stay_shared_merge($shared_syn, $full);
+    check($merged_full == $full,
+        'merge: sehir dosyasi tam ise cikti = sehir dosyasi');
+
+    /* Gercek Bartin dosyalariyla merge: slim edilen anahtarlar sharedten gelir */
+    foreach (array('tr' => 'bartin.json', 'en' => 'bartin.en.json') as $lang => $city_file) {
+        $shared_dc = read_json($base . '/plugins/hmt-design-center/data/accommodation/shared' . ($lang === 'en' ? '.en' : '') . '.json');
+        $city_dc = read_json($base . '/plugins/hmt-design-center/data/accommodation/' . $city_file);
+        check(is_array($shared_dc) && is_array($city_dc), "DC $lang shared + bartin dosyalari okundu");
+        if (is_array($shared_dc) && is_array($city_dc)) {
+            $merged_dc = hmt_dc_stay_shared_merge($shared_dc, $city_dc);
+            check(isset($merged_dc['schema_version'], $merged_dc['language'], $merged_dc['sources']),
+                "DC $lang: slim edilen schema_version/language/sources merged ciktada");
+            check(($merged_dc['language'] ?? null) === ($shared_dc['language'] ?? null),
+                "DC $lang: language sharedten geliyor");
+            check(($merged_dc['hero'] ?? null) === ($city_dc['hero'] ?? null)
+                && ($merged_dc['editorial'] ?? null) === ($city_dc['editorial'] ?? null)
+                && ($merged_dc['intro'] ?? null) === ($city_dc['intro'] ?? null),
+                "DC $lang: hero/editorial/intro butun olarak sehirden");
+            check(($merged_dc['province'] ?? null) === ($city_dc['province'] ?? null),
+                "DC $lang: sehir province degeri korunur");
+        }
+    }
+} else {
+    $failures++;
+    echo "FAIL hmt_dc_stay_shared_merge / hmt_dc_stay_is_list tanimli degil\n";
+}
+
+echo "-----\n";
+echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
+exit($failures === 0 ? 0 : 1);

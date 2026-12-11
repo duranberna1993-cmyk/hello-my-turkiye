@@ -1,0 +1,6 @@
+plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
+plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/tr.json
+plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/en.json
+plugins/hmt-design-center/includes/accommodation-editorial.php
+plugins/hmt-design-center/data/accommodation/bartin.json
+plugins/hmt-design-center/data/accommodation/bartin.en.json

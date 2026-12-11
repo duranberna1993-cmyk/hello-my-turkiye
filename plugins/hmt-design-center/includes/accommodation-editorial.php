@@ -53,6 +53,22 @@ function hmt_dc_stay_target() {
     return hmt_dc_stay_route_language()!=='';
 }
 
+/** Shared template is the base; city lists replace wholesale, only plain maps merge. */
+function hmt_dc_stay_is_list(array $value): bool {
+    return $value === array() || array_keys($value) === range(0, count($value) - 1);
+}
+function hmt_dc_stay_shared_merge(array $shared, array $city): array {
+    foreach ($shared as $key => $value) {
+        if (!array_key_exists($key, $city)) {
+            $city[$key] = $value;
+        } elseif (is_array($value) && is_array($city[$key])
+            && !hmt_dc_stay_is_list($value) && !hmt_dc_stay_is_list($city[$key])) {
+            $city[$key] = hmt_dc_stay_shared_merge($value, $city[$key]);
+        }
+    }
+    return $city;
+}
+
 /** City-independent format, while rollout is deliberately locked to Zonguldak. */
 function hmt_dc_stay_city_data($province = 'zonguldak') {
     $scope=hmt_dc_stay_shared_scope();
@@ -71,7 +87,7 @@ function hmt_dc_stay_city_data($province = 'zonguldak') {
         if (!is_array($shared)) return array();
         // Shared template is the base; the city file overrides only the keys it defines,
         // so centrally edited shared texts reach every shared city without disabling city data.
-        $data = is_array($data) ? array_replace_recursive($shared, $data) : $shared;
+        $data = is_array($data) ? hmt_dc_stay_shared_merge($shared, $data) : $shared;
         $data['province']=$province;
         if (empty($data['editorial'][0]['cards'])) {
             foreach ((array)($scope['profile']['districts']??array()) as $district) {
