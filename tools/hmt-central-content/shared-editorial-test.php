@@ -744,6 +744,114 @@ check(is_array($b3c_mun) && !empty($b3c_mun['section_A_hero']) && !empty($b3c_mu
     && is_array($b3c_abo) && !empty($b3c_abo['section_A_hero']) && !empty($b3c_abo['section_geography']),
     'bartin.json (municipality+sports+about) yerinde ve dolu; onayli sehir icerigi korunuyor');
 
+/* ------------------------------------------------------------------ */
+/* 10) PART 3D: Deniz & Plajlar / Doga & Su Rotalari Registry routing  */
+/* ------------------------------------------------------------------ */
+
+$h3d_beach_php = $base . '/plugins/hmt-design-center/includes/beaches-editorial.php';
+$h3d_core_php = $base . '/plugins/hmt-central-core/hmt-central-core.php';
+$h3d_pilot_php = $base . '/plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php';
+$h3d_shared = read_json($data_dir . '/beaches/shared.json');
+$h3d_src = array(
+    'beach' => is_file($h3d_beach_php) ? (string) file_get_contents($h3d_beach_php) : '',
+    'core' => is_file($h3d_core_php) ? (string) file_get_contents($h3d_core_php) : '',
+    'pilot' => is_file($h3d_pilot_php) ? (string) file_get_contents($h3d_pilot_php) : '',
+);
+
+check(is_array($h3d_shared) && ($h3d_shared['schema'] ?? '') === 'hmt-beaches-shared-v1'
+    && is_array($h3d_shared['tr'] ?? null) && is_array($h3d_shared['en'] ?? null),
+    'beaches shared.json hmt-beaches-shared-v1 semasi ile tr/en bloklari yerinde');
+
+$h3d_keys_tr = is_array($h3d_shared['tr'] ?? null) ? array_keys($h3d_shared['tr']) : array();
+$h3d_keys_en = is_array($h3d_shared['en'] ?? null) ? array_keys($h3d_shared['en']) : array();
+$h3d_parity = count($h3d_keys_tr) > 0 && $h3d_keys_tr === $h3d_keys_en;
+if ($h3d_parity) {
+    foreach ($h3d_shared['tr'] as $k => $v) {
+        if (!is_string($v) || $v === '' || !is_string($h3d_shared['en'][$k]) || $h3d_shared['en'][$k] === '') { $h3d_parity = false; break; }
+    }
+}
+check($h3d_parity, 'beaches shared TR/EN anahtar paritesi ve bos olmayan degerler');
+
+$h3d_blob = json_encode(array($h3d_shared['tr'] ?? array(), $h3d_shared['en'] ?? array()), JSON_UNESCAPED_UNICODE);
+check(is_string($h3d_blob) && strpos($h3d_blob, 'Zonguldak') === false && strpos($h3d_blob, 'Bartın') === false,
+    'beaches shared iceriginde sehir adi sizintisi yok (CITY_NAME tek gecerli belirtec)');
+
+$h3d_tok_ok = true;
+foreach (array($h3d_shared['tr'] ?? array(), $h3d_shared['en'] ?? array()) as $h3d_map) {
+    foreach ($h3d_map as $k => $v) {
+        if (!is_string($v) || strpos($k, 'inland_') === 0) { continue; }
+        foreach (explode('CITY_NAME', (string) $v) as $h3d_frag) {
+            if ($h3d_frag !== '' && strpos($h3d_src['beach'], $h3d_frag) === false) { $h3d_tok_ok = false; break 3; }
+        }
+    }
+}
+check($h3d_tok_ok, 'beaches shared deger parcalari onayli kaynak literalleriyle birebir (token cozumlemesinde cikti degismez)');
+
+check(strpos($h3d_src['beach'], 'function hmt_dc_beaches_shared_texts') !== false
+    && strpos($h3d_src['beach'], "'/hmt-central-core/modules/integrated-pilot/data/beaches/shared.json'") !== false
+    && strpos($h3d_src['beach'], 'isset($sh[\'card_kicker\']) ? (string) $sh[\'card_kicker\'] : ($en ?') !== false
+    && strpos($h3d_src['beach'], 'isset($sh[\'intro_title\']) ? str_replace(\'CITY_NAME\', $city_name') !== false,
+    'beaches loader + cozumleme zinciri: sehir JSON -> merkezi shared -> onayli literal');
+
+$h3d_registry2 = read_json($base . '/plugins/hmt-central-registry/data/registry.json');
+$h3d_rules = is_array($h3d_registry2) ? ($h3d_registry2['topic_routing_rules'] ?? null) : null;
+$h3d_coastal = is_array($h3d_rules['coastal_provinces'] ?? null) ? $h3d_rules['coastal_provinces'] : array();
+$h3d_inland = is_array($h3d_registry2['provinces'] ?? null) ? array_keys($h3d_registry2['provinces']) : array();
+$h3d_inland = array_values(array_diff($h3d_inland, $h3d_coastal));
+check(is_array($h3d_registry2['provinces'] ?? null) && count($h3d_registry2['provinces']) === 81
+    && count($h3d_coastal) === 27 && count($h3d_inland) === 54,
+    '27 kiyi + 54 kiyisiz = 81 il (Registry provinces uzerinden)');
+check(($h3d_rules['coastal_topic'] ?? '') === 'beaches' && ($h3d_rules['inland_topic'] ?? '') === 'nature_water_routes'
+    && ($h3d_rules['inland_topic_label']['tr'] ?? '') === 'Doğa & Su Rotaları'
+    && ($h3d_rules['inland_topic_label']['en'] ?? '') === 'Nature & Water Routes',
+    'Registry topic_routing_rules kiyi/kiyisiz konu ve inland etiketleri birebir');
+
+$h3d_route_fn = strpos($h3d_src['core'], 'function hmt_g15_topic_route') !== false
+    && strpos($h3d_src['core'], "$catalog['topic_routing_rules'] ?? null") !== false
+    && strpos($h3d_src['core'], 'in_array($city, $coastal_list, true)') !== false;
+if ($h3d_route_fn) {
+    foreach ($h3d_coastal as $cp) {
+        if ($cp === 'zonguldak') { continue; }
+        if (strpos($h3d_src['core'], "'" . $cp . "'") !== false) { $h3d_route_fn = false; break; }
+    }
+}
+check($h3d_route_fn, 'hmt_g15_topic_route Registry tek yetkili kaynaktan okur; 27 il listesi PHP icinde kopyalanmiyor');
+
+check(strpos($h3d_src['beach'], 'if ($route !== null && !$route[\'coastal\']) { return array(); }') !== false
+    && strpos($h3d_src['beach'], 'if (isset($cand[\'coastal\']) && $cand[\'coastal\'] === false) {') !== false,
+    'kiyisiz ilde plaj verisi fail-closed: Registry inland + coastal:false -> array(), uydurma veri yok');
+
+check(strpos($h3d_src['beach'], 'function hmt_dc_beaches_inland_rewrite') !== false
+    && strpos($h3d_src['beach'], 'esc_html($route[\'label\'])') !== false
+    && strpos($h3d_src['beach'], 'hmt_dc_beaches_inland_rewrite($content)') !== false
+    && strpos($h3d_src['beach'], 'if ($route === null || $route[\'coastal\']) return $content;') !== false,
+    'kiyisiz rewrite Registry inland etiketini kullanir; kiyi illerinde render dongusu degismedi');
+
+check(strpos($h3d_src['beach'], 'if ($topic !== \'nature_water_routes\') { return hmt_g15_target_scope(\'beaches\'); }') !== false
+    && strpos($h3d_src['beach'], "=== 'beaches';") !== false,
+    'eski hmt_konu=beaches baglantlari tum illerde calisir; nature_water_routes yalniz kiyisiz alias');
+
+check(strpos($h3d_src['beach'], 'if(!$d || empty($d[\'hero\']))return;') !== false
+    && strpos($h3d_src['beach'], 'if(!$d || empty($d[\'hero\']))return $original;') !== false,
+    'JSON-LD + og:image bos veri korumasi: kiyisiz sayfada baska sehirden gorsel/veri sizmaz');
+
+check(strpos($h3d_src['pilot'], 'function beaches_shared_texts') !== false
+    && strpos($h3d_src['pilot'], 'if ($beach_route !== null && !$beach_route[\'coastal\']) { $label = $beach_route[\'label\']; }') !== false
+    && strpos($h3d_src['pilot'], 'isset($beach_shared[\'inland_card_summary\'])') !== false
+    && strpos($h3d_src['pilot'], 'nature_water_routes') === false,
+    'il karti etiket ve ozetleri kiyisiz ilde Registry etiketiyle uyumlu; URL/baglanti uretimi degismedi');
+
+check(strpos($h3d_src['beach'], 'Genç Soydaş Pide ve Kebap Çeşitleri') !== false
+    && strpos($h3d_src['beach'], 'option_hmtcb_v13_group_zonguldak_beaches_bottom') !== false
+    && strpos($h3d_src['beach'], '!$scope[\'is_zonguldak\']') !== false,
+    'Zonguldak ozgun banner/foto bloklari degismeden korundu');
+
+$b3d_bartin = read_json($data_dir . '/beaches/bartin.json');
+check(is_array($b3d_bartin) && ($b3d_bartin['coastal'] ?? null) === true
+    && is_array($b3d_bartin['tr']['hero'] ?? null) && is_array($b3d_bartin['en']['hero'] ?? null)
+    && !empty($b3d_bartin['tr']['featured']) && !empty($b3d_bartin['en']['featured']),
+    'bartin.json beaches kiyi ili olarak tr/en dolu; onayli Bartin Deniz & Plajlar verisi korunuyor');
+
 echo "-----\n";
 echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
 exit($failures === 0 ? 0 : 1);

@@ -3,8 +3,15 @@
 if (!defined('ABSPATH')) { exit; }
 
 function hmt_dc_beaches_scope() {
-    if (function_exists('hmt_g15_target_scope')) { return hmt_g15_target_scope('beaches'); }
-    return null;
+    if (!function_exists('hmt_g15_target_scope')) { return null; }
+    $topic = function_exists('hmt_g15_topic') ? hmt_g15_topic() : '';
+    if ($topic !== 'nature_water_routes') { return hmt_g15_target_scope('beaches'); }
+    $probe = hmt_g15_target_scope(array(), null, false);
+    if (!$probe) { return null; }
+    $route = function_exists('hmt_g15_topic_route') ? hmt_g15_topic_route($probe['city'], $probe['lang']) : null;
+    if ($route === null || $route['coastal']) { return null; }
+    $probe['topic'] = $topic;
+    return $probe;
 }
 function hmt_dc_beaches_target() {
     if (hmt_dc_beaches_scope() !== null) { return true; }
@@ -13,6 +20,16 @@ function hmt_dc_beaches_target() {
         && function_exists('is_page') && is_page(6984)
         && isset($_GET['hmt_konu']) && is_string($_GET['hmt_konu'])
         && sanitize_key(wp_unslash($_GET['hmt_konu'])) === 'beaches';
+}
+function hmt_dc_beaches_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/beaches/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
 }
 function hmt_dc_beaches_shared_media_url($province, $file) {
     $province = sanitize_file_name((string) $province);
@@ -29,6 +46,7 @@ function hmt_dc_beaches_shared_data($province, $lang) {
     $pool_file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/beaches/part-01.json';
     $cand_file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/beaches/' . sanitize_file_name($province) . '.json';
     $en = $lang === 'en';
+    $sh = hmt_dc_beaches_shared_texts($lang);
     $prov = class_exists('HMT_Registry') ? HMT_Registry::province($province) : array();
     $city_name = (string) ($prov[$lang] ?? ucfirst($province));
     $cover_url = class_exists('HMT_Registry') ? (HMT_Registry::card_url($province, 'beaches') ?: HMT_Registry::card_url($province, 'home')) : '';
@@ -90,7 +108,7 @@ function hmt_dc_beaches_shared_data($province, $lang) {
             'description' => $desc,
             'style' => $styles[$i % 3],
             'motif' => $motifs[$i % 3],
-            'kicker' => $en ? 'EXPLORE THE COAST' : 'SAHİLİ KEŞFET',
+            'kicker' => isset($sh['card_kicker']) ? (string) $sh['card_kicker'] : ($en ? 'EXPLORE THE COAST' : 'SAHİLİ KEŞFET'),
             'image_file' => '',
             'image_id' => 0,
             'image_url' => $cover_url,
@@ -107,18 +125,18 @@ function hmt_dc_beaches_shared_data($province, $lang) {
         'language' => $lang,
         'city_name' => $city_name,
         'hero' => array(
-            'eyebrow' => $en ? (strtoupper($city_name) . ' · SEA & BEACHES') : (mb_strtoupper($city_name, 'UTF-8') . ' · DENİZ VE PLAJLAR'),
-            'heading' => $en ? ($city_name . ' Beaches & Coastline') : ($city_name . ' Deniz ve Plajlar'),
-            'title' => $en ? ($city_name . ' Beaches & Coastline') : ($city_name . ' Deniz ve Plajlar'),
+            'eyebrow' => isset($sh['pool_hero_eyebrow']) ? str_replace('CITY_NAME', $city_name, (string) $sh['pool_hero_eyebrow']) : ($en ? (strtoupper($city_name) . ' · SEA & BEACHES') : (mb_strtoupper($city_name, 'UTF-8') . ' · DENİZ VE PLAJLAR')),
+            'heading' => isset($sh['pool_hero_heading']) ? str_replace('CITY_NAME', $city_name, (string) $sh['pool_hero_heading']) : ($en ? ($city_name . ' Beaches & Coastline') : ($city_name . ' Deniz ve Plajlar')),
+            'title' => isset($sh['pool_hero_heading']) ? str_replace('CITY_NAME', $city_name, (string) $sh['pool_hero_heading']) : ($en ? ($city_name . ' Beaches & Coastline') : ($city_name . ' Deniz ve Plajlar')),
             'description' => (string) ($pool['cities'][$province][$lang]['summary'] ?? ''),
             'lead' => (string) ($pool['cities'][$province][$lang]['summary'] ?? ''),
-            'cta' => $en ? 'Explore beaches' : 'Plajları keşfet',
+            'cta' => isset($sh['pool_hero_cta']) ? (string) $sh['pool_hero_cta'] : ($en ? 'Explore beaches' : 'Plajları keşfet'),
             'image_url' => '',
-            'alt' => $en ? ($city_name . ' Black Sea coast') : ($city_name . ' Karadeniz kıyısı'),
+            'alt' => isset($sh['pool_hero_alt']) ? str_replace('CITY_NAME', $city_name, (string) $sh['pool_hero_alt']) : ($en ? ($city_name . ' Black Sea coast') : ($city_name . ' Karadeniz kıyısı')),
         ),
         'intro' => array(
-            'title' => $en ? ('Beaches and coves of ' . $city_name) : ($city_name . ' Plajları ve Koyları'),
-            'eyebrow' => $en ? (strtoupper($city_name) . ' · COASTAL GUIDE') : (mb_strtoupper($city_name, 'UTF-8') . ' · KIYI REHBERİ'),
+            'title' => isset($sh['intro_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['intro_title']) : ($en ? ('Beaches and coves of ' . $city_name) : ($city_name . ' Plajları ve Koyları')),
+            'eyebrow' => isset($sh['intro_eyebrow']) ? str_replace('CITY_NAME', $city_name, (string) $sh['intro_eyebrow']) : ($en ? (strtoupper($city_name) . ' · COASTAL GUIDE') : (mb_strtoupper($city_name, 'UTF-8') . ' · KIYI REHBERİ')),
             'lead' => (string) ($pool['cities'][$province][$lang]['summary'] ?? ''),
         ),
         'featured' => array_slice($cards, 0, 6),
@@ -126,7 +144,7 @@ function hmt_dc_beaches_shared_data($province, $lang) {
         'cards' => $cards,
         'faq' => array(),
         'seo' => array(
-            'title' => $en ? ($city_name . ' Beaches & Coves | Hello My Türkiye') : ($city_name . ' Deniz ve Plajlar Rehberi | Hello My Türkiye'),
+            'title' => isset($sh['pool_seo_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['pool_seo_title']) : ($en ? ($city_name . ' Beaches & Coves | Hello My Türkiye') : ($city_name . ' Deniz ve Plajlar Rehberi | Hello My Türkiye')),
             'description' => (string) ($pool['cities'][$province][$lang]['summary'] ?? ''),
         ),
     );
@@ -134,6 +152,8 @@ function hmt_dc_beaches_shared_data($province, $lang) {
 function hmt_dc_beaches_data($province = 'zonguldak') {
     $scope = hmt_dc_beaches_scope();
     if ($scope && !$scope['is_zonguldak']) {
+        $route = function_exists('hmt_g15_topic_route') ? hmt_g15_topic_route($scope['city'], $scope['lang']) : null;
+        if ($route !== null && !$route['coastal']) { return array(); }
         return hmt_dc_beaches_shared_data($scope['city'], $scope['lang']);
     }
     if ($province !== 'zonguldak') return array();
@@ -294,6 +314,7 @@ function hmt_dc_beaches_heading($title,$eyebrow,$motif,$level='h2') {
 /** Compact facts never fabricate a negative: — means not established, not "no". */
 function hmt_dc_beaches_facts($c){
     $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
     $blue_raw = (string) ($c['blue'] ?? '—');
     if ($blue_raw === 'yes') {
         $blue_val = '✓ 2026';
@@ -302,21 +323,32 @@ function hmt_dc_beaches_facts($c){
     } else {
         $blue_val = '—';
     }
-    $facts=array(
-        ($en?'Surface':'Zemin')=>($c['surface']??'')!==''?$c['surface']:'—',
-        ($en?'Admission':'Giriş')=>($c['admission']??'')!==''?$c['admission']:'—',
-        ($en?'Shower':'Duş')=>($c['shower']??'—')==='yes'?($en?'✓ Available':'✓ Var'):'—',
-        'WC'=>($c['wc']??'—')==='yes'?($en?'✓ Available':'✓ Var'):'—',
-        ($en?'Parking':'Otopark')=>($en?array('yes'=>'✓ Available','limited'=>'Limited','coast'=>'Near coast','road'=>'Roadside','—'=>'—'):array('yes'=>'✓ Var','limited'=>'Yakında · sınırlı','coast'=>'Sahil çevresi','road'=>'Yol çevresi','—'=>'—'))[$c['parking']??'—']??'—',
-        ($en?'Blue Flag':'Mavi Bayrak')=>$blue_val
+    $facts_parking_defaults = $en
+        ? array('yes'=>'✓ Available','limited'=>'Limited','coast'=>'Near coast','road'=>'Roadside','—'=>'—')
+        : array('yes'=>'✓ Var','limited'=>'Yakında · sınırlı','coast'=>'Sahil çevresi','road'=>'Yol çevresi','—'=>'—');
+    $facts_parking = array(
+        'yes' => isset($sh['fact_available']) ? (string) $sh['fact_available'] : $facts_parking_defaults['yes'],
+        'limited' => isset($sh['facts_parking_limited']) ? (string) $sh['facts_parking_limited'] : $facts_parking_defaults['limited'],
+        'coast' => isset($sh['facts_parking_coast']) ? (string) $sh['facts_parking_coast'] : $facts_parking_defaults['coast'],
+        'road' => isset($sh['facts_parking_road']) ? (string) $sh['facts_parking_road'] : $facts_parking_defaults['road'],
+        '—' => '—',
     );
-    $html='<div class="hmt-beach-facts" aria-label="'.esc_attr($en?'Practical beach information':'Plajın pratik bilgileri').'">';
+    $facts=array(
+        (isset($sh['fact_surface']) ? (string) $sh['fact_surface'] : ($en?'Surface':'Zemin'))=>($c['surface']??'')!==''?$c['surface']:'—',
+        (isset($sh['fact_admission']) ? (string) $sh['fact_admission'] : ($en?'Admission':'Giriş'))=>($c['admission']??'')!==''?$c['admission']:'—',
+        (isset($sh['fact_shower']) ? (string) $sh['fact_shower'] : ($en?'Shower':'Duş'))=>($c['shower']??'—')==='yes'?(isset($sh['fact_available']) ? (string) $sh['fact_available'] : ($en?'✓ Available':'✓ Var')):'—',
+        'WC'=>($c['wc']??'—')==='yes'?(isset($sh['fact_available']) ? (string) $sh['fact_available'] : ($en?'✓ Available':'✓ Var')):'—',
+        (isset($sh['fact_parking']) ? (string) $sh['fact_parking'] : ($en?'Parking':'Otopark'))=>$facts_parking[$c['parking']??'—']??'—',
+        (isset($sh['fact_blueflag']) ? (string) $sh['fact_blueflag'] : ($en?'Blue Flag':'Mavi Bayrak'))=>$blue_val
+    );
+    $html='<div class="hmt-beach-facts" aria-label="'.esc_attr(isset($sh['facts_aria']) ? (string) $sh['facts_aria'] : ($en?'Practical beach information':'Plajın pratik bilgileri')).'">';
     foreach($facts as $label=>$value) $html.='<span class="hmt-beach-fact"><strong>'.esc_html($label).'</strong><span>'.esc_html($value).'</span></span>';
     return $html.'</div>';
 }
 function hmt_dc_beaches_place_card($c,$index,$province='') {
     $title=(string)($c['title']??'');if ($title==='') return '';
     $en=function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en';
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
     $id='hmt-beach-card-'.sanitize_title($title);
     $style=in_array($c['style']??'',array('fan','tilt','spread'),true)?$c['style']:'fan';
     $scope = hmt_dc_beaches_scope();
@@ -342,9 +374,9 @@ function hmt_dc_beaches_place_card($c,$index,$province='') {
     $q=rawurlencode($title.', '.($c['district']??$scope_city).', '.$scope_city.', Türkiye');
     $out.='<div class="hmt-beach-place-body">';
     if(!empty($c['photo_verified'])&&!empty($c['credit_url'])&&!empty($c['credit_line'])) {
-        $out.='<a class="hmt-beach-credit" href="'.esc_url($c['credit_url']).'" target="_blank" rel="noopener noreferrer">'.($en?'Photo: ':'Fotoğraf: ').esc_html($c['credit_line']).' ↗</a>';
+        $out.='<a class="hmt-beach-credit" href="'.esc_url($c['credit_url']).'" target="_blank" rel="noopener noreferrer">'.(isset($sh['card_credit']) ? (string) $sh['card_credit'] : ($en?'Photo: ':'Fotoğraf: ')).esc_html($c['credit_line']).' ↗</a>';
     }
-    $out.=hmt_dc_beaches_kicker($c['kicker']??($en?'EXPLORE THE COAST':'SAHİLİ KEŞFET'))
+    $out.=hmt_dc_beaches_kicker($c['kicker']??(isset($sh['card_kicker']) ? (string) $sh['card_kicker'] : ($en?'EXPLORE THE COAST':'SAHİLİ KEŞFET')))
         .'<h3>'.esc_html($title).'</h3><p class="hmt-beach-area">'.esc_html($c['district']??$scope_city).'</p>'
         .'<p class="hmt-beach-text">'.esc_html($c['description']??'').'</p>';
     $out.=hmt_dc_beaches_facts($c);
@@ -352,7 +384,7 @@ function hmt_dc_beaches_place_card($c,$index,$province='') {
     $hasTrain=false;
     foreach($transit as $operator){if(($operator['type']??'')==='train')$hasTrain=true;}
     if(!empty($c['public_transport']))$out.='<p class="hmt-beach-access"><span aria-hidden="true">'.($hasTrain?'🚆':'🚌').'</span> '.esc_html($c['public_transport']).'</p>';
-    $out.='<div class="hmt-beach-card-actions"><a class="hmt-beach-direction" href="https://www.google.com/maps/search/?api=1&amp;query='.$q.'" target="_blank" rel="noopener noreferrer">'.($en?'Directions on map':'Haritada yol tarifi').' <span aria-hidden="true">↗</span></a>';
+    $out.='<div class="hmt-beach-card-actions"><a class="hmt-beach-direction" href="https://www.google.com/maps/search/?api=1&amp;query='.$q.'" target="_blank" rel="noopener noreferrer">'.(isset($sh['card_directions']) ? (string) $sh['card_directions'] : ($en?'Directions on map':'Haritada yol tarifi')).' <span aria-hidden="true">↗</span></a>';
     foreach($transit as $operator){
         if(empty($operator['url'])||empty($operator['label'])||!in_array(($operator['type']??''),array('train','bus'),true))continue;
         $emoji=$operator['type']==='train'?'🚆':'🚌';
@@ -371,8 +403,9 @@ function hmt_dc_beaches_intro($d) {
     $prov = (string) ($d['province'] ?? '');
     $city_name = (string) ($d['city_name'] ?? ucfirst($prov));
     $intro = is_array($d['intro'] ?? null) ? $d['intro'] : array();
-    $intro_title = (string) ($intro['title'] ?? ($en ? ('Beaches and coves of ' . $city_name) : ($city_name . ' Plajları ve Koyları')));
-    $intro_eyebrow = (string) ($intro['eyebrow'] ?? ($en ? (strtoupper($city_name) . ' · COASTAL GUIDE') : (mb_strtoupper($city_name, 'UTF-8') . ' · KIYI REHBERİ')));
+    $sh = hmt_dc_beaches_shared_texts(function_exists('hmt_g15_lang') ? hmt_g15_lang() : 'tr');
+    $intro_title = (string) ($intro['title'] ?? (isset($sh['intro_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['intro_title']) : ($en ? ('Beaches and coves of ' . $city_name) : ($city_name . ' Plajları ve Koyları'))));
+    $intro_eyebrow = (string) ($intro['eyebrow'] ?? (isset($sh['intro_eyebrow']) ? str_replace('CITY_NAME', $city_name, (string) $sh['intro_eyebrow']) : ($en ? (strtoupper($city_name) . ' · COASTAL GUIDE') : (mb_strtoupper($city_name, 'UTF-8') . ' · KIYI REHBERİ'))));
     $intro_lead = (string) ($intro['lead'] ?? '');
     $featured = !empty($d['featured']) ? (array) $d['featured'] : array_slice((array) ($d['cards'] ?? array()), 0, 6);
     $out='<!-- hmt-beaches-editorial-v1 --><div class="hmt-dc-beaches hmt-dc-beaches--intro" id="hmt-dc-beaches-start">';
@@ -382,7 +415,7 @@ function hmt_dc_beaches_intro($d) {
         $out.='<p class="hmt-beach-lead">'.esc_html($intro_lead).'</p>';
     }
     $out.='</section>';
-    $out.=hmt_dc_beaches_heading($en?'Take a Closer Look at the Coast':'Kıyıya Yakından Bakın',$en?'THREE DIFFERENT SIDES OF THE SEA':'DENİZİN ÜÇ FARKLI YÜZÜ','shell');
+    $out.=hmt_dc_beaches_heading(isset($sh['intro_closer_heading']) ? (string) $sh['intro_closer_heading'] : ($en?'Take a Closer Look at the Coast':'Kıyıya Yakından Bakın'),isset($sh['intro_closer_eyebrow']) ? (string) $sh['intro_closer_eyebrow'] : ($en?'THREE DIFFERENT SIDES OF THE SEA':'DENİZİN ÜÇ FARKLI YÜZÜ'),'shell');
     $out.=hmt_dc_beaches_grid($featured,'',$prov);
     $out.='</div>';
     return $out;
@@ -401,11 +434,18 @@ function hmt_dc_beaches_comparison($d){
     $c=$d['comparison'];
     $cards=array_merge((array)($d['featured']??array()),(array)($d['more']??array()),(array)($d['additional']['cards']??array()));
     $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
     $h='<section class="hmt-beach-compare">'.hmt_dc_beaches_heading($c['title'],$c['kicker'],'compass');
-    $h.='<p class="hmt-beach-lead">'.esc_html($c['intro']).'</p><div class="hmt-beach-table-wrap" tabindex="0" aria-label="'.esc_attr($en?'Scroll horizontally to compare beaches':'Plaj karşılaştırmasını yatay kaydırarak görüntüleyin').'">';
-    $h.=$en
-      ?'<table class="hmt-beach-table"><thead><tr><th scope="col">Beach / Coast</th><th scope="col">District</th><th scope="col">Surface</th><th scope="col">Admission</th><th scope="col">WC / Shower</th><th scope="col">Parking</th><th scope="col">Blue Flag</th></tr></thead><tbody>'
-      :'<table class="hmt-beach-table"><thead><tr><th scope="col">Plaj / Sahil</th><th scope="col">İlçe</th><th scope="col">Zemin</th><th scope="col">Giriş</th><th scope="col">WC / Duş</th><th scope="col">Otopark</th><th scope="col">Mavi Bayrak</th></tr></thead><tbody>';
+    $h.='<p class="hmt-beach-lead">'.esc_html($c['intro']).'</p><div class="hmt-beach-table-wrap" tabindex="0" aria-label="'.esc_attr(isset($sh['compare_aria']) ? (string) $sh['compare_aria'] : ($en?'Scroll horizontally to compare beaches':'Plaj karşılaştırmasını yatay kaydırarak görüntüleyin')).'">';
+    $compare_cols_defaults = $en
+        ? array('Beach / Coast','District','Surface','Admission','WC / Shower','Parking','Blue Flag')
+        : array('Plaj / Sahil','İlçe','Zemin','Giriş','WC / Duş','Otopark','Mavi Bayrak');
+    $compare_col_ids = array('compare_col_beach','compare_col_district','compare_col_surface','compare_col_admission','compare_col_wc','compare_col_parking','compare_col_blueflag');
+    $h.='<table class="hmt-beach-table"><thead><tr>';
+    foreach ($compare_col_ids as $ci => $cid) {
+        $h.='<th scope="col">'.esc_html(isset($sh[$cid]) ? (string) $sh[$cid] : $compare_cols_defaults[$ci]).'</th>';
+    }
+    $h.='</tr></thead><tbody>';
     foreach($cards as $row){
         $wc=($row['wc']??'')==='yes'?'✓':'—';$shower=($row['shower']??'')==='yes'?'✓':'—';
         $blue_raw = (string) ($row['blue'] ?? '—');
@@ -416,9 +456,17 @@ function hmt_dc_beaches_comparison($d){
         } else {
             $blue = '—';
         }
-        $parking=$en
-            ?array('yes'=>'✓ Available','limited'=>'Limited','coast'=>'Nearby','road'=>'Roadside','—'=>'—')[$row['parking']??'—']??'—'
-            :array('yes'=>'✓ Var','limited'=>'Sınırlı','coast'=>'Çevrede','road'=>'Yol kenarı','—'=>'—')[$row['parking']??'—']??'—';
+        $compare_parking_defaults = $en
+            ? array('yes'=>'✓ Available','limited'=>'Limited','coast'=>'Nearby','road'=>'Roadside','—'=>'—')
+            : array('yes'=>'✓ Var','limited'=>'Sınırlı','coast'=>'Çevrede','road'=>'Yol kenarı','—'=>'—');
+        $compare_parking_map = array(
+            'yes' => isset($sh['fact_available']) ? (string) $sh['fact_available'] : $compare_parking_defaults['yes'],
+            'limited' => isset($sh['compare_parking_limited']) ? (string) $sh['compare_parking_limited'] : $compare_parking_defaults['limited'],
+            'coast' => isset($sh['compare_parking_coast']) ? (string) $sh['compare_parking_coast'] : $compare_parking_defaults['coast'],
+            'road' => isset($sh['compare_parking_road']) ? (string) $sh['compare_parking_road'] : $compare_parking_defaults['road'],
+            '—' => '—',
+        );
+        $parking=$compare_parking_map[$row['parking']??'—']??'—';
         $h.='<tr><th scope="row"><a href="#hmt-beach-card-'.esc_attr(sanitize_title($row['title'])).'">'.esc_html($row['title']).'</a></th>';
         foreach(array($row['district']??'—',($row['surface']??'')!==''?$row['surface']:'—',($row['admission']??'')!==''?$row['admission']:'—',$wc.' / '.$shower,$parking,$blue) as $value)$h.='<td>'.esc_html($value).'</td>';
         $h.='</tr>';
@@ -430,9 +478,10 @@ function hmt_dc_beaches_lake($d){
     $lake=$d['lake'];
     $prov = (string) ($d['province'] ?? '');
     $en=function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en';
-    $fallback_alt = (string) ($lake['title'] ?? ($en ? 'Nature and scenery' : 'Doğa ve manzara'));
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
+    $fallback_alt = (string) ($lake['title'] ?? (isset($sh['lake_fallback_alt']) ? (string) $sh['lake_fallback_alt'] : ($en ? 'Nature and scenery' : 'Doğa ve manzara')));
     $visual=hmt_dc_beaches_card_image($lake,$fallback_alt,false,$prov);
-    if($visual==='')$visual='<div class="hmt-beach-lake-art" aria-hidden="true"><span>'.($en?'NATURE AND SCENERY':'DOĞA VE MANZARA').'</span></div>';
+    if($visual==='')$visual='<div class="hmt-beach-lake-art" aria-hidden="true"><span>'.(isset($sh['lake_art_text']) ? (string) $sh['lake_art_text'] : ($en?'NATURE AND SCENERY':'DOĞA VE MANZARA')).'</span></div>';
     $note=trim((string)($lake['image_note']??''));
     $note_html='';
     if($note!==''){
@@ -446,29 +495,30 @@ function hmt_dc_beaches_food_and_transport($d){
     $city_name = (string) ($d['city_name'] ?? 'Zonguldak');
     $is_zng = ($d['province'] ?? 'zonguldak') === 'zonguldak';
     $en=function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en';
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
     $base=function_exists('hmt_g15_root_url')?hmt_g15_root_url($en?'en':'tr'):get_permalink(6984);
     $food=$d['food']??array();$transport=$d['transport']??array();$h='';
     if($food){
         $h.='<section class="hmt-beach-food">'.hmt_dc_beaches_heading($food['title'],$food['kicker'],'sun').'<p class="hmt-beach-lead">'.esc_html($food['lead']).'</p><div class="hmt-beach-info-grid">';
         foreach($food['items'] as $i=>$x)$h.='<article class="hmt-beach-info-card"><span class="hmt-beach-info-icon" aria-hidden="true">'.esc_html(array('🐟','🥙','☕')[$i%3]).'</span><h3>'.esc_html($x['title']).'</h3><p>'.esc_html($x['description']).'</p></article>';
-        $h.='</div><div class="hmt-beach-actions"><a href="'.esc_url(add_query_arg('hmt_konu','restaurants',$base)).'" class="hmt-beach-link-btn">'.($en?('Explore '.$city_name.' restaurants'):($city_name.' Restoranlarını Keşfet')).' ↗</a></div></section>';
+        $h.='</div><div class="hmt-beach-actions"><a href="'.esc_url(add_query_arg('hmt_konu','restaurants',$base)).'" class="hmt-beach-link-btn">'.(isset($sh['food_link']) ? str_replace('CITY_NAME', $city_name, (string) $sh['food_link']) : ($en?('Explore '.$city_name.' restaurants'):($city_name.' Restoranlarını Keşfet'))).' ↗</a></div></section>';
     }
     if($transport){
         $h.='<section class="hmt-beach-transport">'.hmt_dc_beaches_heading($transport['title'],$transport['kicker'],'route').'<p class="hmt-beach-lead">'.esc_html($transport['lead']).'</p><div class="hmt-beach-info-grid">';
         $icons = $is_zng ? array('🚌','🚆','🚗') : array('🚌','🚗','🧭');
         foreach($transport['items'] as $i=>$x)$h.='<article class="hmt-beach-info-card"><span class="hmt-beach-info-icon" aria-hidden="true">'.esc_html($icons[$i%3]).'</span><h3>'.esc_html($x['title']).'</h3><p>'.esc_html($x['description']).'</p></article>';
         $h.='</div><div class="hmt-beach-actions">'
-        .'<a href="'.esc_url(add_query_arg('hmt_konu','transport',$base)).'" class="hmt-beach-link-btn">'.($en?($city_name.' transport guide'):($city_name.' Ulaşım Rehberi')).' ↗</a>';
+        .'<a href="'.esc_url(add_query_arg('hmt_konu','transport',$base)).'" class="hmt-beach-link-btn">'.(isset($sh['transport_link']) ? str_replace('CITY_NAME', $city_name, (string) $sh['transport_link']) : ($en?($city_name.' transport guide'):($city_name.' Ulaşım Rehberi'))).' ↗</a>';
         if ($is_zng) {
-            $h .= '<a href="https://www.zonguldak.bel.tr/otobus-saatleri" target="_blank" rel="noopener noreferrer" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.($en?'Municipal bus information':'Belediye Otobüs Bilgileri').' ↗</a>'
-                . '<a href="https://ebilet.tcddtasimacilik.gov.tr/" target="_blank" rel="noopener noreferrer" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.($en?'TCDD train services':'TCDD Tren Seferleri').' ↗</a>';
+            $h .= '<a href="https://www.zonguldak.bel.tr/otobus-saatleri" target="_blank" rel="noopener noreferrer" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.(isset($sh['zng_bus_link']) ? (string) $sh['zng_bus_link'] : ($en?'Municipal bus information':'Belediye Otobüs Bilgileri')).' ↗</a>'
+                . '<a href="https://ebilet.tcddtasimacilik.gov.tr/" target="_blank" rel="noopener noreferrer" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.(isset($sh['zng_train_link']) ? (string) $sh['zng_train_link'] : ($en?'TCDD train services':'TCDD Tren Seferleri')).' ↗</a>';
         } elseif (!empty($transport['links']) && is_array($transport['links'])) {
             foreach ($transport['links'] as $lnk) {
                 if (empty($lnk['url']) || empty($lnk['label'])) continue;
                 $h .= '<a href="'.esc_url($lnk['url']).'" target="_blank" rel="noopener noreferrer" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.esc_html($lnk['label']).' ↗</a>';
             }
         }
-        $h .= '<a href="'.esc_url(add_query_arg('hmt_konu','transport',$base)).'" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.($en?'Taxi and transfer':'Taksi ve Transfer').' ↗</a>'
+        $h .= '<a href="'.esc_url(add_query_arg('hmt_konu','transport',$base)).'" class="hmt-beach-link-btn hmt-beach-link-btn--light">'.(isset($sh['taxi_link']) ? (string) $sh['taxi_link'] : ($en?'Taxi and transfer':'Taksi ve Transfer')).' ↗</a>'
             . '</div></section>';
     }
     return $h;
@@ -477,10 +527,11 @@ function hmt_dc_beaches_body($d) {
     $city_name = (string) ($d['city_name'] ?? 'Zonguldak');
     $prov = (string) ($d['province'] ?? '');
     $en=function_exists('hmt_g15_lang')&&hmt_g15_lang()==='en';
-    $out='<section class="hmtip__topicbody hmtmotion__topicbody hmt-dc-beaches hmt-dc-beaches--guide" id="hmtip-topic-guide" lang="'.($en?'en':'tr').'" aria-label="'.esc_attr($en?($city_name.' coast and beaches guide'):($city_name.' Deniz ve Plajlar gezi rehberi')).'">';
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
+    $out='<section class="hmtip__topicbody hmtmotion__topicbody hmt-dc-beaches hmt-dc-beaches--guide" id="hmtip-topic-guide" lang="'.($en?'en':'tr').'" aria-label="'.esc_attr(isset($sh['body_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['body_aria']) : ($en?($city_name.' coast and beaches guide'):($city_name.' Deniz ve Plajlar gezi rehberi'))).'">';
     if (!empty($d['more'])) {
-        $out.=hmt_dc_beaches_heading($en?'Continue Along the Coast':'Deniz Kıyısı Boyunca Devam Edin',$en?'DISCOVER ANOTHER SHORE':'YENİ BİR SAHİLE UĞRAYIN','compass');
-        $out.='<p class="hmt-beach-lead">'.esc_html($en?'Watch the sunset at one shore and take a long walk at another. The coastline offers different moods within the same trip; do not limit your route to a single beach.':'Bir kıyıda gün batımını izlemek, başka birinde uzun yürüyüşe çıkmak… Karadeniz sahil çizgisi, aynı seyahate farklı duygular sığdırır. Yolunuzu tek bir plajla sınırlamayın.').'</p>';
+        $out.=hmt_dc_beaches_heading(isset($sh['more_heading']) ? (string) $sh['more_heading'] : ($en?'Continue Along the Coast':'Deniz Kıyısı Boyunca Devam Edin'),isset($sh['more_eyebrow']) ? (string) $sh['more_eyebrow'] : ($en?'DISCOVER ANOTHER SHORE':'YENİ BİR SAHİLE UĞRAYIN'),'compass');
+        $out.='<p class="hmt-beach-lead">'.esc_html(isset($sh['more_lead']) ? (string) $sh['more_lead'] : ($en?'Watch the sunset at one shore and take a long walk at another. The coastline offers different moods within the same trip; do not limit your route to a single beach.':'Bir kıyıda gün batımını izlemek, başka birinde uzun yürüyüşe çıkmak… Karadeniz sahil çizgisi, aynı seyahate farklı duygular sığdırır. Yolunuzu tek bir plajla sınırlamayın.')).'</p>';
         $out.=hmt_dc_beaches_grid($d['more'],'hmt-beach-place-grid--more',$prov);
     }
     $out.=hmt_dc_beaches_additional($d);
@@ -488,14 +539,14 @@ function hmt_dc_beaches_body($d) {
     $out.=hmt_dc_beaches_lake($d);
     if (!empty($d['stories'])) {
         $out.='<section class="hmt-beach-stories" aria-labelledby="hmt-beach-stories-title">'
-            .hmt_dc_beaches_heading($en?'Good Times by the Sea':'Denizle Geçirilecek Güzel Zamanlar',$en?'SEE THE COAST THIS WAY, TOO':'KIYIYA BİR DE BÖYLE BAKIN','sun')
+            .hmt_dc_beaches_heading(isset($sh['stories_heading']) ? (string) $sh['stories_heading'] : ($en?'Good Times by the Sea':'Denizle Geçirilecek Güzel Zamanlar'),isset($sh['stories_eyebrow']) ? (string) $sh['stories_eyebrow'] : ($en?'SEE THE COAST THIS WAY, TOO':'KIYIYA BİR DE BÖYLE BAKIN'),'sun')
             .'<div class="hmt-beach-stories-grid">';
         foreach((array)$d['stories'] as $i=>$s) {
             $motif=sanitize_html_class($s['motif']??'wave');
             $out.='<article class="hmt-beach-story" data-hmt-record-id="'.esc_attr(hmt_dc_beaches_record_key($s)).'" data-beach-motif="'.esc_attr($motif).'">'
                 .'<button type="button" class="hmt-beach-story-media" aria-pressed="false" aria-label="'.esc_attr($en?'Animate photo of '.$s['title']:$s['title'].' fotoğrafını hareketlendir').'">'.hmt_dc_beaches_card_image($s,$s['title'],false,$prov).'</button>'
                 .'<div class="hmt-beach-story-body"><span class="hmt-beach-story-stamp" aria-hidden="true"></span>'
-                .hmt_dc_beaches_kicker($s['kicker']??($en?'COASTAL GUIDE':'KIYI REHBERİ'))
+                .hmt_dc_beaches_kicker($s['kicker']??(isset($sh['stories_kicker']) ? (string) $sh['stories_kicker'] : ($en?'COASTAL GUIDE':'KIYI REHBERİ')))
                 .'<h3>'.esc_html($s['title']).'</h3><p>'.esc_html($s['lead']).'</p><p>'.esc_html($s['body']).'</p></div></article>';
         }
         $out.='</div></section>';
@@ -518,7 +569,7 @@ function hmt_dc_beaches_body($d) {
         $out.='</div><a href="'.esc_url($s['url']).'" rel="noopener noreferrer" target="_blank" class="hmt-beach-official">'.esc_html($s['cta']).' <span aria-hidden="true">↗</span></a></section>';
     }
     if (!empty($d['faq'])) {
-        $out.='<section class="hmt-beach-faq">'.hmt_dc_beaches_heading($en?('Frequently Asked Questions About '.$city_name.' Beaches'):($city_name.' Plajları Hakkında Merak Edilenler'),$en?'QUICK QUESTIONS, USEFUL ANSWERS':'KÜÇÜK SORULAR, İŞE YARAYAN YANITLAR','shell');
+        $out.='<section class="hmt-beach-faq">'.hmt_dc_beaches_heading(isset($sh['faq_heading']) ? str_replace('CITY_NAME', $city_name, (string) $sh['faq_heading']) : ($en?('Frequently Asked Questions About '.$city_name.' Beaches'):($city_name.' Plajları Hakkında Merak Edilenler')),isset($sh['faq_eyebrow']) ? (string) $sh['faq_eyebrow'] : ($en?'QUICK QUESTIONS, USEFUL ANSWERS':'KÜÇÜK SORULAR, İŞE YARAYAN YANITLAR'),'shell');
         foreach((array)$d['faq'] as $qa) $out.='<details><summary>'.esc_html($qa['q']).'</summary><p>'.esc_html($qa['a']).'</p></details>';
         $out.='</section>';
     }
@@ -527,7 +578,7 @@ function hmt_dc_beaches_body($d) {
 function hmt_dc_beaches_rewrite($content) {
     if (!hmt_dc_beaches_target() || !is_string($content) || strpos($content,'<!-- hmt-beaches-editorial-v1 -->')!==false) return $content;
     $d=hmt_dc_beaches_data();
-    if (!$d || empty($d['hero'])) return $content;
+    if (!$d || empty($d['hero'])) return hmt_dc_beaches_inland_rewrite($content);
     if (empty($d['featured']) && !empty($d['cards'])) {
         $d['featured'] = array_slice((array) $d['cards'], 0, 6);
         if (empty($d['more'])) {
@@ -552,11 +603,12 @@ function hmt_dc_beaches_rewrite($content) {
     $hero_heading_pattern=$en?'~<h2>Beaches</h2>~u':'~<h2>Deniz\s*(?:&amp;|&)\s*Plajlar</h2>~u';
     $newHead=preg_replace($hero_heading_pattern,hmt_dc_beaches_kicker($d['hero']['eyebrow']).'<h2>'.esc_html($d['hero']['heading']).'</h2>',$newHead,1,$h2count);
     if($h2count!==1) return $content;
+    $sh=hmt_dc_beaches_shared_texts($en?'en':'tr');
     $newHead=preg_replace('~(<h2>'.preg_quote(esc_html($d['hero']['heading']),'~').'</h2>\s*<p>).*?(</p>)~su','$1'.esc_html($d['hero']['description']).'$2',$newHead,1);
     $prov_slug = (string) ($d['province'] ?? 'zonguldak');
-    $hero_alt = !empty($d['hero']['alt']) ? (string)$d['hero']['alt'] : ($en
+    $hero_alt = !empty($d['hero']['alt']) ? (string)$d['hero']['alt'] : (isset($sh['hero_alt']) ? str_replace('CITY_NAME', (string)($d['city_name'] ?? ucfirst($prov_slug)), (string)$sh['hero_alt']) : ($en
         ? 'Green cliffs and a sea view along the Black Sea coast of ' . ($d['city_name'] ?? ucfirst($prov_slug))
-        : ($d['city_name'] ?? ucfirst($prov_slug)) . ' Karadeniz kıyısında kıyı ve deniz manzarası');
+        : ($d['city_name'] ?? ucfirst($prov_slug)) . ' Karadeniz kıyısında kıyı ve deniz manzarası'));
     $hero_url = hmt_dc_beaches_resolve_cover_url($d);
     $photo = $hero_url !== ''
         ? '<img src="'.esc_url($hero_url).'" class="hmt-beach-photo" alt="'.esc_attr($hero_alt).'" decoding="async" loading="eager" fetchpriority="high">'
@@ -574,8 +626,57 @@ function hmt_dc_beaches_rewrite($content) {
     return $new;
 }
 add_filter('the_content',function($content){return hmt_dc_beaches_rewrite($content);},3503);
+/** Inland provinces (Registry topic_routing_rules): the topic becomes Nature & Water Routes; no beach data is shown or fabricated. */
+function hmt_dc_beaches_inland_rewrite($content) {
+    if (!is_string($content) || strpos($content,'<!-- hmt-beaches-editorial-v1 -->')!==false) return $content;
+    $scope = hmt_dc_beaches_scope();
+    if (!$scope) return $content;
+    $route = function_exists('hmt_g15_topic_route') ? hmt_g15_topic_route($scope['city'], $scope['lang']) : null;
+    if ($route === null || $route['coastal']) return $content;
+    $en = $scope['lang'] === 'en';
+    $city_name = (string) ($scope['province'][$scope['lang']] ?? ucfirst($scope['city']));
+    $sh = hmt_dc_beaches_shared_texts($scope['lang']);
+    $heroToken='<header class="hmtip__hero hmtmotion__cover">';
+    $guideToken='<section class="hmtip__topicbody hmtmotion__topicbody" id="hmtip-topic-guide">';
+    if (substr_count($content,$heroToken)!==1 || substr_count($content,$guideToken)!==1) return $content;
+    $heroAt=strpos($content,$heroToken); $head=hmt_dc_beaches_balanced($content,$heroAt,'header');
+    $guideAt=strpos($content,$guideToken); $guide=hmt_dc_beaches_balanced($content,$guideAt,'section');
+    if (!$head || !$guide || $heroAt>=$guideAt) return $content;
+    $eyebrow = isset($sh['inland_hero_eyebrow']) ? str_replace('CITY_NAME', $city_name, (string) $sh['inland_hero_eyebrow']) : ($en ? (strtoupper($city_name) . ' · NATURE & WATER ROUTES') : (mb_strtoupper($city_name, 'UTF-8') . ' · DOĞA VE SU ROTALARI'));
+    $hero_heading_pattern=$en?'~<h2>Beaches</h2>~u':'~<h2>Deniz\s*(?:&amp;|&)\s*Plajlar</h2>~u';
+    $newHead=str_replace($heroToken,'<header class="hmtip__hero hmtmotion__cover hmt-dc-beach-hero">',$head);
+    $newHead=preg_replace($hero_heading_pattern,hmt_dc_beaches_kicker($eyebrow).'<h2>'.esc_html($route['label']).'</h2>',$newHead,1,$h2count);
+    if($h2count!==1) return $content;
+    $desc = isset($sh['inland_hero_description']) ? str_replace('CITY_NAME', $city_name, (string) $sh['inland_hero_description']) : ($en ? ('CITY_NAME has no coastline, so no beach or sea information is published here. Verified guidance on the nature areas, lakes and water routes of the city will appear here once prepared.') : ('CITY_NAME, denize kıyısı bulunmayan illerimizden biridir; bu sayfada plaj ve deniz bilgisi yayımlanmaz. Şehrin doğa alanları, gölleri ve su rotalarına dair doğrulanmış rehber içeriği hazırlandığında burada sunulacaktır.'));
+    $desc = str_replace('CITY_NAME', $city_name, $desc);
+    $newHead=preg_replace('~(<h2>'.preg_quote(esc_html($route['label']),'~').'</h2>\s*<p>).*?(</p>)~su','$1'.esc_html($desc).'$2',$newHead,1);
+    $cta = isset($sh['inland_hero_cta']) ? (string) $sh['inland_hero_cta'] : ($en?'Explore routes':'Rotaları keşfet');
+    $newHead=preg_replace('~(<a\s+class="hmtmotion__button"[^>]*>).*?(</a>)~su','$1'.esc_html($cta).' <span aria-hidden="true">↓</span>$2',$newHead,1);
+    $aria = isset($sh['inland_body_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['inland_body_aria']) : ($en ? ($city_name . ' nature and water routes guide') : ($city_name . ' Doğa ve Su Rotaları rehberi'));
+    $lead = isset($sh['inland_body_lead']) ? str_replace('CITY_NAME', $city_name, (string) $sh['inland_body_lead']) : ($en ? ('A verified Nature & Water Routes guide for ' . $city_name . ' is being prepared.') : ($city_name . ' için doğrulanmış Doğa & Su Rotaları rehberi hazırlanıyor.'));
+    $note = isset($sh['inland_body_note']) ? (string) $sh['inland_body_note'] : ($en ? 'The city has no coastline, so no beach information is published on this page; verified nature content will be shown here once prepared.' : 'Şehir denize kıyısı bulunmayan iller arasında olduğundan bu sayfada plaj bilgisi yayımlanmaz; doğrulanmış doğa içeriği hazırlandığında burada gösterilir.');
+    $newGuide='<section class="hmtip__topicbody hmtmotion__topicbody hmt-dc-beaches hmt-dc-beaches--guide" id="hmtip-topic-guide" lang="'.($en?'en':'tr').'" aria-label="'.esc_attr($aria).'">'
+        .hmt_dc_beaches_heading($route['label'],$eyebrow,'shell')
+        .'<p class="hmt-beach-lead">'.esc_html($lead).'</p>'
+        .'<p class="hmtip__muted">'.esc_html($note).'</p>'
+        .'</section>';
+    $new=substr_replace($content,$newGuide,$guideAt,strlen($guide));
+    $new=substr_replace($new,$newHead,$heroAt,strlen($head));
+    if (strpos($new,'id="hmtip-district-guide"')===false) return $content;
+    return $new;
+}
 function hmt_dc_beaches_seo($key,$old) {
     if (!hmt_dc_beaches_target()) return $old;
+    $scope = hmt_dc_beaches_scope();
+    $lang = $scope ? $scope['lang'] : (function_exists('hmt_g15_lang') ? hmt_g15_lang() : 'tr');
+    $route = (function_exists('hmt_g15_topic_route') && $scope) ? hmt_g15_topic_route($scope['city'], $scope['lang']) : null;
+    if ($route !== null && !$route['coastal']) {
+        $sh = hmt_dc_beaches_shared_texts($lang);
+        $city_name = (string) ($scope['province'][$lang] ?? ucfirst($scope['city']));
+        $inland_keys = array('title' => 'inland_seo_title', 'description' => 'inland_seo_description');
+        $ik = $inland_keys[$key] ?? '';
+        return ($ik !== '' && isset($sh[$ik]) && (string) $sh[$ik] !== '') ? str_replace('CITY_NAME', $city_name, (string) $sh[$ik]) : $old;
+    }
     $d=hmt_dc_beaches_data();
     return !empty($d['seo'][$key]) ? $d['seo'][$key] : $old;
 }
@@ -601,12 +702,16 @@ add_filter('rank_math/frontend/canonical','hmt_dc_beaches_canonical',9999);
 add_filter('document_title_parts',function($parts){if(hmt_dc_beaches_target())$parts['title']=hmt_dc_beaches_seo('title',$parts['title']??'');return $parts;},9999);
 foreach(array('facebook','twitter') as $network) add_filter('rank_math/opengraph/'.$network.'/image',function($original){
     if(!hmt_dc_beaches_target())return $original;
-    $d=hmt_dc_beaches_data();$url=hmt_dc_beaches_social_cover_url($d);
+    $d=hmt_dc_beaches_data();
+    if(!$d || empty($d['hero']))return $original;
+    $url=hmt_dc_beaches_social_cover_url($d);
     return $url ? $url : $original;
 },9999);
 add_action('wp_head',function(){
     if(!hmt_dc_beaches_target())return;
-    $d=hmt_dc_beaches_data();$url=hmt_dc_beaches_social_cover_url($d);
+    $d=hmt_dc_beaches_data();
+    if(!$d || empty($d['hero']))return;
+    $url=hmt_dc_beaches_social_cover_url($d);
     if(!$url)return;
     if(!class_exists('HMT_Registry_Zonguldak_En_Images') || !HMT_Registry_Zonguldak_En_Images::rank_math_publishes_social('facebook')) {
         echo '<meta property="og:image" content="'.esc_url($url).'">' . "\n";

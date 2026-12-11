@@ -251,3 +251,35 @@ if (!function_exists('hmt_g15_canonical')) { function hmt_g15_canonical($topic,$
     $lang=in_array($lang,array('tr','en'),true)?$lang:hmt_g15_lang();
     return add_query_arg('hmt_konu',sanitize_key($topic),hmt_g15_root_url($lang,$city));
 } }
+/**
+ * Registry topic_routing_rules resolver: coastal vs inland topic presentation.
+ * Registry is the single authority for the coastal/inland split; no province list is duplicated here.
+ * Returns array('topic','label','coastal','city','lang') or null when the rules are unavailable (fail-safe).
+ */
+if (!function_exists('hmt_g15_topic_route')) {
+    function hmt_g15_topic_route($city, $lang = 'tr') {
+        $city = sanitize_title((string) $city);
+        $lang = in_array($lang, array('tr', 'en'), true) ? $lang : 'tr';
+        if ($city === '' || !class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'catalog')) { return null; }
+        $catalog = HMT_Registry::catalog();
+        $rules = is_array($catalog) ? ($catalog['topic_routing_rules'] ?? null) : null;
+        if (!is_array($rules) || !is_array($rules['coastal_provinces'] ?? null) || !($rules['coastal_provinces'] ?? array())) { return null; }
+        $coastal_list = array_map('sanitize_title', array_values(array_filter(array_map('strval', $rules['coastal_provinces']))));
+        if (!$coastal_list) { return null; }
+        $coastal = in_array($city, $coastal_list, true);
+        if ($coastal) {
+            $topic = sanitize_key((string) ($rules['coastal_topic'] ?? ''));
+            $label = '';
+            if ($topic !== '' && class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core', 'topics')) {
+                foreach (HMT_Central_Core::topics() as $t) {
+                    if (is_array($t) && ($t['key'] ?? '') === $topic) { $label = (string) ($t[$lang] ?? ''); break; }
+                }
+            }
+        } else {
+            $topic = sanitize_key((string) ($rules['inland_topic'] ?? ''));
+            $label = (string) (((array) ($rules['inland_topic_label'] ?? array()))[$lang] ?? '');
+        }
+        if ($topic === '' || $label === '') { return null; }
+        return array('topic' => $topic, 'label' => $label, 'coastal' => $coastal, 'city' => $city, 'lang' => $lang);
+    }
+}

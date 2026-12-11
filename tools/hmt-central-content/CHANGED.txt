@@ -1,6 +1,3 @@
-plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php
-plugins/hmt-municipality-zonguldak/includes/content.php
-plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php
-plugins/hmt-sports-zonguldak/includes/shared.php
-plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php
-plugins/hmt-zonguldak-about-guide/includes/shared.php
+plugins/hmt-central-core/hmt-central-core.php
+plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php
+plugins/hmt-design-center/includes/beaches-editorial.php

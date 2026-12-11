@@ -258,6 +258,16 @@ final class HMT_Integrated_Pilot_020 {
         }
         return $out;
     }
+    private static function beaches_shared_texts($lang) {
+        if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+        static $cache = array();
+        if (isset($cache[$lang])) { return $cache[$lang]; }
+        $file = __DIR__ . '/data/beaches/shared.json';
+        if (!is_readable($file)) { return $cache[$lang] = array(); }
+        $decoded = json_decode((string) file_get_contents($file), true);
+        if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+        return $cache[$lang] = $decoded[$lang];
+    }
     private static function topic_label($item, $lang) {
         foreach ($lang === 'en' ? array('en', 'title_en', 'title', 'tr', 'name') : array('tr', 'title', 'name') as $field) {
             if (isset($item[$field]) && is_scalar($item[$field]) && $item[$field] !== '') { return (string) $item[$field]; }
@@ -293,6 +303,15 @@ final class HMT_Integrated_Pilot_020 {
                 }
             }
             $city_name = $prov[$lang] ?? ucfirst($city);
+            if ($key === 'beaches' && function_exists('hmt_g15_topic_route')) {
+                $beach_route = hmt_g15_topic_route($city, $lang);
+                if ($beach_route !== null && !$beach_route['coastal']) {
+                    $beach_shared = self::beaches_shared_texts($lang);
+                    if (isset($beach_shared['inland_card_summary']) && (string) $beach_shared['inland_card_summary'] !== '') {
+                        return str_replace('CITY_NAME', $city_name, (string) $beach_shared['inland_card_summary']);
+                    }
+                }
+            }
             if ($key === 'places') { return $lang === 'en' ? sprintf('Explore historic sites, coast and natural landscapes across %s.', $city_name) : sprintf('%s genelindeki tarihî durakları, kıyıları ve doğal alanları keşfedin.', $city_name); }
             if ($key === 'holiday_planner') { return $lang === 'en' ? sprintf('Plan routes, daily stops and practical details for a visit to %s.', $city_name) : sprintf('%s geziniz için rotaları, durakları ve pratik ayrıntıları planlayın.', $city_name); }
             if ($key === 'history') { return $lang === 'en' ? sprintf('Discover the heritage and historic settlements of %s.', $city_name) : sprintf('%s tarihini ve kültürel mirasını yakından tanıyın.', $city_name); }
@@ -937,6 +956,10 @@ final class HMT_Integrated_Pilot_020 {
             $data = array_key_exists($key, $topic_records)
                 ? $topic_records[$key] : self::topic_data($bridge, $city, $key, $lang, $is_preview);
             $label = self::topic_label($topic, $lang);
+            if ($key === 'beaches' && function_exists('hmt_g15_topic_route')) {
+                $beach_route = hmt_g15_topic_route($city, $lang);
+                if ($beach_route !== null && !$beach_route['coastal']) { $label = $beach_route['label']; }
+            }
             if (($zonguldak_guide || $shared) && !$draft_view && (!$data || $label === $key)) {
                 $label = self::home_topic_fallback($key, $lang);
             }

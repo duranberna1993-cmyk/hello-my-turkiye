@@ -188,3 +188,49 @@ Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.
   PART 3C dosyaları staging'e hiç kurulmadığı için a4f55c3 = son kabul edilen kurulum
   kaynağıdır; staging kaynak arşivi ayrıca doğrulanmadıysa hash uyuşmazlığında kurulum
   engellenir. Test dosyası ve README pakete girmez.
+
+
+## Tur 6 (PART 3D): Deniz & Plajlar / Doğa & Su Rotaları — Registry routing gerçek sisteme bağlandı
+
+- **Kapsam**: 81 ilde 15 ana konu korunur. Denize kıyısı bulunan **27 il** için
+  `Deniz & Plajlar / Sea & Beaches`, kıyısı bulunmayan **54 il** için
+  `Doğa & Su Rotaları / Nature & Water Routes` etiketi otomatik uygulanır.
+  Hiçbir şehirde konu kaldırılmaz veya gizlenmez.
+- **Registry tek yetkili kaynak**: PART 3A'da Registry'ye eklenen `topic_routing_rules`
+  kuralları artık çalışma sisteminde. Yeni `hmt_g15_topic_route($city,$lang)` helper'ı
+  (`plugins/hmt-central-core/hmt-central-core.php`) kuralı doğrudan
+  `HMT_Registry::catalog()['topic_routing_rules']` üzerinden okur; 27/54 il listesi
+  hiçbir PHP/JS dosyasında tekrarlanmaz. Kural geçersizse helper `null` döner (fail-safe,
+  mevcut davranış korunur).
+- **URL/alias**: Eski `hmt_konu=beaches` bağlantıları tüm illerde çalışmaya devam eder
+  (canonical consolidation). Kıyısız illerde ek olarak `hmt_konu=nature_water_routes`
+  alias kabul edilir; alias yalnız Registry inland şehirlerinde geçerlidir, kıyı
+  illerinde scope `null` döner.
+- **Kıyısız sayfa davranışı**: hero başlığı Registry `inland_topic_label` ile değişir,
+  hero açıklama/CTA nötr paylaşılır, rehber gövdesi dürüst "hazırlanıyor" bloğuna
+  döner; plaj kartı/grid render edilmez, deniz verisi uydurulmaz, başka şehirden
+  içerik alınmaz. Veri yoksa `array()` (fail-closed).
+- **Veri sızıntısı düzeltmesi (önceden var olan hata)**: `beaches-editorial.php`
+  içindeki `wp_head` JSON-LD ve `rank_math/opengraph/{facebook,twitter}/image`
+  filtreleri veri boşken Zonguldak varsayılanına düşüyordu; boş veri guard'ı eklendi.
+- **Merkezî ortak içerik**: `data/beaches/shared.json` (yeni, `hmt-beaches-shared-v1`,
+  TR/EN) tüm Deniz & Plajlar ortak metinlerini taşır; çözümleme sırası
+  **şehir JSON → merkezî shared → onaylı literal** korunur. Zonguldak özgün
+  banner/foto blokları ve Bartın onaylı Deniz & Plajlar TR/EN tasarımı birebir korunur.
+- **Pilot uyumu**: konu kartı etiketi ve ana sayfa özeti kıyısız ilde Registry
+  inland etiketini kullanır; URL/bağlantı üretimi değişmez.
+- Test: `shared-editorial-test.php` bölüm 10 — shared sema/parite, sızıntı yok,
+  parça bazlı token invariance (inland_ anahtarları hariç), loader+zincir,
+  27+54=81 (Registry üzerinden), kural değerleri, route helper Registry-okuma
+  (27 il listesinin PHP kopyası olmadığı; G15 varsayılan `zonguldak` literali hariç),
+  fail-closed inland, inland rewrite needle'ları, eski link + alias, JSON-LD/og
+  korumaları, pilot kart uyumu, Zonguldak özgün bloklar, bartin.json doluluk.
+- Kurulum manifest'i: **3 değişen (CHANGED.txt) + 1 yeni (CREATED.txt)**;
+  BASE.sha256 son kaynak commit **844cf24** kaynaklarından üretilmiş hash'lerdir
+  (GNU `sha256sum --strict -c` uyumlu tam iki boşluklu format). Test dosyası ve
+  README pakete girmez.
+- **Merkezî banner koruması**: korunan dosya sabit yol
+  `plugins/hmt-central-banner/hmt-central-banner.php` (assets/banner.css DEĞİL),
+  beklenen SHA-256 `1655ca8a350b91688c130d71572af8ec45c5ad7188484c0a62ab6f20919989a3`;
+  kurulum öncesi ve sonrası bütünlük kontrolü zorunludur. Banner dosyası bu pakette
+  değişmez.
