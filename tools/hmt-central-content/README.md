@@ -47,5 +47,7 @@ bash kurtar.sh                # kesinti kurtarma; mevcut dosya BASE/CANDIDATE de
 Koruma: `kurulum-ortak.sh` WordPress bootstrap'ından bağımsız fiziksel staging kimliği
 (`staging-fiziksel.sh`) kullanır; gerçek bootstrap (`staging.php`, DB `hellomyt_hmttest`,
 prefix `wpjm_`, `blog_public=0`) kurulum sonrası ve geri yükleme sonrası ayrıca doğrulanır.
-Merkezî banner SHA-256 (`58907aa7…f49`, `plugins/hmt-central-banner/hmt-central-banner.php`)
-kurulum öncesi ve sonrası denetlenir. Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.
+Merkezî banner SHA koruması bu pakette yok: `58907aa7…f49` bayatladı (Şehirler aylık
+sponsor düzeltmesi sonradan uygulandı); güncel doğrulanmış staging hash'i ChatGPT
+tarafından esas alınacak, sağlandığında tek satırla yeniden pin'lenebilir. Eski banner
+hiçbir yola geri yüklenmez. Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.

@@ -373,7 +373,9 @@ final class HMT_Registry_Health_First_Content {
                     return null;
                 }
             } elseif (is_string($value) && strpos($value, '{{shared:') !== false) {
-                $value = strtr($value, $map);
+                $value = strtr($value, array_filter($map, static function ($replacement): bool {
+                    return is_string($replacement) && $replacement !== '';
+                }));
                 if (strpos($value, '{{shared:') !== false) {
                     return null;
                 }

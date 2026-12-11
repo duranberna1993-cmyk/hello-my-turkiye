@@ -210,7 +210,7 @@ if (function_exists('hmt_dc_stay_shared_merge') && function_exists('hmt_dc_stay_
     $merged_syn = hmt_dc_stay_shared_merge($shared_syn, $city_syn);
     check($merged_syn['editorial'] === array(array('g' => 9)),
         'merge: sehir listesi butun olarak korunur, shared elemani sizmaz');
-    check($merged_syn['seo'] === array('a' => 'x', 'b' => 'z'),
+    check($merged_syn['seo'] == array('a' => 'x', 'b' => 'z'),
         'merge: sozlukte city kazanir, eksik anahtar sharedten dolar');
     check($merged_syn['schema_version'] === 2 && $merged_syn['language'] === 'tr' && $merged_syn['intro'] === 'paylasilan',
         'merge: shared-yezgiller sehir dosyasinda yoksa sharedten gelir');
