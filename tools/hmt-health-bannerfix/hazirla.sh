@@ -15,9 +15,9 @@ for file in "${changed[@]}" "${created[@]}"; do
 done
 for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
 wp=/home/hellomyt/public_html/hmt-test/wp-content
-banner_file=${HMT_BANNER_FILE:-plugins/hmt-central-banner/assets/banner.css}
+banner_file=plugins/hmt-central-banner/hmt-central-banner.php
 if [[ ! -f "$wp/$banner_file" ]]; then
-    echo "CONFLICT merkezî banner dosyası yok: $wp/$banner_file; HMT_BANNER_FILE ile gerçek yolu verin" >&2
+    echo "CONFLICT merkezî banner dosyası yok: $wp/$banner_file" >&2
     exit 1
 fi
 banner_actual=$(sha256sum "$wp/$banner_file" | cut -d' ' -f1)

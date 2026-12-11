@@ -8,7 +8,9 @@ source ./kurulum-ortak.sh
 [[ ! -e BACKUP-original && ! -e INSTALLED ]]
 for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
+(cd "$package/payload"; sha256sum --strict -c "$package/PAYLOAD.sha256")
 verify_banner
+"$php" staging.php "$root"
 run_php_lint() {
     local out
     out=$("$php" -l "$1" 2>&1) || { printf '%s\n' "$out"; return 1; }

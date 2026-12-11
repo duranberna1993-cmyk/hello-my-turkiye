@@ -68,12 +68,14 @@
 ## Merkezî banner SHA-256 koruması
 
 `58907aa7d78fcae15f51ef1f6aefd0f4e2f0a5dfff0090cf7fd75f67fee44f49` değeri
-pakete gömülüdür (varsayılan dosya
-`plugins/hmt-central-banner/assets/banner.css`; farklı bir dosyaysa
-`HMT_BANNER_FILE=plugins/.../dosya.css` ile yol verilir):
+pakete gömülüdür ve **sabit** olarak
+`plugins/hmt-central-banner/hmt-central-banner.php` dosyasına uygulanır
+(yol sabittir, override değişkeni yoktur; CSS ve PHP hash'leri karıştırılmaz):
 
 - `hazirla.sh`: kurulum hazırlığından **önce** doğrular; uyuşmazsa hazırlık durur.
-- `kur.sh`: yedekleme **önce** ve `staging.php` kabulünden **sonra** doğrular.
+- `kur.sh`: kurulum **öncesi** WordPress staging kimliğini (bootstrap tabanlı,
+  salt okunur `staging.php`) ve payload bütünlüğünü (`PAYLOAD.sha256`) doğrular;
+  yedekleme öncesinde ve `staging.php` kabulünden sonra banner SHA'ını doğrular.
 - `geri-al.sh` ve `kurtar.sh`: geri yükleme **sonrası** doğrular.
 - Uyuşmazlıkta işlem fail-closed durur ve canlı hash çıktıya yazılır.
 
@@ -90,7 +92,7 @@ Paket dizinini sunucuya kopyaladıktan sonra:
 
 ```bash
 bash hazirla.sh <repo-koku>   # payload + pinli BASE dogrulamasi + banner SHA + manifestolar
-bash kur.sh <repo-koku>       # yedekle, dogrula, kur, staging.php kabulü, banner SHA
+bash kur.sh <repo-koku>       # kimlik + payload dogrulamasi, yedekle, kur, kabul, banner SHA
 ```
 
 Geri alma ve kurtarma: `geri-al.sh` (kurulu CANDIDATE durumundan doğrulanmış

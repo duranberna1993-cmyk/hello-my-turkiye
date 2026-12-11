@@ -14,13 +14,13 @@ for file in "${changed[@]}" "${created[@]}"; do
     [[ "$file" == plugins/* && "$(realpath -m "$wp/$file")" == "$wp/$file" && ! -L "$wp/$file" ]]
 done
 
-banner_file=${HMT_BANNER_FILE:-plugins/hmt-central-banner/assets/banner.css}
+banner_file=plugins/hmt-central-banner/hmt-central-banner.php
 banner_sha=58907aa7d78fcae15f51ef1f6aefd0f4e2f0a5dfff0090cf7fd75f67fee44f49
 
 verify_banner() {
     local actual
     if [[ ! -f "$wp/$banner_file" ]]; then
-        echo "CONFLICT merkezî banner dosyası yok: $wp/$banner_file; HMT_BANNER_FILE ile gerçek yolu verin" >&2
+        echo "CONFLICT merkezî banner dosyası yok: $wp/$banner_file" >&2
         return 1
     fi
     actual=$(sha256sum "$wp/$banner_file" | cut -d' ' -f1)
