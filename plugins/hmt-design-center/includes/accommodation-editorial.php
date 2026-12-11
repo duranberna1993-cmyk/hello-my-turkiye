@@ -62,17 +62,22 @@ function hmt_dc_stay_city_data($province = 'zonguldak') {
     if ($lang==='') return array();
     $file = HMT_DC_DIR . 'data/accommodation/' . $province . ($lang==='en'?'.en':'').'.json';
     $data = is_readable($file) ? json_decode((string)file_get_contents($file), true) : null;
-    if ($scope && !is_array($data)) {
+    if ($scope) {
         $template=HMT_DC_DIR.'data/accommodation/shared'.($lang==='en'?'.en':'').'.json';
         $raw=is_readable($template)?file_get_contents($template):'';
         $encoded=json_encode($scope['name'],JSON_UNESCAPED_UNICODE|JSON_HEX_QUOT|JSON_HEX_APOS);
         if (!is_string($encoded)) return array();
-        $data=json_decode(str_replace('CITY_NAME',substr($encoded,1,-1),$raw),true);
-        if (!is_array($data)) return array();
+        $shared=json_decode(str_replace('CITY_NAME',substr($encoded,1,-1),$raw),true);
+        if (!is_array($shared)) return array();
+        // Shared template is the base; the city file overrides only the keys it defines,
+        // so centrally edited shared texts reach every shared city without disabling city data.
+        $data = is_array($data) ? array_replace_recursive($shared, $data) : $shared;
         $data['province']=$province;
-        foreach ((array)($scope['profile']['districts']??array()) as $district) {
-            if (!is_string($district) || $district==='') continue;
-            $data['editorial'][0]['cards'][]=array('title'=>$lang==='en'&&$district==='Merkez'?'Central district':$district,'district_slug'=>sanitize_title($district),'motif'=>'compass','text'=>$lang==='en'?'Compare the location of available listings with the places you plan to visit. Confirm transport and room availability before booking.':'Mevcut kayıtların konumunu gezi planınızla karşılaştırın. Rezervasyondan önce ulaşım ve oda müsaitliğini teyit edin.');
+        if (empty($data['editorial'][0]['cards'])) {
+            foreach ((array)($scope['profile']['districts']??array()) as $district) {
+                if (!is_string($district) || $district==='') continue;
+                $data['editorial'][0]['cards'][]=array('title'=>$lang==='en'&&$district==='Merkez'?'Central district':$district,'district_slug'=>sanitize_title($district),'motif'=>'compass','text'=>$lang==='en'?'Compare the location of available listings with the places you plan to visit. Confirm transport and room availability before booking.':'Mevcut kayıtların konumunu gezi planınızla karşılaştırın. Rezervasyondan önce ulaşım ve oda müsaitliğini teyit edin.');
+            }
         }
     }
     return is_array($data) && ($data['province'] ?? '') === $province

@@ -1,7 +1,5 @@
 {
-  "schema_version": "1.0",
   "province": "bartin",
-  "language": "tr",
   "seo": {
     "title": "Bartın Konaklama Rehberi | Hello My Türkiye",
     "description": "Merkez, Amasra, İnkumu, Çakraz ve Ulus çevresindeki konaklama seçeneklerini gezi planınıza göre karşılaştırın."
@@ -194,6 +192,5 @@
         }
       ]
     }
-  ],
-  "sources": []
+  ]
 }

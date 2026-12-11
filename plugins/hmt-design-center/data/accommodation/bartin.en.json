@@ -1,7 +1,5 @@
 {
-  "schema_version": "1.0",
   "province": "bartin",
-  "language": "en",
   "seo": {
     "title": "Bartın Accommodation Guide | Hello My Türkiye",
     "description": "Compare accommodation around Merkez, Amasra, İnkumu, Çakraz and Ulus according to your itinerary."
@@ -194,6 +192,5 @@
         }
       ]
     }
-  ],
-  "sources": []
+  ]
 }

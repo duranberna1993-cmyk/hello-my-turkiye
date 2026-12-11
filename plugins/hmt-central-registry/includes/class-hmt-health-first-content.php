@@ -291,6 +291,13 @@ final class HMT_Registry_Health_First_Content {
             || !self::validate_city_districts($pair['en'], $topic, $scope['city'])) {
             return null;
         }
+        $pair[$scope['lang']] = self::resolve_shared_editorial(
+            $pair[$scope['lang']],
+            self::shared_editorial_texts($topic, $scope['lang'])
+        );
+        if ($pair[$scope['lang']] === null) {
+            return null;
+        }
         $json = wp_json_encode($pair[$scope['lang']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if (!is_string($json)) {
             return null;
@@ -336,6 +343,44 @@ final class HMT_Registry_Health_First_Content {
         $name = $topic === 'health' ? 'health-sections.en.json' : 'first-render.en.json';
         $path = dirname($source) . '/' . $name;
         return is_readable($path) ? $path : null;
+    }
+
+    /** Centrally owned shared-city texts; city files reference them with {{shared:key}} tokens. */
+    private static function shared_editorial_texts(string $topic, string $lang): array {
+        $path = dirname(__DIR__) . '/data/health-shared/' . $topic . '.json';
+        $raw = is_readable($path) ? file_get_contents($path) : false;
+        $data = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($data) || !is_array($data['shared'][$lang] ?? null)) {
+            return array();
+        }
+        $map = array();
+        foreach ($data['shared'][$lang] as $key => $value) {
+            if (is_string($key) && preg_match('/\A[a-z0-9_-]{1,60}\z/', $key)
+                && is_string($value) && $value !== '') {
+                $map['{{shared:' . $key . '}}'] = $value;
+            }
+        }
+        return $map;
+    }
+
+    /** Shared tokens resolve before rendering; an unresolved token fails closed. */
+    private static function resolve_shared_editorial(array $layout, array $map): ?array {
+        $resolved = array();
+        foreach ($layout as $key => $value) {
+            if (is_array($value)) {
+                $value = self::resolve_shared_editorial($value, $map);
+                if ($value === null) {
+                    return null;
+                }
+            } elseif (is_string($value) && strpos($value, '{{shared:') !== false) {
+                $value = strtr($value, $map);
+                if (strpos($value, '{{shared:') !== false) {
+                    return null;
+                }
+            }
+            $resolved[$key] = $value;
+        }
+        return $resolved;
     }
 
     /** Every topic gets the renderer labels it can actually emit. */
