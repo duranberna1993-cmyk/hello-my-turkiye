@@ -652,7 +652,7 @@ final class HMT_Registry_Health_First_Content {
     private static function enqueue_common_style(): void {
         if (function_exists('wp_enqueue_style') && function_exists('plugins_url')) {
             $plugin = dirname(__DIR__) . '/hmt-central-registry.php';
-            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.3');
+            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.4');
         }
     }
 
