@@ -1,0 +1,47 @@
+{
+  "schema": "hmt-municipality-shared-v1",
+  "tr": {
+    "seo_title": "CITY_NAME Belediyeleri | E-Belediye ve Projeler",
+    "seo_description": "CITY_NAME belediyeleri rehberi: resmî belediye siteleri, e-Belediye işlemleri, imar duyuruları ve yerel projeler.",
+    "schema_list_name": "CITY_NAME belediyeleri ve hizmetleri",
+    "schema_breadcrumb": "Belediyecilik ve Projeler",
+    "schema_sections": [
+      "Belediye işlemleri",
+      "Projeler ve kent hizmetleri",
+      "İlçe belediyeleri"
+    ],
+    "cover_alt": "CITY_NAME belediye hizmetleri",
+    "hero_aria": "CITY_NAME belediyecilik ve yerel hizmetler giriş",
+    "hero_actions_aria": "Belediyecilik hızlı bağlantılar",
+    "services_aria": "Belediye işlemleri",
+    "advice_aria": "Doğru başvuru ve proje takibi",
+    "projects_aria": "Belediye proje ve hizmetleri",
+    "districts_aria": "CITY_NAME ilçe belediyeleri",
+    "district_btn": "Belediyenin sitesi",
+    "help_aria": "Belediye ile İl Özel İdaresi ayrımı",
+    "practical_aria": "CITY_NAME belediye hizmetleri ve başvuru rehberi",
+    "banner_button": "Bilgi Al"
+  },
+  "en": {
+    "seo_title": "CITY_NAME Municipalities | e-Government and Projects",
+    "seo_description": "CITY_NAME municipal guide: official municipal websites, e-government services, planning notices and local projects.",
+    "schema_list_name": "CITY_NAME municipalities and services",
+    "schema_breadcrumb": "Municipal Services and Projects",
+    "schema_sections": [
+      "Municipal services",
+      "Projects and city services",
+      "District municipalities"
+    ],
+    "cover_alt": "Municipal services in CITY_NAME",
+    "hero_aria": "CITY_NAME municipal services and local guides",
+    "hero_actions_aria": "Municipal quick links",
+    "services_aria": "Municipal services",
+    "advice_aria": "Official contacts and project tracking",
+    "projects_aria": "Municipal projects and services",
+    "districts_aria": "CITY_NAME district municipalities",
+    "district_btn": "Municipal website",
+    "help_aria": "Municipality vs Special Provincial Administration",
+    "practical_aria": "CITY_NAME municipal services and applications guide",
+    "banner_button": "Learn More"
+  }
+}

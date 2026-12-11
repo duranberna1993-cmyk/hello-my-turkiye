@@ -1,6 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
+/**
+ * 81 il ortak spor metinleri (tek merkez, PART 3A/3B pattern).
+ * Şehir JSON'u geçerliyse ortak metin devre dışı kalmaz: önce şehir, sonra merkezî shared, en son onaylı literal.
+ */
+function hmts_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/sports/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
+
 function hmts_pick($val, $lang = 'tr') {
     if (is_string($val)) { return $val; }
     if (is_array($val)) {
@@ -79,6 +94,7 @@ function hmts_city_display_name($data, $city, $lang = 'tr') {
 
 function hmts_shared_front($data, $city, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmts_shared_texts($lang);
     $city_name = hmts_city_display_name($data, $city, $lang);
 
     // 1. Hero
@@ -99,7 +115,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
     $hero .= '<h2>' . esc_html($title) . '</h2><p>' . esc_html($desc) . '</p>';
     $actions = $h['actions'] ?? array();
     if (is_array($actions) && !empty($actions)) {
-        $hero .= '<nav class="hmts-hero-actions" aria-label="' . esc_attr($en ? 'Sports guide quick links' : 'Spor rehberi hızlı erişim') . '">';
+        $hero .= '<nav class="hmts-hero-actions" aria-label="' . esc_attr($sh['hero_actions_aria'] ?? ($en ? 'Sports guide quick links' : 'Spor rehberi hızlı erişim')) . '">';
         foreach ($actions as $act) {
             $lbl = hmts_pick($act['label'] ?? '', $lang);
             $href = hmts_safe_url($act['href'] ?? '');
@@ -122,7 +138,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
                 hmts_pick($c['title'] ?? '', $lang),
                 hmts_pick($c['description'] ?? '', $lang),
                 hmts_safe_url($c['url'] ?? ''),
-                hmts_pick($c['label'] ?? ($en ? 'Learn more' : 'Bilgi al'), $lang),
+                hmts_pick($c['label'] ?? ($sh['card_btn'] ?? ($en ? 'Learn more' : 'Bilgi al')), $lang),
             );
             $out .= hmts_tile($row, $i);
         }
@@ -137,14 +153,14 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
         return $out . '</section>';
     };
 
-    $branches = $render_tiles($data['section_branches'] ?? array(), 'hmts-branslar', $city_name . ($en ? ' sports' : ' spor branşları'), 'hmts-grid--four');
-    $courses  = $render_tiles($data['section_courses'] ?? array(), 'kurslar', $en ? 'Free sports schools and courses' : 'Ücretsiz spor okulları ve başvurular', 'hmts-grid--three');
+    $branches = $render_tiles($data['section_branches'] ?? array(), 'hmts-branslar', isset($sh['branches_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['branches_aria']) : ($city_name . ($en ? ' sports' : ' spor branşları')), 'hmts-grid--four');
+    $courses  = $render_tiles($data['section_courses'] ?? array(), 'kurslar', $sh['courses_aria'] ?? ($en ? 'Free sports schools and courses' : 'Ücretsiz spor okulları ve başvurular'), 'hmts-grid--three');
 
     // Facilities
     $facilities = '';
     $fac = $data['section_facilities'] ?? array();
     if (!empty($fac['cards']) && is_array($fac['cards'])) {
-        $facilities .= '<section class="hmts-section" id="tesisler" aria-label="' . esc_attr($city_name . ($en ? ' sports facilities' : ' spor tesisleri')) . '">';
+        $facilities .= '<section class="hmts-section" id="tesisler" aria-label="' . esc_attr(isset($sh['facilities_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['facilities_aria']) : ($city_name . ($en ? ' sports facilities' : ' spor tesisleri'))) . '">';
         $facilities .= hmts_heading(hmts_pick($fac['kicker'] ?? '', $lang), hmts_pick($fac['title'] ?? '', $lang), hmts_pick($fac['description'] ?? '', $lang));
         $facilities .= '<div class="hmts-grid hmts-grid--two hmts-facilities-grid">';
         foreach ($fac['cards'] as $c) {
@@ -156,7 +172,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
             $ctitle = hmts_pick($c['title'] ?? '', $lang);
             $cdesc  = hmts_pick($c['description'] ?? '', $lang);
             $curl   = hmts_safe_url($c['url'] ?? '');
-            $clbl   = hmts_pick($c['label'] ?? ($en ? 'Details' : 'Bilgi al'), $lang);
+            $clbl   = hmts_pick($c['label'] ?? ($sh['card_btn2'] ?? ($en ? 'Details' : 'Bilgi al')), $lang);
             $facilities .= '<article class="hmts-facility">';
             if ($purl !== '') {
                 $facilities .= '<div class="hmts-facility-photo"><img src="' . esc_url($purl) . '" loading="lazy" decoding="async" alt="' . esc_attr($palt) . '" width="1200" height="700">';
@@ -165,7 +181,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
                 if ($cred !== '') {
                     $svg = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
                     $body = $cred_url !== '' ? '<a href="' . esc_url($cred_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($cred) . '</a>' : esc_html($cred);
-                    $facilities .= '<details class="hmts-photo-info"><summary aria-label="' . esc_attr($en ? 'Image source information' : 'Görsel kaynak bilgisi') . '">' . $svg . '</summary><div class="hmts-photo-info-pop">' . $body . '</div></details>';
+                    $facilities .= '<details class="hmts-photo-info"><summary aria-label="' . esc_attr($sh['photo_info_aria'] ?? ($en ? 'Image source information' : 'Görsel kaynak bilgisi')) . '">' . $svg . '</summary><div class="hmts-photo-info-pop">' . $body . '</div></details>';
                 }
                 $facilities .= '</div>';
             } else {
@@ -178,13 +194,13 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
         $facilities .= '</div></section>';
     }
 
-    $university = $render_tiles($data['section_university'] ?? array(), 'hmts-universite', $en ? 'University and youth sports' : 'Üniversite ve gençlik sporu', 'hmts-grid--three');
+    $university = $render_tiles($data['section_university'] ?? array(), 'hmts-universite', $sh['university_aria'] ?? ($en ? 'University and youth sports' : 'Üniversite ve gençlik sporu'), 'hmts-grid--three');
 
     // Clubs + Story
     $clubs = '';
     $cl = $data['section_clubs'] ?? array();
     if (!empty($cl['cards']) && is_array($cl['cards'])) {
-        $clubs .= '<section class="hmts-section" id="hmts-kulupler" aria-label="' . esc_attr($city_name . ($en ? ' sports clubs' : ' spor kulüpleri')) . '">';
+        $clubs .= '<section class="hmts-section" id="hmts-kulupler" aria-label="' . esc_attr(isset($sh['clubs_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['clubs_aria']) : ($city_name . ($en ? ' sports clubs' : ' spor kulüpleri'))) . '">';
         $clubs .= hmts_heading(hmts_pick($cl['kicker'] ?? '', $lang), hmts_pick($cl['title'] ?? '', $lang), hmts_pick($cl['description'] ?? '', $lang));
         $clubs .= '<div class="hmts-grid hmts-grid--three">';
         foreach ($cl['cards'] as $i => $c) {
@@ -202,9 +218,9 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
         $clubs .= '</section>';
     }
 
-    $fixtures     = $render_tiles($data['section_fixtures'] ?? array(), 'fikstur', $en ? 'Matches and fixtures' : 'Maç fikstürleri', 'hmts-grid--three');
+    $fixtures     = $render_tiles($data['section_fixtures'] ?? array(), 'fikstur', $sh['fixtures_aria'] ?? ($en ? 'Matches and fixtures' : 'Maç fikstürleri'), 'hmts-grid--three');
     $outdoors_raw = $data['section_outdoors'] ?? array();
-    $outdoors     = $render_tiles($outdoors_raw, 'hmts-doga', $en ? 'Outdoor and water sports' : 'Su ve doğa sporları', 'hmts-grid--two');
+    $outdoors     = $render_tiles($outdoors_raw, 'hmts-doga', $sh['outdoors_aria'] ?? ($en ? 'Outdoor and water sports' : 'Su ve doğa sporları'), 'hmts-grid--two');
     $out_photo    = hmts_editorial_photo(hmts_safe_url($outdoors_raw['photo_url'] ?? ''), $city, 'spor-doga');
     if ($outdoors !== '' && $out_photo !== '') {
         $out_alt = hmts_pick($outdoors_raw['photo_alt'] ?? '', $lang);
@@ -214,13 +230,13 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
         $out_fig .= '</figure>';
         $outdoors = preg_replace('~</section>$~', $out_fig . '</section>', $outdoors, 1);
     }
-    $applications = $render_tiles($data['section_applications'] ?? array(), 'basvurular', $en ? 'Quick applications' : 'Hızlı başvurular', 'hmts-grid--two');
+    $applications = $render_tiles($data['section_applications'] ?? array(), 'basvurular', $sh['applications_aria'] ?? ($en ? 'Quick applications' : 'Hızlı başvurular'), 'hmts-grid--two');
 
     // FAQ
     $faq = '';
     $fq = $data['section_faq'] ?? array();
     if (!empty($fq['cards']) && is_array($fq['cards'])) {
-        $faq .= '<section class="hmts-section" id="hmts-sorular" aria-label="' . esc_attr($en ? 'Sports FAQ' : 'Spor rehberi soruları') . '">';
+        $faq .= '<section class="hmts-section" id="hmts-sorular" aria-label="' . esc_attr($sh['faq_aria'] ?? ($en ? 'Sports FAQ' : 'Spor rehberi soruları')) . '">';
         $faq .= hmts_heading(hmts_pick($fq['kicker'] ?? '', $lang), hmts_pick($fq['title'] ?? '', $lang), hmts_pick($fq['description'] ?? '', $lang));
         $faq .= '<div class="hmts-grid hmts-grid--two">';
         foreach ($fq['cards'] as $i => $c) {
@@ -238,7 +254,7 @@ function hmts_shared_front($data, $city, $lang = 'tr') {
     $ds = $data['section_districts'] ?? array();
     if (!empty($ds['items']) && is_array($ds['items'])) {
         $total = count($ds['items']);
-        $districts .= '<section class="hmts-section" id="hmts-ilceler" aria-label="' . esc_attr($city_name . ($en ? ' districts' : ' ilçelerinde spor')) . '">';
+        $districts .= '<section class="hmts-section" id="hmts-ilceler" aria-label="' . esc_attr(isset($sh['districts_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['districts_aria']) : ($city_name . ($en ? ' districts' : ' ilçelerinde spor'))) . '">';
         $districts .= hmts_heading(hmts_pick($ds['kicker'] ?? '', $lang), hmts_pick($ds['title'] ?? '', $lang), hmts_pick($ds['description'] ?? '', $lang));
         $districts .= '<div class="hmts-grid hmts-grid--four">';
         foreach ($ds['items'] as $i => $d) {
@@ -272,6 +288,7 @@ function hmts_shared_banner($data, $city, $position, $lang = 'tr') {
     $cards = $d['cards'] ?? array();
     if (!is_array($cards) || empty($cards)) { return ''; }
     $en = ($lang === 'en');
+    $sh = hmts_shared_texts($lang);
     $kicker = hmts_pick($d['eyebrow'] ?? '', $lang);
     $title = hmts_pick($d['title'] ?? '', $lang);
     $desc = hmts_pick($d['description'] ?? '', $lang);
@@ -284,7 +301,7 @@ function hmts_shared_banner($data, $city, $position, $lang = 'tr') {
         $ribbon = hmts_pick($card['ribbon'] ?? '', $lang);
         $heading = hmts_pick($card['heading'] ?? '', $lang);
         $text = hmts_pick($card['text'] ?? '', $lang);
-        $btn = hmts_pick($card['button'] ?? ($en ? 'Learn More' : 'Bilgi Al'), $lang);
+        $btn = hmts_pick($card['button'] ?? ($sh['banner_button'] ?? ($en ? 'Learn More' : 'Bilgi Al')), $lang);
         $out .= '<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">' . esc_html($ribbon) . '</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>' . esc_html($heading) . '</h3><p>' . esc_html($text) . '</p><a class="hmtcb-link" href="' . esc_url($contact) . '">' . esc_html($btn) . '</a></div></article>';
     }
     $out .= '</div></section></div>';

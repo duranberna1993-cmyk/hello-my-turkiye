@@ -353,12 +353,13 @@ function hmtmun_city_display_name($data, $city, $lang = 'tr') {
 }
 
 function hmtmun_shared_cover($data, $city, $lang = 'tr') {
+    $sh = hmtmun_shared_texts($lang);
     $selected = (int) apply_filters('hmt_integrated_topic_hero_image_id', 0, $city, 'municipality', $lang);
     $image = $selected > 0 ? wp_get_attachment_image_src($selected, 'full') : false;
     if ($image && !empty($image[0])) {
         $alt = trim((string) get_post_meta($selected, '_wp_attachment_image_alt', true));
         $city_name = hmtmun_city_display_name($data, $city, $lang);
-        return array($image, $alt ?: ($lang === 'en' ? 'Municipal services in ' . $city_name : $city_name . ' belediye hizmetleri'));
+        return array($image, $alt ?: (isset($sh['cover_alt']) ? str_replace('CITY_NAME', $city_name, (string) $sh['cover_alt']) : ($lang === 'en' ? 'Municipal services in ' . $city_name : $city_name . ' belediye hizmetleri')));
     }
     $bg = $data['section_A_hero']['background_photo'] ?? array();
     $url = hmtmun_safe_url($bg['url'] ?? '');
@@ -371,13 +372,14 @@ function hmtmun_shared_cover($data, $city, $lang = 'tr') {
 
 function hmtmun_shared_fragments($data, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmtmun_shared_texts($lang);
     $city = (string) ($data['meta']['province'] ?? '');
     $city_name = hmtmun_city_display_name($data, $city, $lang);
 
     // 1. Hero
     $a = $data['section_A_hero'] ?? array();
     list($cover, $cover_alt) = hmtmun_shared_cover($data, $city, $lang);
-    $hero = '<section class="hmtmun-hero" aria-label="' . esc_attr($city_name . ($en ? ' municipal services and local guides' : ' belediyecilik ve yerel hizmetler giriş')) . '">';
+    $hero = '<section class="hmtmun-hero" aria-label="' . esc_attr(isset($sh['hero_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['hero_aria']) : ($city_name . ($en ? ' municipal services and local guides' : ' belediyecilik ve yerel hizmetler giriş'))) . '">';
     if ($cover && !empty($cover[0])) {
         $hero .= '<img class="hmtmun-hero-photo" src="' . esc_url($cover[0]) . '" alt="' . esc_attr($cover_alt) . '" width="' . (int) ($cover[1] ?? 1920) . '" height="' . (int) ($cover[2] ?? 1280) . '" loading="eager" fetchpriority="high" decoding="async">';
     }
@@ -404,7 +406,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     }
     $hero_btns = $a['buttons'] ?? array();
     if (is_array($hero_btns) && !empty($hero_btns)) {
-        $hero .= '<nav class="hmtmun-hero-actions" aria-label="' . esc_attr($en ? 'Municipal quick links' : 'Belediyecilik hızlı bağlantılar') . '">';
+        $hero .= '<nav class="hmtmun-hero-actions" aria-label="' . esc_attr($sh['hero_actions_aria'] ?? ($en ? 'Municipal quick links' : 'Belediyecilik hızlı bağlantılar')) . '">';
         foreach ($hero_btns as $bi => $btn) {
             $burl = hmtmun_safe_url($btn['url'] ?? '');
             $blbl = hmtmun_clean_label(hmtmun_pick($btn['label'] ?? '', $lang));
@@ -485,7 +487,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     $s_cards = $c['cards'] ?? array();
     if (is_array($s_cards) && !empty($s_cards)) {
         $s_icons = array('file', 'shield', 'route', 'care', 'family', 'monitor');
-        $services .= '<section class="hmtmun-section hmtmun-section--first" id="hmtmun-islemler" aria-label="' . esc_attr($en ? 'Municipal services' : 'Belediye işlemleri') . '">';
+        $services .= '<section class="hmtmun-section hmtmun-section--first" id="hmtmun-islemler" aria-label="' . esc_attr($sh['services_aria'] ?? ($en ? 'Municipal services' : 'Belediye işlemleri')) . '">';
         $services .= hmtmun_title(hmtmun_pick($c['eyebrow'] ?? '', $lang), hmtmun_pick($c['title'] ?? '', $lang), hmtmun_pick($c['description'] ?? '', $lang));
         $services .= '<div class="hmtmun-services-grid">';
         foreach ($s_cards as $si => $sc) {
@@ -516,7 +518,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     $e_cards = $e['cards'] ?? array();
     if (is_array($e_cards) && !empty($e_cards)) {
         $a_icons = array('file', 'route');
-        $advice .= '<section class="hmtmun-section hmtmun-section--advice" id="hmtmun-bilgi" aria-label="' . esc_attr($en ? 'Official contacts and project tracking' : 'Doğru başvuru ve proje takibi') . '"><div class="hmtmun-advice-grid">';
+        $advice .= '<section class="hmtmun-section hmtmun-section--advice" id="hmtmun-bilgi" aria-label="' . esc_attr($sh['advice_aria'] ?? ($en ? 'Official contacts and project tracking' : 'Doğru başvuru ve proje takibi')) . '"><div class="hmtmun-advice-grid">';
         foreach ($e_cards as $ai => $ac) {
             $aurl = hmtmun_safe_url($ac['url'] ?? '');
             $albl = hmtmun_clean_label(hmtmun_pick($ac['button_label'] ?? '', $lang));
@@ -538,7 +540,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
         $p_icons = array('care', 'family', 'file', 'route');
         $has_right = is_array($f_right) && (!empty($f_right['photo_url']) || !empty($f_right['title']));
         $layout_style = $has_right ? '' : ' style="grid-template-columns:1fr"';
-        $projects .= '<section class="hmtmun-section" id="hmtmun-projeler" aria-label="' . esc_attr($en ? 'Municipal projects and services' : 'Belediye proje ve hizmetleri') . '">';
+        $projects .= '<section class="hmtmun-section" id="hmtmun-projeler" aria-label="' . esc_attr($sh['projects_aria'] ?? ($en ? 'Municipal projects and services' : 'Belediye proje ve hizmetleri')) . '">';
         $projects .= hmtmun_title(hmtmun_pick($f['eyebrow'] ?? '', $lang), hmtmun_pick($f['title'] ?? '', $lang), hmtmun_pick($f['description'] ?? '', $lang));
         $projects .= '<div class="hmtmun-project-layout"' . $layout_style . '><div class="hmtmun-project-grid">';
         foreach ($f_cards as $pi => $pc) {
@@ -578,7 +580,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     $t_cards = $g['town_municipalities_belde_cards'] ?? array();
     if (!empty($d_cards) || !empty($t_cards)) {
         $d_icons = array('file', 'route', 'care', 'family', 'monitor', 'shield', 'route', 'file');
-        $districts .= '<section class="hmtmun-section" id="hmtmun-ilceler" aria-label="' . esc_attr($city_name . ($en ? ' district municipalities' : ' ilçe belediyeleri')) . '">';
+        $districts .= '<section class="hmtmun-section" id="hmtmun-ilceler" aria-label="' . esc_attr(isset($sh['districts_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['districts_aria']) : ($city_name . ($en ? ' district municipalities' : ' ilçe belediyeleri'))) . '">';
         $districts .= hmtmun_title(hmtmun_pick($g['eyebrow'] ?? '', $lang), hmtmun_pick($g['title'] ?? '', $lang), hmtmun_pick($g['description'] ?? '', $lang));
         $render_mun_grid = function ($cards, $extra_margin = false) use ($lang, $en, $d_icons) {
             if (!is_array($cards) || empty($cards)) {
@@ -593,10 +595,10 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
                 $btns = $dc['buttons'] ?? array();
                 $first_btn = (is_array($btns) && isset($btns[0])) ? $btns[0] : array();
                 $durl = hmtmun_safe_url($first_btn['url'] ?? ($dc['url'] ?? ''));
-                $dlbl = hmtmun_clean_label(hmtmun_pick($first_btn['label'] ?? ($en ? 'Municipal website' : 'Belediyenin sitesi'), $lang));
+                $dlbl = hmtmun_clean_label(hmtmun_pick($first_btn['label'] ?? ($sh['district_btn'] ?? ($en ? 'Municipal website' : 'Belediyenin sitesi')), $lang));
                 $grid .= '<article class="hmtmun-district"><div class="hmtmun-district-top"><span class="hmtmun-art hmtmun-art--' . esc_attr($d_icons[$di % count($d_icons)]) . '" aria-hidden="true"></span><small>' . esc_html($idx) . '</small></div><h3>' . esc_html($dname) . '</h3><p>' . esc_html($ddesc) . '</p>';
                 if ($durl !== '') {
-                    $grid .= '<div class="hmtmun-district-actions">' . hmtmun_link($dlbl ?: ($en ? 'Municipal website' : 'Belediyenin sitesi'), $durl) . '</div>';
+                    $grid .= '<div class="hmtmun-district-actions">' . hmtmun_link($dlbl ?: ($sh['district_btn'] ?? ($en ? 'Municipal website' : 'Belediyenin sitesi')), $durl) . '</div>';
                 }
                 $grid .= '</article>';
             }
@@ -614,7 +616,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
         $h_btn = $h['button'] ?? array();
         $h_url = hmtmun_safe_url($h_btn['url'] ?? '');
         $h_lbl = hmtmun_clean_label(hmtmun_pick($h_btn['label'] ?? '', $lang));
-        $help .= '<section class="hmtmun-help" aria-label="' . esc_attr($en ? 'Municipality vs Special Provincial Administration' : 'Belediye ile İl Özel İdaresi ayrımı') . '"><span class="hmtmun-art hmtmun-art--shield" aria-hidden="true"></span><div><span class="hmtmun-kicker">' . esc_html(hmtmun_pick($h['eyebrow'] ?? '', $lang)) . '</span><h2>' . esc_html(hmtmun_pick($h['title'] ?? '', $lang)) . '</h2><p>' . esc_html(hmtmun_pick($h['description'] ?? '', $lang)) . '</p></div>';
+        $help .= '<section class="hmtmun-help" aria-label="' . esc_attr($sh['help_aria'] ?? ($en ? 'Municipality vs Special Provincial Administration' : 'Belediye ile İl Özel İdaresi ayrımı')) . '"><span class="hmtmun-art hmtmun-art--shield" aria-hidden="true"></span><div><span class="hmtmun-kicker">' . esc_html(hmtmun_pick($h['eyebrow'] ?? '', $lang)) . '</span><h2>' . esc_html(hmtmun_pick($h['title'] ?? '', $lang)) . '</h2><p>' . esc_html(hmtmun_pick($h['description'] ?? '', $lang)) . '</p></div>';
         if ($h_url !== '' && $h_lbl !== '') {
             $help .= hmtmun_link($h_lbl, $h_url, 'hmtmun-btn');
         }
@@ -632,7 +634,7 @@ function hmtmun_shared_fragments($data, $lang = 'tr') {
     }
     if (!empty($groups)) {
         $pr_icons = array('route', 'file', 'monitor', 'shield', 'care', 'family', 'family', 'shield', 'route', 'care', 'monitor', 'file', 'care', 'file');
-        $practical .= '<section class="hmtmun-section hmtmun-practical" id="hmtmun-diger-hizmetler" aria-label="' . esc_attr($city_name . ($en ? ' municipal services and applications guide' : ' belediye hizmetleri ve başvuru rehberi')) . '">';
+        $practical .= '<section class="hmtmun-section hmtmun-practical" id="hmtmun-diger-hizmetler" aria-label="' . esc_attr(isset($sh['practical_aria']) ? str_replace('CITY_NAME', $city_name, (string) $sh['practical_aria']) : ($city_name . ($en ? ' municipal services and applications guide' : ' belediye hizmetleri ve başvuru rehberi'))) . '">';
         foreach ($groups as $gi => $grp) {
             if ($gi > 0) {
                 $practical .= '<div class="hmtmun-practical-divider" aria-hidden="true"></div>';
@@ -692,6 +694,7 @@ function hmtmun_shared_banner($data, $city, $position, $lang = 'tr') {
         return '';
     }
     $en = ($lang === 'en');
+    $sh = hmtmun_shared_texts($lang);
     $kicker = hmtmun_pick($d['eyebrow'] ?? '', $lang);
     $title = hmtmun_pick($d['title'] ?? '', $lang);
     $desc = hmtmun_pick($d['description'] ?? '', $lang);
@@ -704,7 +707,7 @@ function hmtmun_shared_banner($data, $city, $position, $lang = 'tr') {
         $ribbon = hmtmun_pick($card['ribbon'] ?? '', $lang);
         $heading = hmtmun_pick($card['heading'] ?? '', $lang);
         $text = hmtmun_pick($card['text'] ?? '', $lang);
-        $btn = hmtmun_pick($card['button'] ?? ($en ? 'Learn More' : 'Bilgi Al'), $lang);
+        $btn = hmtmun_pick($card['button'] ?? ($sh['banner_button'] ?? ($en ? 'Learn More' : 'Bilgi Al')), $lang);
         $out .= '<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">' . esc_html($ribbon) . '</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>' . esc_html($heading) . '</h3><p>' . esc_html($text) . '</p><a class="hmtcb-link" href="' . esc_url($contact) . '">' . esc_html($btn) . '</a></div></article>';
     }
     $out .= '</div></section></div>';

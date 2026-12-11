@@ -1,0 +1,35 @@
+{
+  "schema": "hmt-about-shared-v1",
+  "tr": {
+    "seo_title": "CITY_NAME Hakkında | Tarih, Kültür ve Yerel Yaşam",
+    "seo_description": "CITY_NAME hakkında: tarih, ilçeler, coğrafya, kültür ve yerel yaşam.",
+    "schema_list_name": "CITY_NAME şehir rehberi bölümleri",
+    "schema_sections": [
+      "CITY_NAME kısaca",
+      "Tarih ve miras",
+      "Coğrafya ve iklim",
+      "İlçeler",
+      "Kültür ve zanaat",
+      "Yerel yaşam",
+      "Merak edilenler"
+    ],
+    "hero_actions_aria": "Hızlı erişim",
+    "banner_button": "Bilgi Al"
+  },
+  "en": {
+    "seo_title": "About CITY_NAME | History, Culture and Local Life",
+    "seo_description": "About CITY_NAME: history, districts, geography, culture and everyday life.",
+    "schema_list_name": "Sections of the CITY_NAME city guide",
+    "schema_sections": [
+      "CITY_NAME at a glance",
+      "History and heritage",
+      "Geography and climate",
+      "Districts",
+      "Culture and crafts",
+      "Local life",
+      "Frequently asked questions"
+    ],
+    "hero_actions_aria": "Quick links",
+    "banner_button": "Learn More"
+  }
+}

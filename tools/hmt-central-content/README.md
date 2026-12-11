@@ -152,3 +152,39 @@ Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.
   hunk'ları birleştirildi (staging kaynaklı diff yalnızca PART 3B satırları).
   Test dosyası ve README pakete girmez.
 
+
+## Tur 5 (PART 3C): Belediyecilik & Projeler, Spor, Şehir Hakkında
+
+- **Belediyecilik & Projeler** (`plugins/hmt-municipality-zonguldak/`): SEO başlık/açıklama
+  fallback'ları, wp_head schema (schema_sections 3 eleman guard'lı, schema_list_name,
+  schema_breadcrumb) ve shared fragment ortak etiketleri (cover_alt, hero_aria,
+  hero_actions_aria, services/advice/projects/districts/help/practical aria'ları,
+  district_btn, banner_button) `data/municipality/shared.json`'a merkezîleştirildi
+  (`hmtmun_shared_texts()`; loader ana dosyada). Zonguldak özgün dalları
+  (`hmtmun_cover()[0][0]` SEO dalı, statik içerik fonksiyonları) birebir korunur.
+- **Spor** (`plugins/hmt-sports-zonguldak/`): SEO fallback'ları, wp_head schema
+  (6 eleman guard'lı) ve `includes/shared.php` içindeki 15 ortak etiket
+  (hero_actions_aria, card_btn/card_btn2, branches/courses/facilities/university/clubs/
+  fixtures/outdoors/applications/faq/districts aria'ları, photo_info_aria, banner_button)
+  `data/sports/shared.json`'a merkezîleştirildi (`hmts_shared_texts()`).
+  Zonguldak statik rotası korunur.
+- **Şehir Hakkında** (`plugins/hmt-zonguldak-about-guide/`): SEO fallback'ları, wp_head
+  schema (7 eleman guard'lı, ilk bölüm CITY_NAME token'lı) ve shared front/banner
+  etiketleri `data/about/shared.json`'a merkezîleştirildi (`hmta_shared_texts()`).
+  Zonguldak statik HTML rotası ve şehir galeri fonksiyonları korunur.
+- Çözümleme sırası her üç konuda: **şehir JSON → merkezî shared → onaylı literal**.
+  Token'lı değerler Türkçe dil bilgisine uygundur (TR ekli sonrasız yazım:
+  `CITY_NAME spor branşları`, `CITY_NAME ilçelerinde spor`, `CITY_NAME belediye hizmetleri`;
+  EN: `CITY_NAME sports`, `CITY_NAME districts`, `Municipal services in CITY_NAME`).
+- Shared.json değerleri onaylı PHP literallerinden programatik çıkarımla birebir
+  üretildi (PART 3C tarama: token-stripped parçalar düzenlenmiş kaynakta birebir;
+  TR/EN anahtar paritesi 16/20/6 anahtar OK; shared değerlerinde gerçek şehir adı yok;
+  Zonguldak çözümleme simülasyonu 22 vakada birebir).
+- Test: `shared-editorial-test.php` bölüm 9 — loader varlığı, 3 shared.json okuma,
+  TR/EN parite, onaylı değer spot kontrolleri, çözümleme zinciri, schema guard'ları
+  (3/6/7), Zonguldak invarianları, bartin.json doluluk.
+- Kurulum manifest'i: 6 değişen (CHANGED.txt) + 3 yeni (CREATED.txt);
+  BASE.sha256 son kabul edilen a4f55c3 kaynaklarının hash'leridir (iki boşluklu format).
+  PART 3C dosyaları staging'e hiç kurulmadığı için a4f55c3 = son kabul edilen kurulum
+  kaynağıdır; staging kaynak arşivi ayrıca doğrulanmadıysa hash uyuşmazlığında kurulum
+  engellenir. Test dosyası ve README pakete girmez.

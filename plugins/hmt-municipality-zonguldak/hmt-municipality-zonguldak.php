@@ -9,6 +9,17 @@
 if (!defined('ABSPATH')) {exit;}
 require_once __DIR__.'/includes/content.php';
 
+function hmtmun_shared_texts($lang) {
+ if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+ static $cache = array();
+ if (isset($cache[$lang])) { return $cache[$lang]; }
+ $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/municipality/shared.json';
+ if (!is_readable($file)) { return $cache[$lang] = array(); }
+ $decoded = json_decode((string) file_get_contents($file), true);
+ if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+ return $cache[$lang] = $decoded[$lang];
+}
+
 function hmtmun_scope(){
  if (function_exists('hmt_g15_target_scope')) { return hmt_g15_target_scope('municipality'); }
  return null;
@@ -69,13 +80,14 @@ function hmtmun_seo(){
  }
  $data=hmtmun_shared_data($city);
  $city_name=hmtmun_city_display_name($data?:array(),$city,$lang);
+ $sh=hmtmun_shared_texts($lang);
  list($cover,$cover_alt)=hmtmun_shared_cover($data?:array(),$city,$lang);
  $desc=hmtmun_pick($data['section_A_hero']['description']??'',$lang);
  if($desc===''){
-  $desc=$en?($city_name.' municipal guide: official municipal websites, e-government services, planning notices and local projects.'):($city_name.' belediyeleri rehberi: resmî belediye siteleri, e-Belediye işlemleri, imar duyuruları ve yerel projeler.');
+  $desc=isset($sh['seo_description']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_description']) : ($en?($city_name.' municipal guide: official municipal websites, e-government services, planning notices and local projects.'):($city_name.' belediyeleri rehberi: resmî belediye siteleri, e-Belediye işlemleri, imar duyuruları ve yerel projeler.'));
  }
  return array(
-  'title'=>$en?($city_name.' Municipalities | e-Government and Projects'):($city_name.' Belediyeleri | E-Belediye ve Projeler'),
+  'title'=>isset($sh['seo_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_title']) : ($en?($city_name.' Municipalities | e-Government and Projects'):($city_name.' Belediyeleri | E-Belediye ve Projeler')),
   'description'=>$desc,
   'url'=>$url,
   'image'=>($cover && !empty($cover[0]))?$cover[0]:'',
@@ -105,10 +117,15 @@ add_action('wp_head',function(){
  if(!hmtmun_target())return;
  $s=hmtmun_seo();$items=array();
  $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
- $sections=$en?array('Municipal services'=>'hmtmun-islemler','Projects and city services'=>'hmtmun-projeler','District municipalities'=>'hmtmun-ilceler'):array('Belediye işlemleri'=>'hmtmun-islemler','Projeler ve kent hizmetleri'=>'hmtmun-projeler','İlçe belediyeleri'=>'hmtmun-ilceler');
- foreach($sections as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
+ $sh=hmtmun_shared_texts($en?'en':'tr');
  $city_name=$s['city_name'];
- $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>$en?($city_name.' municipalities and services'):($city_name.' belediyeleri ve hizmetleri'),'itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$s['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$en?'Municipal Services and Projects':'Belediyecilik ve Projeler','item'=>$s['url']))));
+ $sec_ids=array('hmtmun-islemler','hmtmun-projeler','hmtmun-ilceler');
+ $sec_labels=isset($sh['schema_sections'])&&is_array($sh['schema_sections'])?array_values(array_map('strval',$sh['schema_sections'])):($en?array('Municipal services','Projects and city services','District municipalities'):array('Belediye işlemleri','Projeler ve kent hizmetleri','İlçe belediyeleri'));
+ if (count($sec_labels)!==3) { $sec_labels=$en?array('Municipal services','Projects and city services','District municipalities'):array('Belediye işlemleri','Projeler ve kent hizmetleri','İlçe belediyeleri'); }
+ $sections=array();
+ if (count($sec_labels)===3) { foreach($sec_labels as $si=>$slabel){$sections[str_replace('CITY_NAME',$city_name,(string)$slabel)]=$sec_ids[$si];} }
+ foreach($sections as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
+ $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>isset($sh['schema_list_name'])?str_replace('CITY_NAME',$city_name,(string)$sh['schema_list_name']):($en?($city_name.' municipalities and services'):($city_name.' belediyeleri ve hizmetleri')),'itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$s['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$sh['schema_breadcrumb']??($en?'Municipal Services and Projects':'Belediyecilik ve Projeler'),'item'=>$s['url']))));
  if(!empty($s['image'])){
   $schema['image']=$s['image'];
   echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";

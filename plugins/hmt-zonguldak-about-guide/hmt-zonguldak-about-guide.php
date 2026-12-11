@@ -69,15 +69,16 @@ function hmta_seo(){
  }
  $data=hmta_shared_data($city);
  $city_name=hmta_city_display_name($data?:array(),$city,$lang);
+ $sh=hmta_shared_texts($lang);
  $photo=$data['section_A_hero']['background_photo']??array();
  $img=hmta_safe_url($photo['url']??'');
  $alt=hmta_pick($photo['alt']??'',$lang);
  $desc=hmta_pick($data['section_A_hero']['description']??'',$lang);
  if($desc===''){
-  $desc=$en?('About '.$city_name.': history, districts, geography, culture and everyday life.'):($city_name.' hakkında: tarih, ilçeler, coğrafya, kültür ve yerel yaşam.');
+  $desc=isset($sh['seo_description']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_description']) : ($en?('About '.$city_name.': history, districts, geography, culture and everyday life.'):($city_name.' hakkında: tarih, ilçeler, coğrafya, kültür ve yerel yaşam.'));
  }
  return array(
-  'title'=>$en?('About '.$city_name.' | History, Culture and Local Life'):($city_name.' Hakkında | Tarih, Kültür ve Yerel Yaşam'),
+  'title'=>isset($sh['seo_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_title']) : ($en?('About '.$city_name.' | History, Culture and Local Life'):($city_name.' Hakkında | Tarih, Kültür ve Yerel Yaşam')),
   'description'=>$desc,
   'url'=>$url,
   'image'=>$img,
@@ -107,10 +108,15 @@ add_action('wp_head',function(){
  if(!hmta_target())return;
  $s=hmta_seo();$items=[];
  $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
+ $sh=hmta_shared_texts($en?'en':'tr');
  $city_name=$s['city_name'];
- $sections=$en?array($city_name.' at a glance'=>'hmta-kisaca','History and heritage'=>'hmta-tarih','Geography and climate'=>'hmta-cografya','Districts'=>'hmta-ilceler','Culture and crafts'=>'hmta-kultur','Local life'=>'hmta-yasam','Frequently asked questions'=>'hmta-sorular'):array($city_name.' kısaca'=>'hmta-kisaca','Tarih ve miras'=>'hmta-tarih','Coğrafya ve iklim'=>'hmta-cografya','İlçeler'=>'hmta-ilceler','Kültür ve zanaat'=>'hmta-kultur','Yerel yaşam'=>'hmta-yasam','Merak edilenler'=>'hmta-sorular');
+ $sec_ids=array('hmta-kisaca','hmta-tarih','hmta-cografya','hmta-ilceler','hmta-kultur','hmta-yasam','hmta-sorular');
+ $sec_labels=isset($sh['schema_sections'])&&is_array($sh['schema_sections'])?array_values(array_map('strval',$sh['schema_sections'])):($en?array($city_name.' at a glance','History and heritage','Geography and climate','Districts','Culture and crafts','Local life','Frequently asked questions'):array($city_name.' kısaca','Tarih ve miras','Coğrafya ve iklim','İlçeler','Kültür ve zanaat','Yerel yaşam','Merak edilenler'));
+ if (count($sec_labels)!==7) { $sec_labels=$en?array($city_name.' at a glance','History and heritage','Geography and climate','Districts','Culture and crafts','Local life','Frequently asked questions'):array($city_name.' kısaca','Tarih ve miras','Coğrafya ve iklim','İlçeler','Kültür ve zanaat','Yerel yaşam','Merak edilenler'); }
+ $sections=array();
+ if (count($sec_labels)===7) { foreach($sec_labels as $si=>$slabel){$sections[str_replace('CITY_NAME',$city_name,(string)$slabel)]=$sec_ids[$si];} }
  foreach($sections as $name=>$id)$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);
- $json=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','about'=>array('@type'=>'City','name'=>$city_name,'containedInPlace'=>array('@type'=>'AdministrativeArea','name'=>$city_name.', Türkiye')),'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>$en?('Sections of the '.$city_name.' city guide'):($city_name.' şehir rehberi bölümleri'),'itemListElement'=>$items));
+ $json=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR','about'=>array('@type'=>'City','name'=>$city_name,'containedInPlace'=>array('@type'=>'AdministrativeArea','name'=>$city_name.', Türkiye')),'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>isset($sh['schema_list_name'])?str_replace('CITY_NAME',$city_name,(string)$sh['schema_list_name']):($en?('Sections of the '.$city_name.' city guide'):($city_name.' şehir rehberi bölümleri')),'itemListElement'=>$items));
  if(!empty($s['image'])){
   $json['image']=$s['image'];
   echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";

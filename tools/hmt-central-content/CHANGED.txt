@@ -1,4 +1,6 @@
-plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php
-plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php
-plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php
-plugins/hmt-economy-zonguldak/includes/shared.php
+plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php
+plugins/hmt-municipality-zonguldak/includes/content.php
+plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php
+plugins/hmt-sports-zonguldak/includes/shared.php
+plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php
+plugins/hmt-zonguldak-about-guide/includes/shared.php

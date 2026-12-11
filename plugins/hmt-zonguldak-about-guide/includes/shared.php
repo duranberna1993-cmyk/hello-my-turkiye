@@ -1,6 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
+/**
+ * 81 il ortak şehir hakkında metinleri (tek merkez, PART 3A/3B pattern).
+ * Şehir JSON'u geçerliyse ortak metin devre dışı kalmaz: önce şehir, sonra merkezî shared, en son onaylı literal.
+ */
+function hmta_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/about/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
+
 function hmta_pick($val, $lang = 'tr') {
     if (is_string($val)) { return $val; }
     if (is_array($val)) {
@@ -77,6 +92,7 @@ function hmta_city_display_name($data, $city, $lang = 'tr') {
 
 function hmta_shared_front($data, $city, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmta_shared_texts($lang);
     $city_name = hmta_city_display_name($data, $city, $lang);
 
     // 1. Hero
@@ -97,7 +113,7 @@ function hmta_shared_front($data, $city, $lang = 'tr') {
     $hero .= '<h2>' . esc_html($title) . '</h2><p>' . esc_html($desc) . '</p>';
     $actions = $h['actions'] ?? array();
     if (is_array($actions) && !empty($actions)) {
-        $hero .= '<nav class="hmta-actions" aria-label="' . esc_attr($en ? 'Quick links' : 'Hızlı erişim') . '">';
+        $hero .= '<nav class="hmta-actions" aria-label="' . esc_attr($sh['hero_actions_aria'] ?? ($en ? 'Quick links' : 'Hızlı erişim')) . '">';
         foreach ($actions as $act) {
             $lbl = hmta_pick($act['label'] ?? '', $lang);
             $href = hmta_safe_url($act['href'] ?? '');
@@ -281,6 +297,7 @@ function hmta_shared_banner($data, $city, $position, $lang = 'tr') {
     $cards = $d['cards'] ?? array();
     if (!is_array($cards) || empty($cards)) { return ''; }
     $en = ($lang === 'en');
+    $sh = hmta_shared_texts($lang);
     $kicker = hmta_pick($d['eyebrow'] ?? '', $lang);
     $title = hmta_pick($d['title'] ?? '', $lang);
     $desc = hmta_pick($d['description'] ?? '', $lang);
@@ -293,7 +310,7 @@ function hmta_shared_banner($data, $city, $position, $lang = 'tr') {
         $ribbon = hmta_pick($card['ribbon'] ?? '', $lang);
         $heading = hmta_pick($card['heading'] ?? '', $lang);
         $text = hmta_pick($card['text'] ?? '', $lang);
-        $btn = hmta_pick($card['button'] ?? ($en ? 'Learn More' : 'Bilgi Al'), $lang);
+        $btn = hmta_pick($card['button'] ?? ($sh['banner_button'] ?? ($en ? 'Learn More' : 'Bilgi Al')), $lang);
         $out .= '<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">' . esc_html($ribbon) . '</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>' . esc_html($heading) . '</h3><p>' . esc_html($text) . '</p><a class="hmtcb-link" href="' . esc_url($contact) . '">' . esc_html($btn) . '</a></div></article>';
     }
     $out .= '</div></section></div>';

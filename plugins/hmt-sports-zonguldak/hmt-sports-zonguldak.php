@@ -69,15 +69,16 @@ function hmts_seo() {
  }
  $data=hmts_shared_data($city);
  $city_name=hmts_city_display_name($data?:array(),$city,$lang);
+ $sh=hmts_shared_texts($lang);
  $photo=$data['section_A_hero']['background_photo']??array();
  $img=hmts_safe_url($photo['url']??'');
  $alt=hmts_pick($photo['alt']??'',$lang);
  $desc=hmts_pick($data['section_A_hero']['description']??'',$lang);
  if($desc===''){
-  $desc=$en?($city_name.' sports guide: sports facilities, courses, clubs, fixtures and outdoor activities.'):($city_name.' spor rehberi: spor tesisleri, kurslar, kulüpler ve doğa sporları.');
+  $desc=isset($sh['seo_description']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_description']) : ($en?($city_name.' sports guide: sports facilities, courses, clubs, fixtures and outdoor activities.'):($city_name.' spor rehberi: spor tesisleri, kurslar, kulüpler ve doğa sporları.'));
  }
  return array(
-  'title'=>$en?($city_name.' Sports Guide | Facilities, Courses and Clubs'):($city_name.' Spor Rehberi | Spor Tesisleri, Kurslar ve Kulüpler'),
+  'title'=>isset($sh['seo_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_title']) : ($en?($city_name.' Sports Guide | Facilities, Courses and Clubs'):($city_name.' Spor Rehberi | Spor Tesisleri, Kurslar ve Kulüpler')),
   'description'=>$desc,
   'url'=>$url,
   'image'=>$img,
@@ -107,13 +108,18 @@ add_action('wp_head',function(){
  if(!hmts_target()) return;
  $s=hmts_seo();$items=array();
  $en=function_exists('hmt_g15_lang') && hmt_g15_lang()==='en';
- $labels=$en?array('Sports disciplines'=>'hmts-branslar','Sports courses'=>'kurslar','Sports facilities'=>'tesisler','Sports clubs'=>'hmts-kulupler','Fixtures'=>'fikstur','Applications'=>'basvurular'):array('Spor branşları'=>'hmts-branslar','Spor kursları'=>'kurslar','Spor tesisleri'=>'tesisler','Spor kulüpleri'=>'hmts-kulupler','Maç fikstürü'=>'fikstur','Başvuru işlemleri'=>'basvurular');
- foreach($labels as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
+ $sh=hmts_shared_texts($en?'en':'tr');
  $city_name=$s['city_name'];
+ $sec_ids=array('hmts-branslar','kurslar','tesisler','hmts-kulupler','fikstur','basvurular');
+ $sec_labels=isset($sh['schema_sections'])&&is_array($sh['schema_sections'])?array_values(array_map('strval',$sh['schema_sections'])):($en?array('Sports disciplines','Sports courses','Sports facilities','Sports clubs','Fixtures','Applications'):array('Spor branşları','Spor kursları','Spor tesisleri','Spor kulüpleri','Maç fikstürü','Başvuru işlemleri'));
+ if (count($sec_labels)!==6) { $sec_labels=$en?array('Sports disciplines','Sports courses','Sports facilities','Sports clubs','Fixtures','Applications'):array('Spor branşları','Spor kursları','Spor tesisleri','Spor kulüpleri','Maç fikstürü','Başvuru işlemleri'); }
+ $labels=array();
+ if (count($sec_labels)===6) { foreach($sec_labels as $si=>$slabel){$labels[str_replace('CITY_NAME',$city_name,(string)$slabel)]=$sec_ids[$si];} }
+ foreach($labels as $name=>$id){$items[]=array('@type'=>'ListItem','position'=>count($items)+1,'name'=>$name,'url'=>$s['url'].'#'.$id);}
  $j=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$s['url'].'#webpage','url'=>$s['url'],'name'=>$s['title'],'description'=>$s['description'],'inLanguage'=>$en?'en':'tr-TR',
    'isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),
-   'mainEntity'=>array('@type'=>'ItemList','name'=>$en?($city_name.' sports facilities, courses and applications'):($city_name.' spor tesisleri, kurslar ve başvurular'),'itemListElement'=>$items),
-   'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$s['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$en?'Sports':'Spor','item'=>$s['url']))));
+   'mainEntity'=>array('@type'=>'ItemList','name'=>isset($sh['schema_list_name'])?str_replace('CITY_NAME',$city_name,(string)$sh['schema_list_name']):($en?($city_name.' sports facilities, courses and applications'):($city_name.' spor tesisleri, kurslar ve başvurular')),'itemListElement'=>$items),
+   'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$s['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$sh['schema_breadcrumb']??($en?'Sports':'Spor'),'item'=>$s['url']))));
  if(!empty($s['image'])){
   $j['image']=$s['image'];
   echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($s['image']).'">' . "\n";

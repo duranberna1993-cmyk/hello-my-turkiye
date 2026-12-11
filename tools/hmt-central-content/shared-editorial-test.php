@@ -642,6 +642,108 @@ check(is_array($b3b_edu) && !empty($b3b_edu['tr']['guide_title']) && !empty($b3b
     && is_array($b3b_econ) && !empty($b3b_econ['section_A_hero']),
     'bartin.json (history+education+economy) yerinde ve dolu; onayli sehir icerigi korunuyor');
 
+/* 9) PART 3C: Belediyecilik & Projeler + Spor + Şehir Hakkında ortak metinleri */
+/* --------------------------------------------------------------------------- */
+
+$h3c_files = array(
+    'municipality'        => $base . '/plugins/hmt-municipality-zonguldak/hmt-municipality-zonguldak.php',
+    'municipality_shared' => $base . '/plugins/hmt-municipality-zonguldak/includes/content.php',
+    'sports'              => $base . '/plugins/hmt-sports-zonguldak/hmt-sports-zonguldak.php',
+    'sports_shared'       => $base . '/plugins/hmt-sports-zonguldak/includes/shared.php',
+    'about'               => $base . '/plugins/hmt-zonguldak-about-guide/hmt-zonguldak-about-guide.php',
+    'about_shared'        => $base . '/plugins/hmt-zonguldak-about-guide/includes/shared.php',
+);
+$h3c_src = array();
+foreach ($h3c_files as $h3c_k => $h3c_p) { $h3c_src[$h3c_k] = is_file($h3c_p) ? (string) file_get_contents($h3c_p) : ''; }
+
+check(strpos($h3c_src['municipality'], 'function hmtmun_shared_texts') !== false,
+    'PART 3C municipality loader hmtmun_shared_texts kaynakta tanimli');
+check(strpos($h3c_src['sports_shared'], 'function hmts_shared_texts') !== false,
+    'PART 3C sports loader hmts_shared_texts kaynakta tanimli (includes/shared.php)');
+check(strpos($h3c_src['about_shared'], 'function hmta_shared_texts') !== false,
+    'PART 3C about loader hmta_shared_texts kaynakta tanimli (includes/shared.php)');
+
+$h3c_shared = array();
+foreach (array('municipality', 'sports', 'about') as $h3c_t) {
+    $h3c_shared[$h3c_t] = read_json($data_dir . '/' . $h3c_t . '/shared.json');
+    $h3c_sj = $h3c_shared[$h3c_t];
+    check(is_array($h3c_sj) && ($h3c_sj['schema'] ?? '') === 'hmt-' . $h3c_t . '-shared-v1'
+        && isset($h3c_sj['tr'], $h3c_sj['en']) && is_array($h3c_sj['tr']) && is_array($h3c_sj['en']),
+        $h3c_t . '/shared.json sema + tr/en bloklari mevcut');
+    if (is_array($h3c_sj) && isset($h3c_sj['tr'], $h3c_sj['en']) && is_array($h3c_sj['tr']) && is_array($h3c_sj['en'])) {
+        $parity3c = check_key_parity($h3c_sj['tr'], $h3c_sj['en'], $h3c_t);
+        check($parity3c === array(), $h3c_t . ' shared.json TR/EN anahtar paritesi' . ($parity3c ? ': ' . implode('; ', array_slice($parity3c, 0, 3)) : ''));
+        $h3c_blob = (string) json_encode($h3c_sj['tr'], JSON_UNESCAPED_UNICODE) . (string) json_encode($h3c_sj['en'], JSON_UNESCAPED_UNICODE);
+        check(strpos($h3c_blob, 'Zonguldak') === false && strpos($h3c_blob, 'Bartın') === false,
+            $h3c_t . ' shared.json ortak metinlerde sehir adi yok (81 il veri sizinti korumasi)');
+    }
+}
+
+$h3c_mun = is_array($h3c_shared['municipality']) ? $h3c_shared['municipality'] : array();
+check(($h3c_mun['tr']['seo_title'] ?? '') === 'CITY_NAME Belediyeleri | E-Belediye ve Projeler' && ($h3c_mun['en']['seo_title'] ?? '') === 'CITY_NAME Municipalities | e-Government and Projects',
+    'municipality shared seo_title tokenli birebir');
+check(($h3c_mun['tr']['cover_alt'] ?? '') === 'CITY_NAME belediye hizmetleri' && ($h3c_mun['en']['cover_alt'] ?? '') === 'Municipal services in CITY_NAME',
+    'municipality shared cover_alt tokenli birebir');
+check(is_array($h3c_mun['tr']['schema_sections'] ?? null) && count($h3c_mun['tr']['schema_sections']) === 3
+    && is_array($h3c_mun['en']['schema_sections'] ?? null) && count($h3c_mun['en']['schema_sections']) === 3,
+    'municipality shared schema_sections her iki dilde 3 elemanli');
+check(($h3c_mun['tr']['schema_sections'][0] ?? '') === 'Belediye işlemleri' && ($h3c_mun['tr']['schema_breadcrumb'] ?? '') === 'Belediyecilik ve Projeler'
+    && ($h3c_mun['en']['schema_breadcrumb'] ?? '') === 'Municipal Services and Projects',
+    'municipality shared schema_sections[0] + schema_breadcrumb birebir');
+check(($h3c_mun['tr']['hero_aria'] ?? '') === 'CITY_NAME belediyecilik ve yerel hizmetler giriş' && ($h3c_mun['tr']['districts_aria'] ?? '') === 'CITY_NAME ilçe belediyeleri',
+    'municipality shared tokenli aria degerleri birebir');
+
+$h3c_spo = is_array($h3c_shared['sports']) ? $h3c_shared['sports'] : array();
+check(($h3c_spo['tr']['seo_title'] ?? '') === 'CITY_NAME Spor Rehberi | Spor Tesisleri, Kurslar ve Kulüpler' && ($h3c_spo['en']['seo_title'] ?? '') === 'CITY_NAME Sports Guide | Facilities, Courses and Clubs',
+    'sports shared seo_title tokenli birebir');
+check(($h3c_spo['tr']['branches_aria'] ?? '') === 'CITY_NAME spor branşları' && ($h3c_spo['en']['branches_aria'] ?? '') === 'CITY_NAME sports',
+    'sports shared branches_aria Turkce dil bilgisi uyumlu token');
+check(($h3c_spo['tr']['districts_aria'] ?? '') === 'CITY_NAME ilçelerinde spor' && ($h3c_spo['en']['districts_aria'] ?? '') === 'CITY_NAME districts',
+    'sports shared districts_aria tokenli birebir (TR: CITY_NAME ilçelerinde spor)');
+check(is_array($h3c_spo['tr']['schema_sections'] ?? null) && count($h3c_spo['tr']['schema_sections']) === 6
+    && is_array($h3c_spo['en']['schema_sections'] ?? null) && count($h3c_spo['en']['schema_sections']) === 6,
+    'sports shared schema_sections her iki dilde 6 elemanli');
+check(($h3c_spo['tr']['schema_breadcrumb'] ?? '') === 'Spor' && ($h3c_spo['en']['schema_breadcrumb'] ?? '') === 'Sports',
+    'sports shared schema_breadcrumb birebir');
+
+$h3c_abo = is_array($h3c_shared['about']) ? $h3c_shared['about'] : array();
+check(($h3c_abo['tr']['seo_title'] ?? '') === 'CITY_NAME Hakkında | Tarih, Kültür ve Yerel Yaşam' && ($h3c_abo['en']['seo_title'] ?? '') === 'About CITY_NAME | History, Culture and Local Life',
+    'about shared seo_title tokenli birebir (TR sonrasiz ek, EN About oneki)');
+check(($h3c_abo['tr']['schema_list_name'] ?? '') === 'CITY_NAME şehir rehberi bölümleri' && ($h3c_abo['en']['schema_list_name'] ?? '') === 'Sections of the CITY_NAME city guide',
+    'about shared schema_list_name tokenli birebir');
+check(is_array($h3c_abo['tr']['schema_sections'] ?? null) && count($h3c_abo['tr']['schema_sections']) === 7
+    && ($h3c_abo['tr']['schema_sections'][0] ?? '') === 'CITY_NAME kısaca' && ($h3c_abo['en']['schema_sections'][0] ?? '') === 'CITY_NAME at a glance',
+    'about shared schema_sections 7 elemanli + ilk eleman tokenli birebir');
+
+check(strpos($h3c_src['municipality'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3c_src['municipality_shared'], 'isset($sh[\'cover_alt\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3c_src['municipality'], 'count($sec_labels)!==3') !== false,
+    'municipality cozumleme zinciri: sehir JSON -> merkezî shared -> onayli literal + 3 eleman guard');
+check(strpos($h3c_src['sports'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3c_src['sports_shared'], '$sh[\'hero_actions_aria\'] ?? ($en ?') !== false
+    && strpos($h3c_src['sports_shared'], 'isset($sh[\'branches_aria\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3c_src['sports'], 'count($sec_labels)!==6') !== false,
+    'sports cozumleme zinciri + schema_sections 6 eleman guard');
+check(strpos($h3c_src['about'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3c_src['about_shared'], '$sh[\'hero_actions_aria\'] ?? ($en ?') !== false
+    && strpos($h3c_src['about_shared'], '$sh[\'banner_button\'] ?? ($en ?') !== false
+    && strpos($h3c_src['about'], 'count($sec_labels)!==7') !== false,
+    'about cozumleme zinciri + schema_sections 7 eleman guard');
+
+$h3c_zng_ok = strpos($h3c_src['municipality'], '\'image\'=>hmtmun_cover()[0][0]') !== false
+    && strpos($h3c_src['municipality_shared'], 'DOĞRU KURUMA BAŞVURUN') !== false
+    && strpos($h3c_src['sports'], 'BEUN yüzme havuzu') !== false
+    && strpos($h3c_src['about'], 'About Zonguldak | History, Culture and Local Life') !== false;
+check($h3c_zng_ok, 'Zonguldak ozgun dallar degismeden korundu (municipality+sports+about)');
+
+$b3c_mun = read_json($data_dir . '/municipality/bartin.json');
+$b3c_spo = read_json($data_dir . '/sports/bartin.json');
+$b3c_abo = read_json($data_dir . '/about/bartin.json');
+check(is_array($b3c_mun) && !empty($b3c_mun['section_A_hero']) && !empty($b3c_mun['section_G_municipalities'])
+    && is_array($b3c_spo) && !empty($b3c_spo['section_A_hero']) && !empty($b3c_spo['section_facilities'])
+    && is_array($b3c_abo) && !empty($b3c_abo['section_A_hero']) && !empty($b3c_abo['section_geography']),
+    'bartin.json (municipality+sports+about) yerinde ve dolu; onayli sehir icerigi korunuyor');
+
 echo "-----\n";
 echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
 exit($failures === 0 ? 0 : 1);
