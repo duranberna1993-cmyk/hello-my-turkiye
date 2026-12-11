@@ -142,6 +142,13 @@ Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.
   onaylı değer spot kontrolleri, loader varlığı, çözümleme zinciri, Zonguldak
   invarianları, bartin.json doluluk kontrolü.
 - Kurulum manifest'i: 4 değişen (CHANGED.txt) + 3 yeni (CREATED.txt);
-  BASE.sha256 son kurulu 5b32b39 kaynaklarının hash'leridir (iki boşluklu format).
+  BASE.sha256 doğrulanmış staging kaynaklarının hash'leridir (iki boşluklu format):
+  Ekonomi ana dosya ve includes/shared.php `dev/hmt-staging-economy-source-20261211`
+  dalındaki `reference/staging-economy-20261211/` arşiviyle birebir eşleşir
+  (ana dosya 1083d22c…, shared.php 322148ea…); history/education 5b32b39
+  hash'leri korunur. Ekonomi ana dosyasında Codex'in bölüm sıralaması, banner,
+  footer ve tasarım düzeltmeleri (hmt_econ_place_footer_sections, filemtime
+  cache-busting, regex düzeltmesi) korunarak yalnız PART 3B ortak içerik
+  hunk'ları birleştirildi (staging kaynaklı diff yalnızca PART 3B satırları).
   Test dosyası ve README pakete girmez.
 
