@@ -3,9 +3,17 @@
 final class HMT_Registry {
     private static $catalog;
     private static $shared_overrides;
+    private static $provinces = array();
+    private static $verified_pages = array();
+    private static $translations = array();
+    private static $page_index = null;
 
     public static function flush_cache(): void {
         self::$shared_overrides = null;
+        self::$provinces = array();
+        self::$verified_pages = array();
+        self::$translations = array();
+        self::$page_index = null;
     }
 
     private static function shared_overrides(): array {
@@ -45,9 +53,12 @@ final class HMT_Registry {
     }
 
     public static function province(string $slug): ?array {
+        if (array_key_exists($slug, self::$provinces)) {
+            return self::$provinces[$slug];
+        }
         $prov = self::catalog()['provinces'][$slug] ?? null;
         if (!is_array($prov) || $slug === 'zonguldak') {
-            return $prov;
+            return self::$provinces[$slug] = $prov;
         }
         $ov = self::shared_overrides();
         if (array_key_exists($slug, $ov)) {
@@ -62,7 +73,36 @@ final class HMT_Registry {
                 $prov['shared_guide'] = false;
             }
         }
-        return $prov;
+        return self::$provinces[$slug] = $prov;
+    }
+
+    /**
+     * Reverse page index: page ID => array(province slug, language).
+     * Built once from the catalog for request-level lookups.
+     */
+    private static function page_index(): array {
+        if (self::$page_index === null) {
+            self::$page_index = array();
+            foreach ((array) (self::catalog()['provinces'] ?? array()) as $slug => $province) {
+                if (!is_array($province) || !is_array($province['pages'] ?? null)) { continue; }
+                foreach (array('tr', 'en') as $lang) {
+                    $id = (int) ($province['pages'][$lang] ?? 0);
+                    if ($id > 0 && !isset(self::$page_index[$id])) {
+                        self::$page_index[$id] = array((string) $slug, $lang);
+                    }
+                }
+            }
+        }
+        return self::$page_index;
+    }
+
+    /** Return array(province slug, language) for a page ID, or array('', '') when unknown. */
+    public static function province_for_page(int $id, string $lang = ''): array {
+        if ($id < 1) { return array('', ''); }
+        $owner = self::page_index()[$id] ?? null;
+        if (!is_array($owner)) { return array('', ''); }
+        if ($lang !== '' && $owner[1] !== $lang) { return array('', ''); }
+        return $owner;
     }
 
     public static function topic(string $key): ?array {
@@ -77,27 +117,37 @@ final class HMT_Registry {
      * Confirm the candidate on demand. An inventory match is not a translation link.
      */
     public static function verified_page_id(string $slug, string $lang): int {
+        $key = $slug . '|' . $lang;
+        if (array_key_exists($key, self::$verified_pages)) {
+            return self::$verified_pages[$key];
+        }
         $root = array('tr' => 1738, 'en' => 1519)[$lang] ?? 0;
-        $id = self::page_id($slug, $lang);
+        $id = self::raw_page_id($slug, $lang);
         if (!$root || !$id || !function_exists('pll_get_post_language')) {
-            return 0;
+            return self::$verified_pages[$key] = 0;
         }
         $post = get_post($id);
-        return $post && $post->post_type === 'page' && $post->post_status === 'publish'
+        $verified = $post && $post->post_type === 'page' && $post->post_status === 'publish'
             && empty($post->post_password)
             && $post->post_name === $slug && (int) $post->post_parent === $root
             && pll_get_post_language($id, 'slug') === $lang ? $id : 0;
+        return self::$verified_pages[$key] = $verified;
     }
 
     public static function translation_id(string $slug, string $lang): int {
+        $key = $slug . '|' . $lang;
+        if (array_key_exists($key, self::$translations)) {
+            return self::$translations[$key];
+        }
         if (!in_array($lang, array('tr', 'en'), true) || !function_exists('pll_get_post')) {
-            return 0;
+            return self::$translations[$key] = 0;
         }
         $other = $lang === 'tr' ? 'en' : 'tr';
         $from = self::verified_page_id($slug, $lang);
         $to = self::verified_page_id($slug, $other);
-        return $from && $to && (int) pll_get_post($from, $other) === $to
+        $translation = $from && $to && (int) pll_get_post($from, $other) === $to
             && (int) pll_get_post($to, $lang) === $from ? $to : 0;
+        return self::$translations[$key] = $translation;
     }
 
     public static function card_url(?string $city = '', ?string $topic = '', string $size = 'medium'): string {
