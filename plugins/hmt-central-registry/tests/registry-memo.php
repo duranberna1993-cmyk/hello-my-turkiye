@@ -1,13 +1,14 @@
 <?php
 /**
- * Isolated request-level memoization check for HMT_Registry.
+ * Isolated request-level memoization and reverse-index check for HMT_Registry.
  * No WordPress installation, database or network is used.
  *
  * Usage: php tests/registry-memo.php [path-to-class-hmt-registry.php]
  *
- * The same file is run against the pre-change and post-change registry source.
- * "DB-like calls" are the WordPress/Polylang functions that would reach the
- * database or object cache in a real request; they are counted by stubs here.
+ * The test writes its own three-province catalog fixture, so it runs directly
+ * from the review package. "DB-like calls" are the WordPress/Polylang functions
+ * that would reach the database or object cache in a real request; stubs count
+ * them here.
  */
 
 define('ABSPATH', __DIR__);
@@ -17,6 +18,21 @@ if (!is_readable($target)) {
     fwrite(STDERR, "Registry source not readable: {$target}\n");
     exit(2);
 }
+
+$catalog = array(
+    'version' => 1,
+    'provinces' => array(
+        'bartin' => array('tr' => 'Bartın', 'en' => 'Bartin', 'pages' => array('tr' => 7349, 'en' => 7351)),
+        'adana' => array('tr' => 'Adana', 'en' => 'Adana', 'pages' => array('tr' => 2782, 'en' => 2783)),
+        'zonguldak' => array('tr' => 'Zonguldak', 'en' => 'Zonguldak', 'pages' => array('tr' => 6984, 'en' => 6985)),
+    ),
+    'topics' => array(),
+    'media' => array(),
+);
+$catalog_file = tempnam(sys_get_temp_dir(), 'hmt-registry-');
+file_put_contents($catalog_file, json_encode($catalog));
+define('HMT_REGISTRY_CATALOG_FILE', $catalog_file);
+register_shutdown_function(static function () use ($catalog_file) { @unlink($catalog_file); });
 
 $GLOBALS['hmt_calls'] = array('get_post' => 0, 'pll_get_post_language' => 0, 'pll_get_post' => 0, 'get_option' => 0);
 $GLOBALS['hmt_posts'] = array(
@@ -83,6 +99,8 @@ function pll_get_post($id, $lang) {
 
 require $target;
 
+hmt_ok(count(HMT_Registry::catalog()['provinces'] ?? array()) === 3, 'three-province fixture catalog loaded');
+
 /* 1. province() is resolved once per request. */
 $before = hmt_snapshot();
 HMT_Registry::province('bartin');
@@ -128,6 +146,7 @@ hmt_ok(HMT_Registry::verified_page_id('bartin', 'de') === 0, 'unsupported langua
 HMT_Registry::flush_cache();
 $GLOBALS['hmt_status'][7351] = 'draft';
 hmt_ok(HMT_Registry::verified_page_id('bartin', 'en') === 0, 'draft page is rejected');
+hmt_ok(HMT_Registry::province_for_page(7351) === array('', ''), 'reverse index rejects draft page');
 HMT_Registry::flush_cache();
 unset($GLOBALS['hmt_status'][7351]);
 hmt_ok(HMT_Registry::verified_page_id('bartin', 'en') === 7351, 'published page is accepted after flush');
@@ -141,6 +160,14 @@ if (method_exists('HMT_Registry', 'province_for_page')) {
     hmt_ok(HMT_Registry::province_for_page(7349) === array('bartin', 'tr'), 'reverse index TR');
     hmt_ok(HMT_Registry::province_for_page(7351) === array('bartin', 'en'), 'reverse index EN');
     hmt_ok(HMT_Registry::province_for_page(999999) === array('', ''), 'reverse index unknown id fails closed');
+    $duplicate = $catalog;
+    $duplicate['provinces']['adana']['pages']['en'] = 7349;
+    file_put_contents($catalog_file, json_encode($duplicate));
+    HMT_Registry::flush_cache();
+    hmt_ok(HMT_Registry::province_for_page(7349) === array('', ''), 'reverse index rejects duplicate page id');
+    file_put_contents($catalog_file, json_encode($catalog));
+    HMT_Registry::flush_cache();
+    hmt_ok(HMT_Registry::province_for_page(7349) === array('bartin', 'tr'), 'reverse index recovers after duplicate removal');
 } else {
     hmt_skip('reverse index API not present in this source version');
 }
@@ -170,3 +197,4 @@ printf("WORKLOAD_200 db_like_calls=%d get_post=%d pll_lang=%d pll_post=%d option
     hmt_total($workload), $workload['get_post'], $workload['pll_get_post_language'],
     $workload['pll_get_post'], $workload['get_option'], $elapsed_ms);
 echo $GLOBALS['hmt_failures'] === 0 ? "RESULT PASS\n" : "RESULT FAIL ({$GLOBALS['hmt_failures']})\n";
+exit($GLOBALS['hmt_failures'] === 0 ? 0 : 1);

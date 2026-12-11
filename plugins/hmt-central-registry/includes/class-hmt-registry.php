@@ -9,6 +9,7 @@ final class HMT_Registry {
     private static $page_index = null;
 
     public static function flush_cache(): void {
+        self::$catalog = null;
         self::$shared_overrides = null;
         self::$provinces = array();
         self::$verified_pages = array();
@@ -26,7 +27,9 @@ final class HMT_Registry {
 
     public static function catalog(): array {
         if (self::$catalog === null) {
-            $path = __DIR__ . '/../data/registry.json';
+            $path = defined('HMT_REGISTRY_CATALOG_FILE')
+                ? (string) HMT_REGISTRY_CATALOG_FILE
+                : __DIR__ . '/../data/registry.json';
             $raw = is_readable($path) ? file_get_contents($path) : false;
             $data = is_string($raw) ? json_decode($raw, true) : null;
             self::$catalog = is_array($data) && ($data['version'] ?? null) === 1 ? $data : array();
@@ -87,7 +90,10 @@ final class HMT_Registry {
                 if (!is_array($province) || !is_array($province['pages'] ?? null)) { continue; }
                 foreach (array('tr', 'en') as $lang) {
                     $id = (int) ($province['pages'][$lang] ?? 0);
-                    if ($id > 0 && !isset(self::$page_index[$id])) {
+                    if ($id < 1) { continue; }
+                    if (array_key_exists($id, self::$page_index)) {
+                        self::$page_index[$id] = false; // ambiguous: never trust a duplicate ID
+                    } else {
                         self::$page_index[$id] = array((string) $slug, $lang);
                     }
                 }
@@ -96,12 +102,16 @@ final class HMT_Registry {
         return self::$page_index;
     }
 
-    /** Return array(province slug, language) for a page ID, or array('', '') when unknown. */
+    /**
+     * Return array(province slug, language) for a verified, unique page ID.
+     * Unknown, duplicated, draft or mismatched pages return array('', '').
+     */
     public static function province_for_page(int $id, string $lang = ''): array {
         if ($id < 1) { return array('', ''); }
         $owner = self::page_index()[$id] ?? null;
         if (!is_array($owner)) { return array('', ''); }
         if ($lang !== '' && $owner[1] !== $lang) { return array('', ''); }
+        if (self::verified_page_id($owner[0], $owner[1]) !== $id) { return array('', ''); }
         return $owner;
     }
 
