@@ -2,6 +2,7 @@
 
 final class HMT_Registry {
     private static $catalog;
+    private static $effective_catalog;
     private static $shared_overrides;
     private static $provinces = array();
     private static $verified_pages = array();
@@ -10,6 +11,7 @@ final class HMT_Registry {
 
     public static function flush_cache(): void {
         self::$catalog = null;
+        self::$effective_catalog = null;
         self::$shared_overrides = null;
         self::$provinces = array();
         self::$verified_pages = array();
@@ -25,7 +27,7 @@ final class HMT_Registry {
         return self::$shared_overrides;
     }
 
-    public static function catalog(): array {
+    private static function raw_catalog(): array {
         if (self::$catalog === null) {
             $path = defined('HMT_REGISTRY_CATALOG_FILE')
                 ? (string) HMT_REGISTRY_CATALOG_FILE
@@ -37,41 +39,40 @@ final class HMT_Registry {
         return self::$catalog;
     }
 
-    private static function raw_page_id(string $slug, string $lang): int {
-        $raw = self::catalog()['provinces'][$slug] ?? null;
-        return is_array($raw) ? (int) ($raw['pages'][$lang] ?? 0) : 0;
+    /** Expose the same persisted activation choices to catalogue and individual readers. */
+    public static function catalog(): array {
+        if (!function_exists('pll_get_post') || !function_exists('pll_get_post_language')) {
+            return self::raw_catalog();
+        }
+        if (self::$effective_catalog === null) {
+            self::$effective_catalog = self::raw_catalog();
+            foreach (self::shared_overrides() as $slug => $enabled) {
+                if (!is_string($slug) || !is_bool($enabled) || !isset(self::$effective_catalog['provinces'][$slug])) { continue; }
+                $profile = self::province($slug);
+                if ($profile !== null) { self::$effective_catalog['provinces'][$slug] = $profile; }
+            }
+        }
+        return self::$effective_catalog;
     }
 
-    private static function raw_verified_page_id(string $slug, string $lang): int {
-        $root = array('tr' => 1738, 'en' => 1519)[$lang] ?? 0;
-        $id = self::raw_page_id($slug, $lang);
-        if (!$root || !$id || !function_exists('pll_get_post_language')) {
-            return 0;
-        }
-        $post = get_post($id);
-        return $post && $post->post_type === 'page' && $post->post_status === 'publish'
-            && empty($post->post_password)
-            && $post->post_name === $slug && (int) $post->post_parent === $root
-            && pll_get_post_language($id, 'slug') === $lang ? $id : 0;
+    private static function raw_page_id(string $slug, string $lang): int {
+        $raw = self::raw_catalog()['provinces'][$slug] ?? null;
+        return is_array($raw) ? (int) ($raw['pages'][$lang] ?? 0) : 0;
     }
 
     public static function province(string $slug): ?array {
         if (array_key_exists($slug, self::$provinces)) {
             return self::$provinces[$slug];
         }
-        $prov = self::catalog()['provinces'][$slug] ?? null;
+        $prov = self::raw_catalog()['provinces'][$slug] ?? null;
         if (!is_array($prov) || $slug === 'zonguldak') {
             return self::$provinces[$slug] = $prov;
         }
         $ov = self::shared_overrides();
         if (array_key_exists($slug, $ov)) {
             if ($ov[$slug] === true) {
-                $tr_id = self::raw_verified_page_id($slug, 'tr');
-                $en_id = self::raw_verified_page_id($slug, 'en');
-                $pair_ok = !function_exists('pll_get_post') || ($tr_id > 0 && $en_id > 0 && (int) pll_get_post($tr_id, 'en') === $en_id && (int) pll_get_post($en_id, 'tr') === $tr_id);
-                if ($pair_ok) {
-                    $prov['shared_guide'] = true;
-                }
+                if (!function_exists('pll_get_post') || !function_exists('pll_get_post_language')) { return $prov; }
+                $prov['shared_guide'] = self::translation_id($slug, 'tr') > 0;
             } elseif ($ov[$slug] === false) {
                 $prov['shared_guide'] = false;
             }
@@ -86,7 +87,7 @@ final class HMT_Registry {
     private static function page_index(): array {
         if (self::$page_index === null) {
             self::$page_index = array();
-            foreach ((array) (self::catalog()['provinces'] ?? array()) as $slug => $province) {
+            foreach ((array) (self::raw_catalog()['provinces'] ?? array()) as $slug => $province) {
                 if (!is_array($province) || !is_array($province['pages'] ?? null)) { continue; }
                 foreach (array('tr', 'en') as $lang) {
                     $id = (int) ($province['pages'][$lang] ?? 0);
@@ -116,7 +117,7 @@ final class HMT_Registry {
     }
 
     public static function topic(string $key): ?array {
-        return self::catalog()['topics'][$key] ?? null;
+        return self::raw_catalog()['topics'][$key] ?? null;
     }
 
     public static function page_id(string $slug, string $lang): int {
@@ -167,7 +168,7 @@ final class HMT_Registry {
             return '';
         }
         $size = in_array($size, array('medium', 'large', 'full'), true) ? $size : 'medium';
-        $entry = self::catalog()['media'][$city][$topic] ?? null;
+        $entry = self::raw_catalog()['media'][$city][$topic] ?? null;
         $has_entry = $entry !== null && !empty($entry['path']);
         // The Design Center selection is authoritative. It is read for the requested
         // city only, so no image can leak between provinces. Zonguldak keeps its
@@ -201,7 +202,7 @@ final class HMT_Registry {
         if ($city === '' || $topic === '') {
             return '';
         }
-        $entry = self::catalog()['media'][$city][$topic] ?? null;
+        $entry = self::raw_catalog()['media'][$city][$topic] ?? null;
         $alt = $entry['alt'][$lang] ?? ($entry['alt'] ?? '');
         return is_string($alt) ? trim($alt) : '';
     }
@@ -220,7 +221,7 @@ final class HMT_Registry {
         if ($city === '' || $topic === '') {
             return '';
         }
-        $fp = self::catalog()['media'][$city][$topic]['focal_point'] ?? '';
+        $fp = self::raw_catalog()['media'][$city][$topic]['focal_point'] ?? '';
         return is_string($fp) && preg_match('/\A[a-z0-9%\s.-]{2,32}\z/i', trim($fp)) ? trim($fp) : '';
     }
 

@@ -7,11 +7,15 @@ final class HMT_Registry_Core_Content {
         }
     }
 
-    /** A missing-content fallback for the isolated Bartın test. */
+    /** Publish stored content only for a verified shared city pair. */
     public static function provide($current, $province, $topic, $lang) {
-        if ($current !== null || $province !== 'bartin' || !is_string($topic)
+        if ($current !== null || !is_string($province) || !is_string($topic)
             || $topic === 'holiday_planner' || !HMT_Registry::topic($topic)
             || !in_array($lang, array('tr', 'en'), true)) {
+            return $current;
+        }
+        $profile = HMT_Registry::province($province);
+        if (($profile['shared_guide'] ?? false) !== true || !HMT_Registry::translation_id($province, $lang)) {
             return $current;
         }
         $records = HMT_Registry_Topic_View::stored_records($province, $topic, $lang);

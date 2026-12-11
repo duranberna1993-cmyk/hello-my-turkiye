@@ -26,7 +26,7 @@ $catalog = array(
         'adana' => array('tr' => 'Adana', 'en' => 'Adana', 'pages' => array('tr' => 2782, 'en' => 2783)),
         'zonguldak' => array('tr' => 'Zonguldak', 'en' => 'Zonguldak', 'pages' => array('tr' => 6984, 'en' => 6985)),
     ),
-    'topics' => array(),
+    'topics' => array('places' => array('tr'=>'Gezilecek Yerler', 'en'=>'Places')),
     'media' => array(),
 );
 $catalog_file = tempnam(sys_get_temp_dir(), 'hmt-registry-');
@@ -68,7 +68,7 @@ function hmt_skip(string $label): void { echo 'SKIP ', $label, PHP_EOL; }
 
 function get_option($name, $default = false) {
     hmt_count('get_option');
-    if ($name === 'hmt_registry_shared_provinces') { return array('bartin' => true); }
+    if ($name === 'hmt_registry_shared_provinces') { return $GLOBALS['hmt_overrides'] ?? array('bartin' => true); }
     return $default;
 }
 function get_post($id) {
@@ -101,6 +101,7 @@ require $target;
 
 hmt_ok(count(HMT_Registry::catalog()['provinces'] ?? array()) === 3, 'three-province fixture catalog loaded');
 
+HMT_Registry::flush_cache();
 /* 1. province() is resolved once per request. */
 $before = hmt_snapshot();
 HMT_Registry::province('bartin');
@@ -111,6 +112,7 @@ $second = hmt_delta($before);
 hmt_ok($first['get_post'] > 0, 'province first call performs page verification');
 hmt_ok(hmt_total($second) === 0, 'province second call performs no DB-like work');
 
+HMT_Registry::flush_cache();
 /* 2. verified_page_id() is resolved once per slug/language. */
 $before = hmt_snapshot();
 $tr = HMT_Registry::verified_page_id('bartin', 'tr');
@@ -122,6 +124,7 @@ hmt_ok($tr === 7349 && $tr_again === 7349, 'verified TR page id correct');
 hmt_ok($first['get_post'] > 0, 'verified first call performs verification');
 hmt_ok(hmt_total($second) === 0, 'verified second call performs no DB-like work');
 
+HMT_Registry::flush_cache();
 /* 3. translation_id() is resolved once per slug/language. */
 $before = hmt_snapshot();
 $pair = HMT_Registry::translation_id('bartin', 'tr');
@@ -196,5 +199,37 @@ $workload = hmt_delta($workload_before);
 printf("WORKLOAD_200 db_like_calls=%d get_post=%d pll_lang=%d pll_post=%d option=%d elapsed_ms=%.3f\n",
     hmt_total($workload), $workload['get_post'], $workload['pll_get_post_language'],
     $workload['pll_get_post'], $workload['get_option'], $elapsed_ms);
+/* 9. Bulk consumers see the same activation decisions as individual readers. */
+$GLOBALS['hmt_overrides'] = array('adana' => true, 'bartin' => false, 'unknown' => true);
+HMT_Registry::flush_cache();
+$profiles = HMT_Registry::catalog()['provinces'];
+hmt_ok(($profiles['adana']['shared_guide'] ?? false) === true
+    && $profiles['adana'] === HMT_Registry::province('adana'), 'verified third city is active for bulk and individual readers');
+hmt_ok(($profiles['bartin']['shared_guide'] ?? null) === false
+    && $profiles['bartin'] === HMT_Registry::province('bartin'), 'disabled city is inactive for bulk and individual readers');
+hmt_ok(!isset($profiles['unknown']), 'activation cannot create an unknown city');
+$before = hmt_snapshot();
+HMT_Registry::catalog();
+hmt_ok(hmt_total(hmt_delta($before)) === 0, 'effective catalog memoized');
+
+require dirname(__DIR__) . '/includes/class-hmt-core-content.php';
+final class HMT_Registry_Topic_View {
+    public static function stored_records($province, $topic, $lang) {
+        if ($province !== 'adana' || $topic !== 'places' || $lang !== 'en') { return array(); }
+        return array(array('title'=>'Fixture record', 'description'=>'Fixture only', 'source'=>'https://example.test/'));
+    }
+}
+$provided = HMT_Registry_Core_Content::provide(null, 'adana', 'places', 'en');
+hmt_ok(($provided['city'] ?? null) === 'adana' && ($provided['lang'] ?? null) === 'en', 'stored-content bridge accepts a verified third city');
+hmt_ok(HMT_Registry_Core_Content::provide(null, 'adana', 'places', 'tr') === null
+    && HMT_Registry_Core_Content::provide(null, 'bartin', 'places', 'en') === null,
+    'stored-content bridge refuses missing language and inactive city');
+
+$GLOBALS['hmt_status'][2783] = 'draft';
+HMT_Registry::flush_cache();
+hmt_ok((HMT_Registry::catalog()['provinces']['adana']['shared_guide'] ?? null) === false, 'draft alternate rejects activation');
+unset($GLOBALS['hmt_status'][2783], $GLOBALS['hmt_overrides']);
+HMT_Registry::flush_cache();
+
 echo $GLOBALS['hmt_failures'] === 0 ? "RESULT PASS\n" : "RESULT FAIL ({$GLOBALS['hmt_failures']})\n";
 exit($GLOBALS['hmt_failures'] === 0 ? 0 : 1);
