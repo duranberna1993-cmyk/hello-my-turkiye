@@ -77,6 +77,8 @@ Zonguldak sızıntısı olmadan TR/EN olarak yayına hazırlamak.
 | Zonguldak regresyonu | `tests/zonguldak-regression.test.js` (64 karşılaştırma) | geçti |
 | PHP sözdizimi | `php-parser` ile statik ayrıştırma | geçti |
 | PHP yerleşim adaptörü | `tests/php/layout-adapter-test.php` (PHP 7.4.33, wasm CLI) | geçti |
+| Bash sözdizimi | `bash -n PAKET/kurulum-tatil-planlayici.sh` | geçti |
+| Kurulum/geri dönüş mantığı | sandbox: seçmeli geri yükleme/kaldırma, ret senaryoları, kimlik hataları, yedek | 24 kontrol geçti |
 | WordPress entegrasyonu | wp-load + gerçek sayfalar | çalıştırılamadı: bu ortamda WordPress yok |
 | Gerçek tarayıcı | Chrome headless | çalıştırılamadı: Chrome bu ortamda çöküyor |
 | Mobil/masaüstü görsel | gerçek tarayıcı | çalıştırılamadı |
@@ -91,11 +93,22 @@ görsel ve mobil/masaüstü doğrulaması kurulum sonrası tarayıcıda yapılma
 
 - `kurulum-tatil-planlayici.sh` — yalnızca
   `wp-content/plugins/hmt-zonguldak-holiday-bridge` dizinini yönetir;
-  staging kimliği (yol, veritabanı, önek, home/siteurl, noindex) doğrulanır,
-  `--check` / `--apply` / `--rollback` desteklenir, yedek `public_html`
-  dışına alınır, hata halinde otomatik geri dönülür.
-- `BASE.sha256` — paket öncesi sunucu dosyalarının özetleri.
+  staging kimliği (fiziksel yol, veritabanı, tablo öneki, `get_option('home')`,
+  `get_option('siteurl')`, noindex) doğrulanır, `--check` / `--apply` /
+  `--rollback` desteklenir, yedek `public_html` dışına alınır, hata halinde
+  otomatik geri dönülür.
+- `BASE.sha256` — paket öncesi sunucu dosyalarının özetleri; sunucuda zaten
+  bulunan `assets/planner-form.html` de yedeklenen ve geri yüklenen tabana
+  dahildir.
 - `SHA256SUMS` — paketle kurulacak dosyaların özetleri.
+
+Geri dönüş yalnızca bu paketin değiştirdiği (PHP, `planner.js`,
+`planner-form.html`) veya kaldırdığı (`routes.js`) dosyaları geri yükler ve
+paketin oluşturduğu dosyaları kaldırır; eklenti dizini toptan kopyalanmaz.
+Dönüş öncesinde yedek kaynakları ve mevcut dosya özetleri doğrulanır; kısmi
+bir durumda ya da sonraki değişikliklerin üzerine yazma riski varsa işlem
+reddedilir. WordPress PHP bootstrap hatası verirse otomatik dönüş, fiziksel
+staging yolu ve yedek özetleri doğrulanmış olmak koşuluyla devam eder.
 
 Bu paket **kurulmadı**; staging'e uygulanmadı ve LiteSpeed ayarlarına
 dokunulmadı.

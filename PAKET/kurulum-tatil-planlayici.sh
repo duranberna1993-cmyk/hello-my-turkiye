@@ -29,6 +29,7 @@ FROM_PHP="bf5eb39d8b1885ddc8bf88ca538240e39623f47a156a8e5b5f475e6dce1f49a7"
 FROM_PLANNER_JS="8b52de1fb0d2b02b3ecf8eeeaaf920f9bcaeb8b08965ffe95fe40d4aba3ffdb9"
 FROM_ROUTES_JS="76198139fed028aa95206a7c34b0face4d25ec7d5f655ed8bf3a3ce79f8f3f9c"
 FROM_PLANNER_CSS="f36cc27389655759803cfb680cfce866440c9321011234dfbdbbcc1d22bb68c2"
+FROM_PLANNER_FORM="df4bbe16039ce385fcad36f03affab785d205381a3f349569556988f8179af1a"
 
 TO_PHP="6e639ecd835de48dac3b24d62e2f3c9b9b81255523441f3e4aab92a5a2a54b68"
 TO_PLANNER_JS="18863a7daba175730ac3b9eadd313504d12afb7d090e2d48a76ba37da4f83908"
@@ -44,6 +45,7 @@ BACKUP=""
 LOCK_DIR=""
 LOCK_OWNED=0
 APPLYING=0
+AUTO_ROLLBACK=0
 ROLLBACK_DIR=""
 PHP_BIN=""
 
@@ -125,8 +127,8 @@ read_identity() {
         echo "\n__HMT_IDENTITY__" . wp_json_encode(array(
             "db_name" => defined("DB_NAME") ? DB_NAME : "",
             "table_prefix" => is_object($wpdb) ? $wpdb->prefix : "",
-            "home" => untrailingslashit(home_url("/")),
-            "siteurl" => untrailingslashit(site_url("/")),
+            "home" => untrailingslashit((string) get_option("home")),
+            "siteurl" => untrailingslashit((string) get_option("siteurl")),
             "blog_public" => (string) get_option("blog_public"),
         )) . "__HMT_IDENTITY_END__\n";
     '
@@ -159,9 +161,12 @@ check_identity() {
 
 recheck_staging_identity() {
     local identity
-    identity="$(read_identity 2>/dev/null)" || { note "staging identity re-check failed: WordPress could not be loaded"; return 1; }
+    if ! identity="$(read_identity 2>/dev/null)"; then
+        note "staging identity re-check failed: WordPress could not be loaded (PHP bootstrap)"
+        return 2
+    fi
     identity="$(printf '%s' "$identity" | sed -n 's/.*__HMT_IDENTITY__\(.*\)__HMT_IDENTITY_END__.*/\1/p' | tail -n 1)"
-    [ -n "$identity" ] || { note "staging identity re-check failed: no identity output"; return 1; }
+    [ -n "$identity" ] || { note "staging identity re-check failed: no identity output"; return 2; }
     if ! check_identity "$identity" >/dev/null 2>&1; then
         note "staging identity re-check failed: this is not the verified staging install"
         return 1
@@ -198,17 +203,33 @@ installed_files() {
 }
 new_files() {
     printf '%s\n' \
-        "assets/planner-form.html" \
         "assets/holiday-layout.css" \
         "assets/cities/zonguldak.json" \
         "assets/cities/bartin.json"
 }
+created_files() { new_files; }
 baseline_files() {
     printf '%s\n' \
         "hmt-zonguldak-holiday-bridge.php $FROM_PHP" \
         "assets/planner.js $FROM_PLANNER_JS" \
         "assets/planner.css $FROM_PLANNER_CSS" \
+        "assets/planner-form.html $FROM_PLANNER_FORM" \
         "assets/routes.js $FROM_ROUTES_JS"
+}
+# Files this package overwrites; rollback restores only these.
+rollback_changed_files() {
+    printf '%s\n' \
+        "hmt-zonguldak-holiday-bridge.php $FROM_PHP" \
+        "assets/planner.js $FROM_PLANNER_JS" \
+        "assets/planner-form.html $FROM_PLANNER_FORM"
+}
+# Files this package removes; rollback restores them.
+rollback_removed_files() {
+    printf '%s\n' "assets/routes.js $FROM_ROUTES_JS"
+}
+rollback_restore_files() {
+    rollback_changed_files
+    rollback_removed_files
 }
 
 check_server_state() {
@@ -225,7 +246,7 @@ check_server_state() {
     while read -r rel; do
         [ -n "$rel" ] || continue
         [ ! -e "$plugin/$rel" ] || die "unexpected existing file (would be overwritten): $plugin/$rel"
-    done < <(new_files)
+    done < <(created_files)
 
     while read -r rel hash; do
         [ -n "$rel" ] || continue
@@ -233,7 +254,7 @@ check_server_state() {
     done < <(installed_files)
 
     lint_php "$SOURCE/hmt-zonguldak-holiday-bridge.php"
-    note "CHECK OK: staging identity, deployed baseline, absent new files, package hashes and lint match."
+    note "CHECK OK: staging identity, deployed baseline, absent created files, package hashes and lint match."
 }
 
 install_file() { # source destination expected
@@ -276,39 +297,99 @@ create_backup() {
 }
 
 rollback_from() {
-    local dir="$1" plugin="$ROOT/$PLUGIN_REL" rel hash actual
+    local dir="$1" plugin="$ROOT/$PLUGIN_REL" rel hash actual identity_status=0
     [ -d "$dir" ] || { note "backup directory missing: $dir"; return 1; }
-    recheck_staging_identity || { note "rollback blocked: staging identity could not be re-verified"; return 1; }
+
+    # Physical staging path is enforced even when WordPress cannot boot.
+    if [ -z "${STAGING_ROOT_REAL:-}" ] || [ "$ROOT" != "$STAGING_ROOT_REAL" ]; then
+        note "rollback blocked: physical staging path mismatch ($ROOT)"
+        return 1
+    fi
+
+    recheck_staging_identity || identity_status=$?
+    if [ "$identity_status" -eq 1 ]; then
+        note "rollback blocked: staging identity mismatch"
+        return 1
+    fi
+    if [ "$identity_status" -eq 2 ]; then
+        if [ "$AUTO_ROLLBACK" -ne 1 ]; then
+            note "rollback blocked: staging identity could not be read; retry once WordPress boots"
+            return 1
+        fi
+        note "WARNING: WordPress did not boot; continuing automatic rollback because the physical staging path and backup hashes are verified."
+    fi
+
+    # Preflight every source and every managed file before changing anything.
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         verify_hash "$dir/$rel" "$hash" "backup $rel" || return 1
+    done < <(rollback_restore_files)
+
+    while read -r rel hash; do
+        [ -n "$rel" ] || continue
+        if [ ! -f "$plugin/$rel" ]; then
+            note "rollback blocked: managed file is missing: $plugin/$rel"
+            return 1
+        fi
+        actual="$(SHA_CMD "$plugin/$rel")"
+        if [ "$actual" != "$hash" ] && ! installed_hash_matches "$rel" "$actual"; then
+            note "rollback blocked: unexpected hash in $plugin/$rel; refusing to overwrite later changes"
+            return 1
+        fi
+    done < <(rollback_changed_files)
+
+    while read -r rel hash; do
+        [ -n "$rel" ] || continue
         if [ -f "$plugin/$rel" ]; then
             actual="$(SHA_CMD "$plugin/$rel")"
-            if [ "$actual" != "$hash" ] && ! installed_hash_matches "$rel" "$actual"; then
-                note "unexpected hash in $plugin/$rel; refusing to overwrite"
+            if [ "$actual" != "$hash" ]; then
+                note "rollback blocked: unexpected hash in $plugin/$rel; refusing to overwrite later changes"
                 return 1
             fi
         fi
-    done < <(baseline_files)
+    done < <(rollback_removed_files)
+
     while read -r rel; do
         [ -n "$rel" ] || continue
         if [ -f "$plugin/$rel" ]; then
             actual="$(SHA_CMD "$plugin/$rel")"
             if ! installed_hash_matches "$rel" "$actual"; then
-                note "unexpected hash in $plugin/$rel; refusing to remove"
+                note "rollback blocked: unexpected hash in $plugin/$rel; refusing to remove later changes"
                 return 1
             fi
-            rm -f "$plugin/$rel"
         fi
-    done < <(new_files)
-    mkdir -p "$plugin"
-    cp -Rp "$dir/." "$plugin/"
-    rm -f "$plugin/backup-info.txt"
-    find "$plugin" -name '*.tmp.*' -type f -delete 2>/dev/null || true
+    done < <(created_files)
+
+    # Restore only the files this package changed or removed, via temp + rename.
+    while read -r rel hash; do
+        [ -n "$rel" ] || continue
+        if [ -f "$plugin/$rel" ] && [ "$(SHA_CMD "$plugin/$rel")" = "$hash" ]; then
+            continue
+        fi
+        mkdir -p "$(dirname "$plugin/$rel")"
+        cp -p "$dir/$rel" "$plugin/$rel.rollback.$$"
+        if ! verify_hash "$plugin/$rel.rollback.$$" "$hash" "staged $rel"; then
+            rm -f "$plugin/$rel.rollback.$$"
+            return 1
+        fi
+        mv "$plugin/$rel.rollback.$$" "$plugin/$rel"
+    done < <(rollback_restore_files)
+
+    # Remove only the files this package created.
+    while read -r rel; do
+        [ -n "$rel" ] || continue
+        [ ! -f "$plugin/$rel" ] || rm -f "$plugin/$rel"
+    done < <(created_files)
+    rmdir "$plugin/assets/cities" 2>/dev/null || true
+
     while read -r rel hash; do
         [ -n "$rel" ] || continue
         verify_hash "$plugin/$rel" "$hash" "restored $rel" || return 1
-    done < <(baseline_files)
+    done < <(rollback_restore_files)
+    while read -r rel; do
+        [ -n "$rel" ] || continue
+        [ ! -e "$plugin/$rel" ] || { note "rollback incomplete: $plugin/$rel still exists"; return 1; }
+    done < <(created_files)
     return 0
 }
 
@@ -336,12 +417,16 @@ cleanup() {
     if [ "$APPLYING" -eq 1 ]; then
         note "ERROR: install failed; starting automatic rollback from $ROLLBACK_DIR"
         APPLYING=0
+        AUTO_ROLLBACK=1
         if rollback_from "$ROLLBACK_DIR"; then
             note "AUTOMATIC ROLLBACK OK"
         else
             note "CRITICAL: automatic rollback failed; backup kept at $ROLLBACK_DIR"
             status=1
         fi
+    fi
+    if [ -n "${ROOT:-}" ] && [ -n "${PLUGIN_REL:-}" ]; then
+        find "$ROOT/$PLUGIN_REL" -maxdepth 5 \( -name "*.tmp.$$" -o -name "*.rollback.$$" \) -type f -delete 2>/dev/null || true
     fi
     release_lock
     exit "$status"
