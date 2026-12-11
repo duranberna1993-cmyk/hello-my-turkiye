@@ -78,6 +78,17 @@ function hmt_events_shared_city_data($city, $lang) {
     }
     return $cache[$key] = $decoded[$lang];
 }
+/** Ortak TR/EN metinler tek merkezî kaynaktan (shared.json); Zonguldak rota metinleri buradan etkilenmez. */
+function hmt_events_shared_texts($lang) {
+    if (!in_array($lang, array('tr','en'), true)) return array();
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/events/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
 /** Common events layout. The approved Zonguldak editorial route remains unchanged. */
 function hmt_events_shared_link($label, $href, $class) {
     $internal = preg_match('/^\?hmt_konu=[a-z_]+$/D', $href);
@@ -257,11 +268,23 @@ function hmt_events_shared_photo($name, $alt, $class = '', $local = null, $ident
 }
 function hmt_events_shared_defaults($lang, $cn) {
     $en = $lang === 'en';
+    $t = hmt_events_shared_texts($lang);
     $labels = $en ? array('Current programmes','Festivals & traditions','Culture, art & theatre','Nature & outdoor experiences','Local heritage','Outdoor & waterfront experiences','Traditional crafts & workshops','Local food experiences','Children & families','Free & budget-friendly activities','Evening experiences','Experiences by season') : array('Güncel programlar','Festivaller ve geleneksel şenlikler','Kültür, sanat ve sahne etkinlikleri','Doğa, macera ve açık hava deneyimleri','Yerel miras ve kültür','Açık hava ve su kıyısı deneyimleri','Geleneksel el sanatları ve atölyeler','Yöresel lezzet deneyimleri','Çocuklar ve aileler için etkinlikler','Ücretsiz ve bütçe dostu etkinlikler','Akşam deneyimleri','Mevsimlere göre deneyimler');
     $texts = $en ? array('Check announced dates, venues, availability and admission directly with the organiser.','Explore announced local celebrations; dates from previous years are not upcoming dates.','Check current theatre, concert and exhibition programmes before travelling.','Choose accessible routes according to the weather and local conditions.','Explore the heritage guide for documented historical and cultural sites.','Choose open public spaces and approved walking routes; check access before visiting.','Contact workshops before visiting; participation and opening times vary.','Explore local restaurants and markets; check opening times.','Check age limits, registration and accessibility for family programmes.','Check admission and transport costs before planning a visit.','Check evening programmes and arrange your return transport.','Plan according to weather, season and published programmes.') : array('İlan edilen tarih, mekân, bilet ve katılım koşullarını organizatörden doğrulayın.','Yerel şenlik duyurularını takip edin; geçmiş yılların tarihleri yaklaşan program değildir.','Tiyatro, konser ve sergi programlarını yola çıkmadan kontrol edin.','Hava ve yerel koşullara uygun, erişime açık rotaları seçin.','Doğrulanmış tarihî ve kültürel noktalar için şehir rehberini inceleyin.','Erişime açık kamusal alanları ve yürüyüş rotalarını seçin.','Atölyelerle önceden iletişime geçin; katılım ve açık saatler değişebilir.','Yerel restoran ve pazarları keşfedin; açık saatleri kontrol edin.','Aile programlarının yaş sınırını, kayıt ve erişilebilirlik şartlarını kontrol edin.','Giriş ve ulaşım ücretlerini ziyaret öncesi öğrenin.','Akşam programını ve dönüş ulaşımını önceden planlayın.','Hava durumuna, mevsime ve yayımlanmış programlara göre plan yapın.');
     $topics = array('','','','places','history','places','shopping','restaurants','places','places','transport','places');
+    $link_label = $en ? 'Explore the guide' : 'Rehberi keşfet';
+    if (isset($t['experience_defaults'][11]) && is_array($t['experience_defaults'][11])) {
+        $labels = $texts = $topics = array();
+        $link_label = (string)($t['experience_link_label'] ?? $link_label);
+        foreach ($t['experience_defaults'] as $d) {
+            if (!is_array($d)) { continue; }
+            $labels[] = (string)($d['title'] ?? '');
+            $texts[] = (string)($d['text'] ?? '');
+            $topics[] = (string)($d['topic'] ?? '');
+        }
+    }
     $sections = array();
-    foreach ($labels as $i => $label) $sections[] = array('title'=>$label,'tag'=>$label,'paragraphs'=>array($texts[$i]),'links'=>$topics[$i] ? array(array($en ? 'Explore the guide' : 'Rehberi keşfet', '?hmt_konu='.$topics[$i])) : array());
+    foreach ($labels as $i => $label) $sections[] = array('title'=>$label,'tag'=>$label,'paragraphs'=>array($texts[$i]),'links'=>$topics[$i] ? array(array($link_label, '?hmt_konu='.$topics[$i])) : array());
     return $sections;
 }
 function hmt_events_shared_body($city, $lang, $province) {
@@ -271,23 +294,28 @@ function hmt_events_shared_body($city, $lang, $province) {
     // Only replace the duplicate generic record list when the curated JSON actually supplies records.
     if (empty($cd['cards'])) return null;
     $en = $lang === 'en';
-    return array('content'=>$en ? 'Check the current programme before visiting. The guide separates dated events from year-round experiences.' : 'Ziyaret öncesinde güncel programı kontrol edin. Rehber, tarihli etkinlikleri yıl boyunca yaşanabilecek deneyimlerden ayrı sunar.', 'sections'=>array(
-        array('heading'=>$en?'Where to check the calendar':'Takvimi nereden takip etmeli?', 'paragraphs'=>array($en?'Check the venue, time, tickets and registration with the organiser.':'Mekânı, saati, bileti ve kayıt koşullarını organizatörden doğrulayın.')),
-        array('heading'=>$en?'Plan one alternative':'Boş kalan zamana bir deneyim seçin', 'paragraphs'=>array($en?'Choose an alternative from the city guide if a programme changes.':'Program değişirse şehir rehberinden alternatif bir keşif seçin.'))));
+    $b = hmt_events_shared_texts($lang)['body'] ?? array();
+    $s1 = is_array($b['sections'][0] ?? null) ? $b['sections'][0] : array();
+    $s2 = is_array($b['sections'][1] ?? null) ? $b['sections'][1] : array();
+    return array('content'=>(string)($b['content'] ?? ($en ? 'Check the current programme before visiting. The guide separates dated events from year-round experiences.' : 'Ziyaret öncesinde güncel programı kontrol edin. Rehber, tarihli etkinlikleri yıl boyunca yaşanabilecek deneyimlerden ayrı sunar.')), 'sections'=>array(
+        array('heading'=>(string)($s1['heading'] ?? ($en?'Where to check the calendar':'Takvimi nereden takip etmeli?')), 'paragraphs'=>array((string)($s1['paragraphs'][0] ?? ($en?'Check the venue, time, tickets and registration with the organiser.':'Mekânı, saati, bileti ve kayıt koşullarını organizatörden doğrulayın.')))),
+        array('heading'=>(string)($s2['heading'] ?? ($en?'Plan one alternative':'Boş kalan zamana bir deneyim seçin')), 'paragraphs'=>array((string)($s2['paragraphs'][0] ?? ($en?'Choose an alternative from the city guide if a programme changes.':'Program değişirse şehir rehberinden alternatif bir keşif seçin.'))))));
 }
 function hmt_events_shared_intro($city, $lang, $prov) {
     $en = $lang === 'en'; $cn = (string)($prov[$lang] ?? ucfirst($city));
     $cd = hmt_events_shared_city_data($city, $lang);
-    $title = (string)($cd['intro_title'] ?? ($en ? 'Events, festivals and experiences in '.$cn : $cn.' · Etkinlikler, Festivaller ve Deneyimler'));
-    $lead = (string)($cd['intro_lead'] ?? ($en ? 'Explore the city through its published programmes and local experiences.' : 'Şehri yayımlanmış programlar ve yerel deneyimlerle keşfedin.'));
+    $id = hmt_events_shared_texts($lang)['intro_defaults'] ?? array();
+    $sh_title = isset($id['title']) ? str_replace('CITY_NAME', $cn, (string) $id['title']) : null;
+    $title = (string)($cd['intro_title'] ?? ($sh_title ?? ($en ? 'Events, festivals and experiences in '.$cn : $cn.' · Etkinlikler, Festivaller ve Deneyimler')));
+    $lead = (string)($cd['intro_lead'] ?? ($id['lead'] ?? ($en ? 'Explore the city through its published programmes and local experiences.' : 'Şehri yayımlanmış programlar ve yerel deneyimlerle keşfedin.')));
     $out = '<section id="hmt-events-editorial-intro" aria-label="'.esc_attr($title).'" data-hmt-motif-version="0.2.0"><div class="hmt-e-motif-surface"><div class="hmt-e-motif-mark hmt-e-motif-mark--tl" aria-hidden="true"></div><div class="hmt-e-motif-mark hmt-e-motif-mark--br" aria-hidden="true"></div><div class="hmt-e-motif-ribbon" aria-hidden="true"><i></i><i></i><i></i></div><div class="hmt-e-eyebrow"><span class="hmt-e-eyebrow-symbol" aria-hidden="true">✦</span> '.esc_html($cd['intro_eyebrow'] ?? $cn).'</div><h2>'.esc_html($title).'</h2><p class="hmt-e-lead">'.esc_html($lead).'</p>';
     foreach ((array)($cd['intro_context'] ?? array()) as $p) $out .= '<p class="hmt-e-context">'.esc_html($p).'</p>';
     $out .= '<div class="hmt-e-motif-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div></div><div class="hmt-e-grid">';
-    foreach ((array)($cd['panels'] ?? array(array('kicker'=>$en?'CULTURE & ART':'KÜLTÜR & SANAT','title'=>$en?'Local programmes':'Yerel programlar','text'=>$en?'Check official announcements.':'Resmî duyuruları takip edin.'),array('kicker'=>$en?'EXPERIENCES':'DENEYİMLER','title'=>$en?'Explore the guide':'Rehberi keşfedin','text'=>$en?'Choose experiences suited to your visit.':'Ziyaretinize uygun deneyimleri seçin.'))) as $p) $out .= '<div class="hmt-e-panel"><span class="hmt-e-tag">'.esc_html($p['kicker']).'</span><h3>'.esc_html($p['title']).'</h3><p>'.esc_html($p['text']).'</p></div>';
-    return $out.'</div><p class="hmt-e-foot">'.esc_html($cd['foot_note'] ?? ($en?'Dates and admission may change.':'Tarihler ve katılım koşulları değişebilir.')).'</p></section>';
+    foreach ((array)($cd['panels'] ?? ($id['panels'] ?? array(array('kicker'=>$en?'CULTURE & ART':'KÜLTÜR & SANAT','title'=>$en?'Local programmes':'Yerel programlar','text'=>$en?'Check official announcements.':'Resmî duyuruları takip edin.'),array('kicker'=>$en?'EXPERIENCES':'DENEYİMLER','title'=>$en?'Explore the guide':'Rehberi keşfedin','text'=>$en?'Choose experiences suited to your visit.':'Ziyaretinize uygun deneyimleri seçin.')))) as $p) $out .= '<div class="hmt-e-panel"><span class="hmt-e-tag">'.esc_html($p['kicker']).'</span><h3>'.esc_html($p['title']).'</h3><p>'.esc_html($p['text']).'</p></div>';
+    return $out.'</div><p class="hmt-e-foot">'.esc_html($cd['foot_note'] ?? ($id['foot_note'] ?? ($en?'Dates and admission may change.':'Tarihler ve katılım koşulları değişebilir.'))).'</p></section>';
 }
 function hmt_events_shared_records($cards, $lang) {
-    $en = $lang === 'en'; $out = '';
+    $en = $lang === 'en'; $r = hmt_events_shared_texts($lang)['records'] ?? array(); $out = '';
     // An announced date is a calendar record, not proof a show has taken place.
     $today = function_exists('current_time') ? current_time('Y-m-d') : date('Y-m-d');
     foreach (array('future_announced','recurring','past') as $group) {
@@ -301,29 +329,30 @@ function hmt_events_shared_records($cards, $lang) {
             }
             if ($status !== $group) continue;
             $items .= '<li data-hmt-event-id="'.esc_attr($c['id'] ?? '').'" data-hmt-event-status="'.esc_attr($status).'"><strong>'.esc_html($c['title'] ?? '').'</strong><span>'.esc_html(($c['district'] ?? '').' · '.($c['dates_display'] ?? '')).'</span>';
-            if (!empty($c['venue'])) $items .= '<span>'.esc_html(($en?'Venue: ':'Yer: ').$c['venue']).'</span>';
+            if (!empty($c['venue'])) $items .= '<span>'.esc_html(($r['venue_label'] ?? ($en?'Venue: ':'Yer: ')).$c['venue']).'</span>';
             // Expired announced events must not retain stale future-tense descriptions or ticket prices.
-            if (($c['status'] ?? '') === 'future_announced' && $status === 'past') $items .= '<p>'.esc_html($en?'The announced date has passed; occurrence is not independently confirmed.':'İlan edilen tarih geçti; etkinliğin gerçekleştiği ayrıca doğrulanmadı.').'</p>';
-            elseif (($c['status'] ?? '') === 'future_announced' && $status === 'recurring') $items .= '<p>'.esc_html($en?'Date requires verification.':'Tarih doğrulanmalı.').'</p>';
+            if (($c['status'] ?? '') === 'future_announced' && $status === 'past') $items .= '<p>'.esc_html($r['past_passed_note'] ?? ($en?'The announced date has passed; occurrence is not independently confirmed.':'İlan edilen tarih geçti; etkinliğin gerçekleştiği ayrıca doğrulanmadı.')).'</p>';
+            elseif (($c['status'] ?? '') === 'future_announced' && $status === 'recurring') $items .= '<p>'.esc_html($r['date_verify_note'] ?? ($en?'Date requires verification.':'Tarih doğrulanmalı.')).'</p>';
             elseif (!empty($c['description'])) $items .= '<p>'.esc_html($c['description']).'</p>';
-            $items .= hmt_events_shared_link($en?'Source / announcement':'Kaynak / duyuru',(string)($c['url'] ?? ''),'hmt-es-button').'</li>';
+            $items .= hmt_events_shared_link($r['source_link_label'] ?? ($en?'Source / announcement':'Kaynak / duyuru'),(string)($c['url'] ?? ''),'hmt-es-button').'</li>';
         }
-        $label = $group === 'past' ? ($en?'Past programmes':'Geçmiş programlar') : ($group === 'recurring' ? ($en?'Date not announced':'Tarihi açıklanmayanlar') : ($en?'Announced dates — verify before visiting':'İlan edilmiş tarihler — ziyaret öncesi doğrulayın'));
+        $label = $group === 'past' ? ($r['group_past'] ?? ($en?'Past programmes':'Geçmiş programlar')) : ($group === 'recurring' ? ($r['group_recurring'] ?? ($en?'Date not announced':'Tarihi açıklanmayanlar')) : ($r['group_future'] ?? ($en?'Announced dates — verify before visiting':'İlan edilmiş tarihler — ziyaret öncesi doğrulayın')));
         if ($items !== '') {
             $list = '<ul class="hmt-es-festivals">'.$items.'</ul>';
             $out .= $group === 'future_announced' ? '<h4>'.esc_html($label).'</h4>'.$list : '<details><summary>'.esc_html($label).'</summary>'.$list.'</details>';
         }
     }
-    return $out ?: '<p class="hmt-es-note">'.esc_html($en?'No dated records are available in the guide yet.':'Rehberde henüz tarihli etkinlik kaydı bulunmuyor.').'</p>';
+    return $out ?: '<p class="hmt-es-note">'.esc_html($r['empty_note'] ?? ($en?'No dated records are available in the guide yet.':'Rehberde henüz tarihli etkinlik kaydı bulunmuyor.')).'</p>';
 }
 function hmt_events_render_shared($city, $lang, $prov) {
     if (!in_array($lang,array('tr','en'),true) || !preg_match('/^[a-z0-9-]+$/D',$city)) return '';
     $en = $lang === 'en'; $cn = (string)($prov[$lang] ?? ucfirst($city));
+    $rd = hmt_events_shared_texts($lang)['render'] ?? array(); $loc = function_exists('hmt_tr_locative') ? hmt_tr_locative($cn) : $cn;
     $cd = hmt_events_shared_city_data($city,$lang); $sections = hmt_events_shared_defaults($lang,$cn);
     foreach ((array)($cd['experience_sections'] ?? array()) as $i=>$section) if (isset($sections[$i]) && is_array($section)) $sections[$i] = array_replace($sections[$i],$section);
     $variants = array('calendar','festival','stage','nature','mine','coast','craft','food','family','budget','night','seasons');
     $symbols = array('✧','✺','✦','⌁','◆');
-    $out = '<section class="hmt-events-sections" id="hmt-events-five-sections" aria-labelledby="hmt-es-h" data-hmt-es-version="0.3.2"><header class="hmt-es-heading"><p class="hmt-es-eyebrow">'.esc_html($cn.' · '.($en?'EVENTS & EXPERIENCES':'ETKİNLİK & DENEYİMLER')).'</p><h2 id="hmt-es-h">'.($en?'Join the Rhythm of the City':'Şehrin Ritmine Katıl').'</h2><p>'.esc_html($cd['intro_lead'] ?? ($en?'Find an experience suited to your visit.':'Ziyaretinize uygun deneyimleri keşfedin.')).'</p></header><div class="hmt-es-grid">';
+    $out = '<section class="hmt-events-sections" id="hmt-events-five-sections" aria-labelledby="hmt-es-h" data-hmt-es-version="0.3.2"><header class="hmt-es-heading"><p class="hmt-es-eyebrow">'.esc_html($cn.' · '.($rd['eyebrow'] ?? ($en?'EVENTS & EXPERIENCES':'ETKİNLİK & DENEYİMLER'))).'</p><h2 id="hmt-es-h">'.($rd['intro_title'] ?? ($en?'Join the Rhythm of the City':'Şehrin Ritmine Katıl')).'</h2><p>'.esc_html($cd['intro_lead'] ?? ($rd['intro_lead'] ?? ($en?'Find an experience suited to your visit.':'Ziyaretinize uygun deneyimleri keşfedin.'))).'</p></header><div class="hmt-es-grid">';
     for ($i=0;$i<5;$i++) {
         $s=$sections[$i];$out.='<article class="hmt-es-card hmt-es-card--'.$variants[$i].($i===0?' hmt-es-card--wide':'').'" data-hmt-experience="'.($i+1).'"><span class="hmt-es-card-decoration" aria-hidden="true">'.$symbols[$i].'</span><span class="hmt-es-category">'.sprintf('%02d',$i+1).' · '.esc_html($s['tag']).'</span><h3>'.esc_html($s['title']).'</h3>';
         foreach ((array)$s['paragraphs'] as $p) $out.='<p>'.esc_html($p).'</p>';
@@ -332,15 +361,15 @@ function hmt_events_render_shared($city, $lang, $prov) {
     }
     $out.='</div><div class="hmt-es-photo-grid">';
     $gallery=array('hmt-events-pixabay-festival-768x512.jpg','hmt-events-pixabay-tiyatro-768x415.jpg','hmt-events-pixabay-orman-768x512.jpg');
-    $gallery_labels=$en?array('Festivals','Culture & art','Nature & discovery'):array('Festivaller','Kültür & sanat','Doğa & keşif');
-    $gallery_titles=$en?array('Moments shared together','Lights of the stage','The green side of the city'):array('Birlikte yaşanan anlar','Sahnenin ışıkları','Şehrin yeşil yüzü');
-    $rep=$en?'Illustrative image; not a documented local event':'Temsilî görsel; belgelenmiş yerel etkinlik fotoğrafı değildir';
-    foreach($gallery as $i=>$name) $out.='<figure class="hmt-es-photo">'.hmt_events_shared_photo($name,$gallery_labels[$i].' · '.$rep,'',null,hmt_events_shared_card_identities()[$i]).'<figcaption><span>'.esc_html($gallery_labels[$i]).'</span><strong>'.esc_html($gallery_titles[$i]).'</strong><small>'.esc_html($en?'Illustrative image':'Temsilî görsel').'</small></figcaption></figure>';
+    $gallery_labels=$rd['gallery_labels'] ?? ($en?array('Festivals','Culture & art','Nature & discovery'):array('Festivaller','Kültür & sanat','Doğa & keşif'));
+    $gallery_titles=$rd['gallery_titles'] ?? ($en?array('Moments shared together','Lights of the stage','The green side of the city'):array('Birlikte yaşanan anlar','Sahnenin ışıkları','Şehrin yeşil yüzü'));
+    $rep=$rd['illustrative_note'] ?? ($en?'Illustrative image; not a documented local event':'Temsilî görsel; belgelenmiş yerel etkinlik fotoğrafı değildir');
+    foreach($gallery as $i=>$name) $out.='<figure class="hmt-es-photo">'.hmt_events_shared_photo($name,$gallery_labels[$i].' · '.$rep,'',null,hmt_events_shared_card_identities()[$i]).'<figcaption><span>'.esc_html($gallery_labels[$i]).'</span><strong>'.esc_html($gallery_titles[$i]).'</strong><small>'.esc_html($rd['illustrative_short'] ?? ($en?'Illustrative image':'Temsilî görsel')).'</small></figcaption></figure>';
     $out.='</div><p class="hmt-es-foot">'.esc_html($cd['foot_note'] ?? $rep).'</p></section>';
-    $out.='<section id="hmt-events-next-five" class="hmt-e2" aria-labelledby="hmt-e2-title"><header class="hmt-e2-intro"><span class="hmt-e2-eyebrow">'.esc_html($cn.' · '.($en?'KEEP EXPLORING':'KEŞFETMEYE DEVAM ET')).'</span><h2 id="hmt-e2-title">'.esc_html($cd['more_title'] ?? ($en?'More Experiences to Enjoy in '.$cn:(function_exists('hmt_tr_locative')?hmt_tr_locative($cn):$cn).' Yaşayabileceğiniz Başka Deneyimler')).'</h2><p>'.esc_html($en?'Discover different ways to enjoy your visit.':'Ziyaretinizi farklı deneyimlerle zenginleştirin.').'</p><span class="hmt-e2-intro-ornament" aria-hidden="true">✦</span></header><div class="hmt-e2-grid">';
+    $out.='<section id="hmt-events-next-five" class="hmt-e2" aria-labelledby="hmt-e2-title"><header class="hmt-e2-intro"><span class="hmt-e2-eyebrow">'.esc_html($cn.' · '.($rd['more_eyebrow'] ?? ($en?'KEEP EXPLORING':'KEŞFETMEYE DEVAM ET'))).'</span><h2 id="hmt-e2-title">'.esc_html($cd['more_title'] ?? (isset($rd['more_title']) ? str_replace(array('CITY_NAME','CITY_LOC'), array($cn,$loc), (string) $rd['more_title']) : ($en?'More Experiences to Enjoy in '.$cn:$loc.' Yaşayabileceğiniz Başka Deneyimler'))).'</h2><p>'.esc_html($rd['more_lead'] ?? ($en?'Discover different ways to enjoy your visit.':'Ziyaretinizi farklı deneyimlerle zenginleştirin.')).'</p><span class="hmt-e2-intro-ornament" aria-hidden="true">✦</span></header><div class="hmt-e2-grid">';
     $photos=array('hmt-events-kiyi-pixabay-1280-768x512.jpg','hmt-events-zanaat-pixabay-1280-768x512.jpg','hmt-events-yogurt-pixabay-1280-768x512.jpg','hmt-events-cocuk-atolye-pixabay-1280-768x497.jpg','hmt-events-butce-dostu-pixabay-1280-768x512.jpg','hmt-events-gece-konser-pixabay-1280-768x512.jpg','hmt-events-sonbahar-orman-pixabay-1280-768x512.jpg');
     for($i=5;$i<12;$i++) {
-        if($i===10) $out.='</div><p class="hmt-e2-endnote">'.esc_html($rep).'</p></section><section id="hmt-events-last-two" class="hmt-e3" aria-labelledby="hmt-e3-heading"><header class="hmt-e3-header"><p class="hmt-e3-eyebrow">'.esc_html($cn.' · '.($en?'EVENINGS AND ALL FOUR SEASONS':'AKŞAM & DÖRT MEVSİM')).'</p><h2 id="hmt-e3-heading">'.($en?'Any Time of Day, Any Season of the Year':'Günün Her Saatinde, Yılın Her Mevsiminde').'</h2><p>'.esc_html($en?'Plan around the season and current announcements.':'Mevsime ve güncel duyurulara göre plan yapın.').'</p><span class="hmt-e3-header-decoration" aria-hidden="true">✦</span></header><div class="hmt-e3-cards">';
+        if($i===10) $out.='</div><p class="hmt-e2-endnote">'.esc_html($rep).'</p></section><section id="hmt-events-last-two" class="hmt-e3" aria-labelledby="hmt-e3-heading"><header class="hmt-e3-header"><p class="hmt-e3-eyebrow">'.esc_html($cn.' · '.($rd['seasons_eyebrow'] ?? ($en?'EVENINGS AND ALL FOUR SEASONS':'AKŞAM & DÖRT MEVSİM'))).'</p><h2 id="hmt-e3-heading">'.($rd['seasons_title'] ?? ($en?'Any Time of Day, Any Season of the Year':'Günün Her Saatinde, Yılın Her Mevsiminde')).'</h2><p>'.esc_html($rd['seasons_lead'] ?? ($en?'Plan around the season and current announcements.':'Mevsime ve güncel duyurulara göre plan yapın.')).'</p><span class="hmt-e3-header-decoration" aria-hidden="true">✦</span></header><div class="hmt-e3-cards">';
         $s=$sections[$i];$pfx=$i<10?'hmt-e2':'hmt-e3';$tag=esc_html($s['tag']);
         $out.='<article class="'.$pfx.'-card '.$pfx.'-card--'.$variants[$i].'" data-hmt-experience="'.($i+1).'"><div class="'.$pfx.'-media">';
         if($i<10)$out.='<span class="hmt-e2-corner hmt-e2-corner--a" aria-hidden="true"></span>';
@@ -349,8 +378,8 @@ function hmt_events_render_shared($city, $lang, $prov) {
         $local=hmt_events_city_media($city,$s['image_file'] ?? '');
         $out.=hmt_events_shared_photo($photo,$local ? ($s['image_alt'] ?? $s['title']) : $s['tag'].' · '.$rep,'',$local,(!empty($s['image_id']) ? sanitize_key((string) $s['image_id']) : hmt_events_shared_card_identities()[$i-2])).'<span class="'.$pfx.($i<10?'-overlay-label':'-photo-label').'">'.$tag.'</span><span class="'.$pfx.($i<10?'-corner hmt-e2-corner--b':'-photo-deco').'" aria-hidden="true"></span></div><div class="'.$pfx.'-content"><div class="'.$pfx.($i<10?'-topline':'-line').'"><span class="'.$pfx.($i<10?'-num':'-number').'">'.sprintf('%02d',$i+1).'</span><span class="'.$pfx.'-tag">'.$tag.'</span></div><h3>'.esc_html($s['title']).'</h3>';
         foreach((array)$s['paragraphs'] as $p)$out.='<p>'.esc_html($p).'</p>';
-        if($i<10 && !empty($s['audience']))$out.='<p class="hmt-e2-context"><strong>'.($en?'Who is it for?':'Kimler için?').'</strong> '.esc_html($s['audience']).'</p>';
-        if($i===11){$seasons=$s['seasons']??($en?array('Spring walks if conditions allow.','Summer outdoor programmes if announced.','Autumn nature visits.','Winter indoor programmes.'):array('Koşullar uygunsa ilkbahar yürüyüşleri.','İlan edilmiş yaz açık hava programları.','Sonbahar doğa ziyaretleri.','Kış kapalı alan programları.'));$names=$en?array('Spring','Summer','Autumn','Winter'):array('İlkbahar','Yaz','Sonbahar','Kış');$months=$en?array('March–May','June–August','September–November','December–February'):array('Mart–Mayıs','Haziran–Ağustos','Eylül–Kasım','Aralık–Şubat');$out.='<div class="hmt-e3-seasons">';foreach(array('spring','summer','autumn','winter') as $j=>$season)$out.='<div class="hmt-e3-season hmt-e3-season--'.$season.'"><span aria-hidden="true">'.array('✿','☀','❧','❄')[$j].'</span><div><strong>'.$names[$j].'</strong><small>'.$months[$j].'</small><p>'.esc_html($seasons[$j]??'').'</p></div></div>';$out.='</div>';}
+        if($i<10 && !empty($s['audience']))$out.='<p class="hmt-e2-context"><strong>'.($rd['audience_label'] ?? ($en?'Who is it for?':'Kimler için?')).'</strong> '.esc_html($s['audience']).'</p>';
+        if($i===11){$seasons=$s['seasons']??($rd['seasons_defaults'] ?? ($en?array('Spring walks if conditions allow.','Summer outdoor programmes if announced.','Autumn nature visits.','Winter indoor programmes.'):array('Koşullar uygunsa ilkbahar yürüyüşleri.','İlan edilmiş yaz açık hava programları.','Sonbahar doğa ziyaretleri.','Kış kapalı alan programları.')));$names=$rd['season_names'] ?? ($en?array('Spring','Summer','Autumn','Winter'):array('İlkbahar','Yaz','Sonbahar','Kış'));$months=$rd['season_months'] ?? ($en?array('March–May','June–August','September–November','December–February'):array('Mart–Mayıs','Haziran–Ağustos','Eylül–Kasım','Aralık–Şubat'));$out.='<div class="hmt-e3-seasons">';foreach(array('spring','summer','autumn','winter') as $j=>$season)$out.='<div class="hmt-e3-season hmt-e3-season--'.$season.'"><span aria-hidden="true">'.array('✿','☀','❧','❄')[$j].'</span><div><strong>'.$names[$j].'</strong><small>'.$months[$j].'</small><p>'.esc_html($seasons[$j]??'').'</p></div></div>';$out.='</div>';}
         $out.='<div class="'.$pfx.'-links">'.hmt_events_shared_links($s['links'],$pfx.($i<10?'-link':'-btn')).'</div></div><span class="'.$pfx.($i<10?'-deco':'-corner').'" aria-hidden="true"></span></article>';
     }
     return $out.'</div><p class="hmt-e3-note">'.esc_html($rep).'</p></section>';

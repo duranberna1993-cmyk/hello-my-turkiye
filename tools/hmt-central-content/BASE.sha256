@@ -11,6 +11,7 @@ ef8b19f1725a887bb2679efd8dce1908e9a7e34db96f7518e352278a129de1ce  plugins/hmt-ce
 f6658b0ccc1876b9eb1bc9983e7bb76212cd6712e4ed8f6837aa8d490ad01a26  plugins/hmt-central-registry/data/health-layouts/bartin/private_clinics/tr.json
 872bfa0e54b128191243ebc6948e70ce7b423d227b00c745b6da454aaee4dfa5  plugins/hmt-central-registry/data/health-layouts/bartin/psychology/en.json
 79a86539387dc0c2c4ba4193186bc342d7f2ba743ab361e626a5872c9757aacf  plugins/hmt-central-registry/data/health-layouts/bartin/psychology/tr.json
+039fa2505f533cc0a4d7c5ab3d99189e5edcc510496e1ca21838f52df37d639b  plugins/hmt-central-registry/data/registry.json
 128a97679abc7dc7309eeb6af1580855c7ba9a8411dd2e92fa5eeb65c520e8de  plugins/hmt-design-center/data/restaurants/bartin.en.json
 1f8381243db0f08c165ece5cbaa2ccb9e004cecb16bcd184125ddf99cb938b1e  plugins/hmt-design-center/data/restaurants/bartin.json
 6fdf6741542a3edc43513ce08f5d0e71056ac4f75e6d2edd7168ba560e51a529  plugins/hmt-design-center/data/shopping/bartin.en.json
@@ -19,3 +20,5 @@ e3a87779401fca5865843fc1e707e6096d2b0a1c47bae23948449f95c935fd50  plugins/hmt-de
 8c2554088a07a798883cfcbb607a7dc87e64acf0e1090597834129c851f33ea4  plugins/hmt-design-center/includes/central-content-management.php
 cfb6b7f465c2f7da5197d129a0021b18fe2ecd38019727a9f692d7e903b772ff  plugins/hmt-design-center/includes/restaurants-editorial.php
 d1002574fae605e77c799614b7c5e7daf4636bd38c4f7f1008be37938a1f70d6  plugins/hmt-design-center/includes/shopping-editorial.php
+ddb6c44a7bec2477a0515e5ceca41fcd12eae179daf6ce72cee361c6ac81a1a7  plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
+ac9358fd0902965170fa38e76bacfeb36a2af3b8c4f9278a05375e78d6eaea83  plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php

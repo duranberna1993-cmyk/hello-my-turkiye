@@ -248,6 +248,17 @@ function hmt_places_shared_records($city, $lang) {
     return $out;
 }
 
+/** Ortak TR/EN metinler tek merkezî kaynaktan (places/shared.json); Zonguldak özgün metinleri buradan etkilenmez. */
+function hmt_places_common_texts($lang) {
+    if (!in_array($lang, array('tr','en'), true)) return array();
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/places/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
 function hmt_places_data_bridge_cards($scope = null) {
     $scope = $scope ?: hmt_places_scope();
     $city = $scope ? $scope['city'] : 'zonguldak';
@@ -271,24 +282,29 @@ function hmt_places_data_bridge_cards($scope = null) {
     if ($all_local) { foreach ($records as $r) { if (!hmt_places_shared_image($city, $r, $lang)) { $all_local = false; break; } } }
     $base = plugin_dir_url(__FILE__) . 'assets/';
     $shared_img = !$is_zng ? hmt_places_city_fallback_image($city, $scope['province'] ?? null) : '';
-    $cats_en = [ 'museum'=>'Museum', 'cave'=>'Cave', 'history'=>'History', 'coast'=>'Coast', 'nature'=>'Nature', 'culture'=>'Culture' ];
-    $cats = [ 'museum'=>'Müze', 'cave'=>'Mağara', 'history'=>'Tarih', 'coast'=>'Sahil', 'nature'=>'Doğa', 'culture'=>'Kültür' ];
+    $t = hmt_places_common_texts($lang);
+    $cats = $t['categories'] ?? ($en ? [ 'museum'=>'Museum', 'cave'=>'Cave', 'history'=>'History', 'coast'=>'Coast', 'nature'=>'Nature', 'culture'=>'Culture' ] : [ 'museum'=>'Müze', 'cave'=>'Mağara', 'history'=>'Tarih', 'coast'=>'Sahil', 'nature'=>'Doğa', 'culture'=>'Kültür' ]);
+    $cats_fallback = $t['category_fallback'] ?? ($en ? 'Discovery' : 'Keşif');
+    $list_aria = isset($t['list_aria']) ? str_replace('CITY_NAME', $city_name, (string) $t['list_aria']) : ($en ? ('Places to visit in ' . $city_name) : ($city_name . ' gezilecek yerler'));
+    $count_title = isset($t['count_title']) ? sprintf((string) $t['count_title'], $total) : ($en ? ($total . ' places to visit') : ('Gezilecek ' . $total . ' yer'));
+    $intro_shared = isset($t['intro_shared']) ? str_replace('CITY_NAME', $city_name, (string) $t['intro_shared']) : ($en ? ('Explore historic sites, coastal landmarks, waterfalls and natural parks across ' . $city_name . '. Read why each stop matters and open directions.') : ($city_name . ' genelindeki tarihî yapıları, kıyı duraklarını, şelaleleri ve doğa alanlarını inceleyin; her nokta için yol tarifi alın.'));
+    $illus_alt = isset($t['illustrative_alt']) ? (string) $t['illustrative_alt'] : null;
     ob_start(); ?>
-    <section class="hmtplaces42" id="hmt-places-42" lang="<?php echo esc_attr($lang); ?>" aria-label="<?php echo esc_attr($en ? ('Places to visit in ' . $city_name) : ($city_name . ' gezilecek yerler')); ?>"<?php if (!$is_zng) { echo ' data-hmt-place-city="' . esc_attr($city) . '" data-hmt-place-city-name="' . esc_attr($city_name) . '"'; } ?>>
+    <section class="hmtplaces42" id="hmt-places-42" lang="<?php echo esc_attr($lang); ?>" aria-label="<?php echo esc_attr($list_aria); ?>"<?php if (!$is_zng) { echo ' data-hmt-place-city="' . esc_attr($city) . '" data-hmt-place-city-name="' . esc_attr($city_name) . '"'; } ?>>
       <div class="hmtplaces42__intro">
-        <span class="hmtplaces42__kicker"><?php echo esc_html((function_exists('mb_strtoupper') ? mb_strtoupper($city_name, 'UTF-8') : strtoupper($city_name)) . ($en ? ' · DISCOVERY GUIDE' : ' · KEŞİF REHBERİ')); ?></span>
-        <h2><?php echo esc_html($en ? ($total . ' places to visit') : ('Gezilecek ' . $total . ' yer')); ?></h2>
-        <p><?php echo esc_html($is_zng ? ($en ? 'Explore stops from mining heritage and ancient cities to caves and coastal walks. Read why each place matters and open directions.' : 'Madencilik mirasından antik kentlere, mağaralardan kıyı yürüyüşlerine uzanan duraklar. Her noktada neden görülmeye değer olduğunu okuyun ve konumuna yol tarifi alın.') : ($en ? ('Explore historic sites, coastal landmarks, waterfalls and natural parks across ' . $city_name . '. Read why each stop matters and open directions.') : ($city_name . ' genelindeki tarihî yapıları, kıyı duraklarını, şelaleleri ve doğa alanlarını inceleyin; her nokta için yol tarifi alın.'))); ?></p>
+        <span class="hmtplaces42__kicker"><?php echo esc_html((function_exists('mb_strtoupper') ? mb_strtoupper($city_name, 'UTF-8') : strtoupper($city_name)) . ($t['kicker_suffix'] ?? ($en ? ' · DISCOVERY GUIDE' : ' · KEŞİF REHBERİ'))); ?></span>
+        <h2><?php echo esc_html($count_title); ?></h2>
+        <p><?php echo esc_html($is_zng ? ($en ? 'Explore stops from mining heritage and ancient cities to caves and coastal walks. Read why each place matters and open directions.' : 'Madencilik mirasından antik kentlere, mağaralardan kıyı yürüyüşlerine uzanan duraklar. Her noktada neden görülmeye değer olduğunu okuyun ve konumuna yol tarifi alın.') : $intro_shared); ?></p>
       </div>
       <div class="hmtplaces42__selection" id="hmtplaces42-selection" aria-live="polite" hidden>
-        <strong id="hmtplaces42-selection-title"><?php echo esc_html($en?'Selected places':'Seçilen yerler'); ?></strong>
+        <strong id="hmtplaces42-selection-title"><?php echo esc_html($t['selection_title'] ?? ($en?'Selected places':'Seçilen yerler')); ?></strong>
         <div id="hmtplaces42-selected-items" class="hmtplaces42__selected-items"></div>
         <div class="hmtplaces42__selection-actions">
-          <button type="button" id="hmtplaces42-copy-route" class="hmtplaces42__smallbutton"><?php echo esc_html($en?'Copy my selection':'Seçimimi kopyala'); ?></button>
-          <a id="hmtplaces42-planner-link" class="hmtplaces42__smallbutton" href="<?php echo esc_url(function_exists('hmt_g15_canonical') ? hmt_g15_canonical('holiday_planner', $lang, $city) : add_query_arg('hmt_konu','holiday_planner',get_permalink($en?6985:6984))); ?>"><?php echo esc_html($en?'Open Holiday Planner':'Tatil Planlayıcıya Git'); ?> ↗</a>
-          <button type="button" id="hmtplaces42-clear" class="hmtplaces42__smallbutton"><?php echo esc_html($en?'Clear list':'Listeyi temizle'); ?></button>
+          <button type="button" id="hmtplaces42-copy-route" class="hmtplaces42__smallbutton"><?php echo esc_html($t['selection_copy'] ?? ($en?'Copy my selection':'Seçimimi kopyala')); ?></button>
+          <a id="hmtplaces42-planner-link" class="hmtplaces42__smallbutton" href="<?php echo esc_url(function_exists('hmt_g15_canonical') ? hmt_g15_canonical('holiday_planner', $lang, $city) : add_query_arg('hmt_konu','holiday_planner',get_permalink($en?6985:6984))); ?>"><?php echo esc_html($t['selection_planner'] ?? ($en?'Open Holiday Planner':'Tatil Planlayıcıya Git')); ?> ↗</a>
+          <button type="button" id="hmtplaces42-clear" class="hmtplaces42__smallbutton"><?php echo esc_html($t['selection_clear'] ?? ($en?'Clear list':'Listeyi temizle')); ?></button>
         </div>
-        <p class="hmtplaces42__selection-note"><?php echo esc_html($en?'Your selections are stored in this browser. The planner link opens the existing tool; automatic transfer is not yet enabled.':'Seçtiğin yerler bu tarayıcıda saklanır. Tatil Planlayıcı bağlantısı mevcut planlayıcıyı açar; seçimin otomatik olarak planlayıcıya aktarılması henüz etkin değildir.'); ?></p>
+        <p class="hmtplaces42__selection-note"><?php echo esc_html($t['selection_note'] ?? ($en?'Your selections are stored in this browser. The planner link opens the existing tool; automatic transfer is not yet enabled.':'Seçtiğin yerler bu tarayıcıda saklanır. Tatil Planlayıcı bağlantısı mevcut planlayıcıyı açar; seçimin otomatik olarak planlayıcıya aktarılması henüz etkin değildir.')); ?></p>
       </div>
       <div class="hmtplaces42__grid">
       <?php foreach ($records as $i => $r):
@@ -296,10 +312,10 @@ function hmt_places_data_bridge_cards($scope = null) {
         if ($is_zng && !preg_match('/^ZNG-POI-\d{3}$/', $id)) continue;
         $name = (string)($r['name'] ?? ''); $district=(string)($r['district']??'');
         $description=$is_zng ? (string)($en ? ($r['description_en'] ?? '') : ($r['description_tr'] ?? '')) : (string)($r['description'] ?? '');
-        if (trim($description)==='') $description=$en?'Description is being prepared.':'Açıklama hazırlanıyor.';
+        if (trim($description)==='') $description=$t['description_pending'] ?? ($en?'Description is being prepared.':'Açıklama hazırlanıyor.');
         $extra_paras = !$is_zng && !empty($r['extra_paragraphs']) && is_array($r['extra_paragraphs']) ? $r['extra_paragraphs'] : array();
         $cat=(string)($r['category']??'');
-        $type= $en ? ($cats_en[$cat] ?? 'Discovery') : ($cats[$cat] ?? 'Keşif');
+        $type= $cats[$cat] ?? $cats_fallback;
         $approx_km=$is_zng && isset($r['distance_from_zonguldak_center_km_approx']) ? (int)$r['distance_from_zonguldak_center_km_approx'] : 0;
         $museum_status=(string)($r['museum_pass']??'');
         $museum_link=(string)($r['admission_url']??'');
@@ -310,11 +326,11 @@ function hmt_places_data_bridge_cards($scope = null) {
       <article class="hmtplaces42__card" data-place-id="<?php echo esc_attr($id); ?>" data-place-name="<?php echo esc_attr($name); ?>" data-place-district="<?php echo esc_attr($district); ?>" data-place-map="<?php echo esc_url($map); ?>" id="hmt-place-<?php echo esc_attr($id); ?>" style="--place-row:<?php echo (int)floor($i/3); ?>">
         <div class="hmtplaces42__picture">
           <?php if ($image !== ''): ?>
-          <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($local_image ? $name : ($en?'Illustrative travel image for '.$name:$name.' için hazırlanmış temsili gezi görseli')); ?>" loading="lazy" decoding="async" width="<?php echo $local_image && !empty($r['image_width']) ? max(1, (int)$r['image_width']) : 900; ?>" height="<?php echo $local_image && !empty($r['image_height']) ? max(1, (int)$r['image_height']) : 600; ?>">
-          <span class="hmtplaces42__note"><?php echo esc_html($local_image && !$is_zng ? ($en?'Photo':'Fotoğraf') : ($en?'Illustrative image':'Temsili görsel')); ?></span>
+          <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($local_image ? $name : ($illus_alt !== null ? str_replace('PLACE_NAME', $name, $illus_alt) : ($en?'Illustrative travel image for '.$name:$name.' için hazırlanmış temsili gezi görseli'))); ?>" loading="lazy" decoding="async" width="<?php echo $local_image && !empty($r['image_width']) ? max(1, (int)$r['image_width']) : 900; ?>" height="<?php echo $local_image && !empty($r['image_height']) ? max(1, (int)$r['image_height']) : 600; ?>">
+          <span class="hmtplaces42__note"><?php echo esc_html($local_image && !$is_zng ? ($t['note_photo'] ?? ($en?'Photo':'Fotoğraf')) : ($t['note_illustrative'] ?? ($en?'Illustrative image':'Temsili görsel'))); ?></span>
           <?php else: ?>
           <div class="hmtplaces42__placeholder" role="img" aria-label="<?php echo esc_attr($name); ?>"><span><?php echo esc_html($name); ?></span></div>
-          <span class="hmtplaces42__note"><?php echo esc_html($en?'Image pending':'Görsel hazırlanıyor'); ?></span>
+          <span class="hmtplaces42__note"><?php echo esc_html($t['note_pending'] ?? ($en?'Image pending':'Görsel hazırlanıyor')); ?></span>
           <?php endif; ?>
         </div>
         <div class="hmtplaces42__body">
@@ -323,7 +339,7 @@ function hmt_places_data_bridge_cards($scope = null) {
           <p><?php echo esc_html($description); ?></p>
           <?php if ($extra_paras): ?>
           <details class="hmtplaces42__more">
-            <summary><?php echo esc_html($en ? 'History, architecture & visitor notes' : 'Tarih, mimari ve ziyaret ayrıntıları'); ?></summary>
+            <summary><?php echo esc_html($t['more_summary'] ?? ($en ? 'History, architecture & visitor notes' : 'Tarih, mimari ve ziyaret ayrıntıları')); ?></summary>
             <div class="hmtplaces42__more-body">
               <?php foreach ($extra_paras as $ep): ?>
               <p><?php echo esc_html($ep); ?></p>
@@ -336,21 +352,21 @@ function hmt_places_data_bridge_cards($scope = null) {
           <?php endif; ?>
           <?php if (filter_var($museum_link, FILTER_VALIDATE_URL) && wp_parse_url($museum_link, PHP_URL_SCHEME) === 'https'): ?>
           <a class="hmtplaces42__official" href="<?php echo esc_url($museum_link); ?>" target="_blank" rel="noopener noreferrer"><?php
-            if ($museum_status === 'yes') { echo esc_html($en ? 'Museum Pass / Official information' : 'MüzeKart / Resmî Bilgi'); }
-            elseif ($museum_status === 'free') { echo esc_html($en ? 'Free admission / Official information' : 'Ücretsiz Giriş / Resmî Bilgi'); }
-            else { echo esc_html($en ? 'Official info / Source' : 'Resmî Bilgi / Kaynak'); }
+            if ($museum_status === 'yes') { echo esc_html($t['museum_pass_label'] ?? ($en ? 'Museum Pass / Official information' : 'MüzeKart / Resmî Bilgi')); }
+            elseif ($museum_status === 'free') { echo esc_html($t['museum_free_label'] ?? ($en ? 'Free admission / Official information' : 'Ücretsiz Giriş / Resmî Bilgi')); }
+            else { echo esc_html($t['museum_info_label'] ?? ($en ? 'Official info / Source' : 'Resmî Bilgi / Kaynak')); }
           ?> ↗</a>
           <?php endif; ?>
           <div class="hmtplaces42__actions">
-            <a class="hmtplaces42__map" href="<?php echo esc_url($map); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($en?'Search location on the map':'Konumu haritada ara'); ?>"><?php echo esc_html($en?'Directions':'Yol Tarifi'); ?> <span aria-hidden="true">↗</span></a>
-            <button type="button" class="hmtplaces42__add" aria-pressed="false"><span aria-hidden="true">+</span> <?php echo esc_html($en?'Add to trip':'Gezi Planına Ekle'); ?></button>
-            <a class="hmtplaces42__share" href="<?php echo esc_url('https://wa.me/?text='.rawurlencode($name.' — '.$district.', '.$city_name."\n".$map)); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($en?'Share location on WhatsApp':'Konumu WhatsApp ile paylaş'); ?>" title="<?php echo esc_attr($en?'Share via WhatsApp':'WhatsApp ile paylaş'); ?>"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.3M8.7 13.3l6.6 4.3"/></svg><span><?php echo esc_html($en?'Share':'Paylaş'); ?></span></a>
+            <a class="hmtplaces42__map" href="<?php echo esc_url($map); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_directions_aria'] ?? ($en?'Search location on the map':'Konumu haritada ara')); ?>"><?php echo esc_html($t['action_directions'] ?? ($en?'Directions':'Yol Tarifi')); ?> <span aria-hidden="true">↗</span></a>
+            <button type="button" class="hmtplaces42__add" aria-pressed="false"><span aria-hidden="true">+</span> <?php echo esc_html($t['action_add'] ?? ($en?'Add to trip':'Gezi Planına Ekle')); ?></button>
+            <a class="hmtplaces42__share" href="<?php echo esc_url('https://wa.me/?text='.rawurlencode($name.' — '.$district.', '.$city_name."\n".$map)); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_share_aria'] ?? ($en?'Share location on WhatsApp':'Konumu WhatsApp ile paylaş')); ?>" title="<?php echo esc_attr($t['action_share_title'] ?? ($en?'Share via WhatsApp':'WhatsApp ile paylaş')); ?>"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.3M8.7 13.3l6.6 4.3"/></svg><span><?php echo esc_html($t['action_share'] ?? ($en?'Share':'Paylaş')); ?></span></a>
           </div>
         </div>
       </article>
       <?php endforeach; ?>
       </div>
-      <p class="hmtplaces42__foot"><?php echo esc_html($is_zng ? ($en?'Images are illustrative. Distances are approximate regional estimates from central Zonguldak, not navigation measurements. Confirm routes and opening conditions before visiting.':'Görseller temsilidir. Kilometreler Zonguldak şehir merkezinden bölgesel olarak tahmin edilmiş, yuvarlanmış değerlerdir; navigasyon ölçümü değildir. Dağ, orman ve şelale yollarında araçla gidilebilen son noktadan yürüyüş gerekebilir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($all_local ? ($en?'Photos supplied for this guide. Confirm routes and opening conditions before visiting.':'Rehber için sağlanan fotoğraflar. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($en?'Images without a specific photo are illustrative. Confirm routes and opening conditions before visiting.':'Özel fotoğrafı olmayan görseller temsilidir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.'))); ?></p>
+      <p class="hmtplaces42__foot"><?php echo esc_html($is_zng ? ($en?'Images are illustrative. Distances are approximate regional estimates from central Zonguldak, not navigation measurements. Confirm routes and opening conditions before visiting.':'Görseller temsilidir. Kilometreler Zonguldak şehir merkezinden bölgesel olarak tahmin edilmiş, yuvarlanmış değerlerdir; navigasyon ölçümü değildir. Dağ, orman ve şelale yollarında araçla gidilebilen son noktadan yürüyüş gerekebilir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($all_local ? ($t['foot_local'] ?? ($en?'Photos supplied for this guide. Confirm routes and opening conditions before visiting.':'Rehber için sağlanan fotoğraflar. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.')) : ($t['foot_mixed'] ?? ($en?'Images without a specific photo are illustrative. Confirm routes and opening conditions before visiting.':'Özel fotoğrafı olmayan görseller temsilidir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.')))); ?></p>
     </section>
     <?php return ob_get_clean();
 }

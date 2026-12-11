@@ -34,7 +34,7 @@ for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
 while read -r expected file; do
     actual=$(sha256sum "$wp/$file" | cut -d' ' -f1)
     if [[ "$actual" != "$expected" ]]; then
-        echo "CONFLICT $file: canli icerik dogrulanmis 45f53b1 BASE hash'iyle uyusmuyor; otomatik kabul edilmedi, kurulum hazirlanmadi" >&2
+        echo "CONFLICT $file: canli icerik dogrulanmis b2c6409 BASE hash'iyle uyusmuyor; otomatik kabul edilmedi, kurulum hazirlanmadi" >&2
         exit 1
     fi
 done < BASE.sha256
@@ -42,4 +42,4 @@ done < BASE.sha256
 (cd payload && find . -type f | sed 's|^\./||' | sort | xargs sha256sum) > CANDIDATE.sha256
 cp CANDIDATE.sha256 PAYLOAD.sha256
 sha256sum hazirla.sh kur.sh geri-al.sh kurtar.sh kurulum-ortak.sh staging-fiziksel.sh staging.php shared-editorial-test.php CHANGED.txt CREATED.txt BASE.sha256 BACKUP.sha256 CANDIDATE.sha256 PAYLOAD.sha256 > SHA256SUMS
-echo "PASS hmt-central-content paketi hazir: ${#changed[@]} degisen + ${#created[@]} yeni; BASE 45f53b1 pinli, aday PHP testi gecti, merkezî banner SHA dogrulandi"
+echo "PASS hmt-central-content paketi hazir: ${#changed[@]} degisen + ${#created[@]} yeni; BASE b2c6409 pinli, aday PHP testi gecti, merkezî banner SHA dogrulandi"

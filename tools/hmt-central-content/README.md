@@ -1,12 +1,39 @@
-# HMT Merkezî İçerik Adayı — Tur 2: Sağlık Ailesi (8 konu) + Restoranlar/Alışveriş
+# HMT Merkezî İçerik Adayı — Tur 2: Sağlık Ailesi (8 konu) + Restoranlar/Alışveriş + Tur 3
 
 Pilot (Konaklama + Eczaneler) staging'de 58/58 PHP testi ve görsel kabulle onaylandı.
 Bu tur aynı mimariyi genişletir; kurulum ve gerçek tarayıcı kabulü ChatGPT tarafından
 yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamamıştır.
 
-## Kapsam
+## Tur 3 (PART 3A): Gezilecek Yerler, Etkinlikler ve Deneyimler, Ulaşım
 
-`CHANGED.txt` (21 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
+- **Gezilecek Yerler** (`plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php`):
+  ortak TR/EN metinler `data/places/shared.json`'a merkezîleştirildi
+  (`hmt_places_common_texts()`); kart şablonundaki ortak metinler `$t[...] ?? <onaylı literal>`
+  zinciriyle okunur. Zonguldak'a özgü dallar (madencilik intro, mesafe notları, Zonguldak foot)
+  ve Zonguldak `places.json` rotası PHP'de birebir korunur. Kart alt-metni token'ı kaynağa
+  uygun olarak `PLACE_NAME`'dir (yer adı; şehir adı değil).
+- **Etkinlikler** (`plugins/hmt-events-editorial-only/hmt-events-editorial-only.php`):
+  gömülü ortak metinler `data/events/shared.json`'a taşındı (`hmt_events_shared_texts()`);
+  `shared_defaults`, `shared_body`, `shared_intro`, `shared_records`, `render_shared` içindeki
+  ortak metinler `$t/... ?? <onaylı literal>` ile okunur. Zonguldak server-HTML rotası
+  (`assets/events-*-server.html`) ve SEO fallback'leri değişmedi.
+- **Ulaşım** (`plugins/hmt-zonguldak-ulasim-rehberi/`): kod değişikliği YOK (audit-only).
+  Gerekçe: sistem zaten il-profilli (`data/provinces/<city>.json` şehir metinleri) ve ortak
+  metinler tek kopya halinde PHP'de; ayrı bir `shared.json` aynı içeriği iki merkezî
+  kaynakta yönetir (anti-pattern). `shared-editorial-test.php` bölüm 7 bu dosyanın
+  b2c6409 hash'ini doğrular.
+- **81 il kıyı kuralı** (proje kaydı): `plugins/hmt-central-registry/data/registry.json`
+  içine top-level `topic_routing_rules` eklendi — kıyı ilinde Deniz & Plajlar (`beaches`),
+  kıyısı olmayan ilde Doğa & Su Rotaları (`nature_water_routes`); **konu hiçbir ilde
+  kaldırılmaz**. 27 kıyı ili slug'ı registry `provinces` anahtarlarıyla doğrulandı.
+- Test: `shared-editorial-test.php` bölüm 7 — JSON okunabilirlik, TR/EN anahtar paritesi,
+  12 deneyim bölümü, onaylı değer spot kontrolleri, sehir token'ları (CITY_NAME/CITY_LOC/%d/
+  PLACE_NAME), `bartin.json` dokunulmazlığı, registry kural doğrulaması ve "shared.json
+  içinde Zonguldak geçmez" invariant'ı.
+
+## Kapsam (Tur 2)
+
+`CHANGED.txt` (Tur 2: 21 dosya + Tur 3: 3 dosya = 24; Tur 2 girdileri BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu, Tur 3 girdileri `b2c6409` blob'ları; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
 
 - `plugins/hmt-central-registry/data/health-layouts/bartin/` — kalan 7 sağlık konusunun
   (health yalnız EN, medical, private_clinics, psychology, opticians, hearing_aids,
@@ -27,8 +54,9 @@ yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamam�
 - `plugins/hmt-design-center/data/restaurants/bartin{,.en}.json` + `data/shopping/bartin{,.en}.json`
   — shared'ten gelen, şehirle birebir aynı değerler slim edildi (listeler korunur)
 
-`CREATED.txt` (7 dosya): `plugins/hmt-central-registry/data/health-shared/<konu>.json`
-— tek merkezî kaynak (health/tr metinleri şehre özgü olduğundan o blok boştur)
+`CREATED.txt` (Tur 2: 7 dosya + Tur 3: 2 dosya = 9): `plugins/hmt-central-registry/data/health-shared/<konu>.json`
+— tek merkezî kaynak (health/tr metinleri şehre özgü olduğundan o blok boştur);
+Tur 3 ekleri: `plugins/hmt-central-core/modules/integrated-pilot/data/{events,places}/shared.json`
 
 Plajlar: kod değişikliği GEREKMEZ — merkezî altyapı zaten tek kaynak çalışıyor
 (`hmt-central-core/modules/integrated-pilot/data/beaches/part-0*.json` ortak havuz +

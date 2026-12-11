@@ -1,0 +1,388 @@
+{
+  "en": {
+    "experience_link_label": "Explore the guide",
+    "experience_defaults": [
+      {
+        "title": "Current programmes",
+        "text": "Check announced dates, venues, availability and admission directly with the organiser.",
+        "topic": ""
+      },
+      {
+        "title": "Festivals & traditions",
+        "text": "Explore announced local celebrations; dates from previous years are not upcoming dates.",
+        "topic": ""
+      },
+      {
+        "title": "Culture, art & theatre",
+        "text": "Check current theatre, concert and exhibition programmes before travelling.",
+        "topic": ""
+      },
+      {
+        "title": "Nature & outdoor experiences",
+        "text": "Choose accessible routes according to the weather and local conditions.",
+        "topic": "places"
+      },
+      {
+        "title": "Local heritage",
+        "text": "Explore the heritage guide for documented historical and cultural sites.",
+        "topic": "history"
+      },
+      {
+        "title": "Outdoor & waterfront experiences",
+        "text": "Choose open public spaces and approved walking routes; check access before visiting.",
+        "topic": "places"
+      },
+      {
+        "title": "Traditional crafts & workshops",
+        "text": "Contact workshops before visiting; participation and opening times vary.",
+        "topic": "shopping"
+      },
+      {
+        "title": "Local food experiences",
+        "text": "Explore local restaurants and markets; check opening times.",
+        "topic": "restaurants"
+      },
+      {
+        "title": "Children & families",
+        "text": "Check age limits, registration and accessibility for family programmes.",
+        "topic": "places"
+      },
+      {
+        "title": "Free & budget-friendly activities",
+        "text": "Check admission and transport costs before planning a visit.",
+        "topic": "places"
+      },
+      {
+        "title": "Evening experiences",
+        "text": "Check evening programmes and arrange your return transport.",
+        "topic": "transport"
+      },
+      {
+        "title": "Experiences by season",
+        "text": "Plan according to weather, season and published programmes.",
+        "topic": "places"
+      }
+    ],
+    "body": {
+      "content": "Check the current programme before visiting. The guide separates dated events from year-round experiences.' : 'Ziyaret öncesinde güncel programı kontrol edin. Rehber, tarihli etkinlikleri yıl boyunca yaşanabilecek deneyimlerden ayrı sunar.')), 'sections'=>array(\n        array('heading'=>(string)($s1['heading'] ?? ($en?'Where to check the calendar",
+      "sections": [
+        {
+          "heading": "Where to check the calendar",
+          "paragraphs": [
+            "Check the venue, time, tickets and registration with the organiser."
+          ]
+        },
+        {
+          "heading": "Plan one alternative",
+          "paragraphs": [
+            "Choose an alternative from the city guide if a programme changes."
+          ]
+        }
+      ]
+    },
+    "intro_defaults": {
+      "title": "Events, festivals and experiences in CITY_NAME",
+      "lead": "Explore the city through its published programmes and local experiences.' : 'Şehri yayımlanmış programlar ve yerel deneyimlerle keşfedin.')));\n    $out = '<section id=\"hmt-events-editorial-intro\" aria-label=\"'.esc_attr($title).'\" data-hmt-motif-version=\"0.2.0\"><div class=\"hmt-e-motif-surface\"><div class=\"hmt-e-motif-mark hmt-e-motif-mark--tl\" aria-hidden=\"true\"></div><div class=\"hmt-e-motif-mark hmt-e-motif-mark--br\" aria-hidden=\"true\"></div><div class=\"hmt-e-motif-ribbon\" aria-hidden=\"true\"><i></i><i></i><i></i></div><div class=\"hmt-e-eyebrow\"><span class=\"hmt-e-eyebrow-symbol\" aria-hidden=\"true\">✦</span> '.esc_html($cd['intro_eyebrow'] ?? $cn).'</div><h2>'.esc_html($title).'</h2><p class=\"hmt-e-lead\">'.esc_html($lead).'</p>';\n    foreach ((array)($cd['intro_context'] ?? array()) as $p) $out .= '<p class=\"hmt-e-context\">'.esc_html($p).'</p>';\n    $out .= '<div class=\"hmt-e-motif-rule\" aria-hidden=\"true\"><span></span><i>◆</i><span></span></div></div><div class=\"hmt-e-grid\">';\n    foreach ((array)($cd['panels'] ?? ($id['panels'] ?? array(array('kicker'=>$en?'CULTURE & ART",
+      "panels": [
+        {
+          "kicker": "CULTURE & ART",
+          "title": "Local programmes",
+          "text": "Check official announcements."
+        },
+        {
+          "kicker": "EXPERIENCES",
+          "title": "Explore the guide",
+          "text": "Choose experiences suited to your visit."
+        }
+      ],
+      "foot_note": "Dates and admission may change."
+    },
+    "records": {
+      "venue_label": "Venue: ",
+      "past_passed_note": "The announced date has passed; occurrence is not independently confirmed.",
+      "date_verify_note": "Date requires verification.",
+      "source_link_label": "Source / announcement",
+      "group_past": "Past programmes",
+      "group_recurring": "Date not announced",
+      "group_future": "Announced dates — verify before visiting",
+      "empty_note": "No dated records are available in the guide yet."
+    },
+    "render": {
+      "eyebrow": "EVENTS & EXPERIENCES",
+      "intro_title": "Join the Rhythm of the City",
+      "intro_lead": "Find an experience suited to your visit.",
+      "gallery_labels": [
+        "gallery_labels",
+        "Festivals",
+        "Culture & art"
+      ],
+      "gallery_titles": [
+        "gallery_titles",
+        "Moments shared together",
+        "Lights of the stage"
+      ],
+      "illustrative_note": "Illustrative image; not a documented local event",
+      "illustrative_short": "Illustrative image",
+      "more_eyebrow": "KEEP EXPLORING",
+      "more_lead": "Discover different ways to enjoy your visit.",
+      "more_title": "More Experiences to Enjoy in CITY_NAME",
+      "seasons_eyebrow": "EVENINGS AND ALL FOUR SEASONS",
+      "seasons_title": "Any Time of Day, Any Season of the Year",
+      "seasons_lead": "Plan around the season and current announcements.",
+      "audience_label": "Who is it for?",
+      "seasons_defaults": [
+        "seasons",
+        "seasons_defaults",
+        "Spring walks if conditions allow.",
+        "Summer outdoor programmes if announced.",
+        "Autumn nature visits.",
+        "Winter indoor programmes.",
+        "Koşullar uygunsa ilkbahar yürüyüşleri.",
+        "İlan edilmiş yaz açık hava programları.",
+        "Sonbahar doğa ziyaretleri.",
+        "Kış kapalı alan programları.",
+        "season_names",
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter",
+        "İlkbahar",
+        "Yaz",
+        "Sonbahar",
+        "Kış",
+        "season_months",
+        "March–May",
+        "June–August"
+      ],
+      "season_names": [
+        "season_names",
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter",
+        "İlkbahar",
+        "Yaz",
+        "Sonbahar",
+        "Kış",
+        "season_months",
+        "March–May",
+        "June–August",
+        "September–November",
+        "December–February",
+        "Mart–Mayıs",
+        "Haziran–Ağustos",
+        "Eylül–Kasım"
+      ],
+      "season_months": [
+        "season_months",
+        "March–May",
+        "June–August",
+        "September–November",
+        "December–February",
+        "Mart–Mayıs",
+        "Haziran–Ağustos",
+        "Eylül–Kasım",
+        "Aralık–Şubat",
+        "<div class=\"hmt-e3-seasons\">",
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    }
+  },
+  "tr": {
+    "experience_link_label": "Rehberi keşfet",
+    "experience_defaults": [
+      {
+        "title": "Güncel programlar",
+        "text": "İlan edilen tarih, mekân, bilet ve katılım koşullarını organizatörden doğrulayın.",
+        "topic": ""
+      },
+      {
+        "title": "Festivaller ve geleneksel şenlikler",
+        "text": "Yerel şenlik duyurularını takip edin; geçmiş yılların tarihleri yaklaşan program değildir.",
+        "topic": ""
+      },
+      {
+        "title": "Kültür, sanat ve sahne etkinlikleri",
+        "text": "Tiyatro, konser ve sergi programlarını yola çıkmadan kontrol edin.",
+        "topic": ""
+      },
+      {
+        "title": "Doğa, macera ve açık hava deneyimleri",
+        "text": "Hava ve yerel koşullara uygun, erişime açık rotaları seçin.",
+        "topic": "places"
+      },
+      {
+        "title": "Yerel miras ve kültür",
+        "text": "Doğrulanmış tarihî ve kültürel noktalar için şehir rehberini inceleyin.",
+        "topic": "history"
+      },
+      {
+        "title": "Açık hava ve su kıyısı deneyimleri",
+        "text": "Erişime açık kamusal alanları ve yürüyüş rotalarını seçin.",
+        "topic": "places"
+      },
+      {
+        "title": "Geleneksel el sanatları ve atölyeler",
+        "text": "Atölyelerle önceden iletişime geçin; katılım ve açık saatler değişebilir.",
+        "topic": "shopping"
+      },
+      {
+        "title": "Yöresel lezzet deneyimleri",
+        "text": "Yerel restoran ve pazarları keşfedin; açık saatleri kontrol edin.",
+        "topic": "restaurants"
+      },
+      {
+        "title": "Çocuklar ve aileler için etkinlikler",
+        "text": "Aile programlarının yaş sınırını, kayıt ve erişilebilirlik şartlarını kontrol edin.",
+        "topic": "places"
+      },
+      {
+        "title": "Ücretsiz ve bütçe dostu etkinlikler",
+        "text": "Giriş ve ulaşım ücretlerini ziyaret öncesi öğrenin.",
+        "topic": "places"
+      },
+      {
+        "title": "Akşam deneyimleri",
+        "text": "Akşam programını ve dönüş ulaşımını önceden planlayın.",
+        "topic": "transport"
+      },
+      {
+        "title": "Mevsimlere göre deneyimler",
+        "text": "Hava durumuna, mevsime ve yayımlanmış programlara göre plan yapın.",
+        "topic": "places"
+      }
+    ],
+    "body": {
+      "content": "Takvimi nereden takip etmeli?",
+      "sections": [
+        {
+          "heading": "Takvimi nereden takip etmeli?",
+          "paragraphs": [
+            "Mekânı, saati, bileti ve kayıt koşullarını organizatörden doğrulayın."
+          ]
+        },
+        {
+          "heading": "Boş kalan zamana bir deneyim seçin",
+          "paragraphs": [
+            "Program değişirse şehir rehberinden alternatif bir keşif seçin."
+          ]
+        }
+      ]
+    },
+    "intro_defaults": {
+      "title": "CITY_NAME · Etkinlikler, Festivaller ve Deneyimler",
+      "lead": "KÜLTÜR & SANAT",
+      "panels": [
+        {
+          "kicker": "KÜLTÜR & SANAT",
+          "title": "Yerel programlar",
+          "text": "Resmî duyuruları takip edin."
+        },
+        {
+          "kicker": "DENEYİMLER",
+          "title": "Rehberi keşfedin",
+          "text": "Ziyaretinize uygun deneyimleri seçin."
+        }
+      ],
+      "foot_note": "Tarihler ve katılım koşulları değişebilir."
+    },
+    "records": {
+      "venue_label": "Yer: ",
+      "past_passed_note": "İlan edilen tarih geçti; etkinliğin gerçekleştiği ayrıca doğrulanmadı.",
+      "date_verify_note": "Tarih doğrulanmalı.",
+      "source_link_label": "Kaynak / duyuru",
+      "group_past": "Geçmiş programlar",
+      "group_recurring": "Tarihi açıklanmayanlar",
+      "group_future": "İlan edilmiş tarihler — ziyaret öncesi doğrulayın",
+      "empty_note": "Rehberde henüz tarihli etkinlik kaydı bulunmuyor."
+    },
+    "render": {
+      "eyebrow": "ETKİNLİK & DENEYİMLER",
+      "intro_title": "Şehrin Ritmine Katıl",
+      "intro_lead": "Ziyaretinize uygun deneyimleri keşfedin.",
+      "gallery_labels": [
+        "Nature & discovery",
+        "Festivaller",
+        "Kültür & sanat",
+        "Doğa & keşif"
+      ],
+      "gallery_titles": [
+        "The green side of the city",
+        "Birlikte yaşanan anlar",
+        "Sahnenin ışıkları",
+        "Şehrin yeşil yüzü"
+      ],
+      "illustrative_note": "Temsilî görsel; belgelenmiş yerel etkinlik fotoğrafı değildir",
+      "illustrative_short": "Temsilî görsel",
+      "more_eyebrow": "KEŞFETMEYE DEVAM ET",
+      "more_lead": "Ziyaretinizi farklı deneyimlerle zenginleştirin.",
+      "more_title": "CITY_LOC Yaşayabileceğiniz Başka Deneyimler",
+      "seasons_eyebrow": "AKŞAM & DÖRT MEVSİM",
+      "seasons_title": "Günün Her Saatinde, Yılın Her Mevsiminde",
+      "seasons_lead": "Mevsime ve güncel duyurulara göre plan yapın.",
+      "audience_label": "Kimler için?",
+      "seasons_defaults": [
+        "September–November",
+        "December–February",
+        "Mart–Mayıs",
+        "Haziran–Ağustos",
+        "Eylül–Kasım",
+        "Aralık–Şubat",
+        "<div class=\"hmt-e3-seasons\">",
+        "spring",
+        "summer",
+        "autumn",
+        "winter",
+        "<div class=\"hmt-e3-season hmt-e3-season--",
+        "\"><span aria-hidden=\"true\">",
+        "✿",
+        "☀",
+        "❧",
+        "❄",
+        "</span><div><strong>",
+        "</strong><small>",
+        "</small><p>",
+        "",
+        "</p></div></div>",
+        "</div>"
+      ],
+      "season_names": [
+        "Aralık–Şubat",
+        "<div class=\"hmt-e3-seasons\">",
+        "spring",
+        "summer",
+        "autumn",
+        "winter",
+        "<div class=\"hmt-e3-season hmt-e3-season--",
+        "\"><span aria-hidden=\"true\">",
+        "✿",
+        "☀",
+        "❧",
+        "❄",
+        "</span><div><strong>",
+        "</strong><small>",
+        "</small><p>",
+        "",
+        "</p></div></div>",
+        "</div>"
+      ],
+      "season_months": [
+        "winter",
+        "<div class=\"hmt-e3-season hmt-e3-season--",
+        "\"><span aria-hidden=\"true\">",
+        "✿",
+        "☀",
+        "❧",
+        "❄",
+        "</span><div><strong>",
+        "</strong><small>",
+        "</small><p>",
+        "",
+        "</p></div></div>",
+        "</div>"
+      ]
+    }
+  }
+}

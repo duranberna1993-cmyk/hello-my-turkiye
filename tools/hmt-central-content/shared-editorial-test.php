@@ -420,6 +420,135 @@ if (function_exists('hmt_dc_shared_merge') && function_exists('hmt_dc_shared_mer
     echo "FAIL hmt_dc_shared_merge tanimli degil\n";
 }
 
+/* ------------------------------------------------------------------ */
+/* 7) PART 3A: Gezilecek Yerler + Etkinlikler ortak metinleri,         */
+/*    ulasim denetimi, registry konu yonlendirme kurali                */
+/* ------------------------------------------------------------------ */
+
+function check_key_parity(array $tr, array $en, string $path, int $depth = 0): array {
+    $bad = array();
+    $kt = array_keys($tr); $ke = array_keys($en);
+    sort($kt); sort($ke);
+    if ($kt !== $ke) { $bad[] = $path . ' (tr: ' . implode(',', $kt) . ' | en: ' . implode(',', $ke) . ')'; }
+    foreach ($tr as $k => $v) {
+        if (!isset($en[$k])) { continue; }
+        if (is_array($v) && is_array($en[$k])) {
+            $bad = array_merge($bad, check_key_parity($v, $en[$k], $path . '/' . $k, $depth + 1));
+        } elseif (is_array($v) !== is_array($en[$k])) {
+            $bad[] = $path . '/' . $k . ' (tur uyusmazligi)';
+        }
+    }
+    return $bad;
+}
+
+$data_dir = $base . '/plugins/hmt-central-core/modules/integrated-pilot/data';
+$ev_shared = read_json($data_dir . '/events/shared.json');
+$pl_shared = read_json($data_dir . '/places/shared.json');
+check(is_array($ev_shared) && isset($ev_shared['tr'], $ev_shared['en']),
+    'events/shared.json tr/en bloklari mevcut');
+check(is_array($pl_shared) && isset($pl_shared['tr'], $pl_shared['en']),
+    'places/shared.json tr/en bloklari mevcut');
+
+foreach (array('events' => $ev_shared, 'places' => $pl_shared) as $sj_name => $sj) {
+    if (!is_array($sj) || !isset($sj['tr'], $sj['en']) || !is_array($sj['tr']) || !is_array($sj['en'])) { continue; }
+    $parity = check_key_parity($sj['tr'], $sj['en'], $sj_name);
+    check($parity === array(), $sj_name . ' shared.json TR/EN anahtar paritesi' . ($parity ? ': ' . implode('; ', array_slice($parity, 0, 3)) : ''));
+}
+
+if (is_array($ev_shared)) {
+    $ev_topics_ref = array('','','','places','history','places','shopping','restaurants','places','places','transport','places');
+    foreach (array('tr', 'en') as $lang) {
+        $defaults = is_array($ev_shared[$lang]['experience_defaults'] ?? null) ? $ev_shared[$lang]['experience_defaults'] : array();
+        $ok12 = count($defaults) === 12;
+        foreach ($defaults as $d) {
+            if (!is_array($d) || !isset($d['title'], $d['text'], $d['topic']) || (string) $d['title'] === '' || (string) $d['text'] === '') { $ok12 = false; break; }
+        }
+        check($ok12, "events $lang: 12 deneyim bolumu (title/text/topic) dolu");
+        $got_topics = array_map(static function ($d) { return is_array($d) ? (string) ($d['topic'] ?? '') : ''; }, $defaults);
+        check($got_topics === $ev_topics_ref, "events $lang: konu sirasi onayli referansla ayni");
+    }
+    $ev_ok = isset($ev_shared['tr']['intro_defaults']['title'], $ev_shared['en']['intro_defaults']['title'])
+        && strpos((string) $ev_shared['tr']['intro_defaults']['title'], 'CITY_NAME') !== false
+        && strpos((string) $ev_shared['en']['intro_defaults']['title'], 'CITY_NAME') !== false
+        && strpos((string) ($ev_shared['tr']['render']['more_title'] ?? ''), 'CITY_LOC') !== false
+        && strpos((string) ($ev_shared['en']['render']['more_title'] ?? ''), 'CITY_NAME') !== false;
+    check($ev_ok, 'events shared.json sehir tokenlari (CITY_NAME/CITY_LOC) mevcut');
+    $spot_ok = (string) ($ev_shared['tr']['experience_defaults'][2]['title'] ?? '') === 'Kültür, sanat ve sahne etkinlikleri'
+        && (string) ($ev_shared['en']['experience_defaults'][2]['title'] ?? '') === 'Culture, art & theatre'
+        && (string) ($ev_shared['tr']['render']['intro_title'] ?? '') === 'Şehrin Ritmine Katıl'
+        && (string) ($ev_shared['en']['render']['intro_title'] ?? '') === 'Join the Rhythm of the City'
+        && (string) ($ev_shared['tr']['records']['group_future'] ?? '') === 'İlan edilmiş tarihler — ziyaret öncesi doğrulayın';
+    check($spot_ok, 'events shared.json onayli deger spot kontrolleri (TR/EN)');
+}
+
+if (is_array($pl_shared)) {
+    $pl_ok = isset($pl_shared['tr']['categories'], $pl_shared['en']['categories'])
+        && count($pl_shared['tr']['categories']) === 6 && count($pl_shared['en']['categories']) === 6
+        && array_keys($pl_shared['tr']['categories']) === array_keys($pl_shared['en']['categories'])
+        && (string) ($pl_shared['tr']['categories']['museum'] ?? '') === 'Müze'
+        && (string) ($pl_shared['en']['categories']['museum'] ?? '') === 'Museum'
+        && strpos((string) ($pl_shared['tr']['count_title'] ?? ''), '%d') !== false
+        && strpos((string) ($pl_shared['en']['count_title'] ?? ''), '%d') !== false
+        && strpos((string) ($pl_shared['tr']['intro_shared'] ?? ''), 'CITY_NAME') !== false
+        && strpos((string) ($pl_shared['en']['intro_shared'] ?? ''), 'CITY_NAME') !== false
+        && strpos((string) ($pl_shared['tr']['illustrative_alt'] ?? ''), 'PLACE_NAME') !== false;
+    check($pl_ok, 'places shared.json kategoriler/tokenlar (%d, CITY_NAME, PLACE_NAME) mevcut');
+    $spot_ok = (string) ($pl_shared['tr']['selection_planner'] ?? '') === 'Tatil Planlayıcıya Git'
+        && (string) ($pl_shared['en']['selection_planner'] ?? '') === 'Open Holiday Planner'
+        && (string) ($pl_shared['tr']['action_directions'] ?? '') === 'Yol Tarifi';
+    check($spot_ok, 'places shared.json onayli deger spot kontrolleri (TR/EN)');
+}
+
+$zng_in_shared = '';
+foreach (array('events' => $ev_shared, 'places' => $pl_shared) as $sj_name => $sj) {
+    if (is_array($sj) && stripos(json_encode($sj, JSON_UNESCAPED_UNICODE), 'zonguldak') !== false) {
+        $zng_in_shared .= $sj_name . ' ';
+    }
+}
+check($zng_in_shared === '', 'shared.jsonlarda Zonguldak ozel metin yok (il koruma invarianti)');
+
+$zng_branch_ok = true;
+$places_php = $base . '/plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php';
+$events_php = $base . '/plugins/hmt-events-editorial-only/hmt-events-editorial-only.php';
+$places_src = is_readable($places_php) ? (string) file_get_contents($places_php) : '';
+$events_src = is_readable($events_php) ? (string) file_get_contents($events_php) : '';
+if (strpos($places_src, 'Madencilik miras') === false || strpos($places_src, 'Zonguldak Merkez’den yakla') === false
+    || strpos($places_src, 'function hmt_places_common_texts') === false) {
+    $zng_branch_ok = false;
+}
+foreach (array('assets/events-intro-server.html', 'assets/events-first-five-server.html', 'assets/events-next-five-server.html', 'assets/events-last-two-server.html', 'assets/events-en-server.html') as $zng_asset) {
+    if (!is_file($base . '/plugins/hmt-events-editorial-only/' . $zng_asset)) { $zng_branch_ok = false; }
+}
+if (strpos($events_src, "'zonguldak'") === false || strpos($events_src, 'events-en-server.html') === false
+    || strpos($events_src, 'function hmt_events_shared_texts') === false) {
+    $zng_branch_ok = false;
+}
+$transport_php = $base . '/plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php';
+$transport_before = '84d7bbcf874246e28110513e2691e35f4b0261e1a6dd24b55275836b963340b4';
+$transport_hash = is_file($transport_php) ? hash_file('sha256', $transport_php) : '';
+check($zng_branch_ok, 'Zonguldak ozgun dallar ve server-HTML rotasi degismeden korundu (events+places)');
+check($transport_hash === $transport_before, 'ulasim eklentisi audit-only: kaynak dosya hash degismedi');
+
+$registry = read_json($base . '/plugins/hmt-central-registry/data/registry.json');
+$rules = is_array($registry) ? ($registry['topic_routing_rules'] ?? null) : null;
+$rules_ok = is_array($registry) && ($registry['version'] ?? null) === 1 && is_array($rules)
+    && ($rules['coastal_topic'] ?? '') === 'beaches'
+    && ($rules['inland_topic'] ?? '') === 'nature_water_routes'
+    && (string) ($rules['inland_topic_label']['tr'] ?? '') === 'Doğa & Su Rotaları'
+    && (string) ($rules['inland_topic_label']['en'] ?? '') === 'Nature & Water Routes'
+    && is_array($rules['coastal_provinces'] ?? null) && count($rules['coastal_provinces']) === 27;
+if ($rules_ok) {
+    foreach ($rules['coastal_provinces'] as $cp) {
+        if (!isset($registry['provinces'][$cp])) { $rules_ok = false; break; }
+    }
+}
+check($rules_ok, 'registry topic_routing_rules: 27 kiyi ili gecerli slug, kiyi disi Doganin & Su Rotalari, konu kaldirilmaz');
+
+$bartin_events = read_json($data_dir . '/events/bartin.json');
+$bartin_places = read_json($data_dir . '/places/bartin.json');
+check(is_array($bartin_events) && !empty($bartin_events['tr']) && is_array($bartin_places) && !empty($bartin_places['tr']),
+    'bartin.json sehir verileri (events+places) yerinde ve dolu; onayli sehir icerigi korunuyor');
+
 echo "-----\n";
 echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
 exit($failures === 0 ? 0 : 1);

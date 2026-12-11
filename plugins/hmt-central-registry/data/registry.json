@@ -1832,5 +1832,43 @@
                 }
             }
         }
+    },
+    "topic_routing_rules": {
+        "rule": "81 ilde konu asla kaldirilmaz; kiyi ilinde Deniz & Plajlar (beaches), kiyisi olmayan ilde Doga & Su Rotalari (nature_water_routes) kullanilir.",
+        "coastal_topic": "beaches",
+        "inland_topic": "nature_water_routes",
+        "inland_topic_label": {
+            "tr": "Doğa & Su Rotaları",
+            "en": "Nature & Water Routes"
+        },
+        "coastal_provinces": [
+            "adana",
+            "antalya",
+            "artvin",
+            "aydin",
+            "balikesir",
+            "bartin",
+            "bursa",
+            "canakkale",
+            "duzce",
+            "edirne",
+            "giresun",
+            "hatay",
+            "istanbul",
+            "izmir",
+            "kastamonu",
+            "kocaeli",
+            "kirklareli",
+            "mersin",
+            "mugla",
+            "ordu",
+            "rize",
+            "samsun",
+            "sinop",
+            "tekirdag",
+            "trabzon",
+            "yalova",
+            "zonguldak"
+        ]
     }
 }
