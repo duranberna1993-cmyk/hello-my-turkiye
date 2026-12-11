@@ -397,6 +397,24 @@ if (function_exists('hmt_dc_shared_merge') && function_exists('hmt_dc_shared_mer
     $merged_l2 = hmt_dc_shared_merge($shared_l, $city_l);
     check($merged_l2['editorial'] === array(array('g' => 9)) && $merged_l2['seo'] == array('a' => 'x', 'b' => 'z'),
         'alisveris merge sentetik: liste butun, sozluk dolgulu');
+
+    // PHP'de JSON "{}" ve "[]" decode'u ayirt edilemez boş array'dir;
+    // şehir değeri boş array + shared değeri sözlük ise shared'ten dolmalı.
+    $merged_empty_obj = hmt_dc_shared_merge(
+        array('seo' => array('title' => 'S', 'desc' => 'D')),
+        array('seo' => array())
+    );
+    check(($merged_empty_obj['seo']['title'] ?? null) === 'S'
+        && ($merged_empty_obj['seo']['desc'] ?? null) === 'D'
+        && count($merged_empty_obj['seo']) === 2,
+        'merge sentetik: bos JSON nesnesi ("{}" decode) shared sozlukten dolar');
+
+    $merged_empty_list = hmt_dc_shared_merge(
+        array('tips' => array(array('g' => 1))),
+        array('tips' => array())
+    );
+    check($merged_empty_list['tips'] === array(),
+        'merge sentetik: bilinclu bos sehir listesi butun olarak korunur');
 } else {
     $failures++;
     echo "FAIL hmt_dc_shared_merge tanimli degil\n";

@@ -41,7 +41,8 @@ if (!function_exists('hmt_dc_shared_merge')) {
             if (!array_key_exists($key, $city)) {
                 $city[$key] = $value;
             } elseif (is_array($value) && is_array($city[$key])
-                && !hmt_dc_shared_is_list($value) && !hmt_dc_shared_is_list($city[$key])) {
+                && !hmt_dc_shared_is_list($value)
+                && (!hmt_dc_shared_is_list($city[$key]) || $city[$key] === array())) {
                 $city[$key] = hmt_dc_shared_merge($value, $city[$key]);
             }
         }
