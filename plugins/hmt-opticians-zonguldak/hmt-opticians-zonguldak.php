@@ -15,7 +15,7 @@ function hmt_opticians_zonguldak_target() {
 add_action('wp_enqueue_scripts',function(){
  if(!hmt_opticians_zonguldak_target())return;
  $asset=plugin_dir_url(__FILE__).'assets/';
- wp_enqueue_style('hmt-opticians-zonguldak',$asset.'opticians.css',array(),'1.0.3');
+ wp_enqueue_style('hmt-opticians-zonguldak',$asset.'opticians.css',array(),'1.0.4');
  wp_enqueue_script('hmt-opticians-zonguldak',$asset.'opticians.js',array(),'1.0.2',true);
 },99);
 add_filter('rank_math/frontend/title',function($v){return hmt_opticians_zonguldak_target()?'Zonguldak Optikler ve Gözlükçüler | Cam, Çerçeve ve SGK Rehberi':$v;},99);

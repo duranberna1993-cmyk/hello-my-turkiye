@@ -121,19 +121,3 @@ body.hmt-registry-health-shared .hmtip--topic > .hmtmotion__cover > .hmtmotion__
     text-align: start !important;
     overflow-wrap: anywhere;
 }
-
-/* The legacy topic stylesheets end with light background overrides while the
-   same selectors force white headings, leaving white-on-cream banners on the
-   shared guides. One deterministic dark backdrop keeps every topic and both
-   languages readable without editing the per-topic assets or the central
-   banner file. Shared-city pages only; the bespoke Zonguldak design never
-   carries the hmt-registry-health-shared body class. */
-body.hmt-registry-health-shared .hmtip--topic [class*="-native-banner"] {
-    background: linear-gradient(135deg, #a3263a, #7c2340) !important;
-    border-color: #b3455d !important;
-    color: #fffaf7 !important;
-}
-
-body.hmt-registry-health-shared .hmtip--topic [class*="-native-banner"] :is(h1, h2, h3, p, span, strong) {
-    color: #fffaf7 !important;
-}

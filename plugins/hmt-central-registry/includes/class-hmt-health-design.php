@@ -24,7 +24,7 @@ final class HMT_Registry_Health_Design {
                 return $classes;
             });
             wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin_file),
-                array(), '0.4.4');
+                array(), '0.4.3');
         }, 2000);
     }
 

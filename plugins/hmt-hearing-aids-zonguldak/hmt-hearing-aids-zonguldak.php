@@ -14,7 +14,7 @@ function hmt_hearing_aids_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
     if (!hmt_hearing_aids_zonguldak_target()) return;
     $asset=plugin_dir_url(__FILE__).'assets/';
-    wp_enqueue_style('hmt-hearing-aids-zonguldak', $asset.'hearing.css', array(), '1.0.1');
+    wp_enqueue_style('hmt-hearing-aids-zonguldak', $asset.'hearing.css', array(), '1.0.2');
     wp_enqueue_script('hmt-hearing-aids-zonguldak', $asset.'hearing.js', array(), '1.0.0', true);
 },99);
 add_filter('rank_math/frontend/title', function($v){return hmt_hearing_aids_zonguldak_target()?'Zonguldak İşitme Cihazı Merkezleri | SGK ve Uygulama Rehberi':$v;},99);

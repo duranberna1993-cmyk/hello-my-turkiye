@@ -1,3 +1,7 @@
 plugins/hmt-central-registry/includes/class-hmt-health-first-content.php
-plugins/hmt-central-registry/includes/class-hmt-health-design.php
-plugins/hmt-central-registry/assets/health-guides.css
+plugins/hmt-psychology-zonguldak/assets/psychology.css
+plugins/hmt-psychology-zonguldak/hmt-psychology-zonguldak.php
+plugins/hmt-hearing-aids-zonguldak/assets/hearing.css
+plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php
+plugins/hmt-opticians-zonguldak/assets/opticians.css
+plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php

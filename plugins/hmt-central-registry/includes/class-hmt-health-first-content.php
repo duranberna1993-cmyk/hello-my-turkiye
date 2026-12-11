@@ -17,9 +17,9 @@ final class HMT_Registry_Health_First_Content {
         'medical' => array('handle' => 'hmt-medical-zonguldak', 'plugin' => 'hmt-medical-zonguldak', 'file' => 'medical.css', 'version' => '1.2.7-cover'),
         'pharmacies' => array('handle' => 'hmt-pharmacies-zonguldak', 'plugin' => 'hmt-pharmacies-zonguldak', 'file' => 'pharmacies.css', 'version' => '1.0.7'),
         'private_clinics' => array('handle' => 'hmt-zng-private-clinics', 'plugin' => 'hmt-private-clinics-zonguldak', 'file' => 'clinics.css', 'version' => '1.0.2'),
-        'psychology' => array('handle' => 'hmt-psychology-zonguldak', 'plugin' => 'hmt-psychology-zonguldak', 'file' => 'psychology.css', 'version' => '1.0.2'),
-        'opticians' => array('handle' => 'hmt-opticians-zonguldak', 'plugin' => 'hmt-opticians-zonguldak', 'file' => 'opticians.css', 'version' => '1.0.3'),
-        'hearing_aids' => array('handle' => 'hmt-hearing-aids-zonguldak', 'plugin' => 'hmt-hearing-aids-zonguldak', 'file' => 'hearing.css', 'version' => '1.0.1'),
+        'psychology' => array('handle' => 'hmt-psychology-zonguldak', 'plugin' => 'hmt-psychology-zonguldak', 'file' => 'psychology.css', 'version' => '1.0.3'),
+        'opticians' => array('handle' => 'hmt-opticians-zonguldak', 'plugin' => 'hmt-opticians-zonguldak', 'file' => 'opticians.css', 'version' => '1.0.4'),
+        'hearing_aids' => array('handle' => 'hmt-hearing-aids-zonguldak', 'plugin' => 'hmt-hearing-aids-zonguldak', 'file' => 'hearing.css', 'version' => '1.0.2'),
         'dentistry' => array('handle' => 'hmt-dentistry-zonguldak', 'plugin' => 'hmt-dentistry-zonguldak', 'file' => 'dentistry.css', 'version' => '1.0.1'),
     );
 
@@ -652,7 +652,7 @@ final class HMT_Registry_Health_First_Content {
     private static function enqueue_common_style(): void {
         if (function_exists('wp_enqueue_style') && function_exists('plugins_url')) {
             $plugin = dirname(__DIR__) . '/hmt-central-registry.php';
-            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.4');
+            wp_enqueue_style('hmt-registry-health', plugins_url('assets/health-guides.css', $plugin), array(), '0.4.3');
         }
     }
 
