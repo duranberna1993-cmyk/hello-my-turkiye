@@ -212,15 +212,15 @@ body.hmt-econ-premium .hmtip--topic .hmt-econ-fineprint a.hmt-econ-link {
 body.hmt-econ-premium .hmtip--topic .hmt-econ-fineprint a.hmt-econ-link:hover {
   background:transparent!important;color:#a3263a!important;transform:none!important;
 }/* Harmonize the EXISTING native promotional areas and directory with health.
-   Existing records and banners remain their original DOM nodes and data. */body.hmt-econ-premium .hmtip--topic{
+   Existing records and banners remain their original DOM nodes and data. */body.hmt-econ-premium .hmtip--topic .hmtcb-zone{
   max-width:1300px;margin:24px auto!important;
   border-radius:20px;padding:24px 22px;background:linear-gradient(135deg,#fff5f0,#fffaf6);
   border:1px solid #e8cbd0;box-shadow:0 9px 21px rgba(85,28,45,.045);
-}body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card{
   background:#fffdfa!important;border:1px solid #e7c6ce!important;
   border-radius:15px!important;box-shadow:0 8px 18px rgba(97,36,53,.065)!important;
   transition:transform .28s ease,box-shadow .28s ease!important;
-}body.hmt-econ-premium .hmtip--topic :hover{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card:hover{
   transform:translateY(-5px);box-shadow:0 17px 28px rgba(97,36,53,.13)!important;
 }body.hmt-econ-premium .hmtip--topic .hmtfood {max-width:1300px;margin-inline:auto}body.hmt-econ-premium .hmtip--topic .hmtfood__filter {
   background:#fff8f4!important;border:1px solid #e7c3cb!important;border-radius:17px!important;
@@ -327,7 +327,7 @@ body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial .hmt-econ-company--photo
   color:#fff!important;background:#a3263a!important;border:1px solid rgba(255,255,255,.6)!important;
   text-decoration:none!important;padding:9px 12px!important;
   border-radius:8px!important;font-size:12px!important;
-}body.hmt-econ-premium .hmtip--topic .hmt-econ-company__inner {max-width:100%!important}/* Native Central Banners — Health uses a burgundy patterned envelope. */body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmt-econ-company__inner {max-width:100%!important}/* Native Central Banners — Health uses a burgundy patterned envelope. */body.hmt-econ-premium .hmtip--topic .hmtcb-zone{
   position:relative;isolation:isolate;overflow:hidden;
   width:min(calc(100% - 20px),1300px)!important;
   margin:14px auto 22px!important;padding:22px!important;
@@ -336,37 +336,37 @@ body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial .hmt-econ-company--photo
   background-image:linear-gradient(120deg,rgba(255,255,255,.1),transparent 55%),
   repeating-linear-gradient(137deg,rgba(255,255,255,.035) 0 1px,transparent 1px 22px)!important;
   box-shadow:0 16px 30px rgba(87,26,44,.13)!important;
-}body.hmt-econ-premium .hmtip--topic ::before{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone::before{
   content:"";position:absolute;right:18px;top:15px;
   width:140px;height:140px;opacity:.11;pointer-events:none;
   background:url('motifs/factory.svg') center/contain no-repeat;
   filter:brightness(0) invert(1);
-}body.hmt-econ-premium .hmtip--topic ::before{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone--bottom::before{
   background-image:url('motifs/chamber.svg');
-}body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head{
   position:relative;z-index:1;
-}body.hmt-econ-premium .hmtip--topic :is(h2,p,span,strong),body.hmt-econ-premium .hmtip--topic >h2{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > :is(h2,p,span,strong){
   color:#fffaf6!important;text-shadow:none!important;
-}body.hmt-econ-premium .hmtip--topic :is(h2,h2),body.hmt-econ-premium .hmtip--topic >h2{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > h2{
   font:800 clamp(23px,2.25vw,32px)/1.25 'Tienne',Georgia,serif!important;
   margin:4px 0 8px!important;letter-spacing:-.02em!important;
-}body.hmt-econ-premium .hmtip--topic :is(p,p){
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > p{
   font-size:13px!important;line-height:1.58!important;
-}body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card{
   position:relative;overflow:hidden;
   background:linear-gradient(145deg,#fffaf6,#f5e9eb)!important;
   border:1px solid #dfc1c9!important;border-radius:16px!important;
   box-shadow:0 8px 18px rgba(40,13,28,.16)!important;
   color:#452a34!important;
-}body.hmt-econ-premium .hmtip--topic ::after{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card::after{
   content:"";position:absolute;right:-20px;bottom:-25px;
   width:130px;height:130px;opacity:.07;pointer-events:none;
   background:url('motifs/factory.svg') center/contain no-repeat;
-}body.hmt-econ-premium .hmtip--topic :nth-child(2)::after{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card:nth-child(2)::after{
   background-image:url('motifs/industry.svg');
-}body.hmt-econ-premium .hmtip--topic :nth-child(3)::after{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card:nth-child(3)::after{
   background-image:url('motifs/chamber.svg');
-}body.hmt-econ-premium .hmtip--topic :is(h3,p,span){
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card .hmtcb-body > :is(h3,p,span){
   color:#563340!important;
 }/* Directory is one integrated Health-like discovery area, not detached pills. */body.hmt-econ-premium .hmtip--topic .hmtfood {
   width:min(calc(100% - 20px),1300px)!important;
@@ -414,7 +414,7 @@ body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial .hmt-econ-company--photo
   margin:13px 25px;font:400 11px/1.7 system-ui,sans-serif;color:#66535c;
 }body.hmt-econ-premium .hmtip--topic .hmt-econ-photo-attribution a {
   color:#8c3147;text-decoration:underline;text-underline-offset:2px;
-}@media(max-width:800px){body.hmt-econ-premium .hmtip--topic .hmt-econ-company-grid {grid-template-columns:1fr!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo {min-height:310px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial {width:100%!important}body.hmt-econ-premium .hmtip--topic{padding:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood {padding:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter-row>strong {min-width:100%;}}@media(max-width:490px){body.hmt-econ-premium .hmtip--topic .hmt-econ-section {padding:18px 14px!important;margin:10px 0 15px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo {min-height:360px!important;padding:18px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo p {font-size:12px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter {padding:12px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter :is(button,.hmtfood__pills button) {font-size:12px!important;padding:7px 10px!important}}/* 1.1.3 — compact district + OSB cards, no duplicate district section. */body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-grid {
+}@media(max-width:800px){body.hmt-econ-premium .hmtip--topic .hmt-econ-company-grid {grid-template-columns:1fr!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo {min-height:310px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial {width:100%!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone{padding:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood {padding:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter-row>strong {min-width:100%;}}@media(max-width:490px){body.hmt-econ-premium .hmtip--topic .hmt-econ-section {padding:18px 14px!important;margin:10px 0 15px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo {min-height:360px!important;padding:18px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-company--photo p {font-size:12px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter {padding:12px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__filter :is(button,.hmtfood__pills button) {font-size:12px!important;padding:7px 10px!important}}/* 1.1.3 — compact district + OSB cards, no duplicate district section. */body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-grid {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;z-index:2;
 }body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card {
   position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:9px;
@@ -427,22 +427,22 @@ body.hmt-econ-premium .hmtip--topic .hmt-econ-editorial .hmt-econ-company--photo
 }body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card:nth-child(3n+2)::after {background-image:url('motifs/industry.svg')}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card:nth-child(3n)::after {background-image:url('motifs/chamber.svg')}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__head {display:flex;gap:12px;align-items:center;position:relative;z-index:1}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__number {
   display:flex;align-items:center;justify-content:center;flex:0 0 44px;height:44px;background:#f4e1e5;
   color:#a3263a;border-radius:12px;font:800 17px/1.2 'Tienne',Georgia,serif
-}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card h3 {font:800 20px/1.25 'Tienne',Georgia,serif!important;color:#602b3d!important;margin:0 0 2px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__head strong {font:750 11px/1.35 system-ui,sans-serif;color:#9a354b}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card > p {font:400 13px/1.65 system-ui,sans-serif!important;color:#604955!important;margin:2px 0!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__osbs {display:grid;gap:8px;margin-top:5px;position:relative;z-index:1}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone {background:#fff9f5;border:1px solid #ead1d5;border-radius:11px;padding:11px 12px}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone>div {display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone b {font:800 13px/1.4 'Tienne',Georgia,serif;color:#66283d}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone small {padding:3px 6px;border-radius:6px;font:750 9px/1.3 system-ui,sans-serif;background:#f4e5e9;color:#772a40}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone small.is-planning {background:#f9ebd8;color:#78512b}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone p {font:400 12px/1.55 system-ui,sans-serif!important;color:#6b525c!important;margin:5px 0 7px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a {font:800 11px/1.4 system-ui,sans-serif!important;color:#a3263a!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-anchor {position:relative;top:-100px;display:block;height:0;overflow:hidden}/* Preserve Creative Commons credit succinctly at the relevant image, not a sources panel. */body.hmt-econ-premium .hmtip--topic :is(.hmt-econ-photo-credit,.hmt-econ-company__credit,.hmt-econ-story__media figcaption) {font:500 10px/1.5 system-ui,sans-serif!important;opacity:.92!important}body.hmt-econ-premium .hmtip--topic :is(.hmt-econ-photo-credit,.hmt-econ-company__credit,.hmt-econ-story__media figcaption) a {text-decoration:underline;text-underline-offset:2px;color:inherit!important}/* Strong lower banner contrast even when theme styles differ between card types. */body.hmt-econ-premium .hmtip--topic :is(h2,p,span){color:#fffaf6!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}body.hmt-econ-premium .hmtip--topic :is(h2,h3,p,span,strong,a){color:#542c3d!important;opacity:1!important;visibility:visible!important}@media(max-width:740px){body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-grid {grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card {transition:none!important;transform:none!important}}/* 1.1.4 — finish native banner and Directorist styling against INNER components. */body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card h3 {font:800 20px/1.25 'Tienne',Georgia,serif!important;color:#602b3d!important;margin:0 0 2px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__head strong {font:750 11px/1.35 system-ui,sans-serif;color:#9a354b}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card > p {font:400 13px/1.65 system-ui,sans-serif!important;color:#604955!important;margin:2px 0!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__osbs {display:grid;gap:8px;margin-top:5px;position:relative;z-index:1}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone {background:#fff9f5;border:1px solid #ead1d5;border-radius:11px;padding:11px 12px}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone>div {display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone b {font:800 13px/1.4 'Tienne',Georgia,serif;color:#66283d}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone small {padding:3px 6px;border-radius:6px;font:750 9px/1.3 system-ui,sans-serif;background:#f4e5e9;color:#772a40}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone small.is-planning {background:#f9ebd8;color:#78512b}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone p {font:400 12px/1.55 system-ui,sans-serif!important;color:#6b525c!important;margin:5px 0 7px!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a {font:800 11px/1.4 system-ui,sans-serif!important;color:#a3263a!important}body.hmt-econ-premium .hmtip--topic .hmt-econ-anchor {position:relative;top:-100px;display:block;height:0;overflow:hidden}/* Preserve Creative Commons credit succinctly at the relevant image, not a sources panel. */body.hmt-econ-premium .hmtip--topic :is(.hmt-econ-photo-credit,.hmt-econ-company__credit,.hmt-econ-story__media figcaption) {font:500 10px/1.5 system-ui,sans-serif!important;opacity:.92!important}body.hmt-econ-premium .hmtip--topic :is(.hmt-econ-photo-credit,.hmt-econ-company__credit,.hmt-econ-story__media figcaption) a {text-decoration:underline;text-underline-offset:2px;color:inherit!important}/* Strong lower banner contrast even when theme styles differ between card types. */body.hmt-econ-premium .hmtip--topic .hmtcb-zone-head > :is(h2,p,span){color:#fffaf6!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}body.hmt-econ-premium .hmtip--topic .hmtcb-card .hmtcb-body > :is(h3,p,span,strong,a){color:#542c3d!important;opacity:1!important;visibility:visible!important}@media(max-width:740px){body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-grid {grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card {transition:none!important;transform:none!important}}/* 1.1.4 — finish native banner and Directorist styling against INNER components. */body.hmt-econ-premium .hmtip--topic .hmtcb-zone{
   position:relative!important;isolation:isolate;overflow:hidden;
   background-color:#a3263a!important;
   background-image:linear-gradient(125deg,rgba(255,255,255,.12),transparent 55%),repeating-linear-gradient(137deg,rgba(255,255,255,.04) 0 1px,transparent 1px 22px)!important;
   color:#fff!important;border:1px solid #b44a61!important;border-radius:19px!important;
   padding:20px!important;box-shadow:0 15px 28px rgba(68,20,38,.13)!important;
-}body.hmt-econ-premium .hmtip--topic ::after{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone::after{
   content:"";position:absolute;right:4px;top:-22px;width:148px;height:148px;
   opacity:.11;filter:brightness(0) invert(1);pointer-events:none;
   background:url('motifs/industry.svg') center/contain no-repeat;
-}body.hmt-econ-premium .hmtip--topic ::after{background-image:url('motifs/chamber.svg')}body.hmt-econ-premium .hmtip--topic{position:relative;z-index:2;background:transparent!important;opacity:1!important;visibility:visible!important}body.hmt-econ-premium .hmtip--topic >*{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone--bottom::after{background-image:url('motifs/chamber.svg')}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head{position:relative;z-index:2;background:transparent!important;opacity:1!important;visibility:visible!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > *{
   color:#fffaf7!important;opacity:1!important;visibility:visible!important;text-shadow:none!important;
-}body.hmt-econ-premium .hmtip--topic h2{font:800 clamp(22px,2.25vw,32px)/1.3 'Tienne',Georgia,serif!important;color:#fff!important}body.hmt-econ-premium .hmtip--topic p{font:450 13px/1.65 system-ui,sans-serif!important;color:#fff7f2!important}body.hmt-econ-premium .hmtip--topic{
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > h2{font:800 clamp(22px,2.25vw,32px)/1.3 'Tienne',Georgia,serif!important;color:#fff!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-zone-head > p{font:450 13px/1.65 system-ui,sans-serif!important;color:#fff7f2!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card{
   background:linear-gradient(145deg,#fffaf6,#f8ecee)!important;border:1px solid #e4c0c7!important;
   border-radius:16px!important;overflow:hidden!important;box-shadow:0 7px 17px rgba(63,14,35,.14)!important;
-}body.hmt-econ-premium .hmtip--topic{color:#482d38!important}body.hmt-econ-premium .hmtip--topic h3{color:#522a3b!important;font:800 18px/1.35 'Tienne',Georgia,serif!important}body.hmt-econ-premium .hmtip--topic{color:#fff!important;background:#a3263a!important;border-color:#a3263a!important}body.hmt-econ-premium .hmtip--topic{color:#793048!important;border-color:#d19ba9!important;background:transparent!important}body.hmt-econ-premium .hmtip--topic .hmtfood__grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card {min-width:0!important;box-shadow:0 7px 18px rgba(88,25,45,.095)!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card::after {content:"";position:absolute;bottom:9px;right:10px;width:56px;height:56px;background:url('motifs/factory.svg') center/contain no-repeat;opacity:.11;pointer-events:none}body.hmt-econ-premium .hmtip--topic .hmtfood__card:nth-child(3n+2)::after {background-image:url('motifs/industry.svg')}body.hmt-econ-premium .hmtip--topic .hmtfood__card:nth-child(3n)::after {background-image:url('motifs/chart.svg')}body.hmt-econ-premium .hmtip--topic .hmtfood__card-media {background:#f1e5e6!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card h3 {font:800 19px/1.36 'Tienne',Georgia,serif!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card .hmtfood__claim {background:transparent!important}@media(max-width:1050px){body.hmt-econ-premium .hmtip--topic .hmtfood__grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:680px){body.hmt-econ-premium .hmtip--topic .hmtfood__grid {grid-template-columns:1fr!important}}/* 1.1.5: explicit contrast on the new OSB CTA; tested using computed browser CSS. */body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a.hmt-econ-link,
+}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card{color:#482d38!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card h3{color:#522a3b!important;font:800 18px/1.35 'Tienne',Georgia,serif!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card .hmtcb-body a{color:#fff!important;background:#a3263a!important;border-color:#a3263a!important}body.hmt-econ-premium .hmtip--topic .hmtcb-zone .hmtcb-card .hmtcb-body a.hmtcb-link--outline{color:#793048!important;border-color:#d19ba9!important;background:transparent!important}body.hmt-econ-premium .hmtip--topic .hmtfood__grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card {min-width:0!important;box-shadow:0 7px 18px rgba(88,25,45,.095)!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card::after {content:"";position:absolute;bottom:9px;right:10px;width:56px;height:56px;background:url('motifs/factory.svg') center/contain no-repeat;opacity:.11;pointer-events:none}body.hmt-econ-premium .hmtip--topic .hmtfood__card:nth-child(3n+2)::after {background-image:url('motifs/industry.svg')}body.hmt-econ-premium .hmtip--topic .hmtfood__card:nth-child(3n)::after {background-image:url('motifs/chart.svg')}body.hmt-econ-premium .hmtip--topic .hmtfood__card-media {background:#f1e5e6!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card h3 {font:800 19px/1.36 'Tienne',Georgia,serif!important}body.hmt-econ-premium .hmtip--topic .hmtfood__card .hmtfood__claim {background:transparent!important}@media(max-width:1050px){body.hmt-econ-premium .hmtip--topic .hmtfood__grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:680px){body.hmt-econ-premium .hmtip--topic .hmtfood__grid {grid-template-columns:1fr!important}}/* 1.1.5: explicit contrast on the new OSB CTA; tested using computed browser CSS. */body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a.hmt-econ-link,
 body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a.hmt-econ-link:link,
 body.hmt-econ-premium .hmtip--topic .hmt-econ-district-economy-card__zone a.hmt-econ-link:visited {
   display:inline-flex;align-items:center;justify-content:center;gap:4px;

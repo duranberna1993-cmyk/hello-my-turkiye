@@ -157,7 +157,7 @@ function hmt_econ_settings() {
 add_filter('body_class', function($classes) { if (hmt_econ_is_target()) { $classes[]='hmt-econ-premium'; } return $classes; });
 add_action('wp_enqueue_scripts', function(){
     if (!hmt_econ_is_target()) { return; }
-    wp_enqueue_style('hmt-zonguldak-economy-premium',plugin_dir_url(__FILE__).'assets/economy.css',array(),'1.3.0');
+    wp_enqueue_style('hmt-zonguldak-economy-premium',plugin_dir_url(__FILE__).'assets/economy.css',array(),(string) filemtime(__DIR__.'/assets/economy.css'));
     if (!hmt_econ_is_zonguldak()) {
         $cb_dir = WP_PLUGIN_DIR . '/hmt-central-banner/assets/';
         if (is_readable($cb_dir . 'banner.css') && !wp_style_is('hmtcb-pilot', 'enqueued')) {
@@ -236,7 +236,7 @@ function hmt_econ_fragments($article) {
 /** Locate matching closing tag without touching nested banner content. */
 function hmt_econ_outer_element_end($html,$offset,$tag) {
     $piece=substr($html,$offset);
-    $rx='~</?'.preg_quote($tag,'~').'\b[^>]*>~i';
+    $rx='~</?'.preg_quote($tag,'~').'(?=[\s/>])[^>]*>~i';
     if (!preg_match_all($rx,$piece,$matches,PREG_OFFSET_CAPTURE)) { return false; }
     $depth=0;
     foreach ($matches[0] as $one) {
@@ -303,26 +303,51 @@ function hmt_econ_shared_cover_transform($html) {
     }
     return $html;
 }
-function hmt_econ_place_bottom_banner_before_topics($html) {
-    if (!preg_match('~<(div|section|aside)\b[^>]*\bid=["\']hmtmotion-more-guides["\'][^>]*>~i',$html,$topic,PREG_OFFSET_CAPTURE)) {
+function hmt_econ_place_footer_sections($html) {
+    if (!preg_match('~<section\b[^>]*\sid=["\']hmt-econ-main["\'][^>]*>~i', $html, $root, PREG_OFFSET_CAPTURE)) {
         return $html;
     }
-    $ban_pattern='~<(div|section|aside)\b[^>]*\bhmtcb-topic-placement\b[^>]*>~i';
-    if (!preg_match_all($ban_pattern,$html,$banners,PREG_SET_ORDER|PREG_OFFSET_CAPTURE)) { return $html; }
-    foreach ($banners as $candidate) {
-        if (!preg_match('~\bdata-hmtcb-placement=["\']bottom["\']~i',$candidate[0][0])) { continue; }
-        if (!preg_match('~\bdata-hmtcb-topic=["\']economy["\']~i',$candidate[0][0])) { continue; }
-        $start=$candidate[0][1];
-        $tag=$candidate[1][0];
-        $end=hmt_econ_outer_element_end($html,$start,$tag);
-        if ($end===false || $end<=$start || $end-$start>250000) { return $html; }
-        $block=substr($html,$start,$end-$start);
-        $without=substr($html,0,$start).substr($html,$end);
-        if (!preg_match('~<(div|section|aside)\b[^>]*\bid=["\']hmtmotion-more-guides["\'][^>]*>~i',$without,$topic2,PREG_OFFSET_CAPTURE)) { return $html; }
-        $pos=$topic2[0][1];
-        return substr($without,0,$pos).$block."\n".substr($without,$pos);
+    $root_start = $root[0][1];
+    $root_end = hmt_econ_outer_element_end($html, $root_start, 'section');
+    if ($root_end === false) { return $html; }
+    $scope = substr($html, $root_start, $root_end - $root_start);
+
+    $footer_pattern = '~<footer\b[^>]*\sclass=["\'][^"\']*\bhmtmotion__footer\b[^"\']*["\'][^>]*>~i';
+    if (preg_match_all($footer_pattern, $scope, $footer, PREG_OFFSET_CAPTURE) !== 1) { return $html; }
+    $footer_start = $footer[0][0][1];
+
+    $patterns = array(
+        '~<(div|section|aside)\b(?=[^>]*\sdata-hmtcb-placement=["\']bottom["\'])(?=[^>]*\sdata-hmtcb-topic=["\']economy["\'])[^>]*>~i',
+        '~<(div|section|aside)\b[^>]*\sid=["\']hmtmotion-more-guides["\'][^>]*>~i',
+    );
+    $blocks = array();
+    $footer_content = '';
+    foreach ($patterns as $pattern) {
+        if (preg_match_all($pattern, $scope, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE) !== 1) { return $html; }
+        $start = $matches[0][0][1];
+        $end = hmt_econ_outer_element_end($scope, $start, $matches[0][1][0]);
+        if ($end === false || $end > $footer_start) { return $html; }
+        $blocks[] = array($start, $end);
+        $footer_content .= substr($scope, $start, $end - $start);
     }
-    return $html;
+    list($banner, $guides) = $blocks;
+    if ($banner[1] <= $guides[0]
+        && trim(substr($scope, $banner[1], $guides[0] - $banner[1])) === ''
+        && trim(substr($scope, $guides[1], $footer_start - $guides[1])) === '') {
+        return $html;
+    }
+
+    // Move the original markup as two blocks, leaving every other byte intact.
+    rsort($blocks);
+    $previous = $footer_start;
+    foreach ($blocks as list($start, $end)) {
+        if ($end > $previous) { return $html; }
+        $scope = substr_replace($scope, '', $start, $end - $start);
+        $footer_start -= $end - $start;
+        $previous = $start;
+    }
+    $scope = substr_replace($scope, $footer_content, $footer_start, 0);
+    return substr_replace($html, $scope, $root_start, $root_end - $root_start);
 }
 
 add_action('template_redirect',function(){
@@ -440,7 +465,6 @@ function hmt_econ_transform_html($html){
             return $m[1].esc_html($label).$m[2];
         },$html,2);
         // Central banner heading replacement is best-effort; do not reject EN Economy layout if external banner heading differs.
-        $html=hmt_econ_place_bottom_banner_before_topics($html);
     } else {
         $html = hmt_econ_strip_topic_guide_non_banners($html);
         $cb_top = ''; $cb_bottom = '';
@@ -483,9 +507,10 @@ function hmt_econ_transform_html($html){
             if ($fc) { $counts['closing'] = 1; }
         }
         if ($counts['hero'] !== 1 || $counts['closing'] !== 1) { return $original; }
-        $html = hmt_econ_place_bottom_banner_before_topics($html);
         $html = hmt_econ_shared_cover_transform($html);
     }
+
+    $html = hmt_econ_place_footer_sections($html);
 
     $d=hmt_econ_settings();
     $p=stripos($html,'</head>');$head=substr($html,0,$p);$tail=substr($html,$p);
