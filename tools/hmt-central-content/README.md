@@ -6,7 +6,7 @@ yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamam�
 
 ## Kapsam
 
-`CHANGED.txt` (20 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
+`CHANGED.txt` (21 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
 
 - `plugins/hmt-central-registry/data/health-layouts/bartin/` — kalan 7 sağlık konusunun
   (health yalnız EN, medical, private_clinics, psychology, opticians, hearing_aids,
