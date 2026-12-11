@@ -15,7 +15,7 @@ function hmt_pharmacies_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_pharmacies_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.7');
+  wp_enqueue_style('hmt-pharmacies-zonguldak',$asset.'pharmacies.css',array(),'1.0.8');
   wp_enqueue_script('hmt-pharmacies-zonguldak',$asset.'pharmacies.js',array(),'1.0.6',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_pharmacies_zonguldak_target()?'Zonguldak Eczaneleri ve Nöbetçi Eczane Rehberi | HMT':$title;},99);

@@ -15,7 +15,7 @@ function hmt_dentistry_zonguldak_target() {
 add_action('wp_enqueue_scripts', function () {
   if ( !hmt_dentistry_zonguldak_target() ) return;
   $asset=plugin_dir_url(__FILE__) . 'assets/';
-  wp_enqueue_style('hmt-dentistry-zonguldak',$asset.'dentistry.css',array(),'1.0.1');
+  wp_enqueue_style('hmt-dentistry-zonguldak',$asset.'dentistry.css',array(),'1.0.2');
   wp_enqueue_script('hmt-dentistry-zonguldak',$asset.'dentistry.js',array(),'1.0.0',true);
 },99);
 add_filter('rank_math/frontend/title',function($title){return hmt_dentistry_zonguldak_target()?'Zonguldak Diş Sağlığı Rehberi | Klinikler ve Kamu Diş Merkezleri':$title;},99);

@@ -15,12 +15,12 @@ final class HMT_Registry_Health_First_Content {
     private const STYLES = array(
         'health' => array('handle' => 'hmt-health-zonguldak', 'plugin' => 'hmt-health-zonguldak', 'file' => 'health.css', 'version' => '1.1.1'),
         'medical' => array('handle' => 'hmt-medical-zonguldak', 'plugin' => 'hmt-medical-zonguldak', 'file' => 'medical.css', 'version' => '1.2.7-cover'),
-        'pharmacies' => array('handle' => 'hmt-pharmacies-zonguldak', 'plugin' => 'hmt-pharmacies-zonguldak', 'file' => 'pharmacies.css', 'version' => '1.0.7'),
-        'private_clinics' => array('handle' => 'hmt-zng-private-clinics', 'plugin' => 'hmt-private-clinics-zonguldak', 'file' => 'clinics.css', 'version' => '1.0.2'),
+        'pharmacies' => array('handle' => 'hmt-pharmacies-zonguldak', 'plugin' => 'hmt-pharmacies-zonguldak', 'file' => 'pharmacies.css', 'version' => '1.0.8'),
+        'private_clinics' => array('handle' => 'hmt-zng-private-clinics', 'plugin' => 'hmt-private-clinics-zonguldak', 'file' => 'clinics.css', 'version' => '1.0.3'),
         'psychology' => array('handle' => 'hmt-psychology-zonguldak', 'plugin' => 'hmt-psychology-zonguldak', 'file' => 'psychology.css', 'version' => '1.0.3'),
         'opticians' => array('handle' => 'hmt-opticians-zonguldak', 'plugin' => 'hmt-opticians-zonguldak', 'file' => 'opticians.css', 'version' => '1.0.4'),
         'hearing_aids' => array('handle' => 'hmt-hearing-aids-zonguldak', 'plugin' => 'hmt-hearing-aids-zonguldak', 'file' => 'hearing.css', 'version' => '1.0.2'),
-        'dentistry' => array('handle' => 'hmt-dentistry-zonguldak', 'plugin' => 'hmt-dentistry-zonguldak', 'file' => 'dentistry.css', 'version' => '1.0.1'),
+        'dentistry' => array('handle' => 'hmt-dentistry-zonguldak', 'plugin' => 'hmt-dentistry-zonguldak', 'file' => 'dentistry.css', 'version' => '1.0.2'),
     );
 
     public static function register(string $topic, callable $matches, string $source, string $script): void {

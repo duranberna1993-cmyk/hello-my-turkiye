@@ -5,3 +5,9 @@ plugins/hmt-hearing-aids-zonguldak/assets/hearing.css
 plugins/hmt-hearing-aids-zonguldak/hmt-hearing-aids-zonguldak.php
 plugins/hmt-opticians-zonguldak/assets/opticians.css
 plugins/hmt-opticians-zonguldak/hmt-opticians-zonguldak.php
+plugins/hmt-pharmacies-zonguldak/assets/pharmacies.css
+plugins/hmt-pharmacies-zonguldak/hmt-pharmacies-zonguldak.php
+plugins/hmt-dentistry-zonguldak/assets/dentistry.css
+plugins/hmt-dentistry-zonguldak/hmt-dentistry-zonguldak.php
+plugins/hmt-private-clinics-zonguldak/assets/clinics.css
+plugins/hmt-private-clinics-zonguldak/hmt-private-clinics-zonguldak.php

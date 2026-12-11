@@ -8,6 +8,7 @@ source ./kurulum-ortak.sh
 [[ ! -e BACKUP-original && ! -e INSTALLED ]]
 for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
+verify_banner
 run_php_lint() {
     local out
     out=$("$php" -l "$1" 2>&1) || { printf '%s\n' "$out"; return 1; }
@@ -31,6 +32,7 @@ for file in "${created[@]}"; do
 done
 (cd "$wp"; sha256sum --strict -c "$package/CANDIDATE.sha256")
 "$php" staging.php "$root"
+verify_banner
 touch INSTALLED
 trap - ERR INT TERM
 echo "PASS bannerfix install and installed SHA-256"

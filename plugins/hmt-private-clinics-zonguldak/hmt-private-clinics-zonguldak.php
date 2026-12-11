@@ -16,7 +16,7 @@ function hmt_zng_private_clinics_target() {
 add_action('wp_enqueue_scripts', function () {
     if (!hmt_zng_private_clinics_target()) return;
     $assets = plugin_dir_url(__FILE__) . 'assets/';
-    wp_enqueue_style('hmt-zng-private-clinics', $assets.'clinics.css', array(), '1.0.2');
+    wp_enqueue_style('hmt-zng-private-clinics', $assets.'clinics.css', array(), '1.0.3');
     wp_enqueue_script('hmt-zng-private-clinics', $assets.'clinics.js', array(), '1.0.1', true);
 }, 99);
 

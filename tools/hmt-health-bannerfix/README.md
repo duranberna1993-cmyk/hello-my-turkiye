@@ -3,58 +3,96 @@
 ## Kök nedenler (depo içi kanıt)
 
 1. **Beyaz ekranlar (Psikoloji, İşitme Cihazları, Optikler — TR/EN).** Bu üç konunun
-   CSS dosyasında, kapı seçicisinin **tek başına `<body>` elemanını** hedefleyen
-   `display:none!important` kuralları var (`ea811e8` "Current staging baseline"
-   anlık görüntüsünden beri canlıda):
+   CSS dosyasında kapı seçicisinin **tek başına `<body>` elemanını** hedefleyen
+   `display:none!important` kuralları var (`ea811e8` baseline'ından beri canlıda).
+   Paylaşılan il sayfası gövde sınıfını aldığı anda tüm sayfa gizleniyor:
+   HTTP 200, PHP fatal yok, beyaz ekran. Aynı üç dosyadaki
+   `#hmtip-district-guide{display:none!important}` kuralları ilçe rehberini de
+   gizliyordu. Diğer beş konu dosyasında bu kurallar hiç yok; kabul bulgularıyla
+   birebir örtüşür.
 
-   - `psychology.css`: 2 bağımsız gövde kuralı + 1 seçici liste kolu
-   - `hearing.css`: 4 bağımsız gövde kuralı + 2 seçici liste kolu
-   - `opticians.css`: 3 bağımsız gövde kuralı + 2 seçici liste kolu
+2. **Eczaneler başlık sorunu (ekran görüntüsüyle kanıtlı) ve tüm konularda gizli
+   aynı hata.** Üçlü banner işaretlemesi merkezî `hmtcb` yapısıdır:
+   `banner()` işlevi (`class-hmt-health-first-content.php:1211-1221`) JSON'daki
+   `top.class` etiketini `[data-hmtcb-placement="top"]` elemanına ekler ve başlığı
+   `.hmtcb-zone-head` içine yazar. Merkezî tasarım dosyası
+   (`plugins/hmt-central-banner/assets/banner.css`) bu bölgeyi **krem zemin
+   (#f7f3eb) + koyu başlık (#382126!important) + koyu paragraf (#685a54!important)**
+   olarak tanımlar. Konu dosyalarındaki
+   `…-native-banner h2{color:white!important}` / `p{color:#fff8f5!important}` /
+   `:is(h2,p){color:#fff!important}` / `>*{color:#fffaf7!important}` kuralları
+   (özgün 1.0.0'da kırmızı `.hmtcb-zone` üzerine yazılmıştı; `ea811e8` yeniden
+   yazımında zone kuralları silinince bölge merkezî krem tasarımına düştü ama
+   beyaz metin kuralları yerinde kaldı) merkezî koyu renkleri ezer → **krem zemin
+   üzerinde beyaz başlık**. Eczaneler'de görünen budur; diğer konularda bölge
+   beyaz ekran arkasında kaldığı için aynı hata gizliydi.
 
-   Paylaşılan il sayfalarında gövde premium sınıfını aldığı anda tüm sayfa
-   gizleniyor: HTTP 200, PHP fatal yok, beyaz ekran. Aynı üç dosyadaki
-   `#hmtip-district-guide{display:none!important}` kuralları da ilçe rehberini
-   gizliyordu (Eczaneler'de yok — tutarsızlık kanıtı). Diğer beş konu dosyasında
-   bu kurallar hiç yok; kabul bulgularıyla birebir örtüşür.
-
-2. **Krem zeminde beyaz başlık.** Aynı dosyalarda `.hmt-*-native-banner`
-   seçicisi birden çok kez tanımlı ve kırmızı `#a3263a` kurallarının hemen
-   ardından gelen başıboş `background:#fffaf5/#fffaf6!important` kuralları
-   kazanıyorken başlıklar `color:white!important` ile zorlanıyor. Özgün 1.0.0
-   tasarımında (`ec999cc`) banner bölgesi kırmızı, başlıklar beyazdır; krem
-   kuralları sonradan gelmiş bozuk yamalar. Eczaneler'in canlı kopyasının da
-   kremle bitmesi (depoda kırmızıyla bitmesine rağmen) konu dosyalarının
-   hash-pinli olmadığını ve paylaşım katmanı dışından güvenilir düzeltme
-   yazılamayacağını gösterir.
+3. **Krem konteyner kuralları.** Aynı dosyalarda kırmızı `#a3263a` kurallarının
+   hemen ardından gelen başıboş `background:#fffaf5/#fffaf6!important` kuralları
+   kazanıyor; Eczaneler'in canlı kopyasının kremle bitmesi konu dosyalarının
+   hash-pinli olmadığını, dolayısıyla düzeltmenin konu kaynakları üzerinden
+   yapılması gerektiğini gösterir.
 
 ## Düzeltme (yalnızca bozuk kuralların çıkarılması — yeni tasarım yok)
 
-- `psychology.css`, `hearing.css`, `opticians.css`: gövde gizleme kuralları,
-  `#hmtip-district-guide` gizleme kuralları ve başıboş krem banner kuralları
-  çıkarıldı (toplam 21 kural). Banner, dosyaların kendi özgün premium kuralıyla
-  (`#a3263a` + beyaz başlık + motifler) kalır; Zonguldak'a ve merkezî banner
-  dosyasına (SHA `58907aa7…`) dokunulmaz.
-- Aynı üç eklentinin PHP'leri ve `class-hmt-health-first-content.php` STYLES
-  haritası: CSS sürümleri `1.0.2→1.0.3`, `1.0.1→1.0.2`, `1.0.3→1.0.4`
-  (tarayıcı önbelleği bozma; iki çağrı noktasında da eşit).
+- Altı konu CSS dosyasında (psychology, hearing, opticians, pharmacies, dentistry,
+  clinics): gövde gizleme, ilçe rehberi gizleme, başıboş krem zemin kuralları ve
+  banner içindeki beyaz metin bildirimleri kaldırıldı. Toplam: **32 kural
+  kaldırıldı, 12 kuraldan yalnızca açık renk `color:` bildirimi çıkarıldı**
+  (yazı tipi korunudu). Birebir önce/sonra listesi:
+  `KALDIRILAN-KURALLAR.md`.
+- Banner, merkezî `banner.css` tasarımına döner: krem bölge + koyu başlık + koyu
+  paragraf; konuların kırmızı premium konteyneri ve motifleri yerinde kalır.
+  Merkezî banner dosyasına **dokunulmaz** (aşağıdaki SHA koruması).
+- Sürümler iki çağrı noktasında eşit artırıldı: psychology `1.0.3`, hearing
+  `1.0.2`, opticians `1.0.4`, pharmacies `1.0.8`, dentistry `1.0.2`,
+  private_clinics `1.0.3`.
+
+## Zonguldak doğrulaması
+
+- Konu CSS'leri Zonguldak TR'de `page 6984 + ?hmt_konu=<topic>` iken yüklenir
+  (`hmt_psychology_zonguldak_target()` vb.) ve aynı kapı kuralları orada da
+  geçerlidir; `serialize()` (`class-hmt-health-first-content.php:1124-1126`)
+  `data-hmt-guide-first` özniteliğini koşulsuz yazar. Bu yüzden kaldırılan
+  kurallar Zonguldak TR'de de aynı bozulmaları üretiyordu: gövde gizlemesi sayfayı
+  bazen tümüyle gizleyebiliyordu, ilçe rehberi gizlemesi Zonguldak'ın ilçe
+  rehberini de kapatıyordu, krem/beyaz kuralları Zonguldak banner'ını da bozuyordu.
+- Kaldırılan 32 kuralın **hiçbiri tasarımsal bir öğe değildi**: hepsi ya
+  görünürlük bozan ya da merkezî krem tasarımın üzerindeki yanlış renk
+  ezilmeleriydi. Zonguldak'ın premium kırmızı konteyneri, hero'su, kartları,
+  motifleri ve tüm diğer kuralları (32+12 düzenleme dışındaki her şey)
+  değişmeden korunur; ilçe rehberi Zonguldak'ta da geri gelir.
+- Paylaşılan şehir kapsamı değişmedi: `hmt-registry-health-shared` yalnızca
+  `shared_guide=true` illere verilir; Zonguldak özel (bespoke) kalır.
+
+## Merkezî banner SHA-256 koruması
+
+`58907aa7d78fcae15f51ef1f6aefd0f4e2f0a5dfff0090cf7fd75f67fee44f49` değeri
+pakete gömülüdür (varsayılan dosya
+`plugins/hmt-central-banner/assets/banner.css`; farklı bir dosyaysa
+`HMT_BANNER_FILE=plugins/.../dosya.css` ile yol verilir):
+
+- `hazirla.sh`: kurulum hazırlığından **önce** doğrular; uyuşmazsa hazırlık durur.
+- `kur.sh`: yedekleme **önce** ve `staging.php` kabulünden **sonra** doğrular.
+- `geri-al.sh` ve `kurtar.sh`: geri yükleme **sonrası** doğrular.
+- Uyuşmazlıkta işlem fail-closed durur ve canlı hash çıktıya yazılır.
 
 ## BASE politikası
 
 `BASE.sha256` canlı sunucudan alınmaz; **son kurulu, doğrulanmış `2498ab9`
-kaynak blob'larından** üretilip pakete gömülüdür. `hazirla.sh` canlı dosyaların
-hash'i BASE ile uyuşmazsa otomatik kabul etmez, kurulum hazırlığını
-durdurur (fail-closed). `kur.sh` ve `kurtar.sh` da BASE/CANDIDATE dışı hash
-görürse hiçbir dosyanın üzerine yazmaz.
+kaynak blob'larından** üretilip pakete gömülüdür (13 dosya). `hazirla.sh` canlı
+hash BASE ile uyuşmazsa otomatik kabul etmez. `kur.sh` ve `kurtar.sh` da
+BASE/CANDIDATE dışı hash görürse hiçbir dosyanın üzerine yazmaz.
 
 ## Sunucuda kurulum
 
 Paket dizinini sunucuya kopyaladıktan sonra:
 
 ```bash
-bash hazirla.sh <repo-koku>   # payload + pinli BASE dogrulamasi + manifestolar
-bash kur.sh <repo-koku>       # yedekle, dogrula, kur, staging.php kabulü
+bash hazirla.sh <repo-koku>   # payload + pinli BASE dogrulamasi + banner SHA + manifestolar
+bash kur.sh <repo-koku>       # yedekle, dogrula, kur, staging.php kabulü, banner SHA
 ```
 
 Geri alma ve kurtarma: `geri-al.sh` (kurulu CANDIDATE durumundan doğrulanmış
-geri yükleme), `kurtar.sh` (WordPress bootstrap'ına bağımlı olmayan kurtarma;
-BASE/CANDIDATE dışı hash görürse hiçbir dosyanın üzerine yazmaz).
+geri yükleme + banner SHA), `kurtar.sh` (WordPress bootstrap'ına bağımlı olmayan
+kurtarma; BASE/CANDIDATE dışı hash görürse hiçbir dosyanın üzerine yazmaz).

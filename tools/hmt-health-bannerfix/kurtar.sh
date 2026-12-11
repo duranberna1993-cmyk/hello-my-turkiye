@@ -42,6 +42,7 @@ if (( keep )); then
     exit 1
 fi
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
+verify_banner
 for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
 rm -f -- INSTALLED
 "$php" staging.php "$root"
