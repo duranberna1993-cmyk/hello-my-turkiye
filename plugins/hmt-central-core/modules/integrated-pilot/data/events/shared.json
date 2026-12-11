@@ -64,7 +64,7 @@
       }
     ],
     "body": {
-      "content": "Check the current programme before visiting. The guide separates dated events from year-round experiences.' : 'Ziyaret öncesinde güncel programı kontrol edin. Rehber, tarihli etkinlikleri yıl boyunca yaşanabilecek deneyimlerden ayrı sunar.')), 'sections'=>array(\n        array('heading'=>(string)($s1['heading'] ?? ($en?'Where to check the calendar",
+      "content": "Check the current programme before visiting. The guide separates dated events from year-round experiences.",
       "sections": [
         {
           "heading": "Where to check the calendar",
@@ -82,7 +82,7 @@
     },
     "intro_defaults": {
       "title": "Events, festivals and experiences in CITY_NAME",
-      "lead": "Explore the city through its published programmes and local experiences.' : 'Şehri yayımlanmış programlar ve yerel deneyimlerle keşfedin.')));\n    $out = '<section id=\"hmt-events-editorial-intro\" aria-label=\"'.esc_attr($title).'\" data-hmt-motif-version=\"0.2.0\"><div class=\"hmt-e-motif-surface\"><div class=\"hmt-e-motif-mark hmt-e-motif-mark--tl\" aria-hidden=\"true\"></div><div class=\"hmt-e-motif-mark hmt-e-motif-mark--br\" aria-hidden=\"true\"></div><div class=\"hmt-e-motif-ribbon\" aria-hidden=\"true\"><i></i><i></i><i></i></div><div class=\"hmt-e-eyebrow\"><span class=\"hmt-e-eyebrow-symbol\" aria-hidden=\"true\">✦</span> '.esc_html($cd['intro_eyebrow'] ?? $cn).'</div><h2>'.esc_html($title).'</h2><p class=\"hmt-e-lead\">'.esc_html($lead).'</p>';\n    foreach ((array)($cd['intro_context'] ?? array()) as $p) $out .= '<p class=\"hmt-e-context\">'.esc_html($p).'</p>';\n    $out .= '<div class=\"hmt-e-motif-rule\" aria-hidden=\"true\"><span></span><i>◆</i><span></span></div></div><div class=\"hmt-e-grid\">';\n    foreach ((array)($cd['panels'] ?? ($id['panels'] ?? array(array('kicker'=>$en?'CULTURE & ART",
+      "lead": "Explore the city through its published programmes and local experiences.",
       "panels": [
         {
           "kicker": "CULTURE & ART",
@@ -112,14 +112,14 @@
       "intro_title": "Join the Rhythm of the City",
       "intro_lead": "Find an experience suited to your visit.",
       "gallery_labels": [
-        "gallery_labels",
         "Festivals",
-        "Culture & art"
+        "Culture & art",
+        "Nature & discovery"
       ],
       "gallery_titles": [
-        "gallery_titles",
         "Moments shared together",
-        "Lights of the stage"
+        "Lights of the stage",
+        "The green side of the city"
       ],
       "illustrative_note": "Illustrative image; not a documented local event",
       "illustrative_short": "Illustrative image",
@@ -131,62 +131,22 @@
       "seasons_lead": "Plan around the season and current announcements.",
       "audience_label": "Who is it for?",
       "seasons_defaults": [
-        "seasons",
-        "seasons_defaults",
         "Spring walks if conditions allow.",
         "Summer outdoor programmes if announced.",
         "Autumn nature visits.",
-        "Winter indoor programmes.",
-        "Koşullar uygunsa ilkbahar yürüyüşleri.",
-        "İlan edilmiş yaz açık hava programları.",
-        "Sonbahar doğa ziyaretleri.",
-        "Kış kapalı alan programları.",
-        "season_names",
-        "Spring",
-        "Summer",
-        "Autumn",
-        "Winter",
-        "İlkbahar",
-        "Yaz",
-        "Sonbahar",
-        "Kış",
-        "season_months",
-        "March–May",
-        "June–August"
+        "Winter indoor programmes."
       ],
       "season_names": [
-        "season_names",
         "Spring",
         "Summer",
         "Autumn",
-        "Winter",
-        "İlkbahar",
-        "Yaz",
-        "Sonbahar",
-        "Kış",
-        "season_months",
-        "March–May",
-        "June–August",
-        "September–November",
-        "December–February",
-        "Mart–Mayıs",
-        "Haziran–Ağustos",
-        "Eylül–Kasım"
+        "Winter"
       ],
       "season_months": [
-        "season_months",
         "March–May",
         "June–August",
         "September–November",
-        "December–February",
-        "Mart–Mayıs",
-        "Haziran–Ağustos",
-        "Eylül–Kasım",
-        "Aralık–Şubat",
-        "<div class=\"hmt-e3-seasons\">",
-        "spring",
-        "summer",
-        "autumn"
+        "December–February"
       ]
     }
   },
@@ -255,7 +215,7 @@
       }
     ],
     "body": {
-      "content": "Takvimi nereden takip etmeli?",
+      "content": "Ziyaret öncesinde güncel programı kontrol edin. Rehber, tarihli etkinlikleri yıl boyunca yaşanabilecek deneyimlerden ayrı sunar.",
       "sections": [
         {
           "heading": "Takvimi nereden takip etmeli?",
@@ -273,7 +233,7 @@
     },
     "intro_defaults": {
       "title": "CITY_NAME · Etkinlikler, Festivaller ve Deneyimler",
-      "lead": "KÜLTÜR & SANAT",
+      "lead": "Şehri yayımlanmış programlar ve yerel deneyimlerle keşfedin.",
       "panels": [
         {
           "kicker": "KÜLTÜR & SANAT",
@@ -303,13 +263,11 @@
       "intro_title": "Şehrin Ritmine Katıl",
       "intro_lead": "Ziyaretinize uygun deneyimleri keşfedin.",
       "gallery_labels": [
-        "Nature & discovery",
         "Festivaller",
         "Kültür & sanat",
         "Doğa & keşif"
       ],
       "gallery_titles": [
-        "The green side of the city",
         "Birlikte yaşanan anlar",
         "Sahnenin ışıkları",
         "Şehrin yeşil yüzü"
@@ -324,64 +282,22 @@
       "seasons_lead": "Mevsime ve güncel duyurulara göre plan yapın.",
       "audience_label": "Kimler için?",
       "seasons_defaults": [
-        "September–November",
-        "December–February",
+        "Koşullar uygunsa ilkbahar yürüyüşleri.",
+        "İlan edilmiş yaz açık hava programları.",
+        "Sonbahar doğa ziyaretleri.",
+        "Kış kapalı alan programları."
+      ],
+      "season_names": [
+        "İlkbahar",
+        "Yaz",
+        "Sonbahar",
+        "Kış"
+      ],
+      "season_months": [
         "Mart–Mayıs",
         "Haziran–Ağustos",
         "Eylül–Kasım",
-        "Aralık–Şubat",
-        "<div class=\"hmt-e3-seasons\">",
-        "spring",
-        "summer",
-        "autumn",
-        "winter",
-        "<div class=\"hmt-e3-season hmt-e3-season--",
-        "\"><span aria-hidden=\"true\">",
-        "✿",
-        "☀",
-        "❧",
-        "❄",
-        "</span><div><strong>",
-        "</strong><small>",
-        "</small><p>",
-        "",
-        "</p></div></div>",
-        "</div>"
-      ],
-      "season_names": [
-        "Aralık–Şubat",
-        "<div class=\"hmt-e3-seasons\">",
-        "spring",
-        "summer",
-        "autumn",
-        "winter",
-        "<div class=\"hmt-e3-season hmt-e3-season--",
-        "\"><span aria-hidden=\"true\">",
-        "✿",
-        "☀",
-        "❧",
-        "❄",
-        "</span><div><strong>",
-        "</strong><small>",
-        "</small><p>",
-        "",
-        "</p></div></div>",
-        "</div>"
-      ],
-      "season_months": [
-        "winter",
-        "<div class=\"hmt-e3-season hmt-e3-season--",
-        "\"><span aria-hidden=\"true\">",
-        "✿",
-        "☀",
-        "❧",
-        "❄",
-        "</span><div><strong>",
-        "</strong><small>",
-        "</small><p>",
-        "",
-        "</p></div></div>",
-        "</div>"
+        "Aralık–Şubat"
       ]
     }
   }

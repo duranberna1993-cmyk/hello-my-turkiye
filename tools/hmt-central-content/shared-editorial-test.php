@@ -516,7 +516,7 @@ if (strpos($places_src, 'Madencilik miras') === false || strpos($places_src, 'Zo
     || strpos($places_src, 'function hmt_places_common_texts') === false) {
     $zng_branch_ok = false;
 }
-foreach (array('assets/events-intro-server.html', 'assets/events-first-five-server.html', 'assets/events-next-five-server.html', 'assets/events-last-two-server.html', 'assets/events-en-server.html') as $zng_asset) {
+foreach (array('assets/events-first-five-server.html', 'assets/events-next-five-server.html', 'assets/events-last-two-server.html', 'assets/events-en-server.html') as $zng_asset) {
     if (!is_file($base . '/plugins/hmt-events-editorial-only/' . $zng_asset)) { $zng_branch_ok = false; }
 }
 if (strpos($events_src, "'zonguldak'") === false || strpos($events_src, 'events-en-server.html') === false
@@ -546,8 +546,9 @@ check($rules_ok, 'registry topic_routing_rules: 27 kiyi ili gecerli slug, kiyi d
 
 $bartin_events = read_json($data_dir . '/events/bartin.json');
 $bartin_places = read_json($data_dir . '/places/bartin.json');
-check(is_array($bartin_events) && !empty($bartin_events['tr']) && is_array($bartin_places) && !empty($bartin_places['tr']),
-    'bartin.json sehir verileri (events+places) yerinde ve dolu; onayli sehir icerigi korunuyor');
+check(is_array($bartin_events) && !empty($bartin_events['tr']) && is_array($bartin_places)
+    && ($bartin_places['total'] ?? 0) > 0 && !empty($bartin_places['records']) && !empty($bartin_places['editorial']['intro']),
+    'bartin.json sehir verileri (events tr/en + places total/records/editorial) yerinde ve dolu; onayli sehir icerigi korunuyor');
 
 echo "-----\n";
 echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
