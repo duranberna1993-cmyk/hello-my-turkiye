@@ -1,167 +1,369 @@
 <?php
 /**
- * Plugin Name: HMT Zonguldak Tatil Planlayıcı Köprüsü
- * Description: Mevcut HMT Central Core holiday_planner konu rotasına özgü Zonguldak planlayıcısı. Düzce ve diğer illeri değiştirmez.
- * Version: 1.0.0
+ * Plugin Name: HMT Tatil Planlayıcı Köprüsü
+ * Description: Registry ve Polylang ile çözülen şehir tatil planlayıcısı. Şehir verisi ayrı JSON kayıtlarında tutulur; ortak motor tekdir.
+ * Version: 2.0.0
  * Requires PHP: 7.4
  * Text Domain: hmt-zonguldak-holiday-bridge
  */
 if (!defined('ABSPATH')) { exit; }
 
-/** The English pilot is restricted to the reciprocal Zonguldak staging translation. */
-function hmtzhb_staging_language() {
-    if (!class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path() === null
-        || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) { return false; }
-    $id = get_queried_object_id();
-    $lang = $id === 6984 ? 'tr' : 'en';
-    $other = $id === 6984 ? 6985 : 6984;
-    $path = wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
-    $expected = wp_parse_url((string) get_permalink($id), PHP_URL_PATH);
-    return in_array($id, array(6984, 6985), true) && $expected
-        && rtrim((string) $path, '/') === rtrim($expected, '/')
-        && get_post_status($id) === 'publish'
-        && pll_get_post_language($id, 'slug') === $lang
-        && (int) pll_get_post($id, $lang === 'tr' ? 'en' : 'tr') === $other
-        && (int) pll_get_post($other, $lang) === $id ? $lang : false;
+define('HMTZHB_VERSION', '2.0.0');
+define('HMTZHB_DIR', plugin_dir_path(__FILE__));
+define('HMTZHB_URL', plugin_dir_url(__FILE__));
+
+/** Staging-only, same gate as the approved pilot. */
+function hmtzhb_staging_gate() {
+    return class_exists('HMT_Central_Core')
+        && method_exists('HMT_Central_Core', 'staging_base_path')
+        && HMT_Central_Core::staging_base_path() !== null;
 }
 
+/** Resolve the current verified city holiday route through Registry + Polylang. */
+function hmtzhb_route() {
+    static $route = null;
+    if ($route !== null) { return $route ?: null; }
+    if (!is_singular('page') || is_preview() || is_feed() || is_embed()) { return null; }
+    if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
+        || sanitize_key(wp_unslash($_GET['hmt_konu'])) !== 'holiday_planner') { return null; }
+    if (!hmtzhb_staging_gate()) { return null; }
+    if (!class_exists('HMT_Registry') || !function_exists('pll_get_post_language')) { return null; }
+    $id = (int) get_queried_object_id();
+    $owner = HMT_Registry::province_for_page($id);
+    $city = is_array($owner) ? (string) ($owner[0] ?? '') : '';
+    $lang = is_array($owner) ? (string) ($owner[1] ?? '') : '';
+    if ($city === '' || !in_array($lang, array('tr', 'en'), true)) { return null; }
+    if (HMT_Registry::verified_page_id($city, $lang) !== $id || HMT_Registry::translation_id($city, $lang) < 1) { return null; }
+    if (!HMT_Registry::topic('holiday_planner')) { return null; }
+    $data = hmtzhb_city_data($city);
+    if (!$data) { return null; }
+    $record = $data['topic'][$lang] ?? null;
+    if (!hmtzhb_valid_topic($record)) { return null; }
+    $route = array('city' => $city, 'lang' => $lang, 'id' => $id, 'data' => $data);
+    return $route;
+}
+
+/** Backward-compatible names used by the existing design/footer adapters. */
 function hmtzhb_is_target_route() {
-    if (!is_singular('page') || is_preview() || is_feed() || is_embed()
-        || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
-        || wp_unslash($_GET['hmt_konu']) !== 'holiday_planner') { return false; }
-    $id = get_queried_object_id();
-    return ($id === 6984 && is_page(6984)) || ($id === 6985 && is_page(6985) && hmtzhb_staging_language() === 'en');
+    return hmtzhb_route() !== null;
+}
+function hmtzhb_staging_language() {
+    $route = hmtzhb_route();
+    return $route ? $route['lang'] : false;
+}
+
+/** Read one city record; no city data is stored in the engine. */
+function hmtzhb_city_data($city) {
+    static $cache = array();
+    $city = sanitize_key((string) $city);
+    if ($city === '' || !preg_match('/^[a-z0-9-]+$/D', $city)) { return null; }
+    if (array_key_exists($city, $cache)) { return $cache[$city]; }
+    $file = HMTZHB_DIR . 'assets/cities/' . $city . '.json';
+    if (!is_readable($file)) { return $cache[$city] = null; }
+    $json = file_get_contents($file);
+    $data = is_string($json) ? json_decode($json, true) : null;
+    if (!is_array($data) || ($data['city'] ?? '') !== $city || !is_array($data['names'] ?? null)
+        || !is_array($data['routes'] ?? null) || !is_array($data['topic'] ?? null) || !$data['routes']) {
+        return $cache[$city] = null;
+    }
+    return $cache[$city] = $data;
+}
+
+/** Only an editorially approved, HTTPS-sourced record may activate the topic route. */
+function hmtzhb_valid_topic($record) {
+    if (!is_array($record) || ($record['editorial_status'] ?? '') !== 'approved') { return false; }
+    if (empty($record['title']) || empty($record['content']) || empty($record['sources']) || !is_array($record['sources'])) { return false; }
+    if (isset($record['sections']) && !is_array($record['sections'])) { return false; }
+    foreach ($record['sources'] as $source) {
+        if (!is_string($source) || !filter_var($source, FILTER_VALIDATE_URL)
+            || strtolower((string) wp_parse_url($source, PHP_URL_SCHEME)) !== 'https'
+            || !wp_parse_url($source, PHP_URL_HOST)) { return false; }
+    }
+    return true;
+}
+
+/** Supply the approved city holiday record to the shared topic renderer. */
+function hmtzhb_bridge_content($current, $city, $topic, $lang) {
+    if (is_array($current) || $topic !== 'holiday_planner' || !in_array($lang, array('tr', 'en'), true)) { return $current; }
+    $route = hmtzhb_route();
+    if (!$route || $route['city'] !== $city || $route['lang'] !== $lang) { return $current; }
+    $record = $route['data']['topic'][$lang] ?? null;
+    if (!hmtzhb_valid_topic($record)) { return $current; }
+    $record['city'] = $city;
+    $record['topic'] = $topic;
+    $record['lang'] = $lang;
+    return $record;
+}
+add_filter('hmt_bridge_content', 'hmtzhb_bridge_content', 9, 4);
+
+/** Form labels are generic; city names and route text come from the city record. */
+function hmtzhb_i18n($lang) {
+    static $all = null;
+    if ($all === null) {
+        $all = array(
+            'tr' => array(
+                'stamp' => 'GÜNLÜK<br>ROTA',
+                'prefs_label' => 'TERCİHLERİN', 'form_step' => '01 / KEŞFİNİ PLANLA',
+                'label_city' => '📍 Şehir', 'label_days' => '📅 Tatil süresi',
+                'label_style' => '🌿 Tatil tarzı', 'label_accommodation' => '🏨 Konaklama türü',
+                'label_budget' => '💰 Bütçe', 'label_transport' => '🚗 Ulaşım',
+                'label_travelers' => '👨‍👩‍👧 Kimlerle gidiyorsun?', 'label_interest' => '❤️ İlgi alanı',
+                'style_options' => array('mixed'=>'Karışık','nature'=>'Doğa','culture'=>'Tarih & kültür','food'=>'Yeme-içme','relax'=>'Dinlenme'),
+                'accommodation_options' => array('any'=>'Fark etmez, sen seç','hotel'=>'Otel','bungalow'=>'Bungalov','camp'=>'Kamp','nature'=>'Doğa konaklaması'),
+                'budget_options' => array('any'=>'Fark etmez','economic'=>'Ekonomik','medium'=>'Orta','comfort'=>'Konforlu','premium'=>'Premium'),
+                'transport_options' => array('car'=>'Kendi aracım','rental'=>'Kiralık araç','bus'=>'Otobüs','train'=>'Tren','mixed'=>'Toplu taşıma + diğer','any'=>'Fark etmez'),
+                'travelers_options' => array('family'=>'Ailemle','couple'=>'Çift olarak','friends'=>'Arkadaşlarımla','solo'=>'Tek başıma'),
+                'interest_options' => array('mixed'=>'Her şeyden biraz','nature'=>'Doğa & manzara','sea'=>'Deniz & plaj','history'=>'Tarih & kültür','food'=>'Yemek & gastronomi','adventure'=>'Macera & aktivite','photo'=>'Fotoğraf & keşif','relax'=>'Huzur & dinlenme'),
+                'action_help_title' => 'Bir rota, bin keşif.',
+                'action_help_text' => 'Seçimlerini değiştirerek planı yeniden oluşturabilirsin.',
+                'button_label' => 'Tatil planımı oluştur',
+                'footnote' => 'Rotalar örnek programdır; gerçek yol süresi, fiyat ve müsaitlik bilgisi içermez.',
+                'load_status' => 'Planlayıcı yükleniyor.', 'result_label' => 'Oluşturulan tatil planı',
+                'noscript' => 'Tatil planı oluşturmak için tarayıcınızda JavaScript etkin olmalıdır.',
+                'day_one' => 'Gün', 'day_many' => 'Gün',
+            ),
+            'en' => array(
+                'stamp' => 'DAYS<br>TO EXPLORE',
+                'prefs_label' => 'YOUR PREFERENCES', 'form_step' => '01 / PLAN YOUR TRIP',
+                'label_city' => '📍 City', 'label_days' => '📅 Trip length',
+                'label_style' => '🌿 Trip style', 'label_accommodation' => '🏨 Accommodation type',
+                'label_budget' => '💰 Budget', 'label_transport' => '🚗 Transport',
+                'label_travelers' => '👨‍👩‍👧 Who are you travelling with?', 'label_interest' => '❤️ Interests',
+                'style_options' => array('mixed'=>'Mixed','nature'=>'Nature','culture'=>'History & culture','food'=>'Food & dining','relax'=>'Relaxation'),
+                'accommodation_options' => array('any'=>'Any, choose for me','hotel'=>'Hotel','bungalow'=>'Bungalow','camp'=>'Camping','nature'=>'Nature stay'),
+                'budget_options' => array('any'=>'Any','economic'=>'Economy','medium'=>'Mid-range','comfort'=>'Comfort','premium'=>'Premium'),
+                'transport_options' => array('car'=>'My own car','rental'=>'Hire car','bus'=>'Coach','train'=>'Train','mixed'=>'Public transport and other options','any'=>'Any'),
+                'travelers_options' => array('family'=>'Family','couple'=>'As a couple','friends'=>'Friends','solo'=>'Solo'),
+                'interest_options' => array('mixed'=>'A bit of everything','nature'=>'Nature & scenery','sea'=>'Sea & beaches','history'=>'History & culture','food'=>'Food & gastronomy','adventure'=>'Adventure & activities','photo'=>'Photography & exploration','relax'=>'Peace & relaxation'),
+                'action_help_title' => 'Make the route your own.',
+                'action_help_text' => 'Change your preferences any time to create a new plan.',
+                'button_label' => 'Create my holiday plan',
+                'footnote' => 'Routes are suggestions. Check travel times, prices and availability separately.',
+                'load_status' => 'Loading the planner.', 'result_label' => 'Your holiday itinerary',
+                'noscript' => 'Enable JavaScript in your browser to create a holiday plan.',
+                'day_one' => 'day', 'day_many' => 'days',
+            ),
+        );
+    }
+    return $all[$lang === 'en' ? 'en' : 'tr'];
+}
+
+function hmtzhb_selected($key, $selected) {
+    return (string) $key === (string) $selected ? ' selected' : '';
+}
+
+function hmtzhb_option_html($value, $label, $selected = '') {
+    return '<option value="' . esc_attr($value) . '"' . hmtzhb_selected($value, $selected) . '>' . esc_html($label) . '</option>';
+}
+
+function hmtzhb_options_html($items, $selected = '') {
+    $html = '';
+    foreach ((array) $items as $value => $label) {
+        $html .= hmtzhb_option_html($value, $label, $selected);
+    }
+    return $html;
+}
+
+function hmtzhb_day_options($lang) {
+    $i18n = hmtzhb_i18n($lang);
+    $html = '';
+    for ($day = 1; $day <= 30; $day++) {
+        $label = $day . ' ' . ($day === 1 ? $i18n['day_one'] : $i18n['day_many']);
+        $html .= hmtzhb_option_html($day, $label, $day === 4 ? '4' : '');
+    }
+    return $html;
+}
+
+/** Build the approved form markup with city-localized values. */
+function hmtzhb_render_form($route) {
+    static $template = null;
+    if ($template === null) {
+        $path = HMTZHB_DIR . 'assets/planner-form.html';
+        $template = is_readable($path) ? file_get_contents($path) : '';
+    }
+    if (!is_string($template) || $template === '' || strpos($template, 'id="hmtZCreatePlanBtn"') === false) { return ''; }
+    $lang = $route['lang'];
+    $data = $route['data'];
+    $planner = is_array($data['planner'] ?? null) ? $data['planner'] : array();
+    $i18n = hmtzhb_i18n($lang);
+    $city_name = (string) ($data['names'][$lang] ?? $data['names']['tr'] ?? $route['city']);
+    $city_upper = function_exists('mb_strtoupper') ? mb_strtoupper($city_name, 'UTF-8') : strtoupper($city_name);
+    $intro_title = (string) ($planner['intro_title'][$lang] ?? $planner['intro_title']['tr'] ?? '');
+    $intro_lead = (string) ($planner['intro_lead'][$lang] ?? $planner['intro_lead']['tr'] ?? '');
+    $aria = (string) ($planner['aria'][$lang] ?? $planner['aria']['tr'] ?? $city_name);
+    $legacy = '';
+    if (!empty($planner['legacy_attributes']) && is_array($planner['legacy_attributes'])) {
+        foreach ($planner['legacy_attributes'] as $name => $value) {
+            if (!is_string($name) || !preg_match('/^data-[a-z0-9-]+$/D', $name) || !is_scalar($value)) { continue; }
+            $legacy .= ' ' . $name . '="' . esc_attr((string) $value) . '"';
+        }
+    }
+    $tokens = array(
+        '{{city_slug}}' => esc_attr($route['city']),
+        '{{city_name}}' => esc_html($city_name),
+        '{{city_upper}}' => esc_html($city_upper),
+        '{{lang}}' => esc_attr($lang),
+        '{{legacy_attributes}}' => $legacy,
+        '{{aria}}' => esc_attr($aria),
+        '{{intro_title}}' => wp_kses($intro_title, array('em' => array(), 'strong' => array(), 'br' => array())),
+        '{{intro_lead}}' => esc_html($intro_lead),
+        '{{stamp}}' => $i18n['stamp'],
+        '{{prefs_label}}' => esc_html($i18n['prefs_label']),
+        '{{form_step}}' => esc_html($i18n['form_step']),
+        '{{label_city}}' => esc_html($i18n['label_city']),
+        '{{label_days}}' => esc_html($i18n['label_days']),
+        '{{label_style}}' => esc_html($i18n['label_style']),
+        '{{label_accommodation}}' => esc_html($i18n['label_accommodation']),
+        '{{label_budget}}' => esc_html($i18n['label_budget']),
+        '{{label_transport}}' => esc_html($i18n['label_transport']),
+        '{{label_travelers}}' => esc_html($i18n['label_travelers']),
+        '{{label_interest}}' => esc_html($i18n['label_interest']),
+        '{{day_options}}' => hmtzhb_day_options($lang),
+        '{{style_options}}' => hmtzhb_options_html($i18n['style_options']),
+        '{{accommodation_options}}' => hmtzhb_options_html($i18n['accommodation_options']),
+        '{{budget_options}}' => hmtzhb_options_html($i18n['budget_options']),
+        '{{transport_options}}' => hmtzhb_options_html($i18n['transport_options']),
+        '{{travelers_options}}' => hmtzhb_options_html($i18n['travelers_options']),
+        '{{interest_options}}' => hmtzhb_options_html($i18n['interest_options']),
+        '{{action_help_title}}' => esc_html($i18n['action_help_title']),
+        '{{action_help_text}}' => esc_html($i18n['action_help_text']),
+        '{{button_label}}' => esc_html($i18n['button_label']),
+        '{{footnote}}' => esc_html($i18n['footnote']),
+        '{{load_status}}' => esc_html($i18n['load_status']),
+        '{{result_label}}' => esc_attr($i18n['result_label']),
+        '{{noscript}}' => esc_html($i18n['noscript']),
+    );
+    $markup = strtr($template, $tokens);
+    return strpos($markup, '{{') === false ? $markup : '';
+}
+
+/** Localized, JSON-safe route payload for the one shared planner engine. */
+function hmtzhb_js_config($route) {
+    $lang = $route['lang'];
+    $data = $route['data'];
+    $routes = array();
+    foreach ((array) $data['routes'] as $row) {
+        if (!is_array($row)) { continue; }
+        $name = hmtzhb_localized($row['name'] ?? '', $lang);
+        if ($name === '') { continue; }
+        $places = array();
+        foreach ((array) ($row['places'][$lang] ?? $row['places']['tr'] ?? array()) as $place) {
+            if (is_string($place) && $place !== '') { $places[] = $place; }
+        }
+        if (!$places) { continue; }
+        $canonical_places = array();
+        foreach ((array) ($row['places']['tr'] ?? array()) as $place) {
+            if (is_string($place) && $place !== '') { $canonical_places[] = $place; }
+        }
+        $routes[] = array(
+            'name' => $name,
+            'type' => sanitize_key((string) ($row['type'] ?? 'mixed')),
+            'area' => sanitize_key((string) ($row['area'] ?? '')),
+            'search' => trim(hmtzhb_localized($row['name'] ?? '', 'tr') . ' ' . implode(' ', $canonical_places)),
+            'places' => $places,
+            'breakfast' => hmtzhb_localized($row['breakfast'] ?? '', $lang),
+            'lunch' => hmtzhb_localized($row['lunch'] ?? '', $lang),
+            'dinner' => hmtzhb_localized($row['dinner'] ?? '', $lang),
+            'hotel' => hmtzhb_localized($row['hotel'] ?? '', $lang),
+            'bungalow' => hmtzhb_localized($row['bungalow'] ?? '', $lang),
+            'camp' => hmtzhb_localized($row['camp'] ?? '', $lang),
+            'nature' => hmtzhb_localized($row['nature'] ?? '', $lang),
+        );
+    }
+    $areas = array();
+    $order = array();
+    foreach ((array) ($data['areas'] ?? array()) as $area) {
+        if (!is_array($area)) { continue; }
+        $key = sanitize_key((string) ($area['key'] ?? ''));
+        if ($key === '') { continue; }
+        $areas[$key] = hmtzhb_localized($area['name'] ?? '', $lang);
+        $order[] = $key;
+    }
+    $keywords = array();
+    foreach ((array) ($data['keywords']['tr'] ?? array()) as $group => $words) {
+        $group = sanitize_key((string) $group);
+        if ($group === '' || !is_array($words)) { continue; }
+        $keywords[$group] = array_values(array_filter(array_map('sanitize_text_field', array_map('strval', $words)), 'strlen'));
+    }
+    return array(
+        'city' => $route['city'],
+        'lang' => $lang,
+        'name' => hmtzhb_localized($data['names'] ?? '', $lang),
+        'areaOrder' => $order,
+        'areas' => $areas,
+        'keywords' => $keywords,
+        'defaults' => array('style' => 'mixed', 'accommodation' => 'any', 'budget' => 'any', 'transport' => 'car', 'travelers' => 'family', 'interest' => 'mixed'),
+        'routes' => $routes,
+    );
+}
+
+function hmtzhb_localized($value, $lang) {
+    if (is_string($value)) { return $value; }
+    if (!is_array($value)) { return ''; }
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if (isset($value[$lang]) && is_string($value[$lang])) { return $value[$lang]; }
+    if (isset($value['tr']) && is_string($value['tr'])) { return $value['tr']; }
+    return '';
 }
 
 function hmtzhb_assets() {
-    if (!hmtzhb_is_target_route()) { return; }
+    $route = hmtzhb_route();
+    if (!$route) { return; }
     if (!class_exists('HMT_Integrated_Pilot_020')) { return; }
-    $base = plugin_dir_url(__FILE__) . 'assets/';
-    wp_enqueue_style('hmtzhb-planner', $base . 'planner.css', array('hmt-motion-city'), '1.0.0');
-    wp_enqueue_script('hmtzhb-routes', $base . 'routes.js', array(), '1.0.0', true);
-    wp_enqueue_script('hmtzhb-planner', $base . 'planner.js', array('hmtzhb-routes'), '1.0.1', true);
-    if (hmtzhb_staging_language() && class_exists('HMT_Transport_Beach_Parity')) {
-        HMT_Transport_Beach_Parity::booking_assets(true);
+    $base = HMTZHB_URL . 'assets/';
+    wp_enqueue_style('hmtzhb-tienne', 'https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap', array(), null);
+    wp_enqueue_style('hmtzhb-planner', $base . 'planner.css', array('hmt-motion-city'), HMTZHB_VERSION);
+    wp_enqueue_style('hmtzhb-holiday-layout', $base . 'holiday-layout.css', array('hmtzhb-planner'), HMTZHB_VERSION);
+    wp_enqueue_script('hmtzhb-planner', $base . 'planner.js', array(), HMTZHB_VERSION, true);
+    $config = hmtzhb_js_config($route);
+    $config_json = function_exists('wp_json_encode')
+        ? wp_json_encode($config, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+        : json_encode($config, JSON_UNESCAPED_UNICODE);
+    if (is_string($config_json) && $config_json !== '') {
+        wp_add_inline_script('hmtzhb-planner', 'window.HMT_CITY_PLANNER = ' . $config_json . ';', 'before');
+    }
+    if (class_exists('HMT_Transport_Beach_Parity')) {
+        HMT_Transport_Beach_Parity::booking_assets($route['lang'] === 'en');
     }
 }
 add_action('wp_enqueue_scripts', 'hmtzhb_assets', 30);
 
-/**
- * HMT topic_route_content() rewrites the content at priority 8; it calls its PHP renderer directly,
- * not through do_shortcode(). Only act on the resulting verified motion-topic HTML.
- */
+/** Mark the resolved city route for the generic layout styles. */
+function hmtzhb_body_class($classes) {
+    $route = hmtzhb_route();
+    if ($route) {
+        $classes[] = 'hmt-holiday-city';
+        $classes[] = 'hmt-holiday-city-' . sanitize_html_class($route['city']);
+        $classes[] = 'hmt-holiday-lang-' . ($route['lang'] === 'en' ? 'en' : 'tr');
+    }
+    return $classes;
+}
+add_filter('body_class', 'hmtzhb_body_class', 30);
+
+/** Insert the shared form immediately after the topic heading. */
 function hmtzhb_inject($content) {
-    if (!hmtzhb_is_target_route() || !is_main_query() || !in_the_loop() || get_the_ID() !== get_queried_object_id()) { return $content; }
+    $route = hmtzhb_route();
+    if (!$route || !is_main_query() || !in_the_loop() || get_the_ID() !== $route['id']) { return $content; }
     if (!is_string($content) || strpos($content, 'hmtip--motion hmtip--topic') === false
         || strpos($content, 'id="hmtip-topic-guide"') === false
-        || strpos($content, 'data-hmt-zonguldak-planner="1"') !== false) { return $content; }
+        || strpos($content, 'data-hmt-holiday-planner="1"') !== false
+        || strpos($content, 'id="hmtZPlannerForm"') !== false) { return $content; }
     $body = '<section class="hmtip__topicbody hmtmotion__topicbody" id="hmtip-topic-guide">';
     $start = strpos($content, $body);
     if ($start === false) { return $content; }
     $heading_start = strpos($content, '<h2 ', $start + strlen($body));
     $heading_end = $heading_start !== false ? strpos($content, '</h2>', $heading_start) : false;
-    if ($heading_end === false || $heading_end > $start + 1000) { return $content; }
-    $form_path = plugin_dir_path(__FILE__) . 'assets/planner-form.html';
-    if (!is_readable($form_path)) { return $content; }
-    $markup = file_get_contents($form_path);
-    if (!is_string($markup) || strpos($markup, 'id="hmtZCreatePlanBtn"') === false) { return $content; }
+    if ($heading_end === false || $heading_end > $start + 1200) { return $content; }
+    $markup = hmtzhb_render_form($route);
+    if ($markup === '') { return $content; }
     $pos = $heading_end + strlen('</h2>');
-    $language = hmtzhb_staging_language();
-    if ($language === 'en') { $markup = hmtzhb_english_form($markup); }
-    return hmtzhb_booking(substr($content, 0, $pos) . $markup . substr($content, $pos), $language);
+    return hmtzhb_booking(substr($content, 0, $pos) . $markup . substr($content, $pos), $route['lang']);
 }
 add_filter('the_content', 'hmtzhb_inject', 99, 1);
 
-/** Use the approved form markup, translating only presentation text for its English view. */
-function hmtzhb_english_form($markup) {
-    $translations = array(
-        'Zonguldak kişisel tatil planlayıcısı' => 'Zonguldak personal holiday planner',
-        'Seyahatini kendine göre <em>tasarla.</em>' => 'Plan a trip <em>your way.</em>',
-        'Karadeniz’in maden mirasından kıyı kasabalarına, bir güne de otuz güne de sığan kişisel bir keşif planı.' => 'Build an itinerary for one to thirty days, from the Black Sea’s mining heritage to its coastal towns.',
-        'GÜNLÜK<br>ROTA' => 'DAYS<br>TO EXPLORE',
-        'TERCİHLERİN' => 'YOUR PREFERENCES',
-        '01 / KEŞFİNİ PLANLA' => '01 / PLAN YOUR TRIP',
-        '📍 Şehir' => '📍 City',
-        '📅 Tatil süresi' => '📅 Trip length',
-        '🌿 Tatil tarzı' => '🌿 Trip style',
-        'Karışık' => 'Mixed',
-        'Doğa' => 'Nature',
-        'Tarih &amp; kültür' => 'History &amp; culture',
-        'Yeme-içme' => 'Food &amp; dining',
-        'Dinlenme' => 'Relaxation',
-        '🏨 Konaklama türü' => '🏨 Accommodation type',
-        'Fark etmez, sen seç' => 'Any, choose for me',
-        'Otel' => 'Hotel',
-        'Bungalov' => 'Bungalow',
-        'Kamp' => 'Camping',
-        'Doğa konaklaması' => 'Nature stay',
-        '💰 Bütçe' => '💰 Budget',
-        'Fark etmez' => 'Any',
-        'Ekonomik' => 'Economy',
-        'Orta' => 'Mid-range',
-        'Konforlu' => 'Comfort',
-        '🚗 Ulaşım' => '🚗 Transport',
-        'Kendi aracım' => 'My own car',
-        'Kiralık araç' => 'Hire car',
-        'Otobüs' => 'Coach',
-        'Tren' => 'Train',
-        'Toplu taşıma + diğer' => 'Public transport and other options',
-        '👨‍👩‍👧 Kimlerle gidiyorsun?' => '👨‍👩‍👧 Who are you travelling with?',
-        'Ailemle' => 'Family',
-        'Çift olarak' => 'As a couple',
-        'Arkadaşlarımla' => 'Friends',
-        'Tek başıma' => 'Solo',
-        '❤️ İlgi alanı' => '❤️ Interests',
-        'Her şeyden biraz' => 'A bit of everything',
-        'Doğa &amp; manzara' => 'Nature &amp; scenery',
-        'Deniz &amp; plaj' => 'Sea &amp; beaches',
-        'Yemek &amp; gastronomi' => 'Food &amp; gastronomy',
-        'Macera &amp; aktivite' => 'Adventure &amp; activities',
-        'Fotoğraf &amp; keşif' => 'Photography &amp; exploration',
-        'Huzur &amp; dinlenme' => 'Peace &amp; relaxation',
-        'Bir rota, bin keşif.' => 'Make the route your own.',
-        'Seçimlerini değiştirerek planı yeniden oluşturabilirsin.' => 'Change your preferences any time to create a new plan.',
-        'Tatil planımı oluştur ' => 'Create my holiday plan ',
-        'Rotalar örnek programdır; gerçek yol süresi, fiyat ve müsaitlik bilgisi içermez.' => 'Routes are suggestions. Check travel times, prices and availability separately.',
-        'Planlayıcı yükleniyor.' => 'Loading the planner.',
-        'Oluşturulan tatil planı' => 'Your holiday itinerary',
-        'Tatil planı oluşturmak için tarayıcınızda JavaScript etkin olmalıdır.' => 'Enable JavaScript in your browser to create a holiday plan.',
-        '1 Gün<' => '1 day<',
-        '2 Gün<' => '2 days<',
-        '3 Gün<' => '3 days<',
-        '4 Gün<' => '4 days<',
-        '5 Gün<' => '5 days<',
-        '6 Gün<' => '6 days<',
-        '7 Gün<' => '7 days<',
-        '8 Gün<' => '8 days<',
-        '9 Gün<' => '9 days<',
-        '10 Gün<' => '10 days<',
-        '11 Gün<' => '11 days<',
-        '12 Gün<' => '12 days<',
-        '13 Gün<' => '13 days<',
-        '14 Gün<' => '14 days<',
-        '15 Gün<' => '15 days<',
-        '16 Gün<' => '16 days<',
-        '17 Gün<' => '17 days<',
-        '18 Gün<' => '18 days<',
-        '19 Gün<' => '19 days<',
-        '20 Gün<' => '20 days<',
-        '21 Gün<' => '21 days<',
-        '22 Gün<' => '22 days<',
-        '23 Gün<' => '23 days<',
-        '24 Gün<' => '24 days<',
-        '25 Gün<' => '25 days<',
-        '26 Gün<' => '26 days<',
-        '27 Gün<' => '27 days<',
-        '28 Gün<' => '28 days<',
-        '29 Gün<' => '29 days<',
-        '30 Gün<' => '30 days<',
-    );
-    return strtr(str_replace('data-hmt-zonguldak-planner="1"', 'data-hmt-zonguldak-planner="1" lang="en"', $markup), $translations);
-}
-
+/** Preserve the approved booking/affiliate block when the banner supplies it. */
 function hmtzhb_booking($content, $language) {
-    if (!$language || !class_exists('HMT_Transport_Beach_Parity')) { return $content; }
+    if (!in_array($language, array('tr', 'en'), true) || !class_exists('HMT_Transport_Beach_Parity')) { return $content; }
     $booking_url = preg_quote(HMT_Transport_Beach_Parity::AFFILIATE, '~');
     $actions = '~(<div class="hmtmotion__partner-actions">)(.*?)(</div>)~s';
     $affiliate = '~<a class="hmtmotion__partner-link" href="' . $booking_url . '"[^>]*>[^<]*</a>~';
@@ -174,13 +376,152 @@ function hmtzhb_booking($content, $language) {
     }, $content, 1) ?? $content;
 }
 
+/** Balanced tag extraction, fail-closed. */
+function hmtzhb_balanced($html, $offset, $tag) {
+    if (!is_string($html) || $offset === false || $offset < 0) { return false; }
+    $tail = substr($html, $offset);
+    if (!preg_match_all('~</?' . preg_quote($tag, '~') . '\b[^>]*>~i', $tail, $tags, PREG_OFFSET_CAPTURE)) { return false; }
+    $depth = 0;
+    foreach ($tags[0] as $found) {
+        $token = $found[0];
+        if (stripos($token, '</' . $tag) === 0) {
+            $depth--;
+            if ($depth === 0) { return substr($html, $offset, $found[1] + strlen($token)); }
+        } else {
+            $depth++;
+        }
+        if ($depth < 0) { return false; }
+    }
+    return false;
+}
 
-/** Keep the two planner scripts interactive when LiteSpeed's Delay JS feature is enabled.
- * Only adds exclusions on the Zonguldak holiday_planner route; no global optimizer setting is changed. */
+function hmtzhb_replace_once($subject, $old, $new = '') {
+    if (!is_string($old) || $old === '' || substr_count($subject, $old) !== 1) { return false; }
+    return str_replace($old, $new, $subject);
+}
+
+/** City-agnostic ordering adapter. A design-layer layout marker wins when present. */
+function hmtzhb_holiday_layout($content) {
+    $route = hmtzhb_route();
+    if (!$route || !is_string($content)) { return $content; }
+    if (strpos($content, '<!-- hmt-holiday-layout-v1 -->') !== false
+        || strpos($content, '<!-- hmt-dc-holiday-layout-v1 -->') !== false) { return $content; }
+    if (strpos($content, 'data-hmt-holiday-planner="1"') === false
+        || strpos($content, 'id="hmtip-topic-guide"') === false
+        || strpos($content, 'id="hmtip-district-guide"') === false) { return $content; }
+    $lang = $route['lang'];
+    $data = $route['data'];
+    $layout = is_array($data['layout'] ?? null) ? $data['layout'] : array();
+    $kicker = hmtzhb_localized($layout['kicker'] ?? '', $lang);
+    $title = hmtzhb_localized($layout['title'] ?? '', $lang);
+    $lead = hmtzhb_localized($layout['lead'] ?? '', $lang);
+    $prefixes = (array) ($layout['prefixes'][$lang] ?? array());
+    $labels = (array) ($layout['labels'][$lang] ?? array());
+    $route_titles = (array) ($layout['route_titles'][$lang] ?? array());
+    $tip_suffix = hmtzhb_localized($layout['tip_no_suffix'] ?? '', $lang);
+    $district_kicker = hmtzhb_localized($layout['district_kicker'] ?? '', $lang);
+    if ($kicker === '' || $title === '' || $lead === '' || count($prefixes) !== 5 || count($labels) !== 5
+        || count($route_titles) !== 2) { return $content; }
+
+    $hero_at = strpos($content, '<header class="hmtip__hero hmtmotion__cover"');
+    $hero_end = $hero_at === false ? false : strpos($content, '</header>', $hero_at);
+    $guide_open = '<section class="hmtip__topicbody hmtmotion__topicbody" id="hmtip-topic-guide">';
+    $guide_at = strpos($content, $guide_open);
+    $title_html = '<h2 class="hmtip__sectiontitle">' . esc_html($title) . '</h2>';
+    $title_at = $guide_at === false ? false : strpos($content, $title_html, $guide_at);
+    if ($hero_end === false || $guide_at === false || $title_at === false || $title_at > $guide_at + 1200) { return $content; }
+
+    $planner_at = strpos($content, '<section class="hmtz-planner"', $guide_at);
+    if ($planner_at === false || strpos(substr($content, $planner_at, 220), 'data-hmt-holiday-planner="1"') === false) { return $content; }
+    $planner = hmtzhb_balanced($content, $planner_at, 'section');
+    if (!$planner || substr_count($planner, 'id="hmtZCreatePlanBtn"') !== 1) { return $content; }
+    $planner_end = $planner_at + strlen($planner);
+    if (preg_match('~^\s*(<noscript>.*?</noscript>)~si', substr($content, $planner_end), $noscript)) {
+        $planner .= $noscript[0];
+        $planner_end += strlen($noscript[0]);
+    }
+
+    $banner = '';
+    $banner_at = strpos($content, '<div class="hmtcb-topic-placement" data-hmtcb-topic="holiday_planner" data-hmtcb-placement="top">');
+    if ($banner_at !== false) {
+        $banner = hmtzhb_balanced($content, $banner_at, 'div');
+        if (!$banner) { return $content; }
+    } elseif (strpos($content, 'data-hmtcb-placement="top"') !== false) {
+        return $content;
+    }
+
+    $cursor = $planner_end;
+    $tips = '';
+    foreach ($prefixes as $index => $prefix) {
+        if (!preg_match('~^\s*<p>(.*?)</p>~su', substr($content, $cursor), $match)) { return $content; }
+        if (strpos($match[1], $prefix) !== 0) { return $content; }
+        $detail = trim(substr($match[1], strlen($prefix)));
+        if ($detail === '') { return $content; }
+        $tips .= '<article class="hmt-holiday-tip"><span class="hmt-holiday-tip-no">0' . ($index + 1) . esc_html($tip_suffix)
+            . '</span><h3>' . esc_html((string) ($labels[$index] ?? '')) . '</h3><p>' . $detail . '</p></article>';
+        $cursor += strlen($match[0]);
+    }
+    $route_sections = '';
+    foreach ($route_titles as $index => $expected_title) {
+        $open = '<section class="hmtmotion__topic-section" id="hmtip-guide-section-' . $index . '">';
+        if (substr($content, $cursor, strlen($open)) !== $open) {
+            $cursor += strspn($content, " \r\n\t", $cursor);
+        }
+        if (substr($content, $cursor, strlen($open)) !== $open) { return $content; }
+        $section = hmtzhb_balanced($content, $cursor, 'section');
+        if (!$section || strpos($section, '<h3>' . esc_html($expected_title) . '</h3>') === false) { return $content; }
+        $route_sections .= $section;
+        $cursor += strlen($section);
+    }
+    $original = substr($content, $planner_end, $cursor - $planner_end);
+    if ($original === '' || substr_count($content, $original) !== 1) { return $content; }
+
+    $intro = '<!-- hmt-holiday-layout-v1 -->'
+        . '<section class="hmt-holiday-editorial" aria-labelledby="hmt-holiday-guide-title">'
+        . '<span class="hmt-holiday-kicker">' . esc_html($kicker) . '</span>'
+        . '<h2 class="hmtip__sectiontitle" id="hmt-holiday-guide-title">' . esc_html($title) . '</h2>'
+        . '<p class="hmt-holiday-lead">' . esc_html($lead) . '</p>'
+        . '<div class="hmt-holiday-tips">' . $tips . '</div>'
+        . '<div class="hmt-holiday-route-grid">' . $route_sections . '</div>'
+        . '</section>';
+
+    $work = hmtzhb_replace_once($content, $original);
+    if ($work === false) { return $content; }
+    foreach (array($title_html, $planner, $banner) as $block) {
+        if ($block === '') { continue; }
+        $work = hmtzhb_replace_once($work, $block);
+        if ($work === false) { return $content; }
+    }
+    $work = preg_replace('~<p><a class="hmtmotion__button" href="[^"]*#hmtip-topics">(?:Diğer konuları keşfet|Explore other topics) →</a></p>~u', '', $work, 1);
+    if (!is_string($work)) { return $content; }
+
+    $hero_end = strpos($work, '</header>', strpos($work, '<header class="hmtip__hero hmtmotion__cover"'));
+    $guide_at = strpos($work, $guide_open);
+    if ($hero_end === false || $guide_at === false) { return $content; }
+    $work = substr_replace($work, $intro, $hero_end + strlen('</header>'), 0);
+    $guide_at = strpos($work, $guide_open);
+    $work = substr_replace($work, $planner . $banner, $guide_at + strlen($guide_open), 0);
+
+    $district_open = '<section id="hmtip-district-guide" class="hmtmotion__district-guide" aria-labelledby="hmt-district-title">';
+    if ($district_kicker !== '' && substr_count($work, $district_open) === 1) {
+        $work = str_replace($district_open, $district_open . '<span class="hmt-holiday-kicker">' . esc_html($district_kicker) . '</span>', $work);
+    }
+    $generic_guide = '<section class="hmtip__topicbody hmtmotion__topicbody hmt-holiday-generic" id="hmtip-topic-guide">';
+    $generic_district = '<section id="hmtip-district-guide" class="hmtmotion__district-guide hmt-holiday-generic" aria-labelledby="hmt-district-title">';
+    if (substr_count($work, $guide_open) === 1) {
+        $work = str_replace($guide_open, $generic_guide, $work);
+    }
+    if (substr_count($work, $district_open) === 1) {
+        $work = str_replace($district_open, $generic_district, $work);
+    }
+    return $work;
+}
+add_filter('the_content', 'hmtzhb_holiday_layout', 3001, 1);
+
+/** Keep the planner script interactive when LiteSpeed's Delay JS feature is enabled. */
 function hmtzhb_litespeed_js_excludes($list) {
     if (!hmtzhb_is_target_route() || !is_array($list)) { return $list; }
     return array_values(array_unique(array_merge($list, array(
-        'hmt-zonguldak-holiday-bridge/assets/routes.js',
         'hmt-zonguldak-holiday-bridge/assets/planner.js',
     ))));
 }

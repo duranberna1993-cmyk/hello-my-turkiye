@@ -1,0 +1,11 @@
+{
+  "name": "hmt-holiday-planner-tests",
+  "private": true,
+  "description": "DOM regression tests for the shared HMT holiday planner engine.",
+  "scripts": {
+    "test": "node planner-dom.test.js && node zonguldak-regression.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

@@ -1,0 +1,203 @@
+/*
+ * Shared holiday planner editorial layout.
+ * Scoped to the generic layout adapter's own classes and markers, so a
+ * design-layer layout that renders first keeps full ownership of its DOM.
+ */
+body.hmt-holiday-city {
+  --hmt-holiday-accent: var(--hmt-dc-accent, #a3263a);
+  --hmt-holiday-rgb: var(--hmt-dc-rgb, 163, 38, 58);
+  --hmt-holiday-intro: var(--hmt-dc-intro, #e5dcd2);
+  --hmt-holiday-card: var(--hmt-dc-card, #f8f5f0);
+  --hmt-holiday-ink: var(--hmt-dc-ink, #28252a);
+  --hmt-holiday-border: var(--hmt-dc-border, 5px);
+  --hmt-holiday-corner: var(--hmt-dc-corner, 40px);
+  --hmt-holiday-texture: var(--hmt-dc-texture, .03);
+  --hmt-holiday-radius: var(--hmt-dc-radius, 14px);
+  --hmt-holiday-shadow: var(--hmt-dc-shadow, 0 7px 20px rgba(31, 24, 26, .065));
+  --hmt-holiday-text-size: var(--hmt-dc-text-size, 16px);
+}
+
+body.hmt-holiday-city .hmtip--topic :is(.hmt-holiday-kicker, .hmt-holiday-tip-no) {
+  color: var(--hmt-holiday-accent);
+  font-family: 'Tienne', Georgia, serif;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-editorial > .hmtip__sectiontitle,
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip h3,
+body.hmt-holiday-city .hmtip--topic #hmtip-district-guide.hmt-holiday-generic > .hmtip__sectiontitle {
+  font-family: 'Tienne', Georgia, serif;
+  font-weight: 700;
+  color: var(--hmt-holiday-ink);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-editorial {
+  --hmt-holiday-accent: var(--hmt-dc-accent, #a3263a);
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--hmt-page-max, 1260px));
+  margin: clamp(24px, 4vw, 44px) auto 32px;
+  padding: clamp(22px, 4vw, 55px);
+  background: var(--hmt-holiday-intro);
+  border-left: var(--hmt-holiday-border) solid var(--hmt-holiday-accent);
+  border-radius: 0 var(--hmt-holiday-radius) var(--hmt-holiday-radius) 0;
+  box-shadow: var(--hmt-holiday-shadow);
+  color: var(--hmt-holiday-ink);
+  background-image: repeating-linear-gradient(135deg, rgba(var(--hmt-holiday-rgb), var(--hmt-holiday-texture)) 0, rgba(var(--hmt-holiday-rgb), var(--hmt-holiday-texture)) 1px, transparent 1px, transparent 19px);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-editorial::after,
+body.hmt-holiday-city .hmtip--topic #hmtip-district-guide.hmt-holiday-generic::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: var(--hmt-holiday-corner);
+  height: var(--hmt-holiday-corner);
+  border-right: 3px solid var(--hmt-holiday-accent);
+  border-bottom: 3px solid var(--hmt-holiday-accent);
+  opacity: .52;
+  border-radius: 0 0 9px 0;
+  pointer-events: none;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  border-bottom: 2px solid rgba(var(--hmt-holiday-rgb), .28);
+  padding-bottom: 8px;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-editorial > .hmtip__sectiontitle {
+  margin: 0 0 12px;
+  padding: 0 0 14px;
+  font-size: clamp(26px, 4vw, 48px);
+  line-height: 1.15;
+  border-bottom: 2px solid rgba(var(--hmt-holiday-rgb), .25);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-lead {
+  margin: 0 0 24px;
+  color: var(--hmt-holiday-ink);
+  font-size: clamp(15px, 1.7vw, 18px);
+  line-height: 1.75;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 29px);
+  background: var(--hmt-holiday-card);
+  border-radius: 0 var(--hmt-holiday-radius) var(--hmt-holiday-radius) 0;
+  border-left: var(--hmt-holiday-border) solid var(--hmt-holiday-accent);
+  box-shadow: var(--hmt-holiday-shadow);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip:first-child {
+  grid-column: 1 / -1;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 22px;
+  height: 22px;
+  border-right: 2px solid rgba(var(--hmt-holiday-rgb), .38);
+  border-bottom: 2px solid rgba(var(--hmt-holiday-rgb), .38);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip-no {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  margin-bottom: 11px;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip h3 {
+  font-size: clamp(18px, 2.2vw, 25px);
+  line-height: 1.3;
+  padding: 0 0 10px;
+  margin: 0 0 12px;
+  border-bottom: 2px solid rgba(var(--hmt-holiday-rgb), .2);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip p {
+  margin: 0;
+  font-size: var(--hmt-holiday-text-size);
+  line-height: 1.7;
+  color: var(--hmt-holiday-ink);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-route-grid .hmtmotion__topic-section {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 2.6vw, 32px);
+  background: var(--hmt-holiday-card);
+}
+
+body.hmt-holiday-city .hmtip--topic #hmtip-district-guide.hmt-holiday-generic {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(26px, 4vw, 45px);
+  padding: clamp(18px, 3vw, 38px);
+  background-color: var(--hmt-holiday-intro);
+  border-left: var(--hmt-holiday-border) solid var(--hmt-holiday-accent);
+  border-radius: 0 var(--hmt-holiday-radius) var(--hmt-holiday-radius) 0;
+  box-shadow: var(--hmt-holiday-shadow);
+}
+
+body.hmt-holiday-city .hmtip--topic #hmtip-district-guide.hmt-holiday-generic > .hmtip__sectiontitle {
+  margin: 0 0 11px;
+  padding-bottom: 13px;
+  border-bottom: 2px solid rgba(var(--hmt-holiday-rgb), .26);
+  font-size: clamp(24px, 3.5vw, 39px);
+  line-height: 1.25;
+}
+
+body.hmt-holiday-city .hmtip--topic #hmtip-district-guide.hmt-holiday-generic > p {
+  max-width: 70ch;
+  margin: 0 0 22px;
+  line-height: 1.7;
+  font-size: var(--hmt-holiday-text-size);
+}
+
+body.hmt-holiday-city .hmtip--topic .hmt-holiday-generic .hmtcb-topic-placement[data-hmtcb-placement="top"] {
+  margin: clamp(24px, 3vw, 42px) auto;
+  clear: both;
+}
+
+@media (max-width: 767px) {
+  body.hmt-holiday-city .hmtip--topic .hmt-holiday-tips,
+  body.hmt-holiday-city .hmtip--topic .hmt-holiday-route-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.hmt-holiday-city .hmtip--topic .hmt-holiday-editorial {
+    padding: 23px 16px;
+  }
+
+  body.hmt-holiday-city .hmtip--topic .hmt-holiday-tip:first-child {
+    grid-column: auto;
+  }
+}
