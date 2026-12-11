@@ -51,6 +51,21 @@ function hmtedu2_load_city_json($city) {
     return $cache[$city];
 }
 
+/**
+ * 81 il ortak eğitim metinleri (tek merkez, PART 3A pattern).
+ * Şehir JSON'u gecerliyse ortak metin devre disi kalmaz: once sehir, sonra merkezî shared, en son onayli literal.
+ */
+function hmtedu2_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/education/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
+
 function hmtedu2_extract_balanced($html,$start,$tag){
     if ($start === false) {return false;}
     $fragment=substr($html,$start);
@@ -148,6 +163,7 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
         return false;
     }
     $cd = $data[$lang];
+    $sh = hmtedu2_shared_texts($lang);
     $en = $lang === 'en';
     $city_name = (string) ($scope['province'][$lang] ?? ucfirst($city));
     $city_upper = function_exists('mb_strtoupper') ? mb_strtoupper($city_name, 'UTF-8') : strtoupper($city_name);
@@ -160,11 +176,11 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
         $hero_img = hmtedu2_resolve_image('hmt-zonguldak-egitim-hero-8617741.jpg');
     }
 
-    $eyebrow = (string) ($cd['eyebrow'] ?? ($en ? ($city_upper . '  ·  IN THE FOOTSTEPS OF KNOWLEDGE') : ($city_upper . '  ·  BİLGİNİN İZİNDE')));
-    $hero_title = (string) ($cd['hero_title'] ?? ($en ? ($city_name . ' Education Guide') : ($city_name . ' Eğitim Rehberi')));
+    $eyebrow = (string) ($cd['eyebrow'] ?? (isset($sh['eyebrow']) ? str_replace(array('CITY_UPPER', 'CITY_NAME'), array($city_upper, $city_name), (string) $sh['eyebrow']) : ($en ? ($city_upper . '  ·  IN THE FOOTSTEPS OF KNOWLEDGE') : ($city_upper . '  ·  BİLGİNİN İZİNDE'))));
+    $hero_title = (string) ($cd['hero_title'] ?? (isset($sh['hero_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['hero_title']) : ($en ? ($city_name . ' Education Guide') : ($city_name . ' Eğitim Rehberi'))));
     $hero_lead = (string) ($cd['hero_lead'] ?? '');
-    $btn_start = (string) ($cd['hero_btn_start'] ?? ($en ? 'Start the Education Guide' : 'Eğitim Rehberine Başla'));
-    $btn_numbers = (string) ($cd['hero_btn_numbers'] ?? ($en ? ($city_name . ' in Numbers') : ($city_name . ' Rakamlarla')));
+    $btn_start = (string) ($cd['hero_btn_start'] ?? ($sh['hero_btn_start'] ?? ($en ? 'Start the Education Guide' : 'Eğitim Rehberine Başla')));
+    $btn_numbers = (string) ($cd['hero_btn_numbers'] ?? (isset($sh['hero_btn_numbers']) ? str_replace('CITY_NAME', $city_name, (string) $sh['hero_btn_numbers']) : ($en ? ($city_name . ' in Numbers') : ($city_name . ' Rakamlarla'))));
 
     $sections = array_values($cd['sections']);
     $first_anchor = (string) ($sections[0]['anchor'] ?? 'hmtedu2-okul-oncesi');
@@ -185,8 +201,8 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
     $out .= '<div aria-hidden="true" class="hmtedu2-hero-ornament"><svg aria-hidden="true" focusable="false" height="124" viewBox="0 0 128 128" width="124"><circle cx="64" cy="64" fill="none" r="50" stroke="currentColor" stroke-width="1.6"></circle><circle cx="64" cy="64" fill="none" r="44" stroke="currentColor" stroke-dasharray="3 6" stroke-width="0.7"></circle><path d="M31 43c13-6 23-5 33 1 10-6 20-7 33-1v43c-13-6-23-5-33 1-10-6-20-7-33-1V43Zm33 1v43" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4"></path><path d="M41 53c6-2 11-1 15 2m-15 7c6-2 11-1 15 2m31-11c-6-2-11-1-15 2m15 7c-6-2-11-1-15 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path><path d="M64 9v10m0 90v10M9 64h10m90 0h10" stroke="currentColor"></path></svg></div>';
     $out .= '</header>';
 
-    $intro_label = (string) ($cd['intro_label'] ?? ($en ? 'THE CITY’S EDUCATION ROADMAP' : 'ŞEHRİN EĞİTİM YOL HARİTASI'));
-    $intro_title = (string) ($cd['intro_title'] ?? ($en ? ('Learning, Discovering and Moving Forward in ' . $city_name) : ($city_name . '’da Öğrenmek, Keşfetmek ve İlerlemek')));
+    $intro_label = (string) ($cd['intro_label'] ?? ($sh['intro_label'] ?? ($en ? 'THE CITY’S EDUCATION ROADMAP' : 'ŞEHRİN EĞİTİM YOL HARİTASI')));
+    $intro_title = (string) ($cd['intro_title'] ?? (isset($sh['intro_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['intro_title']) : ($en ? ('Learning, Discovering and Moving Forward in ' . $city_name) : ($city_name . '’da Öğrenmek, Keşfetmek ve İlerlemek'))));
     $intro_text  = (string) ($cd['intro_text'] ?? '');
     $out .= '<div class="hmtedu2-intro">';
     $out .= '<div aria-hidden="true" class="hmtedu2-intro-stamp"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 4c3-1.6 6-1.4 9 0 3-1.4 6-1.6 9 0v15c-3-1.5-6-1.4-9 0-3-1.4-6-1.5-9 0V4ZM12 5v14"></path></svg></div>';
@@ -205,8 +221,8 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
     }
     $out .= '</nav>';
 
-    $guide_label = (string) ($cd['guide_label'] ?? ($en ? 'LOOK CLOSER AT THE TOPICS' : 'KONULARA YAKINDAN BAKIN'));
-    $guide_title = (string) ($cd['guide_title'] ?? ($en ? ('Eight Stops of Education in ' . $city_name) : ('Eğitimin ' . $city_name . '’daki Sekiz Durağı')));
+    $guide_label = (string) ($cd['guide_label'] ?? ($sh['guide_label'] ?? ($en ? 'LOOK CLOSER AT THE TOPICS' : 'KONULARA YAKINDAN BAKIN')));
+    $guide_title = (string) ($cd['guide_title'] ?? (isset($sh['guide_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['guide_title']) : ($en ? ('Eight Stops of Education in ' . $city_name) : ('Eğitimin ' . $city_name . '’daki Sekiz Durağı'))));
     $guide_lead  = (string) ($cd['guide_lead'] ?? '');
     $out .= '<div class="hmtedu2-section-title" id="hmtedu2-guide"><span>' . esc_html($guide_label) . '</span><h2>' . esc_html($guide_title) . '</h2><p>' . esc_html($guide_lead) . '</p></div>';
 
@@ -221,8 +237,8 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
         'hmt-zonguldak-egitim-exam-37811262.jpg',
         'hmt-zonguldak-egitim-library-9572545.jpg'
     );
-    $divider_1 = (string) ($cd['divider_1'] ?? ($en ? 'CAMPUS AND WORKING LIFE' : 'KAMPÜS VE MESLEK YAŞAMI'));
-    $divider_2 = (string) ($cd['divider_2'] ?? ($en ? 'LEARNING AT EVERY AGE' : 'HER YAŞTA ÖĞRENME'));
+    $divider_1 = (string) ($cd['divider_1'] ?? ($sh['divider_1'] ?? ($en ? 'CAMPUS AND WORKING LIFE' : 'KAMPÜS VE MESLEK YAŞAMI')));
+    $divider_2 = (string) ($cd['divider_2'] ?? ($sh['divider_2'] ?? ($en ? 'LEARNING AT EVERY AGE' : 'HER YAŞTA ÖĞRENME')));
 
     foreach ($sections as $i => $sec) {
         $idx = $i + 1;
@@ -262,7 +278,7 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
 
         $actions = !empty($sec['actions']) && is_array($sec['actions']) ? $sec['actions'] : array();
         if (!$actions && !empty($sec['action_url'])) {
-            $actions[] = array('label' => (string) ($sec['action_label'] ?? ($en ? 'Official Source' : 'Resmî Kaynak')), 'url' => (string) $sec['action_url']);
+            $actions[] = array('label' => (string) ($sec['action_label'] ?? ($sh['action_label'] ?? ($en ? 'Official Source' : 'Resmî Kaynak'))), 'url' => (string) $sec['action_url']);
         }
         if ($actions) {
             $out .= '<div class="hmtedu2-actions">';
@@ -306,15 +322,15 @@ function hmtedu2_render_city_html($city, $lang, $scope) {
     }
 
     $trv = !empty($cd['travel']) && is_array($cd['travel']) ? $cd['travel'] : array();
-    $trv_label = (string) ($trv['label'] ?? ($en ? 'FOR STUDENTS AND FAMILIES' : 'ÖĞRENCİLER VE VELİLER İÇİN'));
-    $trv_title = (string) ($trv['title'] ?? ($en ? 'Get to Know the City When Choosing a School' : 'Okulu Seçerken Şehri de Tanıyın'));
+    $trv_label = (string) ($trv['label'] ?? ($sh['travel_label'] ?? ($en ? 'FOR STUDENTS AND FAMILIES' : 'ÖĞRENCİLER VE VELİLER İÇİN')));
+    $trv_title = (string) ($trv['title'] ?? ($sh['travel_title'] ?? ($en ? 'Get to Know the City When Choosing a School' : 'Okulu Seçerken Şehri de Tanıyın')));
     $trv_lead  = (string) ($trv['lead'] ?? '');
     $t_url = function_exists('hmt_g15_canonical') ? hmt_g15_canonical('transport', $lang, $city) : home_url('/sehirler/' . $city . '/?hmt_konu=transport');
     $a_url = function_exists('hmt_g15_canonical') ? hmt_g15_canonical('accommodation', $lang, $city) : home_url('/sehirler/' . $city . '/?hmt_konu=accommodation');
-    $out .= '<section class="hmtedu2-travel"><div><span class="hmtedu2-label">' . esc_html($trv_label) . '</span><h2>' . esc_html($trv_title) . '</h2><p>' . esc_html($trv_lead) . '</p></div><div class="hmtedu2-actions"><a class="hmtedu2-button" href="' . esc_url($t_url) . '">' . esc_html((string) ($trv['transport_label'] ?? ($en ? ($city_name . ' Transport') : ($city_name . ' Ulaşım')))) . ' <span aria-hidden="true">↗</span></a><a class="hmtedu2-button hmtedu2-button--light" href="' . esc_url($a_url) . '">' . esc_html((string) ($trv['accommodation_label'] ?? ($en ? 'Accommodation Guide' : 'Konaklama Rehberi'))) . ' <span aria-hidden="true">↗</span></a></div></section>';
+    $out .= '<section class="hmtedu2-travel"><div><span class="hmtedu2-label">' . esc_html($trv_label) . '</span><h2>' . esc_html($trv_title) . '</h2><p>' . esc_html($trv_lead) . '</p></div><div class="hmtedu2-actions"><a class="hmtedu2-button" href="' . esc_url($t_url) . '">' . esc_html((string) ($trv['transport_label'] ?? (isset($sh['travel_transport_label']) ? str_replace('CITY_NAME', $city_name, (string) $sh['travel_transport_label']) : ($en ? ($city_name . ' Transport') : ($city_name . ' Ulaşım'))))) . ' <span aria-hidden="true">↗</span></a><a class="hmtedu2-button hmtedu2-button--light" href="' . esc_url($a_url) . '">' . esc_html((string) ($trv['accommodation_label'] ?? ($sh['travel_accommodation_label'] ?? ($en ? 'Accommodation Guide' : 'Konaklama Rehberi')))) . ' <span aria-hidden="true">↗</span></a></div></section>';
 
     if (!empty($cd['faq']) && is_array($cd['faq'])) {
-        $out .= '<section class="hmtedu2-faq"><span class="hmtedu2-label">' . esc_html($en ? 'FREQUENTLY ASKED QUESTIONS' : 'SIK SORULANLAR') . '</span><h2>' . esc_html($en ? 'Short Questions, Useful Answers' : 'Kısa Sorular, İşe Yarayan Yanıtlar') . '</h2>';
+        $out .= '<section class="hmtedu2-faq"><span class="hmtedu2-label">' . esc_html($sh['faq_label'] ?? ($en ? 'FREQUENTLY ASKED QUESTIONS' : 'SIK SORULANLAR')) . '</span><h2>' . esc_html($sh['faq_title'] ?? ($en ? 'Short Questions, Useful Answers' : 'Kısa Sorular, İşe Yarayan Yanıtlar')) . '</h2>';
         foreach ($cd['faq'] as $qa) {
             if (!is_array($qa) || count($qa) < 2) { continue; }
             $out .= '<details><summary>' . esc_html((string) $qa[0]) . '</summary><p>' . esc_html((string) $qa[1]) . '</p></details>';
@@ -425,7 +441,8 @@ add_filter('rank_math/frontend/title',function($title){
             return (string) $data[$lang]['seo']['title'];
         }
         $cn = (string) ($scope['province'][$lang] ?? ucfirst($scope['city']));
-        return $lang === 'en' ? ($cn . ' Education Guide | Hello My Türkiye') : ($cn . ' Eğitim Rehberi | Hello My Türkiye');
+        $sh = hmtedu2_shared_texts($lang);
+        return isset($sh['seo_title']) ? str_replace('CITY_NAME', $cn, (string) $sh['seo_title']) : ($lang === 'en' ? ($cn . ' Education Guide | Hello My Türkiye') : ($cn . ' Eğitim Rehberi | Hello My Türkiye'));
     }
     return hmtedu2_english()?'Zonguldak Education Guide | Universities, Schools and Courses | Hello My Türkiye':'Zonguldak Eğitim Rehberi | Üniversiteler, Liseler ve Kurslar | Hello My Türkiye';
 },99);
@@ -440,7 +457,8 @@ add_filter('rank_math/frontend/description',function($desc){
             return (string) $data[$lang]['seo']['description'];
         }
         $cn = (string) ($scope['province'][$lang] ?? ucfirst($scope['city']));
-        return $lang === 'en' ? ('Education guide for ' . $cn . ': schools, university, vocational training and courses.') : ($cn . ' eğitim rehberi: okullar, üniversite, mesleki eğitim ve kurs bilgileri.');
+        $sh = hmtedu2_shared_texts($lang);
+        return isset($sh['seo_description']) ? str_replace('CITY_NAME', $cn, (string) $sh['seo_description']) : ($lang === 'en' ? ('Education guide for ' . $cn . ': schools, university, vocational training and courses.') : ($cn . ' eğitim rehberi: okullar, üniversite, mesleki eğitim ve kurs bilgileri.'));
     }
     return hmtedu2_english()?'Zonguldak education guide: BEUN, established high schools, vocational training, public education courses, BİLSEM, libraries, exams and student housing.':'Zonguldak eğitim rehberi: BEUN, köklü liseler, mesleki eğitim, halk eğitim kursları, BİLSEM, kütüphaneler, sınavlar ve yurt bilgileri.';
 },99);

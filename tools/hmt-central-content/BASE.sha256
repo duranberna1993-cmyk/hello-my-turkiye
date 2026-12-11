@@ -1,3 +1,4 @@
-039fa2505f533cc0a4d7c5ab3d99189e5edcc510496e1ca21838f52df37d639b  plugins/hmt-central-registry/data/registry.json
-ddb6c44a7bec2477a0515e5ceca41fcd12eae179daf6ce72cee361c6ac81a1a7  plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
-ac9358fd0902965170fa38e76bacfeb36a2af3b8c4f9278a05375e78d6eaea83  plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php
+7d0776a99905c9860007ad239525c0379408c3778149564756ab4b3e5da503c2  plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php
+5e666a8efffc7f8c0e9aedcdf34fb5f2f0530d73db862df9e49499df791c9286  plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php
+ccecf9d4681ce6edc9c75e4f9aaf858678f29be6b81babe219c568e35cc2a4d5  plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php
+322148ea89a7b836be9c483b8e200da140206fb4bf7bcc25ade01e9b4d251d69  plugins/hmt-economy-zonguldak/includes/shared.php

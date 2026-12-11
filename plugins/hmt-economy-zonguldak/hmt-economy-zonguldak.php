@@ -139,12 +139,13 @@ function hmt_econ_settings() {
     }
     $data = hmt_econ_shared_data($city);
     $city_name = hmt_econ_city_display_name($data?:array(), $city, $lang);
+    $sh = hmt_econ_shared_texts($lang);
     $desc = hmt_econ_pick($data['section_A_hero']['description'] ?? '', $lang);
     if ($desc === '') {
-        $desc = $en ? ($city_name . ' economy, organized industrial zones, port, trade and investment institutions.') : ($city_name . ' ekonomisi, organize sanayi bölgeleri, ticaret, üretim ve yatırım bağlantıları.');
+        $desc = isset($sh['seo_description']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_description']) : ($en ? ($city_name . ' economy, organized industrial zones, port, trade and investment institutions.') : ($city_name . ' ekonomisi, organize sanayi bölgeleri, ticaret, üretim ve yatırım bağlantıları.'));
     }
     return array(
-        'title' => $en ? ($city_name . ' Economy & OSB | Industry, Trade and Investment') : ($city_name . ' Ekonomi & OSB | Sanayi, Üretim ve Yatırım'),
+        'title' => isset($sh['seo_title']) ? str_replace('CITY_NAME', $city_name, (string) $sh['seo_title']) : ($en ? ($city_name . ' Economy & OSB | Industry, Trade and Investment') : ($city_name . ' Ekonomi & OSB | Sanayi, Üretim ve Yatırım')),
         'description' => $desc,
         'social' => $desc,
         'url' => $url,
@@ -179,9 +180,14 @@ add_action('wp_head',function(){
         echo '<link rel="preload" as="image" fetchpriority="high" href="'.esc_url($d['cover']).'">' . "\n";
     }
     $city_name=$d['city_name'];
-    $sections=$en?array($city_name.' in figures'=>'hmt-econ-rakamlar','Districts and OSBs'=>'hmt-econ-osb','Industry and leading organisations'=>'hmt-econ-sanayi','Port and energy'=>'hmt-econ-filyos','Employment and production'=>'hmt-econ-istihdam','Trade and industry chambers'=>'hmt-econ-kurumlar'):array('Rakamlarla '.$city_name=>'hmt-econ-rakamlar','İlçeler ve OSB’ler'=>'hmt-econ-osb','Sanayi ve Önde Gelen Kuruluşlar'=>'hmt-econ-sanayi','Liman ve Lojistik'=>'hmt-econ-filyos','İstihdam ve Üretim'=>'hmt-econ-istihdam','Ticaret ve Sanayi Odaları'=>'hmt-econ-kurumlar');
+    $sh=hmt_econ_shared_texts($en?'en':'tr');
+    $sec_ids=array('hmt-econ-rakamlar','hmt-econ-osb','hmt-econ-sanayi','hmt-econ-filyos','hmt-econ-istihdam','hmt-econ-kurumlar');
+    $sec_labels=isset($sh['schema_sections'])&&is_array($sh['schema_sections'])?array_values(array_map('strval',$sh['schema_sections'])):($en?array($city_name.' in figures','Districts and OSBs','Industry and leading organisations','Port and energy','Employment and production','Trade and industry chambers'):array('Rakamlarla '.$city_name,'İlçeler ve OSB’ler','Sanayi ve Önde Gelen Kuruluşlar','Liman ve Lojistik','İstihdam ve Üretim','Ticaret ve Sanayi Odaları'));
+    if (count($sec_labels)!==6) { $sec_labels=$en?array($city_name.' in figures','Districts and OSBs','Industry and leading organisations','Port and energy','Employment and production','Trade and industry chambers'):array('Rakamlarla '.$city_name,'İlçeler ve OSB’ler','Sanayi ve Önde Gelen Kuruluşlar','Liman ve Lojistik','İstihdam ve Üretim','Ticaret ve Sanayi Odaları'); }
+    $sections=array();
+    if (count($sec_labels)===6) { foreach($sec_labels as $si=>$slabel){$sections[str_replace('CITY_NAME',$city_name,(string)$slabel)]=$sec_ids[$si];} }
     $items=array();$n=1; foreach($sections as $label=>$id){$items[]=array('@type'=>'ListItem','position'=>$n++,'name'=>$label,'url'=>$d['url'].'#'.$id);}
-    $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$d['url'].'#webpage','url'=>$d['url'],'name'=>$d['title'],'description'=>$d['description'],'inLanguage'=>$en?'en-US':'tr-TR','dateModified'=>'2026-12-06','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>$en?('Sections of the '.$city_name.' Economy and OSB guide'):($city_name.' Ekonomi ve OSB rehberinin bölümleri'),'itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$d['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$en?'Economy & OSB':'Ekonomi & OSB','item'=>$d['url']))));
+    $schema=array('@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$d['url'].'#webpage','url'=>$d['url'],'name'=>$d['title'],'description'=>$d['description'],'inLanguage'=>$en?'en-US':'tr-TR','dateModified'=>'2026-12-06','isPartOf'=>array('@type'=>'WebSite','name'=>'Hello My Türkiye','url'=>home_url('/')),'mainEntity'=>array('@type'=>'ItemList','name'=>isset($sh['schema_list_name'])?str_replace('CITY_NAME',$city_name,(string)$sh['schema_list_name']):($en?('Sections of the '.$city_name.' Economy and OSB guide'):($city_name.' Ekonomi ve OSB rehberinin bölümleri')),'itemListElement'=>$items),'breadcrumb'=>array('@type'=>'BreadcrumbList','itemListElement'=>array(array('@type'=>'ListItem','position'=>1,'name'=>'Hello My Türkiye','item'=>home_url('/')),array('@type'=>'ListItem','position'=>2,'name'=>$city_name,'item'=>$d['city_url']),array('@type'=>'ListItem','position'=>3,'name'=>$sh['schema_breadcrumb']??($en?'Economy & OSB':'Ekonomi & OSB'),'item'=>$d['url']))));
     if (!empty($d['cover'])) { $schema['image'] = $d['cover']; }
     echo '<style id="hmt-econ-shared-compat">body.hmt-econ-premium .hmtip--topic .hmtip__hero{display:none!important}body.hmt-econ-premium .hmtip--topic .hmtfood__empty[hidden]{display:none!important}';
     if (!hmt_econ_is_zonguldak()) {

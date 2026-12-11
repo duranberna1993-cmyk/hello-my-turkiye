@@ -115,3 +115,33 @@ Merkezî banner SHA-256 koruması güncel doğrulanmış staging değeriyle pin'
 yollarının tamamında kurulum öncesi ve sonrası denetlenir. Banner dosyası bu paketle
 hiç değiştirilmez ve eski sürümü geri yüklenmez.
 Kilit: `/home/hellomyt/.hmt-central-content-install.lock`.
+
+## Tur 4 (PART 3B): Tarih & Kültür, Eğitim, Ekonomi & OSB
+
+- **Tarih & Kültür** (`plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php`):
+  illustrative_caption + seo_title/seo_description `data/history/shared.json`'a
+  merkezîleştirildi (`hmt_history_shared_texts()`). Zonguldak özgün dalları
+  (`payload()/payload_en()`, kickers, buttons, photo_alts) birebir korunur.
+- **Eğitim** (`plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php`):
+  19 ortak metin anahtarı (eyebrow, hero, intro, guide, divider, action, travel, faq,
+  seo) `data/education/shared.json`'a taşındı (`hmtedu2_shared_texts()`).
+  Zonguldak statik HTML rotası ve `hmtedu2_zonguldak_photo_slots()` korunur.
+- **Ekonomi & OSB** (`plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php` +
+  `includes/shared.php`): hero/nav/fragments/banner ortak etiketleri, SEO ve
+  wp_head schema etiketleri `data/economy/shared.json`'a merkezîleştirildi
+  (`hmt_econ_shared_texts()`); schema_sections 6 eleman guard'lı. Zonguldak'ın
+  `hmt_econ_nav()`'u ve özgün ayarları korunur.
+- Çözümleme sırası her üç konuda: **şehir JSON → merkezî shared → onaylı literal**.
+  Şehir JSON'u geçerliyken ortak içerik devre dışı kalmaz; ortak metin tek merkezden
+  değişince 81 ile yansır. Shared.json değerleri onaylı PHP literallerinden
+  programatik çıkarımla birebir üretildi (PART 3B tarama: değerlerin token-stripped
+  parçaları düzenlenmiş kaynakta birebir bulundu; TR/EN anahtar paritesi OK).
+- Bartın'ın üç sayfasının onaylı tasarımları, bölüm sıralaması, motifleri, bannerları
+  ve footer'ı değişmez; `bartin.json` şehir verileri korunur (şehir override kazanır).
+- Test: `shared-editorial-test.php` bölüm 8 — 3 shared.json okuma, TR/EN parite,
+  onaylı değer spot kontrolleri, loader varlığı, çözümleme zinciri, Zonguldak
+  invarianları, bartin.json doluluk kontrolü.
+- Kurulum manifest'i: 4 değişen (CHANGED.txt) + 3 yeni (CREATED.txt);
+  BASE.sha256 son kurulu 5b32b39 kaynaklarının hash'leridir (iki boşluklu format).
+  Test dosyası ve README pakete girmez.
+

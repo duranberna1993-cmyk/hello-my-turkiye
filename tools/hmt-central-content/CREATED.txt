@@ -1,2 +1,3 @@
-plugins/hmt-central-core/modules/integrated-pilot/data/events/shared.json
-plugins/hmt-central-core/modules/integrated-pilot/data/places/shared.json
+plugins/hmt-central-core/modules/integrated-pilot/data/history/shared.json
+plugins/hmt-central-core/modules/integrated-pilot/data/education/shared.json
+plugins/hmt-central-core/modules/integrated-pilot/data/economy/shared.json

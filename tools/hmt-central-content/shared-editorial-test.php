@@ -550,6 +550,98 @@ check(is_array($bartin_events) && !empty($bartin_events['tr']) && is_array($bart
     && ($bartin_places['total'] ?? 0) > 0 && !empty($bartin_places['records']) && !empty($bartin_places['editorial']['intro']),
     'bartin.json sehir verileri (events tr/en + places total/records/editorial) yerinde ve dolu; onayli sehir icerigi korunuyor');
 
+/* ------------------------------------------------------------------ */
+/* 8) PART 3B: Tarih & Kültür + Eğitim + Ekonomi & OSB ortak metinleri */
+/* ------------------------------------------------------------------ */
+
+$h3b_files = array(
+    'history'        => $base . '/plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php',
+    'education'      => $base . '/plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php',
+    'economy'        => $base . '/plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php',
+    'economy_shared' => $base . '/plugins/hmt-economy-zonguldak/includes/shared.php',
+);
+$h3b_src = array();
+foreach ($h3b_files as $h3b_k => $h3b_p) { $h3b_src[$h3b_k] = is_file($h3b_p) ? (string) file_get_contents($h3b_p) : ''; }
+
+check(strpos($h3b_src['history'], 'function hmt_history_shared_texts') !== false,
+    'PART 3B history loader hmt_history_shared_texts kaynakta tanimli');
+check(strpos($h3b_src['education'], 'function hmtedu2_shared_texts') !== false,
+    'PART 3B education loader hmtedu2_shared_texts kaynakta tanimli');
+check(strpos($h3b_src['economy_shared'], 'function hmt_econ_shared_texts') !== false,
+    'PART 3B economy loader hmt_econ_shared_texts kaynakta tanimli (includes/shared.php)');
+
+$h3b_shared = array();
+foreach (array('history', 'education', 'economy') as $h3b_t) {
+    $h3b_shared[$h3b_t] = read_json($data_dir . '/' . $h3b_t . '/shared.json');
+    $h3b_sj = $h3b_shared[$h3b_t];
+    check(is_array($h3b_sj) && ($h3b_sj['schema'] ?? '') === 'hmt-' . $h3b_t . '-shared-v1'
+        && isset($h3b_sj['tr'], $h3b_sj['en']) && is_array($h3b_sj['tr']) && is_array($h3b_sj['en']),
+        $h3b_t . '/shared.json sema + tr/en bloklari mevcut');
+    if (is_array($h3b_sj) && isset($h3b_sj['tr'], $h3b_sj['en']) && is_array($h3b_sj['tr']) && is_array($h3b_sj['en'])) {
+        $parity3b = check_key_parity($h3b_sj['tr'], $h3b_sj['en'], $h3b_t);
+        check($parity3b === array(), $h3b_t . ' shared.json TR/EN anahtar paritesi' . ($parity3b ? ': ' . implode('; ', array_slice($parity3b, 0, 3)) : ''));
+    }
+}
+
+$h3b_edu = is_array($h3b_shared['education']) ? $h3b_shared['education'] : array();
+check(($h3b_edu['tr']['faq_label'] ?? '') === 'SIK SORULANLAR' && ($h3b_edu['en']['faq_label'] ?? '') === 'FREQUENTLY ASKED QUESTIONS',
+    'education shared faq_label onayli literallerle birebir');
+check(($h3b_edu['tr']['eyebrow'] ?? '') === 'CITY_UPPER  ·  BİLGİNİN İZİNDE' && ($h3b_edu['en']['eyebrow'] ?? '') === 'CITY_UPPER  ·  IN THE FOOTSTEPS OF KNOWLEDGE',
+    'education shared eyebrow CITY_UPPER token + cift bosluklu ayirac korunuyor');
+check(($h3b_edu['tr']['intro_title'] ?? '') === 'CITY_NAME’da Öğrenmek, Keşfetmek ve İlerlemek' && ($h3b_edu['tr']['guide_title'] ?? '') === 'Eğitimin CITY_NAME’daki Sekiz Durağı',
+    'education shared tokenli basliklar birebir');
+check(($h3b_edu['tr']['seo_title'] ?? '') === 'CITY_NAME Eğitim Rehberi | Hello My Türkiye' && ($h3b_edu['tr']['seo_description'] ?? '') === 'CITY_NAME eğitim rehberi: okullar, üniversite, mesleki eğitim ve kurs bilgileri.',
+    'education shared seo_title/seo_description tokenli birebir');
+
+$h3b_hist = is_array($h3b_shared['history']) ? $h3b_shared['history'] : array();
+check(($h3b_hist['tr']['illustrative_caption'] ?? '') === 'Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir.'
+    && ($h3b_hist['en']['illustrative_caption'] ?? '') === 'Representative historical illustration; not an archival photograph.',
+    'history shared illustrative_caption onayli literallerle birebir');
+check(($h3b_hist['tr']['seo_title'] ?? '') === 'CITY_NAME Tarihi ve Kültürü | Hello My Türkiye' && ($h3b_hist['en']['seo_title'] ?? '') === 'CITY_NAME History and Culture Guide | Hello My Türkiye',
+    'history shared seo_title birebir');
+check(($h3b_hist['tr']['seo_description'] ?? '') === 'CITY_NAME tarihi, kültürel mirası, tarihî yapıları ve geleneksel yaşamı hakkında kapsamlı rehber.',
+    'history shared seo_description tokenli birebir');
+
+$h3b_econ = is_array($h3b_shared['economy']) ? $h3b_shared['economy'] : array();
+check(($h3b_econ['tr']['nav_on_page'] ?? '') === 'BU SAYFADA' && ($h3b_econ['en']['nav_on_page'] ?? '') === 'ON THIS PAGE',
+    'economy shared nav_on_page birebir');
+check(($h3b_econ['tr']['nav_intro'] ?? '') === 'CITY_NAME ekonomisini keşfet' && ($h3b_econ['en']['nav_intro'] ?? '') === 'Explore CITY_NAME’s economy',
+    'economy shared nav_intro tokenli birebir');
+check(is_array($h3b_econ['tr']['schema_sections'] ?? null) && count($h3b_econ['tr']['schema_sections']) === 6
+    && is_array($h3b_econ['en']['schema_sections'] ?? null) && count($h3b_econ['en']['schema_sections']) === 6,
+    'economy shared schema_sections her iki dilde 6 elemanli');
+check(($h3b_econ['tr']['schema_sections'][0] ?? '') === 'Rakamlarla CITY_NAME' && ($h3b_econ['tr']['schema_breadcrumb'] ?? '') === 'Ekonomi & OSB'
+    && ($h3b_econ['en']['schema_breadcrumb'] ?? '') === 'Economy & OSB',
+    'economy shared schema_sections[0] + schema_breadcrumb birebir');
+
+check(strpos($h3b_src['education'], '$cd[\'eyebrow\'] ?? (isset($sh[\'eyebrow\'])') !== false
+    && strpos($h3b_src['education'], '$cd[\'intro_title\'] ?? (isset($sh[\'intro_title\'])') !== false
+    && strpos($h3b_src['education'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $cn') !== false,
+    'education cozumleme zinciri: sehir JSON -> merkezî shared -> onayli literal');
+check(strpos($h3b_src['history'], '$sh[\'illustrative_caption\'] ?? ($en ?') !== false
+    && strpos($h3b_src['history'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $cn') !== false
+    && strpos($h3b_src['history'], 'hmt_history_shared_texts($s[\'lang\'])') !== false,
+    'history cozumleme zinciri: sehir JSON -> merkezî shared -> onayli literal');
+check(strpos($h3b_src['economy_shared'], 'isset($sh[\'nav_intro\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3b_src['economy_shared'], '($sh[\'nav_on_page\'] ?? ($en ?') !== false
+    && strpos($h3b_src['economy'], 'isset($sh[\'seo_title\']) ? str_replace(\'CITY_NAME\', $city_name') !== false
+    && strpos($h3b_src['economy'], 'count($sec_labels)!==6') !== false,
+    'economy cozumleme zinciri + schema_sections 6 eleman guard');
+
+$h3b_zng_ok = strpos($h3b_src['history'], 'TARİHİN KATMANLARI') !== false
+    && strpos($h3b_src['education'], 'hmtedu2-okul-oncesi') !== false
+    && strpos($h3b_src['economy'], 'esc_html($en?\'ON THIS PAGE\':\'BU SAYFADA\')') !== false
+    && strpos($h3b_src['economy'], 'Zonguldak Ekonomi & OSB | Sanayi, Fabrikalar ve Yatırım') !== false;
+check($h3b_zng_ok, 'Zonguldak ozgun dallar degismeden korundu (history kicker + education slot + economy nav/settings)');
+
+$b3b_edu = read_json($data_dir . '/education/bartin.json');
+$b3b_hist = read_json($data_dir . '/history/bartin.json');
+$b3b_econ = read_json($data_dir . '/economy/bartin.json');
+check(is_array($b3b_edu) && !empty($b3b_edu['tr']['guide_title']) && !empty($b3b_edu['en']['guide_title'])
+    && is_array($b3b_hist) && !empty($b3b_hist['tr']['sections']) && is_array($b3b_hist['tr']['sections'])
+    && is_array($b3b_econ) && !empty($b3b_econ['section_A_hero']),
+    'bartin.json (history+education+economy) yerinde ve dolu; onayli sehir icerigi korunuyor');
+
 echo "-----\n";
 echo $failures === 0 ? "PASS tum testler ($checks kontrol)\n" : "FAIL $failures/$checks kontrol basarisiz\n";
 exit($failures === 0 ? 0 : 1);

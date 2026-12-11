@@ -1,6 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
+/**
+ * 81 il ortak ekonomi metinleri (tek merkez, PART 3A pattern).
+ * Şehir JSON'u gecerliyse ortak metin devre disi kalmaz: once sehir, sonra merkezî shared, en son onayli literal.
+ */
+function hmt_econ_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/economy/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
+
 function hmt_econ_pick($val, $lang = 'tr') {
     if (is_string($val)) { return $val; }
     if (is_array($val)) {
@@ -78,6 +93,7 @@ function hmt_econ_city_display_name($data, $city, $lang = 'tr') {
 
 function hmt_econ_shared_hero($data, $city, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmt_econ_shared_texts($lang);
     $h = $data['section_A_hero'] ?? array();
     $photo = $h['background_photo'] ?? array();
     $cover_url = hmt_econ_safe_url($photo['url'] ?? '');
@@ -89,7 +105,7 @@ function hmt_econ_shared_hero($data, $city, $lang = 'tr') {
         if (is_string($selected_url) && $selected_url !== '') {
             $cover_url = $selected_url;
             $selected_alt = trim((string) get_post_meta($selected_id, '_wp_attachment_image_alt', true));
-            $cover_alt = $selected_alt !== '' ? $selected_alt : ($en ? 'Economy guide cover' : 'Ekonomi rehberi kapağı');
+            $cover_alt = $selected_alt !== '' ? $selected_alt : ($sh['cover_alt'] ?? ($en ? 'Economy guide cover' : 'Ekonomi rehberi kapağı'));
         }
     }
     $eyebrow = hmt_econ_pick($h['eyebrow'] ?? '', $lang);
@@ -110,7 +126,7 @@ function hmt_econ_shared_hero($data, $city, $lang = 'tr') {
         <?php if ($claim !== ''): ?><p class="hmt-econ-hero__claim"><?php echo esc_html($claim); ?></p><?php endif; ?>
         <?php if ($desc !== ''): ?><p class="hmt-econ-hero__intro"><?php echo esc_html($desc); ?></p><?php endif; ?>
         <?php if (is_array($actions) && !empty($actions)): ?>
-        <nav class="hmt-econ-hero__actions" aria-label="<?php echo esc_attr($en ? 'Economy guide quick links' : 'Ekonomi rehberi hızlı bağlantılar'); ?>">
+        <nav class="hmt-econ-hero__actions" aria-label="<?php echo esc_attr($sh['hero_actions_aria'] ?? ($en ? 'Economy guide quick links' : 'Ekonomi rehberi hızlı bağlantılar')); ?>">
             <?php foreach ($actions as $act):
                 $lbl = hmt_econ_pick($act['label'] ?? '', $lang);
                 $href = hmt_econ_safe_url($act['href'] ?? '');
@@ -129,15 +145,16 @@ function hmt_econ_shared_hero($data, $city, $lang = 'tr') {
 
 function hmt_econ_shared_nav($data, $city, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmt_econ_shared_texts($lang);
     $nav = $data['nav'] ?? array();
     $city_name = hmt_econ_city_display_name($data, $city, $lang);
     $intro = hmt_econ_pick($nav['intro'] ?? '', $lang);
     if ($intro === '') {
-        $intro = $en ? ('Explore ' . $city_name . '’s economy') : ($city_name . ' ekonomisini keşfet');
+        $intro = isset($sh['nav_intro']) ? str_replace('CITY_NAME', $city_name, (string) $sh['nav_intro']) : ($en ? ('Explore ' . $city_name . '’s economy') : ($city_name . ' ekonomisini keşfet'));
     }
     $items = $nav['items'] ?? array();
     if (!is_array($items) || empty($items)) { return ''; }
-    $html = '<nav class="hmt-econ-nav" aria-label="' . esc_attr($en ? 'Economy page section menu' : 'Ekonomi sayfası bölüm menüsü') . '"><div class="hmt-econ-nav__intro"><span>' . esc_html($en ? 'ON THIS PAGE' : 'BU SAYFADA') . '</span><strong>' . esc_html($intro) . '</strong></div><div class="hmt-econ-nav__links">';
+    $html = '<nav class="hmt-econ-nav" aria-label="' . esc_attr($sh['nav_aria'] ?? ($en ? 'Economy page section menu' : 'Ekonomi sayfası bölüm menüsü')) . '"><div class="hmt-econ-nav__intro"><span>' . esc_html($sh['nav_on_page'] ?? ($en ? 'ON THIS PAGE' : 'BU SAYFADA')) . '</span><strong>' . esc_html($intro) . '</strong></div><div class="hmt-econ-nav__links">';
     foreach ($items as $item) {
         $num = isset($item['num']) ? (string) $item['num'] : '';
         $lbl = hmt_econ_pick($item['label'] ?? '', $lang);
@@ -150,6 +167,7 @@ function hmt_econ_shared_nav($data, $city, $lang = 'tr') {
 
 function hmt_econ_shared_fragments($data, $city, $lang = 'tr') {
     $en = ($lang === 'en');
+    $sh = hmt_econ_shared_texts($lang);
     $city_name = hmt_econ_city_display_name($data, $city, $lang);
 
     // 1. Stats (hmt-econ-rakamlar)
@@ -183,7 +201,7 @@ function hmt_econ_shared_fragments($data, $city, $lang = 'tr') {
                 $sec_o .= '<div class="hmt-econ-district-economy-card__osbs">';
                 foreach ($dist['zones'] as $z) {
                     $zurl = hmt_econ_safe_url($z['url'] ?? '');
-                    $zlbl = hmt_econ_pick($z['link_label'] ?? ($en ? 'OSB details' : 'OSB bilgileri'), $lang);
+                    $zlbl = hmt_econ_pick($z['link_label'] ?? ($sh['osb_link_label'] ?? ($en ? 'OSB details' : 'OSB bilgileri')), $lang);
                     $cls = !empty($z['planning']) ? 'is-planning' : 'is-active';
                     $sec_o .= '<div class="hmt-econ-district-economy-card__zone"><div><b>' . esc_html(hmt_econ_pick($z['name'] ?? '', $lang)) . '</b><small class="' . esc_attr($cls) . '">' . esc_html(hmt_econ_pick($z['status'] ?? '', $lang)) . '</small></div><p>' . esc_html(hmt_econ_pick($z['description'] ?? '', $lang)) . '</p>';
                     if ($zurl !== '') { $sec_o .= hmt_econ_out_link($zurl, $zlbl); }
@@ -282,8 +300,8 @@ function hmt_econ_shared_fragments($data, $city, $lang = 'tr') {
             $purl = hmt_econ_safe_url($ch['project_url'] ?? '');
             $surl = hmt_econ_safe_url($ch['site_url'] ?? '');
             $sec_k .= '<article class="hmt-econ-chamber"><span class="hmt-econ-chamber__region">' . esc_html(hmt_econ_pick($ch['region'] ?? '', $lang)) . '</span><h3>' . esc_html($cname) . '</h3><p>' . esc_html(hmt_econ_pick($ch['description'] ?? '', $lang)) . '</p><nav class="hmt-econ-chamber__links">';
-            if ($purl !== '') { $sec_k .= hmt_econ_out_link($purl, $en ? 'View details' : 'Çalışmayı incele'); }
-            if ($surl !== '') { $sec_k .= hmt_econ_out_link($surl, $en ? 'Official website' : 'Kurumun web sitesi', 'hmt-econ-link hmt-econ-link--outline'); }
+            if ($purl !== '') { $sec_k .= hmt_econ_out_link($purl, $sh['chamber_project_label'] ?? ($en ? 'View details' : 'Çalışmayı incele')); }
+            if ($surl !== '') { $sec_k .= hmt_econ_out_link($surl, $sh['chamber_site_label'] ?? ($en ? 'Official website' : 'Kurumun web sitesi'), 'hmt-econ-link hmt-econ-link--outline'); }
             $sec_k .= '</nav></article>';
         }
         $sec_k .= '</div>';
@@ -343,6 +361,7 @@ function hmt_econ_shared_banner($data, $city, $position, $lang = 'tr') {
     $cards = $d['cards'] ?? array();
     if (!is_array($cards) || empty($cards)) { return ''; }
     $en = ($lang === 'en');
+    $sh = hmt_econ_shared_texts($lang);
     $kicker = hmt_econ_pick($d['eyebrow'] ?? '', $lang);
     $title = hmt_econ_pick($d['title'] ?? '', $lang);
     $desc = hmt_econ_pick($d['description'] ?? '', $lang);
@@ -355,7 +374,7 @@ function hmt_econ_shared_banner($data, $city, $position, $lang = 'tr') {
         $ribbon = hmt_econ_pick($card['ribbon'] ?? '', $lang);
         $heading = hmt_econ_pick($card['heading'] ?? '', $lang);
         $text = hmt_econ_pick($card['text'] ?? '', $lang);
-        $btn = hmt_econ_pick($card['button'] ?? ($en ? 'Learn More' : 'Bilgi Al'), $lang);
+        $btn = hmt_econ_pick($card['button'] ?? ($sh['banner_button'] ?? ($en ? 'Learn More' : 'Bilgi Al')), $lang);
         $out .= '<article class="hmtcb-card hmtcb-card--empty"><span class="hmtcb-badge">' . esc_html($ribbon) . '</span><div class="hmtcb-media hmtcb-media--empty">✦</div><div class="hmtcb-body"><h3>' . esc_html($heading) . '</h3><p>' . esc_html($text) . '</p><a class="hmtcb-link" href="' . esc_url($contact) . '">' . esc_html($btn) . '</a></div></article>';
     }
     $out .= '</div></section></div>';

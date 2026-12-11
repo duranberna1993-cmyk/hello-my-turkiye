@@ -1,0 +1,13 @@
+{
+  "schema": "hmt-history-shared-v1",
+  "tr": {
+    "illustrative_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir.",
+    "seo_title": "CITY_NAME Tarihi ve Kültürü | Hello My Türkiye",
+    "seo_description": "CITY_NAME tarihi, kültürel mirası, tarihî yapıları ve geleneksel yaşamı hakkında kapsamlı rehber."
+  },
+  "en": {
+    "illustrative_caption": "Representative historical illustration; not an archival photograph.",
+    "seo_title": "CITY_NAME History and Culture Guide | Hello My Türkiye",
+    "seo_description": "Explore the history, cultural heritage, historic landmarks and traditions of CITY_NAME."
+  }
+}

@@ -1,3 +1,4 @@
-plugins/hmt-central-registry/data/registry.json
-plugins/hmt-events-editorial-only/hmt-events-editorial-only.php
-plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php
+plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php
+plugins/hmt-zonguldak-egitim-editorial/hmt-zonguldak-egitim-editorial.php
+plugins/hmt-economy-zonguldak/hmt-economy-zonguldak.php
+plugins/hmt-economy-zonguldak/includes/shared.php

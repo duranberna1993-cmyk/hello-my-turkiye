@@ -7,6 +7,21 @@
  */
 defined('ABSPATH') || exit;
 
+/**
+ * 81 il ortak tarih metinleri (tek merkez, PART 3A pattern).
+ * Şehir JSON'u gecerliyse ortak metin devre disi kalmaz: once sehir, sonra merkezî shared, en son onayli literal.
+ */
+function hmt_history_shared_texts($lang) {
+    if (!in_array($lang, array('tr', 'en'), true)) { return array(); }
+    static $cache = array();
+    if (isset($cache[$lang])) { return $cache[$lang]; }
+    $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/history/shared.json';
+    if (!is_readable($file)) { return $cache[$lang] = array(); }
+    $decoded = json_decode((string) file_get_contents($file), true);
+    if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
+    return $cache[$lang] = $decoded[$lang];
+}
+
 final class HMT_Zonguldak_Tarih_Verisi_V100 {
     private const PAGE_ID = 6984;
     private const HERO_MEDIA_ID = 9685; // Zonguldak Madenciler Anıtı: gerçek, lisanslı fotoğraf
@@ -168,6 +183,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
             if (!$payload || count((array)$payload['sections']) !== 15) { return $html; }
         } else {
             $payload = self::shared_payload($s['city'], $s['lang']);
+            $sh = hmt_history_shared_texts($s['lang']);
             $scount = count((array)($payload['sections'] ?? []));
             if ($scount < 1 || strpos($html, 'id="hmtip-guide-section-' . ($scount - 1) . '"') === false) { return $html; }
             $html = preg_replace('~<nav class="hmtmotion__topic-index"[^>]*>.*?</nav>~s', '', $html, 1) ?: $html;
@@ -207,7 +223,7 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
                         $alt = !empty($sec_arr['image_alt']) ? (string)$sec_arr['image_alt'] : (string)($sec_arr['heading'] ?? '');
                     }
                     $caption = $meta['is_ai']
-                        ? (!empty($sec_arr['image_caption']) ? (string)$sec_arr['image_caption'] : ($en ? 'Representative historical illustration; not an archival photograph.' : 'Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir.'))
+                        ? (!empty($sec_arr['image_caption']) ? (string)$sec_arr['image_caption'] : ($sh['illustrative_caption'] ?? ($en ? 'Representative historical illustration; not an archival photograph.' : 'Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir.')))
                         : '';
                     $fig = '<figure class="hmt-zk-history__image"><img src="' . esc_url($meta['url']) . '" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async">'
                         . ($caption !== '' ? '<figcaption>' . esc_html($caption) . '</figcaption>' : '')
@@ -477,7 +493,8 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         $en = ($s ? $s['lang'] : hmt_g15_lang()) === 'en';
         if ($s && empty($s['is_zonguldak'])) {
             $cn = (string)($s['province'][$s['lang']] ?? ucfirst($s['city']));
-            return $en ? ($cn . ' History and Culture Guide | Hello My Türkiye') : ($cn . ' Tarihi ve Kültürü | Hello My Türkiye');
+            $sh = hmt_history_shared_texts($s['lang']);
+            return isset($sh['seo_title']) ? str_replace('CITY_NAME', $cn, (string) $sh['seo_title']) : ($en ? ($cn . ' History and Culture Guide | Hello My Türkiye') : ($cn . ' Tarihi ve Kültürü | Hello My Türkiye'));
         }
         return $en
             ? 'Zonguldak History and Culture Guide | Tios, Mining and Ereğli'
@@ -489,7 +506,8 @@ final class HMT_Zonguldak_Tarih_Verisi_V100 {
         $en = ($s ? $s['lang'] : hmt_g15_lang()) === 'en';
         if ($s && empty($s['is_zonguldak'])) {
             $cn = (string)($s['province'][$s['lang']] ?? ucfirst($s['city']));
-            return $en ? ('Explore the history, cultural heritage, historic landmarks and traditions of ' . $cn . '.') : ($cn . ' tarihi, kültürel mirası, tarihî yapıları ve geleneksel yaşamı hakkında kapsamlı rehber.');
+            $sh = hmt_history_shared_texts($s['lang']);
+            return isset($sh['seo_description']) ? str_replace('CITY_NAME', $cn, (string) $sh['seo_description']) : ($en ? ('Explore the history, cultural heritage, historic landmarks and traditions of ' . $cn . '.') : ($cn . ' tarihi, kültürel mirası, tarihî yapıları ve geleneksel yaşamı hakkında kapsamlı rehber.'));
         }
         return $en
             ? 'Explore Zonguldak history and culture: ancient Tios, Cehennemağzı Caves, Ereğli Museum, coal heritage, Filyos Castle and Devrek bastons.'
