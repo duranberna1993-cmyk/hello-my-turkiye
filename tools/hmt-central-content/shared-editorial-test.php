@@ -807,7 +807,7 @@ check(($h3d_rules['coastal_topic'] ?? '') === 'beaches' && ($h3d_rules['inland_t
     'Registry topic_routing_rules kiyi/kiyisiz konu ve inland etiketleri birebir');
 
 $h3d_route_fn = strpos($h3d_src['core'], 'function hmt_g15_topic_route') !== false
-    && strpos($h3d_src['core'], "$catalog['topic_routing_rules'] ?? null") !== false
+    && strpos($h3d_src['core'], '$catalog[\'topic_routing_rules\'] ?? null') !== false
     && strpos($h3d_src['core'], 'in_array($city, $coastal_list, true)') !== false;
 if ($h3d_route_fn) {
     foreach ($h3d_coastal as $cp) {
