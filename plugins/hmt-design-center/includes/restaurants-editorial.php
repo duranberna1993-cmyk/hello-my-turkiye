@@ -36,6 +36,38 @@ function hmt_dc_restaurants_design_language() {
         ? 'en' : '';
 }
 
+/** Centrally owned shared template for shared-guide provinces; read once per request. */
+function hmt_dc_restaurants_shared_template($province, $lang) {
+    static $cache = array();
+    $key = $province . '|' . $lang;
+    if (array_key_exists($key, $cache)) { return $cache[$key];
+    }
+    $profile = HMT_Registry::province($province);
+    if (empty($profile['shared_guide'])) { return $cache[$key] = null;
+    }
+    $name = (string) ($profile[$lang] ?? $profile['tr'] ?? $province);
+    $raw = (string) file_get_contents(HMT_DC_DIR . 'data/restaurants/shared' . ($lang === 'en' ? '.en' : '') . '.json');
+    $enc = json_encode($name, JSON_UNESCAPED_UNICODE | JSON_HEX_QUOT | JSON_HEX_APOS);
+    $parsed = json_decode(str_replace('CITY_NAME', substr($enc, 1, -1), $raw), true);
+    return $cache[$key] = is_array($parsed) ? $parsed : null;
+}
+
+/** Shared template is the base; city lists replace wholesale, only plain maps merge. */
+function hmt_dc_rest_is_list(array $value): bool {
+    return $value === array() || array_keys($value) === range(0, count($value) - 1);
+}
+function hmt_dc_rest_shared_merge(array $shared, array $city): array {
+    foreach ($shared as $key => $value) {
+        if (!array_key_exists($key, $city)) {
+            $city[$key] = $value;
+        } elseif (is_array($value) && is_array($city[$key])
+            && !hmt_dc_rest_is_list($value) && !hmt_dc_rest_is_list($city[$key])) {
+            $city[$key] = hmt_dc_rest_shared_merge($value, $city[$key]);
+        }
+    }
+    return $city;
+}
+
 /** 81-province-capable schema, with only Zonguldak currently opt-in. */
 function hmt_dc_restaurants_city_data($province = 'zonguldak', $lang = 'tr') {
     $province = sanitize_title($province);
@@ -43,13 +75,19 @@ function hmt_dc_restaurants_city_data($province = 'zonguldak', $lang = 'tr') {
     $file = HMT_DC_DIR . 'data/restaurants/' . $province . ($lang === 'en' ? '.en' : '') . '.json';
     $parsed = is_readable($file) ? json_decode((string) file_get_contents($file), true) : array();
     if (!$parsed && $province!=='zonguldak' && class_exists('HMT_Registry')) {
-        $profile=HMT_Registry::province($province); if (empty($profile['shared_guide'])) return array();
-        $name=(string)($profile[$lang]??$profile['tr']??$province);
-        $raw=(string)file_get_contents(HMT_DC_DIR.'data/restaurants/shared'.($lang==='en'?'.en':'').'.json');
-        $enc=json_encode($name,JSON_UNESCAPED_UNICODE|JSON_HEX_QUOT|JSON_HEX_APOS);
-        $parsed=json_decode(str_replace('CITY_NAME',substr($enc,1,-1),$raw),true); if (!is_array($parsed)) return array();
+        $shared=hmt_dc_restaurants_shared_template($province, $lang);
+        if (!is_array($shared)) return array();
+        $parsed=$shared;
+        $profile=HMT_Registry::province($province);
         $parsed['province']=$province;
         foreach ((array)($profile['districts']??array()) as $district) if (is_string($district)&&$district!=='') $parsed['editorial']['districts'][]=array('name'=>$lang==='en'&&$district==='Merkez'?'Central district':$district,'description'=>$lang==='en'?'Use the district filter and confirm menu, opening hours and access before visiting.':'İlçe filtresinden kayıtları inceleyin; menüyü, çalışma saatlerini ve ulaşımı gitmeden önce teyit edin.');
+    }
+    if (is_array($parsed) && $province!=='zonguldak' && class_exists('HMT_Registry')) {
+        $shared=hmt_dc_restaurants_shared_template($province, $lang);
+        if (is_array($shared)) {
+            $shared=array_intersect_key($shared, array('seo'=>1,'hero'=>1,'schema_version'=>1,'language'=>1,'updated'=>1,'province_name'=>1));
+            $parsed=hmt_dc_rest_shared_merge($shared, $parsed);
+        }
     }
     if (!is_array($parsed) || ($parsed['schema_version'] ?? 0) !== 1
         || ($parsed['province'] ?? '') !== $province || ($parsed['language'] ?? '') !== $lang) { return array(); }

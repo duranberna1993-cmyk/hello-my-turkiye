@@ -1,1 +1,7 @@
-plugins/hmt-central-registry/data/health-shared/pharmacies.json
+plugins/hmt-central-registry/data/health-shared/health.json
+plugins/hmt-central-registry/data/health-shared/medical.json
+plugins/hmt-central-registry/data/health-shared/private_clinics.json
+plugins/hmt-central-registry/data/health-shared/psychology.json
+plugins/hmt-central-registry/data/health-shared/opticians.json
+plugins/hmt-central-registry/data/health-shared/hearing_aids.json
+plugins/hmt-central-registry/data/health-shared/dentistry.json

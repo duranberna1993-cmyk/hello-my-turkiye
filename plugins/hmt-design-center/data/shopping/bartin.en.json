@@ -1,17 +1,12 @@
 {
-  "schema_version": "1.0",
   "province": "bartin",
-  "language": "en",
   "seo": {
     "title": "Bartın Shopping Guide | Bazaars, Tel Kırma and Regional Products",
     "description": "Explore Bartın’s central bazaars, Galla Pazarı, Amasra Çekiciler Bazaar, Bartın Tel Kırma crafts, Kurucaşile wooden boat workshops and local shopping businesses."
   },
   "hero": {
-    "kicker": "HELLO MY TÜRKİYE · BARTIN",
     "title": "Bartın Shopping Guide",
-    "summary": "Vibrant bazaars, tel kırma craftsmanship and Black Sea regional products",
-    "cta_primary": "Discover businesses",
-    "cta_secondary": "Introduce your business"
+    "summary": "Vibrant bazaars, tel kırma craftsmanship and Black Sea regional products"
   },
   "intro": {
     "lead": "Shopping in Bartın brings together centuries-old bazaar life, district handicrafts and local producer markets. Browse shops along Hükümet Caddesi and the historic Galla Pazarı in the centre, discover woodcraft and tel kırma work in Amasra’s Çekiciler Bazaar, and explore Kurucaşile’s traditional wooden boat-building heritage.",
@@ -101,9 +96,7 @@
   ],
   "directory_heading": "Bartın Shopping Businesses",
   "cta": {
-    "kicker": "SUPPORT LOCAL BUSINESSES",
     "title": "Do you have a business in Bartın?",
-    "text": "Add your shop, workshop, bookshop or regional product business to the Hello My Türkiye directory. You can create a basic listing free of charge or claim your existing profile to keep your details up to date.",
-    "button": "Add Your Business Free →"
+    "text": "Add your shop, workshop, bookshop or regional product business to the Hello My Türkiye directory. You can create a basic listing free of charge or claim your existing profile to keep your details up to date."
   }
 }

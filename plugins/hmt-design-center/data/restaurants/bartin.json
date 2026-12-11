@@ -1,21 +1,9 @@
 {
   "schema_version": 1,
   "province": "bartin",
-  "province_name": "Bartın",
-  "language": "tr",
-  "updated": "2026-12-08",
-  "seo": {
-    "focus_keyword": "Bartın restoranlar",
-    "title": "Bartın Restoranlar ve Yeme-İçme Rehberi | Hello My Türkiye",
-    "description": "Bartın yöresel lezzet rehberini ve yayımlanmış restoran kayıtlarını keşfedin. İlçelere göre yemek duraklarını karşılaştırın."
-  },
+  "seo": {},
   "hero": {
-    "kicker": "ŞEHRİN SOFRASI · YÖRESEL LEZZETLER",
-    "heading": "Bartın Restoranlar ve Yeme-İçme Rehberi",
-    "summary": "Yöresel tatları, yemek duraklarını ve yayımlanmış işletme kayıtlarını keşfedin. Gitmeden önce menüleri teyit edin.",
-    "cta": "Bartın restoranlarını keşfet",
-    "image_id": 9540,
-    "alt": "Temsili Türk mutfağı sofrası; işletme fotoğrafı değildir"
+    "image_id": 9540
   },
   "sources": [
     {

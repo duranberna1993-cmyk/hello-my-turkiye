@@ -1,17 +1,11 @@
 {
-  "schema_version": "1.0",
   "province": "bartin",
-  "language": "tr",
   "seo": {
     "title": "Bartın Alışveriş Rehberi | Çarşılar, Tel Kırma ve Yöresel Ürünler",
     "description": "Bartın Merkez çarşılarını, Galla Pazarı’nı, Amasra Çekiciler Çarşısı’nı, Bartın Tel Kırma sanatını, Kurucaşile tekne atölyelerini ve yerel alışveriş işletmelerini keşfedin."
   },
   "hero": {
-    "kicker": "HELLO MY TÜRKİYE · BARTIN",
-    "title": "Bartın Alışveriş Rehberi",
-    "summary": "Çarşıların renkleri, tel kırma emeği, Karadeniz’in yöresel ürünleri",
-    "cta_primary": "İşletmeleri keşfet",
-    "cta_secondary": "İşletmeni tanıt"
+    "summary": "Çarşıların renkleri, tel kırma emeği, Karadeniz’in yöresel ürünleri"
   },
   "intro": {
     "lead": "Bartın’da alışveriş, yüzyıllardır yaşayan çarşı kültürünü ilçelerin özgün el sanatları ve üretici pazarlarıyla bir araya getirir. Merkez’de Hükümet Caddesi ve tarihi Galla Pazarı’nı gezebilir, Amasra Çekiciler Çarşısı’nda ahşap ve tel kırma ürünleri inceleyebilir, Kurucaşile’de geleneksel tekne yapım atölyelerini tanıyabilirsiniz.",
@@ -101,9 +95,7 @@
   ],
   "directory_heading": "Bartın’ın Alışveriş İşletmeleri",
   "cta": {
-    "kicker": "YEREL ESNAFA DESTEK",
     "title": "Bartın’da işletmeniz mi var?",
-    "text": "Mağazanızı, atölyenizi, kitabevinizi veya yöresel ürün işletmenizi Hello My Türkiye rehberine ekleyin. Temel kaydınızı ücretsiz oluşturabilir, mevcut kaydınızı sahiplenerek bilgilerinizi güncelleyebilirsiniz.",
-    "button": "İşletmeni Ücretsiz Ekle →"
+    "text": "Mağazanızı, atölyenizi, kitabevinizi veya yöresel ürün işletmenizi Hello My Türkiye rehberine ekleyin. Temel kaydınızı ücretsiz oluşturabilir, mevcut kaydınızı sahiplenerek bilgilerinizi güncelleyebilirsiniz."
   }
 }

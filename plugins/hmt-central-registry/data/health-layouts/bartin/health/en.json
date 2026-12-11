@@ -36,6 +36,6 @@
     "source_label": "MONTHLY MEMBERSHIP BENEFITS",
     "target_label": "HELLO MY TÜRKİYE",
     "district_title": "Healthcare in Bartın’s 4 Districts",
-    "district_intro": "Hospital, family health and consultation options differ by district. Open the district cards to explore access procedures, official healthcare services and directions to the district centre."
+    "district_intro": "{{shared:i18n_district_intro}}"
   }
 }

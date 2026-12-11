@@ -1,26 +1,41 @@
-# HMT Merkezî İçerik Adayı — Konaklama + Eczaneler (c962576)
+# HMT Merkezî İçerik Adayı — Tur 2: Sağlık Ailesi (8 konu) + Restoranlar/Alışveriş
 
-Küçük, hash kontrollü, geri alınabilir kabul paketi. ChatGPT denetimi kurulum öncesi
-5 zorunluluğun tamamlanmasını içerir; kurulum ve gerçek tarayıcı kabulü ChatGPT tarafından
+Pilot (Konaklama + Eczaneler) staging'de 58/58 PHP testi ve görsel kabulle onaylandı.
+Bu tur aynı mimariyi genişletir; kurulum ve gerçek tarayıcı kabulü ChatGPT tarafından
 yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamamıştır.
 
 ## Kapsam
 
-`CHANGED.txt` (6 dosya, BASE = doğrulanmış `45f53b1` blob'ları):
+`CHANGED.txt` (19 dosya, BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu):
 
-- `plugins/hmt-central-registry/includes/class-hmt-health-first-content.php`
-  — `{{shared:key}}` token çözümleme (`shared_editorial_texts`, `resolve_shared_editorial`, fail-closed)
-- `plugins/hmt-central-registry/data/health-layouts/bartin/pharmacies/tr.json` + `en.json`
-  — 4 ortak metin token'a çevrildi
-- `plugins/hmt-design-center/includes/accommodation-editorial.php`
-  — `array_replace_recursive` yerine `hmt_dc_stay_shared_merge()`: shared taban + şehir overlay,
-    listeler bütün olarak şehirden, yalnız düz sözlükler derinlemesine birleşir
-- `plugins/hmt-design-center/data/accommodation/bartin.json` + `bartin.en.json`
-  — `schema_version`/`language`/`sources` çıkarıldı (artık shared'ten geliyor)
+- `plugins/hmt-central-registry/data/health-layouts/bartin/` — kalan 7 sağlık konusunun
+  (health yalnız EN, medical, private_clinics, psychology, opticians, hearing_aids,
+  dentistry) TR/EN layout'larında ortak metinler `{{shared:key}}` token'a çevrildi
+  (class değişmedi; `resolve_shared_editorial` zaten tüm konulara genel)
+- `plugins/hmt-design-center/includes/restaurants-editorial.php`
+  — `hmt_dc_rest_shared_merge()` + `hmt_dc_restaurants_shared_template()` (istek başına tek okuma);
+    şehir dosyası olan paylaşımlı illerde shared taban + şehir overlay. Güvenli dal beyaz
+    listesi: yalnız `seo`, `hero`, `schema_version`, `language`, `updated`, `province_name`;
+    `editorial`'daki Zonguldak `scene_*` bölümleri Bartın'a enjekte EDİLMEZ
+- `plugins/hmt-design-center/includes/shopping-editorial.php`
+  — `hmt_dc_shop_shared_merge()`: shared şablon `{city}` yer tutucularıyla taban, şehir
+    üstüne yazar; yer tutucu değişimi mevcut `$replace` akışında tek noktada
+- `plugins/hmt-design-center/data/restaurants/bartin{,.en}.json` + `data/shopping/bartin{,.en}.json`
+  — shared'ten gelen, şehirle birebir aynı değerler slim edildi (listeler korunur)
 
-`CREATED.txt` (1 dosya):
+`CREATED.txt` (7 dosya): `plugins/hmt-central-registry/data/health-shared/<konu>.json`
+— tek merkezî kaynak (health/tr metinleri şehre özgü olduğundan o blok boştur)
 
-- `plugins/hmt-central-registry/data/health-shared/pharmacies.json` — tek merkezî kaynak
+Plajlar: kod değişikliği GEREKMEZ — merkezî altyapı zaten tek kaynak çalışıyor
+(`hmt-central-core/modules/integrated-pilot/data/beaches/part-0*.json` ortak havuz +
+ortak medya havuzu + şehir aday dosyası `bartin.json` üstüne yazar; `beaches-editorial.php:26-100`).
+Şehir dosyası ile ortak havuzun şeması farklı olduğundan değer birleşimi uygulanmadı.
+
+## Birebir korunum kanıtı (Python, gerçek repo verileri)
+
+- 7 sağlık konusu: `resolve(token'lı layout, map) == orijinal` — TR/EN tamamı PASS
+- Restoranlar: `merge(beyaz-liste shared, slim) == HEAD orijinal` — TR/EN PASS
+- Alışveriş: `merge(shared, slim) + {city} değişimi == HEAD orijinal` — TR/EN PASS
 
 ## Kabul testi
 

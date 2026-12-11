@@ -12,14 +12,14 @@
   "directory": {
     "title": "Where to start looking for a medical supplier in Bartın?",
     "copy": [
-      "First select your district and the product group you need to narrow down current business listings. Suppliers of general medical consumables and orthopaedic products may serve different needs.",
-      "You can use the address, phone and map links on the business cards below. Appearing in the directory does not mean a business sells or stocks a specific product."
+      "{{shared:directory_copy_0}}",
+      "{{shared:directory_copy_1}}"
     ],
     "list": "Bartın Medical Businesses"
   },
   "districts": {
     "title": "Your roadmap for medical needs across 4 districts",
-    "description": "Not every product or service is available in every district. Use the district cards below to see where to start your search, and confirm exact addresses and directions on each registered business profile.",
+    "description": "{{shared:districts_description}}",
     "entries": {
       "Merkez": {
         "preview": "Start with current medical supply records in the centre.",
@@ -53,12 +53,12 @@
     {
       "class": "hmt-medical-checklist",
       "id": "hmt-medical-checklist",
-      "html": "<header class=\"hmt-medical-checklist__head\"><span class=\"hmt-medical-eyebrow\">BEFORE YOU BUY</span><h2>Four checks for a safe and informed choice</h2><p>Finding the right product is not just about comparing prices. Business authorisation, product registration, setup and after-sales support are also part of the decision.</p></header><div class=\"hmt-medical-checklist__grid\"><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">I</span><h3>Confirm the product name and size</h3><p>Bring your prescription or specialist recommendation if you have one. If you are buying a compatible part for an existing device, note the brand and model number.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">II</span><h3>Verify authorisation and product registration</h3><p>Ask about the required sales authorisation for the product type. For covered medical devices, check the Product Tracking System (ÜTS) and official channels.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">III</span><h3>Compare service alongside price</h3><p>Get written confirmation of whether the quote includes accessories, installation, training, delivery or initial maintenance.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">IV</span><h3>Ask about after-delivery support</h3><p>Request the warranty certificate, user instructions, invoice and technical service contact details. Confirm return and exchange rules for the specific product type.</p></article></div><p class=\"hmt-medical-checklist__notice\">This guide is for business discovery and product checks; it does not replace an individual medical evaluation or product prescription.</p>"
+      "html": "{{shared:guide_2_html}}"
     },
     {
       "class": "hmt-medical-portals",
       "id": "hmt-medical-official",
-      "html": "<header class=\"hmt-medical-portals__head\"><span class=\"hmt-medical-eyebrow\">OFFICIAL HEALTH PROCEDURES</span><h2>Access the right health service through official channels</h2><p>Trusted official systems for doctor appointments, health records, medical device lookup and reimbursement details are listed here. These links do not initiate a medical product sale or reservation.</p></header><div class=\"hmt-medical-portals__grid\"><article class=\"hmt-medical-portal hmt-medical-portal--mhrs\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">✚</span><h3>MHRS · Doctor appointment</h3><p>Search and manage examination appointments at eligible public healthcare institutions affiliated with the Ministry of Health.</p><a class=\"hmt-medical-button\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to MHRS ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--enabiz\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">♡</span><h3>e-Nabız · Health records</h3><p>Access your lab results, imaging, prescriptions and health reports through your secure personal account, when available.</p><a class=\"hmt-medical-button\" href=\"https://enabiz.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to e-Nabız ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--uts\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">✓</span><h3>ÜTS · Product and company lookup</h3><p>Review Product Tracking System records for covered medical devices and registered companies.</p><a class=\"hmt-medical-button\" href=\"https://utsuygulama.saglik.gov.tr/UTS/\" target=\"_blank\" rel=\"noopener noreferrer\">ÜTS Lookup ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--edevlet\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">▤</span><h3>e-Devlet · Official services</h3><p>Access electronic public services offered by the Ministry of Health and related institutions.</p><a class=\"hmt-medical-button\" href=\"https://www.turkiye.gov.tr/saglik-bakanligi\" target=\"_blank\" rel=\"noopener noreferrer\">e-Devlet Services ↗</a></article></div><div class=\"hmt-medical-portal-footer\"><div><strong>SGK and medical supply support</strong><p>Reimbursement may vary depending on prescription, health report, device type and current Health Implementation Communiqué rules. Check official terms before purchasing.</p></div><a class=\"hmt-medical-button\" href=\"https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22\" target=\"_blank\" rel=\"noopener noreferrer\">SGK Guidance ↗</a></div><div class=\"hmt-medical-urgent\"><div><span class=\"hmt-medical-urgent__label\">EMERGENCY</span><strong>Call 112 in life-threatening situations</strong><p>112 Emergency Call Centre is for urgent medical help, not for medical store or appointment enquiries.</p></div><a href=\"tel:112\" class=\"hmt-medical-button hmt-medical-button--light\">Call 112</a><div><span class=\"hmt-medical-urgent__label\">APPOINTMENT LINE</span><strong>MHRS Alo 182</strong><p>182 is the MHRS appointment line; it is not an emergency call number.</p></div><a href=\"tel:182\" class=\"hmt-medical-button hmt-medical-button--light\">Call 182</a></div>"
+      "html": "{{shared:guide_3_html}}"
     }
   ],
   "after": [
@@ -77,7 +77,7 @@
     {
       "class": "hmt-medical-faq",
       "id": "hmt-medical-faq",
-      "html": "<header class=\"hmt-medical-faq__head\"><span class=\"hmt-medical-eyebrow\">FREQUENTLY ASKED QUESTIONS</span><h2>Common questions when searching for medical products</h2><p>Short answers you may need most before visiting a supplier.</p></header><div class=\"hmt-medical-faq__grid\"><article><h3>Does every medical supplier carry the same devices?</h3><p>No. Product lines and stock vary by supplier. Call ahead especially for respiratory support devices, custom-sized orthotics and large care equipment.</p></article><article><h3>Why is ÜTS registration important?</h3><p>The Product Tracking System (ÜTS) is used to look up registration records for covered medical devices. Consult official sources for registration and sales authorisation.</p></article><article><h3>Does SGK support apply to every product?</h3><p>No. Eligibility varies depending on the product, medical report, prescription and current regulations. Confirm up-to-date terms with SGK and an authorised seller before applying.</p></article><article><h3>What can I do if a product is not available in my district?</h3><p>Check the business cards and contact channels first. Ask suppliers in neighbouring districts about stock, delivery and installation if required.</p></article><article><h3>Can medical devices be rented?</h3><p>Rental may be available for certain equipment, though not every supplier offers this service. Confirm contract, maintenance responsibility, deposit and delivery/collection terms in writing.</p></article><article><h3>What should I check when buying medical products online?</h3><p>Verify the seller's corporate details and product description. Review exchange and return conditions related to hygiene, personal use and medical device regulations before buying.</p></article><article><h3>How should I prepare for hospital bed delivery and setup?</h3><p>Share the room dimensions, doorway and lift widths, and power outlet access. Plan delivery and installation directly with the supplier.</p></article><article><h3>Who should I contact for spare parts or service?</h3><p>Keep the brand, model and serial number (if any) from your purchase receipt ready. Verify the authorised service network and warranty coverage with the seller or manufacturer.</p></article></div>"
+      "html": "{{shared:after_4_html}}"
     }
   ],
   "registration_url": "{{page:listeleme-ekle}}",
@@ -90,7 +90,7 @@
     "target_label": "HELLO MY TÜRKİYE",
     "sponsored_label": "SPONSORED PROMOTION",
     "register_button": "List Your Business Free",
-    "filter_hint": "Filter medical businesses by district and service type",
+    "filter_hint": "{{shared:i18n_filter_hint}}",
     "route_label": "Get Directions",
     "route_aria": "Get directions to %s district centre"
   }

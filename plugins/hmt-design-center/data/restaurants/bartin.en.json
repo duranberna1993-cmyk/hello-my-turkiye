@@ -2,20 +2,15 @@
   "schema_version": 1,
   "province": "bartin",
   "province_name": "Bartın",
-  "language": "en",
-  "updated": "2026-12-08",
   "seo": {
     "focus_keyword": "Bartın restaurants",
     "title": "Bartın Restaurants and Food Guide | Hello My Türkiye",
     "description": "Explore the local food guide and published restaurant listings in Bartın. Compare district options and plan your dining stops."
   },
   "hero": {
-    "kicker": "LOCAL TABLES · FOOD CULTURE",
     "heading": "Bartın Restaurants and Food Guide",
-    "summary": "Discover local dishes, dining stops and published business listings. Confirm menus before visiting.",
     "cta": "Bartın restaurant guide",
-    "image_id": 9540,
-    "alt": "Illustrative Turkish dining table, not a business photograph"
+    "image_id": 9540
   },
   "sources": [
     {
