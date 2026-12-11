@@ -31,9 +31,22 @@ yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamam�
   PLACE_NAME), `bartin.json` dokunulmazlığı, registry kural doğrulaması ve "shared.json
   içinde Zonguldak geçmez" invariant'ı.
 
-## Kapsam (Tur 2)
+## Kapsam
 
-`CHANGED.txt` (Tur 2: 21 dosya + Tur 3: 3 dosya = 24; Tur 2 girdileri BASE = doğrulanmış `fe2b01d` blob'ları = kurulu pilot durumu, Tur 3 girdileri `b2c6409` blob'ları; iki boşluklu `sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi):
+Bu paketin manifesti **yalnızca PART 3A** dosyalarını içerir: `CHANGED.txt` (3 dosya, BASE =
+`b2c6409` blob'ları = staging'e kurulu son kabul durumu) + `CREATED.txt` (2 dosya). Önceki
+sf sağlık ailesi ve b2c6409 kurulum turları staging'e zaten uygulandığından bu paket onları
+yeniden kurmaz; aşağıdaki Tur 2 dosya listesi geçmiş kayıt olarak korunur. İki boşluklu
+`sha256sum --strict -c` biçimi gerçek GNU doğrulamasıyla test edildi:
+
+- `plugins/hmt-events-editorial-only/hmt-events-editorial-only.php` — ortak metinler
+  `data/events/shared.json`'dan (`hmt_events_shared_texts()`); şehir overlay önceliği korunur
+- `plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php` — ortak metinler
+  `data/places/shared.json`'dan (`hmt_places_common_texts()`); Zonguldak dalları korunur
+- `plugins/hmt-central-registry/data/registry.json` — top-level `topic_routing_rules`
+  (kıyı kuralı; gerçek uygulama PART 3D kapsamındadır)
+
+Tur 2 geçmiş kaydı (o turun 21 dosyalık kapsamı, staging'e kuruldu):
 
 - `plugins/hmt-central-registry/data/health-layouts/bartin/` — kalan 7 sağlık konusunun
   (health yalnız EN, medical, private_clinics, psychology, opticians, hearing_aids,
@@ -54,9 +67,11 @@ yapılır. Bu paketi hazırlayan oturum sunucuya hiçbir değişiklik uygulamam�
 - `plugins/hmt-design-center/data/restaurants/bartin{,.en}.json` + `data/shopping/bartin{,.en}.json`
   — shared'ten gelen, şehirle birebir aynı değerler slim edildi (listeler korunur)
 
-`CREATED.txt` (Tur 2: 7 dosya + Tur 3: 2 dosya = 9): `plugins/hmt-central-registry/data/health-shared/<konu>.json`
-— tek merkezî kaynak (health/tr metinleri şehre özgü olduğundan o blok boştur);
-Tur 3 ekleri: `plugins/hmt-central-core/modules/integrated-pilot/data/{events,places}/shared.json`
+PART 3A `CREATED.txt` (2 dosya): `plugins/hmt-central-core/modules/integrated-pilot/data/{events,places}/shared.json`
+— tek merkezî TR/EN kaynak. (Tur 2'nin 7 `health-shared/<konu>.json` dosyası staging'de kurulu; bu paket yeniden kurmaz.)
+
+Tur 2 geçmiş kaydı: `plugins/hmt-central-registry/data/health-shared/<konu>.json`
+— tek merkezî kaynak (health/tr metinleri şehre özgü olduğundan o blok boştur)
 
 Plajlar: kod değişikliği GEREKMEZ — merkezî altyapı zaten tek kaynak çalışıyor
 (`hmt-central-core/modules/integrated-pilot/data/beaches/part-0*.json` ortak havuz +

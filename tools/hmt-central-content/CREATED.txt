@@ -1,9 +1,2 @@
 plugins/hmt-central-core/modules/integrated-pilot/data/events/shared.json
 plugins/hmt-central-core/modules/integrated-pilot/data/places/shared.json
-plugins/hmt-central-registry/data/health-shared/dentistry.json
-plugins/hmt-central-registry/data/health-shared/health.json
-plugins/hmt-central-registry/data/health-shared/hearing_aids.json
-plugins/hmt-central-registry/data/health-shared/medical.json
-plugins/hmt-central-registry/data/health-shared/opticians.json
-plugins/hmt-central-registry/data/health-shared/private_clinics.json
-plugins/hmt-central-registry/data/health-shared/psychology.json
