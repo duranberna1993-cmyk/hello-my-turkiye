@@ -9,6 +9,7 @@ source ./kurulum-ortak.sh
 for file in "${changed[@]}" "${created[@]}"; do cmp -s "payload/$file" "$repo/$file"; done
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
 (cd "$package/payload"; sha256sum --strict -c "$package/PAYLOAD.sha256")
+verify_banner
 "$php" staging.php "$root"
 run_php_lint() {
     local out
@@ -32,6 +33,7 @@ for file in "${created[@]}"; do
     replace_file "payload/$file" "$wp/$file"
 done
 (cd "$wp"; sha256sum --strict -c "$package/CANDIDATE.sha256")
+verify_banner
 "$php" staging.php "$root"
 "$php" "$package/shared-editorial-test.php" "$wp"
 touch INSTALLED
