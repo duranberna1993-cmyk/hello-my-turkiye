@@ -29,11 +29,29 @@ replace_file() {
 
 restore() {
     (cd BACKUP-original; sha256sum --strict -c "$package/BACKUP.sha256") || return
-    local file failed=0
+    local file actual expected failed=0 conflict=0
+    for file in "${changed[@]}"; do
+        if ! actual=$(sha256sum "$wp/$file" 2>/dev/null | cut -d' ' -f1); then failed=1; continue; fi
+        if ! grep -Eq "^$actual[[:space:]]+$file\$" "$package/BASE.sha256" "$package/CANDIDATE.sha256"; then
+            echo "CONFLICT $file: güncel içerik BASE veya CANDIDATE değil; başka çalışmaya ait olabilir, üzerine yazılmadı" >&2
+            conflict=1
+        fi
+    done
+    ((conflict == 0)) || return 1
     for file in "${changed[@]}"; do
         replace_file "BACKUP-original/$file" "$wp/$file" || failed=1
     done
-    for file in "${created[@]}"; do rm -f -- "$wp/$file" || failed=1; done
+    for file in "${created[@]}"; do
+        [[ -e "$wp/$file" ]] || continue
+        expected=$(grep " $file\$" "$package/CANDIDATE.sha256" | cut -d' ' -f1)
+        actual=$(sha256sum "$wp/$file" | cut -d' ' -f1)
+        if [[ "$expected" == "$actual" ]]; then
+            rm -f -- "$wp/$file" || failed=1
+        else
+            echo "KEEP $file: içerik aday hash'iyle uyuşmuyor, başka çalışmaya ait olabilir; silinmedi" >&2
+            failed=1
+        fi
+    done
     local script_mode
     script_mode=$(cat "$mode_backup") || return
     [[ "$script_mode" == 600 || "$script_mode" == 644 ]] || return 1

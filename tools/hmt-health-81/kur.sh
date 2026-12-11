@@ -8,6 +8,10 @@ source ./kurulum-ortak.sh
 [[ ! -e BACKUP-original && ! -e INSTALLED ]]
 (cd "$wp"; sha256sum --strict -c "$package/BASE.sha256")
 (cd "$wp"; sha256sum --strict -c "$package/REQUIRED.sha256")
+deps_tmp=$(mktemp) || exit 1
+grep -v 'class-hmt-health-first-content.php$' "$package/TEST-DEPS.sha256" > "$deps_tmp"
+(cd "$wp" && sha256sum --strict -c "$deps_tmp")
+rm -f -- "$deps_tmp"
 for file in "${created[@]}"; do [[ ! -e "$wp/$file" ]]; done
 "$php" staging.php "$root"
 run_php_lint() {
@@ -27,13 +31,17 @@ for test in test-shared-layout.php test-local.php; do
 done
 (cd "$repo" && sha256sum --strict -c "$package/TEST-DEPS.sha256")
 run_php_test() {
-    local out
+    local out expected
     out=$("$php" "$1" 2>&1) || { printf '%s\n' "$out"; return 1; }
     if grep -q '^FAIL' <<<"$out"; then printf '%s\n' "$out"; return 1; fi
+    shift
+    for expected in "$@"; do
+        if ! grep -qE -- "$expected" <<<"$out"; then printf '%s\n' "$out"; return 1; fi
+    done
     printf '%s\n' "$out"
 }
-run_php_test "$repo/tools/hmt-health-81/test-shared-layout.php"
-run_php_test "$repo/tools/hmt-health-81/test-local.php"
+run_php_test "$repo/tools/hmt-health-81/test-shared-layout.php" '^OK$' '^PASS '
+run_php_test "$repo/tools/hmt-health-81/test-local.php" 'PASS 1296 registry routes and city/topic/language data contexts' 'PASS missing data, unknown locale/province, invalid topic and broken Polylang pair.'
 script_mode=$(stat -c '%a' "$wp/$public_script")
 [[ "$script_mode" == 600 || "$script_mode" == 644 ]]
 mkdir -m 700 BACKUP-original
