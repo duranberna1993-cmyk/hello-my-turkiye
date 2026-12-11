@@ -227,13 +227,56 @@ final class HMT_Shell_Cities {
         return $html . '</ul>';
     }
 
-    /** Return a verified HMT-managed photo URL, or '' when the asset is absent. */
-    private static function central_photo(string $province): string {
-        if (!isset(self::PHOTO_OVERRIDES[$province])) { return ''; }
-        $plugin = WP_PLUGIN_DIR . '/hmt-central-map/hmt-central-map.php';
+    /**
+     * Photo priority: Design Center filter, central-map managed image,
+     * verified map archive asset, then the original archived photo.
+     */
+    private static function photo_source(string $province): array {
+        $result = array(
+            'relative' => '', 'url' => '', 'source' => 'original_archive',
+            'archive_readable' => false, 'archive_bytes' => 0,
+            'managed_image_id' => 0, 'managed_url' => '', 'design_center_url' => '',
+        );
+        if (!isset(self::PHOTO_OVERRIDES[$province])) { return $result; }
         $relative = self::PHOTO_OVERRIDES[$province];
-        if (!is_readable(dirname($plugin) . '/' . $relative)) { return ''; }
-        return (string) plugins_url($relative, $plugin);
+        $plugin = WP_PLUGIN_DIR . '/hmt-central-map/hmt-central-map.php';
+        $path = dirname($plugin) . '/' . $relative;
+        $result['relative'] = $relative;
+        $result['archive_readable'] = is_readable($path);
+        $result['archive_bytes'] = $result['archive_readable'] ? (int) filesize($path) : 0;
+
+        $filtered = (string) apply_filters('hmt_cities_memorable_photo_url', '', $province, $relative);
+        if ($filtered !== '') {
+            $result['design_center_url'] = esc_url_raw($filtered);
+        }
+
+        if (function_exists('hmt_cmap_registry')) {
+            foreach ((array) (hmt_cmap_registry()['provinces'] ?? array()) as $row) {
+                if (!is_array($row) || ($row['image'] ?? '') !== $relative) { continue; }
+                $result['managed_image_id'] = absint($row['image_id'] ?? 0);
+                if ($result['managed_image_id'] && function_exists('hmt_cmap_public_image_url')) {
+                    $result['managed_url'] = (string) hmt_cmap_public_image_url($result['managed_image_id']);
+                }
+                break;
+            }
+        }
+
+        if ($result['design_center_url'] !== '') {
+            $result['source'] = 'design_center_filter';
+            $result['url'] = $result['design_center_url'];
+        } elseif ($result['managed_url'] !== '') {
+            $result['source'] = 'central_map_managed';
+            $result['url'] = $result['managed_url'];
+        } elseif ($result['archive_readable']) {
+            $result['source'] = 'map_archive';
+            $result['url'] = (string) plugins_url($relative, $plugin);
+        }
+        return $result;
+    }
+
+    /** Return the highest-priority verified photo URL, or '' to keep the archive photo. */
+    private static function central_photo(string $province): string {
+        return (string) (self::photo_source($province)['url'] ?? '');
     }
 
     private static function photo(DOMXPath $source, string $card_class, int $index, string $alt, bool $local_only = false): string {
@@ -512,9 +555,13 @@ final class HMT_Shell_Cities {
             . $map . '</div></section></div>' . $footer . '</div>';
     }
 
-    /** CLI-only diagnostic; does not change content, but runs the normal render path. */
+    /**
+     * CLI-only diagnostic; does not change content, but runs the normal render path.
+     * Runs under WP-CLI or a plain PHP CLI; never from a visitor request.
+     */
     public static function diagnose(int $id = 0, string $lang = ''): array {
-        if (!defined('WP_CLI') || !WP_CLI) {
+        $wp_cli = defined('WP_CLI') && WP_CLI;
+        if (!$wp_cli && PHP_SAPI !== 'cli') {
             return array('ok' => false, 'stage' => 'guard', 'reason' => 'cli_only');
         }
         $id = $id > 0 ? $id : self::PAGES['tr'];
@@ -523,6 +570,8 @@ final class HMT_Shell_Cities {
         $result = array(
             'ok' => false,
             'stage' => 'language',
+            'runner' => $wp_cli ? 'wp_cli' : 'php_cli',
+            'php' => PHP_VERSION,
             'id' => $id,
             'requested_language' => $lang,
             'language_gate' => $gate,
@@ -553,17 +602,56 @@ final class HMT_Shell_Cities {
             $result['render_gate'] = array('reason' => self::$last_block_reason ?: 'unknown');
             return $result;
         }
-        $result['ok'] = true;
-        $result['render_gate'] = array('reason' => '');
-        $result['markers'] = array(
+        $markers = self::diagnose_markers($html);
+        $acceptance = array(
+            'cities_view' => $markers['cities_view'] === 1,
+            'editorial_sections' => $markers['editorial_sections'] === 13,
+            'banner_cards' => $markers['banner_cards'] === 6,
+            'banner_top' => $markers['banner_top'] === 3,
+            'banner_bottom' => $markers['banner_bottom'] === 3,
+            'map' => $markers['map'] >= 1,
+            'footer' => $markers['footer'] >= 1,
+            'home_monthly_leak' => $markers['home_monthly_leak'] === 0,
+            'home_active_leak' => $markers['home_active_leak'] === 0,
+        );
+        $failed = array_keys(array_filter($acceptance, static function (bool $passed): bool { return !$passed; }));
+        $result['markers'] = $markers;
+        $result['acceptance'] = $acceptance;
+        $result['ok'] = $failed === array();
+        $result['render_gate'] = array('reason' => $failed === array() ? '' : 'acceptance:' . implode(',', $failed));
+        return $result;
+    }
+
+    /** Count the real output contract in rendered HTML, not just the absence of a fallback. */
+    private static function diagnose_markers(string $html): array {
+        $markers = array(
             'cities_view' => substr_count($html, 'hmt-cities-view'),
             'editorial_sections' => substr_count($html, 'data-cities-section='),
-            'banner_cards' => substr_count($html, 'hmtcb-card'),
+            'banner_cards' => 0,
+            'banner_top' => 0,
+            'banner_bottom' => 0,
             'map' => substr_count($html, 'hmt-central-map'),
             'footer' => substr_count($html, 'hmtmotion__footer'),
             'home_monthly_leak' => substr_count($html, 'hmt-home-monthly'),
+            'home_active_leak' => substr_count($html, 'hmt-home-active'),
         );
-        return $result;
+        $doc = new DOMDocument();
+        if ($doc->loadHTML('<!doctype html><html><body>' . $html . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+            $xpath = new DOMXPath($doc);
+            $markers['cities_view'] = $xpath->query('//*[contains(concat(" ",normalize-space(@class)," ")," hmt-cities-view ")]')->length;
+            $markers['editorial_sections'] = $xpath->query('//*[@data-cities-section]')->length;
+            foreach (array('top', 'bottom') as $position) {
+                $zone = $xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," hmtcb-zone--' . $position . ' ")]')->item(0);
+                if ($zone) {
+                    $markers['banner_' . $position] = $xpath->query(
+                        './/article[contains(concat(" ",normalize-space(@class)," ")," hmtcb-card ")]',
+                        $zone
+                    )->length;
+                }
+            }
+        }
+        $markers['banner_cards'] = $markers['banner_top'] + $markers['banner_bottom'];
+        return $markers;
     }
 
     private static function diagnose_assets(): array {
@@ -586,10 +674,12 @@ final class HMT_Shell_Cities {
     }
 
     private static function diagnose_home_bridge(int $id): array {
+        $shell = dirname(__DIR__) . '/hmt-shared-design-shell.php';
         return array(
             'home_class' => class_exists('HMT_Shell_Home'),
             'banner_language_method' => class_exists('HMT_Shell_Home') && method_exists('HMT_Shell_Home', 'banner_language'),
             'home_include' => is_readable(dirname(__DIR__) . '/includes/home.php'),
+            'shell_requires_home' => is_readable($shell) && strpos((string) file_get_contents($shell), "includes/home.php") !== false,
             'outside_home_context' => class_exists('HMT_Shell_Home') ? HMT_Shell_Home::banner_language($id) : '',
             'note' => 'banner_language is expected to be empty outside the home renderer.',
         );
@@ -597,21 +687,23 @@ final class HMT_Shell_Cities {
 
     private static function diagnose_photo_overrides(): array {
         $out = array();
-        foreach (self::PHOTO_OVERRIDES as $province => $relative) {
-            $plugin = WP_PLUGIN_DIR . '/hmt-central-map/hmt-central-map.php';
-            $path = dirname($plugin) . '/' . $relative;
-            $readable = is_readable($path);
+        foreach (array_keys(self::PHOTO_OVERRIDES) as $province) {
+            $source = self::photo_source($province);
             $out[$province] = array(
-                'relative' => $relative,
-                'readable' => $readable,
-                'bytes' => $readable ? (int) filesize($path) : 0,
-                'url' => $readable ? (string) plugins_url($relative, $plugin) : '',
+                'relative' => $source['relative'],
+                'readable' => $source['archive_readable'],
+                'bytes' => $source['archive_bytes'],
+                'managed_image_id' => $source['managed_image_id'],
+                'managed_url' => $source['managed_url'],
+                'design_center_url' => $source['design_center_url'],
+                'effective_source' => $source['source'],
+                'url' => $source['url'],
             );
         }
         return $out;
     }
 
-    /** Simulate the queried page so banner/map gates see 1738/1519 in WP-CLI. */
+    /** Simulate the queried page so banner/map gates see 1738/1519 in CLI. */
     private static function diagnostic_page_context(int $id): array {
         global $wp_query, $post;
         $restore = array('query' => array(), 'post' => $post ?? null, 'setup_postdata' => false);

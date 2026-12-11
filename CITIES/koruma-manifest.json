@@ -1,5 +1,5 @@
 {
-  "schema": "hmt-cities-protection/1",
+  "schema": "hmt-cities-protection/2",
   "generated_at": "2026-12-11",
   "status": "prepared_not_applied",
   "branch": "dev/hmt-cities-protection-20261211",
@@ -16,82 +16,90 @@
   },
   "files": [
     {
+      "path": "plugins/hmt-shared-design-shell/includes/cities.css",
+      "approved_sha256": "0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1",
+      "current_sha256": "2b9a630e31d52a0938fbb06375713557eece305280957a69f321aee3f44a91db",
+      "role": "Cities design + 81-province button alignment",
+      "status": "controlled_delta_alignment",
+      "restore_policy": "Only the alignment block changed. Never replace the whole approved design with an old copy."
+    },
+    {
       "path": "plugins/hmt-shared-design-shell/includes/cities.php",
-      "role": "Cities renderer + required home bridge + scoped diagnostics",
       "approved_sha256": "8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9",
-      "current_sha256": "5770dcf6bcea6ddd80fc0e71068d4f0865b6cd636d09fdc6a54203c8f9177780",
+      "current_sha256": "2c6dfb85b101dace560a527e61888c27e8809ec482ffd4d671cd4d3dd4699ba6",
+      "role": "Cities renderer + required home bridge + scoped diagnostics",
       "status": "controlled_delta",
       "restore_policy": "Keep approved base, required home bridge, alignment/photo/diagnostic additions. Never wholesale-restore."
     },
     {
+      "path": "plugins/hmt-shared-design-shell/tools/cities-diagnose.php",
+      "approved_sha256": null,
+      "current_sha256": "fda07ff22feae959971874674d53e95a01785e3d4bdfd1254a40f26509863152",
+      "role": "PHP CLI diagnostic entry point (no WP-CLI required)",
+      "status": "added_helper_tool",
+      "restore_policy": "Remove only through the targeted rollback; it is not a plugin."
+    },
+    {
       "path": "plugins/hmt-shared-design-shell/hmt-shared-design-shell.php",
-      "role": "Shared shell; requires includes/home.php",
       "approved_sha256": "dd51d50041afd60b5a3a4ab13bf01e3201e3951a3638f0e2fedebb9423825f4d",
       "current_sha256": "83a0ec5d690df3b31c48198b7d3bbada90d91ec74ea502e2ab97dfa8145862e9",
+      "role": "Shared shell; requires includes/home.php",
       "status": "required_integration",
       "restore_policy": "Keep require_once includes/home.php. Never wholesale-restore."
     },
     {
       "path": "plugins/hmt-shared-design-shell/includes/home.php",
-      "role": "Home renderer and banner_language bridge",
       "approved_sha256": null,
       "current_sha256": "97b777a9b6f0607a3bd9bff137fbedf7707dd9df822ac903355b3c9495408d33",
+      "role": "Home renderer and banner_language bridge",
       "status": "required_integration",
       "restore_policy": "Required for home banner, affiliate, footer and places behavior. Do not remove."
     },
     {
-      "path": "plugins/hmt-shared-design-shell/assets/cities.css",
-      "role": "Cities design + 81-province button alignment",
-      "approved_sha256": "0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1",
-      "current_sha256": "200fba806da0b66ae5544974b26756ef9241ea0b2e9c37e5cf9fedf9ea9a99ed",
-      "status": "controlled_delta_alignment",
-      "restore_policy": "Only the alignment block changed. Never replace the whole approved design with an old copy."
-    },
-    {
       "path": "plugins/hmt-shared-design-shell/assets/cities.js",
-      "role": "Cities interaction",
       "approved_sha256": "c930c2b40aa4d9668a3a648572b7cdd712d35629f62f2a86d26963e5de400b15",
       "current_sha256": "c930c2b40aa4d9668a3a648572b7cdd712d35629f62f2a86d26963e5de400b15",
+      "role": "Cities interaction",
       "status": "unchanged",
       "restore_policy": "Do not change."
     },
     {
       "path": "plugins/hmt-shared-design-shell/data/cities-content.json",
-      "role": "15-record TR/EN editorial data",
       "approved_sha256": "6a733467c92603c1eeeb193953713e0f1561df47a2fb1f869dd7a39c3086b611",
       "current_sha256": "6a733467c92603c1eeeb193953713e0f1561df47a2fb1f869dd7a39c3086b611",
+      "role": "15-record TR/EN editorial data",
       "status": "unchanged",
       "restore_policy": "Do not change."
     },
     {
       "path": "plugins/hmt-central-banner/hmt-central-banner.php",
-      "role": "Home/Cities banner consumer",
       "approved_sha256": null,
       "current_sha256": "1e77e31799ffaa5eeb4a85e691c868b97fcec1ee41d52560c03177a50e0b4f6a",
+      "role": "Home/Cities banner consumer",
       "status": "later_shared_change",
       "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
     },
     {
       "path": "plugins/hmt-central-core/modules/integrated-pilot/includes/motion-city.php",
-      "role": "National affiliate and shared motion chrome",
       "approved_sha256": null,
       "current_sha256": "4641ae2630d7d73aa932c9edaf072a71bcaf874a177368e786696ac5623be544",
+      "role": "National affiliate and shared motion chrome",
       "status": "later_shared_change",
       "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
     },
     {
       "path": "plugins/hmt-footer-bridge/hmt-footer-bridge.php",
-      "role": "Footer bridge; HMT_Shell_Cities::language() consumer",
       "approved_sha256": null,
       "current_sha256": "8677b14bfc2855f655258e006993999de1b5503d8445f31a547d147909377bdf",
+      "role": "Footer bridge; HMT_Shell_Cities::language() consumer",
       "status": "later_shared_change",
       "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
     },
     {
       "path": "plugins/hmt-places-fullwidth/hmt-places-fullwidth.php",
-      "role": "Places width bridge; HMT_Shell_Cities::language() consumer",
       "approved_sha256": null,
       "current_sha256": "eb3d469997edcbc9d90fd8ec5d1b368dd6e3182fc099a56e8b6328a34d94011c",
+      "role": "Places width bridge; HMT_Shell_Cities::language() consumer",
       "status": "later_shared_change",
       "restore_policy": "Changed after the Cities snapshot; do not blindly restore."
     }
@@ -132,8 +140,8 @@
     {
       "id": "province-button-alignment",
       "file": "plugins/hmt-shared-design-shell/assets/cities.css",
-      "scope": "Only .hmt-city-links and .ht-region-text/.ht-region-foot blocks",
-      "change": "Three-column CSS grid (two columns at 550px and below), equal row heights, centered text, equal-height region cards, footer bottom alignment",
+      "scope": "Only .hmt-city-links, .hmt-city-button and .ht-region-text/.ht-region-foot blocks",
+      "change": "Fixed 2.75rem grid rows, equal tracks, inline unavailable label, equal-height region cards, footer bottom alignment",
       "preserved": [
         "colors",
         "ornaments",
@@ -147,18 +155,33 @@
       ]
     },
     {
-      "id": "external-photo-overrides",
+      "id": "external-photo-priority",
       "file": "plugins/hmt-shared-design-shell/includes/cities.php",
       "scope": "PHOTO_OVERRIDES for van and karabuk only",
-      "change": "Use verified central-map province photos instead of two third-party hotlinks",
+      "priority": [
+        "hmt_cities_memorable_photo_url filter (Design Center / central photo management)",
+        "hmt_cmap_city_overrides[code][image_id] via hmt_cmap_registry() and hmt_cmap_public_image_url()",
+        "hmt-central-map archive asset tur065.jpg / tur078.jpg when readable",
+        "original archived photo (third-party hotlink) when no safe source exists"
+      ],
+      "change": "Does not override the existing Design Center or central-map photo priorities",
       "preserved": "All other 10 memorable-place photos and all other images"
     },
     {
       "id": "silent-fallback-diagnostics",
       "file": "plugins/hmt-shared-design-shell/includes/cities.php",
-      "scope": "blocked() action + diagnose() + WP-CLI + opt-in logger",
-      "change": "CLI-only diagnosis and reason reporting; does not change content",
+      "scope": "blocked() action + diagnose() + WP-CLI or PHP CLI + opt-in logger",
+      "change": "CLI-only diagnosis with real acceptance markers; does not change content",
       "public_output": "unchanged"
+    },
+    {
+      "id": "targeted-install",
+      "file": "CITIES/kurulum-hedefli.sh",
+      "scope": "Only cities.php, cities.css and the new cities-diagnose.php",
+      "change": "Hash-verified check/apply/rollback with a two-file backup",
+      "database": "not touched",
+      "cache": "not touched",
+      "other_plugins": "not touched"
     },
     {
       "id": "home-map-button-check",
@@ -168,6 +191,18 @@
       "note": "The approved home has no 81-button grid; city selection is the central map iframe."
     }
   ],
+  "alignment_verification": {
+    "engine": "real WebKit layout with the Tienne stylesheet loaded (document.fonts.check('16px Tienne') = true)",
+    "buttons": 81,
+    "widths": [
+      {"viewport": 320, "region_columns": 1, "button_columns": 2, "button_width": 108.6, "button_height": 44, "overflow": 0, "page_horizontal_overflow": false},
+      {"viewport": 390, "region_columns": 1, "button_columns": 2, "button_width": 143.6, "button_height": 44, "overflow": 0, "page_horizontal_overflow": false},
+      {"viewport": 768, "region_columns": 2, "button_columns": 3, "button_width": 99.6, "button_height": 44, "overflow": 0, "page_horizontal_overflow": false},
+      {"viewport": 1024, "region_columns": 3, "button_columns": 3, "button_width": 83.5, "button_height": 44, "overflow": 0, "page_horizontal_overflow": false},
+      {"viewport": 1440, "region_columns": 3, "button_columns": 3, "button_width": 109.4, "button_height": 44, "overflow": 0, "page_horizontal_overflow": false}
+    ],
+    "result": "Every button is 44px high with equal width inside each region block at all five widths; long names and the unavailable label do not change row height."
+  },
   "external_photo_replacements": [
     {
       "province": "van",
@@ -195,21 +230,62 @@
     }
   ],
   "diagnostics": {
-    "cli_only": true,
+    "cli_required": true,
+    "wp_cli_required": false,
+    "runners": ["wp_cli", "php_cli"],
+    "php_cli_script": "wp-content/plugins/hmt-shared-design-shell/tools/cities-diagnose.php",
     "commands": [
       "wp hmt cities diagnose --id=1738",
-      "wp hmt cities diagnose --id=1519"
+      "wp hmt cities diagnose --id=1519",
+      "php tools/cities-diagnose.php --id=1738",
+      "php tools/cities-diagnose.php --id=1519 --lang=en"
     ],
     "visitor_route": false,
     "default_logging": false,
     "opt_in_constant": "HMT_CITIES_DIAGNOSTIC",
     "log_rate_limit": "once per reason/id/language per hour",
     "fallback_action": "hmt_cities_render_blocked",
-    "markers": {
-      "editorial_sections": 13,
+    "acceptance": {
       "cities_view": 1,
-      "home_monthly_leak": 0
-    }
+      "editorial_sections": 13,
+      "banner_cards": 6,
+      "banner_top": 3,
+      "banner_bottom": 3,
+      "map_min": 1,
+      "footer_min": 1,
+      "home_monthly_leak": 0,
+      "home_active_leak": 0
+    },
+    "markers": "Counted from rendered HTML/DOM; ok is true only when every acceptance item passes."
+  },
+  "install": {
+    "script": "CITIES/kurulum-hedefli.sh",
+    "modes": ["--check", "--apply", "--rollback <backup>"],
+    "managed_files": [
+      "wp-content/plugins/hmt-shared-design-shell/includes/cities.php",
+      "wp-content/plugins/hmt-shared-design-shell/assets/cities.css",
+      "wp-content/plugins/hmt-shared-design-shell/tools/cities-diagnose.php"
+    ],
+    "from_sha256": {
+      "cities_php": "5770dcf6bcea6ddd80fc0e71068d4f0865b6cd636d09fdc6a54203c8f9177780",
+      "cities_css": "200fba806da0b66ae5544974b26756ef9241ea0b2e9c37e5cf9fedf9ea9a99ed"
+    },
+    "to_sha256": {
+      "cities_php": "2c6dfb85b101dace560a527e61888c27e8809ec482ffd4d671cd4d3dd4699ba6",
+      "cities_css": "2b9a630e31d52a0938fbb06375713557eece305280957a69f321aee3f44a91db",
+      "cities_diagnose": "fda07ff22feae959971874674d53e95a01785e3d4bdfd1254a40f26509863152"
+    },
+    "read_only_checks": [
+      "cities.js and cities-content.json match their approved hashes",
+      "hmt-shared-design-shell.php still requires includes/home.php",
+      "includes/home.php still contains the banner_language bridge",
+      "tur065.jpg and tur078.jpg are readable"
+    ],
+    "backup": "$ROOT/.hmt-cities-backups/<timestamp>/ with only cities.php and cities.css",
+    "rollback": "Restores the two backed-up files and removes the added cities-diagnose.php; verifies hashes.",
+    "database": "not touched",
+    "cache": "not touched",
+    "tested": "check -> apply -> rollback on a temporary WordPress root; not run on the server"
   },
   "verification": {
     "staging_urls": [
@@ -226,7 +302,8 @@
       "footer": true,
       "tienne": true,
       "ornament_references": 130,
-      "home_monthly_leak": 0
+      "home_monthly_leak": 0,
+      "home_active_leak": 0
     },
     "home_expected": {
       "hmt-home-active": true,
@@ -240,7 +317,8 @@
     "forbidden_hotlinks": [
       "keyifkurdu.com",
       "www.yaserturizm.com"
-    ]
+    ],
+    "note": "Forbidden hotlinks remain only when no safe source exists; deploy requires readable central-map assets."
   },
   "do_not_restore": [
     "Do not replace cities.php or hmt-shared-design-shell.php with the approved Cities snapshot.",
@@ -251,9 +329,8 @@
     "Do not touch hmt-health-* or the Holiday Planner."
   ],
   "rollback": [
-    "Revert only the province-button alignment CSS block from this commit.",
-    "Remove only the two PHOTO_OVERRIDES entries if the central-map assets are unavailable.",
-    "Remove only the diagnostics block and WP-CLI command if not needed.",
-    "Keep the home bridge and home include in all cases."
+    "Use kurulum-hedefli.sh --rollback <backup> to restore only cities.php and cities.css and remove cities-diagnose.php.",
+    "Keep the home bridge and home include in all cases.",
+    "Do not clear caches, change the database or reinstall plugins as part of this rollback."
   ]
 }
