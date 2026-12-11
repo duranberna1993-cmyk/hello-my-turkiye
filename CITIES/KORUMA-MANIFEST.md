@@ -20,7 +20,7 @@ Bu manifest, onaylı Şehirler tasarımını ve sonradan eklenen **gerekli** ana
 
 | Dosya | Rol | Onaylı SHA-256 | Güncel SHA-256 | Koruma politikası |
 |---|---|---|---|---|
-| `plugins/hmt-shared-design-shell/includes/cities.php` | Şehirler renderer'ı + ana sayfa köprüsü + hedefli teşhis | `8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9` | `2c6dfb85b101dace560a527e61888c27e8809ec482ffd4d671cd4d3dd4699ba6` | Onaylı taban + gerekli köprü + bu dalın kontrollü eklemeleri. Dosyayı eski sürümle değiştirme. |
+| `plugins/hmt-shared-design-shell/includes/cities.php` | Şehirler renderer'ı + ana sayfa köprüsü + hedefli teşhis | `8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9` | `4d825226337540a36301ac05353fa67bfff553c7f1dcf1633b87f78a067933cd` | Onaylı taban + gerekli köprü + bu dalın kontrollü eklemeleri. Dosyayı eski sürümle değiştirme. |
 | `plugins/hmt-shared-design-shell/hmt-shared-design-shell.php` | Ortak kabuk; `home.php` include'u | `dd51d50041afd60b5a3a4ab13bf01e3201e3951a3638f0e2fedebb9423825f4d` | `83a0ec5d690df3b31c48198b7d3bbada90d91ec74ea502e2ab97dfa8145862e9` | Tek fark `require_once includes/home.php`. Bu satır korunur. |
 | `plugins/hmt-shared-design-shell/includes/home.php` | Ana sayfa renderer'ı; `$banner_language` köprüsü | Şehirler snapshot'ında yok | `97b777a9b6f0607a3bd9bff137fbedf7707dd9df822ac903355b3c9495408d33` | Gerekli ana sayfa entegrasyonu. Kaldırma. |
 | `plugins/hmt-shared-design-shell/assets/cities.css` | Şehirler tasarımı + 81 il düğme hizalaması | `0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1` | `2b9a630e31d52a0938fbb06375713557eece305280957a69f321aee3f44a91db` | Onaylı tasarım + yalnız hizalama bloğu. Renk/motif/font değişmedi. |
@@ -80,10 +80,19 @@ Bu manifest, onaylı Şehirler tasarımını ve sonradan eklenen **gerekli** ana
 
 Fotoğraf önceliği (yüksekten düşüğe):
 
-1. **HMT Tasarım Merkezi / merkezî fotoğraf yönetimi filtresi:** `hmt_cities_memorable_photo_url` filtresi dolu bir URL döndürürse o kullanılır.
+1. **HMT Tasarım Merkezi (Gezilecek Yerler kapak medyası):** `hmt_cities_memorable_photo_url` filtresi `HMT_Shell_Cities::design_center_photo()` üzerinden `hmt_places_media_overrides[il]['_cover']` değerini okur.
 2. **HMT Merkezi Harita fotoğraf yönetimi:** İlin `hmt_cmap_city_overrides[code][image_id]` değeri varsa ve `hmt_cmap_public_image_url()` güvenli bir URL üretirse o kullanılır. Bu, mevcut "Şehir Fotoğrafı" yönetim ekranından değiştirilebilir.
 3. **Harita arşivi güvenli yedek:** `hmt-central-map/frontend/assets/cities/tur065.jpg` (Van/Akdamar) veya `tur078.jpg` (Safranbolu) okunabilirse kullanılır.
 4. **Özgün arşiv fotoğrafı:** Hiçbiri yoksa eski dış hotlink korunur; kırık görsel üretilmez.
+
+**Filtrenin Tasarım Merkezi'ne gerçek bağlantısı (kaynak kanıtı):**
+
+- `plugins/hmt-shared-design-shell/includes/cities.php:766` → `add_filter('hmt_cities_memorable_photo_url', array('HMT_Shell_Cities', 'design_center_photo'), 10, 3);`
+- `plugins/hmt-shared-design-shell/includes/cities.php:286` → `design_center_photo()`, `hmt_places_media_overrides()` (veya aynı `hmt_places_media_overrides` option'ı) içinden ilin `_cover` medya ID'sini okur.
+- `plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php:20` → `hmt_places_media_overrides()` köprüsü.
+- `plugins/hmt-design-center/includes/central-content-management.php:334` → `hmt_dc_cm_cover_set()`, Zonguldak dışındaki illerde Gezilecek Yerler kapağını `hmt_places_media_overrides[$city]['_cover']` olarak yazar. Bu değer Tasarım Merkezi'nin Görseller sekmesinden seçilir.
+
+Yani filtre ölü bir kanca değildir: aynı option'ı Tasarım Merkezi yazar, Şehirler okur. Tasarım Merkezi seçimi varsa harita arşivinden önce gelir.
 
 - Medya arşivi taraması (462 erişilebilir öğe): `akdamar`, `safranbolu`, `van gölü` için uygun kayıt **yok**. Karabük için `karabuk-gezilecek-yerler.webp` var; ancak gerçek Safranbolu fotoğrafı olmadığı için kullanılmadı.
 - Harita arşivi dosyaları: Van `tur065.jpg` 1024×704, SHA-256 `6e3cb6bb9c7c87971fcdbe5af0d2e27e1a97ad29e98ae7f64f07fe5d791bd32c`; Karabük `tur078.jpg` 1024×704, SHA-256 `5c11cfbf61d1b71197ee32a66fadf2e6e7a1eb3c0a1d3e5201dbca6e79909b67`. İkisi de staging'de HTTP 200 ve `image/jpeg`.
@@ -108,7 +117,8 @@ Fotoğraf önceliği (yüksekten düşüğe):
   - `footer >= 1`
   - `home_monthly_leak = 0`
   - `home_active_leak = 0`
-- Çıktı: `language_gate.reason`, `render_gate.reason`, `last_block_reason`, `assets`, `home_bridge`, `photo_overrides.effective_source`, `markers`, `acceptance`.
+- İstenen dil (`--lang`) ile çözümlenen dil uyuşmazsa `ok: false` döner, `render_gate.reason = language_mismatch:requested=...:resolved=...` olur ve render hiç çalışmaz. Örnek: `--id=1738 --lang=en` başarı veremez.
+- Çıktı: `language_gate.reason`, `language_matches`, `render_gate.reason`, `last_block_reason`, `assets`, `home_bridge`, `photo_overrides.effective_source`, `markers`, `acceptance`.
 - Bölüm ve banner sayıları mümkün olduğunda DOM üzerinden sayılır; inline CSS içindeki sınıf adları yanlış sayılmaz.
 - İsteğe bağlı log: yalnız `wp-config.php` içinde `define('HMT_CITIES_DIAGNOSTIC', true);` tanımlanırsa çalışır; aynı reason/ID/dil için saatte en fazla bir kez yazar. Varsayılan olarak tamamen sessizdir.
 
@@ -118,14 +128,24 @@ Fotoğraf önceliği (yüksekten düşüğe):
   - `wp-content/plugins/hmt-shared-design-shell/includes/cities.php`
   - `wp-content/plugins/hmt-shared-design-shell/assets/cities.css`
   - `wp-content/plugins/hmt-shared-design-shell/tools/cities-diagnose.php` (yeni)
+- **Gerçek staging BASE değerleri** (V1 adayının değil, sunucudaki mevcut dosyaların):
+  - `cities.php`: `2189af1cf16177aa2cd61f58d7af59ed294e2c89128c5190664ae65fccd1d712`
+  - `cities.css`: `0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1`
+  - Paket sonrası: `cities.php` `4d825226337540a36301ac05353fa67bfff553c7f1dcf1633b87f78a067933cd`, `cities.css` `2b9a630e31d52a0938fbb06375713557eece305280957a69f321aee3f44a91db`, `cities-diagnose.php` `fda07ff22feae959971874674d53e95a01785e3d4bdfd1254a40f26509863152`.
+- **Staging kimliği zorunlu:** fiziksel kök `/home/hellomyt/public_html/hmt-test`, `DB_NAME=hellomyt_hmttest`, `table_prefix=wpjm_`, `home/siteurl=https://staging.hellomyturkiye.com`, `blog_public=0` (noindex). Herhangi biri uyuşmazsa betik hiçbir yazma yapmadan durur; canlıya kurulum engellenir.
 - Kullanım:
   - `./kurulum-hedefli.sh --root /path/to/wordpress --check`
   - `./kurulum-hedefli.sh --root /path/to/wordpress --apply`
   - `./kurulum-hedefli.sh --root /path/to/wordpress --rollback /path/to/backup`
-- `--check` şunları doğrular: sunucudaki iki dosyanın "önce" hash'leri, `cities.js`/`cities-content.json` onaylı hash'leri, ana sayfa include'u, `banner_language` köprüsü, iki harita fotoğrafının okunabilirliği ve paket dosyalarının "sonra" hash'leri.
-- `--apply` yalnız iki mevcut dosyayı `$ROOT/.hmt-cities-backups/<zaman damgası>/` altına yedekler, yeni dosyaları yazar ve hash'leri doğrular. Veritabanına, cache'e, başka eklentiye dokunmaz.
-- `--rollback` yalnız yedekteki iki dosyayı geri yükler ve bu paketle eklenen `cities-diagnose.php` dosyasını kaldırır; başka hiçbir dosyaya dokunmaz.
-- Kurulum betiği geçici bir WordPress kökünde `--check → --apply → --rollback` olarak sınandı; sunucuda çalıştırılmadı.
+- `--check` şunları doğrular: staging kimliği, sunucudaki iki dosyanın BASE hash'leri, `cities.js`/`cities-content.json` onaylı hash'leri, ana sayfa include'u, `banner_language` köprüsü, iki harita fotoğrafının okunabilirliği, paket dosyalarının "sonra" hash'leri ve zorunlu `php -l` lint'i.
+- `--apply`:
+  - Atomik `mkdir` kilidi alır; aynı anda ikinci kurulum/geri dönüş çalışamaz.
+  - Yalnız iki mevcut dosyayı `$HOME/.hmt-cities-backups/<zaman damgası>/` altına yedekler. Yedek kökü `public_html` içindeyse durur.
+  - Dosyaları geçici ada yazıp `mv` ile atomik değiştirir, hash'leri ve `php -l` sonucunu doğrular.
+  - Yedekleme sonrası herhangi bir hata olursa EXIT tuzağı otomatik geri dönüş yapar.
+  - Veritabanına, cache'e, başka eklentiye dokunmaz.
+- `--rollback` yazmadan önce **tüm yönetilen dosyaların** hash'lerini doğrular: yedek `cities.php/css` BASE ile, kurulu `cities.php/css` bilinen BASE veya TO ile, `cities-diagnose.php` TO ile eşleşmelidir. Beklenmeyen bir hash varsa hiçbir şeyi ezmez.
+- Betik geçici bir WordPress kökünde (yerel stub'larla) `--check → --apply → --rollback` ve kasıtlı hata sonrası otomatik geri dönüş olarak sınandı; sunucuda çalıştırılmadı.
 
 ## 6. Korunacak çıktı sözleşmesi
 
@@ -147,19 +167,20 @@ Deploy sonrası Şehirler TR/EN için beklenen:
 1. `wp hmt cities diagnose --id=1738` veya `php tools/cities-diagnose.php --id=1738` → `ok: true`.
 2. `wp hmt cities diagnose --id=1519` veya `php tools/cities-diagnose.php --id=1519 --lang=en` → `ok: true`.
 3. `acceptance.editorial_sections`, `banner_top`, `banner_bottom`, `map`, `footer`, `home_*_leak` → tümü `true`.
-4. `photo_overrides.van.effective_source` ve `karabuk.effective_source` → `central_map_managed`, `map_archive` veya `design_center_filter`; asla kırık URL değil.
-5. `home_bridge.home_class`, `banner_language_method`, `home_include`, `shell_requires_home` → `true`.
-6. Şehirler TR/EN normal ziyaretçi (çerezsiz, parametresiz) → 200 + 13 bölüm.
-7. Ana sayfa TR/EN → `hmt-home-monthly` + 3 kart.
-8. `curl -I` ile `tur065.jpg` ve `tur078.jpg` → 200, `image/jpeg`.
-9. Rendered Şehirler HTML'inde dış hotlink yok; diğer 47 görsel 200.
-10. 320/390/768/1024/1440 px: il düğmeleri eşit genişlik/yükseklik, taşma yok (bkz. 5.1 ölçümleri).
-11. `kurulum-hedefli.sh --check` → `CHECK OK`; uygulama ayrı onayla.
+4. Negatif dil testi: `--id=1738 --lang=en` → `ok: false`, `render_gate.reason` `language_mismatch` ile başlar; render çalışmaz.
+5. `photo_overrides.van.effective_source` ve `karabuk.effective_source` → `design_center_filter`, `central_map_managed`, `map_archive` veya `original_archive`; asla kırık URL değil.
+6. `home_bridge.home_class`, `banner_language_method`, `home_include`, `shell_requires_home` → `true`.
+7. Şehirler TR/EN normal ziyaretçi (çerezsiz, parametresiz) → 200 + 13 bölüm.
+8. Ana sayfa TR/EN → `hmt-home-monthly` + 3 kart.
+9. `curl -I` ile `tur065.jpg` ve `tur078.jpg` → 200, `image/jpeg`.
+10. Rendered Şehirler HTML'inde dış hotlink yok; diğer 47 görsel 200.
+11. 320/390/768/1024/1440 px: il düğmeleri eşit genişlik/yükseklik, taşma yok (bkz. 5.1 ölçümleri).
+12. `kurulum-hedefli.sh --check` → `CHECK OK` (staging kimliği + zorunlu PHP lint); uygulama ayrı onayla.
 
 ## 8. Geri alma sınırı
 
 - **Yanlış:** `cities.php` veya `hmt-shared-design-shell.php` dosyasını onaylı eski sürümle değiştirmek.
-- **Doğru:** `kurulum-hedefli.sh --rollback <yedek>` ile yalnız bu paketin değiştirdiği iki dosyayı geri al ve yeni teşhis aracını kaldır. Ana sayfa köprüsü ve `require_once` yerinde kalır.
+- **Doğru:** `kurulum-hedefli.sh --rollback <yedek>` ile yalnız bu paketin değiştirdiği iki dosyayı geri al ve yeni teşhis aracını kaldır. Betik yazmadan önce yedek ve kurulu tüm dosyaların hash'lerini doğrular; beklenmeyen bir hash varsa hiçbir şeyi ezmez. Ana sayfa köprüsü ve `require_once` yerinde kalır.
 - `cities.js` ve `cities-content.json` onaylı sürümden farklıysa önce hash doğrula; içerik değişikliği varsa körü körüne geri yükleme.
 - Sağlık ailesi (`hmt-health-*`) ve Tatil Planlayıcı bu manifestin kapsamı dışındadır; dokunulmaz.
 

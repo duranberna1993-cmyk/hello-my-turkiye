@@ -279,6 +279,23 @@ final class HMT_Shell_Cities {
         return (string) (self::photo_source($province)['url'] ?? '');
     }
 
+    /**
+     * Existing Design Center management: the province Places cover is written by
+     * hmt_dc_cm_cover_set() in hmt-design-center and exposed by the places bridge.
+     */
+    public static function design_center_photo(string $url, string $province, string $relative = ''): string {
+        if ($url !== '') { return $url; }
+        $province = sanitize_key($province);
+        if ($province === '') { return $url; }
+        $overrides = function_exists('hmt_places_media_overrides')
+            ? hmt_places_media_overrides()
+            : (array) get_option('hmt_places_media_overrides', array());
+        $id = absint($overrides[$province]['_cover'] ?? 0);
+        if ($id < 1 || !wp_attachment_is_image($id)) { return $url; }
+        $managed = wp_get_attachment_image_url($id, 'large');
+        return is_string($managed) && $managed !== '' ? $managed : $url;
+    }
+
     private static function photo(DOMXPath $source, string $card_class, int $index, string $alt, bool $local_only = false): string {
         $images = $source->query('//*[contains(concat(" ",normalize-space(@class)," "), " '
             . $card_class . ' ")]//img[@src]');
@@ -582,8 +599,14 @@ final class HMT_Shell_Cities {
             'photo_overrides' => self::diagnose_photo_overrides(),
         );
         if ($gate['language'] === '') { return $result; }
-
+        if ($lang !== '' && $gate['language'] !== $lang) {
+            $result['language'] = $gate['language'];
+            $result['language_matches'] = false;
+            $result['render_gate'] = array('reason' => 'language_mismatch:requested=' . $lang . ':resolved=' . $gate['language']);
+            return $result;
+        }
         $result['language'] = $gate['language'];
+        $result['language_matches'] = true;
         $result['stage'] = 'render';
         $sentinel = '__HMT_CITIES_DIAGNOSTIC_FALLBACK__';
         self::$last_block_reason = '';
@@ -738,6 +761,9 @@ final class HMT_Shell_Cities {
         if (array_key_exists('post', $restore)) { $post = $restore['post']; }
     }
 }
+
+/* The filter is connected to the existing Design Center Places cover store. */
+add_filter('hmt_cities_memorable_photo_url', array('HMT_Shell_Cities', 'design_center_photo'), 10, 3);
 
 /* CLI-only diagnostic. No visitor route and no output on normal requests. */
 if (defined('WP_CLI') && WP_CLI) {

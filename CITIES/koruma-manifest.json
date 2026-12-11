@@ -1,5 +1,5 @@
 {
-  "schema": "hmt-cities-protection/2",
+  "schema": "hmt-cities-protection/3",
   "generated_at": "2026-12-11",
   "status": "prepared_not_applied",
   "branch": "dev/hmt-cities-protection-20261211",
@@ -14,6 +14,16 @@
     "pre_fix_commit": "65b30b47",
     "not_final_commit": "b2e1ed1b7ee6"
   },
+  "staging_identity": {
+    "physical_root": "/home/hellomyt/public_html/hmt-test",
+    "db_name": "hellomyt_hmttest",
+    "table_prefix": "wpjm_",
+    "home_url": "https://staging.hellomyturkiye.com",
+    "site_url": "https://staging.hellomyturkiye.com",
+    "blog_public": "0",
+    "noindex": true,
+    "validation": "kurulum-hedefli.sh reads these values from the live WordPress install and aborts unless every value matches. A production install is blocked."
+  },
   "files": [
     {
       "path": "plugins/hmt-shared-design-shell/includes/cities.css",
@@ -26,7 +36,7 @@
     {
       "path": "plugins/hmt-shared-design-shell/includes/cities.php",
       "approved_sha256": "8b28971cf14203b38928e3859d82acb1259bfaf86a84c9a86cf7015844f2e2c9",
-      "current_sha256": "2c6dfb85b101dace560a527e61888c27e8809ec482ffd4d671cd4d3dd4699ba6",
+      "current_sha256": "4d825226337540a36301ac05353fa67bfff553c7f1dcf1633b87f78a067933cd",
       "role": "Cities renderer + required home bridge + scoped diagnostics",
       "status": "controlled_delta",
       "restore_policy": "Keep approved base, required home bridge, alignment/photo/diagnostic additions. Never wholesale-restore."
@@ -159,11 +169,18 @@
       "file": "plugins/hmt-shared-design-shell/includes/cities.php",
       "scope": "PHOTO_OVERRIDES for van and karabuk only",
       "priority": [
-        "hmt_cities_memorable_photo_url filter (Design Center / central photo management)",
+        "hmt_cities_memorable_photo_url -> HMT_Shell_Cities::design_center_photo() reads hmt_places_media_overrides[province]['_cover']",
         "hmt_cmap_city_overrides[code][image_id] via hmt_cmap_registry() and hmt_cmap_public_image_url()",
         "hmt-central-map archive asset tur065.jpg / tur078.jpg when readable",
         "original archived photo (third-party hotlink) when no safe source exists"
       ],
+      "design_center_connection": {
+        "filter_registration": "plugins/hmt-shared-design-shell/includes/cities.php: add_filter('hmt_cities_memorable_photo_url', array('HMT_Shell_Cities', 'design_center_photo'), 10, 3)",
+        "filter_reader": "plugins/hmt-shared-design-shell/includes/cities.php: design_center_photo() reads hmt_places_media_overrides()[province]['_cover'] or the same option directly",
+        "bridge_function": "plugins/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php: hmt_places_media_overrides()",
+        "design_center_writer": "plugins/hmt-design-center/includes/central-content-management.php: hmt_dc_cm_cover_set() writes hmt_places_media_overrides[city]['_cover'] for non-Zonguldak Places pages",
+        "result": "The filter is not a dead hook; the same option is edited in HMT Tasarım Merkezi."
+      },
       "change": "Does not override the existing Design Center or central-map photo priorities",
       "preserved": "All other 10 memorable-place photos and all other images"
     },
@@ -256,10 +273,13 @@
       "home_monthly_leak": 0,
       "home_active_leak": 0
     },
+    "language_match_required": true,
+    "language_mismatch": "When the requested language differs from the resolved language, diagnose() returns ok=false with render_gate.reason=language_mismatch and does not render.",
     "markers": "Counted from rendered HTML/DOM; ok is true only when every acceptance item passes."
   },
   "install": {
     "script": "CITIES/kurulum-hedefli.sh",
+    "script_sha256": "05bd1cccca8a6c53d0c1679754342b19c39384842c5b73eb61d08ab6fb7c0fc1",
     "modes": ["--check", "--apply", "--rollback <backup>"],
     "managed_files": [
       "wp-content/plugins/hmt-shared-design-shell/includes/cities.php",
@@ -267,13 +287,22 @@
       "wp-content/plugins/hmt-shared-design-shell/tools/cities-diagnose.php"
     ],
     "from_sha256": {
-      "cities_php": "5770dcf6bcea6ddd80fc0e71068d4f0865b6cd636d09fdc6a54203c8f9177780",
-      "cities_css": "200fba806da0b66ae5544974b26756ef9241ea0b2e9c37e5cf9fedf9ea9a99ed"
+      "cities_php": "2189af1cf16177aa2cd61f58d7af59ed294e2c89128c5190664ae65fccd1d712",
+      "cities_css": "0010c5cce10b372b8e9fd3907b0abb66ac4c274bae574c52120fa85ee19dd3f1"
     },
     "to_sha256": {
-      "cities_php": "2c6dfb85b101dace560a527e61888c27e8809ec482ffd4d671cd4d3dd4699ba6",
+      "cities_php": "4d825226337540a36301ac05353fa67bfff553c7f1dcf1633b87f78a067933cd",
       "cities_css": "2b9a630e31d52a0938fbb06375713557eece305280957a69f321aee3f44a91db",
       "cities_diagnose": "fda07ff22feae959971874674d53e95a01785e3d4bdfd1254a40f26509863152"
+    },
+    "staging_identity_check": {
+      "physical_root": "/home/hellomyt/public_html/hmt-test",
+      "db_name": "hellomyt_hmttest",
+      "table_prefix": "wpjm_",
+      "home_url": "https://staging.hellomyturkiye.com",
+      "site_url": "https://staging.hellomyturkiye.com",
+      "blog_public": "0",
+      "on_mismatch": "Abort before any write; production install is blocked."
     },
     "read_only_checks": [
       "cities.js and cities-content.json match their approved hashes",
@@ -281,11 +310,14 @@
       "includes/home.php still contains the banner_language bridge",
       "tur065.jpg and tur078.jpg are readable"
     ],
-    "backup": "$ROOT/.hmt-cities-backups/<timestamp>/ with only cities.php and cities.css",
-    "rollback": "Restores the two backed-up files and removes the added cities-diagnose.php; verifies hashes.",
+    "native_php_lint": "Mandatory php -l for package and installed cities.php and cities-diagnose.php; apply aborts or rolls back on failure.",
+    "lock": "Atomic mkdir lock in the system temp directory; one install/rollback at a time.",
+    "backup": "$HOME/.hmt-cities-backups/<timestamp>/ outside public_html, with only cities.php and cities.css; the script aborts if the backup root is inside the WordPress root.",
+    "automatic_rollback": "Any failure after the backup triggers an EXIT trap that restores the backup and verifies it.",
+    "rollback": "Verifies every managed file hash (backup and currently installed) before restoring the two files and removing cities-diagnose.php.",
     "database": "not touched",
     "cache": "not touched",
-    "tested": "check -> apply -> rollback on a temporary WordPress root; not run on the server"
+    "tested": "check -> apply -> rollback and an injected-failure automatic rollback on a temporary WordPress root with local stubs; not run on the server"
   },
   "verification": {
     "staging_urls": [
