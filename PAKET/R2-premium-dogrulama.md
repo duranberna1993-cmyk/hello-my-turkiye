@@ -30,3 +30,7 @@ php /home/hellomyt/r2-premium-onar.php
 ```
 
 Araç WordPress kökü, veritabanı, alan adı, noindex, etkin fonksiyonların dosyası ve özgün renderer'ı doğrular. Her yazımdan önce lint çalıştırır. Etkin PHP dosyasını web kökü dışında özel dizine yedekler ve yedeğin yoluyla SHA-256 değerini yazdırır. Geçici ölçümden sonra son PHP ile iki gerçek HTTP isteği yapar. Kapak ve vitrin görsellerini beklenen WordPress medya URL'leriyle karşılaştırır. Hata oluşursa kendi değişikliğini geri alır ve kaynak içeriğini doğrular. Eşzamanlı dış değişiklik algılanırsa yazmayı durdurur. Başarı çıktısında iki dil için ayrı HTTP kabul satırı bulunur. Sunucuya bu çalışma oturumundan yönetim erişimi sağlanamadığı için uygulama, sunucu yedeği ve son HTTP kabulü bekliyor.
+
+## Ek dar karşılaştırma
+
+Depodaki Bartın şehir JSON’unda `layout.premium` yok. Düzeltilmiş PHP fonksiyonuna bu kayıtla verilen HTML bayt düzeyinde aynı döndü. Eski Düzce snippet’inin güncel etkinlik kaydı ve kancaları bu oturumdan görülemedi. Çakışma kanıtı bulunmadığı için snippet üzerinde işlem yapılmadı.
