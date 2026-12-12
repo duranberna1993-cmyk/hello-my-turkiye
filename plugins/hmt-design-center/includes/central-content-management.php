@@ -26,6 +26,31 @@ if (!defined('HMT_DC_CM_UNDO_OPTION')) { define('HMT_DC_CM_UNDO_OPTION', 'hmt_dc
 if (!defined('HMT_DC_CM_PAGE')) { define('HMT_DC_CM_PAGE', 'hmt-central-content'); }
 
 /* -------------------------------------------------------------------------
+ * 0. Ortak shared-merge yardımcısı: Konaklama, Restoranlar ve Alışveriş
+ *    aynı semantiği kullanır — shared taban, şehir overlay; listeler ve
+ *    skalerler bütün olarak şehirden, yalnız düz sözlükler derinlemesine.
+ * ---------------------------------------------------------------------- */
+if (!function_exists('hmt_dc_shared_is_list')) {
+    function hmt_dc_shared_is_list(array $value): bool {
+        return $value === array() || array_keys($value) === range(0, count($value) - 1);
+    }
+}
+if (!function_exists('hmt_dc_shared_merge')) {
+    function hmt_dc_shared_merge(array $shared, array $city): array {
+        foreach ($shared as $key => $value) {
+            if (!array_key_exists($key, $city)) {
+                $city[$key] = $value;
+            } elseif (is_array($value) && is_array($city[$key])
+                && !hmt_dc_shared_is_list($value)
+                && (!hmt_dc_shared_is_list($city[$key]) || $city[$key] === array())) {
+                $city[$key] = hmt_dc_shared_merge($value, $city[$key]);
+            }
+        }
+        return $city;
+    }
+}
+
+/* -------------------------------------------------------------------------
  * 1. Katalog: onaylı 15 ana konu + Sağlık alt sayfaları
  * ---------------------------------------------------------------------- */
 
@@ -202,9 +227,27 @@ function hmt_dc_cm_base_cover_url($city, $topic) {
         $u = HMT_Registry::card_url($city, 'home');
         if (is_string($u) && $u !== '') { $url = $u; }
     }
-    if ($url === '' && $city === 'zonguldak' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'asset')) {
+    if ($url === '' && $topic === 'home' && $city === 'zonguldak' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'public_image_attachment')) {
+        // Onaylı varsayılan kapak (9812): renderer'ın override'sız zincirinin son
+        // halkası. Bilinçli olarak hero filtresi (kullanıcı override'ı) devreye
+        // sokulmaz; "Varsayılana dön" her zaman gerçek onaylı kapağı gösterir.
+        if (HMT_IP_Motion_City::public_image_attachment(9812)) {
+            $u = wp_get_attachment_image_url(9812, 'full');
+            if (is_string($u) && $u !== '') { $url = $u; }
+        }
+    }
+    if ($url === '' && $city === 'zonguldak' && $topic !== 'home' && class_exists('HMT_IP_Motion_City') && method_exists('HMT_IP_Motion_City', 'asset')) {
         $u = HMT_IP_Motion_City::asset($topic === 'health' ? 'medical' : $topic);
         if (is_string($u) && $u !== '') { $url = $u; }
+    }
+    if ($url === '' && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'catalog')) {
+        // Gerçek sayfa zincirindeki son halka (shared_cover): il kapak fallback'i.
+        $prov = HMT_Registry::catalog()['provinces'][$city] ?? null;
+        $cover = is_array($prov) ? (string) ($prov['cover'] ?? '') : '';
+        if ($cover !== '' && preg_match('~\Aplugins/[a-z0-9/_-]+\.(?:jpg|jpeg|png|webp)\z~iD', $cover)
+            && is_readable(WP_CONTENT_DIR . '/' . $cover)) {
+            $url = content_url($cover);
+        }
     }
     $cache[$key] = $url;
     return $url;
@@ -244,19 +287,55 @@ function hmt_dc_cm_places_record_base_url($city, $record) {
         if (is_string($u) && $u !== '') { return $u; }
     }
     $file = (string) ($record['image_file'] ?? '');
-    if ($file === '') { return ''; }
     if ($city === 'zonguldak') {
-        $rel = 'assets/' . ltrim(basename($file), '/');
-        if (is_readable(WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/' . $rel)) {
-            return plugins_url($rel, WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
+        if ($file !== '') {
+            $rel = 'assets/' . ltrim(basename($file), '/');
+            if (is_readable(WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/' . $rel)) {
+                return plugins_url($rel, WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
+            }
+        }
+        // Gerçek sayfa varsayılanı (hmt-zonguldak-places-data.php): assets/{RAW_ID}.webp
+        $id = (string) ($record['id'] ?? '');
+        if ($id !== '' && preg_match('/^[a-zA-Z0-9-]+$/D', $id)) {
+            return plugins_url('assets/' . rawurlencode($id) . '.webp', WP_PLUGIN_DIR . '/hmt-zonguldak-places-data/hmt-zonguldak-places-data.php');
         }
         return '';
     }
-    return hmt_dc_cm_pool_media_url($city, 'places', $file);
+    if ($file !== '') {
+        $u = hmt_dc_cm_pool_media_url($city, 'places', $file);
+        if (is_string($u) && $u !== '') { return $u; }
+    }
+    return function_exists('hmt_places_city_fallback_image') ? (string) hmt_places_city_fallback_image($city) : '';
+}
+
+/**
+ * Panel kayıt anahtarı (sanitize_title(id)) → gerçek renderer'ın okuduğu RAW id
+ * (ör. 'ZNG-POI-001'). hmt_places_media_overrides RAW id ile yazılır; parite
+ * bu eşleme üzerinden sağlanır.
+ */
+function hmt_dc_cm_places_store_id($city, $record_key) {
+    static $cache = array();
+    $city = sanitize_key((string) $city);
+    $record_key = sanitize_key((string) $record_key);
+    if ($city === '' || $record_key === '') { return ''; }
+    $ck = $city . '|' . $record_key;
+    if (array_key_exists($ck, $cache)) { return $cache[$ck]; }
+    $raw = '';
+    foreach ((array) (hmt_dc_cm_places_payload($city)['records'] ?? array()) as $r) {
+        if (!is_array($r)) { continue; }
+        $id = (string) ($r['id'] ?? '');
+        if ($id !== '' && preg_match('/^[a-zA-Z0-9-]+$/D', $id) && sanitize_key($id) === $record_key) { $raw = $id; break; }
+    }
+    $cache[$ck] = $raw;
+    return $raw;
 }
 
 function hmt_dc_cm_beaches_card_base_url($card, $city) {
     if (!is_array($card)) { return ''; }
+    if (function_exists('hmt_dc_beaches_base_card_image_url')) {
+        $u = hmt_dc_beaches_base_card_image_url($card, $city, 'tr');
+        if (is_string($u) && $u !== '') { return $u; }
+    }
     if (!empty($card['image_url']) && is_string($card['image_url'])) { return $card['image_url']; }
     if (!empty($card['image_id'])) {
         $u = wp_get_attachment_image_url(absint($card['image_id']), 'large');
@@ -287,13 +366,38 @@ function hmt_dc_cm_restaurant_scene_stored_id($city, $scene) {
     if ($key === '') { return 0; }
     $id = absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $key));
     if ($id > 0) { return $id; }
-    if (!empty($scene['id']) && !empty($scene['title'])) {
-        $legacy = sanitize_key((string) $scene['title']);
-        if ($legacy !== '' && $legacy !== $key) {
-            return absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $legacy));
-        }
+    if (empty($scene['id'])) { return 0; }
+    foreach (hmt_dc_cm_restaurant_scene_legacy_titles($city, sanitize_key((string) $scene['id'])) as $lk) {
+        $v = absint(hmt_dc_cm_section_store_value('restaurants', $city, 'restaurants', $lk));
+        if ($v > 0) { return $v; }
     }
     return 0;
+}
+
+/**
+ * Tek ortak efektif çözümleme: aynı sahnenin TR ve EN JSON başlıklarından
+ * türeyen TÜM eski anahtarları (kalıcı id sabit) deterministik sırayla dener
+ * (önce TR, sonra EN). Böylece TR ve EN renderer'ları farklı eski başlık
+ * anahtarlarından farklı medya döndüremez; hiçbir eski seçim ezilmez.
+ */
+function hmt_dc_cm_restaurant_scene_legacy_titles($city, $identity) {
+    $out = array();
+    if ($city === '' || $identity === '') { return $out; }
+    foreach (array('', '.en') as $suffix) {
+        $file = HMT_DC_DIR . 'data/restaurants/' . sanitize_file_name($city) . $suffix . '.json';
+        if (!is_readable($file)) { continue; }
+        $d = json_decode((string) file_get_contents($file), true);
+        $ed = is_array($d) ? ($d['editorial'] ?? array()) : array();
+        foreach (array('featured_dishes', 'scene_photos') as $group) {
+            foreach ((array) ($ed[$group] ?? array()) as $scene) {
+                if (!is_array($scene) || empty($scene['id']) || empty($scene['title'])) { continue; }
+                if (sanitize_key((string) $scene['id']) !== $identity) { continue; }
+                $t = sanitize_key((string) $scene['title']);
+                if ($t !== '' && $t !== $identity && !in_array($t, $out, true)) { $out[] = $t; }
+            }
+        }
+    }
+    return $out;
 }
 
 function hmt_dc_cm_restaurant_scene_base_url($city, $scene) {
@@ -369,7 +473,9 @@ function hmt_dc_cm_section_store_value($provider, $city, $topic, $record) {
     $record = sanitize_key((string) $record);
     if ($record === '') { return 0; }
     switch ($provider) {
-        case 'places': return absint(hmt_dc_cm_option_array('hmt_places_media_overrides')[$city][$record] ?? 0);
+        case 'places':
+            $raw = hmt_dc_cm_places_store_id($city, $record);
+            return $raw === '' ? 0 : absint(hmt_dc_cm_option_array('hmt_places_media_overrides')[$city][$raw] ?? 0);
         case 'beaches': return absint(hmt_dc_cm_option_array('hmt_beaches_media_overrides')[$city][$record] ?? 0);
         case 'history': return absint(hmt_dc_cm_option_array('hmt_history_media_overrides')[$city][$record] ?? 0);
         case 'shopping_chapters': return absint(hmt_dc_cm_option_array('hmt_dc_topic_images_' . $city)['shopping_chapters'][$record] ?? 0);
@@ -387,15 +493,82 @@ function hmt_dc_cm_section_store_value($provider, $city, $topic, $record) {
     return 0;
 }
 
+function hmt_dc_cm_alt_store($provider) {
+    $map = array('history' => 'hmt_history_media_overrides', 'beaches' => 'hmt_beaches_media_overrides');
+    return isset($map[(string) $provider]) ? $map[(string) $provider] : '';
+}
+
+function hmt_dc_cm_media_alt($store, $city, $record, $lang = 'tr', $attachment_id = 0) {
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return ''; }
+    $ov = hmt_dc_cm_option_array($store);
+    $entry = isset($ov[$city][$record . '--alt-' . $lang]) ? $ov[$city][$record . '--alt-' . $lang] : '';
+    if (is_array($entry)) {
+        $alt = trim(wp_strip_all_tags((string) ($entry['text'] ?? '')));
+        $mid = absint($entry['media_id'] ?? 0);
+        if ($alt !== '' && $mid > 0 && $mid !== absint($attachment_id)) { return ''; }
+    } else {
+        $alt = trim(wp_strip_all_tags((string) $entry));
+    }
+    if ($alt === '' && $lang === 'tr' && absint($attachment_id) > 0) {
+        $alt = trim((string) get_post_meta(absint($attachment_id), '_wp_attachment_image_alt', true));
+    }
+    return $alt;
+}
+
+function hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt, $attachment_id = 0) {
+    $alt = trim(wp_strip_all_tags((string) $alt));
+    $raw = $alt === '' ? '' : array('media_id' => absint($attachment_id), 'text' => $alt);
+    hmt_dc_cm_media_alt_set_raw($store, $city, $record, $lang, $raw);
+}
+
+function hmt_dc_cm_media_alt_set_raw($store, $city, $record, $lang, $raw) {
+    $store = (string) $store;
+    if (!in_array($store, array('hmt_history_media_overrides', 'hmt_beaches_media_overrides'), true)) { return; }
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return; }
+    $ov = hmt_dc_cm_option_array($store);
+    if (!isset($ov[$city]) || !is_array($ov[$city])) { $ov[$city] = array(); }
+    $key = $record . '--alt-' . $lang;
+    if (is_array($raw)) {
+        $text = trim(wp_strip_all_tags((string) ($raw['text'] ?? '')));
+        if ($text === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = array('media_id' => absint($raw['media_id'] ?? 0), 'text' => $text); }
+    } else {
+        $text = trim(wp_strip_all_tags((string) $raw));
+        if ($text === '') { unset($ov[$city][$key]); } else { $ov[$city][$key] = $text; }
+    }
+    update_option($store, $ov, false);
+}
+
+function hmt_dc_cm_media_alt_raw($store, $city, $record, $lang = 'tr') {
+    $city = sanitize_key((string) $city);
+    $record = sanitize_key((string) $record);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($city === '' || $record === '') { return ''; }
+    $ov = hmt_dc_cm_option_array($store);
+    return isset($ov[$city][$record . '--alt-' . $lang]) ? $ov[$city][$record . '--alt-' . $lang] : '';
+}
+
 function hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value) {
     $record = sanitize_key((string) $record);
     if ($record === '') { return; }
     $value = (int) $value;
     switch ($provider) {
         case 'places':
+            // Gerçek renderer hmt_places_shared_image() RAW id ile okur.
+            $raw = hmt_dc_cm_places_store_id($city, $record);
+            if ($raw === '') { return; }
+            $ov = hmt_dc_cm_option_array('hmt_places_media_overrides');
+            if ($value === 0) { unset($ov[$city][$raw]); } else { $ov[$city][$raw] = $value; }
+            update_option('hmt_places_media_overrides', $ov, false);
+            return;
         case 'beaches':
         case 'history':
-            $name = array('places' => 'hmt_places_media_overrides', 'beaches' => 'hmt_beaches_media_overrides', 'history' => 'hmt_history_media_overrides')[$provider];
+            $name = array('beaches' => 'hmt_beaches_media_overrides', 'history' => 'hmt_history_media_overrides')[$provider];
             $ov = hmt_dc_cm_option_array($name);
             if ($value === 0) { unset($ov[$city][$record]); } else { $ov[$city][$record] = $value; }
             update_option($name, $ov, false);
@@ -461,11 +634,21 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 'default_url' => hmt_dc_cm_places_record_base_url($city, $r));
         }
     } elseif ($provider === 'beaches') {
-        $d = function_exists('hmt_dc_beaches_shared_data') ? hmt_dc_beaches_shared_data($city, 'tr') : array();
         $cards = array();
-        if (is_array($d)) {
-            if (!empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
-            else { foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } } }
+        if ($city === 'zonguldak' && function_exists('hmt_dc_beaches_data')) {
+            // Onaylı Zonguldak plaj kaynağı: featured + more + additional.cards.
+            $d = hmt_dc_beaches_data('zonguldak');
+            if (is_array($d)) {
+                foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } }
+                if (!empty($d['additional']['cards']) && is_array($d['additional']['cards'])) { $cards = array_merge($cards, $d['additional']['cards']); }
+                if (!$cards && !empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
+            }
+        } else {
+            $d = function_exists('hmt_dc_beaches_shared_data') ? hmt_dc_beaches_shared_data($city, 'tr') : array();
+            if (is_array($d)) {
+                if (!empty($d['cards']) && is_array($d['cards'])) { $cards = $d['cards']; }
+                else { foreach (array('featured', 'more') as $g) { if (!empty($d[$g]) && is_array($d[$g])) { $cards = array_merge($cards, $d[$g]); } } }
+            }
         }
         foreach ($cards as $c) {
             if (!is_array($c) || hmt_dc_cm_is_business_record($c)) { continue; }
@@ -475,26 +658,77 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             $rows[] = array('key' => $key, 'label' => (string) ($c['title'] ?? $key),
                 'sub' => (string) ($c['district'] ?? ''), 'default_url' => hmt_dc_cm_beaches_card_base_url($c, $city));
         }
-    } elseif ($provider === 'history') {
-        $secs = function_exists('hmt_dc_history_city_sections') ? hmt_dc_history_city_sections($city, 'tr') : array();
-        foreach ((array) $secs as $s) {
-            if (!is_array($s) || hmt_dc_cm_is_business_record($s)) { continue; }
-            $key = hmt_dc_history_record_key($s);
+        $stories = (is_array($d ?? null) && !empty($d['stories']) && is_array($d['stories'])) ? $d['stories'] : array();
+        foreach ($stories as $s) {
+            if (!is_array($s)) { continue; }
+            $key = hmt_dc_beaches_record_key($s);
             if ($key === '' || isset($seen[$key])) { continue; }
             $seen[$key] = 1;
-            $rows[] = array('key' => $key, 'label' => (string) ($s['heading'] ?? $s['title'] ?? $key),
-                'sub' => (string) ($s['id'] ?? ''), 'default_url' => hmt_dc_cm_base_cover_url($city, 'history'));
+            $rows[] = array('key' => $key, 'label' => (string) ($s['title'] ?? $key),
+                'sub' => 'Plaj editoryal bölümü', 'default_url' => hmt_dc_beaches_base_card_image_url($s, $city, 'tr'));
+        }
+    } elseif ($provider === 'history') {
+        if ($city === 'zonguldak' && function_exists('hmt_dc_history_zonguldak_photo_slots')) {
+            // Onaylı Zonguldak tarih renderer'ındaki 6 fotoğraflı bölüm (attachment map birebir).
+            foreach (hmt_dc_history_zonguldak_photo_slots() as $slot) {
+                if (!is_array($slot) || ($slot['key'] ?? '') === '' || isset($seen[$slot['key']])) { continue; }
+                $seen[$slot['key']] = 1;
+                $rows[] = array('key' => $slot['key'], 'label' => (string) $slot['label'],
+                    'sub' => 'Zonguldak onaylı bölüm fotoğrafı', 'default_url' => (string) $slot['default_url']);
+            }
+        } else {
+            $secs = function_exists('hmt_dc_history_city_sections') ? hmt_dc_history_city_sections($city, 'tr') : array();
+            foreach ((array) $secs as $s) {
+                if (!is_array($s) || hmt_dc_cm_is_business_record($s)) { continue; }
+                $key = hmt_dc_history_record_key($s);
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $base = hmt_dc_history_section_base_url($city, $s);
+                if ($base === '') { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($s['heading'] ?? $s['title'] ?? $key),
+                    'sub' => (string) ($s['id'] ?? ''), 'default_url' => $base);
+            }
         }
     } elseif ($provider === 'shopping_chapters') {
-        $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
-        $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-        foreach ((array) ((is_array($d) ? ($d['chapters'] ?? array()) : array())) as $i => $ch) {
-            if (!is_array($ch) || empty($ch['title'])) { continue; }
+        $chapters = array();
+        if ($city === 'zonguldak' && function_exists('hmtshop_chapter_slots')) {
+            // Onaylı Zonguldak alışveriş renderer'ının 3 kalıcı bölümü.
+            foreach ((array) hmtshop_chapter_slots() as $ch) {
+                if (is_array($ch) && !empty($ch['id'])) { $chapters[] = $ch; }
+            }
+            // Native bridge 04–13 bölümleri: kalıcı hmtshop-chapter-NN kimlikleri,
+            // TR/EN ortak varsayılan medya 9846–9855 (hmt_shop_native_additional_chapters aynı depoyu okur).
+            if (function_exists('hmt_shop_native_chapter_slot_defs')) {
+                foreach ((array) hmt_shop_native_chapter_slot_defs() as $ch) {
+                    if (is_array($ch) && !empty($ch['id'])) { $chapters[] = $ch; }
+                }
+            }
+        } else {
+            // Gerçek hmt_dc_shop_data zinciri: {city}.json → shared.json fallback.
+            $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
+            $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            if (!is_array($d) || empty($d['chapters'])) {
+                $file = HMT_DC_DIR . 'data/shopping/shared.json';
+                $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            }
+            foreach ((array) ((is_array($d) ? ($d['chapters'] ?? array()) : array())) as $ch) {
+                if (is_array($ch) && !empty($ch['title'])) { $chapters[] = $ch; }
+            }
+        }
+        foreach ($chapters as $i => $ch) {
             $key = !empty($ch['id']) ? (string) $ch['id'] : 'hmtshop-chapter-' . sprintf('%02d', $i + 1);
             if ($key !== sanitize_key($key) || isset($seen[$key])) { continue; }
             $seen[$key] = 1;
             $mid = absint($ch['media_id'] ?? 0);
-            $def = $mid > 0 ? (string) wp_get_attachment_image_url($mid, 'large') : hmt_dc_cm_base_cover_url($city, 'shopping');
+            if ($mid > 0) {
+                $def = (string) wp_get_attachment_image_url($mid, 'large');
+            } elseif (!empty($ch['image_url']) && is_string($ch['image_url'])) {
+                // Onaylı Zonguldak bölümünün kendi varsayılan fotoğrafı (hmtshop_chapter_slots).
+                $def = (string) $ch['image_url'];
+            } else {
+                // Ortak şehirlerde media'sız bölüm nötr SVG gösterir; panel aynı kaynağı gösterir.
+                $def = plugins_url('assets/hmt-neutral-card.svg', WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php');
+            }
             $rows[] = array('key' => $key, 'label' => (string) $ch['title'],
                 'sub' => (string) ($ch['kicker'] ?? ''), 'default_url' => $def);
         }
@@ -516,6 +750,19 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             }
         }
     } elseif ($provider === 'education_editorial') {
+        if ($city === 'zonguldak' && function_exists('hmtedu2_zonguldak_photo_slots')) {
+            // Onaylı Zonguldak eğitim sayfasının 8 editoryal bölümü (statik branch);
+            // part-*.json'daki başlık-only kayıtlar gerçek sayfa bölümü değildir.
+            foreach ((array) hmtedu2_zonguldak_photo_slots() as $slot) {
+                if (!is_array($slot) || ($slot['anchor'] ?? '') === '') { continue; }
+                $anchor = sanitize_key((string) $slot['anchor']);
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_educ($city, $anchor));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['title'] ?? $anchor),
+                    'sub' => 'Eğitim bölümü · ' . $anchor, 'default_url' => (string) ($slot['src'] ?? ''));
+            }
+        } else {
         $payload = hmt_dc_cm_read_city_payload($city, 'education');
         $sections = (array) ($payload['tr']['sections'] ?? $payload['sections'] ?? array());
         foreach ($sections as $i => $sec) {
@@ -532,8 +779,21 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             $rows[] = array('key' => $key, 'label' => (string) ($sec['title'] ?? $anchor),
                 'sub' => 'Eğitim bölümü · ' . $anchor, 'default_url' => $default);
         }
+        }
     } elseif ($provider === 'home_gallery') {
-        if (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
+        if (function_exists('hmth_story_photo_slots')) {
+            // Gerçek ana sayfa tanıtım fotoğrafları: hmth-story-* kalıcı içerik
+            // kimlikleri; Zonguldak onaylı fotoğrafları ve shared illerin gerçek
+            // varsayılanları renderer ile aynı kaynaktan (hmth_story_photo_slots) okunur.
+            foreach ((array) hmth_story_photo_slots($city, 'tr') as $slot) {
+                if (!is_array($slot) || ($slot['id'] ?? '') === '' || ($slot['default_url'] ?? '') === '') { continue; }
+                $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, (string) $slot['id']));
+                if ($key === '' || isset($seen[$key])) { continue; }
+                $seen[$key] = 1;
+                $rows[] = array('key' => $key, 'label' => (string) ($slot['label'] ?? $slot['id']),
+                    'sub' => 'Ana sayfa tanıtım fotoğrafı', 'default_url' => (string) $slot['default_url']);
+            }
+        } elseif (class_exists('HMT_IP_Motion_City') && is_callable(array('HMT_IP_Motion_City', 'gallery_defaults'))) {
             $intro = apply_filters('hmt_integrated_city_profile', array(), $city, 'tr');
             foreach (HMT_IP_Motion_City::gallery_defaults(is_array($intro) ? $intro : array(), $city, 'tr') as $slot) {
                 if (!is_array($slot) || ($slot['src'] ?? '') === '') { continue; }
@@ -749,6 +1009,8 @@ function hmt_dc_cm_handle_post() {
             if (!is_array($entry)) { continue; }
             if (($entry['kind'] ?? '') === 'cover') {
                 hmt_dc_cm_cover_set($city, $topic, (int) ($entry['old'] ?? 0));
+            } elseif (($entry['kind'] ?? '') === 'alt') {
+                hmt_dc_cm_media_alt_set_raw((string) ($entry['store'] ?? ''), $city, (string) ($entry['record'] ?? ''), (string) ($entry['lang'] ?? 'tr'), $entry['old'] ?? '');
             } else {
                 hmt_dc_cm_section_store_set((string) ($entry['store'] ?? ''), $city, $topic, (string) ($entry['record'] ?? ''), (int) ($entry['old'] ?? 0));
             }
@@ -787,7 +1049,14 @@ function hmt_dc_cm_handle_post() {
     $slots = hmt_dc_cm_slots($city, $topic)['images'];
     $allowed = array();
     foreach ($slots as $slot) { $allowed[$slot['key']] = (string) $slot['provider']; }
+    $legacy_keys = array();
+    if ($topic === 'restaurants') {
+        foreach (hmt_dc_cm_records($city, $topic, 'restaurants') as $r) {
+            if (!empty($r['legacy_key']) && isset($allowed[(string) $r['key']])) { $legacy_keys[(string) $r['key']] = (string) $r['legacy_key']; }
+        }
+    }
     $posted = isset($_POST['hmt_dc_cm_sections']) && is_array($_POST['hmt_dc_cm_sections']) ? wp_unslash($_POST['hmt_dc_cm_sections']) : array();
+    $media_changed = array();
     foreach ($posted as $record => $value) {
         $record = sanitize_key((string) $record);
         if (!isset($allowed[$record])) { continue; }
@@ -796,8 +1065,17 @@ function hmt_dc_cm_handle_post() {
         if ($value > 0 && !hmt_dc_cm_is_valid_media($value)) { $rejected[] = $record . ' (ID ' . $value . ')'; continue; }
         $old = hmt_dc_cm_section_store_value($provider, $city, $topic, $record);
         if ($old === $value) { continue; }
+        $media_changed[$record] = true;
         $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
         hmt_dc_cm_section_store_set($provider, $city, $topic, $record, $value);
+        if (isset($legacy_keys[$record])) {
+            $lk = $legacy_keys[$record];
+            $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
+            if ($lold !== 0) {
+                $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
+                hmt_dc_cm_section_store_set($provider, $city, $topic, $lk, 0);
+            }
+        }
     }
     if ($reset) {
         foreach ($allowed as $record => $provider) {
@@ -806,6 +1084,62 @@ function hmt_dc_cm_handle_post() {
             if ($old === 0) { continue; }
             $snapshot['section:' . $provider . ':' . $record] = array('kind' => 'section', 'store' => $provider, 'record' => $record, 'old' => $old);
             hmt_dc_cm_section_store_set($provider, $city, $topic, $record, 0);
+            if (isset($legacy_keys[$record])) {
+                $lk = $legacy_keys[$record];
+                $lold = hmt_dc_cm_section_store_value($provider, $city, $topic, $lk);
+                if ($lold !== 0) {
+                    $snapshot['section:' . $provider . ':' . $lk] = array('kind' => 'section', 'store' => $provider, 'record' => $lk, 'old' => $lold);
+                    hmt_dc_cm_section_store_set($provider, $city, $topic, $lk, 0);
+                }
+            }
+        }
+        if ($topic === 'restaurants') {
+            foreach (array('', '.en') as $suffix) {
+                $file = HMT_DC_DIR . 'data/restaurants/' . sanitize_file_name($city) . $suffix . '.json';
+                if (!is_readable($file)) { continue; }
+                $d = json_decode((string) file_get_contents($file), true);
+                foreach (array('featured_dishes', 'scene_photos') as $group) {
+                    foreach ((array) (($d['editorial'] ?? array())[$group] ?? array()) as $scene) {
+                        if (!is_array($scene) || empty($scene['title'])) { continue; }
+                        $lk = sanitize_key((string) $scene['title']);
+                        if ($lk === '' || isset($allowed[$lk])) { continue; }
+                        $lold = hmt_dc_cm_section_store_value('restaurants', $city, $topic, $lk);
+                        if ($lold === 0) { continue; }
+                        $snapshot['section:restaurants:' . $lk] = array('kind' => 'section', 'store' => 'restaurants', 'record' => $lk, 'old' => $lold);
+                        hmt_dc_cm_section_store_set('restaurants', $city, $topic, $lk, 0);
+                    }
+                }
+            }
+        }
+    }
+
+    $alt_stores = array_filter(array_map('hmt_dc_cm_alt_store', array_unique(array_values($allowed))));
+    if ($alt_stores) {
+        $alts_posted = isset($_POST['hmt_dc_cm_alts']) && is_array($_POST['hmt_dc_cm_alts']) ? wp_unslash($_POST['hmt_dc_cm_alts']) : array();
+        foreach ($allowed as $record => $provider) {
+            $store = hmt_dc_cm_alt_store($provider);
+            if ($store === '') { continue; }
+            $mid = hmt_dc_cm_section_store_value($provider, $city, $topic, $record);
+            foreach (array('tr', 'en') as $lang) {
+                if ($reset) {
+                    $alt = '';
+                } elseif (isset($alts_posted[$record][$lang]) && is_string($alts_posted[$record][$lang])) {
+                    $alt = sanitize_text_field($alts_posted[$record][$lang]);
+                } else {
+                    continue;
+                }
+                $old = hmt_dc_cm_media_alt_raw($store, $city, $record, $lang);
+                $old_text = is_array($old) ? trim(wp_strip_all_tags((string) ($old['text'] ?? ''))) : trim(wp_strip_all_tags((string) $old));
+                if (!$reset && !empty($media_changed[$record]) && $alt !== '' && $alt === $old_text) {
+                    $alt = '';
+                }
+                if ($alt !== '' && $mid < 1) { $alt = ''; }
+                $new_raw = $alt === '' ? '' : array('media_id' => $mid, 'text' => $alt);
+                $old_cmp = is_array($old) ? array('media_id' => absint($old['media_id'] ?? 0), 'text' => $old_text) : $old_text;
+                if ($old_cmp === $new_raw) { continue; }
+                $snapshot['alt:' . $provider . ':' . $record . ':' . $lang] = array('kind' => 'alt', 'store' => $store, 'record' => $record, 'lang' => $lang, 'old' => $old);
+                hmt_dc_cm_media_alt_set($store, $city, $record, $lang, $alt, $mid);
+            }
         }
     }
 
@@ -971,9 +1305,9 @@ function hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo) {
         . '<input type="hidden" name="hmt_dc_cm_city" value="' . esc_attr($city) . '">'
         . '<input type="hidden" name="hmt_dc_cm_main" value="' . esc_attr($main) . '">'
         . '<input type="hidden" name="hmt_dc_cm_topic" value="' . esc_attr($topic) . '">';
-    echo '<table class="hmt-cm-table"><thead><tr><th>Bölüm / kayıt</th><th>Önizleme</th><th>Durum</th><th>Medya ID</th><th>İşlem</th></tr></thead><tbody>';
-    hmt_dc_cm_render_row($slots['cover']);
-    foreach ($slots['images'] as $slot) { hmt_dc_cm_render_row($slot); }
+    echo '<table class="hmt-cm-table"><thead><tr><th>Bölüm / kayıt</th><th>Önizleme</th><th>Durum</th><th>Medya ID</th><th>ALT metin (TR/EN)</th><th>İşlem</th></tr></thead><tbody>';
+    hmt_dc_cm_render_row($slots['cover'], $city);
+    foreach ($slots['images'] as $slot) { hmt_dc_cm_render_row($slot, $city); }
     echo '</tbody></table>';
     echo '<p class="hmt-cm-actions">';
     submit_button('Görselleri kaydet', 'primary', 'submit', false);
@@ -1001,7 +1335,7 @@ function hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo) {
     hmt_dc_cm_admin_script();
 }
 
-function hmt_dc_cm_render_row($slot) {
+function hmt_dc_cm_render_row($slot, $city = '') {
     $id = (int) $slot['override_id'];
     if ($slot['kind'] === 'cover') {
         $state = $id === -1 ? 'Tematik görsel' : ($id > 0 ? (hmt_dc_cm_is_valid_media($id) ? 'WordPress medyası #' . $id : 'Geçersiz medya #' . $id . ' · varsayılan gösteriliyor') : 'Otomatik / temel veri');
@@ -1019,6 +1353,17 @@ function hmt_dc_cm_render_row($slot) {
     echo '<td><span class="hmt-cm-state hmt-cm-badge' . ($badge === 'ok' ? ' hmt-cm-badge--ok' : '') . '">' . esc_html($state) . '</span></td>';
     $name = $slot['kind'] === 'cover' ? 'hmt_dc_cm_cover' : 'hmt_dc_cm_sections[' . $slot['key'] . ']';
     echo '<td><input class="hmt-cm-media-id" type="number" name="' . esc_attr($name) . '" value="' . esc_attr($id) . '" readonly></td>';
+    $alt_store = ($slot['kind'] !== 'cover') ? hmt_dc_cm_alt_store((string) ($slot['provider'] ?? '')) : '';
+    if ($alt_store !== '' && $city !== '') {
+        echo '<td>';
+        foreach (array('tr' => 'ALT (TR)', 'en' => 'ALT (EN)') as $lk => $ll) {
+            echo '<label class="hcm-muted" style="display:block">' . esc_html($ll)
+                . ' <input type="text" class="regular-text hmt-cm-alt" name="hmt_dc_cm_alts[' . esc_attr($slot['key']) . '][' . $lk . ']" value="' . esc_attr(hmt_dc_cm_media_alt($alt_store, $city, (string) $slot['key'], $lk, ($slot['kind'] !== 'cover' ? (int) $slot['override_id'] : 0))) . '"></label>';
+        }
+        echo '</td>';
+    } else {
+        echo '<td>—</td>';
+    }
     echo '<td><button type="button" class="button hmt-cm-pick">Medya Seç</button> '
         . '<button type="button" class="button hmt-cm-default">Varsayılan</button>';
     if ($slot['kind'] === 'cover') {
@@ -1058,6 +1403,7 @@ function hmt_dc_cm_admin_script() {
                 var url = (att.sizes && att.sizes.medium) ? att.sizes.medium.url : att.url;
                 input.val(att.id);
                 thumb.attr('src', url);
+                row.find('.hmt-cm-alt').val('');
                 state.text('Seçildi: #' + att.id + ' · kaydetmeyi unutmayın');
             });
             frame.open();
@@ -1068,6 +1414,7 @@ function hmt_dc_cm_admin_script() {
             var row = $(this).closest('tr');
             row.find('.hmt-cm-media-id').val(0);
             row.find('.hmt-cm-thumb').attr('src', row.data('default-url') || '');
+            row.find('.hmt-cm-alt').val('');
             row.find('.hmt-cm-state').text('Varsayılan · kaydetmeyi unutmayın');
         });
         $(document).on('click', '.hmt-cm-thematic', function (e) {
@@ -1191,7 +1538,12 @@ function hmt_dc_cm_registry_slots($record) {
     $out = array();
     if (!is_array($record)) { return $out; }
     $ids = array_values((array) ($record['image_ids'] ?? array()));
-    foreach ((array) ($record['image_slots'] ?? array()) as $i => $s) {
+    $raw_slots = array_values((array) ($record['image_slots'] ?? array()));
+    $has_slots = $raw_slots !== array();
+    if ($has_slots && count($raw_slots) > count($ids)) { $raw_slots = array(); $has_slots = false; }
+    $named = $raw_slots;
+    while (count($named) < count($ids)) { $named[] = ''; }
+    foreach ($named as $i => $s) {
         $id = '';
         $att = 0;
         if (is_array($s)) {
@@ -1200,11 +1552,12 @@ function hmt_dc_cm_registry_slots($record) {
         } else {
             $id = sanitize_key((string) $s);
         }
-        if ($id === '') { continue; }
         if ($att < 1) { $att = absint($ids[$i] ?? 0); }
+        if ($att < 1) { continue; }
         $out[] = array('id' => $id, 'attachment' => $att, 'slot' => (int) $i);
     }
-    if ($out) { return $out; }
+    if ($has_slots && $out) { return $out; }
+    $out = array();
     foreach ($ids as $i => $att) {
         $att = absint($att);
         if ($att < 1) { continue; }
@@ -1235,10 +1588,10 @@ function hmt_dc_cm_registry_merge_lang(&$tr, $en) {
         $named = array();
         foreach ($slots as $s) {
             $ids[] = $s['attachment'];
-            if ($s['id'] !== '') { $named[] = array('id' => $s['id'], 'attachment' => $s['attachment']); }
+            $named[] = $s['id'] !== '' ? array('id' => $s['id'], 'attachment' => $s['attachment']) : '';
         }
         $tr['image_ids'] = $ids;
-        if ($named) { $tr['image_slots'] = $named; }
+        if (count(array_filter($named, 'is_array')) > 0) { $tr['image_slots'] = $named; }
         return;
     }
     $ids = array_values((array) ($tr['image_ids'] ?? array()));
