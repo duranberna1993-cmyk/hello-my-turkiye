@@ -1,0 +1,17 @@
+# Düzce accommodation — continuation checkpoint (2026-12-12)
+
+## Completed
+- Existing shared accommodation schema: TR/EN city JSON, 8 district keys, 3 introductory cards, 5 stay types, 4 itinerary cards, 4 practical cards, 5 FAQ.
+- Historic 85 hmt_konaklama post IDs retained. Ministry certificate lists: 22 operating + 50 simple accommodation, 5 investment-only held. 11 potential aliases; no automatic merges.
+- Staging REST city term 13075 and eight children read; accommodation category 301364. Published collection under these location terms returned zero, not proof of absence of unclassified records.
+- Legacy attachment parents 429→428, 431→430, 433→432, 478→477 verified in staging REST. These are candidates, not permission/visual verification or proof of featured-image meta.
+- No staging/live changes or Directorist creation.
+
+## Next operator step
+The read-only CLI preflight in this directory requires actual staging execution. It is unexecuted here. Validate PHP lint before running it. It reads legacy facts, taxonomy pairings and potential duplicate identities; no write or import mode. Run under the existing approved staging operator only. Do not expose report publicly.
+
+Use the existing approved Directorist V3 workflow, with the prior Bartın acceptance as evidence, not a new plugin or REST-only creation. Verify the actual installed helper before use: the reviewed Git revision sets the alias marker before Polylang linkage and final verification, so it must not be assumed identical to the already accepted server path. Never bypass moderation or claim/alias protection. Existing posts, terms, media, paid rights and source identity are preserved. Do not auto-merge potential aliases. Holds require explicit source reconciliation; unknown public eligibility is not assumed.
+
+Before applying only the two editorial files, confirm active provider, actual city scope, TR/EN and noindex, snapshot affected files and database rows, and use a guarded create-only or exact-hash replacement. Verify real HTTP layout marker, eight district filters, list and translated primary ownership, banners and footer, plus a narrow existing-city comparison. Roll back only own changes on failure; no concurrent-agent files touched.
+
+Blocked: connected REST does not expose legacy hmt_konaklama or protected Directorist/Polylang internals; no authorized shell or file deployment route available here. No real HTTP acceptance, PHP execution, import or visual acceptance claimed. No new topic until user approval.
