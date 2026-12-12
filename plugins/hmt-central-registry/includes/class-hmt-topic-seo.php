@@ -60,6 +60,17 @@ final class HMT_Registry_Topic_SEO {
         return $labels;
     }
 
+    /** The established guide URL uses beaches for both regional variants. */
+    public static function seo_key(string $city, string $topic, string $lang): string {
+        $labels = self::topics($city, $lang);
+        if ($topic === 'beaches' && isset($labels['nature_water_routes'])) { return 'nature_water_routes'; }
+        return isset($labels[$topic]) ? $topic : '';
+    }
+
+    public static function public_topic(string $key): string {
+        return $key === 'nature_water_routes' ? 'beaches' : $key;
+    }
+
     private static function integrated(string $city, string $lang, int $id): bool {
         $province = HMT_Registry::province($city);
         if (!$id || !$province || ($province['shared_guide'] ?? true) !== true
@@ -129,7 +140,7 @@ final class HMT_Registry_Topic_SEO {
 
     public static function cover(string $city, string $key): string {
         if (!function_exists('hmt_dc_cm_cover_value')) { return ''; }
-        $slot = $key === 'nature_water_routes' ? 'beaches' : $key;
+        $slot = self::public_topic($key);
         $id = hmt_dc_cm_cover_value($city, $slot);
         if ($id > 0 && hmt_dc_cm_is_valid_media($id)) {
             return (string) wp_get_attachment_image_url($id, 'full');
@@ -160,7 +171,7 @@ final class HMT_Registry_Topic_SEO {
                 if (!$root) { continue; }
                 foreach (self::topics($city, $lang) as $key => $label) {
                     if ($key === 'home' || !self::approved($city, $key, $lang)) { continue; }
-                    $loc = esc_xml(add_query_arg('hmt_konu', $key, $root));
+                    $loc = esc_xml(add_query_arg('hmt_konu', self::public_topic($key), $root));
                     if (!str_contains($content, '<loc>' . $loc . '</loc>')) {
                         $content .= "<url><loc>{$loc}</loc></url>\n";
                     }
@@ -179,6 +190,7 @@ final class HMT_Registry_Topic_SEO {
         if (!$city) { return; }
         $key = $_GET['hmt_konu'] ?? 'home';
         if (isset($_GET['hmt_konu']) && $key === 'home') { return; }
+        $key = self::seo_key($city, $key, $lang);
         $data = self::approved($city, $key, $lang);
         if (!$data || !self::indexable_page($id)) {
             add_filter('wp_robots', static function ($rules) {
@@ -201,7 +213,7 @@ final class HMT_Registry_Topic_SEO {
             if ($code !== $lang && (!self::approved($city, $key, $code)
                 || ((string) get_option('blog_public') === '1' && !self::indexable_page(HMT_Registry::verified_page_id($city, $code))))) { continue; }
             $root = self::localized_root(HMT_Registry::verified_page_id($city, $code), $code);
-            if ($root) { $links[$code] = $key === 'home' ? $root : add_query_arg('hmt_konu', $key, $root); }
+            if ($root) { $links[$code] = $key === 'home' ? $root : add_query_arg('hmt_konu', self::public_topic($key), $root); }
         }
         if (!isset($links[$lang])) { return; }
         $canonical = $links[$lang];
@@ -317,7 +329,7 @@ final class HMT_Registry_Topic_SEO {
         $description = $ctx['description'] ?: ($found['description'] ?? $ctx['fallback']);
         $image = $ctx['image'] ?: ($found['og:image'] ?? $found['twitter:image'] ?? '');
         if (!$image && function_exists('hmt_dc_cm_base_cover_url')) {
-            $image = hmt_dc_cm_base_cover_url($ctx['city'], $ctx['key'] === 'nature_water_routes' ? 'beaches' : $ctx['key']);
+            $image = hmt_dc_cm_base_cover_url($ctx['city'], self::public_topic($ctx['key']));
         }
         $image = esc_url_raw(self::normalize_environment_media_url($image), ['http','https']);
         $tags = isset($found['title']) ? '<title>' . esc_html($title) . "</title>\n" : '';
@@ -433,7 +445,8 @@ final class HMT_Registry_Topic_SEO {
      * observe the final response and identify its rendered topic in each language.
      */
     public static function compare(string $city, string $topic, array $observations): array {
-        if (!isset(self::topics($city, 'tr')[$topic])) {
+        $key = self::seo_key($city, $topic, 'tr');
+        if ($key === '') {
             return array('status'=>'unknown_topic');
         }
         $tr_id = HMT_Registry::verified_page_id($city, 'tr');
@@ -447,7 +460,7 @@ final class HMT_Registry_Topic_SEO {
             if (!$root) {
                 return array('status'=>'route_unverified', 'language'=>$lang);
             }
-            $urls[$lang] = add_query_arg('hmt_konu', $topic, $root);
+            $urls[$lang] = add_query_arg('hmt_konu', self::public_topic($key), $root);
             $row = $observations[$lang] ?? array();
             if (($row['status'] ?? null) !== 200 || ($row['final_url'] ?? null) !== $urls[$lang]
                 || ($row['province'] ?? null) !== $city || ($row['topic'] ?? null) !== $topic

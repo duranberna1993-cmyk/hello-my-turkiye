@@ -38,7 +38,7 @@ function get_post_field($field,$id) { return get_post($id)->post_content; }
 function get_query_var($field,$default) { return $default; }
 function shortcode_parse_atts($s) { preg_match_all('/(\w+)="([^"]+)"/',$s,$m); return array_combine($m[1],$m[2]); }
 function pll_get_post_language($id) { return get_post($id)->lang; }
-function pll_get_post($id,$lang) { return HMT_Registry::page_id(get_post($id)->post_name,$lang); }
+function pll_get_post($id,$lang) { return $GLOBALS['catalog']['provinces'][get_post($id)->post_name]['pages'][$lang] ?? 0; }
 function get_permalink($id) { return home_url().'/'.pll_get_post_language($id).'/'.get_post($id)->post_name.'/'; }
 function add_query_arg($k,$v,$url) { return "$url?$k=$v"; }
 function is_singular() { return true; }
@@ -167,3 +167,32 @@ ensure(substr_count($xml,'holiday_planner')===4 && substr_count($xml,'dentistry'
 ensure(str_contains(render_case('bartin','tr','home'),'canonical'),'home');
 echo "$cases unique SEO values. Panel, scope, noindex, planner, home, sitemap and head fixture OK.\n";
 
+// Synthetic posts and scoped records, never written to WordPress.
+foreach (['tr','en'] as $lang) {
+    $id=HMT_Registry::page_id('ankara',$lang);
+    $posts[$id]=(object)['ID'=>$id,'post_name'=>'ankara','post_status'=>'publish','post_type'=>'page',
+        'lang'=>$lang,'post_parent'=>$lang==='tr'?1738:1519,
+        'post_content'=>"[hmt_integrated_province province=\"ankara\" lang=\"$lang\"]"];
+    $records['ankara']['nature_water_routes'][$lang]=['city'=>'ankara','lang'=>$lang,'topic'=>'nature_water_routes',
+        'content'=>'fixture','editorial_status'=>'approved'];
+    $options[SEO::OPTION]['ankara']['nature_water_routes']['title'][$lang]='inland-'.$lang;
+}
+$options['hmt_registry_shared_provinces']['ankara']=true;
+HMT_Registry::flush_cache();
+foreach (['tr','en'] as $lang) {
+    ensure(SEO::seo_key('bartin','beaches',$lang)==='beaches','coastal');
+    ensure(SEO::seo_key('bartin','nature_water_routes',$lang)==='','wrong variant');
+    foreach (['beaches','nature_water_routes'] as $urlKey) {
+        $head=render_case('ankara',$lang,$urlKey);
+        ensure(str_contains($head,'<title>inland-'.$lang.'</title>'),'inland title');
+        ensure(str_contains($head,'rel="canonical" href="https://fixture.test/'.$lang.'/ankara/?hmt_konu=beaches"'),'canonical');
+        ensure(substr_count($head,'hreflang=')===2 && !str_contains($head,'hmt_konu=nature_water_routes'),'alternates');
+    }
+}
+$options['blog_public']='1';
+$inlandXml=SEO::append_topic_sitemap_urls('');
+ensure(substr_count($inlandXml,'/ankara/?hmt_konu=beaches')===2 && !str_contains($inlandXml,'nature_water_routes'),'inland sitemap');
+unset($records['ankara']['nature_water_routes']['en']);
+ensure(!str_contains(render_case('ankara','en','beaches'),'inland-en'),'missing EN');
+ensure(!str_contains(render_case('ankara','tr','beaches'),'hreflang='),'missing translation');
+echo "Inland alias, coastal scope, XML and missing language OK.\n";

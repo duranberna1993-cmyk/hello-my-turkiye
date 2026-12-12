@@ -1386,10 +1386,8 @@ function hmt_dc_cm_render_row($slot, $city = '') {
 
 /** The selected page and both translations share one existing option. */
 function hmt_dc_cm_seo_key($city, $topic) {
-    if (!is_callable(['HMT_Registry_Topic_SEO','topics'])) { return ''; }
-    $keys = HMT_Registry_Topic_SEO::topics($city, 'tr');
-    if ($topic === 'beaches' && isset($keys['nature_water_routes'])) { return 'nature_water_routes'; }
-    return isset($keys[$topic]) ? $topic : '';
+    return is_callable(['HMT_Registry_Topic_SEO','seo_key'])
+        ? HMT_Registry_Topic_SEO::seo_key($city, $topic, 'tr') : '';
 }
 
 function hmt_dc_cm_seo_save($city, $topic) {
@@ -1437,7 +1435,7 @@ function hmt_dc_cm_seo_save($city, $topic) {
         foreach (['tr','en'] as $lang) {
             $id = HMT_Registry::verified_page_id($slug, $lang);
             $url = $id ? get_permalink($id) : '';
-            if ($url) { do_action('litespeed_purge_url', $key === 'home' ? $url : add_query_arg('hmt_konu', $key, $url)); }
+            if ($url) { do_action('litespeed_purge_url', $key === 'home' ? $url : add_query_arg('hmt_konu', HMT_Registry_Topic_SEO::public_topic($key), $url)); }
         }
     }
     return ['type'=>'success','text'=>'SEO değerleri kaydedildi.'];
