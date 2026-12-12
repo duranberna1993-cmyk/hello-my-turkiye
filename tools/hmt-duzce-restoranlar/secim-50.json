@@ -1,0 +1,1212 @@
+{
+ "city": "duzce",
+ "topic": "restaurants",
+ "limit": 50,
+ "pool_state": "duzce_text_match_review",
+ "pool_count": 224,
+ "selected_count": 50,
+ "export_used": false,
+ "rule": "1) fotoğrafı olanlar 2) başlığında başka il adı geçmeyenler 3) legacy_id artan; ilk N",
+ "records": [
+  {
+   "legacy_id": 572,
+   "title": "Ali Galip Köftecisi",
+   "legacy_slug": "ali-galip-koftecisi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 573,
+   "title": "Közde Köfte",
+   "legacy_slug": "kozde-kofte",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 575,
+   "title": "Şefim Pideli Köfte",
+   "legacy_slug": "sefim-pideli-kofte",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 580,
+   "title": "Hot Döner Düzce",
+   "legacy_slug": "hot-doner-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 581,
+   "title": "Öncü Döner Düzce Şerefiye",
+   "legacy_slug": "oncu-doner-duzce-serefiye",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 582,
+   "title": "Hanzade Döner",
+   "legacy_slug": "hanzade-doner",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 583,
+   "title": "Ekrem Coşkun Döner Merkez Şube",
+   "legacy_slug": "ekrem-coskun-doner-merkez-sube",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 584,
+   "title": "TERCİH PİDE LAHMACUN SALONU",
+   "legacy_slug": "tercih-pide-lahmacun-salonu",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 587,
+   "title": "Enfes Pide ve Lahmacun Salonu Düzce",
+   "legacy_slug": "enfes-pide-ve-lahmacun-salonu-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 588,
+   "title": "ÇISS PİDE & LAHMACUN",
+   "legacy_slug": "ciss-pide-lahmacun",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 589,
+   "title": "ACARZADE KEBAP & TEPSİ ET & LAHMACUN",
+   "legacy_slug": "acarzade-kebap-tepsi-et-lahmacun",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 591,
+   "title": "Sofram Kebap",
+   "legacy_slug": "sofram-kebap",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 592,
+   "title": "Gani Kebap",
+   "legacy_slug": "gani-kebap",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 593,
+   "title": "Keyf-i Balık Restaurant",
+   "legacy_slug": "keyf-i-balik-restaurant",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 594,
+   "title": "As Balık Lokantası",
+   "legacy_slug": "as-balik-lokantasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 595,
+   "title": "Cadde balık düzce",
+   "legacy_slug": "cadde-balik-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 596,
+   "title": "Balıkçı Hayri",
+   "legacy_slug": "balikci-hayri",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 598,
+   "title": "Vadi Coffee Chocolate – Düzce",
+   "legacy_slug": "vadi-coffee-chocolate-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 599,
+   "title": "Agama Coffee Roastery",
+   "legacy_slug": "agama-coffee-roastery",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 600,
+   "title": "Nevada Coffee",
+   "legacy_slug": "nevada-coffee",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 601,
+   "title": "Espressolab Düzce",
+   "legacy_slug": "espressolab-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 602,
+   "title": "Creme Coffee Cake",
+   "legacy_slug": "creme-coffee-cake",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 604,
+   "title": "Aden Pasta",
+   "legacy_slug": "aden-pasta",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 605,
+   "title": "Fülle Coffee & Dessert",
+   "legacy_slug": "fulle-coffee-dessert",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 606,
+   "title": "Kıvam Künefe & Katmer",
+   "legacy_slug": "kivam-kunefe-katmer",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 607,
+   "title": "Binef At Çiftliği",
+   "legacy_slug": "binef-at-ciftligi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 625,
+   "title": "Pasaport Pizza Düzce",
+   "legacy_slug": "pasaport-pizza-duzce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 626,
+   "title": "Komagene Etsiz Çiğ Köfte",
+   "legacy_slug": "komagene-etsiz-cig-kofte",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 630,
+   "title": "Cihat Burgers",
+   "legacy_slug": "cihat-burgers",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 632,
+   "title": "Dürüm Park",
+   "legacy_slug": "durum-park",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 633,
+   "title": "Halil İbrahim Sofrası",
+   "legacy_slug": "halil-ibrahim-sofrasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 634,
+   "title": "Hoşgör Ocakbaşı",
+   "legacy_slug": "hosgor-ocakbasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 635,
+   "title": "Mutfak Sanatları Merkezi",
+   "legacy_slug": "mutfak-sanatlari-merkezi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 636,
+   "title": "Şeff Burger",
+   "legacy_slug": "seff-burger",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 637,
+   "title": "Sokak Sandviç",
+   "legacy_slug": "sokak-sandvic",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 638,
+   "title": "Yamaçlar Et Lokantası",
+   "legacy_slug": "yamaclar-et-lokantasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 640,
+   "title": "Çikolata Evim",
+   "legacy_slug": "cikolata-evim",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 642,
+   "title": "Egeli Kahvecisi",
+   "legacy_slug": "egeli-kahvecisi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 644,
+   "title": "Yemen Kahvesi",
+   "legacy_slug": "yemen-kahvesi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 764,
+   "title": "ÖZKARDEŞLER LOKANTA",
+   "legacy_slug": "ozkardesler-lokanta",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 766,
+   "title": "ÖMÜR LOKANTASI",
+   "legacy_slug": "omur-lokantasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 767,
+   "title": "Hanımeli Mutfağı",
+   "legacy_slug": "hanimeli-mutfagi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 768,
+   "title": "Çetinkaya Aile Lokantası",
+   "legacy_slug": "cetinkaya-aile-lokantasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 769,
+   "title": "Bizim Ev",
+   "legacy_slug": "bizim-ev",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 770,
+   "title": "FATMA DEMİRCİ’NİN Yeri",
+   "legacy_slug": "fatma-demircinin-yeri",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 771,
+   "title": "Gönül Sofrası",
+   "legacy_slug": "gonul-sofrasi",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 772,
+   "title": "Saklı Bahçe",
+   "legacy_slug": "sakli-bahce",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 773,
+   "title": "Akçakoca Belediyesi Memurlar ve Emekliler Lokali",
+   "legacy_slug": "akcakoca-belediyesi-memurlar-ve-emekliler-lokali",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 776,
+   "title": "Beyzade Kebap",
+   "legacy_slug": "beyzade-kebap",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  },
+  {
+   "legacy_id": 778,
+   "title": "TAŞ FIRIN LAHMACUN PİDE KEBAP",
+   "legacy_slug": "tas-firin-lahmacun-pide-kebap",
+   "state": "duzce_text_match_review",
+   "old_address_audit": {
+    "duzce": true,
+    "bolu": false
+   },
+   "district": null,
+   "locality": null,
+   "address": null,
+   "phone": null,
+   "media_id_candidate": null,
+   "possible_legacy_aliases": [],
+   "other_province_name_hint": [],
+   "missing": [
+    "ilce",
+    "adres",
+    "telefon",
+    "fotograf"
+   ],
+   "has_photo": false
+  }
+ ]
+}
