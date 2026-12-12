@@ -1,0 +1,46 @@
+--- a/plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-restaurant-experience.php
++++ b/plugins/hmt-central-core/modules/integrated-pilot/includes/zonguldak-restaurant-experience.php
+@@ -33,6 +33,20 @@
+     private static function slug($s) { $s=(string)$s; if ($s==='Ereğli') { $s='Karadeniz Ereğli'; } return sanitize_title($s); }
+     private static function paid($r) { return ($r['advertiser'] ?? false) === true && ($r['ad_contract_verified'] ?? false) === true; }
+     private static function editorial($r) { return ($r['approved'] ?? false) === true && ($r['editorial_approval_verified'] ?? false) === true; }
++    /** Showcase placements only from verified statuses; never from list order. */
++    private static function verified_showcases($records) {
++        $picked = array();
++        if (!class_exists('HMT_Zonguldak_Listing_Tier_300')) { return $picked; }
++        $order = array('editorial' => HMT_Zonguldak_Listing_Tier_300::MODEL_HMT, 'sponsor' => HMT_Zonguldak_Listing_Tier_300::MODEL_SPONSOR, 'monthly' => HMT_Zonguldak_Listing_Tier_300::MODEL_MONTHLY);
++        foreach ($records as $row) {
++            if (empty($row['id'])) { continue; }
++            $model = HMT_Zonguldak_Listing_Tier_300::resolve($row, 'restaurants')['model'] ?? '';
++            foreach ($order as $kind => $expected) {
++                if ($model === $expected && !isset($picked[$kind])) { $picked[$kind] = $row['id']; }
++            }
++        }
++        return $picked;
++    }
+     private static function card($r, $lang, $city = 'zonguldak') {
+         if ($city!=='zonguldak' && ($r['category']??'')==='Restaurants') $r['category']=$lang==='en'?'Restaurants':'Restoranlar';
+         ob_start(); HMT_Zonguldak_Listing_Tier_300::render_card($r, 'restaurants', $lang, self::kind($r['category'] ?? ''), $city); $html=(string)ob_get_clean();
+@@ -151,8 +165,8 @@
+             self::real_showcase($records,'ZNG-001','editorial',$lang,$contact,'',$city);
+             self::real_showcase($records,'ZNG-014','sponsor',$lang,$contact,'',$city);
+         } else {
+-            if (!empty($records[0]['id'])) { self::real_showcase($records,$records[0]['id'],'editorial',$lang,$contact,'',$city); }
+-            if (!empty($records[1]['id'])) { self::real_showcase($records,$records[1]['id'],'monthly',$lang,$contact,'',$city); }
++            $picked = self::verified_showcases($records);
++            foreach (array_slice($picked, 0, 2) as $kind => $id) { self::real_showcase($records, $id, $kind, $lang, $contact, '', $city); }
+         }
+         echo '<article class="hmtfood__featured-card hmtfood__featured-card--free"><img src="'.esc_url(self::picture('grill')).'" alt="'.esc_attr($en?'Food category illustration':'Yemek türünü temsil eden görsel').'" loading="lazy"><span>'.esc_html($en?'FREE DIRECTORY ENTRY':'ÜCRETSİZ REHBER KAYDI').'</span><div><h3>'.esc_html($en?'Let customers find your business':'İşletmeniz keşfedilsin').'</h3><p>'.esc_html($en?'Business name, district, category, call and map links':'İşletme adı, ilçe, kategori, arama ve harita erişimi').'</p><a class="hmtfood__featured-link" href="'.esc_url($contact).'">'.esc_html($en?'Request free entry':'Ücretsiz kayıt iste').' →</a></div></article>';
+         echo '</div></section>';
+@@ -206,9 +220,8 @@
+             self::real_showcase($records,'ZNG-005','sponsor',$lang,$contact,'',$city);
+             self::real_showcase($records,'ZNG-004','monthly',$lang,$contact,'',$city);
+         } else {
+-            if (!empty($records[2]['id'])) { self::real_showcase($records,$records[2]['id'],'editorial',$lang,$contact,'',$city); }
+-            if (!empty($records[3]['id'])) { self::real_showcase($records,$records[3]['id'],'monthly',$lang,$contact,'',$city); }
+-            if (!empty($records[4]['id'])) { self::real_showcase($records,$records[4]['id'],'editorial',$lang,$contact,'',$city); }
++            $picked = self::verified_showcases($records);
++            foreach (array_slice($picked, 2, 3) as $kind => $id) { self::real_showcase($records, $id, $kind, $lang, $contact, '', $city); }
+         }
+         echo '</div></section>';
+         // A distinct second showcase before the district explorer. These are placement
