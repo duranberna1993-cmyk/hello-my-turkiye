@@ -1,0 +1,1506 @@
+{
+  "status": "audit_only_not_importable",
+  "city": "duzce",
+  "checked_date": "2026-12-12",
+  "legacy_source": "wpjm_posts.sql historical backup; staging legacy postmeta not retrieved",
+  "legacy_count": 85,
+  "official_counts": {
+    "tourism_operation": 22,
+    "simple_accommodation": 50,
+    "investment": 5
+  },
+  "official_operating_certificate_entries": [
+    {
+      "legacy_match_candidate": 469,
+      "name": "Ramada by Wyndham Düzce",
+      "district_slug": "merkez",
+      "address_as_source": "Kültür Mah., Akasya Sok. No:12",
+      "phone_as_source": "4449581",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 428,
+      "name": "Turan Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Camikebir Mah., 659. Sok. No:8",
+      "phone_as_source": "03805147781",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 430,
+      "name": "Konsopa Otel",
+      "district_slug": "merkez",
+      "address_as_source": "D-100 Karayolu üzeri",
+      "phone_as_source": "03805248099",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 432,
+      "name": "Hızel Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Azmimilli Mah., Halil Öz Sok. No:1",
+      "phone_as_source": "03805147676",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 458,
+      "name": "Grand Otel Konuralp",
+      "district_slug": "merkez",
+      "address_as_source": "Şehit Murat Demir Mah., Prof. Dr. Necmettin Erbakan Cad. No:51",
+      "phone_as_source": "03805414244",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1043,
+      "name": "Toptepe Panorama",
+      "district_slug": "merkez",
+      "address_as_source": "Gölormanı Köyü",
+      "phone_as_source": "05339617924",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 463,
+      "name": "Rome Pansiyon",
+      "district_slug": "merkez",
+      "address_as_source": "Terzialiler Mah.",
+      "phone_as_source": "05536624062",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1044,
+      "name": "Academia Pansiyon",
+      "district_slug": "merkez",
+      "address_as_source": "Orhan Gazi Mah., Prof. Dr. Necmettin Erbakan Cad. No:109",
+      "phone_as_source": "05326890697",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 472,
+      "name": "Akçakoca Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Ayazlı Mah., Ereğli Cad. No:35",
+      "phone_as_source": "03806114525",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1045,
+      "name": "Saklıköy Resort Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Kalkın Mücavir Mah., Köy İçi Sok. No:8",
+      "phone_as_source": "05374813500",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1046,
+      "name": "Akçakoca Poyraz Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Atatürk Cad. No:12",
+      "phone_as_source": "03806115864",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1047,
+      "name": "Diapolis Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "İnönü Cad. No:31",
+      "phone_as_source": "03806113741",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1048,
+      "name": "Eftelya Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Ayazlı Mah., Ereğli Cad. No:251",
+      "phone_as_source": "03806187516",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 477,
+      "name": "Turkuaz Beach Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Atatürk Cad. No:77",
+      "phone_as_source": "03806115000",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1050,
+      "name": "Livadijur",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hacıyusuflar Mah., Hüsnü Gonca Cad. No:4",
+      "phone_as_source": "03806118005",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": "Legacy Livadi Otel may be distinct or an alias; resolve using original metadata."
+    },
+    {
+      "legacy_match_candidate": 1051,
+      "name": "Vadi Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Ayazlı Mah., Sapak Mevkii No:20",
+      "phone_as_source": "03806188484",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1052,
+      "name": "Akçakoca Bayraktar Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Atatürk Cad., Çınar Sok.",
+      "phone_as_source": "03806116677",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1053,
+      "name": "Akçaşehir Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı Mücavir Mah., 2. Sok. No:98/A-L",
+      "phone_as_source": "05319654836",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1054,
+      "name": "Özkan Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Camii 2 Sok. No:11/1",
+      "phone_as_source": "05443375767",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1055,
+      "name": "Sindoma Habitat Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Ayazlı Mah., Orkide Sok. No:35/A",
+      "phone_as_source": "05542021788",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1056,
+      "name": "Kuzey 81 Apart",
+      "district_slug": "akcakoca",
+      "address_as_source": "Yalı Mah., Kızılay Sok. No:1/5",
+      "phone_as_source": "05326652039",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": "Legacy name differs; reconcile original metadata before import."
+    },
+    {
+      "legacy_match_candidate": 475,
+      "name": "Tekir Köy Evi",
+      "district_slug": "kaynasli",
+      "address_as_source": "Sazköy",
+      "phone_as_source": "03805452120",
+      "certificate_list": "tourism_operation",
+      "source": "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1058,
+      "name": "Akar Palas Suit Pansiyon",
+      "district_slug": "merkez",
+      "address_as_source": "Uzunmustafa Mah., Uzunmustafa Cad. No:48",
+      "phone_as_source": "05063699581",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1059,
+      "name": "Almina Park Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Kültür Mah., 754. Sok. No:12",
+      "phone_as_source": "03805142323",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1060,
+      "name": "Alp Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Cedidiye Mah., Büyük Cami Sok. No:19",
+      "phone_as_source": "05322925107",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1061,
+      "name": "Düzce Han Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Şerefiye Mah., Gaziantep Cad. No:10/A",
+      "phone_as_source": "05492293311",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1062,
+      "name": "Veda Royal Suit",
+      "district_slug": "merkez",
+      "address_as_source": "Karaca Mah., Yarım Sok. No:2",
+      "phone_as_source": "05321360852",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1063,
+      "name": "Evcek Köy Yaşam Alanı",
+      "district_slug": "merkez",
+      "address_as_source": "Gürcü Çiftliği Mah., Merkez Sok. No:22",
+      "phone_as_source": "05459650050",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1064,
+      "name": "Grand Beyaz Saray Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Kültür Mah., 781. Sok. No:1",
+      "phone_as_source": "05362785858",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1065,
+      "name": "Günal Erkek Konuk Evi",
+      "district_slug": "merkez",
+      "address_as_source": "Orhangazi Mah., Konuralp 500. Cad. No:25",
+      "phone_as_source": "05322718221",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": "Male guesthouse: confirm tourist eligibility."
+    },
+    {
+      "legacy_match_candidate": 1066,
+      "name": "Kaplanoğlu Bungalov",
+      "district_slug": "merkez",
+      "address_as_source": "Aydınpınar Köyü No:14/4",
+      "phone_as_source": "05333350380",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1067,
+      "name": "Otel Düzce",
+      "district_slug": "merkez",
+      "address_as_source": "Şerefiye Mah., İstanbul Cad. No:24",
+      "phone_as_source": "05322327047",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": "Same phone as 466, different official name/address; do not merge automatically."
+    },
+    {
+      "legacy_match_candidate": 466,
+      "name": "Otel Düzce Sürur",
+      "district_slug": "merkez",
+      "address_as_source": "Kültür Mah., Mehmet Akif Cad. No:30",
+      "phone_as_source": "05322327047",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": "Same phone as 1067, different official name/address; do not merge automatically."
+    },
+    {
+      "legacy_match_candidate": 1068,
+      "name": "Quars Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Burhaniye Mah., General Kazım Sok.",
+      "phone_as_source": "05068051404",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1069,
+      "name": "Öz Dağıstanlığı Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Şerefiye Mah., Gaziantep Cad., Ümit Sok. No:8",
+      "phone_as_source": "05468428929",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1070,
+      "name": "Park Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Azmimilli Mah., Gazhane Cad. No:40-1",
+      "phone_as_source": "05334838384",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1071,
+      "name": "Pelemir Otel",
+      "district_slug": "merkez",
+      "address_as_source": "İstilli Köyü, Çiçek Mevkii No:777",
+      "phone_as_source": "05334778246",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1072,
+      "name": "Royel Business",
+      "district_slug": "merkez",
+      "address_as_source": "Uzun Mustafa Mah., Alparslan Türkeş Blv. No:12",
+      "phone_as_source": "05388221769",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1073,
+      "name": "Sivrikaya Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Cedidiye Mah., Zincirlikuyu Sok. No:4-112",
+      "phone_as_source": "05324736535",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1074,
+      "name": "Şelale Değirmen Yayla Evleri",
+      "district_slug": "merkez",
+      "address_as_source": "Samandere Köyü, Bucakkurulu Mevkii No:14/1",
+      "phone_as_source": "05433445346",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1075,
+      "name": "Taşlı Otel",
+      "district_slug": "merkez",
+      "address_as_source": "Sancaklar Mah., Akçakoca Karayolu Cad. No:163",
+      "phone_as_source": "05323125417",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1076,
+      "name": "Alsa Tatil Köyü",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı Köyü, Sahil Mevkii Mücavir Alan No:6",
+      "phone_as_source": "05327497877",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1077,
+      "name": "Bahçeli Ev Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Hacıoğlu Cad. No:44-1",
+      "phone_as_source": "05337246315",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1078,
+      "name": "Beyaz Çınar Butik Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Atatürk Cad. No:25-A",
+      "phone_as_source": "05337669864",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1079,
+      "name": "Cemal Reis Kamping",
+      "district_slug": null,
+      "address_as_source": "Paşalar Sahil, 1051 Sok. No:7; kaynakta Merkez/Düzce, Akçakoca grubu",
+      "phone_as_source": "05358898311",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": "District conflict in source; resolve before import."
+    },
+    {
+      "legacy_match_candidate": 1080,
+      "name": "Çakıl Apart",
+      "district_slug": "akcakoca",
+      "address_as_source": "Doğancılar Mevkii, Doğancılar Küme Evleri No:81/1",
+      "phone_as_source": "05352917255",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1081,
+      "name": "Çınar Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Mücavir Hasan Çavuş Köyü, 2. Sok. No:5/1",
+      "phone_as_source": "05355445133",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1082,
+      "name": "Demir Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Mücavir Hasan Çavuş Köyü, 2. Sok. No:56",
+      "phone_as_source": "05425409270",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1083,
+      "name": "Deniz Kamping",
+      "district_slug": "akcakoca",
+      "address_as_source": "Edilli Köyü, 2-7 Nolu Sok. No:12/A",
+      "phone_as_source": "05426934987",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1084,
+      "name": "Deniz Yıldızı Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hasan Çavuş Köyü, Mücahir Mah., 101 Sok.",
+      "phone_as_source": "05334571731",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1085,
+      "name": "Emel Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Ankara Cad. No:39",
+      "phone_as_source": "05522863681",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1086,
+      "name": "Georgia Kamping",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı, Mücavir 2. Sok. No:84",
+      "phone_as_source": "05306959652",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1087,
+      "name": "Giritli Kamping",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı, Mücavir 2. Sok. No:146",
+      "phone_as_source": "05394066130",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1088,
+      "name": "Hamsi Butik Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hacıyusuflar Mah., İstanbul Cad. No:20",
+      "phone_as_source": "05327747686",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1089,
+      "name": "Hello Kamping",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı Köyü, Mücavir Mevkii 106. Sok. No:5",
+      "phone_as_source": "05319791010",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1090,
+      "name": "Huzur Tatil Köyü",
+      "district_slug": "akcakoca",
+      "address_as_source": "Kalkın Köyü, 2-8 Nolu Sok. No:5",
+      "phone_as_source": "05322944504",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1091,
+      "name": "Koçan Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., İşgören Cad. No:22",
+      "phone_as_source": "03806112122",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1092,
+      "name": "Martı Kamping",
+      "district_slug": "akcakoca",
+      "address_as_source": "Çayağzı Köyü",
+      "phone_as_source": "05327360568",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1093,
+      "name": "Palanın Yeri",
+      "district_slug": "akcakoca",
+      "address_as_source": "Melenağzı Köyü, Sahil Mevkii No:12",
+      "phone_as_source": "05363412553",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1094,
+      "name": "Parla Beach Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hacı Yusuflar Mah., Hüsnü Gonca Cad. No:8-A",
+      "phone_as_source": "05448275427",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1095,
+      "name": "Prestij Apart",
+      "district_slug": "akcakoca",
+      "address_as_source": "Osmaniye Mah., Ankara Cad. No:48",
+      "phone_as_source": "05333103224",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1096,
+      "name": "Sümbüllü Konak Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Cumhuriyet Mah., Park Cad. No:26",
+      "phone_as_source": "05422267810",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1097,
+      "name": "Deniz Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Yalı Mah., Pazar Sok. No:9",
+      "phone_as_source": "05344610567",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1098,
+      "name": "Wolf Garden",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hacı Yusuflar Mah., Susam Sok. No:6",
+      "phone_as_source": "05327059225",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1099,
+      "name": "Yeni Çınar Otel",
+      "district_slug": "akcakoca",
+      "address_as_source": "Hacı Yusuflar Mah., Bülbül Sok. No:15-A",
+      "phone_as_source": "05419334460",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1100,
+      "name": "Yılmaz Kamping Pansiyon",
+      "district_slug": "akcakoca",
+      "address_as_source": "Çayağzı Köyü, Kumpınar Mevkii",
+      "phone_as_source": "05387966529",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1101,
+      "name": "Durmuşoğlu Otel",
+      "district_slug": "kaynasli",
+      "address_as_source": "Merkez, Ankara Cad. No:19",
+      "phone_as_source": "03805442749",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1057,
+      "name": "Fenerbahçe Topuk Yaylası Tesisleri",
+      "district_slug": "kaynasli",
+      "address_as_source": "Topuk Yaylası",
+      "phone_as_source": "05423806181",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1102,
+      "name": "İnci Otel",
+      "district_slug": "kaynasli",
+      "address_as_source": "Darıyeri Hasan Bey Köyü, Güldere Mevkii No:1",
+      "phone_as_source": "03805466577",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1103,
+      "name": "Kumbasar Otel",
+      "district_slug": "kaynasli",
+      "address_as_source": "Merkez Mah., Kültür Cad. No:50",
+      "phone_as_source": "05062960605",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    },
+    {
+      "legacy_match_candidate": 1104,
+      "name": "Güzeldere Şelalesi Tabiat Parkı",
+      "district_slug": "golyaka",
+      "address_as_source": "Güzeldere Köyü No:3",
+      "phone_as_source": "05303860372",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": "Nature park: confirm accommodation service and booking eligibility."
+    },
+    {
+      "legacy_match_candidate": 1105,
+      "name": "Beyaz Konak Otel",
+      "district_slug": "cumayeri",
+      "address_as_source": "Orta Mah., Şehit Turgut Duman Cad. No:10",
+      "phone_as_source": "05436800414",
+      "certificate_list": "simple_accommodation",
+      "source": "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html",
+      "status": "review_before_import",
+      "note": null
+    }
+  ],
+  "legacy_records": [
+    {
+      "legacy_id": 428,
+      "name": "Turan Otel",
+      "slug": "turan-otel",
+      "source_line": 129,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 430,
+      "name": "Konsopa Otel",
+      "slug": "konsopa-otel",
+      "source_line": 131,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 432,
+      "name": "Hızel Otel",
+      "slug": "hizel-otel",
+      "source_line": 133,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 458,
+      "name": "Grand Otel Konuralp",
+      "slug": "grand-otel-konuralp",
+      "source_line": 137,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 459,
+      "name": "Almina Park",
+      "slug": "almina-park",
+      "source_line": 138,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1059
+    },
+    {
+      "legacy_id": 460,
+      "name": "Grand Beyaz Saray",
+      "slug": "grand-beyaz-saray",
+      "source_line": 139,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1064
+    },
+    {
+      "legacy_id": 461,
+      "name": "Düzce Han",
+      "slug": "duzce-han",
+      "source_line": 140,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1061
+    },
+    {
+      "legacy_id": 462,
+      "name": "Veda Royal",
+      "slug": "veda-royal",
+      "source_line": 141,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1062
+    },
+    {
+      "legacy_id": 463,
+      "name": "Rome Pansiyon",
+      "slug": "rome-pansiyon",
+      "source_line": 142,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 464,
+      "name": "Pelemir",
+      "slug": "pelemir",
+      "source_line": 143,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1071
+    },
+    {
+      "legacy_id": 465,
+      "name": "Quars Garden",
+      "slug": "quars-garden",
+      "source_line": 144,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1068
+    },
+    {
+      "legacy_id": 466,
+      "name": "Otel Düzce Sürur",
+      "slug": "otel-duzce-surur",
+      "source_line": 145,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 467,
+      "name": "Royal Business",
+      "slug": "royal-business",
+      "source_line": 146,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1072
+    },
+    {
+      "legacy_id": 468,
+      "name": "Evcek Bungalov",
+      "slug": "evcek-bungalov",
+      "source_line": 147,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1063
+    },
+    {
+      "legacy_id": 469,
+      "name": "Ramada",
+      "slug": "ramada",
+      "source_line": 148,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 470,
+      "name": "Radisson",
+      "slug": "radisson",
+      "source_line": 149,
+      "review": "investment_list_hold",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 471,
+      "name": "Hypium",
+      "slug": "hypium",
+      "source_line": 150,
+      "review": "investment_list_hold",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 472,
+      "name": "Akçakoca Otel",
+      "slug": "akcakoca-otel",
+      "source_line": 151,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 473,
+      "name": "Akçakoca Poyraz",
+      "slug": "akcakoca-poyraz",
+      "source_line": 152,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1046
+    },
+    {
+      "legacy_id": 474,
+      "name": "Kuzey 81",
+      "slug": "kuzey-81",
+      "source_line": 153,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1056
+    },
+    {
+      "legacy_id": 475,
+      "name": "Tekir Köy Evi",
+      "slug": "tekir-koy-evi",
+      "source_line": 154,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 477,
+      "name": "Turkuaz Beach Otel",
+      "slug": "turkuaz-beach-otel",
+      "source_line": 155,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1043,
+      "name": "Toptepe Panorama",
+      "slug": "toptepe-panorama",
+      "source_line": 711,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1044,
+      "name": "Academia Pansiyon",
+      "slug": "academia-pansiyon",
+      "source_line": 712,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1045,
+      "name": "Saklıköy Resort Otel",
+      "slug": "saklikoy-resort-otel",
+      "source_line": 713,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1046,
+      "name": "Akçakoca Poyraz Otel",
+      "slug": "akcakoca-poyraz-otel",
+      "source_line": 714,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1047,
+      "name": "Diapolis Otel",
+      "slug": "diapolis-otel",
+      "source_line": 715,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1048,
+      "name": "Eftelya Otel",
+      "slug": "eftelya-otel",
+      "source_line": 716,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1049,
+      "name": "Livadi Otel",
+      "slug": "livadi-otel",
+      "source_line": 717,
+      "review": "possible_alias_do_not_merge",
+      "possible_alias_of": 1050
+    },
+    {
+      "legacy_id": 1050,
+      "name": "Livadijur",
+      "slug": "livadijur",
+      "source_line": 718,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1051,
+      "name": "Vadi Otel",
+      "slug": "vadi-otel",
+      "source_line": 719,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1052,
+      "name": "Akçakoca Bayraktar Otel",
+      "slug": "akcakoca-bayraktar-otel",
+      "source_line": 720,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1053,
+      "name": "Akçaşehir Pansiyon",
+      "slug": "akcasehir-pansiyon",
+      "source_line": 721,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1054,
+      "name": "Özkan Pansiyon",
+      "slug": "ozkan-pansiyon",
+      "source_line": 722,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1055,
+      "name": "Sindoma Habitat Pansiyon",
+      "slug": "sindoma-habitat-pansiyon",
+      "source_line": 723,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1056,
+      "name": "Kuzey 81 Konaklama",
+      "slug": "kuzey-81-konaklama",
+      "source_line": 724,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1057,
+      "name": "Fenerbahçe Topuk Yaylası Tesisleri",
+      "slug": "fenerbahce-topuk-yaylasi-tesisleri",
+      "source_line": 725,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1058,
+      "name": "Akar Palas Suit Pansiyon",
+      "slug": "akar-palas-suit-pansiyon",
+      "source_line": 726,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1059,
+      "name": "Almina Park Otel",
+      "slug": "almina-park-otel",
+      "source_line": 727,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1060,
+      "name": "Alp Otel",
+      "slug": "alp-otel",
+      "source_line": 728,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1061,
+      "name": "Düzce Han Otel",
+      "slug": "duzce-han-otel",
+      "source_line": 729,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1062,
+      "name": "Veda Royal Suit",
+      "slug": "veda-royal-suit",
+      "source_line": 730,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1063,
+      "name": "Evcek Köy Yaşam Alanı",
+      "slug": "evcek-koy-yasam-alani",
+      "source_line": 731,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1064,
+      "name": "Grand Beyaz Saray Otel",
+      "slug": "grand-beyaz-saray-otel",
+      "source_line": 732,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1065,
+      "name": "Günal Erkek Konuk Evi",
+      "slug": "gunal-erkek-konuk-evi",
+      "source_line": 733,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1066,
+      "name": "Kaplanoğlu Bungolov",
+      "slug": "kaplanoglu-bungolov",
+      "source_line": 734,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1067,
+      "name": "Otel Düzce",
+      "slug": "otel-duzce",
+      "source_line": 735,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1068,
+      "name": "Quars Otel",
+      "slug": "quars-otel",
+      "source_line": 736,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1069,
+      "name": "Öz Dağıstanlığı Otel",
+      "slug": "oz-dagistanligi-otel",
+      "source_line": 737,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1070,
+      "name": "Park Otel",
+      "slug": "park-otel",
+      "source_line": 738,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1071,
+      "name": "Pelemir Otel",
+      "slug": "pelemir-otel",
+      "source_line": 739,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1072,
+      "name": "Royel Business",
+      "slug": "royel-business",
+      "source_line": 740,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1073,
+      "name": "Sivrikaya Otel",
+      "slug": "sivrikaya-otel",
+      "source_line": 741,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1074,
+      "name": "Şelale Değirmen Yayla Evleri",
+      "slug": "selale-degirmen-yayla-evleri",
+      "source_line": 742,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1075,
+      "name": "Taşlı Otel",
+      "slug": "tasli-otel",
+      "source_line": 743,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1076,
+      "name": "Alsa Tatil Köyü",
+      "slug": "alsa-tatil-koyu",
+      "source_line": 744,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1077,
+      "name": "Bahçeli Ev Pansiyon",
+      "slug": "bahceli-ev-pansiyon",
+      "source_line": 745,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1078,
+      "name": "Beyaz Çınar Butik Otel",
+      "slug": "beyaz-cinar-butik-otel",
+      "source_line": 746,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1079,
+      "name": "Cemal Reis Kamping",
+      "slug": "cemal-reis-kamping",
+      "source_line": 747,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1080,
+      "name": "Çakıl Apart",
+      "slug": "cakil-apart",
+      "source_line": 748,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1081,
+      "name": "Çınar Pansiyon",
+      "slug": "cinar-pansiyon",
+      "source_line": 749,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1082,
+      "name": "Demir Pansiyon",
+      "slug": "demir-pansiyon",
+      "source_line": 750,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1083,
+      "name": "Deniz Kamping",
+      "slug": "deniz-kamping",
+      "source_line": 751,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1084,
+      "name": "Deniz Yıldızı Pansiyon",
+      "slug": "deniz-yildizi-pansiyon",
+      "source_line": 752,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1085,
+      "name": "Emel Pansiyon",
+      "slug": "emel-pansiyon",
+      "source_line": 753,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1086,
+      "name": "Georgia Kamping",
+      "slug": "georgia-kamping",
+      "source_line": 754,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1087,
+      "name": "Giritli Kamping",
+      "slug": "giritli-kamping",
+      "source_line": 755,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1088,
+      "name": "Hamsi Butik Otel",
+      "slug": "hamsi-butik-otel",
+      "source_line": 756,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1089,
+      "name": "Hello Kamping",
+      "slug": "hello-kamping",
+      "source_line": 757,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1090,
+      "name": "Huzur Tatil Köyü",
+      "slug": "huzur-tatil-koyu",
+      "source_line": 758,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1091,
+      "name": "Koçan Otel",
+      "slug": "kocan-otel",
+      "source_line": 759,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1092,
+      "name": "Martı Kamping",
+      "slug": "marti-kamping",
+      "source_line": 760,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1093,
+      "name": "Palanın Yeri",
+      "slug": "palanin-yeri",
+      "source_line": 761,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1094,
+      "name": "Parla Beach Otel",
+      "slug": "parla-beach-otel",
+      "source_line": 762,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1095,
+      "name": "Prestij Apart",
+      "slug": "prestij-apart",
+      "source_line": 763,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1096,
+      "name": "Sümbüllü Konak Pansiyon",
+      "slug": "sumbullu-konak-pansiyon",
+      "source_line": 764,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1097,
+      "name": "Deniz Pansiyon",
+      "slug": "deniz-pansiyon",
+      "source_line": 765,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1098,
+      "name": "Wolf Garden",
+      "slug": "wolf-garden",
+      "source_line": 766,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1099,
+      "name": "Yeni Çınar Otel",
+      "slug": "yeni-cinar-otel",
+      "source_line": 767,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1100,
+      "name": "Yılmaz Kamping Pansiyon",
+      "slug": "yilmaz-kamping-pansiyon",
+      "source_line": 768,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1101,
+      "name": "Durmuşoğlu Otel",
+      "slug": "durmusoglu-otel",
+      "source_line": 769,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1102,
+      "name": "İnci Otel",
+      "slug": "inci-otel",
+      "source_line": 770,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1103,
+      "name": "Kumbasar Otel",
+      "slug": "kumbasar-otel",
+      "source_line": 771,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1104,
+      "name": "Güzeldere Şelalesi Tabiat Parkı",
+      "slug": "guzeldere-selalesi-tabiat-parki",
+      "source_line": 772,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    },
+    {
+      "legacy_id": 1105,
+      "name": "Beyaz Konak Otel",
+      "slug": "beyaz-konak-otel",
+      "source_line": 773,
+      "review": "official_name_match_candidate",
+      "possible_alias_of": null
+    }
+  ],
+  "investment_hold": {
+    "source": "https://duzce.ktb.gov.tr/TR-382826/turizm-yatirim-belgeli-konaklama-tesisleri.html",
+    "names": [
+      "Radisson Hotel",
+      "Hypium Otel",
+      "Hampton By Hilton",
+      "Halil Uzun Otel",
+      "Limancık"
+    ],
+    "note": "Investment certification alone is not evidence of operating status."
+  },
+  "import_gate": [
+    "Read current legacy postmeta and all existing Directorist records including actual taxonomy/location.",
+    "Match identity, address and phone; never merge by name or phone alone.",
+    "Preserve originals and images; use existing Directorist V3 workflow only.",
+    "No sponsorship or recommendation status assignment.",
+    "Confirm current service eligibility and resolve all exceptions before publishing."
+  ]
+}
