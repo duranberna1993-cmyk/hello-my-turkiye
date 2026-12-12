@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Düzce Restoranlar: duzce_text_match_review kayıtlarından aktarım adayı seçer.
 
-Envanter kimlik ve kapı verir; adres, telefon, ilçe ve fotoğraf yalnız export-legacy.php
-çıktısında bulunur. --export verilmezse eksik alanlar null kalır ve satırlar hold edilir.
+Envanter kimlik ve kapı verir; adres, telefon, ilçe, kategori ve fotoğraf export-legacy.php
+çıktısından okunur. --export verilmezse eksik alanlar null kalır ve satırlar hold edilir.
 """
 import argparse
 import html
@@ -47,7 +47,7 @@ def pick(facts, *keys):
     for key in keys:
         for prefix in ("", "_", "hmt_", "_hmt_"):
             value = facts.get(prefix + key)
-            if value:
+            if value and not str(value).startswith("field_"):
                 return str(value).strip()
     return None
 
@@ -86,12 +86,15 @@ def main():
         phone = pick(facts, "telefon", "tel", "phone")
         district_raw = pick(facts, "ilce", "district")
         dkey, dlabel = district_key(district_raw) if district_raw else (None, None)
-        media = pick(facts, "_thumbnail_id")
+        category = pick(facts, "kategori", "category")
+        media = pick(facts, "_thumbnail_id", "mekan_fotografi", "fotograf", "gorsel", "foto")
+        if media and not media.isdigit():
+            media = None
         if not media and record and record.get("attachments"):
             media = str(record["attachments"][0].get("ID") or "").strip() or None
         hints = [h for h in OTHER_PROVINCE_HINTS if h in norm(row.get("title"))]
         missing = [name for name, value in (("ilce", dkey), ("adres", address),
-                                            ("telefon", phone), ("fotograf", media)) if not value]
+                                            ("telefon", phone)) if not value]
         aliases = [x for x in title_index.get(norm(row.get("title")), []) if x != legacy_id]
         candidates.append({
             "legacy_id": legacy_id,
@@ -101,6 +104,8 @@ def main():
             "old_address_audit": row.get("old_address_audit"),
             "district": dkey,
             "locality": dlabel,
+            "ilce_eski": district_raw,
+            "kategori": category,
             "address": address,
             "phone": phone,
             "media_id_candidate": media,
@@ -110,14 +115,43 @@ def main():
             "has_photo": bool(media),
         })
 
-    candidates.sort(key=lambda c: (0 if c["has_photo"] else 1,
-                                  0 if not c["other_province_name_hint"] else 1,
-                                  c["legacy_id"]))
-    selected = candidates[: args.limit]
+    def rank(c):
+        return (0 if c["has_photo"] else 1,
+                0 if not c["other_province_name_hint"] else 1,
+                0 if not c["possible_legacy_aliases"] else 1,
+                c["legacy_id"])
+
+    def clean(c):
+        return not (c["missing"] or c["other_province_name_hint"] or c["possible_legacy_aliases"])
+
+    groups = {}
+    for item in candidates:
+        groups.setdefault(item["district"] or "", []).append(item)
+    for group in groups.values():
+        group.sort(key=rank)
+
+    selected = []
+    keys = sorted(k for k in groups if k)
+    for want_clean in (True, False):
+        while len(selected) < args.limit:
+            progressed = False
+            for key in keys:
+                group = groups[key]
+                idx = next((i for i, c in enumerate(group) if clean(c) == want_clean), None)
+                if idx is None:
+                    continue
+                selected.append(group.pop(idx))
+                progressed = True
+                if len(selected) >= args.limit:
+                    break
+            if not progressed:
+                break
 
     rows = []
     for item in selected:
         notes = []
+        if not item["district"] and item["ilce_eski"]:
+            notes.append("İlçe sekiz ilçe dışında: %s — eşleme kararı gerekir" % item["ilce_eski"])
         if item["missing"]:
             notes.append("Eksik: " + ", ".join(item["missing"]))
         if item["other_province_name_hint"]:
@@ -148,7 +182,8 @@ def main():
         "pool_count": len(pool),
         "selected_count": len(selected),
         "export_used": bool(args.export),
-        "rule": "1) fotoğrafı olanlar 2) başlığında başka il adı geçmeyenler 3) legacy_id artan; ilk N",
+        "rule": "1) fotoğrafı olanlar önce 2) ilçeler sırayla, her ilçeden birer 3) başka il adı ve olası eski "
+                "kimlik eşleşmesi olmayanlar önce 4) legacy_id artan; ilk N",
         "records": selected,
     }
     out_rows = {
@@ -169,10 +204,12 @@ def main():
 
     print("havuz:", len(pool), "secilen:", len(selected))
     print("fotoğrafı olan:", sum(1 for c in selected if c["has_photo"]))
+    print("ilçesi eşleşmeyen:", sum(1 for c in selected if not c["district"]))
     print("başka il adı şüphesi:", sum(1 for c in selected if c["other_province_name_hint"]))
     print("olası eski kimlik eşleşmesi:", sum(1 for c in selected if c["possible_legacy_aliases"]))
     print("rows:", len(out_rows["rows"]), "held_rows:", len(out_rows["held_rows"]))
     print("id aralığı:", selected[0]["legacy_id"], "-", selected[-1]["legacy_id"])
+    print("ilçe dağılımı:", {k: sum(1 for c in selected if c["district"] == k) for k in sorted({c["district"] for c in selected if c["district"]})})
 
 
 if __name__ == "__main__":
