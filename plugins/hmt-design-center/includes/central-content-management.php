@@ -16,7 +16,7 @@
  *  - Registry editoryal bölümleri: hmt_dc_section_images[city][topic][registry:section:slot]
  *    (hmt_registry_verified_records filtresi; kaynak seçeneklere yazılmaz).
  *
- * Metinler ve SEO sekmeleri yalnızca Faz C veri sözleşmesini gösterir.
+ * SEO sekmesi Registry ile aynı SEO seçeneğini kullanır.
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -1239,6 +1239,9 @@ function hmt_dc_cm_admin_page() {
     $cities = hmt_dc_cm_cities();
     $city = isset($_GET['city']) ? hmt_dc_cm_strict_city(wp_unslash($_GET['city'])) : 'zonguldak';
     if ($city === '') { $city = 'zonguldak'; }
+    if ($tab === 'seo' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_seo') {
+        $notice = hmt_dc_cm_seo_save($city, $topic);
+    }
     $undo_all = hmt_dc_cm_option_array(HMT_DC_CM_UNDO_OPTION);
     $has_undo = !empty($undo_all[$city . '|' . $topic]);
 
@@ -1271,7 +1274,10 @@ function hmt_dc_cm_admin_page() {
     echo '<optgroup label="Ana sayfa"><option value="home"' . selected('home', $main, false) . '>' . esc_html(hmt_dc_cm_topic_label($city, 'home')) . '</option></optgroup>';
     echo '<optgroup label="Ana konular (15)">';
     foreach (hmt_dc_cm_main_topics() as $slug => $label) {
-        $disabled = $slug === 'holiday_planner';
+        $disabled = $slug === 'holiday_planner' && $tab !== 'seo';
+        if ($tab === 'seo' && $slug === 'beaches' && hmt_dc_cm_seo_key($city, $slug) === 'nature_water_routes') {
+            $label = HMT_Registry_Topic_SEO::topics($city, 'tr')['nature_water_routes'];
+        }
         echo '<option value="' . esc_attr($slug) . '"' . selected($slug, $main, false) . ($disabled ? ' disabled' : '') . '>' . esc_html($label) . ($disabled ? ' (yönetim kapsamı dışı)' : '') . '</option>';
     }
     echo '</optgroup></select></label>';
@@ -1279,12 +1285,18 @@ function hmt_dc_cm_admin_page() {
         echo '<label><span>Sağlık alt sayfası</span><select name="sub" onchange="this.form.submit()">';
         echo '<option value=""' . selected('', $sub, false) . '>Genel · Sağlık ve Yaşam</option>';
         foreach (hmt_dc_cm_health_labels() as $slug => $label) {
-            if ($slug === 'health') { continue; }
+            if ($slug === 'health' || ($tab === 'seo' && $slug === 'hospitals')) { continue; }
             echo '<option value="' . esc_attr($slug) . '"' . selected($slug, $sub, false) . '>' . esc_html($label) . '</option>';
         }
         echo '</select></label>';
     }
     echo '<noscript><button class="button">Aç</button></noscript></form>';
+    if ($tab === 'seo') {
+        echo '</div>';
+        hmt_dc_cm_render_seo($city, $topic);
+        echo '</div>';
+        return;
+    }
     echo '<p class="hcm-muted"><strong>' . esc_html(hmt_dc_cm_city_label($city)) . '</strong> · ' . esc_html(hmt_dc_cm_topic_label($city, $topic)) . ' · TR/EN ortak medya kaydı. Tatil Planlayıcı kapsam dışıdır ve değiştirilmez.</p></div>';
 
     if ($tab === 'images') {
@@ -1372,6 +1384,101 @@ function hmt_dc_cm_render_row($slot, $city = '') {
     echo '</td></tr>';
 }
 
+/** The selected page and both translations share one existing option. */
+function hmt_dc_cm_seo_key($city, $topic) {
+    if (!is_callable(['HMT_Registry_Topic_SEO','topics'])) { return ''; }
+    $keys = HMT_Registry_Topic_SEO::topics($city, 'tr');
+    if ($topic === 'beaches' && isset($keys['nature_water_routes'])) { return 'nature_water_routes'; }
+    return isset($keys[$topic]) ? $topic : '';
+}
+
+function hmt_dc_cm_seo_save($city, $topic) {
+    $key = hmt_dc_cm_seo_key($city, $topic);
+    $error = ['type'=>'error', 'text'=>'SEO kaydı güncellenemedi. Seçimi ve güncel değerleri kontrol edin.'];
+    if (!$key || !current_user_can('manage_options') || hmt_dc_cm_selected_tab() !== 'seo'
+        || ($_POST['city'] ?? null) !== $city || ($_POST['seo_key'] ?? null) !== $key) { return $error; }
+    $option = HMT_Registry_Topic_SEO::OPTION;
+    $store = get_option($option, []);
+    if (!is_array($store)) { return $error; }
+    $version = hash('sha256', serialize($store));
+    check_admin_referer('hmt_dc_seo|' . $city . '|' . $key . '|' . $version, 'hmt_dc_cm_nonce');
+    $next = $store;
+    $fields = wp_unslash($_POST['seo'] ?? []);
+    $shared = false;
+    foreach ([$city,'_shared'] as $scope) {
+        if (isset($next[$scope]) && !is_array($next[$scope])) { return $error; }
+        if (isset($next[$scope][$key]) && !is_array($next[$scope][$key])) { return $error; }
+        foreach (['title','description'] as $field) {
+            $old = $next[$scope][$key][$field] ?? [];
+            if (is_string($old)) { $old = ['tr'=>$old]; }
+            if (!is_array($old)) { return $error; }
+            $new = $old;
+            foreach (['tr','en'] as $lang) {
+                $raw = $fields[$scope][$field][$lang] ?? null;
+                if (!is_string($raw)) { return $error; }
+                if (($old[$lang] ?? '') === $raw) { continue; }
+                $value = sanitize_text_field($raw);
+                if ($scope === '_shared' && $value !== '' && !str_contains($value, '{city}')) {
+                    return ['type'=>'error', 'text'=>'Ortak şablonda {city} alanı gereklidir.'];
+                }
+                if ($value === '') { unset($new[$lang]); }
+                else { $new[$lang] = $value; }
+            }
+            if ($old === $new) { continue; }
+            if ($scope === '_shared') { $shared = true; }
+            if ($new) { $next[$scope][$key][$field] = $new; }
+            else { unset($next[$scope][$key][$field]); }
+        }
+    }
+    if ($next === $store) { return ['type'=>'success','text'=>'SEO değerleri güncel.']; }
+    if (!update_option($option, $next, false)) { return $error; }
+    foreach ($shared ? array_keys(hmt_dc_cm_cities()) : [$city] as $slug) {
+        if (hmt_dc_cm_seo_key($slug, $topic) !== $key) { continue; }
+        foreach (['tr','en'] as $lang) {
+            $id = HMT_Registry::verified_page_id($slug, $lang);
+            $url = $id ? get_permalink($id) : '';
+            if ($url) { do_action('litespeed_purge_url', $key === 'home' ? $url : add_query_arg('hmt_konu', $key, $url)); }
+        }
+    }
+    return ['type'=>'success','text'=>'SEO değerleri kaydedildi.'];
+}
+
+function hmt_dc_cm_render_seo($city, $topic) {
+    $key = hmt_dc_cm_seo_key($city, $topic);
+    if (!$key) { echo '<p>SEO için geçerli bir Registry konusu seçin.</p>'; return; }
+    $store = get_option(HMT_Registry_Topic_SEO::OPTION, []);
+    if (!is_array($store)) { echo '<p>Mevcut SEO kaydı okunamadı.</p>'; return; }
+    echo '<form method="post" class="hmt-cm-card"><h2>SEO</h2>';
+    wp_nonce_field('hmt_dc_seo|' . $city . '|' . $key . '|' . hash('sha256', serialize($store)), 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="save_seo">';
+    echo '<input type="hidden" name="city" value="' . esc_attr($city) . '">';
+    echo '<input type="hidden" name="seo_key" value="' . esc_attr($key) . '">';
+    echo '<p>Boş bırakılan alanlar önce ortak şablonu, ardından sayfanın mevcut SEO değerlerini kullanır.</p>';
+    foreach ([$city => hmt_dc_cm_city_label($city), '_shared' => 'Bu konunun tüm illerdeki ortak varsayılanları'] as $scope => $heading) {
+        echo '<h3>' . esc_html($heading) . '</h3>';
+        if ($scope === '_shared') { echo '<p>Şablonda {city} zorunludur. Konu adını eklemek için {topic} kullanın.</p>'; }
+        foreach (['tr'=>'Türkçe','en'=>'İngilizce'] as $lang => $language) {
+            echo '<fieldset><legend><strong>' . esc_html($language) . '</strong></legend>';
+            foreach (['title'=>'SEO başlığı', 'description'=>'Meta açıklaması'] as $field => $label) {
+                $stored = $store[$scope][$key][$field] ?? [];
+                $value = is_array($stored) ? ($stored[$lang] ?? '') : ($lang === 'tr' ? $stored : '');
+                $name = "seo[$scope][$field][$lang]";
+                echo '<p><label>' . esc_html($label) . '<input class="large-text" type="text" name="' . esc_attr($name)
+                    . '" value="' . esc_attr(is_string($value) ? $value : '') . '"></label></p>';
+            }
+            echo '</fieldset>';
+        }
+    }
+    $cover = HMT_Registry_Topic_SEO::cover($city, $key);
+    echo '<p>Sosyal görsel · ';
+    if ($cover) { echo '<a href="' . esc_url($cover) . '">Seçili ortak kapak</a>'; }
+    else { echo 'Sayfanın mevcut sosyal görseli veya merkezî kapak'; }
+    echo '</p>';
+    submit_button('SEO değerlerini kaydet');
+    echo '</form>';
+}
+
+
 function hmt_dc_cm_render_planned_tab($tab, $city, $topic) {
     $is_text = $tab === 'texts';
     echo '<div class="hmt-cm-card"><h2>' . ($is_text ? 'Metinler' : 'SEO') . '</h2>';
@@ -1381,10 +1488,6 @@ function hmt_dc_cm_render_planned_tab($tab, $city, $topic) {
         echo '<tr><td>Başlık, özet, bölüm paragrafları</td><td><code>hmt_dc_text_overrides[' . esc_html($city) . '][' . esc_html($topic) . '][field][tr|en]</code></td></tr>';
         echo '<tr><td>Öncelik</td><td>Tasarım Merkezi özel düzenlemesi &gt; toplu şehir verisi &gt; güvenli varsayılan</td></tr>';
         echo '<tr><td>Varsayılana dönüş</td><td>Yalnızca ilgili alanın özel kaydı silinir; güncel şehir paketi kullanılır.</td></tr>';
-    } else {
-        echo '<tr><td>SEO başlığı, açıklama</td><td><code>hmt_dc_seo_overrides[' . esc_html($city) . '][' . esc_html($topic) . '][title|description]</code></td></tr>';
-        echo '<tr><td>Sosyal görsel</td><td>Görseller sekmesindeki TR/EN ortak merkezî kapak kaydı.</td></tr>';
-        echo '<tr><td>Kaydetme / önizleme / geri alma</td><td>Faz C’de aynı panel üzerinden; ayrı sistem kurulmaz.</td></tr>';
     }
     echo '</tbody></table><p class="hcm-muted">Toplu şehir verisi yükleme altyapısı korunur; ikinci bir içe aktarma sistemi oluşturulmaz.</p></div>';
 }

@@ -7,6 +7,7 @@ final class HMT_Registry_Topic_SEO {
         foreach (array('facebook', 'twitter') as $network) {
             add_filter('rank_math/opengraph/' . $network . '/image', array(__CLASS__, 'normalize_environment_media_url'), 9998);
         }
+        add_filter('rank_math/sitemap/entry', [__CLASS__, 'sitemap_entry'], 30, 3);
         add_filter('rank_math/sitemap/page_content', array(__CLASS__, 'append_topic_sitemap_urls'), 20);
     }
 
@@ -29,222 +30,367 @@ final class HMT_Registry_Topic_SEO {
         return $url;
     }
 
-    public static function append_topic_sitemap_urls(string $content): string {
-        if (!class_exists('HMT_Registry')) {
-            return $content;
-        }
+    public const OPTION = 'hmt_dc_seo_overrides';
+
+    /** Keep the existing beaches selector, but store the effective route key. */
+    public static function topics(string $city, string $lang): array {
+        $profile = HMT_Registry::province($city);
+        if (!$profile || !in_array($lang, ['tr','en'], true)) { return []; }
+        $labels = ['home' => $lang === 'en' ? 'City guide' : 'Şehir rehberi'];
         $catalog = HMT_Registry::catalog();
-        $provinces = (array) ($catalog['provinces'] ?? array());
-        $topics = (array) ($catalog['topics'] ?? array());
-        if (!$provinces || !$topics) {
-            return $content;
-        }
-        $excluded = array('holiday_planner', 'hospitals');
-        $seen = array();
-        $extra = '';
-        foreach ($provinces as $city_slug => $province) {
-            $is_zng = ($city_slug === 'zonguldak');
-            if (!$is_zng && (($province['shared_guide'] ?? false) !== true)) {
-                continue;
-            }
-            foreach (array('tr', 'en') as $lang) {
-                $page_id = HMT_Registry::verified_page_id((string) $city_slug, $lang);
-                if ($page_id <= 0 || !HMT_Registry::translation_id((string) $city_slug, $lang)) {
-                    continue;
-                }
-                $robots = get_post_meta($page_id, 'rank_math_robots', true);
-                if (is_array($robots) && in_array('noindex', $robots, true)) {
-                    continue;
-                }
-                $root = self::localized_root($page_id, $lang);
-                if ($root === '' || strpos($root, 'http') !== 0) {
-                    continue;
-                }
-                $lastmod = get_post_modified_time('c', true, $page_id);
-                foreach ($topics as $topic_key => $topic_meta) {
-                    if (in_array((string) $topic_key, $excluded, true)) {
-                        continue;
+        foreach ($catalog['topics'] as $key => $item) {
+            if (in_array($key, ['hospitals','nature_water_routes'], true)) { continue; }
+            if ($key === 'beaches') {
+                $route = function_exists('hmt_g15_topic_route') ? hmt_g15_topic_route($city, $lang) : null;
+                if (!$route) {
+                    $rules = $catalog['topic_routing_rules'] ?? [];
+                    if (empty($rules['coastal_provinces'])) { continue; }
+                    if (!in_array($city, $rules['coastal_provinces'], true)) {
+                        $key = $rules['inland_topic'];
+                        $item = $rules['inland_topic_label'];
                     }
-                    if (!$is_zng) {
-                        if (!class_exists('HMT_Integrated_Pilot_020')) {
-                            continue;
-                        }
-                        $data = ($topic_key === 'health' && class_exists('HMT_IP_Health_Guide'))
-                            ? HMT_IP_Health_Guide::data((string) $city_slug, (string) $topic_key, $lang)
-                            : apply_filters('hmt_bridge_content', null, (string) $city_slug, (string) $topic_key, $lang);
-                        if (!HMT_Integrated_Pilot_020::matches_requested_scope($data, (string) $city_slug, (string) $topic_key, $lang)
-                            || !HMT_Integrated_Pilot_020::is_publicly_verified($data)
-                            || empty($data['content'])) {
-                            continue;
-                        }
-                    }
-                    $loc = add_query_arg('hmt_konu', (string) $topic_key, $root);
-                    if (isset($seen[$loc])) {
-                        continue;
-                    }
-                    $seen[$loc] = true;
-                    $extra .= "<url>
-	<loc>" . esc_url($loc) . "</loc>
-";
-                    if (is_string($lastmod) && $lastmod !== '') {
-                        $extra .= "	<lastmod>" . esc_html($lastmod) . "</lastmod>
-";
-                    }
-                    $extra .= "</url>
-";
+                } else {
+                    $key = $route['topic'];
+                    $item = [$lang => $route['label']];
                 }
             }
+            if (!empty($item[$lang])) { $labels[$key] = $item[$lang]; }
         }
-        return $content . $extra;
+        $labels['health'] = $lang === 'en' ? 'Health & Life' : 'Sağlık ve Yaşam';
+        return $labels;
+    }
+
+    private static function integrated(string $city, string $lang, int $id): bool {
+        $province = HMT_Registry::province($city);
+        if (!$id || !$province || ($province['shared_guide'] ?? true) !== true
+            || HMT_Registry::province_for_page($id, $lang) !== [$city, $lang]) { return false; }
+        $body = (string) get_post_field('post_content', $id, 'raw');
+        if (!preg_match('/\[hmt_integrated_province\b([^\]]*)\]/', $body, $matches)) { return false; }
+        $attrs = shortcode_parse_atts($matches[1]);
+        return ($attrs['province'] ?? '') === $city && ($attrs['lang'] ?? '') === $lang;
+    }
+
+    private static function approved(string $city, string $key, string $lang): array {
+        $id = HMT_Registry::verified_page_id($city, $lang);
+        if (!self::integrated($city, $lang, $id) || !HMT_Registry::translation_id($city, $lang)
+            || !isset(self::topics($city, $lang)[$key])) { return []; }
+        $province = HMT_Registry::province($city);
+        if ($key === 'home') {
+            $home = $province['homepage'] ?? [];
+            $title = $home['seo']['title'][$lang] ?? '';
+            $description = $home['seo']['meta_description'][$lang] ?? '';
+            if (($home['identity']['slug'] ?? $city) !== $city
+                || !in_array($home['editorial_status'] ?? 'verified', ['approved','verified'], true)) { return []; }
+            // Older integrated pages rely on approved city introductions.
+            if (!$home && !empty($province['shared_guide'])) { return []; }
+            if (!$home) {
+                $about = self::approved($city, 'about', $lang);
+                if (!$about) { return []; }
+                $description = $about['summary'] ?? '';
+            }
+            if ($home && empty($home['intro'][$lang]) && empty($home['heading'][$lang])) { return []; }
+            return ['seo' => compact('title','description'), 'faqs' => $home['faqs'] ?? [],
+                'social' => $home['social_share'][$lang] ?? ''];
+        }
+        if ($key === 'holiday_planner') {
+            $data = function_exists('hmtzhb_bridge_content') ? hmtzhb_bridge_content(null, $city, $key, $lang) : null;
+        } else {
+            $data = null;
+            if (in_array($key, ['health','pharmacies','medical','dentistry','opticians','hearing_aids','private_clinics','psychology'], true)
+                && is_callable(['HMT_IP_Health_Guide','data'])) {
+                $data = HMT_IP_Health_Guide::data($city, $key, $lang);
+            }
+            if (!$data) { $data = apply_filters('hmt_bridge_content', null, $city, $key, $lang); }
+        }
+        if (!is_callable(['HMT_Integrated_Pilot_020','matches_requested_scope'])
+            || !is_callable(['HMT_Integrated_Pilot_020','is_publicly_verified'])
+            || !HMT_Integrated_Pilot_020::matches_requested_scope($data, $city, $key, $lang)
+            || !HMT_Integrated_Pilot_020::is_publicly_verified($data)
+            || !is_string($data['content'] ?? null) || trim(wp_strip_all_tags($data['content'])) === '') { return []; }
+        return $data;
+    }
+
+    public static function values(string $city, string $key, string $lang): array {
+        $labels = self::topics($city, $lang);
+        if (!isset($labels[$key])) { return []; }
+        $store = get_option(self::OPTION, []);
+        $out = [];
+        foreach (['title','description'] as $field) {
+            $local = $store[$city][$key][$field] ?? [];
+            $value = is_array($local) ? ($local[$lang] ?? '') : ($lang === 'tr' ? $local : '');
+            $template = $store['_shared'][$key][$field][$lang] ?? '';
+            $out[$field] = is_string($value) ? $value : '';
+            if ($out[$field] === '' && is_string($template)) {
+                $out[$field] = strtr($template, ['{city}' => HMT_Registry::province($city)[$lang], '{topic}' => $labels[$key]]);
+            }
+        }
+        return $out;
+    }
+
+    public static function cover(string $city, string $key): string {
+        if (!function_exists('hmt_dc_cm_cover_value')) { return ''; }
+        $slot = $key === 'nature_water_routes' ? 'beaches' : $key;
+        $id = hmt_dc_cm_cover_value($city, $slot);
+        if ($id > 0 && hmt_dc_cm_is_valid_media($id)) {
+            return (string) wp_get_attachment_image_url($id, 'full');
+        }
+        return '';
+    }
+
+    private static function indexable_page(int $id): bool {
+        return (string) get_option('blog_public') === '1'
+            && !in_array('noindex', (array) get_post_meta($id, 'rank_math_robots', true), true);
+    }
+
+    public static function sitemap_entry($entry, $type, $post) {
+        if (($post->post_type ?? '') !== 'page') { return $entry; }
+        [$city, $lang] = HMT_Registry::province_for_page((int) $post->ID);
+        if (!$city) { return $entry; }
+        return self::indexable_page($post->ID) && self::approved($city, 'home', $lang) ? $entry : false;
+    }
+
+    public static function append_topic_sitemap_urls(string $content): string {
+        if ((string) get_option('blog_public') !== '1' || (int) get_query_var('sitemap_n', 1) > 1) { return $content; }
+        foreach (HMT_Registry::catalog()['provinces'] as $city => $province) {
+            foreach (['tr','en'] as $lang) {
+                $id = HMT_Registry::verified_page_id($city, $lang);
+                if (!self::integrated($city, $lang, $id) || !self::indexable_page($id)
+                    || !HMT_Registry::translation_id($city, $lang)) { continue; }
+                $root = self::localized_root($id, $lang);
+                if (!$root) { continue; }
+                foreach (self::topics($city, $lang) as $key => $label) {
+                    if ($key === 'home' || !self::approved($city, $key, $lang)) { continue; }
+                    $loc = esc_xml(add_query_arg('hmt_konu', $key, $root));
+                    if (!str_contains($content, '<loc>' . $loc . '</loc>')) {
+                        $content .= "<url><loc>{$loc}</loc></url>\n";
+                    }
+                }
+            }
+        }
+        return $content;
     }
 
     public static function register_staging_topic_output(): void {
-        // Use the central staging gate (DB + request host + home/siteurl) so both
-        // verified staging origins share one SEO behaviour; fail closed elsewhere.
-        $staging = class_exists('HMT_Central_Core') && is_callable(array('HMT_Central_Core', 'staging_base_url'))
-            ? HMT_Central_Core::staging_base_url() : null;
-        if (!is_string($staging) || untrailingslashit(home_url()) !== untrailingslashit($staging)
-            || !is_singular('page') || is_preview() || is_feed() || is_paged()
-            || !self::supported_query($_GET)) {
-            return;
-        }
-        $topic = $_GET['hmt_konu'] ?? '';
-        if (!is_string($topic) || ($topic !== '' && $topic !== 'health' && !HMT_Registry::topic($topic))) {
-            return;
-        }
+        $staging = is_callable(['HMT_Central_Core','staging_base_url']) ? HMT_Central_Core::staging_base_url() : null;
+        if (!$staging || untrailingslashit(home_url()) !== untrailingslashit($staging)
+            || !is_singular('page') || is_preview() || is_feed() || is_paged() || !self::supported_query($_GET)) { return; }
         $id = get_queried_object_id();
-        $lang = function_exists('pll_get_post_language') ? pll_get_post_language($id, 'slug') : '';
-        if (!in_array($lang, array('tr', 'en'), true)
-            || !has_shortcode((string) get_post_field('post_content', $id, 'raw'), 'hmt_integrated_province')) {
-            return;
-        }
-        $city = $id === HMT_Registry::verified_page_id('zonguldak', $lang) ? 'zonguldak' : get_post_field('post_name', $id);
-        if ($city !== 'zonguldak') {
-            $province = HMT_Registry::province($city);
-            if (($province['shared_guide'] ?? false) !== true || $id !== HMT_Registry::verified_page_id($city, $lang)
-                || !HMT_Registry::translation_id($city, $lang)
-                || in_array($topic, array('holiday_planner', 'hospitals'), true)) { return; }
-            if ($topic === '') {
-                $hp = (array) ($province['homepage'] ?? array());
-                $seo_title = trim((string) ($hp['seo']['title'][$lang] ?? ''));
-                $seo_desc = trim((string) ($hp['seo']['meta_description'][$lang] ?? ''));
-                $og_desc = trim((string) ($hp['social_share'][$lang] ?? $seo_desc));
-                if ($seo_title !== '') {
-                    add_filter('rank_math/frontend/title', static function () use ($seo_title) { return $seo_title; }, PHP_INT_MAX);
-                    add_filter('pre_get_document_title', static function () use ($seo_title) { return $seo_title; }, PHP_INT_MAX);
-                }
-                if ($seo_desc !== '') {
-                    add_filter('rank_math/frontend/description', static function () use ($seo_desc) { return $seo_desc; }, PHP_INT_MAX);
-                }
-                if ($og_desc !== '') {
-                    add_filter('rank_math/opengraph/facebook/og_description', static function () use ($og_desc) { return $og_desc; }, PHP_INT_MAX);
-                }
-                $faqs = array();
-                foreach ((array) ($hp['faqs'] ?? array()) as $row) {
-                    $q = trim((string) ($row['q'][$lang] ?? ''));
-                    $a = trim((string) ($row['a'][$lang] ?? ''));
-                    if ($q !== '' && $a !== '') {
-                        $faqs[] = array('@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $a));
-                    }
-                }
-                if ($faqs) {
-                    $faq_root = self::localized_root($id, $lang);
-                    add_filter('rank_math/json_ld', static function (array $graph) use ($faqs, $faq_root): array {
-                        foreach ($graph as $node) {
-                            if (is_array($node) && in_array('FAQPage', (array) ($node['@type'] ?? array()), true)) {
-                                return $graph;
-                            }
-                        }
-                        $faq_node = array('@type' => 'FAQPage', 'mainEntity' => $faqs);
-                        if ($faq_root !== '') {
-                            $faq_node['@id'] = $faq_root . '#faq';
-                        }
-                        $graph['FAQPage'] = $faq_node;
-                        return $graph;
-                    }, PHP_INT_MAX);
-                }
-                if ($lang === 'en') {
-                    add_action('wp_head', static function () use ($id) { self::remove_duplicate_description($id, false); }, 0);
-                }
-                return;
-            }
-            $data = $topic === 'health' && class_exists('HMT_IP_Health_Guide') ? HMT_IP_Health_Guide::data($city, $topic, $lang)
-                : apply_filters('hmt_bridge_content', null, $city, $topic, $lang);
-            if (!class_exists('HMT_Integrated_Pilot_020')
-                || !HMT_Integrated_Pilot_020::matches_requested_scope($data, $city, $topic, $lang)
-                || !HMT_Integrated_Pilot_020::is_publicly_verified($data) || empty($data['content'])) { return; }
-        }
-        if ($topic === '') {
-            if ($lang === 'en') {
-                add_action('wp_head', static function () use ($id) {
-                    self::remove_duplicate_description($id, false);
-                }, 0);
-            }
-            return;
-        }
-
-        $root = self::localized_root($id, $lang);
-        if (!$root) {
-            return;
-        }
-        // In noindex responses Rank Math suppresses its canonical tag. Keep
-        // ThinkRank's tag and let both plugins use the same URL internally.
-        $canonical = add_query_arg('hmt_konu', $topic, $root);
-        if (!in_array($topic, array('holiday_planner', 'hospitals'), true)) {
-            add_filter('rank_math/json_ld', static function (array $graph) use ($root, $canonical, $lang): array {
-                $matched = false;
-                foreach ($graph as &$node) {
-                    if (!is_array($node) || !in_array('WebPage', (array) ($node['@type'] ?? array()), true)
-                        || !in_array(($node['url'] ?? ''), array($root, $canonical), true)) {
-                        continue;
-                    }
-                    $node['url'] = $canonical;
-                    $node['inLanguage'] = $lang === 'en' ? 'en-US' : 'tr-TR';
-                    $matched = true;
-                }
-                unset($node);
-                if ($matched) {
-                    array_walk_recursive($graph, static function (&$value, $key) use ($root, $canonical): void {
-                        if ($key !== '@id' || !is_string($value) || strpos($value, $root . '#') !== 0) {
-                            return;
-                        }
-                        $fragment = substr($value, strlen($root));
-                        if (in_array($fragment, array('#webpage', '#breadcrumb', '#primaryimage'), true)) {
-                            $value = $canonical . $fragment;
-                        }
-                    });
-                }
-                return $graph;
+        [$city, $lang] = HMT_Registry::province_for_page($id);
+        if (!$city) { return; }
+        $key = $_GET['hmt_konu'] ?? 'home';
+        if (isset($_GET['hmt_konu']) && $key === 'home') { return; }
+        $data = self::approved($city, $key, $lang);
+        if (!$data || !self::indexable_page($id)) {
+            add_filter('wp_robots', static function ($rules) {
+                unset($rules['index']);
+                $rules['noindex'] = true;
+                return $rules;
+            }, PHP_INT_MAX);
+            add_filter('rank_math/frontend/robots', static function ($rules) {
+                $rules['index'] = 'noindex';
+                return $rules;
             }, PHP_INT_MAX);
         }
-        add_filter('thinkrank_canonical_url', static function () use ($canonical) {
-            return $canonical;
-        }, PHP_INT_MAX);
-        add_filter('rank_math/frontend/canonical', static function () use ($canonical) {
-            return $canonical;
-        }, PHP_INT_MAX);
-
-        if (HMT_Registry::translation_id($city, $lang)) {
-            add_filter('pll_rel_hreflang_attributes', static function (array $links) use ($topic) {
-                foreach ($links as $code => $url) {
-                    if (is_string($url) && (preg_match('/^(tr|en)(?:-|$)/i', $code) || $code === 'x-default')) {
-                        $links[$code] = add_query_arg('hmt_konu', $topic, $url);
-                    }
-                }
-                return $links;
-            }, PHP_INT_MAX);
+        if (!$data) {
+            add_filter('pll_rel_hreflang_attributes', static fn() => [], PHP_INT_MAX);
+            return;
         }
-        $check_exact_match = $city === 'zonguldak' && $lang === 'tr' && in_array($topic, array('restaurants', 'accommodation', 'beaches'), true);
-        add_action('wp_head', static function () use ($id, $check_exact_match) {
-            self::remove_duplicate_description($id, $check_exact_match);
-        }, 0);
+        $other = $lang === 'tr' ? 'en' : 'tr';
+        $links = [];
+        foreach ([$lang,$other] as $code) {
+            if ($code !== $lang && (!self::approved($city, $key, $code)
+                || ((string) get_option('blog_public') === '1' && !self::indexable_page(HMT_Registry::verified_page_id($city, $code))))) { continue; }
+            $root = self::localized_root(HMT_Registry::verified_page_id($city, $code), $code);
+            if ($root) { $links[$code] = $key === 'home' ? $root : add_query_arg('hmt_konu', $key, $root); }
+        }
+        if (!isset($links[$lang])) { return; }
+        $canonical = $links[$lang];
+        $values = self::values($city, $key, $lang);
+        $title = $values['title'] ?: ($data['seo']['title'] ?? '');
+        $description = $values['description'] ?: ($data['seo']['description'] ?? '');
+        if (!is_string($title)) { $title = ''; }
+        if (!is_string($description)) { $description = ''; }
+        $summary = $data['summary'] ?? $data['content'] ?? '';
+        $fallback = is_string($summary) ? wp_trim_words(wp_strip_all_tags($summary), 32, '…') : '';
+        if ($key === 'home' && !$fallback) {
+            $fallback = HMT_Registry::province($city)['homepage']['intro'][$lang] ?? '';
+            if (!is_string($fallback)) { $fallback = ''; }
+        }
+        $image = self::cover($city, $key);
+        foreach (['rank_math/frontend/canonical','thinkrank_canonical_url'] as $hook) {
+            add_filter($hook, static fn() => $canonical, PHP_INT_MAX);
+        }
+        add_filter('pll_rel_hreflang_attributes', static fn() => count($links) === 2 ? $links : [], PHP_INT_MAX);
+        foreach (['title' => $title, 'description' => $description] as $field => $value) {
+            if (!is_string($value) || $value === '') { continue; }
+            foreach (['rank_math/frontend/' . $field, 'thinkrank_served_' . $field,
+                'rank_math/opengraph/facebook/og_' . $field, 'rank_math/opengraph/twitter/' . $field] as $hook) {
+                add_filter($hook, static fn() => $value, PHP_INT_MAX);
+            }
+            if ($field === 'title') { add_filter('pre_get_document_title', static fn() => $value, PHP_INT_MAX); }
+        }
+        if (!$values['description'] && !empty($data['social'])) {
+            add_filter('rank_math/opengraph/facebook/og_description', static fn() => $data['social'], PHP_INT_MAX);
+        }
+        if (!empty($data['faqs'])) {
+            $hp = $data;
+
+            $faqs = array();
+            foreach ((array) ($hp['faqs'] ?? array()) as $row) {
+                $q = trim((string) ($row['q'][$lang] ?? ''));
+                $a = trim((string) ($row['a'][$lang] ?? ''));
+                if ($q !== '' && $a !== '') {
+                    $faqs[] = array('@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $a));
+                }
+            }
+            if ($faqs) {
+                $faq_root = self::localized_root($id, $lang);
+                add_filter('rank_math/json_ld', static function (array $graph) use ($faqs, $faq_root): array {
+                    foreach ($graph as $node) {
+                        if (is_array($node) && in_array('FAQPage', (array) ($node['@type'] ?? array()), true)) {
+                            return $graph;
+                        }
+                    }
+                    $faq_node = array('@type' => 'FAQPage', 'mainEntity' => $faqs);
+                    if ($faq_root !== '') {
+                        $faq_node['@id'] = $faq_root . '#faq';
+                    }
+                    $graph['FAQPage'] = $faq_node;
+                    return $graph;
+                }, PHP_INT_MAX);
+            }
+        }
+        $context = compact('canonical','links','lang','title','description','fallback','image','city','key');
+        // Rank Math may skip canonical entirely for noindex. Inspect only wp_head.
+        add_action('wp_head', static function () use ($context) {
+            ob_start();
+            $level = ob_get_level();
+            add_action('wp_head', static function () use ($context, $level) {
+                if (ob_get_level() !== $level) { return; }
+                $head = ob_get_clean();
+                try {
+                    echo self::complete_head($head, $context);
+                } catch (Throwable $error) {
+                    echo $head;
+                }
+            }, PHP_INT_MAX);
+        }, -9999);
+    }
+
+    private static function complete_head(string $head, array $ctx): string {
+        // Keep unrelated tags, scripts, robots and structured data intact.
+        $pattern = '~(<!--.*?-->|<(?:script|style|title)\b[^>]*>.*?</(?:script|style|title)\s*>|<(?:link|meta)\b(?:[^>"\']+|"[^"]*"|\'[^\']*\')*>)~is';
+        $parts = preg_split($pattern, $head, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (!$parts) { return $head; }
+        $found = [];
+        $schemas = [];
+        $fields = ['description','og:title','og:description','og:url','og:image','og:image:secure_url',
+            'twitter:card','twitter:title','twitter:description','twitter:image'];
+        for ($i = 1; $i < count($parts); $i += 2) {
+            $tag = $parts[$i];
+            if (str_starts_with($tag, '<!--')) { continue; }
+            if (stripos($tag, '<title') === 0) {
+                $found['title'] ??= html_entity_decode(strip_tags($tag), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $parts[$i] = '';
+                continue;
+            }
+            $parser = new WP_HTML_Tag_Processor($tag);
+            if (!$parser->next_tag()) { continue; }
+            if ($parser->get_tag() === 'SCRIPT' && $parser->get_attribute('type') === 'application/ld+json') {
+                $schemas[] = $i;
+            }
+            if ($parser->get_tag() === 'LINK') {
+                $rel = strtolower((string) $parser->get_attribute('rel'));
+                if ($rel === 'canonical' || ($rel === 'alternate' && $parser->get_attribute('hreflang'))) {
+                    $parts[$i] = '';
+                }
+            }
+            if ($parser->get_tag() !== 'META') { continue; }
+            $name = strtolower((string) ($parser->get_attribute('property') ?: $parser->get_attribute('name')));
+            if (!in_array($name, $fields, true)) { continue; }
+            $value = trim((string) $parser->get_attribute('content'));
+            if ($value !== '') { $found[$name] ??= $value; }
+            $parts[$i] = '';
+        }
+        $url = $ctx['canonical'];
+        $title = $ctx['title'] ?: ($found['title'] ?? $found['og:title'] ?? '');
+        $description = $ctx['description'] ?: ($found['description'] ?? $ctx['fallback']);
+        $image = $ctx['image'] ?: ($found['og:image'] ?? $found['twitter:image'] ?? '');
+        if (!$image && function_exists('hmt_dc_cm_base_cover_url')) {
+            $image = hmt_dc_cm_base_cover_url($ctx['city'], $ctx['key'] === 'nature_water_routes' ? 'beaches' : $ctx['key']);
+        }
+        $image = esc_url_raw(self::normalize_environment_media_url($image), ['http','https']);
+        $tags = isset($found['title']) ? '<title>' . esc_html($title) . "</title>\n" : '';
+        $tags .= '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+        if (count($ctx['links']) === 2) {
+            foreach ($ctx['links'] as $code => $href) {
+                $tags .= '<link rel="alternate" hreflang="' . esc_attr($code) . '" href="' . esc_url($href) . '">' . "\n";
+            }
+        }
+        $meta = ['description' => $description, 'og:url' => $url,
+            'twitter:card' => $found['twitter:card'] ?? ($image ? 'summary_large_image' : 'summary')];
+        foreach (['og','twitter'] as $network) {
+            $meta[$network . ':title'] = $ctx['title'] ?: ($found[$network . ':title'] ?? $title);
+            $meta[$network . ':description'] = $ctx['description'] ?: ($found[$network . ':description'] ?? $description);
+            $meta[$network . ':image'] = $image;
+        }
+        if (isset($found['og:image:secure_url']) && str_starts_with($image, 'https://')) {
+            $meta['og:image:secure_url'] = $image;
+        }
+        foreach ($meta as $name => $value) {
+            if ($value === '') { continue; }
+            $attr = str_starts_with($name, 'og:') ? 'property' : 'name';
+            $tags .= '<meta ' . $attr . '="' . $name . '" content="' . esc_attr($value) . '">' . "\n";
+        }
+        $page = ['url'=>$url, 'name'=>$title, 'description'=>$description, 'inLanguage'=>$ctx['lang'] === 'en' ? 'en-US' : 'tr-TR'];
+        if ($image) { $page['image'] = $image; }
+        $hasPage = false;
+        foreach ($schemas as $i) {
+            $start = strpos($parts[$i], '>') + 1;
+            $graph = json_decode(substr($parts[$i], $start, strrpos($parts[$i], '<') - $start), true);
+            if (!is_array($graph) || !self::update_schema($graph, $page, $hasPage)) { continue; }
+            $json = wp_json_encode($graph, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            if ($json) { $parts[$i] = substr($parts[$i], 0, $start) . $json . '</script>'; }
+        }
+        if (!$hasPage) {
+            $page += ['@context'=>'https://schema.org', '@type'=>'WebPage', '@id'=>$url . '#webpage'];
+            $tags .= '<script type="application/ld+json">' . wp_json_encode($page, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) . '</script>';
+        }
+        return implode('', $parts) . "\n" . $tags;
+    }
+
+    private static function update_schema(array &$node, array $page, bool &$hasPage): bool {
+        $changed = false;
+        $root = explode('?', $page['url'])[0];
+        if (isset($node['@id']) && is_string($node['@id']) && str_starts_with($node['@id'], $root . '#')) {
+            $suffix = substr($node['@id'], strlen($root));
+            if (in_array($suffix, ['#webpage','#breadcrumb','#primaryimage'], true)) {
+                $node['@id'] = $page['url'] . $suffix;
+                $changed = true;
+            }
+        }
+        $types = (array) ($node['@type'] ?? []);
+        if (array_intersect(['WebPage','CollectionPage','MedicalWebPage','AboutPage'], $types)
+            && in_array($node['url'] ?? $page['url'], [$root,$page['url']], true)) {
+            $node = array_replace($node, $page);
+            $hasPage = $changed = true;
+        }
+        if (in_array('ImageObject', $types, true) && isset($page['image'])
+            && ($node['@id'] ?? '') === $page['url'] . '#primaryimage') {
+            $node['url'] = $node['contentUrl'] = $page['image'];
+            $changed = true;
+        }
+        foreach ($node as &$child) {
+            if (is_array($child) && self::update_schema($child, $page, $hasPage)) { $changed = true; }
+        }
+        return $changed;
     }
 
     private static function supported_query(array $query): bool {
         if (!$query) {
             return true;
         }
-        if (!isset($query['hmt_konu']) || !is_string($query['hmt_konu'])) {
+        if (array_key_exists('hmt_konu', $query) && !is_string($query['hmt_konu'])) {
             return false;
         }
         $tracking = array('utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content');
@@ -257,47 +403,6 @@ final class HMT_Registry_Topic_SEO {
             }
         }
         return true;
-    }
-
-    private static function remove_duplicate_description(int $id, bool $check_exact_match): void {
-        if (!class_exists('ThinkRank\\Frontend\\SEO_Manager')) {
-            return;
-        }
-        global $wp_filter;
-        if (!class_exists('RankMath\\Paper\\Paper') || empty($wp_filter['rank_math/head']->callbacks[6])) {
-            return;
-        }
-        $rank_description = (string) \RankMath\Paper\Paper::get()->get_description();
-        if (trim($rank_description) === '') {
-            return;
-        }
-        $thinkrank_has_authored_description = trim((string) get_post_meta($id, '_thinkrank_meta_description', true)) !== ''
-            || trim((string) apply_filters('thinkrank_served_description', null, $id)) !== '';
-        if ($thinkrank_has_authored_description && (!$check_exact_match || !class_exists('WP_HTML_Tag_Processor'))) {
-            return;
-        }
-        foreach ($wp_filter['wp_head']->callbacks[1] ?? array() as $entry) {
-            $callback = $entry['function'];
-            if (is_array($callback) && $callback[0] instanceof \ThinkRank\Frontend\SEO_Manager
-                && $callback[1] === 'output_meta_description') {
-                remove_action('wp_head', $callback, 1);
-                if ($thinkrank_has_authored_description) {
-                    add_action('wp_head', static function () use ($callback, $rank_description) {
-                        ob_start();
-                        try {
-                            call_user_func($callback);
-                        } finally {
-                            $markup = ob_get_clean();
-                        }
-                        $tags = new WP_HTML_Tag_Processor($markup);
-                        if (!$tags->next_tag('META') || strtolower((string) $tags->get_attribute('name')) !== 'description'
-                            || $tags->get_attribute('content') !== $rank_description || $tags->next_tag('META')) {
-                            echo $markup;
-                        }
-                    }, 1);
-                }
-            }
-        }
     }
 
     public static function register_diagnostics(): void {
@@ -328,7 +433,7 @@ final class HMT_Registry_Topic_SEO {
      * observe the final response and identify its rendered topic in each language.
      */
     public static function compare(string $city, string $topic, array $observations): array {
-        if (!HMT_Registry::topic($topic)) {
+        if (!isset(self::topics($city, 'tr')[$topic])) {
             return array('status'=>'unknown_topic');
         }
         $tr_id = HMT_Registry::verified_page_id($city, 'tr');
