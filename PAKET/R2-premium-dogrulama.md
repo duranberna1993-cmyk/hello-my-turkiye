@@ -19,18 +19,39 @@ Core konu sayfası üreticisi `HMT_IP_Motion_City::topic_navigation` ile `sectio
 
 ## Yerel sonuç ve staging kabulü
 
-PHP 8.4 lint, hem CLI aracında hem değiştirilmiş renderer'da geçti. İki gerçek HTTP kaydı özgün PHP renderer'ından düzeltmeyle geçirildi. WordPress medya ve URL işlevleri bu yerel testte taklit edildi. TR ve EN için 11 bölüm sırası, kart sayıları, uyarı ve dört SSS, iki üçlü banner, 15 konu ve footer doğrulandı. Aynı düzenin ikinci kez uygulanmaması, iki ayrı konu bölümü bulunduğunda işlemin reddedilmesi ve premium verisi olmayan girdinin korunması da geçti. Medya kimliklerinin etkin WordPress kayıtlarıyla karşılaştırılması ve değişiklik sonrası gerçek HTTP kabulü sunucuda yapılmalı. Görsel kabul Birol'a ait.
+PHP 8.4 lint, hem CLI aracında hem değiştirilmiş renderer'da geçti. İki gerçek HTTP kaydı özgün PHP renderer'ından düzeltmeyle geçirildi. WordPress medya ve URL işlevleri bu yerel testte taklit edildi. TR ve EN için 11 bölüm sırası, kart sayıları, uyarı ve dört SSS, iki üçlü banner, 15 konu ve footer doğrulandı. Aynı düzenin ikinci kez uygulanmaması, iki ayrı konu bölümü bulunduğunda işlemin reddedilmesi ve premium verisi olmayan girdinin korunması da geçti. Görsel kabul Birol'a ait.
 
-## cPanel
 
-`r2-premium-onar.php` dosyasını cPanel Dosya Yöneticisi ile web kökü dışında `/home/hellomyt/r2-premium-onar.php` olarak kaydedin. Terminalde şu tek komutu çalıştırın.
+## 12 Aralık 2026 staging kabulü
 
-```sh
-php /home/hellomyt/r2-premium-onar.php
+Mevcut R2 korunarak uygulandı. Önce HMT-DUZCE-PLANNER-R2-BACKUP.ea7b82430cc9 manifestindeki dört yedek ve dört etkin dosya eşleşti. Staging kökü, veritabanı, adresler, wpjm_ ve blog_public=0 doğrulandı. PHP 8.3 lint geçti.
+
+- the_content 3001 içindeki geçici ölçüm TR ve EN için aynı sonucu verdi. tips, grid, district, topics, bottom, hero, alternate sırasıyla 1,1,1,0,1,1,1.
+- Kalıcı fark yalnız bridge satır 646. Tekil ve dengeli bölüm şartı korundu. Motor, JSON ve CSS değişmedi. Geçici ölçüm kaldırıldı.
+- Son HTTP 200 TR ve EN. Her birinde 11 bölüm sırası, bir form, kapak ve dört vitrin görseli, 3+2 ipucu, iki rota grubu, 3+3 banner kartı, dört SSS, uyarı ve 15 konu geçti.
+- Premium alanı olmayan Bartın TR form ve bölüm etiketlerinin önce ve sonra SHA-256 değeri aynı kaldı. `50ab0932a3fbbdcf1a2e6b8833fe7dbc4b0a693a651c30c9463836db54cca84c`
+- Snippet 11 pasif. 12 HMT Tatil Planlayici Final etkin ve global. wp_footer üzerinden hmtCreatePlanBtn arıyor. Yeni form hmtZCreatePlanBtn kullanıyor. the_content çakışması görülmedi. İkisi de korundu.
+- Son blog_public=0. Görsel kabul Birol'da. Rota ve sağlayıcı testleri tekrarlanmadı.
+
+## Geri dönüş
+
+Bu dal eski eklenti tabanını içerir. Tam paket kurulmaz. CLI aracı yalnız özgün R2 üzerinde çalışır. Yeniden çalıştırmayın.
+Yalnız staging için aşağıdaki komut etkin özet ve yedeği doğrulayarak tek PHP dosyasını geri alır. Sonrasında iki dilin sayfa önbelleğini yenileyin.
+
+```bash
+(
+set -eu
+a=/home/hellomyt/public_html/hmt-test/wp-content/plugins/hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge.php
+b=/home/hellomyt/HMT-R2-fix-c20af9b2ed769dd9/bridge.php
+test "$(realpath "$a")" = "$a"
+echo "0f81ee224f77e122d73e671038f3edd862ec8ecd028afee35623586edcac2253  $b" | sha256sum -c -
+t=$(mktemp "$(dirname "$a")/.restore.XXXXXXXX")
+trap 'rm -f "$t"' EXIT
+cp "$b" "$t"
+chmod --reference="$a" "$t"
+/opt/cpanel/ea-php83/root/usr/bin/php -l "$t"
+echo "6f842774de940496a219d758088d574f19d96be0d2b1b8bbac4634bb22f194be  $a" | sha256sum -c -
+mv "$t" "$a"
+cmp "$b" "$a"
+)
 ```
-
-Araç WordPress kökü, veritabanı, alan adı, noindex, etkin fonksiyonların dosyası ve özgün renderer'ı doğrular. Her yazımdan önce lint çalıştırır. Etkin PHP dosyasını web kökü dışında özel dizine yedekler ve yedeğin yoluyla SHA-256 değerini yazdırır. Geçici ölçümden sonra son PHP ile iki gerçek HTTP isteği yapar. Kapak ve vitrin görsellerini beklenen WordPress medya URL'leriyle karşılaştırır. Hata oluşursa kendi değişikliğini geri alır ve kaynak içeriğini doğrular. Eşzamanlı dış değişiklik algılanırsa yazmayı durdurur. Başarı çıktısında iki dil için ayrı HTTP kabul satırı bulunur. Sunucuya bu çalışma oturumundan yönetim erişimi sağlanamadığı için uygulama, sunucu yedeği ve son HTTP kabulü bekliyor.
-
-## Ek dar karşılaştırma
-
-Depodaki Bartın şehir JSON’unda `layout.premium` yok. Düzeltilmiş PHP fonksiyonuna bu kayıtla verilen HTML bayt düzeyinde aynı döndü. Eski Düzce snippet’inin güncel etkinlik kaydı ve kancaları bu oturumdan görülemedi. Çakışma kanıtı bulunmadığı için snippet üzerinde işlem yapılmadı.

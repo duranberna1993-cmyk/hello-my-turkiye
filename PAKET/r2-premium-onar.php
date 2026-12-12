@@ -102,6 +102,7 @@ function run_repair() {
     $lock = fopen('/home/hellomyt/.hmt-r2-repair.lock','c');
     need($lock && flock($lock, LOCK_EX | LOCK_NB), 'Another repair is active.');
     $old = file_get_contents($file);
+    need(hash('sha256',$old) === '0f81ee224f77e122d73e671038f3edd862ec8ecd028afee35623586edcac2253','Unexpected R2 source.');
     $renderer = file_get_contents('/home/hellomyt/HMT-PLANNER-R2.8e8qgjR8/HMT-DUZCE-TATIL-PLANI-R2/premium-renderer.php.txt');
     need(is_string($renderer) && hash('sha256',$renderer) === '5f851e07deb70e483cc5628348b8ba23d32a3010c4da7dcd37d1469367f4db92'
         && substr_count($old, trim($renderer)) === 1, 'Active renderer differs from original R2.');
@@ -112,6 +113,17 @@ function run_repair() {
         $media[] = array_filter([wp_get_attachment_image_url($id,'full'), wp_get_attachment_image_url($id,'large')]);
     }
     $urls = ['tr'=>$site.'/sehirler/duzce/?hmt_konu=holiday_planner','en'=>$site.'/en/cities/duzce/?hmt_konu=holiday_planner'];
+    $control = $site.'/sehirler/bartin/?hmt_konu=holiday_planner';
+    $data = json_decode(file_get_contents(dirname($file).'/assets/cities/bartin.json'),true,512,JSON_THROW_ON_ERROR);
+    need(is_array($data) && !isset($data['layout']['premium']), 'Invalid control');
+    $signature = static function () use ($control) {
+        $page = request_page($control,'');
+        need(!str_contains($page,'hmt-holiday-premium-v2') && !str_contains($page,'hmt-holiday-featured"'), 'Premium control');
+        preg_match_all('~<(?:section|header|footer|form|nav)\b[^>]*>~i',$page,$matches);
+        need(count($matches[0]) > 3 && substr_count($page,'id="hmtZCreatePlanBtn"') === 1, 'Control structure');
+        return hash('sha256',implode("\n",$matches[0]));
+    };
+    $before = $signature();
     $key = bin2hex(random_bytes(24));
     $gate = '    if (!$tips || !$grid || !$district || !$topics || !$bottom || !$hero) return $html;';
     $test = <<<'PHP'
@@ -129,6 +141,7 @@ PHP;
     echo "Yedek $backup SHA256 ".hash('sha256',$old)."\n";
     try {
         install_source($file,$old,$probe);
+        sleep(3);
         foreach ($urls as $lang=>$url) {
             $html = request_page($url,$key);
             need(preg_match_all('~<!-- hmt-r2-check:([01](?:,[01]){6}) -->~',$html,$m) === 1, "$lang filter probe missing or ambiguous");
@@ -136,11 +149,14 @@ PHP;
             need($m[1][0] === '1,1,1,0,1,1,1', "$lang different cause");
         }
         install_source($file,$probe,$fixed);
+        sleep(3);
         foreach ($urls as $lang=>$url) {
             do_action('litespeed_purge_url',$url);
             accept_page(request_page($url,''),$lang,$media);
             echo "$lang HTTP kabul: 11 bölüm, görseller ve sayılar geçti.\n";
         }
+        need($signature() === $before,'Control changed');
+        echo "Bartin TR structure unchanged $before\n";
         need(file_get_contents($file) === $fixed,'Final source drift.');
     } catch (Throwable $e) {
         $now = file_get_contents($file);
@@ -155,6 +171,9 @@ PHP;
 }
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     try {
+        $_SERVER['HTTP_HOST'] = $_SERVER['SERVER_NAME'] = 'staging.hellomyturkiye.com';
+        $_SERVER['HTTPS'] = 'on';
+        $_SERVER['REQUEST_URI'] = '/';
         require '/home/hellomyt/public_html/hmt-test/wp-load.php';
         run_repair();
     } catch (Throwable $e) { fwrite(STDERR,$e->getMessage()."\n"); exit(1); }
