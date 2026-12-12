@@ -44,12 +44,14 @@ final class HMT_IP_Topic_Pages {
             $map = get_option('hmt_ip_zonguldak_topic_pages', array());
             $id = absint($map[$lang][$topic] ?? 0);
         } else {
-            $tr = array('places'=>358, 'holiday_planner'=>392, 'events'=>374, 'restaurants'=>736,
+            // Düzce restaurants deliberately has no legacy child page: the hub ?hmt_konu=restaurants
+            // route is the only restaurant route, so the central directory and design layer stay in scope.
+            $tr = array('places'=>358, 'holiday_planner'=>392, 'events'=>374,
                 'accommodation'=>479, 'beaches'=>999, 'transport'=>370, 'history'=>1003, 'shopping'=>384,
                 'education'=>1028, 'medical'=>1158, 'pharmacies'=>1135, 'private_clinics'=>1144,
                 'dentistry'=>1140, 'psychology'=>1162, 'opticians'=>1151, 'hearing_aids'=>1155,
                 'economy'=>388, 'municipality'=>381, 'about'=>995);
-            $en = array('places'=>5037, 'holiday_planner'=>5038, 'restaurants'=>9059,
+            $en = array('places'=>5037, 'holiday_planner'=>5038,
                 'accommodation'=>9060, 'beaches'=>5039, 'history'=>5040, 'education'=>5041,
                 'economy'=>9064, 'about'=>5042);
             $id = ($lang === 'tr' ? $tr : $en)[$topic] ?? 0;

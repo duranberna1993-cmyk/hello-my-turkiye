@@ -40,8 +40,38 @@
       "en": null
     },
     "duzce": {
-      "tr": null,
-      "en": null
+      "tr": {
+        "title": "Düzce Restoranlar ve Lezzet Durakları",
+        "summary": "Düzce köftesi, Konuralp pirinci, Düzce acıkası ve Akçakoca’nın deniz sofralarını ilçelere göre keşfedin.",
+        "content": "Düzce köftesi, Konuralp pirinci, Düzce acıkası ve Akçakoca’nın deniz sofralarını ilçelere göre keşfedin. Coğrafi işaretli ürünlerin bir kısmı her menüde bulunmaz; gitmeden önce işletmeden teyit edin.",
+        "editorial_status": "approved",
+        "sections": [],
+        "sources": [
+          "https://duzce.ktb.gov.tr/TR-249197/cografi-isaretli-urunler.html",
+          "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html",
+          "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html",
+          "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html",
+          "https://duzce.ktb.gov.tr/TR-249203/konuralp-pirinci.html",
+          "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html",
+          "https://ci.turkpatent.gov.tr/veri-tabani?q=pirin%C3%A7&countryId=1&sort=name&dir=asc"
+        ]
+      },
+      "en": {
+        "title": "Duzce Restaurants and Food Stops",
+        "summary": "Discover Düzce köftesi, Konuralp rice, Düzce acıkası and the seafood tables of Akçakoca district by district.",
+        "content": "Discover Düzce köftesi, Konuralp rice, Düzce acıkası and the seafood tables of Akçakoca district by district. Not every registered local product appears on every menu; confirm with the business before you visit.",
+        "editorial_status": "approved",
+        "sections": [],
+        "sources": [
+          "https://duzce.ktb.gov.tr/TR-249197/cografi-isaretli-urunler.html",
+          "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html",
+          "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html",
+          "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html",
+          "https://duzce.ktb.gov.tr/TR-249203/konuralp-pirinci.html",
+          "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html",
+          "https://ci.turkpatent.gov.tr/veri-tabani?q=pirin%C3%A7&countryId=1&sort=name&dir=asc"
+        ]
+      }
     },
     "edirne": {
       "tr": null,
