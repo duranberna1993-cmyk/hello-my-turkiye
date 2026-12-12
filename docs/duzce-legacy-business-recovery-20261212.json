@@ -1,0 +1,5350 @@
+{
+  "status": "legacy_identity_recovery_not_importable",
+  "date": "2026-12-12",
+  "sources": {
+    "staging": "REST mekanlar, 350 published records; legacy metadata not REST-exposed",
+    "address_audit": "2026-12-11 staging read-only report Yapıştırılan metin(20261211-230859).txt, lines 60-383; matches city name tokens in adres/hmt_adres, not geographic validation",
+    "stay": "docs/duzce-accommodation-inventory-20261212.json",
+    "archived_pages": {
+      "name": "HMT-DUZCE-MEVCUT-VERI.json.gz",
+      "sha256": "a00467b185a1f6202e1f7203b4180e33bc75a4a0cdb901dd6f2ce498347e96e5",
+      "contains": "183 pages, 21 topic data files; no legacy custom-post metadata; TR 736/479 use shortcodes"
+    }
+  },
+  "counts": {
+    "restaurants": 350,
+    "accommodation": 85,
+    "restaurant_address_groups": {
+      "address_not_matched_hold": 115,
+      "duzce_text_match_review": 224,
+      "bolu_only_hold": 8,
+      "ambiguous_duzce_bolu_hold": 3
+    }
+  },
+  "guard": "Do not create listings from this document. Check actual addresses, taxonomy, eligibility, phone and media. Preserve IDs. Do not infer province from text match or title.",
+  "restaurants": [
+    {
+      "legacy_id": 571,
+      "post_type": "mekanlar",
+      "title": "Düzce Köftecisi",
+      "slug": "duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 572,
+      "post_type": "mekanlar",
+      "title": "Ali Galip Köftecisi",
+      "slug": "ali-galip-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 573,
+      "post_type": "mekanlar",
+      "title": "Közde Köfte",
+      "slug": "kozde-kofte",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 574,
+      "post_type": "mekanlar",
+      "title": "Lezzet Köftecisi",
+      "slug": "lezzet-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 575,
+      "post_type": "mekanlar",
+      "title": "Şefim Pideli Köfte",
+      "slug": "sefim-pideli-kofte",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 576,
+      "post_type": "mekanlar",
+      "title": "Merkez Köftecisi",
+      "slug": "merkez-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 577,
+      "post_type": "mekanlar",
+      "title": "Akçaabat Köftecisi",
+      "slug": "akcaabat-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 578,
+      "post_type": "mekanlar",
+      "title": "Köfteci Yusuf",
+      "slug": "kofteci-yusuf",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 579,
+      "post_type": "mekanlar",
+      "title": "ANKA DÖNER",
+      "slug": "anka-doner",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 580,
+      "post_type": "mekanlar",
+      "title": "Hot Döner Düzce",
+      "slug": "hot-doner-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 581,
+      "post_type": "mekanlar",
+      "title": "Öncü Döner Düzce Şerefiye",
+      "slug": "oncu-doner-duzce-serefiye",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 582,
+      "post_type": "mekanlar",
+      "title": "Hanzade Döner",
+      "slug": "hanzade-doner",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 583,
+      "post_type": "mekanlar",
+      "title": "Ekrem Coşkun Döner Merkez Şube",
+      "slug": "ekrem-coskun-doner-merkez-sube",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 584,
+      "post_type": "mekanlar",
+      "title": "TERCİH PİDE LAHMACUN SALONU",
+      "slug": "tercih-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 585,
+      "post_type": "mekanlar",
+      "title": "Doğu Pide",
+      "slug": "dogu-pide",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 586,
+      "post_type": "mekanlar",
+      "title": "İstanbul Kır Pidesi Düzce Merkez",
+      "slug": "istanbul-kir-pidesi-duzce-merkez",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 587,
+      "post_type": "mekanlar",
+      "title": "Enfes Pide ve Lahmacun Salonu Düzce",
+      "slug": "enfes-pide-ve-lahmacun-salonu-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 588,
+      "post_type": "mekanlar",
+      "title": "ÇISS PİDE &#038; LAHMACUN",
+      "slug": "ciss-pide-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 589,
+      "post_type": "mekanlar",
+      "title": "ACARZADE KEBAP &#038; TEPSİ ET &#038; LAHMACUN",
+      "slug": "acarzade-kebap-tepsi-et-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 590,
+      "post_type": "mekanlar",
+      "title": "Gaziantepli Hasan Usta Kebapçısı",
+      "slug": "gaziantepli-hasan-usta-kebapcisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 591,
+      "post_type": "mekanlar",
+      "title": "Sofram Kebap",
+      "slug": "sofram-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 592,
+      "post_type": "mekanlar",
+      "title": "Gani Kebap",
+      "slug": "gani-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 593,
+      "post_type": "mekanlar",
+      "title": "Keyf-i Balık Restaurant",
+      "slug": "keyf-i-balik-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 594,
+      "post_type": "mekanlar",
+      "title": "As Balık Lokantası",
+      "slug": "as-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 595,
+      "post_type": "mekanlar",
+      "title": "Cadde balık düzce",
+      "slug": "cadde-balik-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 596,
+      "post_type": "mekanlar",
+      "title": "Balıkçı Hayri",
+      "slug": "balikci-hayri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 597,
+      "post_type": "mekanlar",
+      "title": "Gani Gastrocafe",
+      "slug": "gani-gastrocafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 598,
+      "post_type": "mekanlar",
+      "title": "Vadi Coffee Chocolate &#8211; Düzce",
+      "slug": "vadi-coffee-chocolate-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 599,
+      "post_type": "mekanlar",
+      "title": "Agama Coffee Roastery",
+      "slug": "agama-coffee-roastery",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 600,
+      "post_type": "mekanlar",
+      "title": "Nevada Coffee",
+      "slug": "nevada-coffee",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 601,
+      "post_type": "mekanlar",
+      "title": "Espressolab Düzce",
+      "slug": "espressolab-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 602,
+      "post_type": "mekanlar",
+      "title": "Creme Coffee Cake",
+      "slug": "creme-coffee-cake",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 603,
+      "post_type": "mekanlar",
+      "title": "Pastacı Bistro",
+      "slug": "pastaci-bistro",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 604,
+      "post_type": "mekanlar",
+      "title": "Aden Pasta",
+      "slug": "aden-pasta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 605,
+      "post_type": "mekanlar",
+      "title": "Fülle Coffee &#038; Dessert",
+      "slug": "fulle-coffee-dessert",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 606,
+      "post_type": "mekanlar",
+      "title": "Kıvam Künefe &#038; Katmer",
+      "slug": "kivam-kunefe-katmer",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 607,
+      "post_type": "mekanlar",
+      "title": "Binef At Çiftliği",
+      "slug": "binef-at-ciftligi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 608,
+      "post_type": "mekanlar",
+      "title": "Kahvaltı Evi-Düzce Belediye Tesisleri",
+      "slug": "kahvalti-evi-duzce-belediye-tesisleri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 609,
+      "post_type": "mekanlar",
+      "title": "Pasta Fresca",
+      "slug": "pasta-fresca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 610,
+      "post_type": "mekanlar",
+      "title": "Happy Moon&#8217;s Düzce",
+      "slug": "happy-moons-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 611,
+      "post_type": "mekanlar",
+      "title": "Maka Cheese",
+      "slug": "maka-cheese",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 612,
+      "post_type": "mekanlar",
+      "title": "Humhumbees Düzce",
+      "slug": "humhumbees-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 613,
+      "post_type": "mekanlar",
+      "title": "Bulvar Pide",
+      "slug": "bulvar-pide",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 614,
+      "post_type": "mekanlar",
+      "title": "Afet Döner",
+      "slug": "afet-doner",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 615,
+      "post_type": "mekanlar",
+      "title": "Mavi Köşe",
+      "slug": "mavi-kose",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 616,
+      "post_type": "mekanlar",
+      "title": "Özhacıoğlu Pide Kebap",
+      "slug": "ozhacioglu-pide-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 617,
+      "post_type": "mekanlar",
+      "title": "Starbucks Düzce Merkez",
+      "slug": "starbucks-duzce-merkez",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 618,
+      "post_type": "mekanlar",
+      "title": "Mado Düzce",
+      "slug": "mado-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 619,
+      "post_type": "mekanlar",
+      "title": "Chocolabs Düzce",
+      "slug": "chocolabs-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 620,
+      "post_type": "mekanlar",
+      "title": "Abant Kahvecisi",
+      "slug": "abant-kahvecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 621,
+      "post_type": "mekanlar",
+      "title": "Alaçatı Muhallebicisi",
+      "slug": "alacati-muhallebicisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 622,
+      "post_type": "mekanlar",
+      "title": "Kusursuz Kafe",
+      "slug": "kusursuz-kafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 623,
+      "post_type": "mekanlar",
+      "title": "Rumeli Kebapçısı 1933",
+      "slug": "rumeli-kebapcisi-1933",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 624,
+      "post_type": "mekanlar",
+      "title": "Düzce Gece Dönercisi",
+      "slug": "duzce-gece-donercisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 625,
+      "post_type": "mekanlar",
+      "title": "Pasaport Pizza Düzce",
+      "slug": "pasaport-pizza-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 626,
+      "post_type": "mekanlar",
+      "title": "Komagene Etsiz Çiğ Köfte",
+      "slug": "komagene-etsiz-cig-kofte",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 627,
+      "post_type": "mekanlar",
+      "title": "Oses Çiğ Köfte Merkez",
+      "slug": "oses-cig-kofte-merkez",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 628,
+      "post_type": "mekanlar",
+      "title": "Tıkıntı Pizza Düzce",
+      "slug": "tikinti-pizza-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 629,
+      "post_type": "mekanlar",
+      "title": "Karamelim Pastanesi",
+      "slug": "karamelim-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 630,
+      "post_type": "mekanlar",
+      "title": "Cihat Burgers",
+      "slug": "cihat-burgers",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 631,
+      "post_type": "mekanlar",
+      "title": "Dayı Kürek Lahmacun",
+      "slug": "dayi-kurek-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 632,
+      "post_type": "mekanlar",
+      "title": "Dürüm Park",
+      "slug": "durum-park",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 633,
+      "post_type": "mekanlar",
+      "title": "Halil İbrahim Sofrası",
+      "slug": "halil-ibrahim-sofrasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 634,
+      "post_type": "mekanlar",
+      "title": "Hoşgör Ocakbaşı",
+      "slug": "hosgor-ocakbasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 635,
+      "post_type": "mekanlar",
+      "title": "Mutfak Sanatları Merkezi",
+      "slug": "mutfak-sanatlari-merkezi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 636,
+      "post_type": "mekanlar",
+      "title": "Şeff Burger",
+      "slug": "seff-burger",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 637,
+      "post_type": "mekanlar",
+      "title": "Sokak Sandviç",
+      "slug": "sokak-sandvic",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 638,
+      "post_type": "mekanlar",
+      "title": "Yamaçlar Et Lokantası",
+      "slug": "yamaclar-et-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 639,
+      "post_type": "mekanlar",
+      "title": "Boston Drink &#038; Dessert",
+      "slug": "boston-drink-dessert",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 640,
+      "post_type": "mekanlar",
+      "title": "Çikolata Evim",
+      "slug": "cikolata-evim",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 641,
+      "post_type": "mekanlar",
+      "title": "Demlik Düzce",
+      "slug": "demlik-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 642,
+      "post_type": "mekanlar",
+      "title": "Egeli Kahvecisi",
+      "slug": "egeli-kahvecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 643,
+      "post_type": "mekanlar",
+      "title": "Happy Moon&#8217;s",
+      "slug": "happy-moons",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 644,
+      "post_type": "mekanlar",
+      "title": "Yemen Kahvesi",
+      "slug": "yemen-kahvesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 645,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Meşhur Efendi",
+      "slug": "durumcu-meshur-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 646,
+      "post_type": "mekanlar",
+      "title": "Meşhur Pastanesi",
+      "slug": "meshur-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 647,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Kebap Dünyası",
+      "slug": "karadeniz-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 648,
+      "post_type": "mekanlar",
+      "title": "Tarihi Pastanesi",
+      "slug": "tarihi-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 649,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Yöresel Efendi",
+      "slug": "durumcu-yoresel-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 650,
+      "post_type": "mekanlar",
+      "title": "Has Burger &#038; Pizza",
+      "slug": "has-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 651,
+      "post_type": "mekanlar",
+      "title": "Has Kebap Dünyası",
+      "slug": "has-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 652,
+      "post_type": "mekanlar",
+      "title": "Yöresel Döner Salonu",
+      "slug": "yoresel-doner-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 653,
+      "post_type": "mekanlar",
+      "title": "Melen Balık Yeri",
+      "slug": "melen-balik-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 654,
+      "post_type": "mekanlar",
+      "title": "Melen Balık Lokantası",
+      "slug": "melen-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 655,
+      "post_type": "mekanlar",
+      "title": "Cafe de Yöresel",
+      "slug": "cafe-de-yoresel",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 656,
+      "post_type": "mekanlar",
+      "title": "Yöresel Köy Kahvaltısı",
+      "slug": "yoresel-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 657,
+      "post_type": "mekanlar",
+      "title": "Hakiki Burger &#038; Pizza",
+      "slug": "hakiki-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 658,
+      "post_type": "mekanlar",
+      "title": "Öz Kebap Dünyası",
+      "slug": "oz-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 659,
+      "post_type": "mekanlar",
+      "title": "Yöresel Pide &#038; Lahmacun Yeri",
+      "slug": "yoresel-pide-lahmacun-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 660,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Balık Evi",
+      "slug": "karadeniz-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 661,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Hakiki Efendi",
+      "slug": "durumcu-hakiki-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 662,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Pide &#038; Lahmacun Restoranı",
+      "slug": "karadeniz-pide-lahmacun-restorani",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 663,
+      "post_type": "mekanlar",
+      "title": "Tarihi Pide &#038; Lahmacun Lokantası",
+      "slug": "tarihi-pide-lahmacun-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 664,
+      "post_type": "mekanlar",
+      "title": "Meşhur Köy Kahvaltısı",
+      "slug": "meshur-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 665,
+      "post_type": "mekanlar",
+      "title": "Düzce Kebap Dünyası",
+      "slug": "duzce-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 666,
+      "post_type": "mekanlar",
+      "title": "Öz Pide &#038; Lahmacun Usta",
+      "slug": "oz-pide-lahmacun-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 667,
+      "post_type": "mekanlar",
+      "title": "Yöresel Balık Evi",
+      "slug": "yoresel-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 668,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Burger &#038; Pizza",
+      "slug": "kardesler-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 669,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Köy Kahvaltısı",
+      "slug": "kardesler-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 670,
+      "post_type": "mekanlar",
+      "title": "Meşhur Döner Evi",
+      "slug": "meshur-doner-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 671,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Burger &#038; Pizza",
+      "slug": "gaziantep-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 672,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Köy Kahvaltısı",
+      "slug": "karadeniz-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 673,
+      "post_type": "mekanlar",
+      "title": "Yöresel Kebap Dünyası",
+      "slug": "yoresel-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 674,
+      "post_type": "mekanlar",
+      "title": "Hakiki Köy Kahvaltısı",
+      "slug": "hakiki-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 675,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Pide &#038; Lahmacun Salonu",
+      "slug": "kardesler-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 676,
+      "post_type": "mekanlar",
+      "title": "Cafe de Meşhur",
+      "slug": "cafe-de-meshur",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 677,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Kardeşler Efendi",
+      "slug": "durumcu-kardesler-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 678,
+      "post_type": "mekanlar",
+      "title": "Tarihi Burger &#038; Pizza",
+      "slug": "tarihi-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 679,
+      "post_type": "mekanlar",
+      "title": "Öz Pastanesi",
+      "slug": "oz-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 680,
+      "post_type": "mekanlar",
+      "title": "Düzce Köy Kahvaltısı",
+      "slug": "duzce-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 681,
+      "post_type": "mekanlar",
+      "title": "Tarihi Pide &#038; Lahmacun Restoranı",
+      "slug": "tarihi-pide-lahmacun-restorani",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 682,
+      "post_type": "mekanlar",
+      "title": "Melen Balık Usta",
+      "slug": "melen-balik-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 683,
+      "post_type": "mekanlar",
+      "title": "Has Balık Evi",
+      "slug": "has-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 684,
+      "post_type": "mekanlar",
+      "title": "Hakiki Kebap Dünyası",
+      "slug": "hakiki-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 685,
+      "post_type": "mekanlar",
+      "title": "Hakiki Pastanesi",
+      "slug": "hakiki-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 686,
+      "post_type": "mekanlar",
+      "title": "Has Düzce Köftecisi",
+      "slug": "has-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 687,
+      "post_type": "mekanlar",
+      "title": "Tarihi Düzce Köftecisi",
+      "slug": "tarihi-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 688,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Pide &#038; Lahmacun Lokantası",
+      "slug": "kardesler-pide-lahmacun-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 689,
+      "post_type": "mekanlar",
+      "title": "Tarihi Pide &#038; Lahmacun Evi",
+      "slug": "tarihi-pide-lahmacun-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 690,
+      "post_type": "mekanlar",
+      "title": "Has Pide &#038; Lahmacun Evi",
+      "slug": "has-pide-lahmacun-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 691,
+      "post_type": "mekanlar",
+      "title": "Tarihi Köy Kahvaltısı",
+      "slug": "tarihi-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 692,
+      "post_type": "mekanlar",
+      "title": "Düzce Pide &#038; Lahmacun Salonu",
+      "slug": "duzce-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 693,
+      "post_type": "mekanlar",
+      "title": "Düzce Pastanesi",
+      "slug": "duzce-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 694,
+      "post_type": "mekanlar",
+      "title": "Yöresel Düzce Köftecisi",
+      "slug": "yoresel-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 695,
+      "post_type": "mekanlar",
+      "title": "Has Pastanesi",
+      "slug": "has-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 696,
+      "post_type": "mekanlar",
+      "title": "Yöresel Pastanesi",
+      "slug": "yoresel-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 697,
+      "post_type": "mekanlar",
+      "title": "Meşhur Burger &#038; Pizza",
+      "slug": "meshur-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 698,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Köy Kahvaltısı",
+      "slug": "gaziantep-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 699,
+      "post_type": "mekanlar",
+      "title": "Meşhur Pide &#038; Lahmacun Restoranı",
+      "slug": "meshur-pide-lahmacun-restorani",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": true
+      },
+      "state": "bolu_only_hold"
+    },
+    {
+      "legacy_id": 700,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Pastanesi",
+      "slug": "gaziantep-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 701,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Pastanesi",
+      "slug": "kardesler-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 702,
+      "post_type": "mekanlar",
+      "title": "Düzce Burger &#038; Pizza",
+      "slug": "duzce-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 703,
+      "post_type": "mekanlar",
+      "title": "Meşhur Pide &#038; Lahmacun Salonu",
+      "slug": "meshur-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 704,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Gaziantep Efendi",
+      "slug": "durumcu-gaziantep-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 705,
+      "post_type": "mekanlar",
+      "title": "Köfteci Meşhur Usta",
+      "slug": "kofteci-meshur-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 706,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Düzce Efendi",
+      "slug": "durumcu-duzce-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 707,
+      "post_type": "mekanlar",
+      "title": "The Has Coffee",
+      "slug": "the-has-coffee",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 708,
+      "post_type": "mekanlar",
+      "title": "Yöresel Pide &#038; Lahmacun Lokantası",
+      "slug": "yoresel-pide-lahmacun-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 709,
+      "post_type": "mekanlar",
+      "title": "Tarihi Balık Evi",
+      "slug": "tarihi-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 710,
+      "post_type": "mekanlar",
+      "title": "Cafe de Öz",
+      "slug": "cafe-de-oz",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 711,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Düzce Köftecisi",
+      "slug": "karadeniz-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 712,
+      "post_type": "mekanlar",
+      "title": "The Gaziantep Coffee",
+      "slug": "the-gaziantep-coffee",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 713,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Döner Salonu",
+      "slug": "kardesler-doner-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 714,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Kebap Dünyası",
+      "slug": "gaziantep-kebap-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 715,
+      "post_type": "mekanlar",
+      "title": "Has Köy Kahvaltısı",
+      "slug": "has-koy-kahvaltisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 716,
+      "post_type": "mekanlar",
+      "title": "Has Döner Evi",
+      "slug": "has-doner-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 717,
+      "post_type": "mekanlar",
+      "title": "Melen Balık Evi",
+      "slug": "melen-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 718,
+      "post_type": "mekanlar",
+      "title": "Köfteci Yöresel Usta",
+      "slug": "kofteci-yoresel-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 719,
+      "post_type": "mekanlar",
+      "title": "Hakiki Pide &#038; Lahmacun Lokantası",
+      "slug": "hakiki-pide-lahmacun-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 720,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Balık Evi",
+      "slug": "gaziantep-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 721,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Döner Usta",
+      "slug": "kardesler-doner-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 722,
+      "post_type": "mekanlar",
+      "title": "Köfteci Öz Usta",
+      "slug": "kofteci-oz-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 723,
+      "post_type": "mekanlar",
+      "title": "Dürümcü Öz Efendi",
+      "slug": "durumcu-oz-efendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 724,
+      "post_type": "mekanlar",
+      "title": "Köfteci Gaziantep Usta",
+      "slug": "kofteci-gaziantep-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 725,
+      "post_type": "mekanlar",
+      "title": "Köfteci Karadeniz Usta",
+      "slug": "kofteci-karadeniz-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 726,
+      "post_type": "mekanlar",
+      "title": "Kardeşler Düzce Köftecisi",
+      "slug": "kardesler-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 727,
+      "post_type": "mekanlar",
+      "title": "Köfteci Düzce Usta",
+      "slug": "kofteci-duzce-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 728,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Pide &#038; Lahmacun Usta",
+      "slug": "gaziantep-pide-lahmacun-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 729,
+      "post_type": "mekanlar",
+      "title": "Has Pide &#038; Lahmacun Salonu",
+      "slug": "has-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 730,
+      "post_type": "mekanlar",
+      "title": "Melen Balık Salonu",
+      "slug": "melen-balik-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 731,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Burger &#038; Pizza",
+      "slug": "karadeniz-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 732,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Pide &#038; Lahmacun Restoranı",
+      "slug": "gaziantep-pide-lahmacun-restorani",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 733,
+      "post_type": "mekanlar",
+      "title": "Yöresel Pide &#038; Lahmacun Usta",
+      "slug": "yoresel-pide-lahmacun-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 734,
+      "post_type": "mekanlar",
+      "title": "Yöresel Burger &#038; Pizza",
+      "slug": "yoresel-burger-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 735,
+      "post_type": "mekanlar",
+      "title": "Düzce Düzce Köftecisi",
+      "slug": "duzce-duzce-koftecisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": false,
+        "bolu": false
+      },
+      "state": "address_not_matched_hold"
+    },
+    {
+      "legacy_id": 764,
+      "post_type": "mekanlar",
+      "title": "ÖZKARDEŞLER LOKANTA",
+      "slug": "ozkardesler-lokanta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 765,
+      "post_type": "mekanlar",
+      "title": "Bolu Kardeşler Lokantası",
+      "slug": "bolu-kardesler-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 766,
+      "post_type": "mekanlar",
+      "title": "ÖMÜR LOKANTASI",
+      "slug": "omur-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 767,
+      "post_type": "mekanlar",
+      "title": "Hanımeli Mutfağı",
+      "slug": "hanimeli-mutfagi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 768,
+      "post_type": "mekanlar",
+      "title": "Çetinkaya Aile Lokantası",
+      "slug": "cetinkaya-aile-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 769,
+      "post_type": "mekanlar",
+      "title": "Bizim Ev",
+      "slug": "bizim-ev",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 770,
+      "post_type": "mekanlar",
+      "title": "FATMA DEMİRCİ&#8217;NİN Yeri",
+      "slug": "fatma-demircinin-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 771,
+      "post_type": "mekanlar",
+      "title": "Gönül Sofrası",
+      "slug": "gonul-sofrasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 772,
+      "post_type": "mekanlar",
+      "title": "Saklı Bahçe",
+      "slug": "sakli-bahce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 773,
+      "post_type": "mekanlar",
+      "title": "Akçakoca Belediyesi Memurlar ve Emekliler Lokali",
+      "slug": "akcakoca-belediyesi-memurlar-ve-emekliler-lokali",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 774,
+      "post_type": "mekanlar",
+      "title": "Hatay Kebap Evi",
+      "slug": "hatay-kebap-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 775,
+      "post_type": "mekanlar",
+      "title": "Öz Adana Kebap 5",
+      "slug": "oz-adana-kebap-5",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 776,
+      "post_type": "mekanlar",
+      "title": "Beyzade Kebap",
+      "slug": "beyzade-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 777,
+      "post_type": "mekanlar",
+      "title": "Mengen Sofrası Kebap 14",
+      "slug": "mengen-sofrasi-kebap-14",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 778,
+      "post_type": "mekanlar",
+      "title": "TAŞ FIRIN LAHMACUN PİDE KEBAP",
+      "slug": "tas-firin-lahmacun-pide-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 779,
+      "post_type": "mekanlar",
+      "title": "Gaziantep Pide Kebap Lahmacun Salonu",
+      "slug": "gaziantep-pide-kebap-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 780,
+      "post_type": "mekanlar",
+      "title": "Cennet Kebap Pide",
+      "slug": "cennet-kebap-pide",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 781,
+      "post_type": "mekanlar",
+      "title": "İSKENDEROĞLU STEAK(ET)VE BALIK",
+      "slug": "iskenderoglu-steaketve-balik",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 782,
+      "post_type": "mekanlar",
+      "title": "Efsane Kokoreç Izgara",
+      "slug": "efsane-kokorec-izgara",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 783,
+      "post_type": "mekanlar",
+      "title": "Köz&#8217;de Katık &#038; Izgara",
+      "slug": "kozde-katik-izgara",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 784,
+      "post_type": "mekanlar",
+      "title": "Ali Baba Pide Ve Lahmacun Salonu",
+      "slug": "ali-baba-pide-ve-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 785,
+      "post_type": "mekanlar",
+      "title": "Emret Pide Akçakoca",
+      "slug": "emret-pide-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 786,
+      "post_type": "mekanlar",
+      "title": "Akçakoca Yöresel Mancarlı Pide Sevgi Sofrası",
+      "slug": "akcakoca-yoresel-mancarli-pide-sevgi-sofrasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 787,
+      "post_type": "mekanlar",
+      "title": "Tarihi Bafra Pidecisi Akçakoca",
+      "slug": "tarihi-bafra-pidecisi-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 788,
+      "post_type": "mekanlar",
+      "title": "Karadeniz Pide-Kebap Salonu",
+      "slug": "karadeniz-pide-kebap-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 789,
+      "post_type": "mekanlar",
+      "title": "Kantin Pide Lahmacun Salonu",
+      "slug": "kantin-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 790,
+      "post_type": "mekanlar",
+      "title": "EFSANE PİDE LAHMACUN SULU YEMEK SALONU",
+      "slug": "efsane-pide-lahmacun-sulu-yemek-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 791,
+      "post_type": "mekanlar",
+      "title": "ASİL DÖNER &#038; PİDE LAHMACUN",
+      "slug": "asil-doner-pide-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 792,
+      "post_type": "mekanlar",
+      "title": "Hello Pide Bilgehan&#8217;ın Yeri",
+      "slug": "hello-pide-bilgehanin-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 793,
+      "post_type": "mekanlar",
+      "title": "Teoman Pide Lahmacun",
+      "slug": "teoman-pide-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 794,
+      "post_type": "mekanlar",
+      "title": "Hamsi Balık Lokantası-Akçakoca",
+      "slug": "hamsi-balik-lokantasi-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 795,
+      "post_type": "mekanlar",
+      "title": "AKÇAKOCA BALIK EVİ",
+      "slug": "akcakoca-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 796,
+      "post_type": "mekanlar",
+      "title": "Çapa Restoran",
+      "slug": "capa-restoran",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 797,
+      "post_type": "mekanlar",
+      "title": "Boğaziçi Restaurant",
+      "slug": "bogazici-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 798,
+      "post_type": "mekanlar",
+      "title": "Kamelya Restaurant",
+      "slug": "kamelya-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 799,
+      "post_type": "mekanlar",
+      "title": "Kuzine Restaurant Akçakoca",
+      "slug": "kuzine-restaurant-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 800,
+      "post_type": "mekanlar",
+      "title": "Akçakoca Lakerda Balık Lokantası",
+      "slug": "akcakoca-lakerda-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 801,
+      "post_type": "mekanlar",
+      "title": "Akçakoca Dalyan Balık Lokantası",
+      "slug": "akcakoca-dalyan-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 802,
+      "post_type": "mekanlar",
+      "title": "Akya Balık",
+      "slug": "akya-balik",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 803,
+      "post_type": "mekanlar",
+      "title": "Mustafanın Yeri Balık Ekmek",
+      "slug": "mustafanin-yeri-balik-ekmek",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 804,
+      "post_type": "mekanlar",
+      "title": "Tanjunun Yeri Balık Evi",
+      "slug": "tanjunun-yeri-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 805,
+      "post_type": "mekanlar",
+      "title": "Yılmazın Yeri Balık Lokantası",
+      "slug": "yilmazin-yeri-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 806,
+      "post_type": "mekanlar",
+      "title": "ÇARŞI DALYAN BALIK EVİ",
+      "slug": "carsi-dalyan-balik-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 807,
+      "post_type": "mekanlar",
+      "title": "Şampiyon Midyeci Şenol Usta",
+      "slug": "sampiyon-midyeci-senol-usta",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 808,
+      "post_type": "mekanlar",
+      "title": "Akbey Balık Restoran",
+      "slug": "akbey-balik-restoran",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 809,
+      "post_type": "mekanlar",
+      "title": "Sürüm Fastfood",
+      "slug": "surum-fastfood",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 810,
+      "post_type": "mekanlar",
+      "title": "Burger King &#8211; Düzce",
+      "slug": "burger-king-duzce",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 811,
+      "post_type": "mekanlar",
+      "title": "Cadde Kumpir Waffle",
+      "slug": "cadde-kumpir-waffle",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 812,
+      "post_type": "mekanlar",
+      "title": "Konak Fast Food",
+      "slug": "konak-fast-food",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 813,
+      "post_type": "mekanlar",
+      "title": "The Box",
+      "slug": "the-box",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 814,
+      "post_type": "mekanlar",
+      "title": "Mae Coffee and Food Premium Restoran &#038; Cafe",
+      "slug": "mae-coffee-and-food-premium-restoran-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 815,
+      "post_type": "mekanlar",
+      "title": "Alesta Burger Sapak",
+      "slug": "alesta-burger-sapak",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 816,
+      "post_type": "mekanlar",
+      "title": "Mis Döner Fast Food",
+      "slug": "mis-doner-fast-food",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 817,
+      "post_type": "mekanlar",
+      "title": "Domino&#8217;s Pizza Akçakoca",
+      "slug": "dominos-pizza-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 818,
+      "post_type": "mekanlar",
+      "title": "Cenoa Coffee &#038; Eatery",
+      "slug": "cenoa-coffee-eatery",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 819,
+      "post_type": "mekanlar",
+      "title": "Pizza Devri",
+      "slug": "pizza-devri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 820,
+      "post_type": "mekanlar",
+      "title": "High Five PPS",
+      "slug": "high-five-pps",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 821,
+      "post_type": "mekanlar",
+      "title": "Jojo Pizza",
+      "slug": "jojo-pizza",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 822,
+      "post_type": "mekanlar",
+      "title": "Köşem Pizza &#038; Pide",
+      "slug": "kosem-pizza-pide",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 823,
+      "post_type": "mekanlar",
+      "title": "Pizza Love U",
+      "slug": "pizza-love-u",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 824,
+      "post_type": "mekanlar",
+      "title": "Teona Trattoria Restaurant",
+      "slug": "teona-trattoria-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 825,
+      "post_type": "mekanlar",
+      "title": "Sushisel",
+      "slug": "sushisel",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 826,
+      "post_type": "mekanlar",
+      "title": "Alesta Bistro",
+      "slug": "alesta-bistro",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 827,
+      "post_type": "mekanlar",
+      "title": "Tacos Dünyası",
+      "slug": "tacos-dunyasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 828,
+      "post_type": "mekanlar",
+      "title": "Gümüş Konak | Akçakoca Kahvaltı &#038; Yöresel Lezzetler",
+      "slug": "gumus-konak-akcakoca-kahvalti-yoresel-lezzetler",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 829,
+      "post_type": "mekanlar",
+      "title": "TUTA’s-te | Akçakoca Kahvaltı Cafe&#038;Restaurant",
+      "slug": "tutas-te-akcakoca-kahvalti-caferestaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 830,
+      "post_type": "mekanlar",
+      "title": "Çınar Altı Gözleme Cafe",
+      "slug": "cinar-alti-gozleme-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 831,
+      "post_type": "mekanlar",
+      "title": "1010 Cafe Bistro",
+      "slug": "1010-cafe-bistro",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 832,
+      "post_type": "mekanlar",
+      "title": "Coffee Port",
+      "slug": "coffee-port",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 833,
+      "post_type": "mekanlar",
+      "title": "Cancan Pastanesi",
+      "slug": "cancan-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 834,
+      "post_type": "mekanlar",
+      "title": "NANPARE BAKERY",
+      "slug": "nanpare-bakery",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 835,
+      "post_type": "mekanlar",
+      "title": "Döner XL Akçakoca",
+      "slug": "doner-xl-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 836,
+      "post_type": "mekanlar",
+      "title": "Pasaj Döner Akçakoca",
+      "slug": "pasaj-doner-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 837,
+      "post_type": "mekanlar",
+      "title": "KOMAGENE ÇİĞ KÖFTE AKÇAKOCA",
+      "slug": "komagene-cig-kofte-akcakoca",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 838,
+      "post_type": "mekanlar",
+      "title": "Yılmaz Ekmek Köy Ekmeği",
+      "slug": "yilmaz-ekmek-koy-ekmegi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 839,
+      "post_type": "mekanlar",
+      "title": "Zigana Ekmek PİDE &#038; Unlu Mamüller",
+      "slug": "zigana-ekmek-pide-unlu-mamuller",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 840,
+      "post_type": "mekanlar",
+      "title": "İnciraltı Mancarlı Pide ve Yöresel Ürünler",
+      "slug": "inciralti-mancarli-pide-ve-yoresel-urunler",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 841,
+      "post_type": "mekanlar",
+      "title": "Osmanlı Mancarlı Pide Evi",
+      "slug": "osmanli-mancarli-pide-evi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 842,
+      "post_type": "mekanlar",
+      "title": "Aydın Ustanın Yeri",
+      "slug": "aydin-ustanin-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 843,
+      "post_type": "mekanlar",
+      "title": "Karagüzel Lokantası",
+      "slug": "karaguzel-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 844,
+      "post_type": "mekanlar",
+      "title": "Marmara Lokantası",
+      "slug": "marmara-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 845,
+      "post_type": "mekanlar",
+      "title": "Merkez Lokantası",
+      "slug": "merkez-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 846,
+      "post_type": "mekanlar",
+      "title": "Kaya Yemek Salonu",
+      "slug": "kaya-yemek-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 847,
+      "post_type": "mekanlar",
+      "title": "Tuncel Lokantası",
+      "slug": "tuncel-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 848,
+      "post_type": "mekanlar",
+      "title": "Demirel Kardeşler Lokantası",
+      "slug": "demirel-kardesler-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 849,
+      "post_type": "mekanlar",
+      "title": "Erdoğan Kardeşler Lokantası",
+      "slug": "erdogan-kardesler-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 850,
+      "post_type": "mekanlar",
+      "title": "Sıla Yemek Lokantası",
+      "slug": "sila-yemek-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 851,
+      "post_type": "mekanlar",
+      "title": "Huzur Kebap",
+      "slug": "huzur-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 852,
+      "post_type": "mekanlar",
+      "title": "Sezer&#8217;in Yeri Gözleme&#038;Izgara",
+      "slug": "sezerin-yeri-gozlemeizgara",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 853,
+      "post_type": "mekanlar",
+      "title": "Tadim Döner",
+      "slug": "tadim-doner",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 854,
+      "post_type": "mekanlar",
+      "title": "Yılgın Döner",
+      "slug": "yilgin-doner",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 855,
+      "post_type": "mekanlar",
+      "title": "CANERİN YERİ",
+      "slug": "canerin-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 856,
+      "post_type": "mekanlar",
+      "title": "Alâ Cafe Restaurant",
+      "slug": "ala-cafe-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 857,
+      "post_type": "mekanlar",
+      "title": "Park Cafe Bistro",
+      "slug": "park-cafe-bistro",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 858,
+      "post_type": "mekanlar",
+      "title": "Yildiz Cafe &#038; Market",
+      "slug": "yildiz-cafe-market",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 859,
+      "post_type": "mekanlar",
+      "title": "Kalayci Kiraathanesi",
+      "slug": "kalayci-kiraathanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 860,
+      "post_type": "mekanlar",
+      "title": "oTLu BaHÇe Cafeterya",
+      "slug": "otlu-bahce-cafeterya",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 861,
+      "post_type": "mekanlar",
+      "title": "Aktaş Pastanesi",
+      "slug": "aktas-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 862,
+      "post_type": "mekanlar",
+      "title": "Uğur Pastanesi",
+      "slug": "ugur-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 863,
+      "post_type": "mekanlar",
+      "title": "Orman Ürünleri Çınar Pastanesi",
+      "slug": "orman-urunleri-cinar-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 864,
+      "post_type": "mekanlar",
+      "title": "Bereket Eket Ekmek Fırını",
+      "slug": "bereket-eket-ekmek-firini",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 865,
+      "post_type": "mekanlar",
+      "title": "Ekmek Teknesi Odun Ekmeği",
+      "slug": "ekmek-teknesi-odun-ekmegi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 866,
+      "post_type": "mekanlar",
+      "title": "Aydin Ekmek",
+      "slug": "aydin-ekmek",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 867,
+      "post_type": "mekanlar",
+      "title": "AGALAR PİDE SALONU",
+      "slug": "agalar-pide-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 868,
+      "post_type": "mekanlar",
+      "title": "Çoban Pide Lahmacun",
+      "slug": "coban-pide-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 869,
+      "post_type": "mekanlar",
+      "title": "Çilimli Millet Bahçesi Restaurant",
+      "slug": "cilimli-millet-bahcesi-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 870,
+      "post_type": "mekanlar",
+      "title": "Düzce Echo Park Kır Bahçesi",
+      "slug": "duzce-echo-park-kir-bahcesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 871,
+      "post_type": "mekanlar",
+      "title": "Çilimli Pastanesi",
+      "slug": "cilimli-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 872,
+      "post_type": "mekanlar",
+      "title": "KÖFTECİ ZAHİT",
+      "slug": "kofteci-zahit",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 873,
+      "post_type": "mekanlar",
+      "title": "ASELSU PİDE &#038; FASTFOOD",
+      "slug": "aselsu-pide-fastfood",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 874,
+      "post_type": "mekanlar",
+      "title": "Çalışkan Restoran &#8211; Çilimli",
+      "slug": "caliskan-restoran-cilimli",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 875,
+      "post_type": "mekanlar",
+      "title": "Köfteci Murat",
+      "slug": "kofteci-murat",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 876,
+      "post_type": "mekanlar",
+      "title": "Seyri Şehir Cafe",
+      "slug": "seyri-sehir-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 877,
+      "post_type": "mekanlar",
+      "title": "Bahçe Kebap",
+      "slug": "bahce-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 878,
+      "post_type": "mekanlar",
+      "title": "Yildiz Lokantasi",
+      "slug": "yildiz-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 879,
+      "post_type": "mekanlar",
+      "title": "USTA DÖNER ÇİLİMLİ",
+      "slug": "usta-doner-cilimli",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 880,
+      "post_type": "mekanlar",
+      "title": "Hoppa Cafe",
+      "slug": "hoppa-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 881,
+      "post_type": "mekanlar",
+      "title": "Uğur Dondurma Çiğköftem",
+      "slug": "ugur-dondurma-cigkoftem",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 882,
+      "post_type": "mekanlar",
+      "title": "Antik Çınaraltı Restaurant",
+      "slug": "antik-cinaralti-restaurant",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 883,
+      "post_type": "mekanlar",
+      "title": "Bkm Mola Kafe",
+      "slug": "bkm-mola-kafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 884,
+      "post_type": "mekanlar",
+      "title": "Çilimli Sait Çiğköfte",
+      "slug": "cilimli-sait-cigkofte",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 885,
+      "post_type": "mekanlar",
+      "title": "Avcı Et ve Balık Lokantası",
+      "slug": "avci-et-ve-balik-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 886,
+      "post_type": "mekanlar",
+      "title": "İbrahim&#8217;in Yeri Bolu Dağı Et Mangal ve Yöresel Kahvaltı",
+      "slug": "ibrahimin-yeri-bolu-dagi-et-mangal-ve-yoresel-kahvalti",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": true
+      },
+      "state": "ambiguous_duzce_bolu_hold"
+    },
+    {
+      "legacy_id": 887,
+      "post_type": "mekanlar",
+      "title": "Bolu Dağı Manzara Et Mangal",
+      "slug": "bolu-dagi-manzara-et-mangal",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 888,
+      "post_type": "mekanlar",
+      "title": "Sucukçu Atilla",
+      "slug": "sucukcu-atilla",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 889,
+      "post_type": "mekanlar",
+      "title": "Tarsuslu Aziz",
+      "slug": "tarsuslu-aziz",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 890,
+      "post_type": "mekanlar",
+      "title": "Ferda&#8217;nın Yeri Bolu Dağı Et Lokantası",
+      "slug": "ferdanin-yeri-bolu-dagi-et-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 891,
+      "post_type": "mekanlar",
+      "title": "Kasap&#8217;ın Yeri Et Mangal",
+      "slug": "kasapin-yeri-et-mangal",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 892,
+      "post_type": "mekanlar",
+      "title": "Meydan Lokantası",
+      "slug": "meydan-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 893,
+      "post_type": "mekanlar",
+      "title": "Üç Kardeşler Lokantası",
+      "slug": "uc-kardesler-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 894,
+      "post_type": "mekanlar",
+      "title": "TADİM lokantasi",
+      "slug": "tadim-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": true
+      },
+      "state": "ambiguous_duzce_bolu_hold"
+    },
+    {
+      "legacy_id": 895,
+      "post_type": "mekanlar",
+      "title": "Kaynaşlı Han Tesisleri",
+      "slug": "kaynasli-han-tesisleri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 896,
+      "post_type": "mekanlar",
+      "title": "Dürümcüzade",
+      "slug": "durumcuzade",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 897,
+      "post_type": "mekanlar",
+      "title": "Merkez Lokantası Kaynaşlı",
+      "slug": "merkez-lokantasi-kaynasli",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 898,
+      "post_type": "mekanlar",
+      "title": "Doyum Lokantası",
+      "slug": "doyum-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 899,
+      "post_type": "mekanlar",
+      "title": "Lezzet Sarayı",
+      "slug": "lezzet-sarayi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 900,
+      "post_type": "mekanlar",
+      "title": "Öz Çukurova Tesisleri",
+      "slug": "oz-cukurova-tesisleri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 901,
+      "post_type": "mekanlar",
+      "title": "Erdal&#8217;ın Yeri Lokantası",
+      "slug": "erdalin-yeri-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": true
+      },
+      "state": "ambiguous_duzce_bolu_hold"
+    },
+    {
+      "legacy_id": 902,
+      "post_type": "mekanlar",
+      "title": "Merkez Lokantası Karaçalı",
+      "slug": "merkez-lokantasi-karacali",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 903,
+      "post_type": "mekanlar",
+      "title": "Ekşioğlu Kafkas Et Lokantası",
+      "slug": "eksioglu-kafkas-et-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 904,
+      "post_type": "mekanlar",
+      "title": "Kaynaşlı Komagene",
+      "slug": "kaynasli-komagene",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 905,
+      "post_type": "mekanlar",
+      "title": "GÖLET RESTAURANT EFTENİ",
+      "slug": "golet-restaurant-efteni",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 906,
+      "post_type": "mekanlar",
+      "title": "Coşkun Lokantası",
+      "slug": "coskun-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 907,
+      "post_type": "mekanlar",
+      "title": "BiBi&#8217;nin Yeri",
+      "slug": "bibinin-yeri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 908,
+      "post_type": "mekanlar",
+      "title": "Efteni Değirmendere",
+      "slug": "efteni-degirmendere",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 909,
+      "post_type": "mekanlar",
+      "title": "Efteni Kebap Salonu",
+      "slug": "efteni-kebap-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 910,
+      "post_type": "mekanlar",
+      "title": "Dönerci Osman",
+      "slug": "donerci-osman",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 911,
+      "post_type": "mekanlar",
+      "title": "Bal Döner &#038; FastFood",
+      "slug": "bal-doner-fastfood",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 912,
+      "post_type": "mekanlar",
+      "title": "SEYİR TEPESİ YUNUSEFENDİ",
+      "slug": "seyir-tepesi-yunusefendi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 913,
+      "post_type": "mekanlar",
+      "title": "DOYACAKSIN Fast food",
+      "slug": "doyacaksin-fast-food",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 914,
+      "post_type": "mekanlar",
+      "title": "Sultan Sofrası Gölyaka",
+      "slug": "sultan-sofrasi-golyaka",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 915,
+      "post_type": "mekanlar",
+      "title": "Seyir Kule Restoran &#038; Cafe",
+      "slug": "seyir-kule-restoran-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 916,
+      "post_type": "mekanlar",
+      "title": "Neyzen Kebap Pide Salonu",
+      "slug": "neyzen-kebap-pide-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 917,
+      "post_type": "mekanlar",
+      "title": "Kavurmacı Ahmet",
+      "slug": "kavurmaci-ahmet",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 918,
+      "post_type": "mekanlar",
+      "title": "Pideci Mustafa",
+      "slug": "pideci-mustafa",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 919,
+      "post_type": "mekanlar",
+      "title": "ATLAS PİDE KEBAP LAHMACUN",
+      "slug": "atlas-pide-kebap-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 920,
+      "post_type": "mekanlar",
+      "title": "Lezzet Kulübesi",
+      "slug": "lezzet-kulubesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 921,
+      "post_type": "mekanlar",
+      "title": "Cumayeri Sait Çiğköfte",
+      "slug": "cumayeri-sait-cigkofte",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 922,
+      "post_type": "mekanlar",
+      "title": "Melodi Pastanesi",
+      "slug": "melodi-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 923,
+      "post_type": "mekanlar",
+      "title": "Gümüşova Belediyesi Sosyal Tesisleri Cafe &#038; Restoran",
+      "slug": "gumusova-belediyesi-sosyal-tesisleri-cafe-restoran",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 924,
+      "post_type": "mekanlar",
+      "title": "Gümüş Pide Lahmacun Salonu",
+      "slug": "gumus-pide-lahmacun-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 925,
+      "post_type": "mekanlar",
+      "title": "Merkez Lokantası Gümüşova",
+      "slug": "merkez-lokantasi-gumusova",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 926,
+      "post_type": "mekanlar",
+      "title": "Usta Döner Gümüşova",
+      "slug": "usta-doner-gumusova",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 927,
+      "post_type": "mekanlar",
+      "title": "Dostlar Izgara &#038; Köfte Salonu",
+      "slug": "dostlar-izgara-kofte-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 928,
+      "post_type": "mekanlar",
+      "title": "Lezzet Pide Kebap",
+      "slug": "lezzet-pide-kebap",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 929,
+      "post_type": "mekanlar",
+      "title": "Çınaraltı Kıraathanesi &#038; Cafe",
+      "slug": "cinaralti-kiraathanesi-cafe",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 930,
+      "post_type": "mekanlar",
+      "title": "Gümüşova Tatlı Sarayı",
+      "slug": "gumusova-tatli-sarayi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 931,
+      "post_type": "mekanlar",
+      "title": "Bizim Fırın Gümüşova",
+      "slug": "bizim-firin-gumusova",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 932,
+      "post_type": "mekanlar",
+      "title": "TARİHİ MEŞHUR KONURALP PİLAVCISI",
+      "slug": "tarihi-meshur-konuralp-pilavcisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 933,
+      "post_type": "mekanlar",
+      "title": "Oğuz Pide ve Kebap Salonu",
+      "slug": "oguz-pide-ve-kebap-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 934,
+      "post_type": "mekanlar",
+      "title": "Konuralp Alabalık",
+      "slug": "konuralp-alabalik",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 935,
+      "post_type": "mekanlar",
+      "title": "İzmir Kumrucusu Düzce Konuralp",
+      "slug": "izmir-kumrucusu-duzce-konuralp",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 936,
+      "post_type": "mekanlar",
+      "title": "Sessiz Bahçe Eko Turizm Çiftliği",
+      "slug": "sessiz-bahce-eko-turizm-ciftligi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 937,
+      "post_type": "mekanlar",
+      "title": "Ekrem Coşkun Döner &#038; Tost Konuralp",
+      "slug": "ekrem-coskun-doner-tost-konuralp",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 938,
+      "post_type": "mekanlar",
+      "title": "Pilove Me",
+      "slug": "pilove-me",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 939,
+      "post_type": "mekanlar",
+      "title": "Konuralp Bey Pide ve Lahmacun",
+      "slug": "konuralp-bey-pide-ve-lahmacun",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 940,
+      "post_type": "mekanlar",
+      "title": "Beyköy Belediyesi Sosyal Tesisleri",
+      "slug": "beykoy-belediyesi-sosyal-tesisleri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 941,
+      "post_type": "mekanlar",
+      "title": "Meşhur Beyköy Kavurmacısı",
+      "slug": "meshur-beykoy-kavurmacisi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 942,
+      "post_type": "mekanlar",
+      "title": "Beyköy Pide Salonu",
+      "slug": "beykoy-pide-salonu",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 943,
+      "post_type": "mekanlar",
+      "title": "Samandere Şelalesi Kır Restoranı",
+      "slug": "samandere-selalesi-kir-restorani",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 944,
+      "post_type": "mekanlar",
+      "title": "Dostlar Et Mangal Beyköy",
+      "slug": "dostlar-et-mangal-beykoy",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 945,
+      "post_type": "mekanlar",
+      "title": "Beyköy Merkez Lokantası",
+      "slug": "beykoy-merkez-lokantasi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 946,
+      "post_type": "mekanlar",
+      "title": "Usta Döner &#038; Fast Food",
+      "slug": "usta-doner-fast-food",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 947,
+      "post_type": "mekanlar",
+      "title": "Kardelen Pastanesi",
+      "slug": "kardelen-pastanesi",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    },
+    {
+      "legacy_id": 948,
+      "post_type": "mekanlar",
+      "title": "Has Fırın Unlu Mamülleri",
+      "slug": "has-firin-unlu-mamulleri",
+      "featured_media_rest": 0,
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "duzce_text_match_review"
+    }
+  ],
+  "accommodation": [
+    {
+      "legacy_id": 428,
+      "post_type": "hmt_konaklama",
+      "title": "Turan Otel",
+      "slug": "turan-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": {
+        "id": 429,
+        "url": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/unnamed.jpeg",
+        "status": "parent_verified"
+      }
+    },
+    {
+      "legacy_id": 430,
+      "post_type": "hmt_konaklama",
+      "title": "Konsopa Otel",
+      "slug": "konsopa-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": {
+        "id": 431,
+        "url": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/unnameds.jpeg",
+        "status": "parent_verified"
+      }
+    },
+    {
+      "legacy_id": 432,
+      "post_type": "hmt_konaklama",
+      "title": "Hızel Otel",
+      "slug": "hizel-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": {
+        "id": 433,
+        "url": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/hizel-duzce-one-cikan-resim-76593756.jpeg",
+        "status": "parent_verified"
+      }
+    },
+    {
+      "legacy_id": 458,
+      "post_type": "hmt_konaklama",
+      "title": "Grand Otel Konuralp",
+      "slug": "grand-otel-konuralp",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 459,
+      "post_type": "hmt_konaklama",
+      "title": "Almina Park",
+      "slug": "almina-park",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1059,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 460,
+      "post_type": "hmt_konaklama",
+      "title": "Grand Beyaz Saray",
+      "slug": "grand-beyaz-saray",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1064,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 461,
+      "post_type": "hmt_konaklama",
+      "title": "Düzce Han",
+      "slug": "duzce-han",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1061,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 462,
+      "post_type": "hmt_konaklama",
+      "title": "Veda Royal",
+      "slug": "veda-royal",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1062,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 463,
+      "post_type": "hmt_konaklama",
+      "title": "Rome Pansiyon",
+      "slug": "rome-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 464,
+      "post_type": "hmt_konaklama",
+      "title": "Pelemir",
+      "slug": "pelemir",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1071,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 465,
+      "post_type": "hmt_konaklama",
+      "title": "Quars Garden",
+      "slug": "quars-garden",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1068,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 466,
+      "post_type": "hmt_konaklama",
+      "title": "Otel Düzce Sürur",
+      "slug": "otel-duzce-surur",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 467,
+      "post_type": "hmt_konaklama",
+      "title": "Royal Business",
+      "slug": "royal-business",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1072,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 468,
+      "post_type": "hmt_konaklama",
+      "title": "Evcek Bungalov",
+      "slug": "evcek-bungalov",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1063,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 469,
+      "post_type": "hmt_konaklama",
+      "title": "Ramada",
+      "slug": "ramada",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 470,
+      "post_type": "hmt_konaklama",
+      "title": "Radisson",
+      "slug": "radisson",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "investment_list_hold",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 471,
+      "post_type": "hmt_konaklama",
+      "title": "Hypium",
+      "slug": "hypium",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "investment_list_hold",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 472,
+      "post_type": "hmt_konaklama",
+      "title": "Akçakoca Otel",
+      "slug": "akcakoca-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 473,
+      "post_type": "hmt_konaklama",
+      "title": "Akçakoca Poyraz",
+      "slug": "akcakoca-poyraz",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1046,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 474,
+      "post_type": "hmt_konaklama",
+      "title": "Kuzey 81",
+      "slug": "kuzey-81",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1056,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 475,
+      "post_type": "hmt_konaklama",
+      "title": "Tekir Köy Evi",
+      "slug": "tekir-koy-evi",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 477,
+      "post_type": "hmt_konaklama",
+      "title": "Turkuaz Beach Otel",
+      "slug": "turkuaz-beach-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": {
+        "id": 478,
+        "url": "https://staging.hellomyturkiye.com/wp-content/uploads/2026/10/e.jpeg",
+        "status": "parent_verified"
+      }
+    },
+    {
+      "legacy_id": 1043,
+      "post_type": "hmt_konaklama",
+      "title": "Toptepe Panorama",
+      "slug": "toptepe-panorama",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1044,
+      "post_type": "hmt_konaklama",
+      "title": "Academia Pansiyon",
+      "slug": "academia-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1045,
+      "post_type": "hmt_konaklama",
+      "title": "Saklıköy Resort Otel",
+      "slug": "saklikoy-resort-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1046,
+      "post_type": "hmt_konaklama",
+      "title": "Akçakoca Poyraz Otel",
+      "slug": "akcakoca-poyraz-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1047,
+      "post_type": "hmt_konaklama",
+      "title": "Diapolis Otel",
+      "slug": "diapolis-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1048,
+      "post_type": "hmt_konaklama",
+      "title": "Eftelya Otel",
+      "slug": "eftelya-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1049,
+      "post_type": "hmt_konaklama",
+      "title": "Livadi Otel",
+      "slug": "livadi-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "possible_alias_do_not_merge",
+      "possible_alias_of": 1050,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1050,
+      "post_type": "hmt_konaklama",
+      "title": "Livadijur",
+      "slug": "livadijur",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1051,
+      "post_type": "hmt_konaklama",
+      "title": "Vadi Otel",
+      "slug": "vadi-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1052,
+      "post_type": "hmt_konaklama",
+      "title": "Akçakoca Bayraktar Otel",
+      "slug": "akcakoca-bayraktar-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1053,
+      "post_type": "hmt_konaklama",
+      "title": "Akçaşehir Pansiyon",
+      "slug": "akcasehir-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1054,
+      "post_type": "hmt_konaklama",
+      "title": "Özkan Pansiyon",
+      "slug": "ozkan-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1055,
+      "post_type": "hmt_konaklama",
+      "title": "Sindoma Habitat Pansiyon",
+      "slug": "sindoma-habitat-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1056,
+      "post_type": "hmt_konaklama",
+      "title": "Kuzey 81 Konaklama",
+      "slug": "kuzey-81-konaklama",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1057,
+      "post_type": "hmt_konaklama",
+      "title": "Fenerbahçe Topuk Yaylası Tesisleri",
+      "slug": "fenerbahce-topuk-yaylasi-tesisleri",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1058,
+      "post_type": "hmt_konaklama",
+      "title": "Akar Palas Suit Pansiyon",
+      "slug": "akar-palas-suit-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1059,
+      "post_type": "hmt_konaklama",
+      "title": "Almina Park Otel",
+      "slug": "almina-park-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1060,
+      "post_type": "hmt_konaklama",
+      "title": "Alp Otel",
+      "slug": "alp-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1061,
+      "post_type": "hmt_konaklama",
+      "title": "Düzce Han Otel",
+      "slug": "duzce-han-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1062,
+      "post_type": "hmt_konaklama",
+      "title": "Veda Royal Suit",
+      "slug": "veda-royal-suit",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1063,
+      "post_type": "hmt_konaklama",
+      "title": "Evcek Köy Yaşam Alanı",
+      "slug": "evcek-koy-yasam-alani",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1064,
+      "post_type": "hmt_konaklama",
+      "title": "Grand Beyaz Saray Otel",
+      "slug": "grand-beyaz-saray-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1065,
+      "post_type": "hmt_konaklama",
+      "title": "Günal Erkek Konuk Evi",
+      "slug": "gunal-erkek-konuk-evi",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1066,
+      "post_type": "hmt_konaklama",
+      "title": "Kaplanoğlu Bungolov",
+      "slug": "kaplanoglu-bungolov",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1067,
+      "post_type": "hmt_konaklama",
+      "title": "Otel Düzce",
+      "slug": "otel-duzce",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1068,
+      "post_type": "hmt_konaklama",
+      "title": "Quars Otel",
+      "slug": "quars-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1069,
+      "post_type": "hmt_konaklama",
+      "title": "Öz Dağıstanlığı Otel",
+      "slug": "oz-dagistanligi-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1070,
+      "post_type": "hmt_konaklama",
+      "title": "Park Otel",
+      "slug": "park-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1071,
+      "post_type": "hmt_konaklama",
+      "title": "Pelemir Otel",
+      "slug": "pelemir-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1072,
+      "post_type": "hmt_konaklama",
+      "title": "Royel Business",
+      "slug": "royel-business",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1073,
+      "post_type": "hmt_konaklama",
+      "title": "Sivrikaya Otel",
+      "slug": "sivrikaya-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1074,
+      "post_type": "hmt_konaklama",
+      "title": "Şelale Değirmen Yayla Evleri",
+      "slug": "selale-degirmen-yayla-evleri",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1075,
+      "post_type": "hmt_konaklama",
+      "title": "Taşlı Otel",
+      "slug": "tasli-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1076,
+      "post_type": "hmt_konaklama",
+      "title": "Alsa Tatil Köyü",
+      "slug": "alsa-tatil-koyu",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1077,
+      "post_type": "hmt_konaklama",
+      "title": "Bahçeli Ev Pansiyon",
+      "slug": "bahceli-ev-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1078,
+      "post_type": "hmt_konaklama",
+      "title": "Beyaz Çınar Butik Otel",
+      "slug": "beyaz-cinar-butik-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1079,
+      "post_type": "hmt_konaklama",
+      "title": "Cemal Reis Kamping",
+      "slug": "cemal-reis-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1080,
+      "post_type": "hmt_konaklama",
+      "title": "Çakıl Apart",
+      "slug": "cakil-apart",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1081,
+      "post_type": "hmt_konaklama",
+      "title": "Çınar Pansiyon",
+      "slug": "cinar-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1082,
+      "post_type": "hmt_konaklama",
+      "title": "Demir Pansiyon",
+      "slug": "demir-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1083,
+      "post_type": "hmt_konaklama",
+      "title": "Deniz Kamping",
+      "slug": "deniz-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1084,
+      "post_type": "hmt_konaklama",
+      "title": "Deniz Yıldızı Pansiyon",
+      "slug": "deniz-yildizi-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1085,
+      "post_type": "hmt_konaklama",
+      "title": "Emel Pansiyon",
+      "slug": "emel-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1086,
+      "post_type": "hmt_konaklama",
+      "title": "Georgia Kamping",
+      "slug": "georgia-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1087,
+      "post_type": "hmt_konaklama",
+      "title": "Giritli Kamping",
+      "slug": "giritli-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1088,
+      "post_type": "hmt_konaklama",
+      "title": "Hamsi Butik Otel",
+      "slug": "hamsi-butik-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1089,
+      "post_type": "hmt_konaklama",
+      "title": "Hello Kamping",
+      "slug": "hello-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1090,
+      "post_type": "hmt_konaklama",
+      "title": "Huzur Tatil Köyü",
+      "slug": "huzur-tatil-koyu",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1091,
+      "post_type": "hmt_konaklama",
+      "title": "Koçan Otel",
+      "slug": "kocan-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1092,
+      "post_type": "hmt_konaklama",
+      "title": "Martı Kamping",
+      "slug": "marti-kamping",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1093,
+      "post_type": "hmt_konaklama",
+      "title": "Palanın Yeri",
+      "slug": "palanin-yeri",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1094,
+      "post_type": "hmt_konaklama",
+      "title": "Parla Beach Otel",
+      "slug": "parla-beach-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1095,
+      "post_type": "hmt_konaklama",
+      "title": "Prestij Apart",
+      "slug": "prestij-apart",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1096,
+      "post_type": "hmt_konaklama",
+      "title": "Sümbüllü Konak Pansiyon",
+      "slug": "sumbullu-konak-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1097,
+      "post_type": "hmt_konaklama",
+      "title": "Deniz Pansiyon",
+      "slug": "deniz-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1098,
+      "post_type": "hmt_konaklama",
+      "title": "Wolf Garden",
+      "slug": "wolf-garden",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1099,
+      "post_type": "hmt_konaklama",
+      "title": "Yeni Çınar Otel",
+      "slug": "yeni-cinar-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1100,
+      "post_type": "hmt_konaklama",
+      "title": "Yılmaz Kamping Pansiyon",
+      "slug": "yilmaz-kamping-pansiyon",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1101,
+      "post_type": "hmt_konaklama",
+      "title": "Durmuşoğlu Otel",
+      "slug": "durmusoglu-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1102,
+      "post_type": "hmt_konaklama",
+      "title": "İnci Otel",
+      "slug": "inci-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1103,
+      "post_type": "hmt_konaklama",
+      "title": "Kumbasar Otel",
+      "slug": "kumbasar-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1104,
+      "post_type": "hmt_konaklama",
+      "title": "Güzeldere Şelalesi Tabiat Parkı",
+      "slug": "guzeldere-selalesi-tabiat-parki",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    },
+    {
+      "legacy_id": 1105,
+      "post_type": "hmt_konaklama",
+      "title": "Beyaz Konak Otel",
+      "slug": "beyaz-konak-otel",
+      "old_address_audit": {
+        "duzce": true,
+        "bolu": false
+      },
+      "state": "official_name_match_candidate",
+      "possible_alias_of": null,
+      "media_candidate": null
+    }
+  ]
+}
