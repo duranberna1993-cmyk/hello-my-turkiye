@@ -427,6 +427,17 @@ function hmt_dc_stay_rewrite($content) {
     if ($scope && ($cover=hmt_dc_stay_share_image(''))!=='') {
         $newheader=preg_replace_callback('~(<img\b[^>]*\bsrc=")[^"]*(")~i',static function($m)use($cover){return $m[1].esc_url($cover).$m[2];},$newheader,1);
         $newheader=str_replace('alt="" fetchpriority="high"','alt="'.esc_attr($en?'Accommodation guide cover':'Konaklama rehberi kapak görseli').'" fetchpriority="high"',$newheader);
+        // Some base headers have only cover text. Keep existing image markup intact.
+        if (isset($url, $size) && $cover === $url && is_array($size)
+            && !empty($size['width']) && !empty($size['height'])
+            && wp_parse_url($cover, PHP_URL_HOST) === wp_parse_url(home_url(), PHP_URL_HOST)
+            && hmt_dc_media_is_usable($id) && preg_match('~<img\b~i', $newheader) === 0) {
+            $alt = trim((string) ($hero['media_alt'] ?? ''));
+            if ($id !== absint($hero['media_id'] ?? 0)) $alt = trim((string) $hero_alt);
+            if ($alt === '') $alt = $hero['title'] ?? $scope['name'];
+            $image = '<img src="'.esc_url($cover).'" alt="'.esc_attr($alt).'" fetchpriority="high" decoding="async" width="'.$width.'" height="'.$height.'">';
+            $newheader = substr_replace($newheader, $image, strpos($newheader, '>') + 1, 0);
+        }
     }
     $next=str_replace($oldheader,$newheader,$next);
     if (substr_count($next,'class="hmtfood__card ')!==$count
@@ -505,6 +516,20 @@ foreach(array('description','meta_description','seo_description') as $key) {
 foreach(array('title','seo_title') as $key) {
     add_filter('thinkrank_served_'.$key,function($value,$post_id=0){$page_id=hmt_dc_stay_page_id();return hmt_dc_stay_target() && (int)$post_id===$page_id?hmt_dc_stay_meta('title',$value):$value;},9999,2);
 }
+// Rank Math removes its canonical callback on noindex. Keep the verified staging URL.
+add_action('rank_math/head', static function () {
+    if ((string) get_option('blog_public') !== '0' || !hmt_dc_stay_target()
+        || !($scope = hmt_dc_stay_shared_scope()) || has_action('wp_head', 'rel_canonical') !== false) return;
+    global $wp_filter;
+    foreach ($wp_filter['rank_math/head']->callbacks as $callbacks) {
+        foreach ($callbacks as $entry) {
+            $fn = $entry['function'];
+            if (is_array($fn) && ($fn[1] ?? '') === 'canonical') return;
+        }
+    }
+    $link = get_permalink($scope['id']);
+    if ($link) echo '<link rel="canonical" href="'.esc_url(add_query_arg('hmt_konu', 'accommodation', $link)).'" />'."\n";
+}, 19);
 add_filter('rank_math/frontend/canonical',function($s){if(!hmt_dc_stay_target())return $s;$page_id=hmt_dc_stay_page_id();return add_query_arg('hmt_konu','accommodation',get_permalink($page_id));},9999);
 add_filter('thinkrank_canonical_url',function($s){if(!hmt_dc_stay_target())return $s;$page_id=hmt_dc_stay_page_id();return add_query_arg('hmt_konu','accommodation',get_permalink($page_id));},9999);
 add_filter('document_title_parts',function($parts){if(hmt_dc_stay_target())$parts['title']=hmt_dc_stay_meta('title',$parts['title']??'');return $parts;},9999);
