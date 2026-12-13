@@ -40,9 +40,12 @@ function hmt_dc_pair_district_rows($tr_rows, $en_rows) {
         if ($key !== '' && isset($en_index[$key])) {
             $match = $en_index[$key];
         } elseif ($key !== '') {
+            // Only an unambiguous alias: two possible English rows stay unpaired.
+            $candidates = array();
             foreach ($aliases[$key] ?? array() as $alias) {
-                if (isset($en_index[$alias])) { $match = $en_index[$alias]; break; }
+                if (isset($en_index[$alias])) { $candidates[$en_index[$alias]] = true; }
             }
+            if (count($candidates) === 1) { $match = (int) array_key_first($candidates); }
         }
         $pairs[] = array('tr' => $row, 'en' => $match !== null ? $en_rows[$match] : null);
     }

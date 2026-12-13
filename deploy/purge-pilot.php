@@ -68,13 +68,13 @@ foreach (array('bartin', 'bolu') as $city) {
             continue;
         }
         do_action('litespeed_purge_url', $url);
-        echo "PURGED {$city} {$lang} {$url}\n";
+        echo "DISPATCHED {$city} {$lang} {$url}\n";
         $purged++;
     }
 }
 if ($failed > 0 || $purged !== 4) {
-    fwrite(STDERR, "TARGETED PURGE INCOMPLETE: purged {$purged}, failed {$failed}\n");
+    fwrite(STDERR, "TARGETED PURGE DISPATCH INCOMPLETE: dispatched {$purged}, failed {$failed}\n");
     exit(3);
 }
-echo "TARGETED PURGE OK: 4 URLs\n";
+echo "TARGETED PURGE DISPATCHED: 4 URLs; cache invalidation is verified by the staging HTTP acceptance.\n";
 exit(0);

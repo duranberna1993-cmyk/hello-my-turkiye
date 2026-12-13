@@ -62,6 +62,20 @@ $en_center = array(array('title' => 'Central District', 'text' => array('EN cent
 $pairs = hmt_dc_pair_district_rows($tr_center, $en_center);
 check('generic city-centre alias', $pairs[0]['en']['text'], array('EN centre'));
 
+$en_center_ambiguous = array(
+    array('title' => 'Central District', 'text' => array('first')),
+    array('title' => 'Centre', 'text' => array('second')),
+);
+$pairs = hmt_dc_pair_district_rows($tr_center, $en_center_ambiguous);
+check('ambiguous centre alias not paired', $pairs[0]['en'], null);
+
+$en_center_duplicate = array(
+    array('title' => 'Central District', 'text' => array('first')),
+    array('title' => 'Central District', 'text' => array('second')),
+);
+$pairs = hmt_dc_pair_district_rows($tr_center, $en_center_duplicate);
+check('duplicate centre record not paired', $pairs[0]['en'], null);
+
 $pairs = hmt_dc_pair_district_rows($tr, array(array('title' => 'Gerede', 'text' => array('EN gerede'))));
 check('unrelated EN not paired', $pairs[1]['en'], null);
 
