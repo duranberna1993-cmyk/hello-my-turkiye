@@ -133,7 +133,7 @@ def main():
     os.umask(0o077)
     subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=str(PACKAGE),check=True)
     m = json.loads((PACKAGE/'manifest.json').read_text())
-    require(m['base']==BASE and len(m['files'])==12,'manifest')
+    require(m['base']==BASE and len(m['files'])==13,'manifest')
     require(BACKUPS.resolve()==BACKUPS and BACKUPS.is_dir(),'backup path')
     with (BACKUPS/'shopping.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
