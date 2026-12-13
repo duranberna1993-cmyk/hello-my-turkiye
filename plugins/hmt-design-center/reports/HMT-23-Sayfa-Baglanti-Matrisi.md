@@ -140,6 +140,17 @@ Sütun açıklaması:
 
 Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E görsel kabul gerektirir ve tek başına "tamamlandı" sayılamaz.
 
+### Uygulama kaydı
+
+| Grup | Yerel commit | Durum |
+| --- | --- | --- |
+| A | `cf29a01` | Bu belge kaydedildi. |
+| B | `b83100a` | Bağlam çözümü ve önizleme hedefi uygulandı. |
+
+**Grup B kapsamı:** `includes/page-context.php` eklendi; `hmt_dc_current_page_context()` alt sayfalarda kök ata üzerinden il, gerçek slug üzerinden konu çözer; `?hmt_konu` önceliğini korur; alakasız il alt sayfalarına `home` profili uygulanmaz. `hmt_dc_design_preview_url()` ayrı konu sayfası kullanan illerde gerçek konu sayfasını hedefler.
+
+**Grup B doğrulama sınırı:** Bu Mac ortamında PHP ikilisi yok; `php -l` çalıştırılamadı. PHP denge kontrolü ve algoritmanın eşdeğer Python portuyla 17/17 eşleşme kontrolü geçti. `tests/page-context.php` ve gerçek PHP lint, staging'e paket hazırlanmadan önce PHP 8.3 ortamında çalıştırılmalıdır.
+
 ---
 
 ## 7. Bu turda yapılmayanlar
