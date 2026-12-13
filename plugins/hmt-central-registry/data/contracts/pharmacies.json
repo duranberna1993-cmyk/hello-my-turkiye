@@ -1,19 +1,18 @@
 {
   "schema": "hmt.page-contract.v1",
   "topic": "pharmacies",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "hmt-central-registry",
   "status": "candidate",
-  "standard_section_count": 6,
+  "standard_section_count": 5,
   "tr_en_parity": true,
-  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 (Sağlık alt rehberleri)",
-  "evidence": "The report does not provide the sub-guide HTML inventory; sections below are the protected functions named in §4 plus the shared hero/related/footer frame. Counts and photo slots must be confirmed from the existing renderer.",
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 + Bolu staging page (13 Dec 2026)",
+  "evidence": "Bolu renderer: h1 'Bolu Eczaneler' only; no h2 groups, no business cards, no form/select, no banner/FAQ/related section, 0 images. The page therefore needs an honest directory empty state.",
   "sections": [
-    {"id":"hero","tr":"Kapak, şehir, Eczaneler başlığı, giriş","en":"Cover, city, Pharmacies title, intro","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
-    {"id":"service_intro","tr":"İlçe eczane listesi ve mevcut nöbetçi eczane bilgisi; gerçek resmî kaynak kullanılır, nöbet durumu uydurulmaz","en":"District pharmacy list and existing on-call pharmacy information; real official source, on-call status never invented","state":"required","text_length":"2 paragraf"},
-    {"id":"directory","tr":"Mevcut eczane kayıtları (Directorist)","en":"Existing pharmacy records (Directorist)","state":"required","data_source":"Directorist + province manifest"},
-    {"id":"districts","tr":"İlçe listesi/filtresi, mevcut davranış","en":"District list/filter, existing behaviour","state":"conditional"},
-    {"id":"related_guides","tr":"Sağlık ailesi ilgili rehber kartları (7 hedef)","en":"Health family related-guide cards (7 targets)","state":"required","card_count":7},
+    {"id":"hero","tr":"Kapak, şehir, Eczaneler başlığı, giriş","en":"Cover, city, Pharmacies title, intro","state":"required","image_min":0,"image_max":0,"card_count":0},
+    {"id":"on_call","tr":"Nöbetçi eczane bilgisi yalnız gerçek resmî kaynakla; nöbet durumu uydurulmaz","en":"On-call pharmacy information only from a real official source; on-call status is never invented","state":"conditional","data_source":"official source"},
+    {"id":"directory","tr":"İlçe eczane listesi; mevcut kayıtlar korunur","en":"District pharmacy list; existing records preserved","state":"required","card_count":0,"data_source":"Directorist + province manifest","protected":"district pharmacy list and existing on-call information"},
+    {"id":"empty_state","tr":"Kayıt yoksa dürüst boş durum (Bolu çıktısında işletme kartı yok); uydurma eczane yok","en":"Honest empty state when there are no records (no business card in the Bolu output); no invented pharmacy","state":"conditional"},
     {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
   ]
 }

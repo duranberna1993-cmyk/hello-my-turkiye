@@ -1,19 +1,18 @@
 {
   "schema": "hmt.page-contract.v1",
   "topic": "dentistry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "hmt-central-registry",
   "status": "candidate",
-  "standard_section_count": 6,
+  "standard_section_count": 5,
   "tr_en_parity": true,
-  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 (Sağlık alt rehberleri)",
-  "evidence": "The report does not provide the sub-guide HTML inventory; sections below are the protected functions named in §4 plus the shared hero/related/footer frame. Counts and photo slots must be confirmed from the existing renderer.",
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 + Bolu staging page (13 Dec 2026)",
+  "evidence": "Bolu renderer: h1 'Bolu Diş Sağlığı'; 8 h2 district groups (Merkez, Gerede, Mengen, Mudurnu, Göynük, Yeniçağa, Dörtdivan, Seben & Kıbrıscık); 27 hmt-dis-card entries with rating on 23; no form/select/banner/FAQ/related section; 0 images.",
   "sections": [
-    {"id":"hero","tr":"Kapak, şehir, Diş Sağlığı başlığı, giriş","en":"Cover, city, Dental Health title, intro","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
-    {"id":"service_intro","tr":"Ağız-diş hizmetleri, ilgili kurum ve mevcut işletmeler; korunmuş diş önizleme davranışı","en":"Oral-dental services, related institution and existing businesses; preserved dental preview behaviour","state":"required","text_length":"2 paragraf"},
-    {"id":"directory","tr":"Mevcut diş sağlığı işletmeleri (Directorist)","en":"Existing dental businesses (Directorist)","state":"required","data_source":"Directorist + province manifest"},
-    {"id":"districts","tr":"İlçe filtresi, mevcut davranış","en":"District filter, existing behaviour","state":"conditional"},
-    {"id":"related_guides","tr":"Sağlık ailesi ilgili rehber kartları (7 hedef)","en":"Health family related-guide cards (7 targets)","state":"required","card_count":7},
+    {"id":"hero","tr":"Kapak, şehir, Diş Sağlığı başlığı, giriş","en":"Cover, city, Dental Health title, intro","state":"required","image_min":0,"image_max":0,"card_count":0},
+    {"id":"district_groups","tr":"İlçe grupları: gerçek diş sağlığı başlıkları (Bolu örneği 8 grup)","en":"District groups: real dental headings (Bolu example 8 groups)","state":"required","data_source":"province manifest"},
+    {"id":"directory","tr":"Mevcut diş sağlığı işletmeleri ve puanlama; korunmuş diş önizleme davranışı, detay/telefon/harita/statü (Bolu örneği 27 kart)","en":"Existing dental businesses and ratings; preserved dental preview behaviour, detail/phone/map/status (Bolu example 27 cards)","state":"required","card_count":0,"data_source":"Directorist + province manifest","protected":"preserved dental preview behaviour and existing businesses"},
+    {"id":"empty_state","tr":"Kayıt yoksa dürüst boş durum; uydurma klinik yok","en":"Honest empty state when there are no records; no invented clinic","state":"conditional"},
     {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
   ]
 }

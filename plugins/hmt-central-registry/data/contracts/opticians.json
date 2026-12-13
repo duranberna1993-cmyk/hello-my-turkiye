@@ -1,19 +1,18 @@
 {
   "schema": "hmt.page-contract.v1",
   "topic": "opticians",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "hmt-central-registry",
   "status": "candidate",
-  "standard_section_count": 6,
+  "standard_section_count": 5,
   "tr_en_parity": true,
-  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 (Sağlık alt rehberleri)",
-  "evidence": "The report does not provide the sub-guide HTML inventory; sections below are the protected functions named in §4 plus the shared hero/related/footer frame. Counts and photo slots must be confirmed from the existing renderer.",
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 + Bolu staging page (13 Dec 2026)",
+  "evidence": "Bolu renderer: h1 'Bolu Optik & Gözlükçüler'; h2 'Bolu Merkez Optikçiler', 'Gerede Optikçiler', 'Diğer Bolu İlçeleri'; 13 hmt-optik-card entries; no form/select/banner/FAQ/related section; 0 images.",
   "sections": [
-    {"id":"hero","tr":"Kapak, şehir, Optikler başlığı, giriş","en":"Cover, city, Opticians title, intro","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
-    {"id":"service_intro","tr":"Optik işletmeleri, mevcut kartlar, ilçe ve hizmet bilgileri","en":"Optical businesses, existing cards, district and service information","state":"required","text_length":"2 paragraf"},
-    {"id":"directory","tr":"Mevcut optik kayıtları (Directorist)","en":"Existing optical records (Directorist)","state":"required","data_source":"Directorist + province manifest"},
-    {"id":"districts","tr":"İlçe filtresi, mevcut davranış","en":"District filter, existing behaviour","state":"conditional"},
-    {"id":"related_guides","tr":"Sağlık ailesi ilgili rehber kartları (7 hedef)","en":"Health family related-guide cards (7 targets)","state":"required","card_count":7},
+    {"id":"hero","tr":"Kapak, şehir, Optikler başlığı, giriş","en":"Cover, city, Opticians title, intro","state":"required","image_min":0,"image_max":0,"card_count":0},
+    {"id":"district_groups","tr":"İlçe grupları: gerçek optik başlıkları (Bolu örneği: Merkez, Gerede, Diğer İlçeler)","en":"District groups: real optical headings (Bolu example: Centre, Gerede, Other districts)","state":"required","data_source":"province manifest"},
+    {"id":"directory","tr":"Mevcut optik kartları ve hizmet bilgileri; detay/telefon/harita/statü korunur (Bolu örneği 13 kart)","en":"Existing optical cards and service information; detail/phone/map/status preserved (Bolu example 13 cards)","state":"required","card_count":0,"data_source":"Directorist + province manifest","protected":"existing cards, district and service information"},
+    {"id":"empty_state","tr":"Kayıt yoksa dürüst boş durum; uydurma işletme yok","en":"Honest empty state when there are no records; no invented business","state":"conditional"},
     {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
   ]
 }
