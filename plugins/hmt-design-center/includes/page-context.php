@@ -1,0 +1,144 @@
+<?php
+/**
+ * Central page → (province, topic) resolution for the 23 approved page types.
+ *
+ * The Registry maps province roots only. Topic pages are real WordPress
+ * subpages whose slugs differ per language and per legacy renderer, so the
+ * Design Center matches the existing slug against the approved topic labels.
+ * No city-specific code and no new page is created here.
+ */
+if (!defined('ABSPATH')) { exit; }
+
+/**
+ * Slug aliases per topic: the topic key, its Registry TR/EN labels and only
+ * legacy suffixes that were observed on real published pages.
+ */
+function hmt_dc_topic_slug_aliases() {
+    static $aliases = null;
+    if (is_array($aliases)) { return $aliases; }
+    $topics = function_exists('hmt_dc_design_topics') ? hmt_dc_design_topics() : array();
+    $legacy = array(
+        'municipality' => array('belediye'),
+        'opticians' => array('optik'),
+    );
+    $aliases = array();
+    foreach ($topics as $topic => $label) {
+        if ($topic === 'home') { continue; }
+        $set = array($topic, (string) $label);
+        if (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'topic')) {
+            $cfg = HMT_Registry::topic($topic);
+            if (is_array($cfg)) {
+                foreach (array('tr', 'en') as $lang) {
+                    if (!empty($cfg[$lang]) && is_string($cfg[$lang])) { $set[] = $cfg[$lang]; }
+                }
+            }
+        }
+        foreach ((array) ($legacy[$topic] ?? array()) as $suffix) { $set[] = $suffix; }
+        $clean = array();
+        foreach ($set as $value) {
+            $slug = sanitize_title($value);
+            if ($slug !== '') { $clean[$slug] = true; }
+        }
+        $aliases[$topic] = array_keys($clean);
+    }
+    return $aliases;
+}
+
+/** Whole hyphen-delimited token comparison; never a substring guess. */
+function hmt_dc_slug_matches_alias($slug, $alias) {
+    $slug = sanitize_title((string) $slug);
+    $alias = sanitize_title((string) $alias);
+    if ($slug === '' || $alias === '') { return false; }
+    if ($slug === $alias) { return true; }
+    $tokens = explode('-', $slug);
+    $atoms = explode('-', $alias);
+    $count = count($atoms);
+    if ($count < 1 || in_array('', $atoms, true)) { return false; }
+    for ($i = 0; $i + $count <= count($tokens); $i++) {
+        if (array_slice($tokens, $i, $count) === $atoms) { return true; }
+    }
+    return false;
+}
+
+/** Longest alias wins; an equal-length match between two topics resolves to nothing. */
+function hmt_dc_topic_from_slug($slug) {
+    $best = '';
+    $best_len = 0;
+    $tie = false;
+    foreach (hmt_dc_topic_slug_aliases() as $topic => $aliases) {
+        foreach ($aliases as $alias) {
+            if (!hmt_dc_slug_matches_alias($slug, $alias)) { continue; }
+            $len = strlen($alias);
+            if ($len > $best_len) {
+                $best = $topic;
+                $best_len = $len;
+                $tie = false;
+            } elseif ($len === $best_len && $topic !== $best) {
+                $tie = true;
+            }
+        }
+    }
+    return $tie ? '' : $best;
+}
+
+/** Province slug for a root page or any descendant page, via the Registry index. */
+function hmt_dc_province_for_page_id($id) {
+    $id = (int) $id;
+    if ($id < 1 || !class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'province_for_page')) {
+        return '';
+    }
+    $owner = HMT_Registry::province_for_page($id);
+    if (is_array($owner) && !empty($owner[0])) { return (string) $owner[0]; }
+    if (function_exists('get_post_ancestors')) {
+        foreach ((array) get_post_ancestors($id) as $ancestor) {
+            $owner = HMT_Registry::province_for_page((int) $ancestor);
+            if (is_array($owner) && !empty($owner[0])) { return (string) $owner[0]; }
+        }
+    }
+    return '';
+}
+
+/** True when the province renders its topics through the integrated root (`?hmt_konu`). */
+function hmt_dc_city_uses_integrated_topic($city) {
+    $city = sanitize_title((string) $city);
+    if ($city === 'zonguldak') { return true; }
+    if ($city === '' || !class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'province')) { return false; }
+    $province = HMT_Registry::province($city);
+    return is_array($province) && !empty($province['shared_guide']);
+}
+
+/**
+ * Real topic page for a province when topics are separate pages.
+ * Registry root descendants only; the result is cached per request.
+ */
+function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
+    static $cache = array();
+    $city = sanitize_title((string) $city);
+    $topic = sanitize_key((string) $topic);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    $key = $city . '|' . $lang;
+    if (!isset($cache[$key])) {
+        $cache[$key] = array();
+        $root = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'verified_page_id')
+            ? (int) HMT_Registry::verified_page_id($city, $lang) : 0;
+        if ($root > 0 && function_exists('get_pages')) {
+            $pages = get_pages(array(
+                'child_of' => $root,
+                'post_status' => 'publish',
+                'sort_column' => 'ID',
+                'sort_order' => 'ASC',
+            ));
+            foreach ((array) $pages as $page) {
+                $id = isset($page->ID) ? (int) $page->ID : 0;
+                $slug = isset($page->post_name) ? (string) $page->post_name : '';
+                if ($id < 1 || $slug === '') { continue; }
+                if (function_exists('pll_get_post_language') && pll_get_post_language($id, 'slug') !== $lang) { continue; }
+                $resolved = hmt_dc_topic_from_slug($slug);
+                if ($resolved !== '' && !isset($cache[$key][$resolved])) {
+                    $cache[$key][$resolved] = $id;
+                }
+            }
+        }
+    }
+    return (int) ($cache[$key][$topic] ?? 0);
+}

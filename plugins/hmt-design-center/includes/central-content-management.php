@@ -1841,7 +1841,14 @@ function hmt_dc_design_published_values($topic, $city, $scope) {
     return isset($profiles[$topic]['global']) && is_array($profiles[$topic]['global']) ? $profiles[$topic]['global'] : array();
 }
 function hmt_dc_design_preview_url($topic, $city, $scope) {
-    $id = class_exists('HMT_Registry') ? HMT_Registry::verified_page_id($city, 'tr') : 0;
+    $id = 0;
+    // Provinces with separate topic pages must preview the real topic renderer,
+    // not the root page with a query that does not switch its content.
+    if (function_exists('hmt_dc_city_uses_integrated_topic') && !hmt_dc_city_uses_integrated_topic($city)
+        && function_exists('hmt_dc_topic_page_id')) {
+        $id = hmt_dc_topic_page_id($city, $topic, 'tr');
+    }
+    if ($id < 1 && class_exists('HMT_Registry')) { $id = HMT_Registry::verified_page_id($city, 'tr'); }
     if ($id < 1) { return ''; }
     $url = get_permalink($id);
     if (!is_string($url) || $url === '') { return ''; }

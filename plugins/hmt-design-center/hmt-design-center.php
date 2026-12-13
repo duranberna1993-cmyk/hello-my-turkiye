@@ -23,15 +23,27 @@ function hmt_dc_defaults() {
 function hmt_dc_settings() {return array_merge(hmt_dc_defaults(), (array)get_option('hmt_dc_settings', array()));}
 function hmt_dc_current_page_context() {
     $id = (int) get_queried_object_id();
-    $topic = isset($_GET['hmt_konu']) && is_string($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : 'home';
+    $raw = isset($_GET['hmt_konu']) && is_string($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : '';
+    $topic = $raw;
+    $direct_city = '';
+    if ($id > 0 && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'province_for_page')) {
+        $owner = HMT_Registry::province_for_page($id);
+        $direct_city = (string) ($owner[0] ?? '');
+    }
+    $city = $direct_city;
+    if ($city === '' && function_exists('hmt_dc_province_for_page_id')) {
+        $city = hmt_dc_province_for_page_id($id);
+    }
+    if ($topic === '' && function_exists('hmt_dc_topic_from_slug')) {
+        $post = $id > 0 ? get_post($id) : null;
+        $topic = $post ? (string) hmt_dc_topic_from_slug((string) $post->post_name) : '';
+        // A real subpage must resolve a topic; do not apply the home profile to unrelated pages.
+        if ($topic === '' && $direct_city === '' && $city !== '') { return array('', $city); }
+    }
+    if ($topic === '') { $topic = 'home'; }
     if (function_exists('hmt_dc_design_strict_topic')) {
         $topic = hmt_dc_design_strict_topic($topic);
         if ($topic === '') { return array('', ''); }
-    }
-    $city = '';
-    if ($id > 0 && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'province_for_page')) {
-        $owner = HMT_Registry::province_for_page($id);
-        $city = (string) ($owner[0] ?? '');
     }
     return array($topic, $city);
 }
@@ -783,6 +795,7 @@ add_shortcode('hmt_design_center_audit',function(){
 require_once HMT_DC_DIR . 'includes/restaurants-editorial.php';
 require_once HMT_DC_DIR . 'includes/accommodation-editorial.php';
 require_once HMT_DC_DIR . 'includes/shopping-editorial.php';
+require_once HMT_DC_DIR . 'includes/page-context.php';
 require_once HMT_DC_DIR . 'includes/listing-card-actions.php';
 /** Deniz ve Plajlar: merkezî JSON, yerel sahil fotoğrafları, motifler ve SEO. */
 require_once HMT_DC_DIR . 'includes/beaches-editorial.php';
