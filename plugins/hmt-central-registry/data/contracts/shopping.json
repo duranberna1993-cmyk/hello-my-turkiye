@@ -1,9 +1,10 @@
 {
   "schema": "hmt.page-contract.v1",
   "topic": "shopping",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "hmt-central-registry",
   "status": "candidate",
+  "standard_section_count": 17,
   "tr_en_parity": true,
   "district_filter": {
     "count": "dynamic",
@@ -30,6 +31,18 @@
       "data_source": "province manifest + topic JSON"
     },
     {
+      "id": "intro",
+      "tr": "Alışveriş Kültürü ve Kategoriler",
+      "en": "Shopping Culture and Categories",
+      "state": "required",
+      "image_min": 0,
+      "image_max": 0,
+      "image_ratio": "",
+      "card_count": 3,
+      "text_length": "intro 80-160 kelime; kategori 1-3 kelime",
+      "data_source": "topic JSON"
+    },
+    {
       "id": "banner_top",
       "tr": "Öne Çıkan İşletmeler",
       "en": "Featured Businesses",
@@ -42,45 +55,93 @@
       "data_source": "Directorist"
     },
     {
-      "id": "intro",
-      "tr": "Kısa Bakış",
-      "en": "At a Glance",
+      "id": "historic_bazaar",
+      "tr": "Tarihî Çarşılar ve Caddeler",
+      "en": "Historic Bazaars and Streets",
       "state": "required",
-      "image_min": 0,
-      "image_max": 0,
-      "image_ratio": "",
-      "card_count": 0,
-      "text_length": "80-160 kelime",
-      "data_source": "topic JSON"
-    },
-    {
-      "id": "categories",
-      "tr": "Alışveriş Kategorileri",
-      "en": "Shopping Categories",
-      "state": "required",
-      "image_min": 0,
-      "image_max": 0,
-      "image_ratio": "",
-      "card_count": 3,
-      "text_length": "1-3 kelime/kart",
-      "data_source": "topic JSON"
-    },
-    {
-      "id": "editorial_chapters",
-      "tr": "Alışverişin Öne Çıkanları",
-      "en": "Shopping Highlights",
-      "state": "required",
-      "image_min": 3,
-      "image_max": 8,
+      "image_min": 1,
+      "image_max": 1,
       "image_ratio": "3:2",
-      "card_count": "3-8 bölüm",
-      "text_length": "80-160 kelime/bölüm",
+      "card_count": 0,
+      "text_length": "2 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "handicrafts",
+      "tr": "El Sanatları ve Zanaat",
+      "en": "Handicrafts and Crafts",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "2 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "producer_markets",
+      "tr": "Üretici ve Semt Pazarları",
+      "en": "Producer and Neighbourhood Markets",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "2 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "local_workshops",
+      "tr": "Yerel Zanaat ve Atölyeler",
+      "en": "Local Craft Workshops",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "2 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "bookshops",
+      "tr": "Kitabevleri, Sahhaflar ve Kırtasiye",
+      "en": "Bookshops and Stationery",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "1 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "regional_products",
+      "tr": "Yöresel Ürünler",
+      "en": "Regional Products",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "1 paragraf",
+      "data_source": "topic JSON + media manifest"
+    },
+    {
+      "id": "safe_shopping",
+      "tr": "Güvenli Alışveriş, Ulaşım ve Ödeme",
+      "en": "Safe Shopping, Transport and Payment",
+      "state": "required",
+      "image_min": 1,
+      "image_max": 1,
+      "image_ratio": "3:2",
+      "card_count": 0,
+      "text_length": "1 paragraf",
       "data_source": "topic JSON + media manifest"
     },
     {
       "id": "district_filter",
-      "tr": "İlçeye Göre Filtrele",
-      "en": "Filter by District",
+      "tr": "İlçe ve Hizmet Türü Filtresi",
+      "en": "District and Service Filter",
       "state": "conditional",
       "image_min": 0,
       "image_max": 0,
@@ -91,8 +152,8 @@
     },
     {
       "id": "business_directory",
-      "tr": "Yerel İşletmeler",
-      "en": "Local Businesses",
+      "tr": "Alışveriş İşletmeleri",
+      "en": "Shopping Businesses",
       "state": "conditional",
       "image_min": 1,
       "image_max": 1,
@@ -100,6 +161,30 @@
       "card_count": "dynamic + existing pagination",
       "text_length": "0",
       "data_source": "Directorist"
+    },
+    {
+      "id": "business_support",
+      "tr": "Yerel Esnafa Destek",
+      "en": "Support Local Business",
+      "state": "required",
+      "image_min": 0,
+      "image_max": 0,
+      "image_ratio": "",
+      "card_count": 1,
+      "text_length": "40-80 kelime",
+      "data_source": "shared shell"
+    },
+    {
+      "id": "district_shopping",
+      "tr": "İlçelerde Alışveriş ve Çarşılar",
+      "en": "Shopping and Bazaars by District",
+      "state": "required",
+      "image_min": 0,
+      "image_max": 0,
+      "image_ratio": "",
+      "card_count": "manifest.districts.length",
+      "text_length": "1-2 satır/ilçe",
+      "data_source": "province manifest + topic JSON"
     },
     {
       "id": "banner_bottom",
@@ -112,18 +197,6 @@
       "card_count": 3,
       "text_length": "0",
       "data_source": "Directorist"
-    },
-    {
-      "id": "related_topics",
-      "tr": "Diğer Rehberler",
-      "en": "More Guides",
-      "state": "required",
-      "image_min": 0,
-      "image_max": 0,
-      "image_ratio": "",
-      "card_count": "3-6",
-      "text_length": "0",
-      "data_source": "topic catalog"
     },
     {
       "id": "footer_guide",
@@ -160,9 +233,9 @@
     "approved Zonguldak and Bartın designs"
   ],
   "forbidden": [
-    "another city name, photo, business or link",
+    "another city's content presented as this city",
     "duplicate district selector",
-    "duplicate restaurant or dish card",
+    "duplicate shop or product card",
     "technical transfer notes in visitor UI",
     "empty placeholder cards",
     "sponsor label on a free business"

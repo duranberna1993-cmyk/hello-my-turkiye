@@ -21,6 +21,16 @@ function hmt_dc_defaults() {
     );
 }
 function hmt_dc_settings() {return array_merge(hmt_dc_defaults(), (array)get_option('hmt_dc_settings', array()));}
+function hmt_dc_current_page_context() {
+    $id = (int) get_queried_object_id();
+    $topic = isset($_GET['hmt_konu']) && is_string($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : 'home';
+    $city = '';
+    if ($id > 0 && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'province_for_page')) {
+        $owner = HMT_Registry::province_for_page($id);
+        $city = (string) ($owner[0] ?? '');
+    }
+    return array($topic, $city);
+}
 function hmt_dc_enabled() {return hmt_dc_settings()['enabled']==='yes';}
 function hmt_dc_scope() {
     if (is_admin() || !function_exists('is_page') || !is_page()) return false;
@@ -80,7 +90,19 @@ function hmt_dc_sanitize($raw) {
 }
 function hmt_dc_rgb($hex){return implode(',',array_map('hexdec',str_split(ltrim($hex,'#'),2)));}
 function hmt_dc_base_style() {
-    $s=hmt_dc_settings();$rgb=hmt_dc_rgb($s['accent']);
+    $s=hmt_dc_settings();
+    if (function_exists('hmt_dc_effective_design')) {
+        list($ctxTopic,$ctxCity)=hmt_dc_current_page_context();
+        if ($ctxTopic!=='' && $ctxCity!=='') {
+            $design=hmt_dc_effective_design($ctxTopic,$ctxCity);
+            $profile=is_array($design['profile']??null)?$design['profile']:array();
+            if ($profile) {
+                $clean=hmt_dc_sanitize(array_merge($s,$profile));
+                foreach(array_keys($profile) as $key) { if (array_key_exists($key,$clean)) $s[$key]=$clean[$key]; }
+            }
+        }
+    }
+    $rgb=hmt_dc_rgb($s['accent']);
     $shadow=$s['shadow']==='none'?'none':($s['shadow']==='strong'?'0 13px 32px rgba(31,24,26,.15)':'0 7px 20px rgba(31,24,26,.065)');
     $vars='--hmt-dc-accent:'.$s['accent'].';--hmt-dc-accent-hover:'.$s['accent_hover'].';--hmt-dc-rgb:'.$rgb.';--hmt-dc-paper:'.$s['paper'].';--hmt-dc-intro:'.$s['intro'].';--hmt-dc-card:'.$s['card'].';--hmt-dc-ink:'.$s['ink'].';--hmt-dc-border:'.$s['border'].'px;--hmt-dc-corner:'.$s['corner'].'px;--hmt-dc-texture:'.($s['texture']/100).';--hmt-dc-radius:'.$s['radius'].'px;--hmt-dc-gutter:clamp(16px,2.8vw,'.$s['desktop_gutter'].'px);--hmt-dc-mobile-gutter:'.$s['mobile_gutter'].'px;--hmt-dc-text-size:'.$s['text_size'].'px;--hmt-dc-shadow:'.$shadow.';';
     return 'body.hmt-dc-active{'.$vars.'}';

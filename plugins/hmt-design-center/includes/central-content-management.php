@@ -172,7 +172,7 @@ function hmt_dc_cm_ui_sub($main) {
 
 function hmt_dc_cm_selected_tab() {
     $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'images';
-    return in_array($tab, array('images', 'texts', 'seo'), true) ? $tab : 'images';
+    return in_array($tab, array('images', 'texts', 'seo', 'design'), true) ? $tab : 'images';
 }
 
 function hmt_dc_cm_admin_url($args = array()) {
@@ -1242,6 +1242,12 @@ function hmt_dc_cm_admin_page() {
     if ($tab === 'seo' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_seo') {
         $notice = hmt_dc_cm_seo_save($city, $topic);
     }
+    if ($tab === 'design') {
+        $action = (string) ($_POST['hmt_dc_cm_action'] ?? '');
+        if ($action === 'save_design') { $notice = hmt_dc_design_save(); }
+        elseif ($action === 'reset_design') { $notice = hmt_dc_design_reset(); }
+        elseif ($action === 'restore_design') { $notice = hmt_dc_design_restore(); }
+    }
     $undo_all = hmt_dc_cm_option_array(HMT_DC_CM_UNDO_OPTION);
     $has_undo = !empty($undo_all[$city . '|' . $topic]);
 
@@ -1256,7 +1262,7 @@ function hmt_dc_cm_admin_page() {
         echo '<div class="notice ' . esc_attr($class) . ' is-dismissible"><p>' . esc_html($notice['text']) . '</p></div>';
     }
 
-    $tabs = array('images' => 'Görseller', 'texts' => 'Metinler', 'seo' => 'SEO');
+    $tabs = array('images' => 'Görseller', 'texts' => 'Metinler', 'seo' => 'SEO', 'design' => 'Tasarım');
     echo '<nav class="hmt-cm-tabs">';
     foreach ($tabs as $key => $label) {
         echo '<a class="hmt-cm-tab' . ($tab === $key ? ' is-active' : '') . '" href="' . esc_url(hmt_dc_cm_admin_url(array('city' => $city, 'topic' => $main, 'sub' => $sub, 'tab' => $key))) . '">' . esc_html($label) . '</a>';
@@ -1294,6 +1300,12 @@ function hmt_dc_cm_admin_page() {
     if ($tab === 'seo') {
         echo '</div>';
         hmt_dc_cm_render_seo($city, $topic);
+        echo '</div>';
+        return;
+    }
+    if ($tab === 'design') {
+        echo '</div>';
+        hmt_dc_cm_render_design($city, $topic);
         echo '</div>';
         return;
     }
@@ -1724,3 +1736,131 @@ function hmt_dc_cm_editorial_override($value, $context) {
 }
 add_filter('hmt_editorial_image_src', 'hmt_dc_cm_editorial_override', 20, 2);
 add_filter('hmt_editorial_image_id', 'hmt_dc_cm_editorial_override', 20, 2);
+
+/* ---- Merkezî sayfa tasarım profilleri: 23 sayfa türü, global + il override ---- */
+
+function hmt_dc_design_revisions() {
+    $r = get_option('hmt_dc_page_design_revisions', array());
+    return is_array($r) ? $r : array();
+}
+function hmt_dc_design_revision_push($topic, $city, $scope, $before, $after) {
+    $r = hmt_dc_design_revisions();
+    array_unshift($r, array(
+        'time' => current_time('mysql'), 'user' => get_current_user_id(),
+        'topic' => (string) $topic, 'city' => (string) $city, 'scope' => (string) $scope,
+        'before' => is_array($before) ? $before : array(),
+        'after' => is_array($after) ? $after : array(),
+    ));
+    update_option('hmt_dc_page_design_revisions', array_slice($r, 0, 20), false);
+}
+function hmt_dc_design_fields($values) {
+    $v = array_merge(hmt_dc_defaults(), is_array($values) ? $values : array());
+    $html = '';
+    $colors = array('accent' => 'Ana renk', 'accent_hover' => 'Hover', 'paper' => 'Kâğıt', 'intro' => 'Giriş yüzeyi', 'card' => 'Kart', 'ink' => 'Mürekkep');
+    foreach ($colors as $k => $label) {
+        $html .= '<label class="hmt-cm-field"><span>' . esc_html($label) . '</span><input type="color" name="hmt_dc_design[' . esc_attr($k) . ']" value="' . esc_attr((string) $v[$k]) . '"></label>';
+    }
+    $numbers = array('border' => array(2, 9, 'Kenarlık px'), 'corner' => array(16, 80, 'Köşe px'), 'texture' => array(0, 10, 'Doku'), 'radius' => array(4, 30, 'Yarıçap px'), 'desktop_gutter' => array(24, 80, 'Masaüstü boşluk'), 'mobile_gutter' => array(10, 28, 'Mobil boşluk'), 'text_size' => array(14, 20, 'Metin px'));
+    foreach ($numbers as $k => $b) {
+        $html .= '<label class="hmt-cm-field"><span>' . esc_html($b[2]) . '</span><input type="number" min="' . (int) $b[0] . '" max="' . (int) $b[1] . '" name="hmt_dc_design[' . esc_attr($k) . ']" value="' . esc_attr((string) $v[$k]) . '"></label>';
+    }
+    $html .= '<label class="hmt-cm-field"><span>Gölge</span><select name="hmt_dc_design[shadow]">';
+    foreach (array('none' => 'Yok', 'soft' => 'Yumuşak', 'strong' => 'Güçlü') as $k => $label) {
+        $html .= '<option value="' . esc_attr($k) . '"' . selected($v['shadow'], $k, false) . '>' . esc_html($label) . '</option>';
+    }
+    return $html . '</select></label>';
+}
+function hmt_dc_design_profile_values($topic, $city, $scope) {
+    $p = hmt_dc_page_design_profiles();
+    $v = $scope === 'province' ? ($p[$topic]['provinces'][$city] ?? array()) : ($p[$topic]['global'] ?? array());
+    return is_array($v) ? $v : array();
+}
+function hmt_dc_design_save() {
+    if (!current_user_can('manage_options')) { return array('type' => 'error', 'text' => 'Yetki yok.'); }
+    check_admin_referer('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    $topic = sanitize_key((string) ($_POST['hmt_dc_design_topic'] ?? ''));
+    $city = sanitize_title((string) ($_POST['hmt_dc_design_city'] ?? ''));
+    $scope = ($_POST['hmt_dc_design_scope'] ?? '') === 'province' ? 'province' : 'global';
+    if ($topic === '' || ($scope === 'province' && $city === '')) { return array('type' => 'error', 'text' => 'Eksik seçim.'); }
+    $raw = isset($_POST['hmt_dc_design']) && is_array($_POST['hmt_dc_design']) ? wp_unslash($_POST['hmt_dc_design']) : array();
+    $clean = hmt_dc_sanitize(array_merge(hmt_dc_defaults(), $raw));
+    $keys = array('accent','accent_hover','paper','intro','card','ink','border','corner','texture','radius','desktop_gutter','mobile_gutter','text_size','shadow');
+    $after = array();
+    foreach ($keys as $k) { $after[$k] = $clean[$k]; }
+    $profiles = hmt_dc_page_design_profiles();
+    $before = $scope === 'province' ? ($profiles[$topic]['provinces'][$city] ?? array()) : ($profiles[$topic]['global'] ?? array());
+    if ($scope === 'province') { $profiles[$topic]['provinces'][$city] = $after; } else { $profiles[$topic]['global'] = $after; }
+    update_option('hmt_dc_page_design_profiles', $profiles, false);
+    hmt_dc_design_revision_push($topic, $city, $scope, $before, $after);
+    return array('type' => 'success', 'text' => 'Tasarım profili kaydedildi.');
+}
+function hmt_dc_design_reset() {
+    if (!current_user_can('manage_options')) { return array('type' => 'error', 'text' => 'Yetki yok.'); }
+    check_admin_referer('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    $topic = sanitize_key((string) ($_POST['hmt_dc_design_topic'] ?? ''));
+    $city = sanitize_title((string) ($_POST['hmt_dc_design_city'] ?? ''));
+    $before = hmt_dc_design_profile_values($topic, $city, 'province');
+    if (!$before) { return array('type' => 'warning', 'text' => 'Bu il için özel tasarım yok.'); }
+    if (hmt_dc_reset_design_override($topic, $city)) {
+        hmt_dc_design_revision_push($topic, $city, 'reset', $before, array());
+        return array('type' => 'success', 'text' => 'İl özel tasarımı kaldırıldı; ortak tasarıma dönüldü. Veri dosyaları korundu.');
+    }
+    return array('type' => 'error', 'text' => 'Sıfırlama yapılamadı.');
+}
+function hmt_dc_design_restore() {
+    if (!current_user_can('manage_options')) { return array('type' => 'error', 'text' => 'Yetki yok.'); }
+    check_admin_referer('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    $i = absint($_POST['hmt_dc_revision'] ?? 0);
+    $r = hmt_dc_design_revisions();
+    $rev = $r[$i] ?? null;
+    if (!is_array($rev)) { return array('type' => 'error', 'text' => 'Sürüm bulunamadı.'); }
+    $profiles = hmt_dc_page_design_profiles();
+    $topic = (string) ($rev['topic'] ?? '');
+    $city = (string) ($rev['city'] ?? '');
+    $scope = (string) ($rev['scope'] ?? '');
+    $before = is_array($rev['before'] ?? null) ? $rev['before'] : array();
+    if ($scope === 'province' || $scope === 'reset') {
+        if ($before) { $profiles[$topic]['provinces'][$city] = $before; } else { unset($profiles[$topic]['provinces'][$city]); }
+    } elseif ($scope === 'global') {
+        $profiles[$topic]['global'] = $before;
+    } else {
+        return array('type' => 'warning', 'text' => 'Bu kayıt geri alınamaz.');
+    }
+    update_option('hmt_dc_page_design_profiles', $profiles, false);
+    hmt_dc_design_revision_push($topic, $city, 'restore', array(), $before);
+    return array('type' => 'success', 'text' => 'Sürüm geri yüklendi.');
+}
+function hmt_dc_cm_render_design($city, $topic) {
+    $effective = hmt_dc_effective_design($topic, $city);
+    $global = hmt_dc_design_profile_values($topic, $city, 'global');
+    $province = hmt_dc_design_profile_values($topic, $city, 'province');
+    $preview = class_exists('HMT_Registry') ? HMT_Registry::verified_page_id($city, 'tr') : 0;
+    echo '<div class="hmt-cm-card"><h2>Tasarım profili · ' . esc_html(hmt_dc_cm_topic_label($city, $topic)) . '</h2>';
+    echo '<p class="hcm-muted">Etkin kaynak: <strong>' . esc_html($effective['source'] === 'province' ? 'İl özel tasarımı' : 'Türkiye geneli ortak tasarım') . '</strong>. İl verisi, fotoğraf ve işletme kayıtları bu ekrandan değişmez.</p>';
+    if ($preview) { echo '<p><a class="button" target="_blank" rel="noopener" href="' . esc_url(add_query_arg('hmt_konu', $topic, get_permalink($preview))) . '">Önizleme</a></p>'; }
+
+    echo '<h3>Türkiye geneli (ortak tasarım)</h3><form method="post">';
+    wp_nonce_field('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="save_design"><input type="hidden" name="hmt_dc_design_scope" value="global"><input type="hidden" name="hmt_dc_design_topic" value="' . esc_attr($topic) . '">';
+    echo '<div class="hmt-cm-fields">' . hmt_dc_design_fields($global) . '</div><p><button class="button button-primary">Ortak tasarımı kaydet</button></p></form>';
+
+    echo '<h3>İle özel · ' . esc_html(hmt_dc_cm_city_label($city)) . '</h3><form method="post">';
+    wp_nonce_field('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="save_design"><input type="hidden" name="hmt_dc_design_scope" value="province"><input type="hidden" name="hmt_dc_design_topic" value="' . esc_attr($topic) . '"><input type="hidden" name="hmt_dc_design_city" value="' . esc_attr($city) . '">';
+    echo '<div class="hmt-cm-fields">' . hmt_dc_design_fields($province ?: $effective['profile']) . '</div><p><button class="button button-primary">İl özel tasarımını kaydet</button></p></form>';
+    echo '<form method="post">';
+    wp_nonce_field('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="reset_design"><input type="hidden" name="hmt_dc_design_topic" value="' . esc_attr($topic) . '"><input type="hidden" name="hmt_dc_design_city" value="' . esc_attr($city) . '">';
+    echo '<p><button class="button"' . (empty($province) ? ' disabled' : '') . '>Ortak tasarıma dön</button> <span class="hcm-muted">Yalnız tasarım override\'ı silinir; il verisi silinmez.</span></p></form>';
+
+    $revs = hmt_dc_design_revisions();
+    echo '<h3>Sürüm geçmişi (' . count($revs) . ')</h3>';
+    if (!$revs) { echo '<p class="hcm-muted">Kayıt yok.</p></div>'; return; }
+    echo '<table class="hmt-cm-table"><thead><tr><th>Tarih</th><th>Sayfa</th><th>İl</th><th>Kapsam</th><th>İşlem</th></tr></thead><tbody>';
+    foreach ($revs as $i => $r) {
+        echo '<tr><td>' . esc_html((string) ($r['time'] ?? '')) . '</td><td>' . esc_html((string) ($r['topic'] ?? '')) . '</td><td>' . esc_html((string) ($r['city'] ?? '-')) . '</td><td>' . esc_html((string) ($r['scope'] ?? '')) . '</td><td><form method="post">';
+        wp_nonce_field('hmt_dc_cm_design', 'hmt_dc_cm_nonce');
+        echo '<input type="hidden" name="hmt_dc_cm_action" value="restore_design"><input type="hidden" name="hmt_dc_revision" value="' . (int) $i . '"><button class="button button-small">Geri yükle</button></form></td></tr>';
+    }
+    echo '</tbody></table></div>';
+}
