@@ -4,6 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 
 /** Shared province scope uses the existing verified registry, not request-supplied city names. */
 function hmt_dc_stay_shared_scope() {
+    if ($scope=hmt_dc_renderer_visual_scope('accommodation')) return $scope;
     if (!function_exists('hmt_dc_enabled') || !hmt_dc_enabled() || is_admin() || wp_doing_ajax()
         || ($_GET['hmt_konu'] ?? null) !== 'accommodation' || strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET'
         || !is_page() || !is_main_query() || is_preview() || is_feed() || is_embed()
@@ -29,6 +30,7 @@ function hmt_dc_stay_shared_scope() {
 function hmt_dc_stay_page_id() { $s=hmt_dc_stay_shared_scope(); return $s?$s['id']:(hmt_dc_stay_route_language()==='en'?6985:6984); }
 add_filter('body_class',static function($classes){if(hmt_dc_stay_shared_scope())$classes[]='hmt-dc-stay-shared';return $classes;},31);
 function hmt_dc_stay_route_language() {
+    if ($scope=hmt_dc_renderer_visual_scope('accommodation')) return $scope['lang'];
     if (!function_exists('hmt_dc_enabled') || !hmt_dc_enabled() || is_admin()
         || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu'])
         || $_GET['hmt_konu'] !== 'accommodation') return '';
@@ -169,7 +171,10 @@ function hmt_dc_stay_editorial_part($section) {
         foreach ($section['links'] as $link) {
             $slug=sanitize_key($link['topic']??'');
             if (!in_array($slug,array('places','holiday_planner'),true))continue;
-            $url=add_query_arg('hmt_konu',$slug,get_permalink(hmt_dc_stay_page_id()));
+            $physical=hmt_dc_renderer_visual_scope('accommodation');
+            $url=$physical ? apply_filters('hmt_integrated_topic_url','',$physical['city'],$slug,$physical['lang'])
+                : add_query_arg('hmt_konu',$slug,get_permalink(hmt_dc_stay_page_id()));
+            if (!$url) continue;
             $out.='<a href="'.esc_url($url).'">'.esc_html($link['label']??$slug).' <span aria-hidden="true">→</span></a>';
         }
         $out.='</div>';

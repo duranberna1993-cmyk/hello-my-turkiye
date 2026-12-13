@@ -68,10 +68,19 @@ final class HMT_IP_Health_Guide {
     public static function cards($root, $lang, $rows) {
         if (!$root || !$rows) { return; }
         $en = $lang === 'en';
+        $scope=function_exists('hmt_dc_renderer_visual_scope') ? hmt_dc_renderer_visual_scope('health') : null;
+        if ($scope && $scope['root']===$root && $scope['lang']===$lang) {
+            foreach ($rows as $key=>$row) {
+                $url=$key==='hospitals' ? '' : apply_filters('hmt_integrated_topic_url','',$scope['city'],$key,$lang);
+                if (!$url) unset($rows[$key]);
+                else $rows[$key]['physical_url']=$url;
+            }
+            if (!$rows) return;
+        }
         echo '<section id="hmtip-health-categories"><h2 class="hmtip__sectiontitle">'
             . esc_html($en ? 'What are you looking for?' : 'Ne Arıyorsunuz?') . '</h2><div class="hmtip__grid hmtmotion__health-cards">';
         foreach ($rows as $key => $row) {
-            $url = add_query_arg('hmt_konu', $key, get_permalink($root));
+            $url = $row['physical_url'] ?? add_query_arg('hmt_konu', $key, get_permalink($root));
             echo '<article class="hmtip__card"><div class="hmtip__cardhead"><h3><a href="' . esc_url($url) . '">'
                 . esc_html($row['label']) . '</a></h3></div><p>' . esc_html($row['summary'])
                 . '</p><a class="hmtip__link" href="' . esc_url($url) . '" aria-label="'

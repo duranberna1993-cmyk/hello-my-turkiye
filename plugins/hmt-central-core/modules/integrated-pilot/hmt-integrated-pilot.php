@@ -598,10 +598,9 @@ final class HMT_Integrated_Pilot_020 {
         $root = self::province_route_root($city, $lang);
         // Physical translations can live below an older parent. Navigation still
         // belongs to the verified province, not to that historical parent.
-        if (!$root && $key==='shopping' && $shared && function_exists('hmt_dc_shop_selected')
-            && hmt_dc_shop_selected($city,$key,$lang)) {
-            $root=HMT_Registry::verified_page_id($city,$lang);
-        }
+        $selected=$shared && function_exists('hmt_dc_renderer_scope') ? hmt_dc_renderer_scope() : null;
+        if ($selected && ($selected['city']!==$city || $selected['lang']!==$lang || $selected['topic']!==$key)) $selected=null;
+        if (!$root && $selected) $root=$selected['root'];
         if (!$root && is_singular('page')) {
             foreach (get_post_ancestors(get_queried_object_id()) as $parent_id) {
                 if ((int) get_post_field('post_parent', $parent_id) === ($en ? 1519 : 1738)
@@ -617,6 +616,7 @@ final class HMT_Integrated_Pilot_020 {
         $health_child = in_array($key, HMT_IP_Health_Guide::TOPICS, true);
         $health_url = $health_child && $root && ($shared || HMT_IP_Health_Guide::data($city, 'health', $lang))
             ? add_query_arg('hmt_konu', 'health', get_permalink($root)) : '';
+        if ($selected && $health_child) $health_url=apply_filters('hmt_integrated_topic_url','',$city,'health',$lang);
         $sources = array();
         foreach (array_filter((array) ($data['sources'] ?? array()), 'is_string') as $source) {
             $url = esc_url($source, array('https'));
@@ -666,7 +666,9 @@ final class HMT_Integrated_Pilot_020 {
             }
             HMT_IP_Health_Guide::cards($root, $lang, $cards);
         }
-        if ($places_layout && !empty($places_layout['cards'])) {
+        if (!empty($selected['body'])) {
+            echo $selected['body']; // Sanitized semantic content from the verified physical page.
+        } elseif ($places_layout && !empty($places_layout['cards'])) {
             echo $places_layout['cards'] . ($places_layout['routes'] ?? '');
         } elseif ($data && !empty($data['content'])) {
             if ($preview) { echo '<small>' . esc_html(self::preview_status_label($data, $lang)) . '</small>'; }
@@ -677,6 +679,12 @@ final class HMT_Integrated_Pilot_020 {
             $sections = array_values(array_filter((array) ($data['sections'] ?? array()), static function ($section) {
                 return is_array($section) && is_string($section['heading'] ?? null) && trim($section['heading']) !== '';
             }));
+            if ($selected) {
+                $sections=array_values(array_filter($sections,static function($section){
+                    foreach ((array)($section['paragraphs']??[]) as $p) if (is_string($p) && trim($p)!=='') return true;
+                    return false;
+                }));
+            }
             if (count($sections) > 4) {
                 echo '<nav class="hmtmotion__topic-index" aria-label="' . esc_attr($en ? 'On this page' : 'Bu sayfada') . '"><h3>'
                     . esc_html($en ? 'On this page' : 'Bu sayfada') . '</h3><ul>';
@@ -689,6 +697,13 @@ final class HMT_Integrated_Pilot_020 {
                 $paragraphs = array_filter((array) ($section['paragraphs'] ?? array()), 'is_string');
                 if (!$paragraphs) { continue; }
                 echo '<section class="hmtmotion__topic-section" id="hmtip-guide-section-' . $index . '"><h3>' . esc_html($section['heading']) . '</h3>';
+                if ($selected && is_string($section['id']??null) && isset(hmt_dc_standard_sections($key)[$section['id']])) {
+                    $image=hmt_dc_section_image_id($city,$key,$section['id']);
+                    if ($image && self::is_valid_public_image($image)) echo wp_get_attachment_image($image,'large');
+                    elseif (!empty(hmt_dc_standard_sections($key)[$section['id']]['image_max'])) {
+                        echo '<img data-hmt-missing-photo="1" src="'.esc_url(plugins_url('assets/hmt-neutral-card.svg',__FILE__)).'" alt="">';
+                    }
+                }
                 foreach ($paragraphs as $paragraph) { echo '<p>' . esc_html($paragraph) . '</p>'; }
                 $actions = array();
                 foreach ((array) ($section['links'] ?? array()) as $link) {
@@ -700,7 +715,7 @@ final class HMT_Integrated_Pilot_020 {
                 if ($actions) { echo '<div class="hmtmotion__topic-actions">' . implode('', $actions) . '</div>'; }
                 echo '</section>';
             }
-        } else {
+        } elseif (!$selected) {
             echo '<p>' . esc_html($en ? 'Content is being prepared.' : 'Bu konunun içeriği hazırlanıyor.') . '</p>';
         }
         if ($health_child && !$preview) { HMT_IP_Health_Guide::directory($city, $key, $lang); }
@@ -727,6 +742,9 @@ final class HMT_Integrated_Pilot_020 {
         } // End legacy topic body: business templates own their page content.
         // Render shared Zonguldak district cards and topic links AFTER the guide content.
         // District cards are generated by the SAME component as the province homepage.
+        if ($selected && empty($shared['districts'])) {
+            $shared['districts']=apply_filters('hmt_integrated_city_districts',[],$city,$lang);
+        }
         $district_province = apply_filters('hmt_integrated_district_province', $shared, $city, $lang, $key);
         if ($city === 'zonguldak' && $root && !$preview) {
             $district_names = apply_filters('hmt_integrated_city_districts', array(), $city, $lang);
@@ -846,6 +864,13 @@ final class HMT_Integrated_Pilot_020 {
                 if (!empty($record['summary'])) { $intro[$section] = $record['summary']; }
             }
         }
+        $selected=$shared && function_exists('hmt_dc_renderer_scope') ? hmt_dc_renderer_scope() : null;
+        if ($selected && ($selected['city']!==$city || $selected['lang']!==$lang || $selected['topic']!=='home')) $selected=null;
+        if (!empty($selected['body'])) echo $selected['body'];
+        if ($selected) {
+            if (empty($shared['districts'])) $shared['districts']=$districts;
+            $shared=apply_filters('hmt_integrated_district_province',$shared,$city,$lang,'home');
+        }
         $hp = $shared ? (array) ($shared['homepage'] ?? array()) : array();
         if ($shared && !empty($hp['intro'][$lang])) {
             echo '<div class="hmtip__intro">';
@@ -932,7 +957,7 @@ final class HMT_Integrated_Pilot_020 {
             }
             echo '<p class="hmtip__districtresultnote" aria-live="polite">' . esc_html($lang === 'en' ? 'Choose a district to see verified services.' : 'Doğrulanmış hizmetleri görmek için ilçe seçin.') . '</p></section>';
         }
-        if (!$editorial && empty(array_filter(array_intersect_key($intro, $profile_sections))) && empty($about['summary'])) {
+        if (!$selected && !$editorial && empty(array_filter(array_intersect_key($intro, $profile_sections))) && empty($about['summary'])) {
             echo '<p class="hmtip__muted">' . esc_html($lang === 'en' ? 'The city introduction is being prepared and verified.' : 'Şehir tanıtım metinleri kaynak kontrolüyle hazırlanıyor.') . '</p>';
         }
         echo '</section>';
@@ -948,6 +973,9 @@ final class HMT_Integrated_Pilot_020 {
         if (!$motion) {
         echo '<div class="hmtip__intro"><h3>' . esc_html($lang === 'en' ? 'City guide' : 'Şehir rehberi') . '</h3><p>' . esc_html($lang === 'en' ? 'Verified local information is added topic by topic.' : 'Şehir bilgileri konu konu, kaynak kontrolüyle eklenir.') . '</p></div>';
         }
+        if ($selected) {
+            HMT_IP_Motion_City::topic_navigation($city,$lang,$selected['root'],'home');
+        } else {
         if (($zonguldak_guide || $shared) && !$draft_view && function_exists('hmt_g15_home_topics')) {
             $catalog = array();
             foreach ($topics as $item) {
@@ -1018,6 +1046,7 @@ final class HMT_Integrated_Pilot_020 {
             echo '</article>';
         }
         echo '</div></section>';
+        }
         echo '<section id="hmtip-services" aria-label="' . esc_attr($lang === 'en' ? 'Businesses and services' : 'İşletmeler ve hizmetler') . '">';
         $business_links = $motion ? HMT_IP_Motion_City::business_pages($lang) : array();
         if ($zonguldak_guide || $shared) {

@@ -68,11 +68,11 @@ function hmt_dc_renderer_target($topic,$city,$lang) {
     $id = (int) hmt_dc_preview_page_id($topic,$city,$lang);
     if ($topic==='shopping' && function_exists('hmt_dc_shop_import')
         && (!class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang))) return 0;
-    if ($id || $topic!=='shopping' || !function_exists('hmt_dc_shop_import')
+    if ($id || $topic==='home' || $topic==='holiday_planner'
         || !class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang)) return $id;
     // A translated physical page can still belong to an older translated parent.
     // Never infer its owner from a slug or from the signed city alone.
-    if ($lang==='en' && (hmt_dc_renderer_mode($city,$topic)==='shared'
+    if ($lang==='en' && !hmt_dc_topic_page_id($city,$topic,'en',$ambiguous) && !$ambiguous && (hmt_dc_renderer_mode($city,$topic)==='shared'
         || (current_user_can('manage_options') && (is_admin() || hmt_dc_renderer_preview_args())))
         && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
         $tr=(int) hmt_dc_preview_page_id($topic,$city,'tr');
@@ -88,7 +88,7 @@ function hmt_dc_renderer_target($topic,$city,$lang) {
             return $en;
         }
     }
-    return (int) HMT_Registry::verified_page_id($city,$lang);
+    return $topic==='shopping' ? (int) HMT_Registry::verified_page_id($city,$lang) : 0;
 }
 function hmt_dc_renderer_preview_url($topic, $city, $lang = 'tr') {
     $lang = $lang === 'en' ? 'en' : 'tr';
@@ -96,8 +96,7 @@ function hmt_dc_renderer_preview_url($topic, $city, $lang = 'tr') {
     if ($page_id < 1) { return ''; }
     $url = get_permalink($page_id);
     if (!is_string($url) || $url === '') { return ''; }
-    return add_query_arg(array(
-        'hmt_konu' => $topic,
+    return add_query_arg(($topic==='home' ? [] : ['hmt_konu'=>$topic])+array(
         'hmt_renderer_preview' => '1', 'hmt_renderer_city' => $city, 'hmt_renderer_topic' => $topic,
         'hmt_renderer_lang' => $lang,
         '_wpnonce' => wp_create_nonce('hmt_dc_renderer_preview|' . $topic . '|' . $city . '|' . $lang),
@@ -108,6 +107,160 @@ function hmt_dc_renderer_active($city, $topic, $lang) {
     if ($preview && $preview['city'] === $city && $preview['topic'] === $topic && $preview['lang'] === $lang) { return true; }
     return hmt_dc_renderer_mode($city, $topic) === 'shared';
 }
+// Restrict adapters to visual hooks. Do not give SEO, REST or other queries
+// the context of a physical page (or a signed preview).
+function hmt_dc_renderer_visual_scope($topic) {
+    if (!doing_filter('the_content') && !in_array(current_filter(),['body_class','wp_enqueue_scripts'],true)) return null;
+    $scope=hmt_dc_renderer_scope();
+    return ($scope['topic']??'')===$topic ? $scope : null;
+}
+
+// An editorial page may supply its own semantic body. Never replay a legacy
+// layout, executable shortcode, form or inline script inside a second shell.
+function hmt_dc_renderer_body($page) {
+    $body=trim((string)$page->post_content);
+    if ($body==='' || str_contains($body,'[') || !trim(wp_strip_all_tags($body))
+        || preg_match('~<(?!/?(?:p|h[2-6]|ol|ul|li|a|strong|em|br|b|i|figure|figcaption|img|blockquote|span|table|tr|td|th|tbody|thead)\b|!--\s*/?wp:)~i',$body)
+        || preg_match('~\b(?:style|on\w+)\s*=|\bhmt[-_]|wp-block-shortcode~i',$body)) return '';
+    return wp_kses_post(wpautop(strip_shortcodes($body)));
+}
+
+// No global activation. Resolve both existing pages before offering a switch.
+function hmt_dc_renderer_source($city,$topic,$lang) {
+    static $cache=[];
+    $key=$city.'|'.$topic.'|'.$lang;
+    if (array_key_exists($key,$cache)) return $cache[$key];
+    $cache[$key]=null;
+    if (!preg_match('/^[a-z0-9-]+$/D',$city) || !in_array($lang,['tr','en'],true)
+        || !class_exists('HMT_Page_Contract') || HMT_Page_Contract::validate($topic)
+        || !class_exists('HMT_Registry') || !class_exists('HMT_Integrated_Pilot_020')
+        || !HMT_Registry::translation_id($city,$lang) || !function_exists('pll_get_post_language')
+        || hmt_dc_city_uses_integrated_topic($city) || in_array($topic,['shopping','holiday_planner','hospitals'],true)) return null;
+    $profile=HMT_Registry::province($city);
+    $root=HMT_Registry::verified_page_id($city,$lang);
+    $id=hmt_dc_renderer_target($topic,$city,$lang);
+    $page=$id ? get_post($id) : null;
+    if (!$profile || !$root || !$page || $page->post_status!=='publish' || $page->post_type!=='page'
+        || $page->post_password!=='' || pll_get_post_language($id,'slug')!==$lang
+        || ($topic==='home')!==($id===$root)) return null;
+    if ($topic!=='home') {
+        $other=$lang==='tr'?'en':'tr';
+        $peer=hmt_dc_renderer_target($topic,$city,$other);
+        if (!$peer || (int)pll_get_post($id,$other)!==$peer || (int)pll_get_post($peer,$lang)!==$id
+            || hmt_dc_topic_from_slug($page->post_name)!==$topic) return null;
+    }
+    $body='';
+    if (in_array($topic,['restaurants','accommodation'],true)) {
+        $file=HMT_DC_DIR.'data/'.$topic.'/'.$city.($lang==='en'?'.en':'').'.json';
+        $data=is_readable($file)?json_decode(file_get_contents($file),true):null;
+        if (($topic==='restaurants' && ($data['schema_version']??0)!==1)
+            || ($topic==='accommodation' && empty($data['intro']['cards']))
+            || ($data['province']??'')!==$city || ($data['language']??'')!==$lang
+            || empty($data['hero'][$topic==='restaurants'?'heading':'title']) || empty($data['editorial'])) return null;
+    } else {
+        $body=hmt_dc_renderer_body($page);
+        if ($topic==='home') {
+            if (!$body && empty($profile['homepage']['intro'][$lang]) && empty($profile['profile'][$lang])) return null;
+        } else {
+            $record=apply_filters('hmt_bridge_content',null,$city,$topic,$lang);
+            if (is_array($record) && !HMT_Integrated_Pilot_020::matches_requested_scope($record,$city,$topic,$lang)) return null;
+            if (HMT_Integrated_Pilot_020::is_publicly_verified($record) && !empty($record['content'])) $body='';
+            elseif (!$body) return null;
+        }
+    }
+    $name=$profile[$lang]??$profile['tr']??$city;
+    return $cache[$key]=compact('city','topic','lang','id','root','profile','name','body');
+}
+add_filter('hmt_dc_standard_can_activate',static function($ok,$topic,$city){
+    if ($ok || $topic==='shopping' || !class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path()===null) return $ok;
+    return hmt_dc_renderer_source($city,$topic,'tr') && hmt_dc_renderer_source($city,$topic,'en');
+},20,3);
+
+function hmt_dc_renderer_scope() {
+    if (empty($_GET['hmt_renderer_preview']) && !hmt_dc_renderer_modes()) return null;
+    if (!hmt_dc_enabled() || is_admin() || wp_doing_ajax() || !is_page() || !is_main_query()
+        || is_preview() || is_feed() || is_embed() || ($_SERVER['REQUEST_METHOD']??'')!=='GET'
+        || !class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path()===null
+        || !function_exists('pll_get_post_language')
+        || strtolower($_SERVER['HTTP_HOST']??'')!==strtolower((string)wp_parse_url(home_url('/'),PHP_URL_HOST))) return null;
+    [$topic,$city]=hmt_dc_current_page_context();
+    $id=(int)get_queried_object_id();
+    $lang=pll_get_post_language($id,'slug');
+    if (!$city || !$topic || !in_array($lang,['tr','en'],true) || !hmt_dc_renderer_active($city,$topic,$lang)
+        || (isset($_GET['hmt_konu']) && $_GET['hmt_konu']!==$topic)) return null;
+    if ($topic==='shopping') {
+        $s=hmt_dc_shop_shared_scope();
+        return !empty($s['controlled']) ? $s+['topic'=>$topic,'root'=>HMT_Registry::verified_page_id($city,$lang)] : null;
+    }
+    $s=hmt_dc_renderer_source($city,$topic,$lang);
+    if (!$s || $id!==$s['id'] || !hmt_dc_renderer_source($city,$topic,$lang==='tr'?'en':'tr')) return null;
+    $path=rtrim((string)wp_parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH),'/');
+    return $path!=='' && $path===rtrim((string)wp_parse_url(get_permalink($id),PHP_URL_PATH),'/') ? $s : null;
+}
+
+add_filter('hmt_integrated_language_url',static function($resolved,$url,$city,$topic,$lang){
+    if ($resolved!==null || $topic==='shopping') return $resolved;
+    if ($topic==='') $topic='home';
+    $s=hmt_dc_renderer_scope();
+    if (!$s || $city!==$s['city'] || $topic!==$s['topic']) return $resolved;
+    $target=hmt_dc_renderer_source($city,$topic,$lang);
+    if (!$target) return false;
+    return hmt_dc_renderer_preview_args() ? hmt_dc_renderer_preview_url($topic,$city,$lang) : get_permalink($target['id']);
+},20,5);
+add_filter('hmt_integrated_topic_physical',static function($physical,$city,$current,$lang){
+    if ($physical) return true;
+    $s=hmt_dc_renderer_scope();
+    return $s && $s['city']===$city && $s['lang']===$lang && $current===$s['topic'] && $s['id']===get_queried_object_id();
+},20,4);
+add_filter('hmt_integrated_topic_url',static function($url,$city,$topic,$lang){
+    if ($url) return $url;
+    $s=hmt_dc_renderer_scope();
+    if (!$s || $s['city']!==$city || $s['lang']!==$lang) return $url;
+    if ($topic==='shopping' && hmt_dc_renderer_mode($city,$topic)==='shared' && hmt_dc_shop_ready($city)) {
+        $id=hmt_dc_renderer_target($topic,$city,$lang);
+        if ($id && $id!==$s['root']) return get_permalink($id);
+    }
+    if ($topic!=='shopping' && hmt_dc_renderer_mode($city,$topic)==='shared') {
+        $target=hmt_dc_renderer_source($city,$topic,$lang);
+        return $target ? get_permalink($target['id']) : '';
+    }
+    return hmt_dc_shop_guide_url($city,$lang,$topic);
+},20,4);
+// Only the approved topic adapter can claim these slots.
+add_filter('the_content',static function($html){
+    if (!is_main_query() || !in_the_loop() || get_the_ID()!==get_queried_object_id()) return $html;
+    $scope=hmt_dc_renderer_scope();
+    $marker=['restaurants'=>'<!-- hmt-dc-food-design-v1 -->','accommodation'=>'<!-- hmt-dc-stay-layout-v1 -->'][$scope['topic']??'']??'';
+    if (!$scope || !is_string($html)) return $html;
+    if ((!$marker || substr_count($html,$marker)===1)
+        && substr_count($html,'class="hmtmotion__bar"')===1 && substr_count($html,'class="hmtmotion__footer"')===1
+        && substr_count($html,'class="hmtmotion__discover-card-mark"')===15
+        && substr_count($html,'id="hmtip-district-guide"')<=1) return $html;
+    if (str_contains($html,'class="hmt-dc-renderer-note"') && !str_contains($html,'class="hmtmotion__bar"')) return $html;
+    return '<p class="hmt-dc-renderer-note">'.esc_html($scope['lang']==='en'?'Shared layout unavailable.':'Ortak düzen doğrulanamadı.').'</p>';
+},3600);
+
+add_filter('hmt_integrated_district_province',static function($profile,$city,$lang,$topic){
+    if (!$profile || empty($profile['districts']) || !empty($profile['homepage']['district_details'])) return $profile;
+    $s=hmt_dc_renderer_scope();
+    if (!$s || $s['city']!==$city || $s['lang']!==$lang || $s['topic']!==$topic) return $profile;
+    $rows=[];
+    foreach ($profile['districts'] as $name) {
+        if (!is_string($name) || !trim($name) || !hmt_dc_district_key($name)) continue;
+        $rows[hmt_dc_district_key($name)]=['name'=>trim($name)];
+    }
+    $profile['homepage']['district_details']=array_values($rows);
+    return $profile;
+},20,4);
+
+add_action('wp_enqueue_scripts',static function(){
+    if (!hmt_dc_renderer_scope()) return;
+    wp_enqueue_style('hmt-integrated-pilot');
+    wp_enqueue_style('hmt-motion-city');
+    wp_enqueue_script('hmt-motion-city');
+    wp_enqueue_script('hmt-integrated-districts');
+},45);
+
 function hmt_dc_renderer_content($content) {
     if ((function_exists('is_preview') && is_preview())
         || (function_exists('is_feed') && is_feed())
@@ -144,23 +297,27 @@ function hmt_dc_renderer_content($content) {
     if ($topic === '' || $city === '') { return $content; }
     $lang = function_exists('pll_get_post_language') ? (string) pll_get_post_language(get_queried_object_id(), 'slug') : 'tr';
     if (!in_array($lang, array('tr', 'en'), true) || !hmt_dc_renderer_active($city, $topic, $lang)) { return $content; }
+    if (hmt_dc_city_uses_integrated_topic($city) || $topic==='holiday_planner') return $content;
+    // A query on a home is not the separate published page.
+    if ($topic!=='home' && get_queried_object_id()===HMT_Registry::verified_page_id($city,$lang)) return $content;
+    $scope=hmt_dc_renderer_scope();
+    $blocked='<p class="hmt-dc-renderer-note">'.esc_html($lang==='en'?'Shared guide unavailable.':'Ortak rehber kullanılamıyor.').'</p>';
+    if (!$scope) return $blocked;
+    if (substr_count($content,'class="hmtmotion__bar"')===1 && substr_count($content,'class="hmtmotion__footer"')===1
+        && str_contains($content,'<!-- hmt-dc-shared:'.(int)$scope['id'].' -->')) return $content;
     $shared = $topic === 'home'
         ? '[hmt_integrated_province province="' . esc_attr($city) . '" lang="' . esc_attr($lang) . '" layout="motion"]'
         : '[hmt_integrated_topic province="' . esc_attr($city) . '" topic="' . esc_attr($topic) . '" lang="' . esc_attr($lang) . '"]';
     $rendered = do_shortcode($shared);
-    $note = hmt_dc_renderer_preview_args()
-        ? '<div class="hmt-dc-renderer-note" style="margin:0 0 18px;padding:12px 16px;border-left:5px solid #a3263a;background:#fff8f4;color:#512c3c;font:600 14px/1.6 system-ui,sans-serif">'
-            . 'Ortak renderer önizlemesi: bu il/konu/dil için doğrulanmış ortak içerik döndürmedi. Eski sayfa korunuyor; başka ilin verisi gösterilmedi.</div>'
-        : '';
-    if (!is_string($rendered) || trim($rendered) === '') { return $note . $content; }
-    // A "content is being prepared" placeholder stays inside the approved shared
-    // design instead of switching the pilot page back to the old design.
-    foreach (array('Bu konunun içeriği hazırlanıyor.', 'Content is being prepared.',
-        'Bu rehberin yerel bilgileri hazırlanıyor.', 'Doğrulanmış içerik hazırlanıyor.',
-        'Verified editorial content is being prepared.') as $placeholder) {
-        if (strpos($rendered, $placeholder) !== false) { return $note . $rendered; }
+    if (!is_string($rendered) || substr_count($rendered,'class="hmtmotion__bar"')!==1
+        || substr_count($rendered,'class="hmtmotion__footer"')!==1
+        || substr_count($rendered,$topic==='home'?'id="hmtip-topics"':'id="hmtmotion-more-guides"')!==1
+        || substr_count($rendered,'id="hmtip-district-guide"')>1) return $blocked;
+    // The home banner normally runs at 25, before this replacement at 50.
+    if ($topic==='home' && is_callable(['HMT_Central_Banner_Pilot','inject_zonguldak'])) {
+        $rendered=HMT_Central_Banner_Pilot::inject_zonguldak($rendered);
     }
-    return $rendered;
+    return '<!-- hmt-dc-shared:'.(int)$scope['id'].' -->'.$rendered;
 }
 add_filter('the_content', 'hmt_dc_renderer_content', 50);
 add_action('template_redirect', function () {
@@ -191,7 +348,8 @@ add_filter('hmt_integrated_renderer_selected', function ($selected, $city = '', 
     if ($topic === '') { return $selected; }
     if ($ctxTopic !== $topic || $ctxCity !== $city) return $selected;
     if ($topic==='shopping' && function_exists('hmt_dc_shop_selected')) return hmt_dc_shop_selected($city,$topic,$lang);
-    return hmt_dc_renderer_active($city, $topic, $lang);
+    $scope=hmt_dc_renderer_scope();
+    return $scope && $scope['city']===$city && $scope['topic']===$topic && $scope['lang']===$lang;
 }, 10, 5);
 
 // Connect the approved 15-topic navigation to a controlled renderer page.
@@ -199,5 +357,6 @@ add_filter('hmt_registry_navigation_enabled', function ($enabled, $city, $lang, 
     if ($enabled || !function_exists('hmt_dc_current_page_context')) { return $enabled; }
     list($topic, $ctxCity) = hmt_dc_current_page_context();
     if ($ctxCity !== $city || $topic === '') { return $enabled; }
-    return hmt_dc_renderer_active($city, $topic, $lang);
+    $scope=hmt_dc_renderer_scope();
+    return $scope && $scope['city']===$city && $scope['topic']===$topic && $scope['lang']===$lang;
 }, 10, 4);

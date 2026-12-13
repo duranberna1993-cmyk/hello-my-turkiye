@@ -65,8 +65,11 @@ final class HMT_IP_Motion_City {
         $is_home = $is_index && $root && class_exists('HMT_Shell_Home') && HMT_Shell_Home::language((int) $root) === $lang;
         $pages = $is_home ? array('tr' => 377, 'en' => 1498) : ($is_index ? array('tr' => 1738, 'en' => 1519) : array('tr' => 6984, 'en' => 6985));
         $source = $root ?: ($city === 'zonguldak' ? $pages[$lang] : get_queried_object_id());
+        $verified_shell=function_exists('hmt_dc_renderer_scope') ? hmt_dc_renderer_scope() : null;
+        $verified_shell=$verified_shell && $verified_shell['city']===$city && $verified_shell['lang']===$lang
+            && $source===$verified_shell['root'];
         if (pll_get_post_language($source, 'slug') !== $lang
-            || (!$is_index && $city !== 'zonguldak' && get_post_field('post_name', $source) !== $city)) { return; }
+            || (!$verified_shell && !$is_index && $city !== 'zonguldak' && get_post_field('post_name', $source) !== $city)) { return; }
         $links = array();
         foreach (array('tr' => 'Türkçe', 'en' => 'English') as $locale => $label) {
             $id = $locale === $lang ? $source : absint(pll_get_post($source, $locale));
@@ -127,6 +130,9 @@ final class HMT_IP_Motion_City {
         $events_cover = $city === 'zonguldak' && $topic === 'events' && !$preview
             && function_exists('hmt_g15_is_target') && hmt_g15_is_target('events'); ?>
         <header class="hmtip__hero hmtmotion__cover<?php if ($events_cover) { echo ' hmt-events-hero-premium'; } ?>">
+            <?php if (!$hero && function_exists('hmt_dc_renderer_scope') && hmt_dc_renderer_scope()) : ?>
+                <img data-hmt-missing-photo="1" src="<?php echo esc_url(self::url('hmt-neutral-card.svg')); ?>" alt="">
+            <?php endif; ?>
             <?php if ($hero) : ?>
                 <img<?php if ($events_cover) { echo ' id="hmt-events-hero-photo" class="hmt-events-hero-photo"'; } ?> src="<?php echo esc_url($hero); ?>" alt="" fetchpriority="high" decoding="async">
             <?php endif; ?>
@@ -500,7 +506,20 @@ final class HMT_IP_Motion_City {
         if (!is_array($topics) || !$topics) { return; }
         $physical = (bool)apply_filters('hmt_integrated_topic_physical',false,$city,$current,$lang);
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (HMT_Registry::province($city)[$lang] ?? ucfirst($city));
-        echo '<section class="hmtmotion__compact-guide" id="hmtmotion-more-guides" aria-label="'
+        if ($physical && function_exists('hmt_g15_home_topics')) {
+            $catalog=array_column($topics,null,'key');
+            $topics=[];
+            foreach (hmt_g15_home_topics() as $key) {
+                $item=$catalog[$key]??HMT_Registry::topic($key);
+                if (!$item && class_exists('HMT_IP_Health_Guide')) {
+                    $label=HMT_IP_Health_Guide::labels($lang)[$key]??'';
+                    if ($label!=='') $item=[$lang=>$label];
+                }
+                if ($item) $topics[]=['key'=>$key]+$item;
+            }
+        }
+        $section_id=$current==='home'?'hmtip-topics':'hmtmotion-more-guides';
+        echo '<section class="hmtmotion__compact-guide" id="' . $section_id . '" aria-label="'
             . esc_attr($en ? 'Explore more topics' : 'Diğer konuları keşfet') . '">';
         echo '<div class="hmtmotion__discover-intro">';
         echo '<span class="hmtmotion__discover-kicker">' . esc_html($en ? 'KEEP EXPLORING' : 'KEŞFETMEYE DEVAM ET') . '</span>';
@@ -535,7 +554,7 @@ final class HMT_IP_Motion_City {
                 $art = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $key) : '';
             }
             $target = $physical ? (string)apply_filters('hmt_integrated_topic_url','',$city,$key,$lang) : '';
-            if ($target || $has_content) {
+            if ($target || (!$physical && $has_content)) {
                 $url = $target ?: add_query_arg('hmt_konu', $key, get_permalink($root));
                 echo '<a class="hmtmotion__discover-card' . ($active ? ' is-current' : '') . '" href="'
                     . esc_url($url) . '"' . ($active ? ' aria-current="page"' : '') . '>';

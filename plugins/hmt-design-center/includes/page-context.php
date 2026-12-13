@@ -95,23 +95,16 @@ function hmt_dc_province_for_page_id($id) {
             if (is_array($owner) && !empty($owner[0])) { return (string) $owner[0]; }
         }
     }
-    // Ownership for an enabled physical EN page comes from the verified TR parent.
-    // The renderer separately enforces the exact reciprocal pair and source IDs.
-    if (function_exists('hmt_dc_renderer_mode') && function_exists('pll_get_post')
-        && function_exists('pll_get_post_language') && pll_get_post_language($id,'slug')==='en'
-        && hmt_dc_topic_from_slug(get_post_field('post_name',$id))==='shopping') {
+    // A historical EN parent is not an owner. Trust only the exact translated target.
+    if (function_exists('hmt_dc_renderer_target') && function_exists('pll_get_post')
+        && function_exists('pll_get_post_language') && pll_get_post_language($id,'slug')==='en') {
+        $topic=hmt_dc_topic_from_slug(get_post_field('post_name',$id));
         $parent=(int)get_post_field('post_parent',$id);
         $tr=$parent ? (int)pll_get_post($parent,'tr') : 0;
         $city=$tr ? (HMT_Registry::province_for_page($tr)[0]??'') : '';
-        if ($city && $tr===HMT_Registry::verified_page_id($city,'tr')
-            && hmt_dc_renderer_mode($city,'shopping')==='shared'
-            && $id===hmt_dc_renderer_target('shopping',$city,'en')) return $city;
-    }
-    // Only the exact signed shopping target can inherit ownership outside the root.
-    if (($_GET['hmt_konu']??'')==='shopping' && function_exists('hmt_dc_renderer_preview_args')) {
-        $args=hmt_dc_renderer_preview_args();
-        if ($args && $args['topic']==='shopping' && $args['lang']==='en'
-            && $id===hmt_dc_renderer_target('shopping',$args['city'],'en')) return $args['city'];
+        if ($topic && $city && $tr===HMT_Registry::verified_page_id($city,'tr')
+            && hmt_dc_renderer_active($city,$topic,'en')
+            && $id===hmt_dc_renderer_target($topic,$city,'en')) return $city;
     }
     return '';
 }
@@ -129,7 +122,7 @@ function hmt_dc_city_uses_integrated_topic($city) {
  * Real topic page for a province when topics are separate pages.
  * Registry root descendants only; the result is cached per request.
  */
-function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
+function hmt_dc_topic_page_id($city, $topic, $lang = 'tr', &$ambiguous = null) {
     static $cache = array();
     $city = sanitize_title((string) $city);
     $topic = sanitize_key((string) $topic);
@@ -160,6 +153,7 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
             }
         }
     }
+    $ambiguous=isset($cache[$key][$topic]) && $cache[$key][$topic]===0;
     return (int) ($cache[$key][$topic] ?? 0);
 }
 
@@ -204,6 +198,10 @@ function hmt_dc_renderer_preview_reason($topic, $city, $lang = 'tr') {
     $root = (int) HMT_Registry::verified_page_id($city, $lang);
     if ($root < 1) { return 'İl kökü doğrulanamadı (yayında değil, yanlış üst sayfa veya Polylang dili uyuşmuyor).'; }
     if ($topic === 'home' || (function_exists('hmt_dc_city_uses_integrated_topic') && hmt_dc_city_uses_integrated_topic($city))) { return ''; }
+    if ($lang==='en' && function_exists('hmt_dc_renderer_target')) {
+        $target=hmt_dc_renderer_target($topic,$city,$lang);
+        if ($target && $target!==$root) return '';
+    }
     if (hmt_dc_topic_page_id($city, $topic, $lang) < 1) { return 'Bu il/konu/dil için yayınlanmış gerçek konu sayfası bulunamadı.'; }
     $pair = hmt_dc_topic_page_pair($city, $topic);
     if ((int) ($pair[$lang] ?? 0) < 1) { return 'TR/EN Polylang eşleşmesi doğrulanmadı.'; }

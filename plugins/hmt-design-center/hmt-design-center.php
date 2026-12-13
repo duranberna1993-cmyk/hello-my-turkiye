@@ -55,7 +55,7 @@ function hmt_dc_enabled() {return hmt_dc_settings()['enabled']==='yes';}
 function hmt_dc_scope() {
     if (is_admin() || !function_exists('is_page') || !is_page()) return false;
     $id=(int)get_queried_object_id();
-    if (function_exists('hmt_dc_shop_shared_scope') && !empty(hmt_dc_shop_shared_scope()['controlled'])) return true;
+    if (function_exists('hmt_dc_renderer_scope') && hmt_dc_renderer_scope()) return true;
     $roots=array(6984,6985);
     if (class_exists('HMT_Registry') && method_exists('HMT_Registry','catalog') && method_exists('HMT_Registry','verified_page_id')) {
         $provinces=HMT_Registry::catalog()['provinces'] ?? array();

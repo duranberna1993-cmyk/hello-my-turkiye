@@ -131,6 +131,9 @@ final class HMT_Zonguldak_Restaurant_Experience_220 {
     }
     public static function render($city,$topic,$lang){
         $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
+        if (!$is_shared && $topic==='restaurants') {
+            $is_shared=(bool)apply_filters('hmt_integrated_renderer_selected',false,$city,$lang,[],$topic);
+        }
         if(!self::test_site() || ($city!=='zonguldak' && !$is_shared) || $topic!=='restaurants' || !in_array($lang,array('tr','en'),true)){return false;}
         $en=$lang==='en';
         $total_count = ($city !== 'zonguldak' && class_exists('HMT_Directorist_Topic_Bridge_100') && method_exists('HMT_Directorist_Topic_Bridge_100', 'shared_business_count'))

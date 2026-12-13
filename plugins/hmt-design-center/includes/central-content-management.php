@@ -706,8 +706,12 @@ function hmt_dc_cm_records($city, $topic, $provider) {
         } else {
             // Gerçek hmt_dc_shop_data zinciri: {city}.json → shared.json fallback.
             $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
+            $binding=HMT_DC_DIR.'data/shopping/'.sanitize_file_name($city).'.source.json';
             $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-            if (!is_array($d) || empty($d['chapters'])) {
+            if (is_readable($binding) && function_exists('hmt_dc_shop_data')) {
+                $profile=HMT_Registry::province($city);
+                $d=hmt_dc_shop_data($city,'tr',$profile['tr']??$city,$profile['tr']??$city);
+            } elseif (!is_array($d) || empty($d['chapters'])) {
                 $file = HMT_DC_DIR . 'data/shopping/shared.json';
                 $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
             }

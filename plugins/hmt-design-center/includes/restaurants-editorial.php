@@ -15,6 +15,7 @@ function hmt_dc_restaurants_target() {
 }
 
 function hmt_dc_restaurants_shared_scope() {
+    if ($scope=hmt_dc_renderer_visual_scope('restaurants')) return $scope;
     if (($_GET['hmt_konu']??null)!=='restaurants' || !hmt_dc_shared_food_card_scope()) return null;
     $topic = $_GET['hmt_konu'] ?? null;
     if (!in_array($topic, array('restaurants', 'accommodation'), true)
@@ -43,7 +44,9 @@ function hmt_dc_restaurants_shared_template($province, $lang) {
     if (array_key_exists($key, $cache)) { return $cache[$key];
     }
     $profile = HMT_Registry::province($province);
-    if (empty($profile['shared_guide'])) { return $cache[$key] = null;
+    if (empty($profile['shared_guide'])) {
+        $scope=hmt_dc_renderer_visual_scope('restaurants');
+        if (!$scope || $scope['city']!==$province || $scope['lang']!==$lang) return null;
     }
     $name = (string) ($profile[$lang] ?? $profile['tr'] ?? $province);
     $raw = (string) file_get_contents(HMT_DC_DIR . 'data/restaurants/shared' . ($lang === 'en' ? '.en' : '') . '.json');
@@ -565,6 +568,7 @@ add_filter('default_option_hmtcb_v13_group_zonguldak_restaurants_bottom', functi
 
 /** Shared directory card presentation. Scope only verified published city pages. */
 function hmt_dc_shared_food_card_scope() {
+    if (hmt_dc_renderer_visual_scope('restaurants') || hmt_dc_renderer_visual_scope('accommodation')) return true;
     if (!hmt_dc_enabled() || is_admin() || wp_doing_ajax() || !is_page() || !is_main_query()
         || is_preview() || is_feed() || is_embed() || strtoupper((string)($_SERVER['REQUEST_METHOD']??''))!=='GET'
         || !class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path()===null
