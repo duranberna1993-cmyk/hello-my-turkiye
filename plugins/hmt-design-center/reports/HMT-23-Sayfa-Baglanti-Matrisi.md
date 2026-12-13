@@ -146,6 +146,13 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | --- | --- | --- |
 | A | `cf29a01` | Bu belge kaydedildi. |
 | B | `b83100a` | Bağlam çözümü ve önizleme hedefi uygulandı. |
+| C | `34d2ca5` | Sağlık ailesi (8 tür) token köprüsü. |
+| D | `ed8be94` | Tarih, ekonomi, belediyecilik, spor, hakkında, etkinlik, eğitim köprüsü. |
+| E | `af00d7a` | Konaklama, plajlar, alışveriş, restoran köprüsü. |
+
+**Köprü mimarisi:** `assets/renderer-tokens.css` yalnız `body.hmt-dc-tokens` altında çalışır. Bu sınıf yalnız yayınlanmış bir profil veya imzalı önizleme varsa eklenir; profil yoksa onaylı varsayılan görünüm hiç değişmez. Köprü yalnız mevcut yerel özel değişkenleri yeniden tanımlar; düzen, içerik, bağlantı veya işlev kuralı eklemez. `tests/renderer-tokens.php` bunu denetler: 24 kural, 110 bildirim, tümü mevcut değişkenler ve izinli 15 token.
+
+**Köprünün gerçek sınırı:** Bazı ailelerin renderer CSS'i değişken kabuğu sunmaz (ör. `places` ve `hmt-duzce-*` ulaşım çıktısı; ikincisinin kaynağı bu baseline'da yok). Bu ailelerde değişken eşlemesi uydurulmadı. Ayrıca Tatil Planlayıcı motoruna dokunulmadı; mevcut `holiday-layout.css` token tüketimi korunur.
 
 **Grup B kapsamı:** `includes/page-context.php` eklendi; `hmt_dc_current_page_context()` alt sayfalarda kök ata üzerinden il, gerçek slug üzerinden konu çözer; `?hmt_konu` önceliğini korur; alakasız il alt sayfalarına `home` profili uygulanmaz. `hmt_dc_design_preview_url()` ayrı konu sayfası kullanan illerde gerçek konu sayfasını hedefler.
 
