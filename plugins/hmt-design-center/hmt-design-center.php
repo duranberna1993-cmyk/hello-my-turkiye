@@ -24,6 +24,10 @@ function hmt_dc_settings() {return array_merge(hmt_dc_defaults(), (array)get_opt
 function hmt_dc_current_page_context() {
     $id = (int) get_queried_object_id();
     $topic = isset($_GET['hmt_konu']) && is_string($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : 'home';
+    if (function_exists('hmt_dc_design_strict_topic')) {
+        $topic = hmt_dc_design_strict_topic($topic);
+        if ($topic === '') { return array('', ''); }
+    }
     $city = '';
     if ($id > 0 && class_exists('HMT_Registry') && method_exists('HMT_Registry', 'province_for_page')) {
         $owner = HMT_Registry::province_for_page($id);
@@ -57,6 +61,14 @@ add_filter('body_class',function($classes){
         $classes[]='hmt-zonguldak-wide-design';
         $classes[]='hmt-tienne-font-preview';
         if (hmt_dc_holiday_en_route()) $classes[]='hmt-dc-holiday-en';
+    } elseif (hmt_dc_enabled() && !is_admin() && function_exists('hmt_dc_effective_design')) {
+        list($dcTopic,$dcCity)=hmt_dc_current_page_context();
+        if ($dcTopic!=='' && $dcCity!=='') {
+            $dcDesign=hmt_dc_effective_design($dcTopic,$dcCity);
+            if (!empty($dcDesign['global']) || !empty($dcDesign['province']) || !empty($dcDesign['preview'])) {
+                $classes[]='hmt-dc-tokens';
+            }
+        }
     }
     return $classes;
 },30);
@@ -89,7 +101,7 @@ function hmt_dc_sanitize($raw) {
     return $v;
 }
 function hmt_dc_rgb($hex){return implode(',',array_map('hexdec',str_split(ltrim($hex,'#'),2)));}
-function hmt_dc_base_style() {
+function hmt_dc_base_style($selector='body.hmt-dc-active') {
     $s=hmt_dc_settings();
     if (function_exists('hmt_dc_effective_design')) {
         list($ctxTopic,$ctxCity)=hmt_dc_current_page_context();
@@ -105,8 +117,36 @@ function hmt_dc_base_style() {
     $rgb=hmt_dc_rgb($s['accent']);
     $shadow=$s['shadow']==='none'?'none':($s['shadow']==='strong'?'0 13px 32px rgba(31,24,26,.15)':'0 7px 20px rgba(31,24,26,.065)');
     $vars='--hmt-dc-accent:'.$s['accent'].';--hmt-dc-accent-hover:'.$s['accent_hover'].';--hmt-dc-rgb:'.$rgb.';--hmt-dc-paper:'.$s['paper'].';--hmt-dc-intro:'.$s['intro'].';--hmt-dc-card:'.$s['card'].';--hmt-dc-ink:'.$s['ink'].';--hmt-dc-border:'.$s['border'].'px;--hmt-dc-corner:'.$s['corner'].'px;--hmt-dc-texture:'.($s['texture']/100).';--hmt-dc-radius:'.$s['radius'].'px;--hmt-dc-gutter:clamp(16px,2.8vw,'.$s['desktop_gutter'].'px);--hmt-dc-mobile-gutter:'.$s['mobile_gutter'].'px;--hmt-dc-text-size:'.$s['text_size'].'px;--hmt-dc-shadow:'.$shadow.';';
-    return 'body.hmt-dc-active{'.$vars.'}';
+    return $selector.'{'.$vars.'}';
 }
+/** Design drafts are never public: signed, manage_options-only page preview. */
+add_action('template_redirect', function(){
+    if (!function_exists('hmt_dc_design_preview_args') || !hmt_dc_design_preview_args()) return;
+    nocache_headers();
+    if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
+}, 0);
+add_action('wp_body_open', function(){
+    if (!function_exists('hmt_dc_design_preview_args')) return;
+    $ctx = hmt_dc_design_preview_args();
+    if (!$ctx) return;
+    list($ctxTopic, $ctxCity) = hmt_dc_current_page_context();
+    if ($ctxTopic !== $ctx['topic'] || $ctxCity !== $ctx['city']) return;
+    $draft = hmt_dc_page_design_drafts();
+    $has_draft = isset($draft[hmt_dc_design_key($ctx['topic'], $ctx['city'], $ctx['scope'])]);
+    echo '<div role="status" style="position:relative;z-index:99999;padding:10px 16px;background:#28252a;color:#fff;font:600 13px/1.5 system-ui,sans-serif;text-align:center">'
+        . 'Tasarım önizlemesi · ' . esc_html($ctx['topic']) . ' · ' . esc_html($ctx['city']) . ' · '
+        . esc_html($ctx['scope'] === 'province' ? 'ile özel' : 'Türkiye geneli') . ' · '
+        . ($has_draft ? 'taslak (yayınlanmadı)' : 'yayınlanmış tasarım') . '</div>';
+}, 1);
+add_action('wp_head', function(){
+    if (!function_exists('hmt_dc_design_preview_args')) return;
+    $ctx = hmt_dc_design_preview_args();
+    if (!$ctx) return;
+    $design = hmt_dc_effective_design($ctx['topic'], $ctx['city']);
+    echo '<!-- hmt-design-preview topic=' . esc_attr($ctx['topic']) . ' city=' . esc_attr($ctx['city'])
+        . ' scope=' . esc_attr($ctx['scope']) . ' source=' . esc_attr($design['source'])
+        . ' draft=' . ($design['preview'] ? '1' : '0') . ' -->' . "\n";
+}, 10000);
 add_action('wp_head',function(){
     if(!hmt_dc_scope() || !hmt_dc_enabled())return;
     // Same CSS rules previously provided by separate fullwidth/font plugins,
@@ -116,6 +156,15 @@ add_action('wp_head',function(){
     $tokens=hmt_dc_base_style();
     $new=file_get_contents(HMT_DC_DIR.'assets/center.css');
     echo '<style id="hmt-design-center-master-v1">'."\n".$font."\n".$wide."\n".$tokens."\n".$new."\n".'</style>';
+},9999);
+/** Design tokens for the 80 shared provinces outside the Zonguldak/Bartın visual scope. */
+add_action('wp_head',function(){
+    if(!hmt_dc_enabled() || hmt_dc_scope() || !function_exists('hmt_dc_effective_design'))return;
+    list($topic,$city)=hmt_dc_current_page_context();
+    if($topic===''||$city==='')return;
+    $design=hmt_dc_effective_design($topic,$city);
+    if(empty($design['global']) && empty($design['province']) && empty($design['preview']))return;
+    echo '<style id="hmt-design-center-tokens">'.hmt_dc_base_style('body.hmt-dc-tokens').'</style>';
 },9999);
 
 add_action('admin_menu',function(){

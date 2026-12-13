@@ -20,12 +20,86 @@ function hmt_dc_shop_owns_shared($city) {
 
 /**
  * Design profiles are separate from renderer ownership and content data.
- * The global profile applies to every province; a province override replaces
- * only the keys it defines. Reset deletes the design override, never city data.
+ * - Published profiles drive the real CSS output.
+ * - Drafts are only used by a signed, admin-only preview request.
+ * - Approval is bound to the exact draft hash; publishing needs that approval.
+ * - Reset deletes only a design override, never a province data file.
  */
 function hmt_dc_page_design_profiles() {
     $profiles = get_option('hmt_dc_page_design_profiles', array());
     return is_array($profiles) ? $profiles : array();
+}
+function hmt_dc_page_design_drafts() {
+    $drafts = get_option('hmt_dc_page_design_drafts', array());
+    return is_array($drafts) ? $drafts : array();
+}
+function hmt_dc_page_design_approvals() {
+    $approvals = get_option('hmt_dc_page_design_approvals', array());
+    return is_array($approvals) ? $approvals : array();
+}
+function hmt_dc_design_key($topic, $city, $scope) {
+    return sanitize_key((string) $topic) . '|' . ($scope === 'province' ? 'province|' . sanitize_title((string) $city) : 'global');
+}
+function hmt_dc_design_hash($values) {
+    $values = is_array($values) ? $values : array();
+    ksort($values);
+    $json = function_exists('wp_json_encode') ? wp_json_encode($values) : json_encode($values);
+    return hash('sha256', (string) $json);
+}
+function hmt_dc_design_topics() {
+    $labels = function_exists('hmt_dc_topic_image_labels') ? hmt_dc_topic_image_labels() : array();
+    $keys = array();
+    if (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'catalog')) {
+        foreach ((array) (HMT_Registry::catalog()['topics'] ?? array()) as $key => $cfg) {
+            if (is_string($key) && $key !== '' && $key !== 'hospitals') { $keys[] = $key; }
+        }
+    }
+    if (!$keys) {
+        $keys = array('places', 'holiday_planner', 'events', 'restaurants', 'accommodation', 'beaches',
+            'transport', 'history', 'shopping', 'education', 'medical', 'pharmacies', 'private_clinics',
+            'dentistry', 'psychology', 'opticians', 'hearing_aids', 'economy', 'municipality', 'sports', 'about');
+    }
+    $keys = array_values(array_unique(array_merge(array('home', 'health'), $keys)));
+    $out = array();
+    foreach ($keys as $key) {
+        $out[$key] = $key === 'home' ? 'Şehir ana sayfa'
+            : ($key === 'health' ? 'Sağlık' : (string) ($labels[$key] ?? ucfirst(str_replace('_', ' ', $key))));
+    }
+    return $out;
+}
+function hmt_dc_design_strict_topic($topic) {
+    $topic = is_string($topic) ? sanitize_key($topic) : '';
+    if ($topic === 'hospitals') { $topic = 'health'; }
+    return isset(hmt_dc_design_topics()[$topic]) ? $topic : '';
+}
+function hmt_dc_design_strict_city($city) {
+    $city = is_string($city) ? sanitize_title($city) : '';
+    if ($city === '' || !preg_match('/^[a-z0-9-]+$/D', $city)) { return ''; }
+    if (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'province')) {
+        return is_array(HMT_Registry::province($city)) ? $city : '';
+    }
+    return $city;
+}
+function hmt_dc_design_base_settings() {
+    return function_exists('hmt_dc_settings') ? hmt_dc_settings() : array();
+}
+function hmt_dc_design_preview_args() {
+    if (empty($_GET['hmt_design_preview']) || !is_user_logged_in() || !current_user_can('manage_options')) { return null; }
+    $topic = hmt_dc_design_strict_topic(wp_unslash($_GET['hmt_konu'] ?? ''));
+    if ($topic === '') { return null; }
+    $scope = (string) ($_GET['hmt_design_scope'] ?? '') === 'province' ? 'province' : 'global';
+    $city = hmt_dc_design_strict_city(wp_unslash($_GET['hmt_design_city'] ?? ''));
+    if ($city === '') { $city = 'zonguldak'; }
+    $nonce = (string) ($_GET['_wpnonce'] ?? '');
+    if (!wp_verify_nonce($nonce, 'hmt_dc_design_preview|' . $topic . '|' . $scope . '|' . $city)) { return null; }
+    return array('topic' => $topic, 'city' => $city, 'scope' => $scope);
+}
+function hmt_dc_design_preview_draft($topic, $city) {
+    $ctx = hmt_dc_design_preview_args();
+    if (!$ctx || $ctx['topic'] !== sanitize_key((string) $topic) || $ctx['city'] !== sanitize_title((string) $city)) { return array(); }
+    $drafts = hmt_dc_page_design_drafts();
+    $draft = $drafts[hmt_dc_design_key($ctx['topic'], $ctx['city'], $ctx['scope'])] ?? array();
+    return is_array($draft) && is_array($draft['values'] ?? null) ? $draft['values'] : array();
 }
 function hmt_dc_effective_design($topic, $city) {
     $topic = sanitize_key((string) $topic);
@@ -33,10 +107,24 @@ function hmt_dc_effective_design($topic, $city) {
     $profiles = hmt_dc_page_design_profiles();
     $global = isset($profiles[$topic]['global']) && is_array($profiles[$topic]['global']) ? $profiles[$topic]['global'] : array();
     $province = isset($profiles[$topic]['provinces'][$city]) && is_array($profiles[$topic]['provinces'][$city]) ? $profiles[$topic]['provinces'][$city] : array();
+    $ctx = function_exists('hmt_dc_design_preview_args') ? hmt_dc_design_preview_args() : null;
+    $is_preview = is_array($ctx) && $ctx['topic'] === $topic && $ctx['city'] === $city;
+    if ($is_preview) {
+        $drafts = hmt_dc_page_design_drafts();
+        $draft = $drafts[hmt_dc_design_key($topic, $city, $ctx['scope'])] ?? array();
+        $values = is_array($draft) && is_array($draft['values'] ?? null) ? $draft['values'] : array();
+        if ($values) {
+            if ($ctx['scope'] === 'global') { $global = array_replace($global, $values); }
+            else { $province = array_replace($province, $values); }
+        }
+    }
     return array(
-        'profile' => array_replace_recursive($global, $province),
+        'profile' => array_replace(hmt_dc_design_base_settings(), $global, $province),
         'source' => $province ? 'province' : 'global',
         'has_override' => $province !== array(),
+        'global' => $global,
+        'province' => $province,
+        'preview' => $is_preview,
     );
 }
 function hmt_dc_reset_design_override($topic, $city) {
@@ -46,6 +134,12 @@ function hmt_dc_reset_design_override($topic, $city) {
     if (!isset($profiles[$topic]['provinces'][$city])) { return false; }
     unset($profiles[$topic]['provinces'][$city]);
     update_option('hmt_dc_page_design_profiles', $profiles, false);
+    $drafts = hmt_dc_page_design_drafts();
+    unset($drafts[hmt_dc_design_key($topic, $city, 'province')]);
+    update_option('hmt_dc_page_design_drafts', $drafts, false);
+    $approvals = hmt_dc_page_design_approvals();
+    unset($approvals[hmt_dc_design_key($topic, $city, 'province')]);
+    update_option('hmt_dc_page_design_approvals', $approvals, false);
     return true;
 }
 
