@@ -49,7 +49,8 @@ function hmt_dc_standard_chapter_bounds($topic) {
     $contract = hmt_dc_page_contract($topic);
     $content = is_array($contract['content'] ?? null) ? $contract['content'] : array();
     $min = max(1, (int) ($content['min'] ?? 1));
-    $max = max($min, (int) ($content['max'] ?? 20));
+    // No arbitrary upper limit: only an explicit contract bound can cap content.
+    $max = array_key_exists('max', $content) ? max($min, (int) $content['max']) : PHP_INT_MAX;
     return array('min' => $min, 'max' => $max);
 }
 
@@ -119,6 +120,7 @@ function hmt_dc_standard_status($topic, $city, $lang = 'tr') {
  * content; a renderer that needs its source data can narrow this by filter.
  */
 function hmt_dc_standard_can_activate($topic, $city) {
-    return (bool) apply_filters('hmt_dc_standard_can_activate', true,
+    // Opt-in: a page type must register its readiness before it can be activated.
+    return (bool) apply_filters('hmt_dc_standard_can_activate', false,
         sanitize_key((string) $topic), sanitize_title((string) $city));
 }

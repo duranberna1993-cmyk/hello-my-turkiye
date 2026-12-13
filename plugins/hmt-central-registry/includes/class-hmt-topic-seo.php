@@ -73,7 +73,7 @@ final class HMT_Registry_Topic_SEO {
 
     private static function integrated(string $city, string $lang, int $id): bool {
         $province = HMT_Registry::province($city);
-        if (!$id || !$province || ($province['shared_guide'] ?? true) !== true
+        if (!$id || !$province || !HMT_Registry::capability($city, 'seo')
             || HMT_Registry::province_for_page($id, $lang) !== [$city, $lang]) { return false; }
         $body = (string) get_post_field('post_content', $id, 'raw');
         if (!preg_match('/\[hmt_integrated_province\b([^\]]*)\]/', $body, $matches)) { return false; }
@@ -93,7 +93,7 @@ final class HMT_Registry_Topic_SEO {
             if (($home['identity']['slug'] ?? $city) !== $city
                 || !in_array($home['editorial_status'] ?? 'verified', ['approved','verified'], true)) { return []; }
             // Older integrated pages rely on approved city introductions.
-            if (!$home && !empty($province['shared_guide'])) { return []; }
+            if (!$home && HMT_Registry::capability($city, 'seo')) { return []; }
             if (!$home) {
                 $about = self::approved($city, 'about', $lang);
                 if (!$about) { return []; }

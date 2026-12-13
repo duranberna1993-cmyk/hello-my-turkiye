@@ -8,6 +8,7 @@ final class HMT_Registry {
     private static $verified_pages = array();
     private static $translations = array();
     private static $page_index = null;
+    private static $capabilities = null;
 
     public static function flush_cache(): void {
         self::$catalog = null;
@@ -17,6 +18,7 @@ final class HMT_Registry {
         self::$verified_pages = array();
         self::$translations = array();
         self::$page_index = null;
+        self::$capabilities = null;
     }
 
     private static function shared_overrides(): array {
@@ -223,6 +225,28 @@ final class HMT_Registry {
         }
         $fp = self::raw_catalog()['media'][$city][$topic]['focal_point'] ?? '';
         return is_string($fp) && preg_match('/\A[a-z0-9%\s.-]{2,32}\z/i', trim($fp)) ? trim($fp) : '';
+    }
+
+    /**
+     * Capability record for a province. Until every caller is migrated,
+     * shared_guide supplies the legacy default for each capability; an
+     * explicit hmt_registry_capabilities option can override one at a time.
+     */
+    public static function capability(string $slug, string $capability): bool {
+        $slug = sanitize_title($slug);
+        $capability = sanitize_key($capability);
+        if ($slug === '' || !in_array($capability, array('renderer', 'navigation', 'districts', 'directory', 'health', 'media', 'seo'), true)) {
+            return false;
+        }
+        if (self::$capabilities === null) {
+            $raw = function_exists('get_option') ? get_option('hmt_registry_capabilities', array()) : array();
+            self::$capabilities = is_array($raw) ? $raw : array();
+        }
+        if (is_array(self::$capabilities[$slug] ?? null) && array_key_exists($capability, self::$capabilities[$slug])) {
+            return (bool) self::$capabilities[$slug][$capability];
+        }
+        $province = self::province($slug);
+        return is_array($province) && !empty($province['shared_guide']);
     }
 
     public static function is_publishable(array $record, string $province, string $topic, string $lang): bool {

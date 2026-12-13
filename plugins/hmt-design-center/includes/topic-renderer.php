@@ -124,11 +124,12 @@ function hmt_dc_renderer_content($content) {
             . 'Ortak renderer önizlemesi: bu il/konu/dil için doğrulanmış ortak içerik döndürmedi. Eski sayfa korunuyor; başka ilin verisi gösterilmedi.</div>'
         : '';
     if (!is_string($rendered) || trim($rendered) === '') { return $note . $content; }
-    // A "content is being prepared" placeholder is not a successful shared render.
+    // A "content is being prepared" placeholder stays inside the approved shared
+    // design instead of switching the pilot page back to the old design.
     foreach (array('Bu konunun içeriği hazırlanıyor.', 'Content is being prepared.',
         'Bu rehberin yerel bilgileri hazırlanıyor.', 'Doğrulanmış içerik hazırlanıyor.',
         'Verified editorial content is being prepared.') as $placeholder) {
-        if (strpos($rendered, $placeholder) !== false) { return $note . $content; }
+        if (strpos($rendered, $placeholder) !== false) { return $note . $rendered; }
     }
     return $rendered;
 }
@@ -163,3 +164,11 @@ add_filter('hmt_integrated_renderer_selected', function ($selected, $city = '', 
     if ($topic==='shopping' && function_exists('hmt_dc_shop_selected')) return hmt_dc_shop_selected($city,$topic,$lang);
     return hmt_dc_renderer_active($city, $topic, $lang);
 }, 10, 5);
+
+// Connect the approved 15-topic navigation to a controlled renderer page.
+add_filter('hmt_registry_navigation_enabled', function ($enabled, $city, $lang, $page_id) {
+    if ($enabled || !function_exists('hmt_dc_current_page_context')) { return $enabled; }
+    list($topic, $ctxCity) = hmt_dc_current_page_context();
+    if ($ctxCity !== $city || $topic === '') { return $enabled; }
+    return hmt_dc_renderer_active($city, $topic, $lang);
+}, 10, 4);

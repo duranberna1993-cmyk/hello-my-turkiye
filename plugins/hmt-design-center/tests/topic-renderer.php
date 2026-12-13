@@ -125,10 +125,10 @@ check('home call requests the motion layout', strpos($GLOBALS['last_shortcode'],
 hmt_dc_renderer_save_mode('bolu', 'home', 'legacy');
 $GLOBALS['context'] = array('shopping', 'bolu');
 $GLOBALS['shortcode_output'] = '<section><p>Bu konunun içeriği hazırlanıyor.</p></section>';
-check('placeholder is not a successful render', hmt_dc_renderer_content('LEGACY'), 'LEGACY');
+check('placeholder keeps the shared design', hmt_dc_renderer_content('LEGACY'), '<section><p>Bu konunun içeriği hazırlanıyor.</p></section>');
 $_GET = array('hmt_renderer_preview' => '1', 'hmt_renderer_city' => 'bolu', 'hmt_renderer_topic' => 'shopping', 'hmt_renderer_lang' => 'tr', '_wpnonce' => 'valid');
 $guarded = hmt_dc_renderer_content('LEGACY');
-check('preview explains a rejected renderer', strpos($guarded, 'Ortak renderer önizlemesi') !== false && strpos($guarded, 'LEGACY') !== false, true);
+check('preview explains a rejected renderer', strpos($guarded, 'Ortak renderer önizlemesi') !== false && strpos($guarded, 'Bu konunun içeriği hazırlanıyor.') !== false, true);
 $_GET = array();
 $GLOBALS['post_content'] = '[hmt_integrated_province layout="motion"]';
 $GLOBALS['shortcode_output'] = '<section class="hmtip--topic">SHARED</section>';

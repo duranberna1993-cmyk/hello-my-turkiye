@@ -34,16 +34,21 @@ final class HMT_Registry_Guide_Navigation {
             $province = '';
             $lang = '';
             if ($page_id > 0) {
-                foreach ((HMT_Registry::catalog()['provinces'] ?? array()) as $slug => $prov) {
-                    if ($slug !== 'zonguldak' && empty($prov['shared_guide'])) {
-                        continue;
+                $owner = HMT_Registry::province_for_page($page_id);
+                if (empty($owner[0]) && function_exists('get_post_ancestors')) {
+                    foreach (get_post_ancestors($page_id) as $ancestor) {
+                        $owner = HMT_Registry::province_for_page((int) $ancestor);
+                        if (!empty($owner[0])) { break; }
                     }
-                    foreach (array('tr', 'en') as $candidate_lang) {
-                        if ($page_id === HMT_Registry::verified_page_id((string) $slug, $candidate_lang)) {
-                            $province = (string) $slug;
-                            $lang = $candidate_lang;
-                            break 2;
-                        }
+                }
+                if (!empty($owner[0])) {
+                    $slug = (string) $owner[0];
+                    $owner_lang = (string) $owner[1];
+                    $is_root = $page_id === HMT_Registry::verified_page_id($slug, $owner_lang);
+                    if ($slug === 'zonguldak' || ($is_root && HMT_Registry::capability($slug, 'navigation'))
+                        || apply_filters('hmt_registry_navigation_enabled', false, $slug, $owner_lang, $page_id)) {
+                        $province = $slug;
+                        $lang = $owner_lang;
                     }
                 }
             }
@@ -161,7 +166,7 @@ final class HMT_Registry_Guide_Navigation {
         // Recovery: the staging Core now supplies 15 main links, not the old 21.
         // Keep the existing renderer, order, SVGs, CSS and fail-closed checks.
         $prov_data = HMT_Registry::province($province);
-        $is_shared = !empty($prov_data['shared_guide']);
+        $is_shared = HMT_Registry::capability($province, 'navigation');
         $accept15 = $allow_main15 && ($province === 'zonguldak' || $is_shared)
             && $topic !== 'hospitals'
             && count($config['main']) === 15 && isset($config['main']['health']);

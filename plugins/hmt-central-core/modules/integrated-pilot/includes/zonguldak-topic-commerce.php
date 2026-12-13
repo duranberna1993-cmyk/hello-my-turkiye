@@ -11,15 +11,15 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
         $staging = in_array($topic, array('holiday_planner', 'hospital', 'hospitals'), true)
             ? trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/') === 'hmt-test'
             : (class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core', 'staging_base_path') && HMT_Central_Core::staging_base_path() !== null);
-        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
-        return ($city === 'zonguldak' || $is_shared || (function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic,$lang)))
+        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && HMT_Registry::capability($city, 'renderer');
+        return ($city === 'zonguldak' || $is_shared || (bool) apply_filters('hmt_integrated_renderer_selected', false, $city, $lang, class_exists('HMT_Registry') ? HMT_Registry::province($city) : array(), $topic))
             && in_array($lang, array('tr','en'), true)
             && $staging;
     }
     private static function shared_health($city, $topic) {
         return class_exists('HMT_IP_Health_Guide') && class_exists('HMT_Registry')
             && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true)
-            && !empty(HMT_Registry::province($city)['shared_guide']);
+            && HMT_Registry::capability($city, 'renderer');
     }
     private static function entries($topic, $city = 'zonguldak') {
         if ($city!=='zonguldak' && in_array($topic,array('accommodation','shopping'),true)) return class_exists('HMT_Directorist_Topic_Bridge_100') ? HMT_Directorist_Topic_Bridge_100::shared_business_rows($city,$topic) : array();

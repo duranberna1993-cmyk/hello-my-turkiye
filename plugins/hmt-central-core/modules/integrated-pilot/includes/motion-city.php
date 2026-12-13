@@ -5,7 +5,7 @@ final class HMT_IP_Motion_City {
     public static function city_affiliate_offers(string $city, string $lang): array {
         $national = $city === 'turkiye' && class_exists('HMT_Shell_Cities')
             && HMT_Shell_Cities::language((int) get_queried_object_id()) === $lang;
-        $shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
+        $shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && HMT_Registry::capability($city, 'renderer');
         if (($city !== 'zonguldak' && !$national && !$shared) || !in_array($lang, array('tr', 'en'), true)) {
             return array();
         }
@@ -54,7 +54,7 @@ final class HMT_IP_Motion_City {
         $en = $lang === 'en';
         $home = function_exists('pll_home_url') ? pll_home_url($lang) : home_url('/');
         $home = $home ?: home_url('/');
-        if ($topic==='shopping' && function_exists('hmt_dc_shop_home_url')) $home=hmt_dc_shop_home_url($lang);
+        $home=(string)apply_filters('hmt_integrated_topic_home_url',$home,$lang,$topic);
         $hub = $en ? 1519 : 1738;
         $cities = get_post_status($hub) === 'publish' ? get_permalink($hub) : '';
         return array($home, $cities);
@@ -77,15 +77,9 @@ final class HMT_IP_Motion_City {
                 || ($locale !== $lang && absint(pll_get_post($id, $lang)) !== $source)) { continue; }
             $url = $is_home ? pll_home_url($locale) : get_permalink($id);
             if ($topic && $url) { $url = add_query_arg('hmt_konu', $topic, $url); }
-            if ($topic==='shopping' && function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic,$lang)) {
-                if (hmt_dc_renderer_preview_args()) {
-                    $url=hmt_dc_renderer_preview_url($topic,$city,$locale);
-                } else {
-                    $pair=hmt_dc_topic_page_pair($city,$topic);
-                    if (!empty($pair[$locale])) $url=get_permalink($pair[$locale]);
-                }
-                if (!$url) continue;
-            }
+            $resolved=apply_filters('hmt_integrated_language_url',null,$url,$city,$topic,$locale);
+            if ($resolved===false) continue;
+            if (is_string($resolved) && $resolved!=='') $url=$resolved;
             $links[] = '<a lang="' . esc_attr($locale) . '" hreflang="' . esc_attr($locale) . '" href="'
                 . esc_url($url) . '"' . ($lang === $locale ? ' aria-current="true"' : '') . '>'
                 . esc_html($label) . '</a>';
@@ -417,7 +411,7 @@ final class HMT_IP_Motion_City {
      * TEST ONLY; no WordPress data or settings are changed.
      */
     public static function editorial_and_ad_slots($city, $lang, $topic = 'province') {
-        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
+        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && HMT_Registry::capability($city, 'renderer');
         if (($city !== 'zonguldak' && !$is_shared) || !(class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core', 'staging_base_path') && HMT_Central_Core::staging_base_path() !== null) || !in_array($lang, array('tr','en'), true)) { return; }
         $en = $lang === 'en';
         // Onaylı ana sayfa (province) düzeninde editoryal intro ve aday kartları bulunmaz;
@@ -497,15 +491,14 @@ final class HMT_IP_Motion_City {
 
     /** Final-page discovery cards, using the shared Core topic catalogue. */
     public static function topic_navigation($city, $lang, $root, $current = '') {
-        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
-        if (!$is_shared && function_exists('hmt_dc_shop_selected')) $is_shared=hmt_dc_shop_selected($city,$current,$lang);
+        $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && HMT_Registry::capability($city, 'navigation');
+        if (!$is_shared) { $is_shared=(bool)apply_filters('hmt_integrated_renderer_selected',false,$city,$lang,HMT_Registry::province($city),$current); }
         if (($city !== 'zonguldak' && !$is_shared) || !$root || get_post_status($root) !== 'publish'
             || !class_exists('HMT_Central_Core')) { return; }
         $en = $lang === 'en';
         $topics = HMT_Central_Core::topics();
         if (!is_array($topics) || !$topics) { return; }
-        $physical = $current==='shopping' && function_exists('hmt_dc_shop_guide_url')
-            && function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$current,$lang);
+        $physical = (bool)apply_filters('hmt_integrated_topic_physical',false,$city,$current,$lang);
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (HMT_Registry::province($city)[$lang] ?? ucfirst($city));
         echo '<section class="hmtmotion__compact-guide" id="hmtmotion-more-guides" aria-label="'
             . esc_attr($en ? 'Explore more topics' : 'Diğer konuları keşfet') . '">';
@@ -541,7 +534,7 @@ final class HMT_IP_Motion_City {
             } else {
                 $art = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $key) : '';
             }
-            $target = $physical ? hmt_dc_shop_guide_url($city,$lang,$key) : '';
+            $target = $physical ? (string)apply_filters('hmt_integrated_topic_url','',$city,$key,$lang) : '';
             if ($target || $has_content) {
                 $url = $target ?: add_query_arg('hmt_konu', $key, get_permalink($root));
                 echo '<a class="hmtmotion__discover-card' . ($active ? ' is-current' : '') . '" href="'

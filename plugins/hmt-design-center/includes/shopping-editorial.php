@@ -616,3 +616,79 @@ add_filter('hmt_dc_standard_can_activate',function($can,$topic,$city){
     if ($topic!=='shopping' || !function_exists('hmt_dc_shop_ready')) return $can;
     return hmt_dc_shop_ready($city);
 },10,3);
+
+/** Physical-URL capabilities stay in the Design Center, not in Central Core. */
+add_filter('hmt_integrated_topic_home_url',function($home,$lang,$topic){
+    if ($topic==='shopping' && function_exists('hmt_dc_shop_home_url')) return hmt_dc_shop_home_url($lang);
+    return $home;
+},10,3);
+add_filter('hmt_integrated_language_url',function($resolved,$url,$city,$topic,$locale){
+    if ($topic!=='shopping' || !function_exists('hmt_dc_shop_selected') || !hmt_dc_shop_selected($city,$topic,$locale)) return $resolved;
+    if (function_exists('hmt_dc_renderer_preview_args') && hmt_dc_renderer_preview_args()) {
+        return hmt_dc_renderer_preview_url($topic,$city,$locale);
+    }
+    $pair=hmt_dc_topic_page_pair($city,$topic);
+    return !empty($pair[$locale]) ? get_permalink($pair[$locale]) : false;
+},10,5);
+add_filter('hmt_integrated_topic_url',function($url,$city,$topic,$lang){
+    if ($topic!=='shopping' || !function_exists('hmt_dc_shop_guide_url') || !hmt_dc_shop_selected($city,$topic,$lang)) return $url;
+    return hmt_dc_shop_guide_url($city,$lang,$topic);
+},10,4);
+add_filter('hmt_integrated_topic_physical',function($physical,$city,$topic,$lang){
+    if ($topic!=='shopping' || !function_exists('hmt_dc_shop_selected')) return $physical;
+    return hmt_dc_shop_selected($city,$topic,$lang);
+},10,4);
+
+/**
+ * District card data for the approved collapsible section, built from the
+ * province's own TR/EN source pages only. Registry data always wins.
+ */
+function hmt_dc_shop_district_details($city) {
+    static $cache = array();
+    if (array_key_exists($city, $cache)) { return $cache[$city]; }
+    if (!function_exists('hmt_dc_shop_data') || !class_exists('HMT_Registry')) { return $cache[$city] = array(); }
+    $profile = HMT_Registry::province($city);
+    if (!is_array($profile)) { return $cache[$city] = array(); }
+    $tr = hmt_dc_shop_data($city, 'tr', $profile['tr'] ?? $city, $profile['tr'] ?? $city);
+    $en = hmt_dc_shop_data($city, 'en', $profile['en'] ?? $city, $profile['tr'] ?? $city);
+    $tr_rows = is_array($tr['district_rows'] ?? null) ? $tr['district_rows'] : array();
+    $en_rows = is_array($en['district_rows'] ?? null) ? $en['district_rows'] : array();
+    $plain = static function ($row) {
+        $text = array_unique(array_filter(array_map('trim', (array) ($row['text'] ?? array()))));
+        return implode(' ', $text);
+    };
+    $details = array();
+    foreach ($tr_rows as $i => $row) {
+        if (!is_array($row)) { continue; }
+        $name = trim((string) ($row['title'] ?? ''));
+        if ($name === '') { continue; }
+        $en_row = is_array($en_rows[$i] ?? null) ? $en_rows[$i] : array();
+        $official = '';
+        $destination = '';
+        foreach (array_merge((array) ($row['links'] ?? array()), (array) ($en_row['links'] ?? array())) as $link) {
+            $href = is_array($link) ? (string) ($link[0] ?? '') : '';
+            if (!preg_match('~^https://~i', $href)) { continue; }
+            if (stripos($href, 'google.') !== false || stripos($href, 'maps') !== false) {
+                if ($destination === '') { $destination = $href; }
+            } elseif ($official === '') {
+                $official = $href;
+            }
+        }
+        $details[] = array(
+            'name' => $name,
+            'name_en' => trim((string) ($en_row['title'] ?? '')) ?: $name,
+            'destination' => $destination !== '' ? $destination : ($name . ', ' . ($profile['tr'] ?? $city)),
+            'official' => $official,
+            'tr' => $plain($row),
+            'en' => $plain($en_row),
+            'topics' => array(),
+        );
+    }
+    return $cache[$city] = $details;
+}
+add_filter('hmt_integrated_district_province', function ($prov, $city, $lang, $topic) {
+    if ($topic !== 'shopping' || !is_array($prov) || !empty($prov['homepage']['district_details'])) { return $prov; }
+    $details = hmt_dc_shop_district_details($city);
+    if ($details) { $prov['homepage']['district_details'] = $details; }
+    return $prov;
+}, 10, 4);

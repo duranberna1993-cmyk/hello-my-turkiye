@@ -63,7 +63,7 @@ check('empty body rejected', hmt_dc_standard_chapter_errors('shopping', array(ar
 check('zero chapters rejected', hmt_dc_standard_chapter_errors('shopping', array()), array('en az 1 içerik bölümü gerekli'));
 $many = array();
 for ($i = 0; $i < 21; $i++) { $many[] = array('id' => 'x' . $i, 'title' => 'X', 'paragraphs' => array('x')); }
-check('too many chapters rejected', in_array('en fazla 20 içerik bölümü', hmt_dc_standard_chapter_errors('shopping', $many), true), true);
+check('no arbitrary upper limit', hmt_dc_standard_chapter_errors('shopping', $many), array());
 
 check('content state default', hmt_dc_content_state('shopping', 'bolu', 'tr'), 'unknown');
 check('design state default', hmt_dc_design_state('shopping', 'bolu'), 'default');
@@ -75,11 +75,11 @@ $GLOBALS['design'] = array('global' => array(), 'province' => array(), 'preview'
 check('design state preview', hmt_dc_design_state('shopping', 'bolu'), 'preview');
 $GLOBALS['design'] = array('global' => array(), 'province' => array(), 'preview' => false);
 
-check('activation default', hmt_dc_standard_can_activate('places', 'bolu'), true);
+check('activation is opt-in by default', hmt_dc_standard_can_activate('places', 'bolu'), false);
 add_filter('hmt_dc_standard_can_activate', function ($can, $topic, $city) {
-    return $topic === 'shopping' ? false : $can;
+    return $topic === 'places' ? true : $can;
 }, 10, 3);
-check('activation can be narrowed by a renderer', hmt_dc_standard_can_activate('shopping', 'bolu'), false);
-check('activation stays true for other types', hmt_dc_standard_can_activate('places', 'bolu'), true);
+check('a renderer can enable its type', hmt_dc_standard_can_activate('places', 'bolu'), true);
+check('other types stay disabled', hmt_dc_standard_can_activate('shopping', 'bolu'), false);
 
 exit($failures === 0 ? 0 : 1);
