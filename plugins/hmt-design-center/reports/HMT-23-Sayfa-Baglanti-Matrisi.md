@@ -156,6 +156,7 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | H | `03166f7` | 7 sağlık alt rehberi sözleşmesi Registry'deki Bartın gelişmiş TR/EN şablonlarına göre yenilendi. Bolu'nun eksik sayfaları standart kabul edilmedi. |
 | I | `79f71a5` | TR/EN ayrı ve doğrulanmış önizlemeler; kontrollü, geri alınabilir ortak renderer geçişi. |
 | J | `0896df1` | Renderer seçimi gerçek üretici koşuluyla bütünleşti; boş/yer tutucu çıktı eski sayfayı korur; kaydet/geri al hedefli TR/EN temizliği yapar. |
+| K | `ba904f3` | Shopping adaptörü gerçek konu sayfasına ve imzalı önizlemeye bağlandı; önizleme başarısızlık nedeni panelde gösterilir. |
 
 **Köprü mimarisi:** `assets/renderer-tokens.css` yalnız `body.hmt-dc-tokens` altında çalışır. Bu sınıf yalnız yayınlanmış bir profil veya imzalı önizleme varsa eklenir; profil yoksa onaylı varsayılan görünüm hiç değişmez. Köprü yalnız mevcut yerel özel değişkenleri yeniden tanımlar; düzen, içerik, bağlantı veya işlev kuralı eklemez. `tests/renderer-tokens.php` bunu denetler: 24 kural, 110 bildirim, tümü mevcut değişkenler ve izinli 15 token.
 
@@ -212,3 +213,13 @@ Aşağıdakiler bu görevde **uygulanmadı**; yalnız kayda geçirildi:
 1. Toplu işletme ekleme, silme, güncelleme ve TR/EN aktarımında otomatik e-posta gönderilmeyecek; gerçek kullanıcı bildirimleri korunacak.
 2. İl içerikleri, işletmeler, fotoğraflar ve SEO bilgilerinin tek veri paketiyle aktarılması planlanacak.
 3. Gezilecek Yerler eksik fotoğrafları tamamlanacak.
+
+---
+
+## 10. Gerçek staging bulguları ve kök nedenler
+
+- **Bolu Alışveriş:** `/bolu-alisveris/` gerçek bir sayfa olarak yayında. Shopping adaptörü yalnız il kökü + `shared_guide` koşuluyla çalıştığı için alt sayfada devre dışı kalıyordu. `ba904f3` hedefi doğrulanmış kök veya doğrulanmış TR/EN konu sayfası olarak genişletti; imzalı önizleme ve kayıtlı renderer seçimi de kapsama girdi.
+- **Bayburt:** İl kökü `7085` yayında. Kökün bağlantı verdiği `/sehirler/bayburt/bayburt-alisveris/` HTTP **404** döndü; yani gerçek konu sayfası yok. Yönetim paneli artık "Bu il/konu/dil için yayınlanmış gerçek konu sayfası bulunamadı." nedenini gösterir; olmayan sayfa önizlenmez.
+- **Bolu ortak renderer önizlemesi:** Ortak üretici bu il/konu/dil için doğrulanmış içerik döndürmezse eski sayfa korunur ve imzalı önizlemede nedeni yazılır. Başka ilin verisi kullanılmaz.
+- **Alışveriş veri klasörü:** Yalnız `bartin` ve `shared` JSON'ları var. `shared.json` başka bir ilin verisi değil, `{city}` yer tutucularıyla genel şablondur; il dosyası yoksa bu şablon ve ilin mevcut sayfası kullanılır. İl verisi varmış gibi gösterilmez.
+- **Açık veri bağımlılığı:** Ortak renderer'ın bir ili gerçek metin, fotoğraf ve işletmelerle beslemesi, o ilin içerik öğelerinin (il/konu/dil) mevcut olmasına bağlıdır. Mevcut sayfa HTML'ini zorla dönüştürmek fotoğraf ve işletme kaybına yol açacağından yapılmadı; bu aktarım ayrı plan maddesidir.
