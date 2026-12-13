@@ -76,6 +76,14 @@ $en_center_duplicate = array(
 $pairs = hmt_dc_pair_district_rows($tr_center, $en_center_duplicate);
 check('duplicate centre record not paired', $pairs[0]['en'], null);
 
+$en_center_mixed = array(
+    array('title' => 'Central District', 'text' => array('first')),
+    array('title' => 'Central District', 'text' => array('second')),
+    array('title' => 'Centre', 'text' => array('third')),
+);
+$pairs = hmt_dc_pair_district_rows($tr_center, $en_center_mixed);
+check('duplicate and conflicting centre candidates not paired', $pairs[0]['en'], null);
+
 $pairs = hmt_dc_pair_district_rows($tr, array(array('title' => 'Gerede', 'text' => array('EN gerede'))));
 check('unrelated EN not paired', $pairs[1]['en'], null);
 

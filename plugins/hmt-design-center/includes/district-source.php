@@ -40,12 +40,16 @@ function hmt_dc_pair_district_rows($tr_rows, $en_rows) {
         if ($key !== '' && isset($en_index[$key])) {
             $match = $en_index[$key];
         } elseif ($key !== '') {
-            // Only an unambiguous alias: two possible English rows stay unpaired.
+            // Only an unambiguous alias family: duplicates or conflicting rows
+            // are discarded together, never collapsed to the first survivor.
             $candidates = array();
-            foreach ($aliases[$key] ?? array() as $alias) {
-                if (isset($en_index[$alias])) { $candidates[$en_index[$alias]] = true; }
+            foreach ((array) $en_rows as $index => $row) {
+                if (!is_array($row)) { continue; }
+                if (in_array(hmt_dc_district_key($row['title'] ?? ''), $aliases[$key] ?? array(), true)) {
+                    $candidates[] = (int) $index;
+                }
             }
-            if (count($candidates) === 1) { $match = (int) array_key_first($candidates); }
+            if (count($candidates) === 1) { $match = $candidates[0]; }
         }
         $pairs[] = array('tr' => $row, 'en' => $match !== null ? $en_rows[$match] : null);
     }
