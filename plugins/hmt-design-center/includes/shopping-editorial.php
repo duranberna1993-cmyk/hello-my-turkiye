@@ -144,6 +144,7 @@ function hmt_dc_reset_design_override($topic, $city) {
 }
 
 require_once __DIR__.'/shopping-source.php';
+require_once __DIR__.'/district-source.php';
 
 function hmt_dc_shop_ready($city) {
     $profile=HMT_Registry::province($city);
@@ -641,14 +642,21 @@ add_filter('hmt_integrated_topic_physical',function($physical,$city,$topic,$lang
 
 /**
  * District card data for the approved collapsible section, built from the
- * province's own TR/EN source pages only. Registry data always wins.
+ * province's own TR/EN source pages only. Registry data always wins, and
+ * rows are paired by district identity, never by list index.
  */
 function hmt_dc_shop_district_details($city) {
     static $cache = array();
     if (array_key_exists($city, $cache)) { return $cache[$city]; }
-    if (!function_exists('hmt_dc_shop_data') || !class_exists('HMT_Registry')) { return $cache[$city] = array(); }
+    if (!function_exists('hmt_dc_shop_data') || !function_exists('hmt_dc_pair_district_rows')
+        || !class_exists('HMT_Registry')) { return $cache[$city] = array(); }
     $profile = HMT_Registry::province($city);
     if (!is_array($profile)) { return $cache[$city] = array(); }
+    $registry = array();
+    foreach ((array) ($profile['homepage']['district_details'] ?? array()) as $row) {
+        if (!is_array($row) || empty($row['name'])) { continue; }
+        $registry[hmt_dc_district_key($row['name'])] = $row;
+    }
     $tr = hmt_dc_shop_data($city, 'tr', $profile['tr'] ?? $city, $profile['tr'] ?? $city);
     $en = hmt_dc_shop_data($city, 'en', $profile['en'] ?? $city, $profile['tr'] ?? $city);
     $tr_rows = is_array($tr['district_rows'] ?? null) ? $tr['district_rows'] : array();
@@ -658,31 +666,39 @@ function hmt_dc_shop_district_details($city) {
         return implode(' ', $text);
     };
     $details = array();
-    foreach ($tr_rows as $i => $row) {
-        if (!is_array($row)) { continue; }
+    foreach (hmt_dc_pair_district_rows($tr_rows, $en_rows) as $pair) {
+        $row = $pair['tr'];
+        $en_row = is_array($pair['en']) ? $pair['en'] : array();
         $name = trim((string) ($row['title'] ?? ''));
         if ($name === '') { continue; }
-        $en_row = is_array($en_rows[$i] ?? null) ? $en_rows[$i] : array();
+        $registered = $registry[hmt_dc_district_key($name)] ?? null;
+        $en_name = is_array($registered)
+            ? trim((string) ($registered['name_en'] ?? ''))
+            : trim((string) ($en_row['title'] ?? ''));
         $official = '';
         $destination = '';
-        foreach (array_merge((array) ($row['links'] ?? array()), (array) ($en_row['links'] ?? array())) as $link) {
-            $href = is_array($link) ? (string) ($link[0] ?? '') : '';
-            if (!preg_match('~^https://~i', $href)) { continue; }
-            if (stripos($href, 'google.') !== false || stripos($href, 'maps') !== false) {
-                if ($destination === '') { $destination = $href; }
-            } elseif ($official === '') {
-                $official = $href;
+        // Only the same district's rows: TR first, then its verified EN pair.
+        foreach (array($row, $en_row) as $source_row) {
+            foreach ((array) ($source_row['links'] ?? array()) as $link) {
+                $href = is_array($link) ? (string) ($link[0] ?? '') : '';
+                if (!preg_match('~^https://~i', $href)) { continue; }
+                if (stripos($href, 'google.') !== false || stripos($href, 'maps') !== false) {
+                    if ($destination === '') { $destination = $href; }
+                } elseif ($official === '') {
+                    $official = $href;
+                }
             }
         }
-        $details[] = array(
+        $detail = array(
             'name' => $name,
-            'name_en' => trim((string) ($en_row['title'] ?? '')) ?: $name,
             'destination' => $destination !== '' ? $destination : ($name . ', ' . ($profile['tr'] ?? $city)),
             'official' => $official,
             'tr' => $plain($row),
             'en' => $plain($en_row),
             'topics' => array(),
         );
+        if ($en_name !== '') { $detail['name_en'] = $en_name; }
+        $details[] = $detail;
     }
     return $cache[$city] = $details;
 }
