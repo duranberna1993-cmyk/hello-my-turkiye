@@ -357,13 +357,16 @@ final class HMT_Integrated_Pilot_020 {
     }
 
     // A published registry pair opts into the existing shared renderer through data.
-    private static function shared_province($city, $lang) {
+    private static function shared_province($city, $lang, $topic = '') {
         if ($city === 'zonguldak' || !self::staging_seo() || !class_exists('HMT_Registry')) { return array(); }
         $profile = HMT_Registry::province($city);
-        if (($profile['shared_guide'] ?? false) !== true
-            || HMT_Registry::verified_page_id($city, $lang) !== (int) get_queried_object_id()
-            || !HMT_Registry::translation_id($city, $lang)) { return array(); }
-        return $profile;
+        $legacy = ($profile['shared_guide'] ?? false) === true
+            && HMT_Registry::verified_page_id($city, $lang) === (int) get_queried_object_id()
+            && HMT_Registry::translation_id($city, $lang);
+        // The Design Center may select the shared renderer for one province/topic
+        // without changing shared_guide or the page tree.
+        $selected = (bool) apply_filters('hmt_integrated_renderer_selected', false, $city, $lang, $profile, $topic);
+        return $legacy || $selected ? $profile : array();
     }
 
     private static function is_valid_public_image($id) {
@@ -557,7 +560,7 @@ final class HMT_Integrated_Pilot_020 {
 
     private static function topic_data($bridge, $city, $topic, $lang, $preview) {
         $shared_health = !$preview && in_array($topic, HMT_IP_Health_Guide::SHARED_TOPICS, true)
-            && self::shared_province($city, $lang);
+            && self::shared_province($city, $lang, $topic);
         if (isset(HMT_IP_Health_Guide::labels($lang)[$topic]) || $shared_health) {
             $health = HMT_IP_Health_Guide::data($city, $topic, $lang);
             if ($health || !$shared_health) { return $health; }
@@ -585,7 +588,7 @@ final class HMT_Integrated_Pilot_020 {
             && get_post_status(get_queried_object_id()) === 'draft';
         $data = self::topic_data($bridge, $city, $key, $lang, $preview);
         $label = self::topic_name($topics, $key, $lang);
-        $shared = self::shared_province($city, $lang);
+        $shared = self::shared_province($city, $lang, $key);
         $city_name = $shared[$lang] ?? self::province_label($province, $city);
         $events_body = ($key === 'events' && $city !== 'zonguldak' && $shared && !$preview && function_exists('hmt_events_shared_body'))
             ? hmt_events_shared_body($city, $lang, $shared) : null;
@@ -786,7 +789,7 @@ final class HMT_Integrated_Pilot_020 {
         if ($motion && $is_preview && !$draft_view) { return ''; }
         $zonguldak_guide = $motion && $city === 'zonguldak';
         $zonguldak_photos = $zonguldak_guide;
-        $shared = $motion && !$is_preview ? self::shared_province($city, $lang) : array();
+        $shared = $motion && !$is_preview ? self::shared_province($city, $lang, 'home') : array();
         if ($motion) {
             wp_enqueue_style('hmt-motion-city');
             wp_enqueue_script('hmt-motion-city');

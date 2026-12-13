@@ -27,11 +27,16 @@ function hmt_dc_renderer_mode($city, $topic) {
 function hmt_dc_renderer_save_mode($city, $topic, $mode) {
     if (!current_user_can('manage_options')) { return array('type' => 'error', 'text' => 'Yetki yok.'); }
     check_admin_referer('hmt_dc_cm_renderer', 'hmt_dc_cm_nonce');
+    $city = function_exists('hmt_dc_design_strict_city') ? hmt_dc_design_strict_city($city) : '';
+    $topic = function_exists('hmt_dc_design_strict_topic') ? hmt_dc_design_strict_topic($topic) : '';
+    if (!in_array($mode, array('legacy', 'shared'), true)) { return array('type' => 'error', 'text' => 'Geçersiz renderer seçimi. Hiçbir kayıt yapılmadı.'); }
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return array('type' => 'error', 'text' => 'Geçersiz il veya sayfa türü. Hiçbir kayıt yapılmadı.'); }
     $modes = hmt_dc_renderer_modes();
     if ($mode === 'shared') { $modes[$key] = 'shared'; } else { unset($modes[$key]); }
     update_option('hmt_dc_topic_renderer_modes', $modes, false);
+    // The saved choice changes the real page output: purge the same targeted TR/EN set.
+    if (function_exists('hmt_dc_design_purge')) { hmt_dc_design_purge($topic, $city, 'province'); }
     return array('type' => 'success', 'text' => $mode === 'shared'
         ? 'Ortak renderer bu il ve sayfa türü için etkinleştirildi. Eski içerik veritabanında korunur; aynı seçimle geri alınabilir.'
         : 'Eski renderer geri getirildi. Hiçbir içerik silinmedi.');
@@ -42,8 +47,8 @@ function hmt_dc_renderer_preview_args() {
     if (!function_exists('hmt_dc_design_strict_city') || !function_exists('hmt_dc_design_strict_topic')) { return null; }
     $city = hmt_dc_design_strict_city(wp_unslash($_GET['hmt_renderer_city'] ?? ''));
     $topic = hmt_dc_design_strict_topic(wp_unslash($_GET['hmt_renderer_topic'] ?? ''));
-    $lang = (wp_unslash($_GET['hmt_renderer_lang'] ?? '') === 'en') ? 'en' : 'tr';
-    if ($city === '' || $topic === '') { return null; }
+    $lang = wp_unslash($_GET['hmt_renderer_lang'] ?? '');
+    if ($city === '' || $topic === '' || !in_array($lang, array('tr', 'en'), true)) { return null; }
     $nonce = (string) ($_GET['_wpnonce'] ?? '');
     if (!wp_verify_nonce($nonce, 'hmt_dc_renderer_preview|' . $topic . '|' . $city . '|' . $lang)) { return null; }
     return array('city' => $city, 'topic' => $topic, 'lang' => $lang);
@@ -55,6 +60,7 @@ function hmt_dc_renderer_preview_url($topic, $city, $lang = 'tr') {
     $url = get_permalink($page_id);
     if (!is_string($url) || $url === '') { return ''; }
     return add_query_arg(array(
+        'hmt_konu' => $topic,
         'hmt_renderer_preview' => '1', 'hmt_renderer_city' => $city, 'hmt_renderer_topic' => $topic,
         'hmt_renderer_lang' => $lang,
         '_wpnonce' => wp_create_nonce('hmt_dc_renderer_preview|' . $topic . '|' . $city . '|' . $lang),
@@ -70,20 +76,33 @@ function hmt_dc_renderer_content($content) {
         || (function_exists('is_feed') && is_feed())
         || (function_exists('is_embed') && is_embed())) { return $content; }
     if (!is_main_query() || !in_the_loop() || get_the_ID() !== get_queried_object_id()) { return $content; }
+    // The integrated renderer already owns its root page; never render it twice.
+    if (function_exists('has_shortcode') && function_exists('get_post_field')
+        && has_shortcode((string) get_post_field('post_content', get_queried_object_id()), 'hmt_integrated_province')) {
+        return $content;
+    }
     list($topic, $city) = hmt_dc_current_page_context();
     if ($topic === '' || $city === '') { return $content; }
     $lang = function_exists('pll_get_post_language') ? (string) pll_get_post_language(get_queried_object_id(), 'slug') : 'tr';
     if (!in_array($lang, array('tr', 'en'), true) || !hmt_dc_renderer_active($city, $topic, $lang)) { return $content; }
     $shared = $topic === 'home'
-        ? '[hmt_integrated_province province="' . esc_attr($city) . '" lang="' . esc_attr($lang) . '"]'
+        ? '[hmt_integrated_province province="' . esc_attr($city) . '" lang="' . esc_attr($lang) . '" layout="motion"]'
         : '[hmt_integrated_topic province="' . esc_attr($city) . '" topic="' . esc_attr($topic) . '" lang="' . esc_attr($lang) . '"]';
     $rendered = do_shortcode($shared);
-    // Empty shared output means no verified data: keep the existing page, never another province.
-    return is_string($rendered) && trim($rendered) !== '' ? $rendered : $content;
+    if (!is_string($rendered) || trim($rendered) === '') { return $content; }
+    // A "content is being prepared" placeholder is not a successful shared render.
+    foreach (array('Bu konunun içeriği hazırlanıyor.', 'Content is being prepared.',
+        'Bu rehberin yerel bilgileri hazırlanıyor.', 'Doğrulanmış içerik hazırlanıyor.',
+        'Verified editorial content is being prepared.') as $placeholder) {
+        if (strpos($rendered, $placeholder) !== false) { return $content; }
+    }
+    return $rendered;
 }
 add_filter('the_content', 'hmt_dc_renderer_content', 50);
 add_action('template_redirect', function () {
-    if (!hmt_dc_renderer_preview_args()) { return; }
+    $attempted = isset($_GET['hmt_renderer_preview']) || isset($_GET['hmt_renderer_city'])
+        || isset($_GET['hmt_renderer_topic']) || isset($_GET['hmt_renderer_lang']);
+    if (!hmt_dc_renderer_preview_args() && !$attempted) { return; }
     nocache_headers();
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true);
     header('Pragma: no-cache', true);
@@ -92,3 +111,19 @@ add_action('template_redirect', function () {
     if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
     do_action('litespeed_control_set_nocache', 'HMT renderer preview');
 }, 0);
+
+// Integrate the Design Center's per-province/topic renderer choice with the
+// existing integrated producer instead of merely calling its shortcode.
+add_filter('hmt_integrated_renderer_selected', function ($selected, $city = '', $lang = '', $profile = array(), $topic = '') {
+    if ($selected || !function_exists('hmt_dc_renderer_active')) { return $selected; }
+    $city = sanitize_title((string) $city);
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    $topic = sanitize_key((string) $topic);
+    if ($city === '' || !class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'translation_id')
+        || HMT_Registry::translation_id($city, $lang) < 1) { return $selected; }
+    list($ctxTopic, $ctxCity) = hmt_dc_current_page_context();
+    if ($ctxCity !== '' && $ctxCity !== $city) { return $selected; }
+    if ($topic === '') { $topic = $ctxTopic; }
+    if ($topic === '') { return $selected; }
+    return hmt_dc_renderer_active($city, $topic, $lang);
+}, 10, 5);
