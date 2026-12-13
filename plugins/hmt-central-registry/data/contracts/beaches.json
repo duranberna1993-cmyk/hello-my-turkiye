@@ -1,0 +1,30 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "beaches",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 17,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.07",
+  "routing": "Registry topic_routing_rules: 27 coastal provinces use beaches; 54 inland provinces use nature_water_routes. No sea or beach is invented for an inland province.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, şehir etiketi/slogan, açıklama, Plajları keşfet","en":"Cover, city label/slogan, description, Explore beaches","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"wave_intro","tr":"Dalganın Sesini Takip Edin / Bir sahil, başka başka hikâyeler: 1 paragraf","en":"Follow the sound of the wave / One coast, many stories: 1 paragraph","state":"required","text_length":"1 paragraf"},
+    {"id":"first_beaches","tr":"Kıyıya Yakından Bakın: ilk 6 plaj örneği (veri azsa gerçek sayı); fotoğraf, ilçe, ad, açıklama, Zemin/Giriş/Duş/WC/Otopark/Mavi Bayrak, ulaşım, yol tarifi ve varsa resmî bağlantı","en":"A closer look at the coast: first 6 beach examples (real count if less data); photo, district, name, description, Surface/Entry/Shower/WC/Parking/Blue Flag, transport, directions and official link when available","state":"required","image_min":1,"image_max":6,"card_count":6},
+    {"id":"banner_top","tr":"Üst üçlü vitrin (ilk plaj grubundan sonra)","en":"Top showcase (after the first beach group)","state":"required","card_count":3},
+    {"id":"remaining_beaches","tr":"Deniz Kıyısı Boyunca Devam Edin: kalan plajlar, aynı şema; N dinamik","en":"Continue along the coast: remaining beaches, same schema; N dynamic","state":"required","card_count":0,"image_count":"N"},
+    {"id":"comparison","tr":"Plajları Hızlıca Karşılaştırın: 7 kolon (Plaj/Sahil, İlçe, Zemin, Giriş, WC/Duş, Otopark, Mavi Bayrak), N satır","en":"Compare beaches quickly: 7 columns (Beach/Coast, District, Surface, Entry, WC/Shower, Parking, Blue Flag), N rows","state":"required","card_count":0},
+    {"id":"nature","tr":"Doğa ve Manzara: 1 fotoğraflı doğa molası, yüzme noktası diye sunulmaz","en":"Nature and scenery: 1 photo nature break, never presented as a swimming spot","state":"required","image_min":1,"image_max":1},
+    {"id":"good_times","tr":"Denizle Geçirilecek Güzel Zamanlar: 3 fotoğraflı anlatım (aile, yürüyüş, gün batımı), ikişer paragraf","en":"Good times by the sea: 3 photo stories (family, walk, sunset), 2 paragraphs each","state":"required","image_min":3,"image_max":3,"card_count":3,"text_length":"6 paragraf"},
+    {"id":"one_day","tr":"Bir Gününüz Varsa Nereden Başlamalı? 3 kısa rota","en":"One day to spare? Where to start: 3 short routes","state":"required","card_count":3},
+    {"id":"taste_breaks","tr":"Sahil Dönüşü Lezzet Molaları: 3 ikon kartı + Restoranlar bağlantısı","en":"Taste breaks on the way back: 3 icon cards + Restaurants link","state":"required","card_count":3},
+    {"id":"access_parking","tr":"Plajlara Ulaşım ve Park Bilgisi: 3 ikon kartı + 3 ilgili bağlantı","en":"Beach access and parking: 3 icon cards + 3 related links","state":"required","card_count":3},
+    {"id":"before_you_go","tr":"Yola Çıkmadan Önce: 6 güvenlik maddesi + resmî yüzme suyu kalitesi bağlantısı","en":"Before you go: 6 safety items + official bathing-water quality link","state":"required","card_count":6},
+    {"id":"faq","tr":"SSS: 3 soru (Mavi Bayrak, ilçeler, sezon)","en":"FAQ: 3 questions (Blue Flag, districts, season)","state":"required","card_count":3},
+    {"id":"districts","tr":"Dinamik ilçe butonları","en":"Dynamic district buttons","state":"required"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

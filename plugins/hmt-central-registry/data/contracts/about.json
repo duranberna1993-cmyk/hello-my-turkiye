@@ -1,0 +1,30 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "about",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 18,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.16",
+  "sections": [
+    {"id":"hero","tr":"Panoramik kapak, il plaka kodu, şehir başlığı/slogan, giriş, 3 buton (hikâye, ilçeler, yerel kültür)","en":"Panoramic cover, plate code, city title/slogan, intro, 3 buttons (story, districts, local culture)","state":"required","image_min":1,"image_max":1,"image_ratio":"21:9"},
+    {"id":"intro","tr":"Şehri Tanıyın: giriş","en":"Get to know the city: introduction","state":"required"},
+    {"id":"info_cards","tr":"4 bilgi kartı (plaka, ilçe sayısı, il oluşu, şehre özgü tarihî dönüm noktası)","en":"4 information cards (plate, district count, province status, city-specific historic milestone)","state":"required","card_count":4},
+    {"id":"identity","tr":"Kentin Kimliği: 2 paragraf, 1 fotoğraf, tarih/kültür bağlantısı","en":"City identity: 2 paragraphs, 1 photo, history/culture link","state":"required","image_min":1,"image_max":1,"text_length":"2 paragraf"},
+    {"id":"centuries","tr":"Yüzyılların İzi: 4 tarihî dönem kartı","en":"Trace of centuries: 4 historic period cards","state":"required","card_count":4},
+    {"id":"human_story","tr":"Şehrin İnsan Hikâyesi: 2 paragraf, 1 fotoğraf, miras/müze bağlantısı","en":"The city's human story: 2 paragraphs, 1 photo, heritage/museum link","state":"required","image_min":1,"image_max":1,"text_length":"2 paragraf"},
+    {"id":"geography","tr":"Coğrafya ve Doğa: 3 içerik (coğrafya/akarsu, iklim/mevsim, doğa), 2 fotoğraf, ilgili rehberler","en":"Geography and nature: 3 items (geography/river, climate/season, nature), 2 photos, related guides","state":"required","image_min":2,"image_max":2,"card_count":3},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"districts","tr":"Dinamik ilçe butonları","en":"Dynamic district buttons","state":"required"},
+    {"id":"district_character","tr":"İlçelerin Karakteri: her ilçeye 1 numaralı açıklama","en":"Character of the districts: 1 numbered description per district","state":"required"},
+    {"id":"culture_intro","tr":"Kültür, Zanaat ve Sofra girişi","en":"Culture, craft and table introduction","state":"required"},
+    {"id":"local_crafts","tr":"Yerel El Sanatları: 2 paragraf, 1 fotoğraf, alışveriş bağlantısı","en":"Local crafts: 2 paragraphs, 1 photo, shopping link","state":"required","image_min":1,"image_max":1,"text_length":"2 paragraf"},
+    {"id":"culture_cuisine","tr":"Yerel kültür ve mutfak: 2 kart + bağlantılar","en":"Local culture and cuisine: 2 cards + links","state":"required","card_count":2},
+    {"id":"production_education_life","tr":"Üretim, Eğitim ve Günlük Yaşam: giriş ve 2 kart + ilgili rehberler","en":"Production, education and daily life: intro and 2 cards + related guides","state":"required","card_count":2},
+    {"id":"faq","tr":"4 SSS (kimlik, ilk ziyaret, süre, mevsim)","en":"4 FAQ (identity, first visit, duration, season)","state":"required","card_count":4},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

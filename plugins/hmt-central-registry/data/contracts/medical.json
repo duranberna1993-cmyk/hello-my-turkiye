@@ -1,0 +1,19 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "medical",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 6,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 (Sağlık alt rehberleri)",
+  "evidence": "The report does not provide the sub-guide HTML inventory; sections below are the protected functions named in §4 plus the shared hero/related/footer frame. Counts and photo slots must be confirmed from the existing renderer.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, şehir, Medikal başlığı, giriş","en":"Cover, city, Medical title, intro","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"service_intro","tr":"Tıbbi cihaz, ortopedi ve bakım malzemeleri hizmet tanıtımı; mevcut kapsam korunur","en":"Medical devices, orthopaedics and care supplies introduction; existing scope preserved","state":"required","text_length":"2 paragraf"},
+    {"id":"directory","tr":"Mevcut katalog/filtre/işletme düzeni (Directorist) korunur","en":"Existing catalogue/filter/business layout (Directorist) preserved","state":"required","data_source":"Directorist + province manifest"},
+    {"id":"districts","tr":"İlçe filtresi, mevcut davranış","en":"District filter, existing behaviour","state":"conditional"},
+    {"id":"related_guides","tr":"Sağlık ailesi ilgili rehber kartları (7 hedef)","en":"Health family related-guide cards (7 targets)","state":"required","card_count":7},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

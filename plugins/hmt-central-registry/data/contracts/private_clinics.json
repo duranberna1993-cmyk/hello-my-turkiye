@@ -1,0 +1,19 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "private_clinics",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 6,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 (Sağlık alt rehberleri)",
+  "evidence": "The report does not provide the sub-guide HTML inventory; sections below are the protected functions named in §4 plus the shared hero/related/footer frame. Counts and photo slots must be confirmed from the existing renderer.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, şehir, Özel Klinikler başlığı, giriş","en":"Cover, city, Private Clinics title, intro","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"service_intro","tr":"Klinik ve uzmanlık tanıtımı, doğru kuruluş kayıtları; ilçe ve mevcut filtreler/başvuru korunur","en":"Clinic and specialty introduction, correct institution records; district and existing filters/application preserved","state":"required","text_length":"2 paragraf"},
+    {"id":"directory","tr":"Mevcut klinik kayıtları (Directorist)","en":"Existing clinic records (Directorist)","state":"required","data_source":"Directorist + province manifest"},
+    {"id":"districts","tr":"İlçe ve mevcut filtreler","en":"District and existing filters","state":"conditional"},
+    {"id":"related_guides","tr":"Sağlık ailesi ilgili rehber kartları (7 hedef)","en":"Health family related-guide cards (7 targets)","state":"required","card_count":7},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

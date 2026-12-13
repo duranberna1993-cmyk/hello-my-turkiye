@@ -1,0 +1,25 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "holiday_planner",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 12,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.03",
+  "protected": "1-30 day Holiday Planner engine, options, route generation, results, Add to Trip Plan link and premium/normal data behaviour are never rewritten.",
+  "sections": [
+    {"id":"hero","tr":"Şehre özgü kapak + Rehberi oku","en":"City-specific cover + Read the guide","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9","card_count":0,"text_length":"kısa giriş","data_source":"province manifest + topic JSON"},
+    {"id":"intro","tr":"Tatil rehberi girişi, 3 kısa seyahat kartı: yola çıkmadan önce, bir gün, iki üç gün","en":"Holiday guide intro, 3 short travel cards: before leaving, one day, two-three days","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"3 kısa kart","data_source":"province manifest + topic JSON"},
+    {"id":"special_discoveries","tr":"Dört Özel Keşif: 4 fotoğraf; ilçe/kategori, başlık, paragraf, önerilen süre, keşif türü, keşif rotası (duraklar), ulaşım, Yol tarifi al, Gezilecek yerleri keşfet","en":"Four Special Discoveries: 4 photos; district/category, title, paragraph, suggested duration, discovery type, discovery route (stops), transport, Get directions, Explore places","state":"required","image_min":4,"image_max":4,"image_ratio":"4:3","card_count":4,"text_length":"1 paragraf / keşif","data_source":"province manifest + topic JSON"},
+    {"id":"planner","tr":"Mevcut Tatil Planlayıcı: 01–30 günlük, 8 tercih (şehir, süre, tatil tarzı, konaklama, bütçe, ulaşım, kimlerle, ilgi alanı), oluştur butonu, plan sonuçları ve gerçek süre/fiyat/müsaitlik garantisi vermeyen uyarı","en":"Existing Holiday Planner: 1-30 days, 8 preferences (city, duration, holiday style, accommodation, budget, transport, companions, interest), create button, plan results and the warning that no real duration/price/availability is guaranteed","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":8,"text_length":"","data_source":"existing Holiday Planner engine (protected)","protected":true},
+    {"id":"banner_top","tr":"Üst üçlü vitrin (planlayıcıdan sonra)","en":"Top showcase (after the planner)","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"","data_source":"HMT Central Banner + Directorist"},
+    {"id":"small_details","tr":"Tatili güzelleştiren küçük ayrıntılar: 4 öneri (çocuklarla/doğada, konaklama/lezzet, günün hikâyesi, uzak noktaları sıkıştırmama)","en":"Small details that improve the holiday: 4 tips (with children/in nature, stay/food, the story of the day, not squeezing distant points)","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":4,"text_length":"4 öneri","data_source":"province manifest + topic JSON"},
+    {"id":"districts","tr":"Dinamik ilçe butonları","en":"Dynamic district buttons","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"","data_source":"province manifest"},
+    {"id":"before_you_go","tr":"Yola çıkmadan önce: şehir uyarısı","en":"Before you go: city warning","state":"conditional","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"1 uyarı","data_source":"province manifest"},
+    {"id":"faq","tr":"4 SSS (kaç gün, çocuk, merkez dönüşü, planın kapsamı)","en":"4 FAQ (how many days, children, return to the centre, plan scope)","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":4,"text_length":"4 soru + cevap","data_source":"province manifest"},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"","data_source":"HMT Central Banner + Directorist"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":15,"text_length":"","data_source":"HMT Registry"},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"","data_source":"WordPress theme"}
+  ]
+}

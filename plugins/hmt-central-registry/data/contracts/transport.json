@@ -1,0 +1,30 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "transport",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 17,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.08",
+  "evidence": "Report: example has 10 editorial images; airport, train, ferry and taxi-app coverage must never be shown as real where it does not exist.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, slogan, açıklama, keşfet","en":"Cover, slogan, description, explore","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"journey","tr":"Bir Yolculuk, Birbirinden Farklı Yollar: 2 paragraf","en":"One journey, many roads: 2 paragraphs","state":"required","text_length":"2 paragraf"},
+    {"id":"arrival_gates","tr":"Şehre Varışın Kapıları: gerçek ulaşım türlerine göre otogar, havalimanı, tren; her biri 1 fotoğraf, 2 paragraf, 4 kısa bilgi alanı ve gerçek resmî bağlantılar","en":"Gates of arrival: bus terminal, airport, train according to real transport types; each with 1 photo, 2 paragraphs, 4 short info fields and real official links","state":"required","image_min":1,"image_max":3},
+    {"id":"bilet_form","tr":"Bilet.com formu: kalkış, varış, tarih, Devam Et, doğrudan aç; mevcut affiliate ve aktarım davranışı korunur","en":"Bilet.com form: departure, arrival, date, Continue, open directly; existing affiliate and transfer behaviour preserved","state":"required","protected":"existing affiliate behaviour"},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"city_roads","tr":"Şehrin Yollarına Yakından Bakın: 3 fotoğraflı anlatım (nasıl gidilir, karayolu, kent içi), 2 paragraf + 4 kısa bilgi + bağlantılar","en":"A close look at the city's roads: 3 photo stories (how to get there, highway, urban), 2 paragraphs + 4 short info items + links","state":"required","image_min":3,"image_max":3,"card_count":3},
+    {"id":"districts_decisions","tr":"İlçeler ve Yol Üstündeki Kararlar: 3 fotoğraflı anlatım (ilçe, taksi/transfer, kiralama), ikişer paragraf + bağlantılar","en":"Districts and decisions on the road: 3 photo stories (district, taxi/transfer, rental), 2 paragraphs each + links","state":"required","image_min":3,"image_max":3,"card_count":3},
+    {"id":"transport_directory","tr":"Taksi, Transfer ve Araç Kiralama: mevcut ulaşım işletmelerinin tam listesi bağlantısı","en":"Taxi, transfer and car rental: link to the complete existing transport business list","state":"required","data_source":"Directorist + province manifest"},
+    {"id":"where_next","tr":"Varınca Nereden Devam Etmeli? 3 anlatım (otopark/erişilebilirlik, kıyı/doğa, gezi noktaları), ikişer paragraf + bağlantı","en":"Where to go after arrival: 3 stories (parking/accessibility, coast/nature, places), 2 paragraphs each + link","state":"required","card_count":3},
+    {"id":"by_purpose","tr":"Ziyaret Amacınıza Göre Ulaşım: 3 anlatım (günlük yaşam, şehir ekonomisine uygun ulaşım/liman, 1–3 gün rota yaklaşımı); ikişer paragraf + bağlantılar","en":"Transport by purpose: 3 stories (daily life, transport/port suited to the city economy, 1-3 day route approach); 2 paragraphs each + links","state":"required","card_count":3},
+    {"id":"before_you_go","tr":"Yola Çıkmadan Önce: 4 hatırlatma","en":"Before you go: 4 reminders","state":"required","card_count":4},
+    {"id":"faq","tr":"SSS: 6 soru (ulaşım türü, havalimanı/şehir, tren, kent kartı, taksi uygulaması, affiliate aktarımı) yerel gerçeğe uyarlanır","en":"FAQ: 6 questions (transport type, airport/city, train, city card, taxi app, affiliate transfer) adapted to local reality","state":"required","card_count":6},
+    {"id":"related_guides","tr":"5 ilgili rehber bağlantısı","en":"5 related guide links","state":"required","card_count":5},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"districts","tr":"Dinamik ilçeler","en":"Dynamic districts","state":"required"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

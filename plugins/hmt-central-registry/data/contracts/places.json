@@ -1,0 +1,21 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "places",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 9,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.02",
+  "sections": [
+    {"id":"hero","tr":"Kapak, şehir, Gezilecek Yerler başlığı, kısa giriş, Rehberi oku","en":"Cover, city, Places to Visit title, short intro, Read the guide","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9","card_count":0,"text_length":"kısa giriş","data_source":"province manifest + topic JSON"},
+    {"id":"banner_top","tr":"Üst üçlü işletme vitrini","en":"Top business showcase","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"","data_source":"HMT Central Banner + Directorist"},
+    {"id":"intro","tr":"Şehri keşfetmeye giriş: 6 paragraf","en":"Introduction to exploring the city: 6 paragraphs","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"6 paragraf","data_source":"province manifest + topic JSON"},
+    {"id":"place_cards","tr":"Dinamik gezi kartları: gerçek yer görseli, kategori, ilçe, ad, açıklama, Resmî Bilgi/Kaynak, Yol Tarifi, Gezi Planına Ekle, Paylaş","en":"Dynamic place cards: real place image, category, district, name, description, Official Info/Source, Directions, Add to Trip Plan, Share","state":"required","image_min":1,"image_max":null,"image_ratio":"4:3","card_count":0,"text_length":"1 açıklama / kart","data_source":"province manifest + topic JSON","card_count_note":"N = real place count; no quota","image_count":"N+1 (N place photos + cover)"},
+    {"id":"regional_routes","tr":"Bölgesel keşif önerileri: 5 rota metni","en":"Regional discovery suggestions: 5 route texts","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":5,"text_length":"5 rota metni","data_source":"province manifest + topic JSON"},
+    {"id":"districts","tr":"Dinamik ilçe butonları","en":"Dynamic district buttons","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"","data_source":"province manifest"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":15,"text_length":"","data_source":"HMT Registry"},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"","data_source":"HMT Central Banner + Directorist"},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"","data_source":"WordPress theme"}
+  ]
+}

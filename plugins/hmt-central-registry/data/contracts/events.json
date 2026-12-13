@@ -1,0 +1,31 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "events",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 18,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.04",
+  "photo_evidence": "Report: cover and 3+5+2 image areas are explicit; the other four theme sections and the intro image inventory must be verified from source.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, slogan, açıklama, keşfet butonu","en":"Cover, slogan, description, explore button","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"city_rhythm","tr":"Şehrin Ritmi: 4 paragraf","en":"Rhythm of the city: 4 paragraphs","state":"required","text_length":"4 paragraf"},
+    {"id":"experience_intro","tr":"Şehre özgü deneyim tanıtımı: 2 kart","en":"City-specific experience introduction: 2 cards","state":"required","card_count":2},
+    {"id":"event_guide_intro","tr":"Etkinlik rehberi girişi: 2 bilgi kartı","en":"Event guide intro: 2 information cards","state":"required","card_count":2},
+    {"id":"join_intro","tr":"Şehrin Ritmine Katıl: giriş","en":"Join the city rhythm: introduction","state":"required"},
+    {"id":"upcoming_programs","tr":"Yaklaşan Programlar: dinamik; bu hafta, yaklaşan, tarihi açıklanmayan, geçmiş programlar ayrımı; her tarihli kart: ad, tarih, saat, ilçe, mekân, açıklama ve kaynak/duyuru","en":"Upcoming programmes: dynamic; this week, upcoming, undated and past programmes separated; each dated card: name, date, time, district, venue, description and source/announcement","state":"required","card_count":0,"data_source":"province manifest + topic JSON"},
+    {"id":"festivals","tr":"Festivaller/şenlikler/yerel takvim","en":"Festivals, fairs and local calendar","state":"required","image_evidence":"verify from source"},
+    {"id":"culture_stage","tr":"Kültür/sanat/sahne","en":"Culture, art and stage","state":"required","image_evidence":"verify from source"},
+    {"id":"nature_walk","tr":"Doğa yürüyüşü/fotoğraf/gözlem","en":"Nature walks, photography and observation","state":"required","image_evidence":"verify from source"},
+    {"id":"plateau_camp","tr":"Yayla/kamp/karavan","en":"Plateau, camp and caravan","state":"required","image_evidence":"verify from source"},
+    {"id":"visual_showcase","tr":"Görsel deneyim vitrini: 3 fotoğraflı kart","en":"Visual experience showcase: 3 photo cards","state":"required","image_min":3,"image_max":3,"card_count":3},
+    {"id":"other_experiences","tr":"Başka deneyimler: 5 fotoğraflı bölüm (deniz/su, nehir/macera, lezzet, çocuklu aileler, motor sporları; her ilde gerçek olanlar)","en":"Other experiences: 5 photo sections (sea/water, river/adventure, food, families with children, motorsport; only what is real in each province)","state":"required","image_min":5,"image_max":5,"card_count":5},
+    {"id":"evening_seasons","tr":"Akşam ve dört mevsim: 2 fotoğraflı bölüm","en":"Evening and four seasons: 2 photo sections","state":"required","image_min":2,"image_max":2,"card_count":2},
+    {"id":"districts","tr":"Dinamik ilçeler","en":"Dynamic districts","state":"required"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

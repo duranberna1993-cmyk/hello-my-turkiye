@@ -1,0 +1,28 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "economy",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 16,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.13",
+  "sections": [
+    {"id":"hero","tr":"Kapak + slogan/açıklama + 3 buton (rakamlar, OSB, kurum/oda)","en":"Cover + slogan/description + 3 buttons (numbers, OIZ, institutions/chamber)","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"this_page","tr":"Bu Sayfada: 5 hızlı erişim (sanayi rakamları, ilçe/OSB, öncüler, lojistik/istihdam, odalar)","en":"On this page: 5 quick links (industry numbers, district/OIZ, pioneers, logistics/employment, chambers)","state":"required","card_count":5},
+    {"id":"numbers","tr":"Rakamlarla Sanayi: 6 gerçek istatistik, yıl ve kaynak; sanayi işletmesi/çalışanı, bölgesel pay, şehre özgü üretim göstergesi, GSYH, ülke GSYH payı; kömür rakamı her ilde zorunlu değil, uygun gerçek gösterge","en":"Industry in numbers: 6 real statistics, year and source; industrial enterprises/employees, regional share, city-specific production indicator, GDP, national GDP share; coal is not mandatory in every province, use an appropriate real indicator","state":"required","card_count":6},
+    {"id":"districts_osb","tr":"İlçe, OSB ve üretim: dinamik ilçe açıklamaları, gerçek OSB adı/durumu/bağlantı","en":"District, OIZ and production: dynamic district descriptions, real OIZ name/status/link","state":"required"},
+    {"id":"filters","tr":"İlçe ve hizmet türü filtresi","en":"District and service-type filters","state":"required","card_count":2},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"production_backbone","tr":"Üretim Omurgası: örnekte 4 kurum (Erdemir, TTK, Tatmetal, Creavit), her ilde gerçek kuruluşlar, statü/üretim/resmî bağlantı","en":"Production backbone: 4 institutions in the example (Erdemir, TTK, Tatmetal, Creavit), real institutions in every province, status/production/official link","state":"required","card_count":4},
+    {"id":"directory","tr":"Directorist Ekonomi & OSB: dinamik, örnekte 3 HMT YAYINCI HEDİYESİ; statü ve haklar korunur","en":"Directorist Economy & OIZ: dynamic, 3 HMT PUBLISHER GIFT examples; status and rights preserved","state":"required","card_count":0,"data_source":"Directorist + province manifest"},
+    {"id":"logistics","tr":"Lojistik/enerji/ulaşım: 1 anlatım, 1 kaynaklı fotoğraf, ilgili resmî bağlantılar; başka limanın fotoğrafı ilgili liman olarak sunulmaz","en":"Logistics/energy/transport: 1 story, 1 sourced photo, related official links; never present another port's photo as the relevant port","state":"required","image_min":1,"image_max":1},
+    {"id":"employment","tr":"İstihdam dağılımı: gerçek sektör/veri dönemi ve kapsam (örnekte imalat/maden/enerji); tüm il istihdamıyla karıştırma","en":"Employment distribution: real sector/data period and coverage (manufacturing/mining/energy in the example); never confuse it with total provincial employment","state":"required"},
+    {"id":"chambers","tr":"Ticaret ve Sanayi Odaları: dinamik (örnekte 5), her biri gerçek proje ve 2 bağlantı (proje/oda)","en":"Chambers of Commerce and Industry: dynamic (5 in the example), each with a real project and 2 links (project/chamber)","state":"required","card_count":5},
+    {"id":"official_institutions","tr":"Resmî kurumlar: 4 (ilgili kalkınma ajansı, KOSGEB, İŞKUR, OSBÜK)","en":"Official institutions: 4 (relevant development agency, KOSGEB, İŞKUR, OSBÜK)","state":"required","card_count":4},
+    {"id":"investment_start","tr":"İş/yatırım başlangıcı: 6 kart (istihdam, girişimcilik, yatırım yeri, bölgesel yatırım, ihracat, marka/coğrafi işaret)","en":"Business/investment start: 6 cards (employment, entrepreneurship, investment site, regional investment, export, brand/geographical indication)","state":"required","card_count":6},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

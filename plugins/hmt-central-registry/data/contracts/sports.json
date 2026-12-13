@@ -1,0 +1,29 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "sports",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 16,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.15",
+  "evidence": "Report: image total to be audited; existing representative labels are preserved and never shown as verified files.",
+  "sections": [
+    {"id":"hero","tr":"Kapak, kısa giriş, 4 buton (kurs, tesis, maç/fikstür, hızlı başvuru)","en":"Cover, short intro, 4 buttons (course, facility, match/fixture, quick application)","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"branches","tr":"8 branş: futbol, yüzme, basketbol/voleybol, atletizm/koşu, güreş/dövüş, tenis/raket, fitness, engelsiz spor; gerçek olanaklar","en":"8 branches: football, swimming, basketball/volleyball, athletics/running, wrestling/combat, tennis/racket, fitness, para sport; real facilities only","state":"required","card_count":8},
+    {"id":"courses","tr":"3 kurs kartı: GSB spor okulları, çocuk/gençlik, engelsiz; başvuru notu","en":"3 course cards: GSB sports schools, children/youth, para sport; application note","state":"required","card_count":3},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"facilities","tr":"Gerçek spor tesisleri: dinamik (örnekte 4), tür/ilçe/adres/ad/açıklama, resmî bilgi/konum, gerçek fotoğraf önceliği","en":"Real sports facilities: dynamic (4 in the example), type/district/address/name/description, official info/location, real photo preferred","state":"required","card_count":4},
+    {"id":"university_youth","tr":"Üniversite ve Gençlik Sporu: 3 (havuz/fitness, topluluk, yurt/gençlik)","en":"University and youth sport: 3 (pool/fitness, community, dorm/youth)","state":"required","card_count":3},
+    {"id":"clubs_memory","tr":"Kulüpler ve Futbol Hafızası: 3 (futbol, amatör, diğer branşlar)","en":"Clubs and football memory: 3 (football, amateur, other branches)","state":"required","card_count":3},
+    {"id":"city_sports_memory","tr":"Şehrin Spor Hafızası: 1 anlatım","en":"The city's sports memory: 1 story","state":"required"},
+    {"id":"matches","tr":"Maçlar, Ligler ve Etkinlikler: 3 (profesyonel, amatör, okul/turnuva), güncel resmî fikstüre yönlendirme","en":"Matches, leagues and events: 3 (professional, amateur, school/tournament), direction to current official fixtures","state":"required","card_count":3},
+    {"id":"nature_movement","tr":"Doğada Hareket: 4 deneyim (örnekte kano, yelken, trekking, mağaracılık); ilde var olan hizmetler","en":"Movement in nature: 4 experiences (canoe, sailing, trekking, caving in the example); only services that exist in the province","state":"required","card_count":4},
+    {"id":"quick_application","tr":"Hızlı Başvuru: 4 (kurs, lisans/vize, havuz/seans, kulüp/kayıt)","en":"Quick application: 4 (course, licence/visa, pool/session, club/registration)","state":"required","card_count":4},
+    {"id":"practical_info","tr":"Pratik Bilgiler: 6 numaralı soru/yanıt ve resmî bağlantılar","en":"Practical information: 6 numbered questions/answers and official links","state":"required","card_count":6},
+    {"id":"districts","tr":"İlçelerde spor: dinamik açıklama, GSB il/ilçe bağlantısı","en":"Sports in districts: dynamic description, GSB provincial/district link","state":"required"},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

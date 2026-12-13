@@ -1,0 +1,27 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "accommodation",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 15,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.06",
+  "sections": [
+    {"id":"hero","tr":"Kapak ve Konaklama seçeneklerini keşfet","en":"Cover and Explore accommodation options","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"where_to_stay","tr":"Nerede Kalınır? giriş + 3 kart (merkez, kıyı/şehre uygun bölge, doğa)","en":"Where to stay? intro + 3 cards (centre, coast/suitable area, nature)","state":"required","card_count":3},
+    {"id":"regions","tr":"Konaklama Bölgeleri: her ilçe açıklaması ve ilgili işletmeleri göster bağlantısı","en":"Accommodation regions: each district description and a link to its businesses","state":"required","card_count":0},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"types","tr":"Otel mi, Pansiyon mu, Bungalov mu? 5 tür: şehir oteli, butik/pansiyon, bungalov/doğa, apart/aile, kamp/karavan; her türün o şehirde var olduğu iddia edilmez","en":"Hotel, guesthouse or bungalow? 5 types: city hotel, boutique/guesthouse, bungalow/nature, apartment/family, camp/caravan; no claim that every type exists in every city","state":"required","card_count":5},
+    {"id":"filters","tr":"İlçe ve konaklama türü filtreleri, gerçek kayıtlarla dinamik","en":"District and accommodation-type filters, dynamic with real records","state":"required","card_count":2},
+    {"id":"directory","tr":"Directorist konaklama işletmeleri; örnek 44, il bazında değişir; türü belirtilmemiş bilgiyi uydurma, ücretsiz temel kartlar minimal","en":"Directorist accommodation businesses; example 44, varies by province; never invent an unspecified type, free basic cards stay minimal","state":"required","card_count":0,"data_source":"Directorist + province manifest"},
+    {"id":"small_details","tr":"Konaklamada küçük ayrıntılar: 4 kart (konum, oda/kahvaltı, otopark, aile/uzun konaklama)","en":"Small accommodation details: 4 cards (location, room/breakfast, parking, family/long stay)","state":"required","card_count":4},
+    {"id":"route_to_trip","tr":"Konaklamayı Gezi Rotasına Dönüştür: 3 rota, Gezilecek Yerler ve Tatil Planlayıcı bağlantıları","en":"Turn accommodation into a trip route: 3 routes, links to Places and Holiday Planner","state":"required","card_count":3},
+    {"id":"faq","tr":"5 SSS (nerede kalınır, fiyat, aile, ulaşım/otopark, kayıt güncelleme)","en":"5 FAQ (where to stay, price, family, transport/parking, updating a listing)","state":"required","card_count":5},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"detailed_guide","tr":"Bu konuyla ilgili ayrıntılı rehber bağlantısı (gerçek hedef doğrulanacak)","en":"Detailed related guide link (real target to be verified)","state":"conditional","card_count":1},
+    {"id":"districts","tr":"İlçeleri Keşfet","en":"Explore districts","state":"required"},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}

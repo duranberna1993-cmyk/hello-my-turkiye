@@ -1,0 +1,26 @@
+{
+  "schema": "hmt.page-contract.v1",
+  "topic": "municipality",
+  "version": "0.1.0",
+  "owner": "hmt-central-registry",
+  "status": "candidate",
+  "standard_section_count": 14,
+  "tr_en_parity": true,
+  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §3.14",
+  "sections": [
+    {"id":"hero","tr":"Kapak + E-Belediye ve ilçe belediyeleri butonu","en":"Cover + E-Municipality and district municipalities button","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9"},
+    {"id":"mayor","tr":"Belediye başkanı: gerçek resmî portre/kaynak, görev tarihi, 2 paragraf özgeçmiş, doğum/eğitim/meslek 3 alanı, 2 bağlantı (özgeçmiş/iletişim)","en":"Mayor: real official portrait/source, term dates, 2-paragraph biography, 3 fields (birth/education/profession), 2 links (biography/contact)","state":"required","image_min":1,"image_max":1,"text_length":"2 paragraf"},
+    {"id":"quick_services","tr":"6 hızlı işlem: borç/ödeme, e-Devlet, imar, toplu taşıma, sosyal hizmet, çözüm merkezi","en":"6 quick services: debt/payment, e-Government, zoning, public transport, social service, solution centre","state":"required","card_count":6},
+    {"id":"banner_top","tr":"Üst üçlü vitrin","en":"Top showcase","state":"required","card_count":3},
+    {"id":"intro","tr":"Belediyecilik & Projeler girişi + 2 kart (kurum seçimi, projeleri takip)","en":"Municipality & Projects intro + 2 cards (institution selection, track projects)","state":"required","card_count":2},
+    {"id":"concrete_services","tr":"Somut belediye hizmetleri: örnekte 4 proje/hizmet, durum etiketi ve resmî kaynak; gerçek projeler","en":"Concrete municipal services: 4 projects/services in the example, status label and official source; real projects","state":"required","card_count":4},
+    {"id":"city_transport","tr":"Kent ulaşımı: 1 fotoğraf ve bağlantı","en":"City transport: 1 photo and link","state":"required","image_min":1,"image_max":1},
+    {"id":"district_municipalities","tr":"İlçe belediye kartları: dinamik, ilçe açıklaması ve mevcut 2 resmî bağlantı","en":"District municipality cards: dynamic, district description and 2 existing official links","state":"required","card_count":2},
+    {"id":"neighbourhood_service","tr":"Mahalle/Köy hizmeti: doğru kurum; büyükşehir/diğer il idari yapısına göre, bulunmayan İl Özel İdaresi uydurulmaz","en":"Neighbourhood/village service: correct institution; according to metropolitan/other provincial structure, a non-existent Special Provincial Administration is never invented","state":"required"},
+    {"id":"daily_transactions","tr":"Günlük İşlemler ve Takip: 6 kart (su/kesinti; meclis/ihale; emlak/ruhsat; dönüşüm/afet; atık/hayvanlar; kurs/spor/nikâh), her biri 2 bağlantı","en":"Daily transactions and tracking: 6 cards (water/outage; council/tender; property/licence; renewal/disaster; waste/animals; courses/sports/marriage), 2 links each","state":"required","card_count":6},
+    {"id":"other_services","tr":"Diğer Kent Hizmetleri: 8 kart (cenaze/mezarlık, pazar/zabıta, otopark/tesis, yaşlı/engelli/evde destek, gençlik/kütüphane/internet, CİMER/Açık Kapı, hal/kırsal destek, tabela/reklam/işgaliye), her biri 2 bağlantı","en":"Other city services: 8 cards (funeral/cemetery, market/municipal police, parking/facility, elderly/disabled/home support, youth/library/internet, CİMER/Open Door, market/rural support, signage/advertising/occupancy), 2 links each","state":"required","card_count":8},
+    {"id":"banner_bottom","tr":"Alt üçlü vitrin","en":"Bottom showcase","state":"required","card_count":3},
+    {"id":"main_guides","tr":"15 ana rehber","en":"15 main guides","state":"required","card_count":15},
+    {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
+  ]
+}
