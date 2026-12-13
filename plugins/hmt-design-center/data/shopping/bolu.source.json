@@ -1,0 +1,17 @@
+{
+  "province": "bolu",
+  "tr": {"id":1559,"parent":211,"sha256":"a5a611f1c4956337f81a23cb7fec779e0830654c791d7fbdeabc4a7fe4aec3a0"},
+  "en": {"id":1561,"parent":1515,"sha256":"ceb7c2c9898f5e1e7fcd0a8485ce778d7b911cf2bb7ca4a2887492fe52c4b9c8"},
+  "media": [1654,1656,1658,1659,1657,1660,1661,1662,1663,1664,1665,1666,1667,1668,1669],
+  "counts": {"cards":12,"products":10,"districts":9},
+  "related_start": 8,
+  "sections": {
+    "hmtshop-carsi":{"tr":"Çarşılar, caddeler ve alışveriş merkezleri","en":"Bazaars, streets and shopping centres","photo":1660,"rows":{"cards":[0,1,2,3,4]}},
+    "hmtshop-zanaat":{"tr":"El sanatları","en":"Handicrafts","photo":1669,"rows":{"products":[8]}},
+    "hmtshop-pazar":{"tr":"Semt pazarları","en":"Neighbourhood markets","rows":{"cards":[5]}},
+    "hmtshop-tekne":{"tr":"Yerel zanaat ve atölyeler","en":"Local workshops"},
+    "hmtshop-kitap":{"tr":"Kitabevleri ve kırtasiye","en":"Bookshops and stationery"},
+    "hmtshop-yoresel":{"tr":"Yöresel ürünler ve satış noktaları","en":"Regional products and shops","photo":1661,"rows":{"cards":[6,7],"products":[0,1,2,3,4,5,6,7,9]}},
+    "hmtshop-ipucu":{"tr":"Güvenli alışveriş ve ulaşım","en":"Safe shopping and transport"}
+  }
+}

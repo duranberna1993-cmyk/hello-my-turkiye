@@ -30,6 +30,10 @@ function hmt_dc_current_page_context() {
         $owner = HMT_Registry::province_for_page($id);
         $direct_city = (string) ($owner[0] ?? '');
     }
+    if ($direct_city==='' && isset($_GET['hmt_konu']) && function_exists('hmt_dc_topic_from_slug')) {
+        $page=get_post($id);
+        if (!$page || !$raw || hmt_dc_topic_from_slug($page->post_name)!==$raw) return ['', ''];
+    }
     $city = $direct_city;
     if ($city === '' && function_exists('hmt_dc_province_for_page_id')) {
         $city = hmt_dc_province_for_page_id($id);
@@ -51,6 +55,7 @@ function hmt_dc_enabled() {return hmt_dc_settings()['enabled']==='yes';}
 function hmt_dc_scope() {
     if (is_admin() || !function_exists('is_page') || !is_page()) return false;
     $id=(int)get_queried_object_id();
+    if (function_exists('hmt_dc_shop_shared_scope') && !empty(hmt_dc_shop_shared_scope()['controlled'])) return true;
     $roots=array(6984,6985);
     if (class_exists('HMT_Registry') && method_exists('HMT_Registry','catalog') && method_exists('HMT_Registry','verified_page_id')) {
         $provinces=HMT_Registry::catalog()['provinces'] ?? array();

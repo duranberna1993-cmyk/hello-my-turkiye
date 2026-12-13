@@ -187,12 +187,27 @@ final class HMT_Registry_Topic_SEO {
             || !is_singular('page') || is_preview() || is_feed() || is_paged() || !self::supported_query($_GET)) { return; }
         $id = get_queried_object_id();
         [$city, $lang] = HMT_Registry::province_for_page($id);
-        if (!$city) { return; }
         $key = $_GET['hmt_konu'] ?? 'home';
         if (isset($_GET['hmt_konu']) && $key === 'home') { return; }
+        $preview = isset($_GET['hmt_renderer_preview']);
+        $scope = null;
+        if ((!$city || $key === 'shopping') && function_exists('hmt_dc_shop_shared_scope')) {
+            $scope = hmt_dc_shop_shared_scope();
+            if (!empty($scope['controlled']) && $scope['id'] === $id) {
+                // Includes verified physical topic descendants, never the old source alone.
+                $city = $scope['city'];
+                $lang = $scope['lang'];
+                $key = 'shopping';
+            } elseif ($city && $key === 'shopping' && !$scope
+                && function_exists('hmt_dc_city_uses_integrated_topic') && !hmt_dc_city_uses_integrated_topic($city)) {
+                $key = 'home';
+            }
+        }
+        if (!$city) { return; }
         $key = self::seo_key($city, $key, $lang);
+        $controlled = $key === 'shopping' && !empty($scope['controlled']);
         $data = self::approved($city, $key, $lang);
-        if (!$data || !self::indexable_page($id)) {
+        if ($preview || !$data || !self::indexable_page($id)) {
             add_filter('wp_robots', static function ($rules) {
                 unset($rules['index']);
                 $rules['noindex'] = true;
@@ -203,13 +218,38 @@ final class HMT_Registry_Topic_SEO {
                 return $rules;
             }, PHP_INT_MAX);
         }
-        if (!$data) {
+        // Preview metadata stays private even when a public counterpart exists.
+        // A missing dataset must never promote the requested topic to a public URL.
+        if ($preview) {
+            foreach (['rank_math/frontend/canonical','thinkrank_canonical_url','get_canonical_url'] as $hook) {
+                add_filter($hook, static fn() => false, PHP_INT_MAX);
+            }
+            add_filter('pll_rel_hreflang_attributes', static fn() => [], PHP_INT_MAX);
+            if ($controlled) {
+                foreach (self::values($city, $key, $lang) as $field => $value) {
+                    if ($value !== '') add_filter('rank_math/frontend/' . $field, static fn() => $value, PHP_INT_MAX);
+                }
+            }
+            return;
+        }
+        if (!$data && !$controlled) {
             add_filter('pll_rel_hreflang_attributes', static fn() => [], PHP_INT_MAX);
             return;
         }
         $other = $lang === 'tr' ? 'en' : 'tr';
         $links = [];
         foreach ([$lang,$other] as $code) {
+            if ($controlled) {
+                if (!function_exists('hmt_dc_shop_published') || !hmt_dc_shop_published($city,$code)) continue;
+                $target = hmt_dc_renderer_target('shopping',$city,$code);
+                if ($code !== $lang && (string)get_option('blog_public') === '1'
+                    && (!self::indexable_page($target) || !self::approved($city,$key,$code))) continue;
+                $url = self::localized_root($target,$code);
+                if (!$url || wp_parse_url($url, PHP_URL_QUERY)) continue;
+                $links[$code] = $target === (int)HMT_Registry::verified_page_id($city,$code)
+                    ? add_query_arg('hmt_konu','shopping',$url) : $url;
+                continue;
+            }
             if ($code !== $lang && (!self::approved($city, $key, $code)
                 || ((string) get_option('blog_public') === '1' && !self::indexable_page(HMT_Registry::verified_page_id($city, $code))))) { continue; }
             $root = self::localized_root(HMT_Registry::verified_page_id($city, $code), $code);
@@ -404,6 +444,18 @@ final class HMT_Registry_Topic_SEO {
         }
         if (array_key_exists('hmt_konu', $query) && !is_string($query['hmt_konu'])) {
             return false;
+        }
+        if (isset($query['hmt_renderer_preview'])) {
+            if ($query !== $_GET || $query['hmt_renderer_preview'] !== '1'
+                || ($query['hmt_konu'] ?? '') !== 'shopping'
+                || !function_exists('hmt_dc_renderer_preview_args') || !function_exists('hmt_dc_renderer_target')) return false;
+            $args = hmt_dc_renderer_preview_args();
+            if (!$args || $args['topic'] !== 'shopping' || $args['city'] !== $query['hmt_renderer_city']
+                || $args['topic'] !== $query['hmt_renderer_topic']
+                || get_queried_object_id() !== hmt_dc_renderer_target('shopping',$args['city'],$args['lang'])
+                || !get_queried_object_id()) return false;
+            unset($query['hmt_renderer_preview'],$query['hmt_renderer_city'],$query['hmt_renderer_topic'],
+                $query['hmt_renderer_lang'],$query['_wpnonce']);
         }
         $tracking = array('utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content');
         foreach ($query as $key => $value) {

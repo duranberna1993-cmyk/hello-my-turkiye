@@ -124,6 +124,7 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
         if ($root > 0 && function_exists('get_pages')) {
             $pages = get_pages(array(
                 'child_of' => $root,
+                'lang' => $lang,
                 'post_status' => 'publish',
                 'sort_column' => 'ID',
                 'sort_order' => 'ASC',
@@ -134,8 +135,9 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
                 if ($id < 1 || $slug === '') { continue; }
                 if (function_exists('pll_get_post_language') && pll_get_post_language($id, 'slug') !== $lang) { continue; }
                 $resolved = hmt_dc_topic_from_slug($slug);
-                if ($resolved !== '' && !isset($cache[$key][$resolved])) {
-                    $cache[$key][$resolved] = $id;
+                if ($resolved !== '' && empty($page->post_password)) {
+                    // Never select the first of several competing descendants.
+                    $cache[$key][$resolved] = isset($cache[$key][$resolved]) ? 0 : $id;
                 }
             }
         }
@@ -150,6 +152,7 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
 function hmt_dc_topic_page_pair($city, $topic) {
     $tr = hmt_dc_topic_page_id($city, $topic, 'tr');
     $en = hmt_dc_topic_page_id($city, $topic, 'en');
+    if ($en && (!$tr || !function_exists('pll_get_post'))) $en=0;
     if ($tr > 0 && $en > 0 && function_exists('pll_get_post')) {
         if ((int) pll_get_post($tr, 'en') !== $en || (int) pll_get_post($en, 'tr') !== $tr) {
             $en = 0;
