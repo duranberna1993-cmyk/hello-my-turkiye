@@ -168,3 +168,39 @@ body.hmt-dc-tokens .hmted {
   --edu-wine: var(--hmt-dc-accent);
   --edu-paper: var(--hmt-dc-paper);
 }
+
+/* Accommodation editorial. */
+body.hmt-dc-tokens:has(.hmt-dc-stay-hero) .hmtip--topic:has(.hmt-dc-stay-hero) {
+  --stay-wine: var(--hmt-dc-accent);
+  --stay-wine-deep: var(--hmt-dc-accent-hover);
+  --stay-ink: var(--hmt-dc-ink);
+  --stay-paper: var(--hmt-dc-paper);
+  --stay-cream: var(--hmt-dc-intro);
+  --stay-stroke: rgba(var(--hmt-dc-rgb), .28);
+}
+
+/* Beaches / Nature & Water Routes editorial. */
+body.hmt-dc-tokens .hmt-dc-beaches {
+  --beach-burgundy: var(--hmt-dc-accent);
+  --beach-deep: var(--hmt-dc-accent-hover);
+  --beach-paper: var(--hmt-dc-paper);
+  --beach-ink: var(--hmt-dc-ink);
+}
+
+/* Shopping renderer. */
+body.hmt-dc-tokens:has(.hmt-shop-page) {
+  --hmt-shop-accent: var(--hmt-dc-accent);
+  --hmt-shop-pale: var(--hmt-dc-paper);
+  --hmt-shop-border: rgba(var(--hmt-dc-rgb), .28);
+  --hmt-shop-cream: var(--hmt-dc-paper);
+  --hmt-shop-ink: var(--hmt-dc-ink);
+  --hmt-shop-wine: var(--hmt-dc-accent);
+}
+
+/* Restaurant editorial. */
+body.hmt-dc-tokens:has(.hmt-dc-food-hero) .hmtip--topic:has(.hmt-dc-food-hero) {
+  --hmt-food-accent: var(--hmt-dc-accent);
+  --hmt-food-ink: var(--hmt-dc-ink);
+  --hmt-food-paper: var(--hmt-dc-paper);
+  --hmt-food-card: var(--hmt-dc-card);
+}
