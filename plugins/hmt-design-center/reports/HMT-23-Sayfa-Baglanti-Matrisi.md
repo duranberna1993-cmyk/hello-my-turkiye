@@ -149,7 +149,7 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 
 **Grup B kapsamı:** `includes/page-context.php` eklendi; `hmt_dc_current_page_context()` alt sayfalarda kök ata üzerinden il, gerçek slug üzerinden konu çözer; `?hmt_konu` önceliğini korur; alakasız il alt sayfalarına `home` profili uygulanmaz. `hmt_dc_design_preview_url()` ayrı konu sayfası kullanan illerde gerçek konu sayfasını hedefler.
 
-**Grup B doğrulama sınırı:** Bu Mac ortamında PHP ikilisi yok; `php -l` çalıştırılamadı. PHP denge kontrolü ve algoritmanın eşdeğer Python portuyla 17/17 eşleşme kontrolü geçti. `tests/page-context.php` ve gerçek PHP lint, staging'e paket hazırlanmadan önce PHP 8.3 ortamında çalıştırılmalıdır.
+**Grup B doğrulama:** Ortamdaki PHP 8.3 php-wasm çalışma zamanı kullanıldı. Değişen dört PHP dosyası lint'ten geçti ve `tests/page-context.php` 28/28 geçti.
 
 ---
 

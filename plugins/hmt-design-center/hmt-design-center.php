@@ -73,7 +73,10 @@ add_filter('body_class',function($classes){
         $classes[]='hmt-zonguldak-wide-design';
         $classes[]='hmt-tienne-font-preview';
         if (hmt_dc_holiday_en_route()) $classes[]='hmt-dc-holiday-en';
-    } elseif (hmt_dc_enabled() && !is_admin() && function_exists('hmt_dc_effective_design')) {
+    }
+    // Renderer bridge: only a real profile or a signed preview activates it,
+    // so the approved default look is unchanged.
+    if (hmt_dc_enabled() && !is_admin() && function_exists('hmt_dc_effective_design')) {
         list($dcTopic,$dcCity)=hmt_dc_current_page_context();
         if ($dcTopic!=='' && $dcCity!=='') {
             $dcDesign=hmt_dc_effective_design($dcTopic,$dcCity);
@@ -185,6 +188,22 @@ add_action('wp_head',function(){
     $design=hmt_dc_effective_design($topic,$city);
     if(empty($design['global']) && empty($design['province']) && empty($design['preview']))return;
     echo '<style id="hmt-design-center-tokens">'.hmt_dc_base_style('body.hmt-dc-tokens').'</style>';
+},9999);
+/**
+ * Renderer bridge: maps the same tokens onto each renderer's existing local
+ * custom properties. Only active for a published profile or signed preview,
+ * so no approved default design changes without an explicit design profile.
+ */
+add_action('wp_head',function(){
+    if(!hmt_dc_enabled() || !function_exists('hmt_dc_effective_design'))return;
+    list($topic,$city)=hmt_dc_current_page_context();
+    if($topic===''||$city==='')return;
+    $design=hmt_dc_effective_design($topic,$city);
+    if(empty($design['global']) && empty($design['province']) && empty($design['preview']))return;
+    $bridge=HMT_DC_DIR.'assets/renderer-tokens.css';
+    if(!is_readable($bridge))return;
+    $css=file_get_contents($bridge);
+    if(is_string($css) && trim($css)!=='') echo '<style id="hmt-design-center-renderer-tokens">'."\n".$css."\n".'</style>';
 },9999);
 
 add_action('admin_menu',function(){
