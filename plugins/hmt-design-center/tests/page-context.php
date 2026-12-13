@@ -23,7 +23,7 @@ function sanitize_key($value) { return strtolower(preg_replace('/[^a-z0-9_\-]/',
 function get_post_ancestors($id) { return $GLOBALS['ancestors'][(int) $id] ?? array(); }
 function pll_get_post_language($id, $field = 'slug') { return $GLOBALS['page_langs'][(int) $id] ?? 'tr'; }
 function pll_get_post($id, $lang = '') { return (int) (($GLOBALS['translations'][(int) $id] ?? array())[$lang] ?? 0); }
-function get_pages($args) { return $GLOBALS['pages_by_root'][(int) ($args['child_of'] ?? 0)] ?? array(); }
+function get_pages($args) { if (($args['lang'] ?? getenv('TEST_LANG')) !== ($args['child_of']===211?'tr':'en')) return []; return $GLOBALS['pages_by_root'][(int) ($args['child_of'] ?? 0)] ?? array(); }
 
 $GLOBALS['topic_labels'] = array(
     'places' => array('tr' => 'Gezilecek Yerler', 'en' => 'Places to Visit'),
@@ -64,6 +64,9 @@ class HMT_Registry {
     public static function province_for_page($id) {
         $map = array(211 => array('bolu', 'tr'), 5180 => array('bolu', 'en'), 6984 => array('zonguldak', 'tr'), 6985 => array('zonguldak', 'en'));
         return $map[(int) $id] ?? array('', '');
+    }
+    public static function translation_id($slug,$lang) {
+        return self::verified_page_id($slug,$lang==='en'?'tr':'en');
     }
     public static function verified_page_id($slug, $lang) {
         if ($slug === 'zonguldak') { return $lang === 'en' ? 6985 : 6984; }
@@ -135,6 +138,21 @@ $GLOBALS['translations'][1559] = array('tr' => 1559, 'en' => 9059);
 $GLOBALS['translations'][9059] = array('tr' => 1559, 'en' => 9059);
 $GLOBALS['translations'][1584] = array('tr' => 1584);
 $GLOBALS['translations'][9060] = array('en' => 9060);
+if (getenv('TEST_LANG')) {
+    function add_action(...$args){}
+    function add_filter(...$args){}
+    function hmt_dc_shop_import(){}
+    require __DIR__.'/../includes/topic-renderer.php';
+    $GLOBALS['pages_by_root'][5180] = [];
+    $GLOBALS['pages_by_root'][1515] = [(object)['ID'=>1561,'post_name'=>'bolu-shopping']];
+    $GLOBALS['translations'][1559]['en']=1561;
+    $GLOBALS['translations'][1561]=['tr'=>1559,'en'=>1561];
+    $GLOBALS['page_langs'][1561]='en';
+    check('TR target from '.getenv('TEST_LANG'),hmt_dc_renderer_target('shopping','bolu','tr'),1559);
+    check('EN target from '.getenv('TEST_LANG'),hmt_dc_renderer_target('shopping','bolu','en'),5180);
+    check('old EN stays source only',hmt_dc_topic_page_id('bolu','shopping','en'),0);
+    exit($failures ? 1 : 0);
+}
 check('topic page shopping', hmt_dc_topic_page_id('bolu', 'shopping'), 1559);
 check('topic page places', hmt_dc_topic_page_id('bolu', 'places'), 1583);
 check('topic page holiday', hmt_dc_topic_page_id('bolu', 'holiday_planner'), 1619);

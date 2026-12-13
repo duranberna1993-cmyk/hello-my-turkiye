@@ -124,6 +124,7 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
         if ($root > 0 && function_exists('get_pages')) {
             $pages = get_pages(array(
                 'child_of' => $root,
+                'lang' => $lang,
                 'post_status' => 'publish',
                 'sort_column' => 'ID',
                 'sort_order' => 'ASC',

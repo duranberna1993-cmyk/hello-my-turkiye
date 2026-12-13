@@ -867,11 +867,18 @@ final class HMT_Directorist_Topic_Bridge_100 {
     public static function shared_accommodation_rows($city) { return self::shared_business_rows($city,'accommodation'); }
     public static function shared_restaurant_rows($city) { return self::shared_business_rows($city,'restaurants'); }
     public static function shared_transport_rows($city) { return self::shared_business_rows($city,'transport'); }
-    public static function shared_business_rows($city,$topic) {
+    private static function shopping_access($city,$topic,$lang='') {
+        if ($topic!=='shopping') return false;
+        if ($lang==='' && !(defined('REST_REQUEST') && REST_REQUEST)) {
+            return function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic);
+        }
+        return function_exists('hmt_dc_shop_published') && hmt_dc_shop_published($city,$lang);
+    }
+    public static function shared_business_rows($city,$topic,$lang='') {
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
             || ($city==='zonguldak' && !in_array($topic,array('restaurants','transport'),true))
             || !preg_match('/^[a-z0-9-]+$/D',(string)$city) || ($city!=='zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
-                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))
+                && !self::shopping_access($city,$topic,$lang))
             || !function_exists('pll_get_post_language')) return array();
         $cache_key=$city.':'.$topic;
         if (isset(self::$dir_mem_cache[$cache_key])) return self::$dir_mem_cache[$cache_key];
@@ -1735,12 +1742,12 @@ final class HMT_Directorist_Topic_Bridge_100 {
     }
 
     /** Fast SQL count for a city/topic without loading full WP_Post objects into memory. */
-    public static function shared_business_count($city, $topic) {
+    public static function shared_business_count($city, $topic, $lang='') {
         $city = sanitize_title((string) $city);
         $topic = sanitize_key((string) $topic);
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
             || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
-                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))) {
+                && !self::shopping_access($city,$topic,$lang))) {
             return 0;
         }
         $city_term = get_terms(array('taxonomy'=>'at_biz_dir-location','slug'=>$city,'lang'=>'tr','hide_empty'=>false,'number'=>1));
@@ -1846,7 +1853,7 @@ final class HMT_Directorist_Topic_Bridge_100 {
     }
 
     /** Bounded server-side pagination: mandatory city, hierarchy district, strict category/food_kind, unlimited priority ranking, <= 24 hydrated rows. */
-    public static function shared_business_page($city, $topic, $district = '', $category = '', $page = 1, $per_page = 24) {
+    public static function shared_business_page($city, $topic, $district = '', $category = '', $page = 1, $per_page = 24, $lang = '') {
         $city = sanitize_title((string) $city);
         $topic = sanitize_key((string) $topic);
         $district = sanitize_title((string) $district);
@@ -1855,7 +1862,7 @@ final class HMT_Directorist_Topic_Bridge_100 {
         $per_page = min(48, max(12, (int) $per_page));
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
             || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
-                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))
+                && !self::shopping_access($city,$topic,$lang))
             || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
             return array('total' => 0, 'page' => 1, 'pages' => 1, 'rows' => array());
         }
@@ -2028,7 +2035,11 @@ final class HMT_Directorist_Topic_Bridge_100 {
         if (!isset(self::TOPICS[$topic]) || $city === '' || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
             return new WP_REST_Response(array('total' => 0, 'page' => 1, 'pages' => 1, 'html' => ''), 200);
         }
-        $paged = self::shared_business_page($city, $topic, $district, $category, $page, $per_page);
+        if ($topic==='shopping' && ($req->get_param('city')!==$city || $req->get_param('topic')!==$topic
+            || !in_array($req->get_param('lang') ?? 'tr',['tr','en'],true))) {
+            return new WP_REST_Response(['error'=>'invalid_directory_scope'],400);
+        }
+        $paged = self::shared_business_page($city, $topic, $district, $category, $page, $per_page, $lang);
         $total = $paged['total'];
         $page = $paged['page'];
         $pages = $paged['pages'];

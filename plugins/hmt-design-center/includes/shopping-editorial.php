@@ -160,6 +160,21 @@ function hmt_dc_shop_ready($city) {
     return true;
 }
 
+// A page preview never grants directory API access. Check persisted publication
+// independently of the front-end loop and of the current Polylang language.
+function hmt_dc_shop_published($city,$lang) {
+    if (!in_array($lang,['tr','en'],true) || !preg_match('/^[a-z0-9-]+$/D',$city)
+        || !function_exists('hmt_dc_enabled') || !hmt_dc_enabled()
+        || !function_exists('hmt_dc_renderer_mode') || hmt_dc_renderer_mode($city,'shopping')!=='shared'
+        || !class_exists('HMT_Registry') || !HMT_Registry::province($city)
+        || !HMT_Registry::translation_id($city,$lang) || !hmt_dc_shop_owns_shared($city)
+        || !function_exists('pll_get_post_language') || !function_exists('hmt_dc_renderer_target')) return false;
+    $id=hmt_dc_renderer_target('shopping',$city,$lang);
+    $post=$id ? get_post($id) : null;
+    return $post && $post->post_type==='page' && $post->post_status==='publish'
+        && $post->post_password==='' && pll_get_post_language($id,'slug')===$lang && hmt_dc_shop_ready($city);
+}
+
 function hmt_dc_shop_selected($city,$topic,$lang='') {
     if ($topic!=='shopping') return false;
     $scope=hmt_dc_shop_shared_scope();
