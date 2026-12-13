@@ -152,7 +152,9 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | F | `701fcb9` | 23/23 sayfa sözleşmesi doğrulandı (mevcut `shopping` + 22 yeni). |
 | G | `5f586a2` | TR/EN konu hedefi doğrulaması, yanlış önizlemenin reddi, gerçek konu URL'lerinin önbellek temizliği. |
 | E2 | `f583950` | Yalnız renderer'ın gerçekten okuduğu değişkenler köprülendi; 24 kural, 65 bildirim. |
-| F2 | `bc8046b` | 7 sağlık alt rehberi sözleşmesi gerçek Bolu renderer envanteriyle değiştirildi; 23/23 yeniden doğrulandı. |
+| F2 | `bc8046b` | İlk sağlık alt rehberi sözleşmesi revizyonu (Bolu envanteri). |
+| H | `03166f7` | 7 sağlık alt rehberi sözleşmesi Registry'deki Bartın gelişmiş TR/EN şablonlarına göre yenilendi. Bolu'nun eksik sayfaları standart kabul edilmedi. |
+| I | `79f71a5` | TR/EN ayrı ve doğrulanmış önizlemeler; kontrollü, geri alınabilir ortak renderer geçişi. |
 
 **Köprü mimarisi:** `assets/renderer-tokens.css` yalnız `body.hmt-dc-tokens` altında çalışır. Bu sınıf yalnız yayınlanmış bir profil veya imzalı önizleme varsa eklenir; profil yoksa onaylı varsayılan görünüm hiç değişmez. Köprü yalnız mevcut yerel özel değişkenleri yeniden tanımlar; düzen, içerik, bağlantı veya işlev kuralı eklemez. `tests/renderer-tokens.php` bunu denetler: 24 kural, 110 bildirim, tümü mevcut değişkenler ve izinli 15 token.
 
@@ -168,6 +170,7 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | Token köprüsü (değişken kabuğu olan aileler) | Bağlı, profile bağlı | `34d2ca5`, `ed8be94`, `af00d7a`; 24 kural / 110 bildirim |
 | Sayfa sözleşmeleri | 23/23 | `701fcb9`, `tests/page-contracts.php` 23/23 |
 | Değişken kabuğu olmayan renderer'lar | Açık | Gezilecek Yerler `hmt-places-*`, Ulaşım `hmt-duzce-*` (kaynak baseline'da yok), eski ana sayfa `hmt-dz-hero`: merkezî değişken tanımı yok; yalnız renk/CSS eklemek ortak sayfa entegrasyonu sayılmaz |
+| Ortak renderer geçişi | Kontrollü, varsayılan kapalı | `79f71a5`: il/konu bazında opt-in, imzalı önizleme, eski içeriğe anında dönüş |
 | Görsel kabul | Birol'a bağlı | Bu belge kabul iddia etmez |
 
 **Grup B kapsamı:** `includes/page-context.php` eklendi; `hmt_dc_current_page_context()` alt sayfalarda kök ata üzerinden il, gerçek slug üzerinden konu çözer; `?hmt_konu` önceliğini korur; alakasız il alt sayfalarına `home` profili uygulanmaz. `hmt_dc_design_preview_url()` ayrı konu sayfası kullanan illerde gerçek konu sayfasını hedefler.
