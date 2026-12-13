@@ -1249,6 +1249,13 @@ function hmt_dc_cm_admin_page() {
         elseif ($action === 'publish_design') { $notice = hmt_dc_design_publish(); }
         elseif ($action === 'reset_design') { $notice = hmt_dc_design_reset(); }
         elseif ($action === 'restore_design') { $notice = hmt_dc_design_restore(); }
+        elseif ($action === 'save_renderer_mode' && function_exists('hmt_dc_renderer_save_mode')) {
+            $notice = hmt_dc_renderer_save_mode(
+                wp_unslash($_POST['hmt_dc_renderer_city'] ?? ''),
+                wp_unslash($_POST['hmt_dc_renderer_topic'] ?? ''),
+                wp_unslash($_POST['hmt_dc_renderer_mode'] ?? '')
+            );
+        }
     }
     $undo_all = hmt_dc_cm_option_array(HMT_DC_CM_UNDO_OPTION);
     $has_undo = !empty($undo_all[$city . '|' . $topic]);
@@ -1840,17 +1847,8 @@ function hmt_dc_design_published_values($topic, $city, $scope) {
     }
     return isset($profiles[$topic]['global']) && is_array($profiles[$topic]['global']) ? $profiles[$topic]['global'] : array();
 }
-function hmt_dc_design_preview_url($topic, $city, $scope) {
-    $id = 0;
-    if (function_exists('hmt_dc_city_uses_integrated_topic') && hmt_dc_city_uses_integrated_topic($city)) {
-        $id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, 'tr') : 0;
-    } elseif (function_exists('hmt_dc_topic_page_pair')) {
-        // Never preview the root (or a wrong page) when the real topic page is unknown.
-        $pair = hmt_dc_topic_page_pair($city, $topic);
-        $id = (int) $pair['tr'];
-    } else {
-        $id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, 'tr') : 0;
-    }
+function hmt_dc_design_preview_url($topic, $city, $scope, $lang = 'tr') {
+    $id = function_exists('hmt_dc_preview_page_id') ? (int) hmt_dc_preview_page_id($topic, $city, $lang) : 0;
     if ($id < 1) { return ''; }
     $url = get_permalink($id);
     if (!is_string($url) || $url === '') { return ''; }
@@ -1877,6 +1875,17 @@ function hmt_dc_design_purge($topic, $city, $scope) {
             }
         }
     }
+}
+/** Separate TR and EN preview links; a language without a verified target is shown as such. */
+function hmt_dc_design_preview_links($topic, $city, $scope) {
+    $out = '';
+    foreach (array('tr' => 'TR', 'en' => 'EN') as $lang => $label) {
+        $url = hmt_dc_design_preview_url($topic, $city, $scope, $lang);
+        $out .= $url
+            ? '<a class="button" target="_blank" rel="noopener" href="' . esc_url($url) . '">Önizle ' . $label . '</a> '
+            : '<span class="hcm-muted">' . $label . ' önizleme hedefi doğrulanmadı.</span> ';
+    }
+    return $out;
 }
 function hmt_dc_design_action_form($action, $label, $topic, $city, $scope, $disabled = false, $primary = false) {
     $html = '<form method="post" style="display:inline-block;margin:0 6px 6px 0">';
@@ -2067,8 +2076,6 @@ function hmt_dc_cm_render_design($city, $topic) {
         && hash_equals((string) ($global_approval['hash'] ?? ''), (string) ($global_draft['hash'] ?? ''));
     $province_approved = $province_draft && $province_approval
         && hash_equals((string) ($province_approval['hash'] ?? ''), (string) ($province_draft['hash'] ?? ''));
-    $preview_global = hmt_dc_design_preview_url($topic, $city, 'global');
-    $preview_province = hmt_dc_design_preview_url($topic, $city, 'province');
 
     echo '<h2>Tasarım profili · ' . esc_html($topic_label) . '</h2>';
     if ($requested === 'hospitals') {
@@ -2093,9 +2100,7 @@ function hmt_dc_cm_render_design($city, $topic) {
     echo '<div class="hmt-cm-fields">' . hmt_dc_design_fields($global_values) . '</div>';
     echo '<p><button class="button button-primary">Taslak olarak kaydet</button> <span class="hcm-muted">Kaydetmek yayınlamaz.</span></p></form>';
     echo '<p>';
-    if ($preview_global) {
-        echo '<a class="button" target="_blank" rel="noopener" href="' . esc_url($preview_global) . '">Önizle</a> ';
-    }
+    echo hmt_dc_design_preview_links($topic, $city, 'global');
     echo hmt_dc_design_action_form('approve_design', $global_approved ? 'Onaylandı' : 'Taslağı onayla', $topic, $city, 'global', !$global_draft || $global_approved);
     echo hmt_dc_design_action_form('publish_design', 'Yayınla', $topic, $city, 'global', !$global_approved, true);
     echo '</p><p class="hcm-muted">Önizleme yalnız yöneticiye açıktır ve hiçbir tasarımı yayınlamaz. Onay, kaydedilmiş taslağın aynısına bağlıdır; taslak değişirse onay yenilenir.</p>';
@@ -2116,9 +2121,7 @@ function hmt_dc_cm_render_design($city, $topic) {
     echo '<div class="hmt-cm-fields">' . hmt_dc_design_fields($province_values) . '</div>';
     echo '<p><button class="button button-primary">Taslak olarak kaydet</button> <span class="hcm-muted">Yalnız bu ilin tasarım taslağını kaydeder.</span></p></form>';
     echo '<p>';
-    if ($preview_province) {
-        echo '<a class="button" target="_blank" rel="noopener" href="' . esc_url($preview_province) . '">Önizle</a> ';
-    }
+    echo hmt_dc_design_preview_links($topic, $city, 'province');
     echo hmt_dc_design_action_form('approve_design', $province_approved ? 'Onaylandı' : 'Taslağı onayla', $topic, $city, 'province', !$province_draft || $province_approved);
     echo hmt_dc_design_action_form('publish_design', 'Yayınla', $topic, $city, 'province', !$province_approved, true);
     echo hmt_dc_design_action_form('reset_design', 'Ortak tasarıma dön', $topic, $city, 'province', !$effective['has_override']);
@@ -2138,6 +2141,29 @@ function hmt_dc_cm_render_design($city, $topic) {
             . '<td><strong>' . esc_html((string) ($effective['profile'][$key] ?? '—')) . '</strong></td></tr>';
     }
     echo '</tbody></table>';
+
+    echo '<h3>Ortak renderer geçişi</h3>';
+    echo '<p class="hcm-muted">Varsayılan mevcut renderer’dır. Ortak renderer yalnız bu il ve sayfa türü için açılır; eski içerik veritabanında silinmez ve aynı seçimle geri alınır. Önizleme yöneticiye özeldir ve kayıtlı modu değiştirmez.</p>';
+    $renderer_mode = function_exists('hmt_dc_renderer_mode') ? hmt_dc_renderer_mode($city, $topic) : 'legacy';
+    echo '<p><strong>Durum:</strong> ' . esc_html($renderer_mode === 'shared' ? 'Ortak renderer etkin' : 'Eski renderer etkin') . '</p>';
+    echo '<form method="post" style="margin:0 0 8px">';
+    wp_nonce_field('hmt_dc_cm_renderer', 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="save_renderer_mode">'
+        . '<input type="hidden" name="hmt_dc_renderer_city" value="' . esc_attr($city) . '">'
+        . '<input type="hidden" name="hmt_dc_renderer_topic" value="' . esc_attr($topic) . '">'
+        . '<select name="hmt_dc_renderer_mode"><option value="legacy">Eski renderer (varsayılan)</option>'
+        . '<option value="shared"' . selected($renderer_mode, 'shared', false) . '>Ortak renderer</option></select> '
+        . '<button class="button">Renderer seçimini kaydet</button></form>';
+    if (function_exists('hmt_dc_renderer_preview_url')) {
+        echo '<p>';
+        foreach (array('tr' => 'TR', 'en' => 'EN') as $preview_lang => $preview_label) {
+            $renderer_preview = hmt_dc_renderer_preview_url($topic, $city, $preview_lang);
+            echo $renderer_preview
+                ? '<a class="button" target="_blank" rel="noopener" href="' . esc_url($renderer_preview) . '">Ortak renderer önizle ' . esc_html($preview_label) . '</a> '
+                : '<span class="hcm-muted">' . esc_html($preview_label) . ' önizleme hedefi doğrulanmadı.</span> ';
+        }
+        echo '</p>';
+    }
 
     $revs = hmt_dc_design_revisions();
     echo '<h3>Sürüm geçmişi (' . count($revs) . ')</h3>';

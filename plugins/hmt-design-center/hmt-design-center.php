@@ -815,6 +815,7 @@ require_once HMT_DC_DIR . 'includes/restaurants-editorial.php';
 require_once HMT_DC_DIR . 'includes/accommodation-editorial.php';
 require_once HMT_DC_DIR . 'includes/shopping-editorial.php';
 require_once HMT_DC_DIR . 'includes/page-context.php';
+require_once HMT_DC_DIR . 'includes/topic-renderer.php';
 require_once HMT_DC_DIR . 'includes/listing-card-actions.php';
 /** Deniz ve Plajlar: merkezî JSON, yerel sahil fotoğrafları, motifler ve SEO. */
 require_once HMT_DC_DIR . 'includes/beaches-editorial.php';

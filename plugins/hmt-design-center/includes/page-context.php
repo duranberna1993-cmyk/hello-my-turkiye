@@ -157,3 +157,18 @@ function hmt_dc_topic_page_pair($city, $topic) {
     }
     return array('tr' => $tr, 'en' => $en);
 }
+
+/**
+ * Target page for a design preview. Never falls back to a wrong page:
+ * integrated cities and home use the verified root; separate topics use
+ * the verified TR/EN pair.
+ */
+function hmt_dc_preview_page_id($topic, $city, $lang = 'tr') {
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    if ($topic === 'home' || hmt_dc_city_uses_integrated_topic($city)) {
+        return class_exists('HMT_Registry') && method_exists('HMT_Registry', 'verified_page_id')
+            ? (int) HMT_Registry::verified_page_id($city, $lang) : 0;
+    }
+    $pair = hmt_dc_topic_page_pair($city, $topic);
+    return (int) ($pair[$lang] ?? 0);
+}

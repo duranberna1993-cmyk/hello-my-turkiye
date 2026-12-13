@@ -62,10 +62,11 @@ class HMT_Registry {
         return null;
     }
     public static function province_for_page($id) {
-        $map = array(211 => array('bolu', 'tr'), 5180 => array('bolu', 'en'));
+        $map = array(211 => array('bolu', 'tr'), 5180 => array('bolu', 'en'), 6984 => array('zonguldak', 'tr'), 6985 => array('zonguldak', 'en'));
         return $map[(int) $id] ?? array('', '');
     }
     public static function verified_page_id($slug, $lang) {
+        if ($slug === 'zonguldak') { return $lang === 'en' ? 6985 : 6984; }
         return $slug === 'bolu' ? ($lang === 'en' ? 5180 : 211) : 0;
     }
 }
@@ -142,5 +143,13 @@ check('topic page language filter', hmt_dc_topic_page_id('bolu', 'psychology'), 
 check('topic pair verified', hmt_dc_topic_page_pair('bolu', 'shopping'), array('tr' => 1559, 'en' => 9059));
 check('topic pair unlinked rejected', hmt_dc_topic_page_pair('bolu', 'history'), array('tr' => 1584, 'en' => 0));
 check('topic pair missing en', hmt_dc_topic_page_pair('bolu', 'places'), array('tr' => 1583, 'en' => 0));
+check('preview home tr root', hmt_dc_preview_page_id('home', 'bolu', 'tr'), 211);
+check('preview home en root', hmt_dc_preview_page_id('home', 'bolu', 'en'), 5180);
+check('preview shopping tr pair', hmt_dc_preview_page_id('shopping', 'bolu', 'tr'), 1559);
+check('preview shopping en pair', hmt_dc_preview_page_id('shopping', 'bolu', 'en'), 9059);
+check('preview history en unverified', hmt_dc_preview_page_id('history', 'bolu', 'en'), 0);
+check('preview sports absent', hmt_dc_preview_page_id('sports', 'bolu', 'tr'), 0);
+check('preview integrated tr', hmt_dc_preview_page_id('places', 'zonguldak', 'tr'), 6984);
+check('preview integrated en', hmt_dc_preview_page_id('places', 'zonguldak', 'en'), 6985);
 
 exit($failures === 0 ? 0 : 1);
