@@ -121,9 +121,17 @@ function hmt_dc_base_style($selector='body.hmt-dc-active') {
 }
 /** Design drafts are never public: signed, manage_options-only page preview. */
 add_action('template_redirect', function(){
-    if (!function_exists('hmt_dc_design_preview_args') || !hmt_dc_design_preview_args()) return;
+    if (!function_exists('hmt_dc_design_preview_args')) return;
+    $preview = hmt_dc_design_preview_args();
+    $attempted = isset($_GET['hmt_design_preview']) || isset($_GET['hmt_design_scope']) || isset($_GET['hmt_design_city']);
+    if (!$preview && !$attempted) return;
     nocache_headers();
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true);
+    header('Pragma: no-cache', true);
+    header('Vary: Cookie', false);
+    header('X-Robots-Tag: noindex, nofollow, noarchive', true);
     if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
+    do_action('litespeed_control_set_nocache', 'HMT design preview');
 }, 0);
 add_action('wp_body_open', function(){
     if (!function_exists('hmt_dc_design_preview_args')) return;
@@ -403,7 +411,7 @@ function hmt_dc_purge_cover_city($city,$topics) {
         if(!$url && $city==='zonguldak')$url=home_url($lang==='en'?'/en/cities/zonguldak/':'/sehirler/zonguldak/');
         if(!$url)continue;
         do_action('litespeed_purge_url',$url);
-        foreach($topics as $topic)if($topic!=='home'&&$topic!=='holiday_planner')do_action('litespeed_purge_url',add_query_arg('hmt_konu',$topic,$url));
+        foreach($topics as $topic)if($topic!=='home')do_action('litespeed_purge_url',add_query_arg('hmt_konu',$topic,$url));
     }
 }
 function hmt_dc_media_is_usable($id) {

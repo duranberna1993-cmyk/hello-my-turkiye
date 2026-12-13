@@ -1851,6 +1851,14 @@ function hmt_dc_design_preview_url($topic, $city, $scope) {
         '_wpnonce' => wp_create_nonce('hmt_dc_design_preview|' . $topic . '|' . $scope . '|' . $city),
     ), $url);
 }
+/** Targeted cache purge through the existing cover/topic purge path. */
+function hmt_dc_design_purge($topic, $city, $scope) {
+    $cities = $scope === 'global' ? array_keys(hmt_dc_cm_cities()) : array($city);
+    foreach ($cities as $slug) {
+        $slug = hmt_dc_design_strict_city($slug);
+        if ($slug !== '') { hmt_dc_cm_purge($slug, $topic); }
+    }
+}
 function hmt_dc_design_action_form($action, $label, $topic, $city, $scope, $disabled = false, $primary = false) {
     $html = '<form method="post" style="display:inline-block;margin:0 6px 6px 0">';
     $html .= wp_nonce_field('hmt_dc_cm_design', 'hmt_dc_cm_nonce', true, false);
@@ -1953,6 +1961,7 @@ function hmt_dc_design_publish() {
         }
         update_option('hmt_dc_page_design_profiles', $profiles, false);
         hmt_dc_design_revision_push($topic, $city, $scope, $before, $after, 'publish');
+        hmt_dc_design_purge($topic, $city, $scope);
     }
     hmt_dc_design_draft_clear($topic, $city, $scope);
     return array('type' => 'success', 'text' => $same
@@ -1975,6 +1984,7 @@ function hmt_dc_design_reset() {
     update_option('hmt_dc_page_design_profiles', $profiles, false);
     hmt_dc_design_draft_clear($target['topic'], $target['city'], 'province');
     hmt_dc_design_revision_push($target['topic'], $target['city'], 'province', $before, array(), 'reset');
+    hmt_dc_design_purge($target['topic'], $target['city'], 'province');
     return array('type' => 'success', 'text' => 'İl özel tasarımı kaldırıldı; ortak tasarıma dönüldü. İl verisi, fotoğraf ve işletme kayıtları korundu. Bu işlem sürüm geçmişinden geri alınabilir.');
 }
 function hmt_dc_design_restore() {
@@ -2010,6 +2020,7 @@ function hmt_dc_design_restore() {
     update_option('hmt_dc_page_design_profiles', $profiles, false);
     hmt_dc_design_draft_clear($topic, $city, $scope);
     hmt_dc_design_revision_push($topic, $city, $scope, $current, $target, $mode === 'before' ? 'undo' : 'restore', (string) ($rev['id'] ?? $id));
+    hmt_dc_design_purge($topic, $city, $scope);
     return array('type' => 'success', 'text' => $mode === 'before'
         ? 'Seçili işlem geri alındı. Bu geri alma da sürüm geçmişine kaydedildi; tekrar geri alınabilir.'
         : 'Seçili sürümün tasarımı yüklendi. Bu işlem de sürüm geçmişine kaydedildi; geri alınabilir.');
