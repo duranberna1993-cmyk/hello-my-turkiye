@@ -155,6 +155,7 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | F2 | `bc8046b` | İlk sağlık alt rehberi sözleşmesi revizyonu (Bolu envanteri). |
 | H | `03166f7` | 7 sağlık alt rehberi sözleşmesi Registry'deki Bartın gelişmiş TR/EN şablonlarına göre yenilendi. Bolu'nun eksik sayfaları standart kabul edilmedi. |
 | I | `79f71a5` | TR/EN ayrı ve doğrulanmış önizlemeler; kontrollü, geri alınabilir ortak renderer geçişi. |
+| J | `0896df1` | Renderer seçimi gerçek üretici koşuluyla bütünleşti; boş/yer tutucu çıktı eski sayfayı korur; kaydet/geri al hedefli TR/EN temizliği yapar. |
 
 **Köprü mimarisi:** `assets/renderer-tokens.css` yalnız `body.hmt-dc-tokens` altında çalışır. Bu sınıf yalnız yayınlanmış bir profil veya imzalı önizleme varsa eklenir; profil yoksa onaylı varsayılan görünüm hiç değişmez. Köprü yalnız mevcut yerel özel değişkenleri yeniden tanımlar; düzen, içerik, bağlantı veya işlev kuralı eklemez. `tests/renderer-tokens.php` bunu denetler: 24 kural, 110 bildirim, tümü mevcut değişkenler ve izinli 15 token.
 
@@ -170,7 +171,7 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 | Token köprüsü (değişken kabuğu olan aileler) | Bağlı, profile bağlı | `34d2ca5`, `ed8be94`, `af00d7a`; 24 kural / 110 bildirim |
 | Sayfa sözleşmeleri | 23/23 | `701fcb9`, `tests/page-contracts.php` 23/23 |
 | Değişken kabuğu olmayan renderer'lar | Açık | Gezilecek Yerler `hmt-places-*`, Ulaşım `hmt-duzce-*` (kaynak baseline'da yok), eski ana sayfa `hmt-dz-hero`: merkezî değişken tanımı yok; yalnız renk/CSS eklemek ortak sayfa entegrasyonu sayılmaz |
-| Ortak renderer geçişi | Kontrollü, varsayılan kapalı | `79f71a5`: il/konu bazında opt-in, imzalı önizleme, eski içeriğe anında dönüş |
+| Ortak renderer geçişi | Kontrollü, varsayılan kapalı | `79f71a5`, `0896df1`: il/konu bazında opt-in, imzalı önizleme, eski içeriğe anında dönüş, boş içerikte eski sayfa |
 | Görsel kabul | Birol'a bağlı | Bu belge kabul iddia etmez |
 
 **Grup B kapsamı:** `includes/page-context.php` eklendi; `hmt_dc_current_page_context()` alt sayfalarda kök ata üzerinden il, gerçek slug üzerinden konu çözer; `?hmt_konu` önceliğini korur; alakasız il alt sayfalarına `home` profili uygulanmaz. `hmt_dc_design_preview_url()` ayrı konu sayfası kullanan illerde gerçek konu sayfasını hedefler.
@@ -201,3 +202,13 @@ Grup B, görsel değişiklik üretmediği için ilk uygulama adayıdır. C–E g
 - `plugins/hmt-health-zonguldak/assets/health.css`, `plugins/hmt-central-registry/assets/health-guides.css`.
 - `plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php` ve `motion-city.css`.
 - `/Users/suki/HMT-STAGING-ACCEPTANCE-8b21653/README-ACCEPTANCE.md`.
+
+---
+
+## 9. Sonraki aşamalar için proje kaydı
+
+Aşağıdakiler bu görevde **uygulanmadı**; yalnız kayda geçirildi:
+
+1. Toplu işletme ekleme, silme, güncelleme ve TR/EN aktarımında otomatik e-posta gönderilmeyecek; gerçek kullanıcı bildirimleri korunacak.
+2. İl içerikleri, işletmeler, fotoğraflar ve SEO bilgilerinin tek veri paketiyle aktarılması planlanacak.
+3. Gezilecek Yerler eksik fotoğrafları tamamlanacak.
