@@ -142,3 +142,18 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr') {
     }
     return (int) ($cache[$key][$topic] ?? 0);
 }
+
+/**
+ * TR/EN topic page pair. An English page is trusted only when Polylang
+ * confirms the pair in both directions; otherwise it is reported as absent.
+ */
+function hmt_dc_topic_page_pair($city, $topic) {
+    $tr = hmt_dc_topic_page_id($city, $topic, 'tr');
+    $en = hmt_dc_topic_page_id($city, $topic, 'en');
+    if ($tr > 0 && $en > 0 && function_exists('pll_get_post')) {
+        if ((int) pll_get_post($tr, 'en') !== $en || (int) pll_get_post($en, 'tr') !== $tr) {
+            $en = 0;
+        }
+    }
+    return array('tr' => $tr, 'en' => $en);
+}

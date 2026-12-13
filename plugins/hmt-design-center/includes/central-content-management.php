@@ -1842,13 +1842,15 @@ function hmt_dc_design_published_values($topic, $city, $scope) {
 }
 function hmt_dc_design_preview_url($topic, $city, $scope) {
     $id = 0;
-    // Provinces with separate topic pages must preview the real topic renderer,
-    // not the root page with a query that does not switch its content.
-    if (function_exists('hmt_dc_city_uses_integrated_topic') && !hmt_dc_city_uses_integrated_topic($city)
-        && function_exists('hmt_dc_topic_page_id')) {
-        $id = hmt_dc_topic_page_id($city, $topic, 'tr');
+    if (function_exists('hmt_dc_city_uses_integrated_topic') && hmt_dc_city_uses_integrated_topic($city)) {
+        $id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, 'tr') : 0;
+    } elseif (function_exists('hmt_dc_topic_page_pair')) {
+        // Never preview the root (or a wrong page) when the real topic page is unknown.
+        $pair = hmt_dc_topic_page_pair($city, $topic);
+        $id = (int) $pair['tr'];
+    } else {
+        $id = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($city, 'tr') : 0;
     }
-    if ($id < 1 && class_exists('HMT_Registry')) { $id = HMT_Registry::verified_page_id($city, 'tr'); }
     if ($id < 1) { return ''; }
     $url = get_permalink($id);
     if (!is_string($url) || $url === '') { return ''; }
@@ -1863,7 +1865,17 @@ function hmt_dc_design_purge($topic, $city, $scope) {
     $cities = $scope === 'global' ? array_keys(hmt_dc_cm_cities()) : array($city);
     foreach ($cities as $slug) {
         $slug = hmt_dc_design_strict_city($slug);
-        if ($slug !== '') { hmt_dc_cm_purge($slug, $topic); }
+        if ($slug === '') { continue; }
+        hmt_dc_cm_purge($slug, $topic);
+        // Real WordPress topic pages are separate URLs; purge their verified TR/EN pair too.
+        if (function_exists('hmt_dc_topic_page_pair')) {
+            $pair = hmt_dc_topic_page_pair($slug, $topic);
+            foreach (array('tr', 'en') as $lang) {
+                $page_id = (int) ($pair[$lang] ?? 0);
+                $url = $page_id > 0 ? get_permalink($page_id) : '';
+                if (is_string($url) && $url !== '') { do_action('litespeed_purge_url', $url); }
+            }
+        }
     }
 }
 function hmt_dc_design_action_form($action, $label, $topic, $city, $scope, $disabled = false, $primary = false) {

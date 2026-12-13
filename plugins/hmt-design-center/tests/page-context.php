@@ -22,6 +22,7 @@ function sanitize_title($value) { return hmt_test_fold($value); }
 function sanitize_key($value) { return strtolower(preg_replace('/[^a-z0-9_\-]/', '', (string) $value)); }
 function get_post_ancestors($id) { return $GLOBALS['ancestors'][(int) $id] ?? array(); }
 function pll_get_post_language($id, $field = 'slug') { return $GLOBALS['page_langs'][(int) $id] ?? 'tr'; }
+function pll_get_post($id, $lang = '') { return (int) (($GLOBALS['translations'][(int) $id] ?? array())[$lang] ?? 0); }
 function get_pages($args) { return $GLOBALS['pages_by_root'][(int) ($args['child_of'] ?? 0)] ?? array(); }
 
 $GLOBALS['topic_labels'] = array(
@@ -117,15 +118,29 @@ $GLOBALS['pages_by_root'][211] = array(
     (object) array('ID' => 1559, 'post_name' => 'bolu-alisveris'),
     (object) array('ID' => 1583, 'post_name' => 'bolu-gezilecek-yerler'),
     (object) array('ID' => 1619, 'post_name' => 'bolu-tatil-planlayici'),
+    (object) array('ID' => 1584, 'post_name' => 'bolu-tarih-kultur'),
     (object) array('ID' => 9001, 'post_name' => 'bolu-shopping'),
-    (object) array('ID' => 9002, 'post_name' => 'bolu-history'),
+    (object) array('ID' => 9003, 'post_name' => 'bolu-psikoloji'),
+);
+$GLOBALS['pages_by_root'][5180] = array(
+    (object) array('ID' => 9059, 'post_name' => 'bolu-shopping'),
+    (object) array('ID' => 9060, 'post_name' => 'bolu-history'),
 );
 $GLOBALS['page_langs'][9001] = 'en';
-$GLOBALS['page_langs'][9002] = 'en';
+$GLOBALS['page_langs'][9003] = 'en';
+$GLOBALS['page_langs'][9059] = 'en';
+$GLOBALS['page_langs'][9060] = 'en';
+$GLOBALS['translations'][1559] = array('tr' => 1559, 'en' => 9059);
+$GLOBALS['translations'][9059] = array('tr' => 1559, 'en' => 9059);
+$GLOBALS['translations'][1584] = array('tr' => 1584);
+$GLOBALS['translations'][9060] = array('en' => 9060);
 check('topic page shopping', hmt_dc_topic_page_id('bolu', 'shopping'), 1559);
 check('topic page places', hmt_dc_topic_page_id('bolu', 'places'), 1583);
 check('topic page holiday', hmt_dc_topic_page_id('bolu', 'holiday_planner'), 1619);
 check('topic page sports absent', hmt_dc_topic_page_id('bolu', 'sports'), 0);
-check('topic page language filter', hmt_dc_topic_page_id('bolu', 'history'), 0);
+check('topic page language filter', hmt_dc_topic_page_id('bolu', 'psychology'), 0);
+check('topic pair verified', hmt_dc_topic_page_pair('bolu', 'shopping'), array('tr' => 1559, 'en' => 9059));
+check('topic pair unlinked rejected', hmt_dc_topic_page_pair('bolu', 'history'), array('tr' => 1584, 'en' => 0));
+check('topic pair missing en', hmt_dc_topic_page_pair('bolu', 'places'), array('tr' => 1583, 'en' => 0));
 
 exit($failures === 0 ? 0 : 1);
