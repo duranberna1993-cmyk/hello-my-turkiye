@@ -1,18 +1,23 @@
 {
   "schema": "hmt.page-contract.v1",
   "topic": "medical",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "owner": "hmt-central-registry",
   "status": "candidate",
-  "standard_section_count": 5,
+  "standard_section_count": 10,
   "tr_en_parity": true,
-  "source": "HMT-81-IL-OPENCODE-INCELEME-RAPORU.md §4 + Bolu staging page (13 Dec 2026)",
-  "evidence": "Bolu renderer: h1 'Bolu Medikal'; h2 'Bolu Merkez Medikal İşletmeleri', 'Diğer Bolu İlçeleri'; 12 hmt-optik-card entries; no form/select/banner/FAQ/related section; 0 images.",
+  "source": "Registry data/health-layouts/bartin/medical/tr.json + en.json; shared: data/health-shared/medical.json",
+  "evidence": "The Bartın advanced layout is the standard: hero, quick guide, checklist, official portals, districts, directory, related guides, register and FAQ.",
   "sections": [
-    {"id":"hero","tr":"Kapak, şehir, Medikal başlığı, giriş","en":"Cover, city, Medical title, intro","state":"required","image_min":0,"image_max":0,"card_count":0},
-    {"id":"district_groups","tr":"İlçe grupları: gerçek ilçe başlıkları (Bolu örneği: Merkez, Diğer İlçeler)","en":"District groups: real district headings (Bolu example: Centre, Other districts)","state":"required","data_source":"province manifest"},
-    {"id":"directory","tr":"Mevcut katalog/işletme düzeni: Directorist kartları, detay/telefon/harita/statü korunur (Bolu örneği 12 kart)","en":"Existing catalogue/business layout: Directorist cards, detail/phone/map/status preserved (Bolu example 12 cards)","state":"required","card_count":0,"data_source":"Directorist + province manifest","protected":"existing catalogue, filter and business layout"},
-    {"id":"empty_state","tr":"Kayıt yoksa dürüst boş durum; uydurma işletme yok","en":"Honest empty state when there are no records; no invented business","state":"conditional"},
+    {"id":"hero","tr":"Kapak: medikal rehberi, mevcut merkezî kapak korunur","en":"Cover: medical guide, existing central cover kept","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9","layout_class":"hmt-medical-cover-v2"},
+    {"id":"quick_guide","tr":"İhtiyacınız olan ürünü doğru yerden arayın: solunum cihazları, ortopedik ürünler, evde bakım ekipmanları","en":"Search for the right product in the right place: respiratory devices, orthopaedic products, home-care equipment","state":"required","layout_id":"hmt-medical-quick-guide","layout_class":"hmt-medical-chapters"},
+    {"id":"checklist","tr":"Güvenli ve bilinçli bir seçim için dört kontrol","en":"Four checks for a safe and informed choice","state":"required","layout_id":"hmt-medical-checklist","layout_class":"hmt-medical-checklist"},
+    {"id":"official","tr":"Doğru sağlık hizmetine resmî kanaldan ulaşın","en":"Access the right health service through official channels","state":"required","layout_id":"hmt-medical-official","layout_class":"hmt-medical-portals"},
+    {"id":"districts","tr":"İlçe bölümleri","en":"District sections","state":"required","layout_class":"hmt-medical-districts","data_source":"province manifest"},
+    {"id":"directory","tr":"Directorist medikal işletmeleri; mevcut katalog/filtre/işletme düzeni korunur","en":"Directorist medical businesses; existing catalogue/filter/business layout preserved","state":"required","layout_class":"hmt-medical-directory","data_source":"Directorist + province manifest","protected":"existing catalogue, filter and business layout"},
+    {"id":"related","tr":"İhtiyacınıza göre diğer sağlık rehberleri","en":"Other health guides for your needs","state":"required","layout_id":"hmt-medical-related-guides","layout_class":"hmt-medical-related"},
+    {"id":"register","tr":"İşletmeniz rehberde yerini alsın","en":"Feature your business in the guide","state":"required","layout_id":"hmt-medical-business-register","layout_class":"hmt-medical-register"},
+    {"id":"faq","tr":"Medikal ürün ararken sık sorulan sorular","en":"Common questions when searching for medical products","state":"required","layout_id":"hmt-medical-faq","layout_class":"hmt-medical-faq"},
     {"id":"footer","tr":"Footer","en":"Footer","state":"required"}
   ]
 }
