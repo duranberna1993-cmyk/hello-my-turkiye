@@ -299,6 +299,7 @@ final class HMT_Central_Banner_Pilot {
         $category = trim((string)$category);
         if ($category === '') return $fallback;
         $map = array(
+            'Alışveriş'=>'Shopping', 'alışveriş'=>'Shopping',
             'İşitme Cihazları'=>'Hearing Aids',
             'İşitme cihazları'=>'Hearing Aids',
             'İşitme'=>'Hearing Aids',
@@ -1014,6 +1015,9 @@ final class HMT_Central_Banner_Pilot {
         return array('','');
     }
     private static function current_city() {
+        if (function_exists('hmt_dc_shop_shared_scope') && !empty(($s=hmt_dc_shop_shared_scope())['controlled'])) {
+            return [$s['city'],$s['lang']];
+        }
         $city=self::registry_city();
         if ($city[0]!=='') return $city;
         // Compatibility fallback only when the registry is not loaded. It keeps
@@ -1067,6 +1071,8 @@ final class HMT_Central_Banner_Pilot {
         return $city[0]!=='' && $city[1]==='en';
     }
     private static function route_topic() {
+        if (!isset($_GET['hmt_konu']) && function_exists('hmt_dc_shop_shared_scope')
+            && !empty(hmt_dc_shop_shared_scope()['controlled'])) return 'shopping';
         return isset($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : '';
     }
     private static function city_home_scope() {

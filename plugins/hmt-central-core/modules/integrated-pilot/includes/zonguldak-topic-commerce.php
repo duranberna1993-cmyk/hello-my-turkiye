@@ -12,7 +12,7 @@ final class HMT_Zonguldak_Topic_Commerce_290 {
             ? trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/') === 'hmt-test'
             : (class_exists('HMT_Central_Core') && method_exists('HMT_Central_Core', 'staging_base_path') && HMT_Central_Core::staging_base_path() !== null);
         $is_shared = $city !== 'zonguldak' && class_exists('HMT_Registry') && !empty(HMT_Registry::province($city)['shared_guide']);
-        return ($city === 'zonguldak' || $is_shared)
+        return ($city === 'zonguldak' || $is_shared || (function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic,$lang)))
             && in_array($lang, array('tr','en'), true)
             && $staging;
     }

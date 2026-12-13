@@ -870,7 +870,8 @@ final class HMT_Directorist_Topic_Bridge_100 {
     public static function shared_business_rows($city,$topic) {
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
             || ($city==='zonguldak' && !in_array($topic,array('restaurants','transport'),true))
-            || !preg_match('/^[a-z0-9-]+$/D',(string)$city) || ($city!=='zonguldak' && empty(HMT_Registry::province($city)['shared_guide']))
+            || !preg_match('/^[a-z0-9-]+$/D',(string)$city) || ($city!=='zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
+                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))
             || !function_exists('pll_get_post_language')) return array();
         $cache_key=$city.':'.$topic;
         if (isset(self::$dir_mem_cache[$cache_key])) return self::$dir_mem_cache[$cache_key];
@@ -1738,7 +1739,8 @@ final class HMT_Directorist_Topic_Bridge_100 {
         $city = sanitize_title((string) $city);
         $topic = sanitize_key((string) $topic);
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
-            || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide']))) {
+            || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
+                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))) {
             return 0;
         }
         $city_term = get_terms(array('taxonomy'=>'at_biz_dir-location','slug'=>$city,'lang'=>'tr','hide_empty'=>false,'number'=>1));
@@ -1852,7 +1854,8 @@ final class HMT_Directorist_Topic_Bridge_100 {
         $page = max(1, (int) $page);
         $per_page = min(48, max(12, (int) $per_page));
         if (!self::test_installation() || !class_exists('HMT_Registry') || !isset(self::TOPICS[$topic])
-            || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide']))
+            || ($city !== 'zonguldak' && empty(HMT_Registry::province($city)['shared_guide'])
+                && !(function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$topic)))
             || !class_exists('HMT_Zonguldak_Listing_Tier_300')) {
             return array('total' => 0, 'page' => 1, 'pages' => 1, 'rows' => array());
         }

@@ -33,6 +33,8 @@ function hmt_dc_shop_source($city,$lang,$map) {
     if (!is_array($map) || ($map['province']??'')!==$city || !in_array($lang,['tr','en'],true)) return null;
     $tr=(int)($map['tr']['id']??0);
     $en=(int)($map['en']['id']??0);
+    if (empty($map['media']) || empty($map['sections']) || !is_array($map['sections'])
+        || count($map['sections'])!==7 || !is_array($map['media']) || !isset($map['counts'],$map['related_start'])) return null;
     if (!$tr || !$en || $tr===$en || (int)pll_get_post($tr,'en')!==$en || (int)pll_get_post($en,'tr')!==$tr) return null;
     foreach (['tr'=>$tr,'en'=>$en] as $code=>$id) {
         $post=get_post($id);
@@ -42,6 +44,7 @@ function hmt_dc_shop_source($city,$lang,$map) {
             || hmt_dc_topic_from_slug($post->post_name)!=='shopping'
             || !hash_equals($map[$code]['sha256']??'',hash('sha256',$post->post_content))) return null;
         // A historical translated parent may supply data only. Never use it as a route.
+        if (!$post->post_parent) return null;
         $parent=get_post($post->post_parent);
         if (!$parent || $parent->post_type!=='page' || $parent->post_status!=='publish' || $parent->post_password!==''
             || pll_get_post_language($parent->ID,'slug')!==$code || (int)$parent->ID!==(int)$map[$code]['parent']) return null;
@@ -52,8 +55,10 @@ function hmt_dc_shop_source($city,$lang,$map) {
     if (!$rows || array_map('count',$rows)!==$map['counts']) return null;
     foreach ($map['media'] as $media) {
         $path=get_post_meta($media,'_wp_attached_file',true);
-        if (!$path || strpos($html,'/uploads/'.$path)===false || !wp_attachment_is_image($media)
-            || !is_file((string)get_attached_file($media))) return null;
+        if (!is_int($media) || !is_string($path) || !$path || strpos($html,'/uploads/'.$path)===false || !wp_attachment_is_image($media)
+            || !is_file((string)get_attached_file($media))
+            || !is_callable(['HMT_IP_Motion_City','public_image_attachment'])
+            || !HMT_IP_Motion_City::public_image_attachment($media)) return null;
     }
     return $rows;
 }

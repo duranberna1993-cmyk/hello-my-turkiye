@@ -740,7 +740,8 @@ final class HMT_Integrated_Pilot_020 {
             HMT_IP_Zonguldak_Guide::districts($lang, $verified_rows, $city, $shared, $key);
         }
         $is_shared_topic_nav = $city !== 'zonguldak' && class_exists('HMT_Registry')
-            && !empty(HMT_Registry::province($city)['shared_guide'])
+            && (!empty(HMT_Registry::province($city)['shared_guide'])
+                || (function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$key,$lang)))
             && $root && $root === HMT_Registry::verified_page_id($city, $lang)
             && HMT_Registry::translation_id($city, $lang) > 0;
         if (($city === 'zonguldak' || $is_shared_topic_nav) && $root && !$preview) {
