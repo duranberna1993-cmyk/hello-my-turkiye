@@ -1,0 +1,22 @@
+HMT Zonguldak 73 işletme — Test entegrasyonu, 20.11.2026
+
+73/73 işletme kartına kaynaklı adres/konum ve telefon alanları aktarıldı.
+73/73 isim ve ilçe; 12 kategori; 21 konu görseli (temsili; gerçek işletme fotoğrafı değil).
+
+KAYIT NİTELİĞİ
+Adreslerin 11 tanesi tam kapı/sokak adresi değil; telefonların hiçbiri aranarak doğrulanmış değildir.
+Web adresi bulunmayan kayıtlar için 'Web sitesi' düğmesi gösterilmez.
+Harita arama bağlantıları kesin koordinat ve navigasyon garantisi değildir.
+Testte kaynaklı aday statüsü korunur, sponsor/Seçki varsayılmaz.
+3 otel zaten ayrı doğrulanmış kart bileşeninden gösterildiği için listede tekrar çizilmez.
+Gerçek işletme fotoğrafı lisansları verilmedi; temsili kategori görselleri açıkça böyle etiketlenir.
+
+BILET.COM: ?referrer=B69AC2F93
+GETYOURGUIDE: ?partner_id=5XYKUXC
+Gerçek komisyon, widget analytics ve satış uçtan uca test edilmemiştir.
+
+KURULUM: zip içerisindeki 'modules' klasörü yalnızca hmt-test/wp-content/plugins/hmt-central-core/
+dizinine açılır. WordPress > Eklentiler > Yeni eklenti yükle yoluyla kurulmaz.
+Test veritabanına kayıt eklenmez, yeni WordPress sayfası oluşturulmaz.
+Önce HMT test ortamında tarayıcı görünümü, 21 konu, kartlar ve navigasyon kontrol edilir.
+Canlı sitede henüz test/dağıtım yapılmadı.

@@ -1,0 +1,127 @@
+{
+  "photos": {
+    "hero": "hmt-zonguldak-egitim-hero-8617741.jpg",
+    "preschool": "hmt-zonguldak-egitim-preschool-8617967.jpg",
+    "secondary": "hmt-zonguldak-egitim-secondary-8617940.jpg",
+    "university": "hmt-zonguldak-egitim-university-7972502.jpg",
+    "vocational": "hmt-zonguldak-egitim-vocational-14382529.jpg",
+    "courses": "hmt-zonguldak-egitim-courses-7983560.jpg",
+    "special": "hmt-zonguldak-egitim-special-5212350.jpg",
+    "exam": "hmt-zonguldak-egitim-exam-37811262.jpg",
+    "library": "hmt-zonguldak-egitim-library-9572545.jpg"
+  },
+  "sections": [
+    [
+      "preschool",
+      "01",
+      "Anaokulları ve İlkokullar",
+      "ÇOCUKLUKTAN İLK ADIMA",
+      "Zonguldak’ta okul öncesi ve ilkokul seçenekleri",
+      "Zonguldak’ta çocukların ilk okul deneyimini planlayan aileler için okulun yalnızca binası değil, günlük yaşamla uyumu da önemlidir. Devlet ve özel kurumların eğitim yaklaşımını, konumunu, ulaşımını, sosyal alanlarını ve velilerle iletişim biçimini birlikte değerlendirmek gerekir.",
+      "Anaokulu ile anasınıfının yaş ve kayıt koşulları farklı olabilir. Mahalleye göre kayıt alanını ve güncel başvuru duyurularını ilgili okuldan veya İl Millî Eğitim Müdürlüğünden kontrol edebilirsiniz.",
+      [
+        "Zonguldak İl MEM",
+        "https://zonguldak.meb.gov.tr/"
+      ],
+      "book"
+    ],
+    [
+      "secondary",
+      "02",
+      "Ortaokullar ve Liseler",
+      "HEDEFİNİZE UYGUN OKUL",
+      "Okul türlerinden tercih sürecine",
+      "Ortaokuldan liseye geçişte öğrencinin ilgi alanı, ders başarısı ve gelecekte yapmak istediği iş birlikte düşünülmeli. Zonguldak’taki Anadolu, fen, mesleki ve teknik, imam hatip ve özel okul seçeneklerini tek bir başlık altında karşılaştırmak yerine özelliklerine göre incelemek daha doğru sonuç verir.",
+      "LGS tercihleri, nakil işlemleri, kontenjanlar ve kayıt takvimleri her yıl değişir. Bir okul hakkında karar vermeden önce ulaşım süresini, yabancı dil olanaklarını, kulüpleri, laboratuvarları ve duyurulan resmî bilgileri kontrol edin.",
+      [
+        "Okul ve kurumları incele",
+        "https://zonguldak.meb.gov.tr/"
+      ],
+      "pencil"
+    ],
+    [
+      "university",
+      "03",
+      "Üniversite ve Kampüs Yaşamı",
+      "YÜKSEKÖĞRETİMDE ZONGULDAK",
+      "Bölüm seçerken kampüsü de tanıyın",
+      "Zonguldak Bülent Ecevit Üniversitesi, farklı fakülte ve yüksekokullarıyla şehrin yükseköğretim hayatında önemli bir yer tutar. Üniversiteyi araştırırken yalnızca bölüm adını değil, derslerin yürütüldüğü yerleşkeyi, laboratuvar imkânlarını, kütüphaneleri ve öğrenci topluluklarını da incelemek gerekir.",
+      "Bir bölüm şehir merkezinde, başka bir program farklı bir ilçede olabilir. Yerleşke konumunu doğruladıktan sonra barınma, yemek, sosyal yaşam ve ulaşım alternatiflerini değerlendirmek yeni öğrenciler için çok daha sağlıklı bir başlangıç sağlar.",
+      [
+        "BEUN aday öğrenci rehberi",
+        "https://aday.beun.edu.tr/"
+      ],
+      "cap"
+    ],
+    [
+      "vocational",
+      "04",
+      "Mesleki ve Teknik Eğitim",
+      "BECERİDEN MESLEĞE",
+      "Atölyeden iş hayatına uzanan yol",
+      "Zonguldak’ın sanayi ve üretim birikimi, teknik eğitim arayanlar için farklı öğrenme yollarını önemli hâle getirir. Mesleki ve teknik liseler ile mesleki eğitim merkezlerinde öğrenciler bir yandan temel eğitimlerini sürdürürken bir yandan uygulamalı beceriler kazanabilir.",
+      "Hangi alanın size uygun olduğunu belirlemek için bölümün eğitim içeriğine, atölyelerine, işletmede beceri eğitimine ve mezuniyet sonrası seçeneklerine bakın. Çıraklık, staj ve belgelendirme koşulları program türüne göre farklılaştığından güncel bilgiyi kurumdan alın.",
+      [
+        "Mesleki eğitim bilgileri",
+        "https://zonguldak.meb.gov.tr/"
+      ],
+      "gear"
+    ],
+    [
+      "courses",
+      "05",
+      "Kurslar ve Yaşam Boyu Öğrenme",
+      "HER YAŞTA YENİ BİR BAŞLANGIÇ",
+      "Yeni bir beceriye yer açın",
+      "Eğitim yalnızca okul çağında bitmez. Zonguldak’taki halk eğitimi merkezleri ve yetkili kurs kurumları; bilgisayar, dil, sanat, el becerileri ve mesleki gelişim alanlarında farklı dönemlerde programlar açabilir. Bir kursu seçerken içerik, süre, eğitmen, erişilebilirlik ve belge türünü birlikte değerlendirin.",
+      "Kursların başlangıç tarihleri ve kontenjanları dönemsel olarak değişebilir. Başvuru yapmadan önce merkezlerin güncel duyurularını kontrol edin; yüz yüze eğitim, uzaktan eğitim ve katılım koşullarını sorun.",
+      [
+        "Halk eğitimi duyuruları",
+        "https://zonguldak.meb.gov.tr/"
+      ],
+      "lightbulb"
+    ],
+    [
+      "special",
+      "06",
+      "Özel Eğitim ve Rehberlik",
+      "HER ÖĞRENCİ İÇİN DOĞRU DESTEK",
+      "Eğitsel ihtiyaçlara uygun yönlendirme",
+      "Öğrencilerin ilgi alanları, öğrenme hızları ve destek gereksinimleri birbirinden farklıdır. Zonguldak’ta rehberlik ve araştırma merkezleri, okulların rehberlik servisleri ve ilgili eğitim kurumları, ailelerin doğru hizmete ulaşmasına yardımcı olabilir.",
+      "Özel eğitimde bir kurum seçerken hizmet kapsamını ve yetkisini doğrulamak önemlidir. Değerlendirme, yönlendirme ve eğitim desteği için yetkili kurumlara başvurun; yalnızca reklam metinlerine veya doğrulanmamış önerilere dayanarak karar vermeyin.",
+      [
+        "Zonguldak RAM",
+        "https://zonguldakram.meb.k12.tr/"
+      ],
+      "heart"
+    ],
+    [
+      "exam",
+      "07",
+      "Sınavlar, Kayıtlar ve Burslar",
+      "TAKVİMİ KAÇIRMAYIN",
+      "Resmî duyurularla süreci takip edin",
+      "LGS, YKS, okul kayıtları, nakiller, açık öğretim ve burs başvuruları farklı kurumlar tarafından yürütülür. Başvuru şartları ve tarihler her dönem güncellenebildiği için eski yıllara ait paylaşımlar yanıltıcı olabilir. Bu bölümde işlemin hangi kurumdan takip edileceğini açık biçimde göstereceğiz.",
+      "Sınav ve yerleştirme bilgileri için ÖSYM ve MEB duyurularını, üniversite kayıtları için de ilgili üniversitenin açıklamalarını esas alın. Başvuru öncesinde gerekli belgeleri ve son başvuru gününü kontrol etmeyi unutmayın.",
+      [
+        "ÖSYM duyuruları",
+        "https://www.osym.gov.tr/"
+      ],
+      "calendar"
+    ],
+    [
+      "library",
+      "08",
+      "Kütüphaneler ve Öğrenci Yaşamı",
+      "DERS DIŞINDA DA ÖĞRENME",
+      "Çalışma alanları ve öğrenci hayatı",
+      "İyi bir eğitim deneyimi sınıfın dışında da devam eder. Zonguldak’ın halk kütüphaneleri, üniversite kütüphaneleri, çalışma salonları ve öğrenci toplulukları; araştırma yapmak, sınava hazırlanmak veya yeni insanlarla tanışmak isteyenler için değerli olanaklar sunar.",
+      "Kütüphane ziyaretinden önce üyelik koşullarını, çalışma saatlerini ve hizmetleri kontrol edin. Üniversiteye yeni gelecek öğrenciler için yakın çevredeki yurtlar, toplu taşıma bağlantıları ve sosyal alanlar da günlük yaşamın önemli parçalarıdır.",
+      [
+        "Zonguldak İl Halk Kütüphanesi",
+        "https://zonguldak.kutuphane.gov.tr/"
+      ],
+      "library"
+    ]
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "schema": "hmt-editorial-triage-v1",
+  "city": "zonguldak",
+  "disclaimer": "Keyword matches are prompts for human review, not proof of audience utility, source accuracy, or editorial readiness.",
+  "entries": [
+    {
+      "topic": "places",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 135,
+      "body_chars": 1248,
+      "sources_count": 2,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "places",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 137,
+      "body_chars": 1286,
+      "sources_count": 2,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 168,
+      "body_chars": 1394,
+      "sources_count": 3,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "holiday_planner",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 140,
+      "body_chars": 1308,
+      "sources_count": 3,
+      "audience_mentions": [
+        "families",
+        "visitors"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "events",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 66,
+      "body_chars": 564,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "students",
+        "residents",
+        "visitors",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "events",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 72,
+      "body_chars": 523,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "students",
+        "residents",
+        "visitors"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "restaurants",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 114,
+      "body_chars": 603,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "restaurants",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 112,
+      "body_chars": 668,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "accommodation",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 111,
+      "body_chars": 655,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "accommodation",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 102,
+      "body_chars": 704,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "business"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "beaches",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 103,
+      "body_chars": 1203,
+      "sources_count": 3,
+      "audience_mentions": [
+        "families",
+        "residents",
+        "visitors",
+        "business"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "beaches",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 89,
+      "body_chars": 1274,
+      "sources_count": 3,
+      "audience_mentions": [
+        "families",
+        "residents",
+        "visitors",
+        "business"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "transport",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 102,
+      "body_chars": 407,
+      "sources_count": 1,
+      "audience_mentions": [
+        "business"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "transport",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 87,
+      "body_chars": 363,
+      "sources_count": 1,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "history",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 146,
+      "body_chars": 301,
+      "sources_count": 2,
+      "audience_mentions": [
+        "residents"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "history",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 128,
+      "body_chars": 456,
+      "sources_count": 2,
+      "audience_mentions": [],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved",
+        "no_explicit_audience_cue"
+      ]
+    },
+    {
+      "topic": "shopping",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 106,
+      "body_chars": 326,
+      "sources_count": 2,
+      "audience_mentions": [
+        "residents",
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "shopping",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 96,
+      "body_chars": 299,
+      "sources_count": 2,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "education",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 98,
+      "body_chars": 375,
+      "sources_count": 1,
+      "audience_mentions": [
+        "students"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "education",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 106,
+      "body_chars": 343,
+      "sources_count": 1,
+      "audience_mentions": [
+        "students"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "medical",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 105,
+      "body_chars": 376,
+      "sources_count": 1,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "medical",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 111,
+      "body_chars": 371,
+      "sources_count": 1,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 58,
+      "body_chars": 544,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "visitors",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "pharmacies",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 64,
+      "body_chars": 527,
+      "sources_count": 1,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 75,
+      "body_chars": 614,
+      "sources_count": 1,
+      "audience_mentions": [
+        "families",
+        "residents",
+        "visitors",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "private_clinics",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 82,
+      "body_chars": 543,
+      "sources_count": 1,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "dentistry",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 67,
+      "body_chars": 648,
+      "sources_count": 3,
+      "audience_mentions": [
+        "families",
+        "residents",
+        "visitors",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "dentistry",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 77,
+      "body_chars": 662,
+      "sources_count": 3,
+      "audience_mentions": [
+        "residents",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "psychology",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 70,
+      "body_chars": 611,
+      "sources_count": 2,
+      "audience_mentions": [
+        "families",
+        "residents",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "psychology",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 71,
+      "body_chars": 563,
+      "sources_count": 2,
+      "audience_mentions": [
+        "families"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "opticians",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 74,
+      "body_chars": 553,
+      "sources_count": 2,
+      "audience_mentions": [
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "opticians",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 79,
+      "body_chars": 511,
+      "sources_count": 2,
+      "audience_mentions": [
+        "visitors"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 77,
+      "body_chars": 583,
+      "sources_count": 2,
+      "audience_mentions": [
+        "families",
+        "business",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "hearing_aids",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 69,
+      "body_chars": 552,
+      "sources_count": 2,
+      "audience_mentions": [
+        "families",
+        "business"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "economy",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 83,
+      "body_chars": 341,
+      "sources_count": 1,
+      "audience_mentions": [
+        "business"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "economy",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 81,
+      "body_chars": 377,
+      "sources_count": 1,
+      "audience_mentions": [
+        "business"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "municipality",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 75,
+      "body_chars": 387,
+      "sources_count": 1,
+      "audience_mentions": [
+        "residents",
+        "accessibility"
+      ],
+      "issues": [
+        "short_summary_under_80_chars",
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "municipality",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 100,
+      "body_chars": 358,
+      "sources_count": 1,
+      "audience_mentions": [
+        "residents"
+      ],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved"
+      ]
+    },
+    {
+      "topic": "sports",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 98,
+      "body_chars": 320,
+      "sources_count": 1,
+      "audience_mentions": [],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved",
+        "no_explicit_audience_cue"
+      ]
+    },
+    {
+      "topic": "sports",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 101,
+      "body_chars": 320,
+      "sources_count": 1,
+      "audience_mentions": [],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved",
+        "no_explicit_audience_cue"
+      ]
+    },
+    {
+      "topic": "about",
+      "lang": "tr",
+      "status": "draft",
+      "summary_chars": 136,
+      "body_chars": 205,
+      "sources_count": 1,
+      "audience_mentions": [],
+      "issues": [
+        "short_body_under_600_chars",
+        "not_approved",
+        "no_explicit_audience_cue"
+      ]
+    },
+    {
+      "topic": "about",
+      "lang": "en",
+      "status": "draft",
+      "summary_chars": 151,
+      "body_chars": 865,
+      "sources_count": 2,
+      "audience_mentions": [
+        "students",
+        "residents",
+        "visitors",
+        "business"
+      ],
+      "issues": [
+        "not_approved"
+      ]
+    }
+  ],
+  "totals": {
+    "records": 42,
+    "with_issues": 42,
+    "short_body": 27,
+    "approved": 0
+  }
+}

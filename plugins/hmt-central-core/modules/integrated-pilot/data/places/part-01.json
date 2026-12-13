@@ -1,0 +1,831 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "places",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Gezilecek Yerler",
+        "summary": "Amasra Kalesi ve Kemere Köprüsü’nden Ulukaya Şelalesi’ne, Güzelcehisar Bazalt Sütunları’ndan Küre Dağları’na kadar Bartın’ın öne çıkan duraklarını keşfedin.",
+        "content": "Amasra Kalesi ve Kemere Köprüsü’nden Ulukaya Şelalesi’ne, Güzelcehisar Bazalt Sütunları’ndan Küre Dağları’na kadar Bartın’ın öne çıkan duraklarını keşfedin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-places-001",
+            "heading": "Amasra Kalesi · Amasra",
+            "paragraphs": [
+              "Amasra'nın tarihî dokusunun omurgasını oluşturan kale, Boztepe'deki Sormagir Kalesi ile Zindan Kalesi'nden ve bunları birbirine bağlayan surlardan oluşur. Surların içindeki Kaleiçi Mahallesi bugün de yaşayan bir mahalle olarak varlığını sürdürür.",
+              "Bizans döneminde inşa edilen kale, Cenevizliler tarafından kullanılmış; 14. ve 15. yüzyıllarda ve Osmanlı döneminde büyük onarımlar görmüştür. Surlarda Ceneviz armaları ile Eros, Medusa, kartal ve öküz başı figürleri yer alır. Amasra, 'Ceneviz Ticaret Yolu' başlığıyla 2013 yılında UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır.",
+              "Kale, Amasra merkezinden yürüyerek gezilebilir; yukarı doğru tırmanan taş sokaklar Boztepe'ye ve panoramik bakı noktalarına çıkar. Fatih Camii de bu güzergâh üzerinde yer alır.",
+              "Amasra'ya Bartın Eski Terminal'den yarım saatte bir kalkan minibüslerle yaklaşık yarım saatte ulaşılır. Kale, ilçe merkezinde olup Kemere Köprüsü ve limanlardan yürüme mesafesindedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-002",
+            "heading": "Amasra Müzesi · Amasra",
+            "paragraphs": [
+              "Amasra Müzesi, ilçede bulunan taşınır eserlerin sergilendiği; dört teşhir salonu, bir büstler salonu, koridor ve bahçeden oluşan bir müzedir. Küçük Liman'ın yanında, otoparkın bitişiğinde yer alır.",
+              "1955'ten itibaren Amasra'da bulunan eserler belediye binasında toplanmış, 1982'den itibaren bugünkü binasında sergilenmeye başlamıştır. Bina 1884'te Bolu kaymakamı İsmail Kemal Bey tarafından denizcilik (bahriye) okulu olarak başlatılmış ancak tamamlanmamış; 1976'da Bakanlıkça satın alınıp restore edilerek 1982'de müze olarak açılmıştır.",
+              "Eserler kronolojik ve tematik bir düzen içinde sunulur; bahçede Hellenistik, Roma, Bizans, Ceneviz ve Osmanlı dönemlerine ait taş eserler görülebilir. 2016'daki restorasyonun ardından lazer gösterileriyle desteklenen bir sunum uygulanmaktadır.",
+              "Amasra'ya Bartın Eski Terminal'den yarım saatte bir minibüslerle ulaşılır. Müze, Küçük Liman'da, otoparkın yanında ve Kemere Köprüsü'ne yürüme mesafesindedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-003",
+            "heading": "Kemere Köprüsü · Amasra",
+            "paragraphs": [
+              "Kemere Köprüsü, Amasra'nın merkezi ile Boztepe Adası'nı birbirine bağlayan Roma dönemi taş köprüsüdür ve bugün hâlâ kullanılmaktadır.",
+              "Roma döneminde inşa edilen köprü, 2000'li yılların başına kadar kemer altının tekne yapım ve onarım yeri olarak kullanılmasıyla bilinir. Küçük Liman'daki su dolaşımını artırmak için kemer açılmış, bu sırada güçlenen akıntılar yapıyı tehdit etmiş; köprü 2016'da Kültür ve Turizm Bakanlığı desteğiyle kapsamlı biçimde restore edilip güçlendirilmiştir.",
+              "Köprü üzerinden Boztepe'ye geçilir; kale surları ve Küçük Liman manzarası için kısa bir yürüyüş yeterlidir.",
+              "Köprü, ilçe merkezinde Küçük Liman kıyısında yer alır; Amasra'ya Bartın'dan minibüsle ulaşıldıktan sonra yürünebilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-004",
+            "heading": "Kuşkayası Yol Anıtı · Amasra",
+            "paragraphs": [
+              "Kuşkayası Yol Anıtı, Amasra-Bartın eski yolu üzerinde, Amasra'ya 4 km uzaklıkta kayaya oyulmuş bir Roma dönemi yol anıtıdır.",
+              "Anıt, İmparator Tiberius Germanicus Claudius adına Gaius Julius Aguilla tarafından MS 41-54 yıllarında yaptırılmış olup Anadolu'da benzeri bulunmadığı belirtilir. Kayaya oyulmuş başsız insan figürü, hâkimiyeti simgeleyen Roma kartalı ve iki yazıt yer alır; yazıtlardan birinde anıtın devletler arası barış ve dostluk adına Gaius Julius Aquila'nın özel ödeneğiyle yaptırıldığı anlatılır.",
+              "Bartın-Amasra yolunda Taşköprü'den ayrılıp Kaman ve Kazpınar köylerinden geçilir; tepedeki Hava Kuvvetleri Kaçma Kurtulma Eğitim Merkezi'nin ardından Amasra'ya doğru 700-800 metre inilir ve anıt yolun solunda kalır.",
+              "Anıta özel araçla, Amasra-Bartın eski yolunu izleyerek ulaşılır; Amasra merkezine uzaklığı 4 km'dir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-005",
+            "heading": "Amasra Fatih Camii · Amasra",
+            "paragraphs": [
+              "Amasra Fatih Camii, Amasra Kalesi içindeki 9. yüzyıl Bizans kilisesinin 1460'ta camiye dönüştürülmesiyle oluşan tarihî bir ibadet yeridir.",
+              "Yapı, Fatih Sultan Mehmet'in Amasra'yı fethinin ardından 1460'ta camiye çevrilmiş; narteks ve ambon sonradan eklenmiştir. 1887'de beşik tonozlu çatı kaldırılarak ahşap tavan ve çatı yapılmış, cami bu tarihte büyük bir onarım geçirmiştir.",
+              "Kale içindeki konumu nedeniyle Amasra Kalesi ile birlikte gezilebilir; ibadet vakitlerine saygı gösterilmelidir.",
+              "Amasra'ya Bartın Eski Terminal'den kalkan minibüslerle ulaşılır; cami, Kaleiçi'nde yürüme mesafesindedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-006",
+            "heading": "Çekiciler Çarşısı · Amasra",
+            "paragraphs": [
+              "Çekiciler Çarşısı (Çıkrıkçılar Çarşısı), Amasra'nın hediyelik eşya ve el sanatlarıyla tanınan tarihî çarşı sokağıdır.",
+              "Amasra'nın tarihî çarşı dokusunun parçası olan sokak, günümüzde hediyelik eşya satıcılarının yoğunlaştığı bir güzergâhtır.",
+              "Dar sokakta dükkânlar sıralanır; hediyelik alışverişi ve yerel el işçiliğini görme için en uygun duraklardan biridir.",
+              "Çarşı ilçe merkezinde, Demokrasi Parkı yakınındadır; Amasra'ya Bartın'dan minibüsle gelindikten sonra yürüme mesafesindedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-008",
+            "heading": "Boztepe Adası · Amasra",
+            "paragraphs": [
+              "Boztepe Adası, Kemere Köprüsü ile Amasra merkezine bağlanan, surlarla çevrili yükseltidir; üzerinde Sormagir Kalesi kalıntıları yer alır.",
+              "Ada, Amasra surlarının çevrelediği alan içinde kalır; surlar Bizans döneminde inşa edilmiş, Cenevizliler ve Osmanlılar döneminde onarılmıştır. Amasra, 'Ceneviz Ticaret Yolu' başlığıyla 2013'te UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır.",
+              "Kemere Köprüsü'nden yürüyerek geçilir; gezi kale ziyareti ile birleştirilebilir.",
+              "Amasra merkezinden Kemere Köprüsü üzerinden yaya olarak ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-009",
+            "heading": "Amasra Büyük Liman · Amasra",
+            "paragraphs": [
+              "Büyük Liman, Amasra merkezindeki en büyük plaj ve liman bölgesidir; koy boyunca uzanan sahil yolu ve mendireğiyle ilçenin en hareketli kesimlerinden biridir.",
+              "Liman, Amasra'nın ticari açıdan en önemli bölgesi olmuştur; kömür ihracatı buradan yapılmış, 2000'li yılların başında kömür yükleme alanı kapatılmıştır. Turistik ve ticari gemiler burada demirler; Karadeniz Yat Rallisi (KAYRA) de limana uğrayan etaplar arasındadır.",
+              "Yaz aylarında yoğun kullanım nedeniyle kalabalıklaşır; Temmuz başı ve Eylül aylarında daha sakindir.",
+              "Büyük Liman ilçe merkezinde, yürüme mesafesindedir; Amasra'ya Bartın Eski Terminal'den minibüslerle ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-010",
+            "heading": "Amasra Küçük Liman · Amasra",
+            "paragraphs": [
+              "Küçük Liman, Amasra merkezindeki ikinci plaj ve eski antik liman bölgesidir; Kemere Köprüsü ile Boztepe'ye komşudur.",
+              "Bölge antik liman olarak anılır; 1930-40'lı yıllara ait fotoğraflarda antik liman kalıntıları seçilebilmektedir. Amasra'nın Osmanlı döneminde önemli bir liman kenti olduğu ve küçük limanın antik dönemlerden günümüze kaldığı belirtilir.",
+              "Liman çevresinde yürüyüş, balık tutma ve tekne turu yapılabilir; Amasra Kalesi ve müze yürüme mesafesindedir.",
+              "Küçük Liman ilçe merkezindedir; Amasra'ya Bartın Eski Terminal'den kalkan minibüslerle ulaşıldıktan sonra yürünebilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-011",
+            "heading": "Cenova Şatosu · Amasra",
+            "paragraphs": [
+              "Cenova Şatosu, Amasra Kalesi içinde yer alan harap şato yapısıdır.",
+              "Cenevizliler döneminde kullanılan şatonun giriş kapısında Ceneviz ailelerine ait armalar bulunur. Şato, Osmanlı'nın ilk yıllarında da Cenevizliler tarafından aktif olarak kullanılmıştır.",
+              "Kale gezisi sırasında açık bölümlerden görülebilir; kapalı alanlara girilmemelidir.",
+              "Kaleiçi'nde yer alır; Amasra merkezinden yürüyerek ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-012",
+            "heading": "Küçük Kilise (Şapel) · Amasra",
+            "paragraphs": [
+              "Küçük Kilise (Şapel), Amasra Kalesi'nin İçkale bölümünde yer alan 9. yüzyıl Bizans şapelidir.",
+              "Bizans döneminde şapel olarak yapılmış, 15. yüzyılda mescide dönüştürülmüştür.",
+              "Kale gezisi sırasında İçkale güzergâhında görülebilir.",
+              "Kaleiçi'nde yer alır; Amasra merkezinden yürüyerek ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-013",
+            "heading": "Amasra Bedesteni · Amasra",
+            "paragraphs": [
+              "Bedesten, Amasra'daki Roma dönemi büyük bazilika yapısıdır ve eski çarşı alanı olarak kullanılmıştır.",
+              "Roma döneminde bazilika olarak inşa edilmiş, sonraki dönemlerde çarşı işlevi görmüştür.",
+              "Kalıntı halindeki yapı, kent içi gezisi sırasında görülebilir.",
+              "Amasra ilçesi içinde yer alır; merkezden yürüyerek ulaşılabilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-014",
+            "heading": "Amasra Antik Tiyatrosu · Amasra",
+            "paragraphs": [
+              "Amasra Antik Tiyatrosu, ilçedeki Roma dönemi tiyatro kalıntısıdır.",
+              "Roma dönemine tarihlenen yapı, Amasra'nın antik dönem kamusal yapıları arasında yer alır ve kalıntıları günümüze ulaşmıştır.",
+              "Kent içi gezisi sırasında görülebilir; ayrıntılı ziyaret bilgisi için yerinde bilgi alınması önerilir.",
+              "Amasra ilçesi içinde yer alır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-015",
+            "heading": "Edhem Ağa Konağı · Amasra",
+            "paragraphs": [
+              "Edhem Ağa Konağı, Küçük Liman kıyısında 1887'de yaptırılan üç katlı tarihî konaktır.",
+              "Karadağ'dan gelen Edhem Ağa, 1864'te kömür ocağı açmış ve 1887'de Küçük Liman kıyısında 'Türk ampiri' tarzında üç katlı konağı yaptırmıştır.",
+              "Yapı dışarıdan görülebilir; iç mekân ziyareti hakkında kaynakta bilgi bulunmamaktadır.",
+              "Küçük Liman kıyısında, ilçe merkezinde yer alır; yürüme mesafesindedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-016",
+            "heading": "Tekke Tepe Türbesi · Amasra",
+            "paragraphs": [
+              "Tekke Tepe Türbesi, eski Amasra mezarlığındaki tepede yer alan türbe ve dua noktasıdır.",
+              "Tepede Nakşibendi tekkesi bulunmuş; şeyh ve dervişlerin mezarları ile Alemdaroğulları ailesinin vakıf yapıları burada yer almıştır.",
+              "Amasra merkezinden yürüyerek ulaşılan tepede, mezarlık alanı içinde saygılı bir ziyaret yapılmalıdır.",
+              "Amasra merkezinden tepeye yürüyerek ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-017",
+            "heading": "Tavşan Adası · Amasra",
+            "paragraphs": [
+              "Tavşan Adası, Amasra kıyısının açıklarında yer alan ve Kemere Köprüsü'nden görülen küçük adadır.",
+              "Adacık, Amasra'nın klasik liman manzarasının parçasıdır ve tekne turlarında görülür.",
+              "Tekne turlarıyla veya kıyıdan izlenebilir.",
+              "Kıyıdan görülür; tekne turları Küçük Liman'dan kalkar."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-102",
+            "heading": "Tarihî Bartın Evleri · Bartın Merkez",
+            "paragraphs": [
+              "Bartın kent merkezinde geleneksel dokuyu yaşatan tarihî Bartın evleri, Osmanlı dönemi sivil mimarisinin ahşap ve taş işçiliğini yansıtan tescilli konutlardır. Genellikle iki katlı olan evler, bahçe içinde ve \"daraba\" adı verilen ahşap çitlerle çevrili olarak düzenlenmiştir.",
+              "Evler, Osmanlı döneminin sivil mimari örnekleri olarak kentin yakın tarihini yansıtır. Cephelerinde Art Nouveau ve Barok sanatlarının izleri görülen konutlar, Bartın'da ahşap yapı geleneğinin en belirgin temsilcileridir.",
+              "Evleri görmenin en iyi yolu kent merkezindeki sokakları yürüyerek cepheleri ve bahçe çitlerini izlemektir. Konutların çoğu günlük yaşamda kullanıldığı için iç mekân ziyareti beklenmemelidir.",
+              "Evler Bartın kent merkezinde yer aldığından kent içi yürüyüşle kolayca ulaşılır. Merkezdeki cadde ve sokaklar üzerinden toplu taşıma ve taksiyle de erişim mümkündür."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-110",
+            "heading": "Küre Dağları Milli Parkı (Bartın bölümü) · Ulus",
+            "paragraphs": [
+              "Küre Dağları Milli Parkı, Batı Karadeniz'de plato karakteri taşıyan geniş bir korunan alandır. 37.753 hektarlık milli park, 134.366 hektara ulaşan tampon bölgeyle çevrilidir ve sınırları içinde hiçbir yerleşim bulunmaz. Parkın Bartın'a bakan kesimi Ulus ilçesi yönündeki ormanlık platolarda yer alır.",
+              "Park, batıda Bartın Çayı'ndan başlayıp yaklaşık 300 kilometre boyunca Kızılırmak'a uzanan Küre Dağları'nın en iyi korunmuş kesitlerinden birini kapsar. Yörenin kayıtlı tarihi Hititlerle başlar; Frig, Lidya, Pers ve Roma egemenliklerinin ardından 1105'te Danişmentliler, 1461'de Osmanlılar bölgeye hâkim olmuştur.",
+              "Park; orman, kanyon ve yayla manzaraları, doğa yürüyüşü, fotoğrafçılık ve yaban hayatı gözlemi için elverişlidir. Ulus ilçe merkezindeki tarihî Kocagöz Konağı Milli Park Müdürlüğüne tahsis edilmiş, etnografya müzesi ve ziyaretçi tanıtım merkezi olarak düzenlenmiştir.",
+              "Parka en yakın yerleşimler Ulus ve Kurucaşile'dir; ulaşım Bartın–Ulus karayolu ile çevredeki köy yolları üzerinden sağlanır. Park içinde konaklama ve rehberlik hizmetleri verildiği belirtilmektedir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-111",
+            "heading": "Ulukaya Şelalesi ve Kanyonu · Ulus",
+            "paragraphs": [
+              "Ulukaya Şelalesi, Ulus–Pınarbaşı yolunun 17. kilometresinde, Ulukaya Köyü'nde bir kaya oyuğundan çıkan suyun yaklaşık 15 metreden dökülmesiyle oluşur. Şelale, 1-1,5 metre derinliğinde bir dev kazanına ve 30-40 metre genişliğinde bir gölete boşalır.",
+              "Şelale, Kültür ve Turizm Bakanlığı Ankara Kültür ve Tabiat Varlıklarını Koruma Kurulu'nun 13.11.1998 gün ve 6015 sayılı kararıyla doğal sit alanı ilan edilmiştir. Yörede suyunu tadan kişinin aşk acısını unutacağına inanılan bir efsane anlatılır; bu nedenle şelale \"aşk acısını dindiren şelale\" olarak da anılır.",
+              "Köyün hemen yanındaki şelaleye kısa bir yürüyüşle ulaşılır; manzara ve serinlik için özellikle ilkbahar ve yaz ayları tercih edilir. Ziyaretçiler genellikle şelale önünde fotoğraf çeker, kanyon ağzına kadar yürüyüş yapar.",
+              "Bartın–Safranbolu yolu üzerinden Abdipaşa Beldesi'ne, oradan Ulus yönüne 10 kilometre gidilir; Ulus geçildikten sonra yol tabelalarla işaretlenmiştir. Özel araçla ulaşım en pratik seçenektir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-114",
+            "heading": "Yenihan Köprüsü · Ulus",
+            "paragraphs": [
+              "Yenihan Köprüsü, Ulus ilçesi Abdipaşa Beldesi Derecik Mahallesi sınırlarında, beldeye 2 kilometre uzaklıktaki Çubuklu Deresi üzerinde yer alır. 1904 yılında Almanlar tarafından kesme taş kullanılarak yapılan köprü beş gözlüdür.",
+              "Köprü, 1904'te Osmanlı Devleti ile Almanya arasındaki ittifak sonucunda \"örme taş sistemi\"yle inşa edilen üç Celali köprüsünden biridir. 14.03.1980 tarih ve 11789 sayılı kararla kültürel varlık olarak tescillenmiştir. Batı yönündeki kitabesinde Arapça \"Maşallah\" yazısı bulunur.",
+              "Köprü, Abdipaşa'dan kısa bir araç yolculuğuyla ulaşılan sakin bir kırsal dokuda yer alır; kemerleri ve kitabesi görülmeye değerdir. Çevresindeki dere vadisi kısa yürüyüşler ve fotoğraf için uygundur.",
+              "Köprü, Bartın–Ulus karayolu üzerindeki Abdipaşa Beldesi'ne bağlı Yenihan Mahallesi'nde bulunur. Özel araçla Ulus–Bartın güzergâhından ayrılarak ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-115",
+            "heading": "Gürcüoluk Mağarası · Amasra",
+            "paragraphs": [
+              "Gürcüoluk Mağarası, Amasra'nın Makaracı köyünün 2 kilometre doğusundaki Gölleryazı mevkiinde yer alır. 169 metre uzunluğundaki mağara, yatay gelişmiş geçit konumlu fosil bir mağaradır ve girişe göre en derin noktası -5 metredir.",
+              "Mağara, Karabük Tabiat Varlıklarını Koruma Bölge Komisyonu kararı ve Çevre ve Şehircilik Bakanlığının 06.04.2021 tarihli oluruyla \"Tabiat Varlığı - B Grubu Mağara\" olarak tescil edilmiştir. Damlataşları ve kolay ulaşımı sayesinde uzun süredir ziyaretçi çeken bir doğa değeridir.",
+              "Mağara, Amasra'dan kısa bir yolculukla ulaşılan doğal bir çevrede bulunur; damlataşları görmek için yıl boyu ziyaret edilebilir. İçeride aydınlatma ve zemin koşulları değişebileceğinden dikkatli bir yürüyüş gerekir.",
+              "Mağaraya Amasra–Çakraz (Bartın–Sinop) karayolu üzerindeki İnpiri ve Karakaçak köylerinden de ulaşılmaktadır. Amasra ilçe merkezinden özel araçla yaklaşık 10 kilometrelik bir yolculuk gerekir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-116",
+            "heading": "Kurucaşile Ahşap Tekne Tersaneleri · Kurucaşile",
+            "paragraphs": [
+              "Kurucaşile, Bartın'ın ahşap tekne ve yat yapımcılığı geleneğinin sürdüğü iki merkezinden biridir. İlçedeki tersaneler, özellikle Kapısuyu ve Tekkeönü köylerinde babadan oğula aktarılan ustalıkla ahşap tekneler üretmeye devam eder.",
+              "Bartın'da gemi yapımcılığının geçmişi yaklaşık 400 yıl öncesine dayanır; Evliya Çelebi Seyahatnamesi ile Uluslu İbrahim Hamdi'nin 1738 tarihli Atlas'ında Bartın, Amasra ve Kurucaşile tersanelerinde Osmanlı donanması için kadırga ve kalyon yapıldığı anlatılır. 1914-1918 arasında devlete ortalama 80 tonluk 300 mavna üretilmiştir.",
+              "İlçe merkezi ve köylerdeki tersanelerde tekne yapım sürecini yerinde izlemek mümkündür. Ziyaret öncesinde ustalarla iletişim kurmak, çalışma alanlarına saygılı davranmak gerekir.",
+              "Kurucaşile, Bartın kent merkezine yaklaşık 52 kilometre uzaklıkta, Karadeniz kıyısındadır. İlçeye Bartın–Amasra–Kurucaşile karayolu üzerinden özel araçla ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-101",
+            "heading": "Bartın Irmağı · Bartın Merkez",
+            "paragraphs": [
+              "Bartın Irmağı, Kocaçay ile Kocanaz Çayı'nın kent merkezindeki Gazhane Burnu'nda birleşmesiyle doğar ve 14 kilometre akarak Karadeniz'e ulaşır. Akış hızı düşük olduğundan ırmakta tekne turları düzenlenmekte, teknelerle Çağlayan'a kadar gidilebilmektedir.",
+              "Irmağın iki ana kolu kentin içinden geçerek birleşir; Valilik tanıtımında ırmak, düşük akış hızı sayesinde tekne turlarına elverişli bir doğal değer olarak öne çıkarılır.",
+              "Tekne turuna katılarak ırmak boyunca Çağlayan'a kadar gitmek, kenti su üzerinden tanımanın en keyifli yoludur. Kıyıdan izlemek ve gün batımında fotoğraf çekmek için de uygun noktalar vardır.",
+              "Irmak kent merkezinden geçtiği için merkezdeki cadde ve köprülerden görülebilir; tekne turu seferleri hakkında güncel bilgi yerel işletmelerden alınmalıdır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-103",
+            "heading": "Bartın Kent Müzesi · Bartın Merkez",
+            "paragraphs": [
+              "Bartın Kent Müzesi, kent merkezindeki Orta Mahalle'de, Hükümet Caddesi üzerindeki tarihî binada hizmet verir. 27 Ocak 2018'de açılan müze, 12 salonda Bartın'ın kent tarihini ve kültürünü ziyaretçiye sunar.",
+              "Bina 1885'te okul olarak inşa edilmiş, 1921'de liseye dönüşmüş, 1944-1949 arasında Cumhuriyet İlkokulu olarak kullanılmıştır. 1953-2008 yıllarında belediye hizmet binası olan yapı, restorasyon sonrası müzeye dönüştürülmüştür.",
+              "Kent merkezindeki diğer duraklarla birlikte kısa bir yürüyüş rotasında gezilebilir. Ziyaretçiler sergi salonlarını gezdikten sonra Hükümet Caddesi'ndeki tarihî dokuya çıkabilir.",
+              "Müze kent merkezinde, Orta Mahalle Hükümet Caddesi'nde yer aldığından yürüyerek kolayca ulaşılır. Bilgi için 0378 227 10 99 numarası aranabilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-105",
+            "heading": "Cumhuriyet Meydanı · Bartın Merkez",
+            "paragraphs": [
+              "Cumhuriyet Meydanı, Bartın kent merkezinde ulusal bayramların ve belediye etkinliklerinin odaklandığı merkezî meydandır. Meydanda halkın dinlenmesi için düzenlenmiş oturma alanları bulunur.",
+              "Meydan, Cumhuriyet Bayramı kutlamaları ve 19 Mayıs kortejlerinin buluşma noktası olarak kentin kamusal yaşamında yer tutar. Belediye 2025'te meydandaki kent mobilyalarını yenilemiştir.",
+              "Kent merkezini gezerken mola vermek ve çevredeki çarşı sokaklarına geçmek için uygundur. Resmî tören günlerinde meydan kalabalık olabileceğinden program önceden kontrol edilebilir.",
+              "Meydan kent merkezinde, belediye hizmet binalarının yakınında yer alır; kent içi yürüyüşle ve toplu taşımayla ulaşılır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-107",
+            "heading": "Güzelcehisar Bazalt Sütunları Tabiat Anıtı · Bartın Merkez",
+            "paragraphs": [
+              "Güzelcehisar Bazalt Sütunları Tabiat Anıtı, Bartın merkezin batısında, Güzelcehisar köyünün deniz kıyısındaki bitişiğinde yer alır. 14,30 hektarlık alan, beşgen kesitli bazalt sütunlarının oluşturduğu kayalık ekosistemle dikkat çeker.",
+              "Alan, taşıdığı doğal değerler nedeniyle 14.08.2017 tarihinde Tabiat Anıtı olarak ilan edilmiştir. Sütunlar, volkanik aktivite sırasında bazaltın yavaş soğuması ve düşeye yakın çatlaklar oluşmasıyla bugünkü biçimini almıştır.",
+              "Köyden bazalt sütunlarına ahşap yürüyüş platformu uzanır; yürüyüş yolu plaj boyunca sürerek kayalıkların yanındaki adacıktaki seyir terasında sona erer.",
+              "Bartın merkezinden liman yönüne ayrılan yolla yaklaşık 8 kilometre ilerledikten sonra Güzelcehisar yol ayrımından yaklaşık 11 kilometre gidilir. Tabiat anıtı merkez ilçe sınırındadır; en yakın havalimanı Zonguldak Çaycuma'dır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-108",
+            "heading": "Balamba Tabiat Parkı · Bartın Merkez",
+            "paragraphs": [
+              "Balamba Tabiat Parkı, Bartın kent merkezinin 2,2 kilometre doğusunda, Bartın-Karabük yolu üzerinde yer alır. 13,10 hektarlık alan, kentlinin mesire ve doğa ihtiyacını karşılayan düzenli bir parktır.",
+              "Alan, 11.07.2011 tarihinde Tabiat Parkı olarak tescil edilmiştir. Öncesinde mesire yeri olarak kullanılmış ve Aralık 2006'da 1. Revizyon Gelişme Planı hazırlanmıştır.",
+              "Kent merkezine çok yakın olduğundan günübirlik piknik, yürüyüş ve aile gezileri için uygundur. Parkın yıllık ziyaretçi sayısı restoran ve piknik alanı dahil yaklaşık 4.000 kişidir.",
+              "Bartın kent merkezinden belediye otobüslerinin düzenli seferleriyle ya da özel araçla Bartın-Karabük yolu üzerinden ulaşılır. Park Amasra'ya 17, Ulus'a 35 kilometre uzaklıktadır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-109",
+            "heading": "Ahatlar Tabiat Parkı · Amasra",
+            "paragraphs": [
+              "Ahatlar Tabiat Parkı, Amasra ilçesine bağlı Ahatlar köyünde, denize bakan 9,3 hektarlık bir alanda kurulmuştur. Park, Bartın'a 23 kilometre uzaklıktadır.",
+              "Alan 11.07.2011 tarihinde Tabiat Parkı olarak tescil edilmiştir. Gelişme planı kapsamında manzara seyir terasları, giriş kontrol noktası, otopark, yağmur barınakları ve yürüyüş yolu yapılmıştır.",
+              "Deniz kıyısına yakın konumu sayesinde yüzme ve manzara molası için uygun, nispeten sakin bir tabiat parkıdır. Planlanan kır lokantası tamamlandığında ziyaretçi kapasitesinin 250 kişiye çıkması öngörülmektedir.",
+              "Bartın'dan Amasra'ya gidilip 5,3 kilometrelik asfalt yolla Ahatlar köyüne, ardından 700 metrelik parke yolla parka ulaşılır. Amasra'ya düzenli otobüs seferleri vardır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-112",
+            "heading": "Kocagöz Konağı · Ulus",
+            "paragraphs": [
+              "Kocagöz Konağı, Ulus ilçe merkezinde yer alan tarihî bir konaktır. Küre Dağları Milli Parkı Müdürlüğüne tahsis edilen yapı, etnografya müzesi ve ziyaretçi tanıtım merkezi olarak düzenlenmiştir.",
+              "Konağın yapım tarihi ve ilk sahipleri hakkında erişilen resmî kaynaklarda ayrıntılı bilgi bulunmamaktadır. Yapı, günümüzde milli parkın doğal ve kültürel değerlerini tanıtan bir kültür mekânı olarak kullanılmaktadır.",
+              "Ziyaretçiler burada Küre Dağları'nın doğal ve kültürel değerlerini tanıtan sergileri görebilir. Ziyaret öncesinde güncel açılış bilgisinin Milli Park Müdürlüğünden sorulması yararlı olur.",
+              "Konak, Ulus ilçe merkezinde bulunduğundan Bartın-Ulus karayoluyla gelen ziyaretçiler ilçe merkezinden yürüyerek ulaşabilir."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-117",
+            "heading": "Tekkeönü (Hisar) Kalesi · Kurucaşile",
+            "paragraphs": [
+              "Tekkeönü (Hisar) Kalesi, Kurucaşile ilçesine bağlı Tekkeönü köyünde, antik Kromna kentinin merkezindeki kale kalıntılarıdır. Köy; kalesi, plajı ve ahşap tekne tersaneleriyle günübirlik ziyaretçilerin ilgi odağıdır.",
+              "Kale kalıntılarının Cenevizliler dönemine ait olduğu belirtilmektedir; bölge antik çağda Kromna kenti olarak anılmıştır. Kale içinde Hisarkale mahzeni olarak bilinen bir yapı da bulunur.",
+              "Köye gelen ziyaretçiler kale kalıntılarını, plajı ve ahşap tekne tersanelerini birlikte görebilir. Kromna'nın merkezi olan köyde kısa bir yürüyüşle kale ve kıyı bir arada gezilir.",
+              "Tekkeönü, Kurucaşile ilçesine bağlıdır; Bartın-Amasra-Kurucaşile karayolu üzerinden özel araçla ulaşılır. Köy, il merkezine yaklaşık 52 kilometre uzaklıktadır."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-118",
+            "heading": "Gürcüoluk Mağarası Tabiat Parkı · Amasra",
+            "paragraphs": [
+              "Gürcüoluk Mağarası Tabiat Parkı, Amasra ilçesinde Makaracı köyü yakınında, 49,9 hektarlık karstik bir platoda yer alır. Park, mağaranın çevresindeki orman dokusunu ve yürüyüş güzergâhını koruma altına alır.",
+              "Saha, Bakanlık Makamının 11.07.2013 tarih ve 1511 sayılı oluruyla, 2873 sayılı Milli Parklar Kanunu'nun 3. maddesi uyarınca Tabiat Parkı ilan edilmiştir.",
+              "Mağara ağzına Gölleryanı mevkiinden orman içi patikada yaklaşık 5 dakika yürünerek ulaşılır. Parkta yürüyüş yolu, mescit, yağmur barınağı, otopark ve WC bulunur.",
+              "Amasra-Çakraz karayolu üzerindeki Makaracı köyü sapağından 700 metre sonra köye, oradan yaklaşık 4,3 kilometre sonra Gölleryanı mevkiine gidilir. Mağara Amasra'ya 10, Bartın'a 29 kilometre uzaklıktadır."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-kales",
+          "https://amasra.com.tr/amasra-kalesi/",
+          "https://amasra.com.tr/amasrada-nereler-gezilir-fotografli/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-muzes",
+          "https://amasra.com.tr/kemere-koprusu/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/kuskayasi-yol-aniti",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/fath-cam",
+          "https://amasra.com.tr/bartin/",
+          "https://amasra.com.tr/amasra-buyuk-liman-plaji-mendirek/",
+          "https://amasra.com.tr/amasra-kucuk-liman-plaji-antik-liman-bolgesi/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/bartin-evler",
+          "https://bolge10.tarimorman.gov.tr/Menu/39/Kure-Daglari-Milli-Parki",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/ulukaya-selalesi",
+          "https://www.ulus.gov.tr/ulukaya-selalesi",
+          "https://ulus.gov.tr/yenihan-koprusu",
+          "https://www.bartin.gov.tr/gurcuoluk-magarasi",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/ahsap-tekne-ve-yat-yapimciligi",
+          "https://www.bartin.gov.tr/bartin-irmagi",
+          "https://okuldisiogrenme.eba.gov.tr/mekan-detay/bartin-kent-muzesi-6988",
+          "https://bartin.bel.tr/cumhuriyet-meydanindaki-kent-mobilyalari-yenilendi",
+          "https://www.bartin.bel.tr/cumhuriyetimizin-103-yilini-buyuk-bir-coskuyla-kutluyoruz",
+          "https://bolge10.tarimorman.gov.tr/Menu/66/Bartin-Guzelcehisar-Bazalt-Sutunlari-Tabiat-Aniti",
+          "https://bolge10.tarimorman.gov.tr/Menu/65/Bartin-Balamba-Tabiat-Parki",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/balamba-tabiat-parki",
+          "https://bolge10.tarimorman.gov.tr/Menu/63/Bartin-Ahatlar-Tabiat-Parki",
+          "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/4-mevsim-turizm-bartin-rehberi.pdf",
+          "https://bartin.meb.gov.tr/meb_iys_dosyalar/2020_02/21165957_Yehrimiz_BartYn_EYitim_Materyali_.pdf",
+          "https://bolge10.tarimorman.gov.tr/Menu/64/Bartin-Gurcuoluk-Magarasi-Tabiat-Parki"
+        ]
+      },
+      "en": {
+        "title": "Places to Visit in Bartın",
+        "summary": "Explore Bartın’s highlights from Amasra Castle and Kemere Bridge to Ulukaya Waterfall, Güzelcehisar Basalt Columns and the Küre Mountains.",
+        "content": "Explore Bartın’s highlights from Amasra Castle and Kemere Bridge to Ulukaya Waterfall, Güzelcehisar Basalt Columns and the Küre Mountains.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-places-001",
+            "heading": "Amasra Kalesi (Amasra)",
+            "paragraphs": [
+              "The castle forms the backbone of Amasra's historic fabric, made up of the Sormagir Castle on Boztepe, the Zindan Castle and the walls linking them. The Kaleiçi neighbourhood inside the walls is still a living quarter today.",
+              "Built in the Byzantine period, the castle was used by the Genoese and underwent major repairs in the 14th and 15th centuries and again in Ottoman times. Genoese coats of arms and figures of Eros, Medusa, an eagle and an ox head survive on the walls. Amasra was added to the UNESCO World Heritage Tentative List in 2013 under the heading of the Genoese Trade Route.",
+              "The castle can be explored on foot from the centre of Amasra; stone streets climbing uphill lead to Boztepe and to panoramic viewpoints. The Fatih Mosque is on the same route.",
+              "Amasra is reached in about half an hour by minibuses leaving Bartın's old bus terminal every half hour. The castle stands in the town centre, within walking distance of the Kemere Bridge and the harbours."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-002",
+            "heading": "Amasra Müzesi (Amasra)",
+            "paragraphs": [
+              "Amasra Museum displays portable finds from the district in four exhibition halls, a busts hall, a corridor and a garden. It stands beside Küçük Liman, next to the car park.",
+              "Finds from Amasra were collected in the municipality building from 1955 and have been shown in the present building since 1982. Construction began in 1884 as a naval school commissioned by İsmail Kemal Bey, the kaymakam of Bolu, but was never completed; the building was bought by the Ministry in 1976, restored and opened as a museum in 1982.",
+              "The collection is presented in chronological and thematic order, and the garden displays stone works from the Hellenistic, Roman, Byzantine, Genoese and Ottoman periods. Following the 2016 restoration, the displays are supported by laser shows.",
+              "Amasra is served by minibuses from Bartın's old bus terminal every half hour. The museum is at Küçük Liman beside the car park, a short walk from the Kemere Bridge."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-003",
+            "heading": "Kemere Köprüsü (Amasra)",
+            "paragraphs": [
+              "The Kemere Bridge is a Roman-era stone bridge linking Amasra's centre with Boztepe Island, and it is still in use today.",
+              "Built in Roman times, the bridge was long known for the space under its arch being used for boat building and repair until the early 2000s. The arch was opened to improve water circulation in Küçük Liman, and the stronger currents that followed threatened the structure; the bridge was comprehensively restored and strengthened in 2016 with the support of the Ministry of Culture and Tourism.",
+              "Crossing the bridge takes you to Boztepe; a short walk is enough to take in the castle walls and the view over Küçük Liman.",
+              "The bridge stands in the town centre on the shore of Küçük Liman and is walkable once you reach Amasra by minibus from Bartın."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-004",
+            "heading": "Kuşkayası Yol Anıtı (Amasra)",
+            "paragraphs": [
+              "The Kuşkayası Road Monument is a Roman-era road monument carved into the rock on the old Amasra–Bartın road, 4 km from Amasra.",
+              "The monument was commissioned by Gaius Julius Aguilla for Emperor Tiberius Germanicus Claudius in AD 41–54 and is described as unique in Anatolia. It features a headless human figure cut into the rock, a Roman eagle symbolising dominion and two inscriptions; one inscription states that the monument was built with Gaius Julius Aquila's own funds in the name of peace and friendship between states.",
+              "Leave the Bartın–Amasra road at Taşköprü and pass through the villages of Kaman and Kazpınar; beyond the Air Force survival training centre on the hilltop, descend 700–800 metres towards Amasra and the monument appears on the left.",
+              "The monument is reached by private car along the old Amasra–Bartın road, 4 km from the centre of Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-005",
+            "heading": "Amasra Fatih Camii (Amasra)",
+            "paragraphs": [
+              "The Amasra Fatih Mosque is a historic place of worship created in 1460 by converting a 9th-century Byzantine church inside Amasra Castle.",
+              "The building was converted into a mosque in 1460, after Fatih Sultan Mehmet's conquest of Amasra, and the narthex and ambon were added later. In 1887 the barrel-vaulted roof was removed and replaced with a timber ceiling and roof, a major repair for the mosque.",
+              "Set inside the castle, it can be visited together with Amasra Castle; respect prayer times when visiting.",
+              "Amasra is reached by minibuses from Bartın's old bus terminal; the mosque is a walk away in Kaleiçi."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-006",
+            "heading": "Çekiciler Çarşısı (Amasra)",
+            "paragraphs": [
+              "Çekiciler Bazaar (also known as Çıkrıkçılar Bazaar) is Amasra's historic market street, known for souvenirs and handicrafts.",
+              "Part of Amasra's historic bazaar fabric, the street is today lined with souvenir sellers.",
+              "Shops line the narrow street, making it one of the best stops for souvenir shopping and a look at local craftsmanship.",
+              "The bazaar is in the town centre near Demokrasi Park and is within walking distance after arriving in Amasra by minibus from Bartın."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-008",
+            "heading": "Boztepe Adası (Amasra)",
+            "paragraphs": [
+              "Boztepe Island is the walled elevation joined to central Amasra by the Kemere Bridge, with the remains of Sormagir Castle on top.",
+              "The island lies within the area enclosed by Amasra's walls, built in the Byzantine period and repaired in Genoese and Ottoman times. Amasra entered the UNESCO World Heritage Tentative List in 2013 under the heading of the Genoese Trade Route.",
+              "Cross the Kemere Bridge on foot; the visit can be combined with the castle.",
+              "It is reached on foot from the centre of Amasra across the Kemere Bridge."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-009",
+            "heading": "Amasra Büyük Liman (Amasra)",
+            "paragraphs": [
+              "Büyük Liman is the largest beach and harbour area in central Amasra, one of the busiest parts of town with its shore road and breakwater along the bay.",
+              "The harbour has been Amasra's most important commercial area, with coal exported from here until the coal-loading area was closed in the early 2000s. Touristic and commercial vessels anchor here, and the Black Sea Yacht Rally (KAYRA) also calls at the harbour.",
+              "It grows crowded in high summer and is calmer in early July and September.",
+              "Büyük Liman is in the town centre within walking distance; Amasra is reached by minibus from Bartın's old bus terminal."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-010",
+            "heading": "Amasra Küçük Liman (Amasra)",
+            "paragraphs": [
+              "Küçük Liman is central Amasra's second beach and the old ancient harbour area, next to the Kemere Bridge and Boztepe.",
+              "The area is known as the ancient harbour; remains of it can still be made out in photographs from the 1930s and 1940s. Amasra was an important port town in Ottoman times, and the small harbour is described as surviving from antiquity to the present.",
+              "Walking, fishing and boat tours are possible around the harbour, and Amasra Castle and the museum are within walking distance.",
+              "Küçük Liman lies in the town centre and is walkable after reaching Amasra by minibus from Bartın's old bus terminal."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-011",
+            "heading": "Cenova Şatosu (Amasra)",
+            "paragraphs": [
+              "Cenova Castle is the ruined castle structure inside Amasra Castle.",
+              "The entrance gate of the castle used in Genoese times carries the coats of arms of Genoese families. It remained in active Genoese use during the early Ottoman years.",
+              "It can be seen from the open sections during a castle visit; do not enter closed areas.",
+              "It stands in Kaleiçi and is reached on foot from the centre of Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-012",
+            "heading": "Küçük Kilise (Şapel) (Amasra)",
+            "paragraphs": [
+              "Küçük Kilise (the Chapel) is a 9th-century Byzantine chapel in the inner castle of Amasra.",
+              "It was built as a chapel in the Byzantine period and converted into a small mosque in the 15th century.",
+              "It can be seen along the inner castle route during a visit to the castle.",
+              "It is in Kaleiçi, reached on foot from the centre of Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-013",
+            "heading": "Amasra Bedesteni (Amasra)",
+            "paragraphs": [
+              "The Bedesten is a large Roman-era basilica in Amasra that also served as an old market place.",
+              "It was built as a basilica in Roman times and later used as a market.",
+              "The structure survives as a ruin and can be seen during a tour of the town.",
+              "It lies within Amasra and can be reached on foot from the centre."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-014",
+            "heading": "Amasra Antik Tiyatrosu (Amasra)",
+            "paragraphs": [
+              "The Amasra Ancient Theatre is the town's Roman-era theatre remains.",
+              "Dating to the Roman period, the building is among Amasra's ancient public structures, and its remains survive today.",
+              "It can be seen during a tour of the town; for detailed visiting information, ask locally.",
+              "It is located within the district of Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-015",
+            "heading": "Edhem Ağa Konağı (Amasra)",
+            "paragraphs": [
+              "Edhem Ağa Mansion is a three-storey historic mansion built in 1887 on the shore of Küçük Liman.",
+              "Edhem Ağa, who came from Montenegro, opened a coal mine in 1864 and in 1887 had the three-storey mansion built on the Küçük Liman shore in the 'Turkish Empire' style.",
+              "The building can be seen from outside; the sources give no information on visiting its interior.",
+              "It stands on the Küçük Liman shore in the town centre, within walking distance."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-016",
+            "heading": "Tekke Tepe Türbesi (Amasra)",
+            "paragraphs": [
+              "The Tekke Tepe Tomb is a tomb and place of prayer on the hill of the old Amasra cemetery.",
+              "A Naqshbandi lodge once stood on the hill, and the graves of sheikhs and dervishes as well as the charitable foundations of the Alemdaroğulları family were located here.",
+              "On the hill reached on foot from central Amasra, visit respectfully within the cemetery grounds.",
+              "It is reached on foot from the centre of Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-017",
+            "heading": "Tavşan Adası (Amasra)",
+            "paragraphs": [
+              "Tavşan Island is the small islet off the Amasra shore, visible from the Kemere Bridge.",
+              "The islet is part of Amasra's classic harbour view and is seen on boat tours.",
+              "It can be seen on boat tours or from the shore.",
+              "It is visible from the shore, and boat tours depart from Küçük Liman."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-102",
+            "heading": "Tarihî Bartın Evleri (Bartın Merkez)",
+            "paragraphs": [
+              "The historic Bartın houses keep the traditional fabric of the city centre alive; they are listed residences that reflect the timber and stone craftsmanship of Ottoman domestic architecture. Usually two storeys high, they stand in gardens enclosed by wooden fences known as \"daraba\".",
+              "The houses are Ottoman-era examples of domestic architecture that mirror the city's recent history. Their facades show traces of Art Nouveau and Baroque ornament, and they are the most distinctive representatives of Bartın's timber building tradition.",
+              "The best way to see the houses is to walk the streets of the city centre and study the facades and garden fences. Most are still used as homes, so interior visits should not be expected.",
+              "The houses stand in central Bartın and are easily reached on foot. Public transport and taxis also give access via the streets of the centre."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-110",
+            "heading": "Küre Dağları Milli Parkı (Bartın bölümü) (Ulus)",
+            "paragraphs": [
+              "Küre Dağları National Park is a large protected area with a plateau character in the western Black Sea region. The park covers 37,753 hectares, surrounded by a buffer zone of 134,366 hectares, and contains no settlements. Its Bartın section lies in the forested plateaus towards the Ulus district.",
+              "The park protects one of the best-preserved sections of the Küre range, which begins at the Bartın river in the west and runs some 300 kilometres to the Kızılırmak. The region's recorded history starts with the Hittites; Phrygian, Lydian, Persian and Roman rule was followed by the Danişmentids in 1105 and the Ottomans in 1461.",
+              "The park suits forest, canyon and highland scenery, hiking, photography and wildlife watching. In Ulus town centre the historic Kocagöz Mansion has been assigned to the park directorate and opened as an ethnography museum and visitor centre.",
+              "The nearest settlements are Ulus and Kurucaşile, reached by the Bartın–Ulus highway and surrounding village roads. Accommodation and guiding services are reported to operate around the park."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-111",
+            "heading": "Ulukaya Şelalesi ve Kanyonu (Ulus)",
+            "paragraphs": [
+              "Ulukaya Waterfall forms where water emerging from a rock hollow in Ulukaya village, at the 17th kilometre of the Ulus–Pınarbaşı road, drops about 15 metres. It pours into a pothole 1–1.5 metres deep and a pool some 30–40 metres wide.",
+              "The waterfall was declared a natural site by decision 6015, dated 13 November 1998, of the Ankara Regional Conservation Council of the Ministry of Culture and Tourism. Local legend holds that anyone who tastes its water forgets a broken heart, which is why it is also called the waterfall that eases the pain of love.",
+              "A short walk from the village brings visitors to the waterfall, which is most popular in spring and summer for its cool air and scenery. Most people photograph the fall and walk as far as the mouth of the canyon.",
+              "From the Bartın–Safranbolu road, drive to Abdipaşa and on about ten kilometres towards Ulus; beyond Ulus the route is signposted. A private car is the most practical way to get there."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-114",
+            "heading": "Yenihan Köprüsü (Ulus)",
+            "paragraphs": [
+              "Yenihan Bridge stands over the Çubuklu stream in Derecik, a neighbourhood of Abdipaşa in the Ulus district, about two kilometres from the town. Built of cut stone by German engineers in 1904, it has five arches.",
+              "The bridge is one of three Celali bridges built in 1904 with \"coursed stone\" technique as a result of the alliance between the Ottoman Empire and Germany. It was listed as a cultural property by decision 11789 of 14 March 1980. Its inscription on the western side reads \"Maşallah\" in Arabic script.",
+              "The bridge sits in a quiet rural setting a short drive from Abdipaşa, and both its arches and inscription are worth seeing. The surrounding stream valley is suitable for short walks and photography.",
+              "The bridge lies in Yenihan, part of Abdipaşa on the Bartın–Ulus highway. Visitors reach it by turning off the Ulus–Bartın route with a private car."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-115",
+            "heading": "Gürcüoluk Mağarası (Amasra)",
+            "paragraphs": [
+              "Gürcüoluk Cave lies at Gölleryazı, two kilometres east of Makaracı village in Amasra. The cave is 169 metres long, a horizontally developed fossil passage whose deepest point lies five metres below the entrance.",
+              "The cave was registered as a \"Natural Asset – Group B Cave\" by a regional conservation commission decision, approved by the Ministry of Environment and Urbanisation on 6 April 2021. Its stalactites and easy access have long made it a popular natural attraction.",
+              "The cave sits in natural surroundings a short drive from Amasra and can be visited year-round to see its formations. Walking requires care, as lighting and floor conditions inside can vary.",
+              "The cave can also be reached from İnpiri and Karakaçak villages on the Amasra–Çakraz (Bartın–Sinop) road. From Amasra town centre it is about a ten-kilometre drive by private car."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-116",
+            "heading": "Kurucaşile Ahşap Tekne Tersaneleri (Kurucaşile)",
+            "paragraphs": [
+              "Kurucaşile is one of the two centres where Bartın's wooden boat and yacht building tradition survives. Its yards, especially in Kapısuyu and Tekkeönü villages, still produce wooden boats with skills passed from father to son.",
+              "Shipbuilding in Bartın goes back some 400 years; Evliya Çelebi's travelogue and the 1738 Atlas of İbrahim Hamdi of Ulus record galleys and galleons built for the Ottoman navy at the Bartın, Amasra and Kurucaşile yards. Between 1914 and 1918 around 300 barges of some 80 tons were built for the state.",
+              "Visitors can watch boatbuilding in progress at the yards in the town centre and villages. It is best to contact the craftsmen in advance and to respect the working areas.",
+              "Kurucaşile lies on the Black Sea coast about 52 kilometres from central Bartın. The district is reached by private car along the Bartın–Amasra–Kurucaşile road."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-101",
+            "heading": "Bartın Irmağı (Bartın Merkez)",
+            "paragraphs": [
+              "The Bartın river is formed where the Kocaçay and Kocanaz streams meet at Gazhane Burnu in the city centre, and it flows 14 kilometres to the Black Sea. Its slow current makes it suitable for boat tours, which can run as far as Çağlayan.",
+              "The two main branches join inside the city, and the governor's office presents the river as a natural asset whose slow current suits boat trips.",
+              "Joining a boat tour as far as Çağlayan is the most enjoyable way to know the city from the water. The banks also offer viewpoints for watching the river and photographing it at sunset.",
+              "Since the river runs through the centre, it can be seen from central streets and bridges; current boat-tour schedules should be checked with local operators."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-103",
+            "heading": "Bartın Kent Müzesi (Bartın Merkez)",
+            "paragraphs": [
+              "Bartın City Museum occupies a historic building on Hükümet Street in the Orta neighbourhood of the city centre. Opened on 27 January 2018, it presents the town's history and culture in twelve halls.",
+              "Built as a school in 1885, the building became a lycée in 1921 and served as the Cumhuriyet primary school between 1944 and 1949. Used as municipal offices from 1953 to 2008, it was restored and turned into a museum.",
+              "It fits into a short walking route with other stops in the centre. After the exhibition halls, visitors can step out into the historic fabric of Hükümet Street.",
+              "The museum stands in the centre on Hükümet Street in Orta, within easy walking distance. For information, call 0378 227 10 99."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-105",
+            "heading": "Cumhuriyet Meydanı (Bartın Merkez)",
+            "paragraphs": [
+              "Cumhuriyet Square is the central square of Bartın where national holidays and municipal events are held. It offers seating areas arranged for residents to rest.",
+              "The square holds a place in the city's public life as the meeting point for Republic Day celebrations and 19 May processions. The municipality renewed its street furniture in 2025.",
+              "It is a good place to pause while touring the centre and to move on to the surrounding bazaar streets. On official ceremony days the square can be crowded, so check the programme in advance.",
+              "The square lies in the centre close to the municipal buildings and is reached on foot or by public transport."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-107",
+            "heading": "Güzelcehisar Bazalt Sütunları Tabiat Anıtı (Bartın Merkez)",
+            "paragraphs": [
+              "The Güzelcehisar Basalt Columns Natural Monument lies west of central Bartın, at the seaside edge of Güzelcehisar village. The 14.30-hectare site is notable for its rocky ecosystem of pentagonal basalt columns.",
+              "The area was declared a Natural Monument on 14 August 2017 for its natural values. The columns took their present form as basalt cooled slowly during volcanic activity and near-vertical cracks developed.",
+              "A wooden walking platform leads from the village to the basalt columns; the path continues along the beach and ends at a viewing terrace on the small islet beside the rocks.",
+              "From central Bartın, follow the road towards the port for about eight kilometres, then take the Güzelcehisar turn-off for about eleven kilometres. The monument lies within the central district, and the nearest airport is Zonguldak Çaycuma."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-108",
+            "heading": "Balamba Tabiat Parkı (Bartın Merkez)",
+            "paragraphs": [
+              "Balamba Nature Park lies 2.2 kilometres east of central Bartın on the Bartın-Karabük road. Covering 13.10 hectares, it is a landscaped park serving residents' picnic and nature needs.",
+              "The area was registered as a Nature Park on 11 July 2011. It had previously been used as a picnic site, and a first revised development plan was prepared in December 2006.",
+              "Its closeness to the centre makes it suitable for day-long picnics, walks and family outings. Including the restaurant and picnic area, annual visitors number around 4,000.",
+              "Reach the park from central Bartın by regular municipal buses or by car along the Bartın-Karabük road. It lies 17 kilometres from Amasra and 35 kilometres from Ulus."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-109",
+            "heading": "Ahatlar Tabiat Parkı (Amasra)",
+            "paragraphs": [
+              "Ahatlar Nature Park covers 9.3 hectares in Ahatlar village of the Amasra district, looking out to the sea. It lies 23 kilometres from Bartın.",
+              "The area was registered as a Nature Park on 11 July 2011. Under its development plan, viewing terraces, an entrance checkpoint, a car park, rain shelters and a walking path were built.",
+              "Close to the coast, it is a relatively quiet nature park suited to swimming and scenic breaks. When the planned country restaurant is completed, visitor capacity is expected to reach 250 people.",
+              "Drive from Bartın to Amasra, continue on 5.3 kilometres of asphalt road to Ahatlar village and then 700 metres of paved road to the park. Regular buses run to Amasra."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-112",
+            "heading": "Kocagöz Konağı (Ulus)",
+            "paragraphs": [
+              "Kocagöz Mansion is a historic house in the centre of Ulus. Assigned to the Küre Dağları National Park directorate, it has been arranged as an ethnography museum and visitor centre.",
+              "The official sources consulted give no detailed information on the mansion's construction date or first owners. Today the building serves as a cultural venue presenting the national park's natural and cultural values.",
+              "Visitors can see displays introducing the natural and cultural values of Küre Dağları. It is worth asking the park directorate for current opening information before setting out.",
+              "As the mansion stands in Ulus town centre, visitors arriving on the Bartın-Ulus highway can reach it on foot from the centre."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-117",
+            "heading": "Tekkeönü (Hisar) Kalesi (Kurucaşile)",
+            "paragraphs": [
+              "Tekkeönü (Hisar) Castle consists of the ruins at the centre of the ancient city of Kromna, in Tekkeönü village of the Kurucaşile district. The village draws day visitors with its castle, beach and wooden boatyards.",
+              "The castle ruins are reported to date from the Genoese period, and the area was known in antiquity as the city of Kromna. A structure known as the Hisarkale cellar stands inside the castle.",
+              "Visitors can combine the castle ruins, the beach and the wooden boatyards in one outing. A short walk in the village at the heart of Kromna takes in both the castle and the shore.",
+              "Tekkeönü belongs to the Kurucaşile district and is reached by car on the Bartın-Amasra-Kurucaşile road. The village lies about 52 kilometres from the provincial centre."
+            ],
+            "links": []
+          },
+          {
+            "id": "74-places-118",
+            "heading": "Gürcüoluk Mağarası Tabiat Parkı (Amasra)",
+            "paragraphs": [
+              "Gürcüoluk Cave Nature Park covers 49.9 hectares on a karstic plateau near Makaracı village in the Amasra district. It protects the forest around the cave and the walking route to it.",
+              "The site was declared a Nature Park on 11 July 2013 by ministerial approval numbered 1511, under article 3 of National Parks Law 2873.",
+              "The cave mouth is about a five-minute walk from Gölleryanı along a forest path. The park provides a walking trail, prayer room, rain shelter, car park and toilets.",
+              "From the Makaracı turn-off on the Amasra-Çakraz road, drive 700 metres to the village and about 4.3 kilometres further to Gölleryanı. The cave is 10 kilometres from Amasra and 29 from Bartın."
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-kales",
+          "https://amasra.com.tr/amasra-kalesi/",
+          "https://amasra.com.tr/amasrada-nereler-gezilir-fotografli/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-muzes",
+          "https://amasra.com.tr/kemere-koprusu/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/kuskayasi-yol-aniti",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/fath-cam",
+          "https://amasra.com.tr/bartin/",
+          "https://amasra.com.tr/amasra-buyuk-liman-plaji-mendirek/",
+          "https://amasra.com.tr/amasra-kucuk-liman-plaji-antik-liman-bolgesi/",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/bartin-evler",
+          "https://bolge10.tarimorman.gov.tr/Menu/39/Kure-Daglari-Milli-Parki",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/ulukaya-selalesi",
+          "https://www.ulus.gov.tr/ulukaya-selalesi",
+          "https://ulus.gov.tr/yenihan-koprusu",
+          "https://www.bartin.gov.tr/gurcuoluk-magarasi",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/ahsap-tekne-ve-yat-yapimciligi",
+          "https://www.bartin.gov.tr/bartin-irmagi",
+          "https://okuldisiogrenme.eba.gov.tr/mekan-detay/bartin-kent-muzesi-6988",
+          "https://bartin.bel.tr/cumhuriyet-meydanindaki-kent-mobilyalari-yenilendi",
+          "https://www.bartin.bel.tr/cumhuriyetimizin-103-yilini-buyuk-bir-coskuyla-kutluyoruz",
+          "https://bolge10.tarimorman.gov.tr/Menu/66/Bartin-Guzelcehisar-Bazalt-Sutunlari-Tabiat-Aniti",
+          "https://bolge10.tarimorman.gov.tr/Menu/65/Bartin-Balamba-Tabiat-Parki",
+          "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/balamba-tabiat-parki",
+          "https://bolge10.tarimorman.gov.tr/Menu/63/Bartin-Ahatlar-Tabiat-Parki",
+          "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/4-mevsim-turizm-bartin-rehberi.pdf",
+          "https://bartin.meb.gov.tr/meb_iys_dosyalar/2020_02/21165957_Yehrimiz_BartYn_EYitim_Materyali_.pdf",
+          "https://bolge10.tarimorman.gov.tr/Menu/64/Bartin-Gurcuoluk-Magarasi-Tabiat-Parki"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

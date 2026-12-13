@@ -1,0 +1,58 @@
+{
+  "contract_version": "1.0.0",
+  "scope": "future city/topic data; pilot is sample-only",
+  "province_slug": "bartin",
+  "business_data_province": "zonguldak",
+  "content_status": "sample-only",
+  "topic_keys": [
+    "places",
+    "holiday_planner",
+    "events",
+    "restaurants",
+    "accommodation",
+    "beaches",
+    "transport",
+    "history",
+    "shopping",
+    "education",
+    "medical",
+    "pharmacies",
+    "private_clinics",
+    "dentistry",
+    "psychology",
+    "opticians",
+    "hearing_aids",
+    "economy",
+    "municipality",
+    "sports",
+    "about"
+  ],
+  "fields": {
+    "topic": [
+      "label",
+      "tagline",
+      "intro",
+      "sections",
+      "validation_status",
+      "content_origin"
+    ],
+    "section": [
+      "title",
+      "text",
+      "visual_slots",
+      "style",
+      "image_ids"
+    ],
+    "business": "Directorist post ID + at_biz_dir-category + at_biz_dir-location",
+    "image": "WordPress media ID",
+    "ad": "HMTB_Planner schedule"
+  },
+  "rules": [
+    "One page only #9596",
+    "No changes to Zonguldak",
+    "Read and validate before publishing",
+    "Up to 30 sections per topic",
+    "Media IDs must refer to actual WordPress images",
+    "No invented business records"
+  ]
+}

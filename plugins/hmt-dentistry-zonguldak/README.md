@@ -1,0 +1,11 @@
+# HMT Zonguldak Diş Sağlığı — 1.0.0
+
+Only `/hmt-test/sehirler/zonguldak/?hmt_konu=dentistry` is affected. Main Zonguldak page ID 6984 and its shortcode are never modified. Other 20 topics, including Tatil Planlayıcı, are unaffected.
+
+Design: approved burgundy `#a3263a`, cream backgrounds, motif SVGs, responsive cards, hover transitions, and the user's real uploaded "Smile" photo (`media ID 9741`, 2048x1365). Hero features the original two exact CTAs (business list and `/hmt-test/iletisim/`). The native working district filter is moved into a single discovery panel; it is not reimplemented. Original three Directorist businesses and their contact, maps and claim links are preserved. Original first Central Banner (three entries) is preserved; second banner is omitted from this topic only. The tourism-themed district exploration section and collapsed 'Bu konuyla ilgili ayrıntılı rehber' are removed only in this topic view. The site-wide 21 topics and footer remain intact.
+
+Content: 8 distinct dentistry subtopic cards, public dental access in Zonguldak Merkez and Ereğli ADSM, confirmed Çaycuma and Gökçebey district hospital dental service, official hospital landing pages for Devrek/Alaplı without claiming a dental department, 4 preparations, 3 safe treatment/patient rights cards, 4 official system cards, 112/184 emergency separation, 8 expanded FAQs, 7 related health guides (Private Clinics replaces Dentistry) and a compact business registration/login strip. No fictitious treatment, specialist, capacity, SGK agreement, price or current availability is asserted. No citations or footnotes displayed on site; official institution URLs as functional buttons.
+
+SEO: focus phrase `Zonguldak diş sağlığı`, title, description, OG/Twitter, isolated canonical, CollectionPage/BreadcrumbList/ItemList JSON-LD. Root post meta focus key is shared by all 21 views and must not be edited. Test site's noindex policy remains unchanged. For rollback, deactivate only `hmt-dentistry-zonguldak`.
+
+QA: PHP lint, JS syntax and ZIP file integrity checked locally. Browser visual/functional live QA requires access to a fresh browser session; Firecrawl connected app was credit-exhausted at authoring time. No claims of deployment/testing may be made before an actual WordPress plugin upload and browser verification.

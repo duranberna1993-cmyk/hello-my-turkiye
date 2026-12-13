@@ -1,0 +1,96 @@
+{
+  "bodyClass": "hmt-opt-premium",
+  "hero": {
+    "class": "hmt-opt-hero",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Current central cover",
+    "html": "<span class=\"hmtip__eyebrow\">BARTIN · OPTICIANS AND EYEWEAR GUIDE</span><h2>Bartın Opticians and Eyewear Stores</h2><p>If you are looking for prescription lenses, frames or contact lenses, start by checking your prescription details and daily visual needs. Explore the locations of registered optical stores in Bartın and compare lens options, fitting measurements, delivery times and after-sales service terms.</p><div class=\"hmt-opt-hero-stats\"><b>{{listing_count}}</b> business listings <span>·</span> <b>8</b> district filters</div><nav class=\"hmt-opt-hero-actions\" aria-label=\"Quick links for the Bartın opticians guide\"><a class=\"hmt-opt-btn\" href=\"#hmtfood-list\">Explore Businesses <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"{{page:iletisim}}\">Promote Your Business <span aria-hidden=\"true\">↗</span></a></nav>"
+  },
+  "guide": [
+    {
+      "id": "hmt-opt-find",
+      "class": "hmt-opt-discovery",
+      "html": "<div class=\"hmt-opt-discovery__intro\"><span class=\"hmt-opt-art hmt-opt-art--glasses\" aria-hidden=\"true\"></span><span class=\"hmt-opt-eyebrow\">START SEARCHING FOR OPTICAL STORES HERE</span><h2>How to find the right optician for your needs</h2><p>Start by selecting a district to compare registered optical stores. Review each business’s address and phone details, and contact them directly regarding lens and frame options. These three listings do not represent an official inventory of all optical practices in Bartın.</p><p><strong>If you need prescription glasses,</strong> keep your ophthalmologist’s prescription and previous eyewear specifications ready. Optician services do not replace an eye examination or medical diagnosis by a physician.</p><div class=\"hmt-opt-discovery__quick\"><a class=\"hmt-opt-btn\" href=\"#hmt-opt-sgk\">SGK &amp; Prescription Guide <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"#hmtfood-list\">Go to Business Listings <span aria-hidden=\"true\">↗</span></a></div></div><div class=\"hmt-opt-discovery__filter\"><span class=\"hmt-opt-art hmt-opt-art--route\" aria-hidden=\"true\"></span><span class=\"hmt-opt-eyebrow\">DISTRICT FILTER</span><h3>Explore by district</h3><p>Select a district to display only the optical businesses registered in the guide for that area.</p></div>"
+    },
+    {
+      "id": "hmt-opt-types",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_1_html}}"
+    },
+    "top",
+    {
+      "id": "hmt-opt-public",
+      "class": "hmt-opt-section",
+      "html": "<div class=\"hmt-opt-heading hmt-opt-heading--heart\"><span class=\"hmt-opt-heading__tag\">EYE HEALTH &amp; EXAMINATIONS</span><h2>Official channels for eye examinations in Bartın</h2><p>Buying glasses is not the same as evaluating an eye condition. Sudden vision changes, eye pain or new symptoms may require assessment by an ophthalmologist. Check current outpatient clinic and doctor appointments through official channels.</p></div><div class=\"hmt-opt-portal-grid\"><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--heart\" aria-hidden=\"true\"></span><h3>Bartın State Hospital · Ophthalmology</h3><p>Review the official service details for the ophthalmology unit in central Bartın. Check doctor availability and current clinic appointments via MHRS.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Ophthalmology Unit <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · Ophthalmology appointments</h3><p>Search for ophthalmology examination options and available appointments at public healthcare facilities affiliated with the Ministry of Health.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">MHRS Appointment <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--shield\" aria-hidden=\"true\"></span><h3>Bartın Provincial Health Directorate</h3><p>Check up-to-date information on healthcare facilities, official announcements and service units across the province from the competent authority.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Official Health Directorate <span aria-hidden=\"true\">↗</span></a></article></div><div class=\"hmt-opt-publicnote\"><strong>Eye examinations in districts:</strong> Separate tourist district cards are not listed here. Check MHRS to see which hospitals and dates offer public ophthalmology clinics; do not assume every district has a separate eye hospital.</div>"
+    },
+    {
+      "id": "hmt-opt-choice",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_4_html}}"
+    },
+    {
+      "id": "hmt-opt-sgk",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_5_html}}"
+    },
+    "list",
+    {
+      "id": "hmt-opt-care",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_7_html}}"
+    },
+    {
+      "id": "hmt-opt-official",
+      "class": "hmt-opt-section",
+      "html": "<div class=\"hmt-opt-heading hmt-opt-heading--file\"><span class=\"hmt-opt-heading__tag\">OFFICIAL HEALTH SERVICES</span><h2>Trusted links for eye health and personal records</h2><p>Handle medical appointments and personal health records through official public portals rather than an optical store. Each link serves a distinct purpose; store inventory, reservations or payments are not processed here.</p></div><div class=\"hmt-opt-portal-grid\"><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--file\" aria-hidden=\"true\"></span><h3>e-Nabız · Health records</h3><p>Use your personal account to view existing eye examination records, prescriptions and test results.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://enabiz.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to e-Nabız <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · Eye examination</h3><p>Search for and schedule available appointments at public ophthalmology outpatient clinics.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to MHRS <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--shield\" aria-hidden=\"true\"></span><h3>e-Devlet · Health services</h3><p>Access electronic services affiliated with SGK and the Ministry of Health via the official portal.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://www.turkiye.gov.tr/saglik-hizmetleri\" target=\"_blank\" rel=\"noopener noreferrer\">e-Devlet Health <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-opt-portal\"><span class=\"hmt-opt-art hmt-opt-art--heart\" aria-hidden=\"true\"></span><h3>Bartın Provincial Health Directorate</h3><p>Follow official contact details and announcements from provincial and district public health facilities.</p><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Provincial Health Directorate <span aria-hidden=\"true\">↗</span></a></article></div>"
+    },
+    {
+      "id": "hmt-opt-emer",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_9_html}}"
+    },
+    {
+      "id": "hmt-opt-faq",
+      "class": "hmt-opt-section",
+      "html": "<div class=\"hmt-opt-heading hmt-opt-heading--help\"><span class=\"hmt-opt-heading__tag\">FREQUENTLY ASKED QUESTIONS</span><h2>Questions about the Bartın opticians and eyewear guide</h2><p>Clear answers to common questions about eyeglass prescriptions, lens selection, SGK support, contact lenses and frame care.</p></div><div class=\"hmt-opt-faq-grid\"><article><span>01</span><h3>Do opticianry stores perform medical eye examinations?</h3><p>Diagnosis and treatment of eye diseases are carried out by an ophthalmologist. Optical stores provide prescription-matched lenses, frames and technical fitting services.</p></article><article><span>02</span><h3>Can I buy prescription glasses without a prescription?</h3><p>Prescription lens selection should be based on a current doctor’s prescription and accurate measurements. Check prescription validity and SGK terms with a contracted optician.</p></article><article><span>03</span><h3>Do progressive lenses require an adaptation period?</h3><p>Adaptation time varies depending on the individual and lens design. If measurements, frame position or comfort feel off, return to your optician for evaluation.</p></article><article><span>04</span><h3>Does SGK cover eyeglass lens and frame costs?</h3><p>Eligibility depends on your prescription, product type and current SUT rules. Review SGK’s official explanation and the e-Devlet MEDULA Optical inquiry service.</p></article><article><span>05</span><h3>Is it safe to choose contact lenses without a prescription?</h3><p>Contact lens selection requires an eye health examination, fit assessment and hygiene instruction. Consult an ophthalmologist, especially for first-time wear.</p></article><article><span>06</span><h3>How can I verify UV protection in sunglasses?</h3><p>Dark lens tint alone is not proof of UV protection. Ask for technical UV protection ratings, manufacturer documentation and clear seller specifications.</p></article><article><span>07</span><h3>What should I do if a lens scratches or a frame loosens?</h3><p>Check product care and warranty terms with the store. Avoid cleaning lenses with abrasive materials, and have an optician adjust the frame with proper tools.</p></article><article><span>08</span><h3>Are all optical stores in a district listed here?</h3><p>No. Businesses shown on this page are limited to registered profiles. The filter lists only existing entries and does not represent every optician in that district.</p></article></div>"
+    },
+    {
+      "id": "hmt-opt-related",
+      "class": "hmt-opt-section",
+      "html": "{{shared:guide_11_html}}"
+    }
+  ],
+  "after": [
+    {
+      "class": "hmt-opt-register",
+      "html": "<div><span class=\"hmt-opt-eyebrow\">BARTIN · FOR BUSINESSES</span><h2>Manage your optical store listing</h2><p>You can add your opticianry practice to the guide for free or apply to claim your existing business card. Enter your contact and operating details accurately; listing verification is subject to admin review.</p></div><nav><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"{{page:listeleme-ekle}}\">List Your Business Free <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-opt-btn hmt-opt-btn--light\" href=\"{{page:sign-in-2}}\">Business Login <span aria-hidden=\"true\">↗</span></a></nav>"
+    },
+    "more"
+  ],
+  "filter": {
+    "class": "hmt-opt-filter",
+    "slot": ".hmt-opt-discovery__filter"
+  },
+  "list": {
+    "class": "hmt-opt-directory",
+    "title": "Registered Optical Businesses in Bartın"
+  },
+  "top": {
+    "class": "hmt-opt-native-banner",
+    "labels": {
+      "h2": "Explore Bartın Optical Businesses",
+      "p": "Review contact and directions information of the current optical shop cards."
+    }
+  },
+  "bottom": {
+    "class": "",
+    "labels": {}
+  },
+  "i18n": {
+    "lang": "en",
+    "basic_listing_label": "BASIC GUIDE LISTING",
+    "recommended_label": "HELLO MY RECOMMENDS",
+    "source_label": "MONTHLY MEMBERSHIP BENEFITS",
+    "target_label": "HELLO MY TÜRKİYE"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "hmt-economy-shared-v1",
+  "tr": {
+    "cover_alt": "Ekonomi rehberi kapağı",
+    "hero_actions_aria": "Ekonomi rehberi hızlı bağlantılar",
+    "nav_intro": "CITY_NAME ekonomisini keşfet",
+    "osb_link_label": "OSB bilgileri",
+    "chamber_project_label": "Çalışmayı incele",
+    "chamber_site_label": "Kurumun web sitesi",
+    "banner_button": "Bilgi Al",
+    "seo_title": "CITY_NAME Ekonomi & OSB | Sanayi, Üretim ve Yatırım",
+    "seo_description": "CITY_NAME ekonomisi, organize sanayi bölgeleri, ticaret, üretim ve yatırım bağlantıları.",
+    "schema_list_name": "CITY_NAME Ekonomi ve OSB rehberinin bölümleri",
+    "nav_aria": "Ekonomi sayfası bölüm menüsü",
+    "nav_on_page": "BU SAYFADA",
+    "schema_breadcrumb": "Ekonomi & OSB",
+    "schema_sections": [
+      "Rakamlarla CITY_NAME",
+      "İlçeler ve OSB’ler",
+      "Sanayi ve Önde Gelen Kuruluşlar",
+      "Liman ve Lojistik",
+      "İstihdam ve Üretim",
+      "Ticaret ve Sanayi Odaları"
+    ]
+  },
+  "en": {
+    "cover_alt": "Economy guide cover",
+    "hero_actions_aria": "Economy guide quick links",
+    "nav_intro": "Explore CITY_NAME’s economy",
+    "osb_link_label": "OSB details",
+    "chamber_project_label": "View details",
+    "chamber_site_label": "Official website",
+    "banner_button": "Learn More",
+    "seo_title": "CITY_NAME Economy & OSB | Industry, Trade and Investment",
+    "seo_description": "CITY_NAME economy, organized industrial zones, port, trade and investment institutions.",
+    "schema_list_name": "Sections of the CITY_NAME Economy and OSB guide",
+    "nav_aria": "Economy page section menu",
+    "nav_on_page": "ON THIS PAGE",
+    "schema_breadcrumb": "Economy & OSB",
+    "schema_sections": [
+      "CITY_NAME in figures",
+      "Districts and OSBs",
+      "Industry and leading organisations",
+      "Port and energy",
+      "Employment and production",
+      "Trade and industry chambers"
+    ]
+  }
+}

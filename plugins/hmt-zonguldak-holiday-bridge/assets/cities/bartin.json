@@ -1,0 +1,1722 @@
+{
+  "schema": 1,
+  "city": "bartin",
+  "names": {
+    "tr": "Bartın",
+    "en": "Bartın"
+  },
+  "planner": {
+    "aria": {
+      "tr": "Bartın kişisel tatil planlayıcısı",
+      "en": "Bartın personal holiday planner"
+    },
+    "kicker": {
+      "tr": "BARTIN",
+      "en": "BARTIN"
+    },
+    "intro_title": {
+      "tr": "Seyahatini kendine göre <em>tasarla.</em>",
+      "en": "Plan a trip <em>your way.</em>"
+    },
+    "intro_lead": {
+      "tr": "Amasra’nın iki limanından Küre Dağları’nın eteklerine, bir güne de otuz güne de sığan kişisel bir keşif planı.",
+      "en": "From Amasra’s twin harbours to the foothills of the Küre Mountains, build a personal itinerary that fits one day or thirty."
+    }
+  },
+  "layout": {
+    "kicker": {
+      "tr": "ŞEHRİ TANI · ROTANI BELİRLE",
+      "en": "GET TO KNOW THE CITY · PLAN YOUR ROUTE"
+    },
+    "title": {
+      "tr": "Tatil Planlayıcı · Bartın",
+      "en": "Holiday Planner · Bartın"
+    },
+    "lead": {
+      "tr": "Amasra’dan Küre Dağları’na, bir günlük geziden uzun bir tatile kadar Bartın yolculuğunuzun temel kararlarını burada belirleyin.",
+      "en": "From Amasra to the Küre Mountains, plan the key decisions for your Bartın trip, whether you have one day or a longer stay."
+    },
+    "prefixes": {
+      "tr": [
+        "PLANLAMAYA BAŞLAMADAN:",
+        "1 GÜNLÜK AMASRA ODAKLI ÖRNEK:",
+        "2–3 GÜNLÜK SEÇENEK:",
+        "DOĞA VE AİLE:",
+        "KONAKLAMA VE YEMEK:"
+      ],
+      "en": [
+        "BEFORE PLANNING:",
+        "ONE DAY IN AMASRA:",
+        "TWO OR THREE DAYS:",
+        "NATURE AND FAMILIES:",
+        "STAYS AND FOOD:"
+      ]
+    },
+    "labels": {
+      "tr": [
+        "Planlamaya başlamadan",
+        "1 günlük Amasra odaklı örnek",
+        "2–3 günlük seçenek",
+        "Doğa ve aile",
+        "Konaklama ve yemek"
+      ],
+      "en": [
+        "Before you plan",
+        "One day in Amasra",
+        "A two- or three-day trip",
+        "Nature and families",
+        "Stays and food"
+      ]
+    },
+    "route_titles": {
+      "tr": [
+        "Bir günü sakin planlayın",
+        "İkinci günü doğaya ayırın"
+      ],
+      "en": [
+        "Plan an unhurried day",
+        "Save the second day for nature"
+      ]
+    },
+    "tip_no_suffix": {
+      "tr": " / SEYAHAT REHBERİ",
+      "en": " / TRAVEL GUIDE"
+    },
+    "district_kicker": {
+      "tr": "İLÇELERİ KEŞFET",
+      "en": "EXPLORE THE DISTRICTS"
+    }
+  },
+  "keywords": {
+    "tr": {
+      "food": [
+        "lezzet",
+        "pazar",
+        "çarşı",
+        "mutfak"
+      ],
+      "nature": [
+        "şelale",
+        "orman",
+        "yayla",
+        "mağara",
+        "ırmak"
+      ],
+      "sea": [
+        "sahil",
+        "plaj",
+        "koy",
+        "liman"
+      ],
+      "history": [
+        "antik",
+        "müze",
+        "kale",
+        "tarih",
+        "cami",
+        "köprü"
+      ],
+      "adventure": [
+        "kanyon",
+        "şelale",
+        "mağara",
+        "yürüyüş"
+      ],
+      "photo": [
+        "manzara",
+        "fener",
+        "kale",
+        "sahil",
+        "bazalt"
+      ],
+      "food_interest": [
+        "lezzet",
+        "pazar",
+        "çarşı"
+      ]
+    },
+    "en": {
+      "food": [
+        "food",
+        "market",
+        "bazaar",
+        "cuisine"
+      ],
+      "nature": [
+        "waterfall",
+        "forest",
+        "highland",
+        "cave",
+        "river"
+      ],
+      "sea": [
+        "coast",
+        "beach",
+        "cove",
+        "harbour"
+      ],
+      "history": [
+        "ancient",
+        "museum",
+        "castle",
+        "historic",
+        "mosque",
+        "bridge"
+      ],
+      "adventure": [
+        "canyon",
+        "waterfall",
+        "cave",
+        "walk"
+      ],
+      "photo": [
+        "view",
+        "lighthouse",
+        "castle",
+        "coast",
+        "basalt"
+      ],
+      "food_interest": [
+        "flavour",
+        "market",
+        "bazaar"
+      ]
+    }
+  },
+  "areas": [
+    {
+      "key": "merkez",
+      "name": {
+        "tr": "Bartın Merkez",
+        "en": "Central Bartın"
+      }
+    },
+    {
+      "key": "amasra",
+      "name": {
+        "tr": "Amasra",
+        "en": "Amasra"
+      }
+    },
+    {
+      "key": "ulus",
+      "name": {
+        "tr": "Ulus",
+        "en": "Ulus"
+      }
+    },
+    {
+      "key": "kurucasile",
+      "name": {
+        "tr": "Kurucaşile",
+        "en": "Kurucaşile"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "name": {
+        "tr": "Bartın Kent Müzesi ve Tarihî Evler",
+        "en": "Bartın City Museum and Historic Houses"
+      },
+      "type": "culture",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Bartın Kent Müzesi",
+          "Tarihî Bartın Evleri",
+          "Cumhuriyet Meydanı"
+        ],
+        "en": [
+          "Bartın City Museum",
+          "Historic Bartın Houses",
+          "Cumhuriyet Square"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Bartın Irmağı ve Kent Yürüyüşü",
+        "en": "Bartın River and City Walk"
+      },
+      "type": "mixed",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Bartın Irmağı",
+          "Cumhuriyet Meydanı",
+          "Tarihî Bartın Evleri"
+        ],
+        "en": [
+          "Bartın River",
+          "Cumhuriyet Square",
+          "Historic Bartın Houses"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "İnkumu Sahil Günü",
+        "en": "A Beach Day at İnkumu"
+      },
+      "type": "sea",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "İnkumu Plajı",
+          "İnkum Plajı-3",
+          "Kızılkum Plajı"
+        ],
+        "en": [
+          "İnkumu Beach",
+          "İnkum Beach 3",
+          "Kızılkum Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Mugada ve Hatipler Kıyıları",
+        "en": "Mugada and Hatipler Coast"
+      },
+      "type": "sea",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Mugada Plajı",
+          "Hatipler Plajı",
+          "İnkumu Plajı"
+        ],
+        "en": [
+          "Mugada Beach",
+          "Hatipler Beach",
+          "İnkumu Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Güzelcehisar Bazalt Sütunları",
+        "en": "Güzelcehisar Basalt Columns"
+      },
+      "type": "nature",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Güzelcehisar Bazalt Sütunları Tabiat Anıtı",
+          "Güzelcehisar Plajı",
+          "Bartın Irmağı"
+        ],
+        "en": [
+          "Güzelcehisar Basalt Columns Natural Monument",
+          "Güzelcehisar Beach",
+          "Bartın River"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Balamba Tabiat Parkı ve Orman",
+        "en": "Balamba Nature Park and Forest"
+      },
+      "type": "nature",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Balamba Tabiat Parkı",
+          "Bartın Kent Müzesi",
+          "Tarihî Bartın Evleri"
+        ],
+        "en": [
+          "Balamba Nature Park",
+          "Bartın City Museum",
+          "Historic Bartın Houses"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Bartın Kültür ve Lezzet Durakları",
+        "en": "Bartın Culture and Food Stops"
+      },
+      "type": "mixed",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Cumhuriyet Meydanı",
+          "Tarihî Bartın Evleri",
+          "Bartın Kent Müzesi"
+        ],
+        "en": [
+          "Cumhuriyet Square",
+          "Historic Bartın Houses",
+          "Bartın City Museum"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "İnkumu'nda Gün Batımı",
+        "en": "Sunset at İnkumu"
+      },
+      "type": "sea",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "İnkumu Plajı",
+          "Mugada Plajı",
+          "Kızılkum Plajı"
+        ],
+        "en": [
+          "İnkumu Beach",
+          "Mugada Beach",
+          "Kızılkum Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Bartın merkezde kahvaltı seçenekleri",
+        "en": "Breakfast options in central Bartın"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Bartın"
+      },
+      "dinner": {
+        "tr": "Bartın merkezde akşam yemeği seçenekleri",
+        "en": "Dinner options in central Bartın"
+      },
+      "hotel": {
+        "tr": "Bartın merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Bartın"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Bartın"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Bartın"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around central Bartın"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Kalesi ve İki Liman",
+        "en": "Amasra Castle and the Two Harbours"
+      },
+      "type": "culture",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Amasra Kalesi",
+          "Amasra Büyük Liman",
+          "Amasra Küçük Liman"
+        ],
+        "en": [
+          "Amasra Castle",
+          "Amasra Great Harbour",
+          "Amasra Small Harbour"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Müzesi ve Çekiciler Çarşısı",
+        "en": "Amasra Museum and the Woodcarvers' Bazaar"
+      },
+      "type": "culture",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Amasra Müzesi",
+          "Çekiciler Çarşısı",
+          "Amasra Bedesteni"
+        ],
+        "en": [
+          "Amasra Museum",
+          "Çekiciler Bazaar (Woodcarvers' Bazaar)",
+          "Amasra Bedesten"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kemere Köprüsü ve Kuşkayası",
+        "en": "Kemere Bridge and Kuşkayası"
+      },
+      "type": "culture",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Kemere Köprüsü",
+          "Kuşkayası Yol Anıtı",
+          "Amasra Fatih Camii"
+        ],
+        "en": [
+          "Kemere Bridge",
+          "Kuşkayası Road Monument",
+          "Amasra Fatih Mosque"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Antik Tiyatro ve Şapel",
+        "en": "Amasra Ancient Theatre and Chapel"
+      },
+      "type": "culture",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Amasra Antik Tiyatrosu",
+          "Küçük Kilise (Şapel)",
+          "Cenova Şatosu"
+        ],
+        "en": [
+          "Amasra Ancient Theatre",
+          "Small Church (Chapel)",
+          "Genoese Castle"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Sahil ve Plajlar",
+        "en": "Amasra Coast and Beaches"
+      },
+      "type": "sea",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Amasra Büyük Liman Plajı",
+          "Amasra Küçük Liman Plajı",
+          "Akkonak Plajı"
+        ],
+        "en": [
+          "Amasra Great Harbour Beach",
+          "Amasra Small Harbour Beach",
+          "Akkonak Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Çakraz ve Bozköy Kıyıları",
+        "en": "Çakraz and Bozköy Coast"
+      },
+      "type": "sea",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Çakraz Plajı",
+          "Bozköy Plajı",
+          "Tarlaağzı Plajı"
+        ],
+        "en": [
+          "Çakraz Beach",
+          "Bozköy Beach",
+          "Tarlaağzı Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Doğa ve Mağara",
+        "en": "Amasra Nature and Cave"
+      },
+      "type": "adventure",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Gürcüoluk Mağarası",
+          "Gürcüoluk Mağarası Tabiat Parkı",
+          "Ahatlar Tabiat Parkı"
+        ],
+        "en": [
+          "Gürcüoluk Cave",
+          "Gürcüoluk Cave Nature Park",
+          "Ahatlar Nature Park"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Tavşan Adası ve Boztepe",
+        "en": "Tavşan Island and Boztepe"
+      },
+      "type": "nature",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Tavşan Adası",
+          "Boztepe Adası",
+          "Amasra Büyük Liman"
+        ],
+        "en": [
+          "Tavşan Island",
+          "Boztepe Island",
+          "Amasra Great Harbour"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Tarihî Konaklar",
+        "en": "Amasra Historic Mansions"
+      },
+      "type": "culture",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Edhem Ağa Konağı",
+          "Tekke Tepe Türbesi",
+          "Amasra Kalesi"
+        ],
+        "en": [
+          "Edhem Ağa Mansion",
+          "Tekke Tepe Tomb",
+          "Amasra Castle"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Amasra Koyları ve Fotoğraf",
+        "en": "Amasra Coves and Photography"
+      },
+      "type": "sea",
+      "area": "amasra",
+      "places": {
+        "tr": [
+          "Felengit Koyu",
+          "Çakrazşeyhler Kıyı Şeridi",
+          "Göçkündemirci Yalı Mevkii Koyu"
+        ],
+        "en": [
+          "Felengit Cove",
+          "Çakrazşeyhler Coast",
+          "Göçkündemirci Yalı Cove"
+        ]
+      },
+      "breakfast": {
+        "tr": "Amasra’da kahvaltı seçenekleri",
+        "en": "Breakfast options in Amasra"
+      },
+      "lunch": {
+        "tr": "Amasra’da deniz ürünleri ve yerel yemek seçenekleri",
+        "en": "Seafood and local lunch options in Amasra"
+      },
+      "dinner": {
+        "tr": "Amasra’da akşam yemeği seçenekleri",
+        "en": "Dinner options in Amasra"
+      },
+      "hotel": {
+        "tr": "Amasra ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Amasra and around"
+      },
+      "bungalow": {
+        "tr": "Amasra çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Amasra"
+      },
+      "camp": {
+        "tr": "Amasra çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Amasra"
+      },
+      "nature": {
+        "tr": "Amasra çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Amasra"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ulukaya Şelalesi ve Kanyon",
+        "en": "Ulukaya Waterfall and Canyon"
+      },
+      "type": "adventure",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Ulukaya Şelalesi ve Kanyonu",
+          "Küre Dağları Milli Parkı (Bartın bölümü)",
+          "Yenihan Köprüsü"
+        ],
+        "en": [
+          "Ulukaya Waterfall and Canyon",
+          "Küre Mountains National Park (Bartın section)",
+          "Yenihan Bridge"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Küre Dağları Yürüyüşü",
+        "en": "A Walk in the Küre Mountains"
+      },
+      "type": "nature",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Küre Dağları Milli Parkı (Bartın bölümü)",
+          "Ulukaya Şelalesi ve Kanyonu",
+          "Kocagöz Konağı"
+        ],
+        "en": [
+          "Küre Mountains National Park (Bartın section)",
+          "Ulukaya Waterfall and Canyon",
+          "Kocagöz Mansion"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kocagöz Konağı ve Köy Yaşamı",
+        "en": "Kocagöz Mansion and Village Life"
+      },
+      "type": "culture",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Kocagöz Konağı",
+          "Yenihan Köprüsü",
+          "Ulukaya Şelalesi ve Kanyonu"
+        ],
+        "en": [
+          "Kocagöz Mansion",
+          "Yenihan Bridge",
+          "Ulukaya Waterfall and Canyon"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ulus Orman ve Vadi",
+        "en": "Ulus Forest and Valley"
+      },
+      "type": "nature",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Küre Dağları Milli Parkı (Bartın bölümü)",
+          "Yenihan Köprüsü",
+          "Kocagöz Konağı"
+        ],
+        "en": [
+          "Küre Mountains National Park (Bartın section)",
+          "Yenihan Bridge",
+          "Kocagöz Mansion"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ulukaya'da Fotoğraf Günü",
+        "en": "A Photography Day at Ulukaya"
+      },
+      "type": "nature",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Ulukaya Şelalesi ve Kanyonu",
+          "Küre Dağları Milli Parkı (Bartın bölümü)",
+          "Yenihan Köprüsü"
+        ],
+        "en": [
+          "Ulukaya Waterfall and Canyon",
+          "Küre Mountains National Park (Bartın section)",
+          "Yenihan Bridge"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ulus'ta Sakin Bir Gün",
+        "en": "A Quiet Day in Ulus"
+      },
+      "type": "nature",
+      "area": "ulus",
+      "places": {
+        "tr": [
+          "Kocagöz Konağı",
+          "Ulukaya Şelalesi ve Kanyonu",
+          "Küre Dağları Milli Parkı (Bartın bölümü)"
+        ],
+        "en": [
+          "Kocagöz Mansion",
+          "Ulukaya Waterfall and Canyon",
+          "Küre Mountains National Park (Bartın section)"
+        ]
+      },
+      "breakfast": {
+        "tr": "Ulus’ta kahvaltı seçenekleri",
+        "en": "Breakfast options in Ulus"
+      },
+      "lunch": {
+        "tr": "Ulus merkezde öğle yemeği seçenekleri",
+        "en": "Lunch options in central Ulus"
+      },
+      "dinner": {
+        "tr": "Ulus’ta akşam yemeği seçenekleri",
+        "en": "Dinner options in Ulus"
+      },
+      "hotel": {
+        "tr": "Ulus ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Ulus and around"
+      },
+      "bungalow": {
+        "tr": "Ulus çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ulus"
+      },
+      "camp": {
+        "tr": "Ulus çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ulus"
+      },
+      "nature": {
+        "tr": "Ulus çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Ulus"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kurucaşile Ahşap Tekne Tersaneleri",
+        "en": "Kurucaşile Wooden Boat Yards"
+      },
+      "type": "culture",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Kurucaşile Ahşap Tekne Tersaneleri",
+          "Kurucaşile Liman Mevkii Plajları",
+          "Tekkeönü (Hisar) Kalesi"
+        ],
+        "en": [
+          "Kurucaşile Wooden Boat Yards",
+          "Kurucaşile Harbour Beaches",
+          "Tekkeönü (Hisar) Castle"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    },
+    {
+      "name": {
+        "tr": "Tekkeönü Kalesi ve Plajı",
+        "en": "Tekkeönü Castle and Beach"
+      },
+      "type": "culture",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Tekkeönü (Hisar) Kalesi",
+          "Tekkeönü Plajı",
+          "Kapısuyu Plajı"
+        ],
+        "en": [
+          "Tekkeönü (Hisar) Castle",
+          "Tekkeönü Beach",
+          "Kapısuyu Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kapısuyu ve Karaman Kıyıları",
+        "en": "Kapısuyu and Karaman Coast"
+      },
+      "type": "sea",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Kapısuyu Plajı",
+          "Karaman Plajı",
+          "Çambu Yalısı"
+        ],
+        "en": [
+          "Kapısuyu Beach",
+          "Karaman Beach",
+          "Çambu Waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kurucaşile Kıyı ve Tersane",
+        "en": "Kurucaşile Coast and Boat Yards"
+      },
+      "type": "mixed",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Kurucaşile Ahşap Tekne Tersaneleri",
+          "Kapısuyu Plajı",
+          "Kurucaşile Liman Mevkii Plajları"
+        ],
+        "en": [
+          "Kurucaşile Wooden Boat Yards",
+          "Kapısuyu Beach",
+          "Kurucaşile Harbour Beaches"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    },
+    {
+      "name": {
+        "tr": "Çambu Yalısı ve Saklı Koylar",
+        "en": "Çambu Waterfront and Hidden Coves"
+      },
+      "type": "sea",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Çambu Yalısı",
+          "Karaman Plajı",
+          "Tekkeönü Plajı"
+        ],
+        "en": [
+          "Çambu Waterfront",
+          "Karaman Beach",
+          "Tekkeönü Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kurucaşile Tarih ve Deniz",
+        "en": "Kurucaşile History and Sea"
+      },
+      "type": "culture",
+      "area": "kurucasile",
+      "places": {
+        "tr": [
+          "Tekkeönü (Hisar) Kalesi",
+          "Kurucaşile Ahşap Tekne Tersaneleri",
+          "Karaman Plajı"
+        ],
+        "en": [
+          "Tekkeönü (Hisar) Castle",
+          "Kurucaşile Wooden Boat Yards",
+          "Karaman Beach"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kurucaşile’de kahvaltı seçenekleri",
+        "en": "Breakfast options in Kurucaşile"
+      },
+      "lunch": {
+        "tr": "Kurucaşile’de öğle yemeği seçenekleri",
+        "en": "Lunch options in Kurucaşile"
+      },
+      "dinner": {
+        "tr": "Kurucaşile’de akşam yemeği seçenekleri",
+        "en": "Dinner options in Kurucaşile"
+      },
+      "hotel": {
+        "tr": "Kurucaşile ve çevresindeki konaklama seçenekleri",
+        "en": "Accommodation options in Kurucaşile and around"
+      },
+      "bungalow": {
+        "tr": "Kurucaşile çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kurucaşile"
+      },
+      "camp": {
+        "tr": "Kurucaşile çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kurucaşile"
+      },
+      "nature": {
+        "tr": "Kurucaşile çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stay options around Kurucaşile"
+      }
+    }
+  ],
+  "topic": {
+    "tr": {
+      "city": "bartin",
+      "topic": "holiday_planner",
+      "lang": "tr",
+      "title": "Bartın Tatil Planlayıcı: Amasra ve doğa rotaları",
+      "summary": "Amasra, Bartın merkezi, Ulus ve Kurucaşile çevresindeki tarih, deniz ve doğa seçeneklerini süreye, ulaşıma ve ziyaretçi ihtiyacına göre değerlendirme rehberi.",
+      "content": "PLANLAMAYA BAŞLAMADAN: Kaç gün kalacağınızı, nereden geleceğinizi, özel araç kullanıp kullanmayacağınızı, çocuk veya hareket kısıtlılığı olan yolcu bulunup bulunmadığını ve ilgi alanınızı belirleyin. Bu metin canlı rezervasyon, fiyat veya yol süresi hesaplama hizmeti değildir.\n\n1 GÜNLÜK AMASRA ODAKLI ÖRNEK: Amasra Kalesi, Amasra Müzesi ve Çekiciler Çarşısı’nı aynı gün içinde değerlendirebilirsiniz. Müze ve kale ziyaret saatlerini, ulaşımı ve erişilebilirliği ilgili kurumdan önceden doğrulayın.\n\n2–3 GÜNLÜK SEÇENEK: İkinci gün için Ulus yönünde Küre Dağları Milli Parkı (Bartın bölümü) ve Ulukaya Şelalesi ve Kanyonu’nu; üçüncü gün için Kurucaşile Ahşap Tekne Tersaneleri ile Tekkeönü (Hisar) Kalesi’ni değerlendirin. Bunlar seçeneklerdir; ulaşım süreleri hesaplanmış kesin güzergâhlar değildir.\n\nDOĞA VE AİLE: İnkumu Plajı, Güzelcehisar Bazalt Sütunları Tabiat Anıtı veya Ulukaya Şelalesi ve Kanyonu’nu seçerken hava, zemin, güvenlik ve çocukların ihtiyaçlarını kontrol edin. Plajlarda deniz koşulları ve cankurtaran hizmeti ayrıca doğrulanmalıdır.\n\nKONAKLAMA VE YEMEK: Amasra ve Bartın merkezindeki konaklama ve yeme-içme seçeneklerini işletmelerle doğrudan teyit edin. Oda, fiyat, müsaitlik, erişilebilirlik ve beslenme koşulları için doğrulanmış bir otomatik filtre sunulmaz.",
+      "sources": [
+        "https://bartin.ktb.gov.tr/TR-340343/gezilecek-yerler.html",
+        "https://bartin.ktb.gov.tr/TR-68984/bartin-mutfagi.html",
+        "https://bartin.ktb.gov.tr/TR-68969/tarihce.html",
+        "https://www.amasra.bel.tr/",
+        "https://www.ulus.bel.tr/",
+        "https://www.kurucasile.bel.tr/"
+      ],
+      "editorial_status": "approved",
+      "sections": [
+        {
+          "heading": "Bir günü sakin planlayın",
+          "paragraphs": [
+            "Amasra’da sabah için tek bir ana durak seçin; kale, müze ve çarşıyı aynı gün içinde birleştirin. Öğle arasını ve dönüşü plana baştan ekleyin. Çocuklarla gezerken her durak arasında dinlenme payı bırakın."
+          ]
+        },
+        {
+          "heading": "İkinci günü doğaya ayırın",
+          "paragraphs": [
+            "İki gününüz varsa ikinci gün Ulus yönüne, üç gününüz varsa Kurucaşile kıyısına ayırın. Konaklama yerinizi seçmeden önce ertesi sabah hangi yönde yola çıkacağınızı düşünün. Uzak bir durağı son güne eklemeden önce dönüş süresini hesaplayın."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "city": "bartin",
+      "topic": "holiday_planner",
+      "lang": "en",
+      "title": "Bartın Trip Planner: Amasra and nature routes",
+      "summary": "A guide to planning visits around Amasra, central Bartın, Ulus and Kurucaşile by trip length, transport and visitor needs.",
+      "content": "BEFORE PLANNING: Decide how many days you have, your arrival point, whether you will drive, and any needs involving children or limited mobility. This is editorial guidance, not a live booking, price or travel-time service.\n\nONE DAY IN AMASRA: You can combine Amasra Castle, Amasra Museum and the Woodcarvers’ Bazaar in a single day. Confirm museum and castle opening hours, transport and accessibility with the relevant authorities beforehand.\n\nTWO OR THREE DAYS: For a second day, consider the Küre Mountains National Park (Bartın section) and Ulukaya Waterfall and Canyon around Ulus; for a third day, consider Kurucaşile Wooden Boat Yards and Tekkeönü (Hisar) Castle. These are options, not calculated timetables or verified driving routes.\n\nNATURE AND FAMILIES: When choosing İnkumu Beach, the Güzelcehisar Basalt Columns Natural Monument or Ulukaya Waterfall and Canyon, check weather, ground conditions, safety and children’s needs. At beaches, check sea conditions and lifeguard cover separately.\n\nSTAYS AND FOOD: Confirm accommodation and food options in Amasra and central Bartın directly with the businesses. No verified automatic filter is offered for rooms, prices, availability, accessibility or dietary requirements.",
+      "sources": [
+        "https://bartin.ktb.gov.tr/TR-340343/gezilecek-yerler.html",
+        "https://bartin.ktb.gov.tr/TR-68984/bartin-mutfagi.html",
+        "https://bartin.ktb.gov.tr/TR-68969/tarihce.html",
+        "https://www.amasra.bel.tr/",
+        "https://www.ulus.bel.tr/",
+        "https://www.kurucasile.bel.tr/"
+      ],
+      "editorial_status": "approved",
+      "sections": [
+        {
+          "heading": "Plan an unhurried day",
+          "paragraphs": [
+            "Choose one main stop for the morning in Amasra; combine the castle, museum and bazaar within the same day. Put lunch and the return journey in the plan from the start, and leave breaks between stops if you are travelling with children."
+          ]
+        },
+        {
+          "heading": "Save the second day for nature",
+          "paragraphs": [
+            "With two days, head towards Ulus on the second day; with three, add the Kurucaşile coast. Think about which direction you will travel in the morning before choosing a base. Work out the return time before adding a distant stop on your last day."
+          ]
+        }
+      ]
+    }
+  }
+}

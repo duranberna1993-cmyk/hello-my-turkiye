@@ -1,0 +1,43 @@
+﻿province,topic,language,status,characters,source_count,audiences,editorial_checks,review_flags
+zonguldak,places,tr,draft,1248,2,turistler;aileler;yerel halk,ulaşım;erişilebilirlik;açılış durumu,editorial_approval_pending
+zonguldak,places,en,draft,1286,2,turistler;aileler;yerel halk,ulaşım;erişilebilirlik;açılış durumu,editorial_approval_pending
+zonguldak,holiday_planner,tr,draft,1394,3,turistler;aileler;engelli ziyaretçiler,süre;ulaşım;çocuk dostu seçenekler,editorial_approval_pending
+zonguldak,holiday_planner,en,draft,1308,3,turistler;aileler;engelli ziyaretçiler,süre;ulaşım;çocuk dostu seçenekler,editorial_approval_pending
+zonguldak,events,tr,draft,564,1,aileler;gençler;yerel halk,tarih;mekân;güncellik,short_text_review;editorial_approval_pending
+zonguldak,events,en,draft,523,1,aileler;gençler;yerel halk,tarih;mekân;güncellik,short_text_review;editorial_approval_pending
+zonguldak,restaurants,tr,draft,603,1,aileler;yerel halk;turistler,gerçek işletme;adres;menü;erişilebilirlik,editorial_approval_pending
+zonguldak,restaurants,en,draft,668,1,aileler;yerel halk;turistler,gerçek işletme;adres;menü;erişilebilirlik,editorial_approval_pending
+zonguldak,accommodation,tr,draft,655,1,aileler;iş seyahati;turistler,tesis doğrulama;aile odası;rezervasyon,editorial_approval_pending
+zonguldak,accommodation,en,draft,704,1,aileler;iş seyahati;turistler,tesis doğrulama;aile odası;rezervasyon,editorial_approval_pending
+zonguldak,beaches,tr,draft,1203,3,aileler;turistler;erişilebilirlik,yüzme güvenliği;sezon;erişim,editorial_approval_pending
+zonguldak,beaches,en,draft,1274,3,aileler;turistler;erişilebilirlik,yüzme güvenliği;sezon;erişim,editorial_approval_pending
+zonguldak,transport,tr,draft,407,1,öğrenciler;çalışanlar;turistler,güncel sefer;bağlantılar;erişim,short_text_review;editorial_approval_pending
+zonguldak,transport,en,draft,363,1,öğrenciler;çalışanlar;turistler,güncel sefer;bağlantılar;erişim,short_text_review;editorial_approval_pending
+zonguldak,history,tr,draft,1304,2,öğrenciler;kültür meraklıları,müze açık mı;kaynak;tarih doğrulama,editorial_approval_pending
+zonguldak,history,en,draft,1291,2,öğrenciler;kültür meraklıları,müze açık mı;kaynak;tarih doğrulama,editorial_approval_pending
+zonguldak,shopping,tr,draft,326,2,yerel halk;esnaf;turistler,gerçek işletme;adres;çalışma saatleri,short_text_review;editorial_approval_pending
+zonguldak,shopping,en,draft,299,2,yerel halk;esnaf;turistler,gerçek işletme;adres;çalışma saatleri,short_text_review;editorial_approval_pending
+zonguldak,education,tr,draft,375,1,öğrenciler;aileler,resmî kurum;başvuru;güncellik,short_text_review;editorial_approval_pending
+zonguldak,education,en,draft,343,1,öğrenciler;aileler,resmî kurum;başvuru;güncellik,short_text_review;editorial_approval_pending
+zonguldak,medical,tr,draft,376,1,yerel halk;yaşlılar;turistler,resmî kurum;randevu;acil yönlendirme,short_text_review;editorial_approval_pending
+zonguldak,medical,en,draft,371,1,yerel halk;yaşlılar;turistler,resmî kurum;randevu;acil yönlendirme,short_text_review;editorial_approval_pending
+zonguldak,pharmacies,tr,draft,544,1,yerel halk;aileler;yaşlılar,resmî nöbetçi listesi;tarih;adres,short_text_review;editorial_approval_pending
+zonguldak,pharmacies,en,draft,527,1,yerel halk;aileler;yaşlılar,resmî nöbetçi listesi;tarih;adres,short_text_review;editorial_approval_pending
+zonguldak,private_clinics,tr,draft,614,1,yerel halk;aileler,ruhsat;hekim;iletişim,editorial_approval_pending
+zonguldak,private_clinics,en,draft,543,1,yerel halk;aileler,ruhsat;hekim;iletişim,short_text_review;editorial_approval_pending
+zonguldak,dentistry,tr,draft,648,3,aileler;yerel halk,kurum;başvuru;randevu,editorial_approval_pending
+zonguldak,dentistry,en,draft,662,3,aileler;yerel halk,kurum;başvuru;randevu,editorial_approval_pending
+zonguldak,psychology,tr,draft,611,2,gençler;aileler;yerel halk,resmî başvuru;uzmanlık;gizlilik,editorial_approval_pending
+zonguldak,psychology,en,draft,563,2,gençler;aileler;yerel halk,resmî başvuru;uzmanlık;gizlilik,short_text_review;editorial_approval_pending
+zonguldak,opticians,tr,draft,553,2,yerel halk;yaşlılar,ruhsat;adres;ürün doğrulama,short_text_review;editorial_approval_pending
+zonguldak,opticians,en,draft,511,2,yerel halk;yaşlılar,ruhsat;adres;ürün doğrulama,short_text_review;editorial_approval_pending
+zonguldak,hearing_aids,tr,draft,583,2,yaşlılar;aileler,yetki;garanti;uyarlama,short_text_review;editorial_approval_pending
+zonguldak,hearing_aids,en,draft,552,2,yaşlılar;aileler,yetki;garanti;uyarlama,short_text_review;editorial_approval_pending
+zonguldak,economy,tr,draft,341,1,çalışanlar;iş arayanlar;yatırımcılar,güncel istatistik;kaynak;istihdam,short_text_review;editorial_approval_pending
+zonguldak,economy,en,draft,377,1,çalışanlar;iş arayanlar;yatırımcılar,güncel istatistik;kaynak;istihdam,short_text_review;editorial_approval_pending
+zonguldak,municipality,tr,draft,387,1,yerel halk;yeni taşınanlar;işletmeler,resmî hizmet bağlantısı;ilçe;güncellik,short_text_review;editorial_approval_pending
+zonguldak,municipality,en,draft,358,1,yerel halk;yeni taşınanlar;işletmeler,resmî hizmet bağlantısı;ilçe;güncellik,short_text_review;editorial_approval_pending
+zonguldak,sports,tr,draft,1488,2,gençler;aileler;spor meraklıları,rota güvenliği;hava;erişim,editorial_approval_pending
+zonguldak,sports,en,draft,1486,2,gençler;aileler;spor meraklıları,rota güvenliği;hava;erişim,editorial_approval_pending
+zonguldak,about,tr,draft,205,1,her ziyaretçi profili,ilçe bilgisi;resmî kaynak;güncellik,short_text_review;editorial_approval_pending
+zonguldak,about,en,draft,865,2,her ziyaretçi profili,ilçe bilgisi;resmî kaynak;güncellik,editorial_approval_pending

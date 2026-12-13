@@ -1,0 +1,1031 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "restaurants",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Restoranlar ve Lezzet Durakları",
+        "summary": "Amasra salatası, taze Karadeniz balıkları, Bartın usulü ev yemekleri ve yöresel lezzetleri ilçelere göre keşfedin.",
+        "content": "Amasra salatası, taze Karadeniz balıkları, Bartın usulü ev yemekleri ve yöresel lezzetleri ilçelere göre keşfedin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-restaurants-b001",
+            "heading": "Mustafa Amca'nın Yeri - Canlı Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Küçük Liman Cad. No:8, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b002",
+            "heading": "Amasra Sofrası",
+            "paragraphs": [
+              "Amasra · restaurant · Kum Mahallesi, Hamam Sk. No:2/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b003",
+            "heading": "Günbatımı Balık Restoran - İbrahim Amca'nın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. No:5, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b004",
+            "heading": "Çeşmi Cihan Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Kaleiçi, Büyük Liman Cad. No:21, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b005",
+            "heading": "Çınar Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. No:1/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b006",
+            "heading": "Lotis Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Büyük Liman Cad., Kaleiçi, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b007",
+            "heading": "Anne Eli Ev Yemekleri",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. 15/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b008",
+            "heading": "Turgut Reis Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kaleiçi, Gen. Mithat Ceylan Cd., 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b009",
+            "heading": "Marina Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kum Mahallesi, General Mithat Ceylan 2. Caddesi No:13, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b010",
+            "heading": "PierWood Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Turgut Işık Cd. No:1, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b011",
+            "heading": "Dönerci Nail Usta",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Gen. Mithat Ceylan Cd. No:9, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b012",
+            "heading": "Türkan Hanım'ın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b013",
+            "heading": "Nurşen Hanım'ın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b014",
+            "heading": "Balıkçının Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b015",
+            "heading": "Amasra Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b016",
+            "heading": "Mavi Yeşil Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b017",
+            "heading": "Sesamos Cafe Nedim'in Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b018",
+            "heading": "Amasra Pidesi Haydar Usta",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b019",
+            "heading": "Karadeniz Pidecisi",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b020",
+            "heading": "Carlos Midye",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b101",
+            "heading": "Doğa Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 903. Sokak No:15/A, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b102",
+            "heading": "Derya Gurme Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 899. Sokak No:18/A D:B, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b103",
+            "heading": "Nejla'nın Yeri Cafe & Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Gölbucağı Mahallesi, 103. Sokak No:10/C, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b104",
+            "heading": "Moi",
+            "paragraphs": [
+              "Merkez · restaurant · Orta, Rıfat Ilgaz Sokak No:1, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b105",
+            "heading": "Bartın Yöresel Anne Eli Ev Yemekleri",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 897. Sokak No:14/A, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b106",
+            "heading": "Akkaşoğlu Restaurant Steak House & Kahvaltı",
+            "paragraphs": [
+              "Merkez · restaurant · Gecen, Aşağıdüz Mevkii No:36, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b107",
+            "heading": "Southill Cafe & Restaurant Bartın",
+            "paragraphs": [
+              "Merkez · restaurant · Cumhuriyet Mahallesi, Cumhuriyet Caddesi No:22, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b108",
+            "heading": "AsmaAltı Köy Kahvaltısı",
+            "paragraphs": [
+              "Merkez · restaurant · Muratbey Köyü Yolu, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b109",
+            "heading": "Café De Limon",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b110",
+            "heading": "Koza Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemerköprü Mahallesi, Sıtmayanı Caddesi No:79, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b111",
+            "heading": "Beykonağı Ocakbaşı",
+            "paragraphs": [
+              "Merkez · restaurant · Köyortası Mahallesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b112",
+            "heading": "Mercan İskender",
+            "paragraphs": [
+              "Merkez · restaurant · Kırtepe Mahallesi, İpçiler Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b113",
+            "heading": "Sezgin Pide",
+            "paragraphs": [
+              "Merkez · restaurant · Köyortası Mahallesi, Esmer Kuyu Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b114",
+            "heading": "Ata Fırın",
+            "paragraphs": [
+              "Merkez · restaurant · Orta Mahalle, Su Terazisi Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b115",
+            "heading": "Mengen Restoran",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu Mahallesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b116",
+            "heading": "Recep'in Yeri Et Mangal",
+            "paragraphs": [
+              "Merkez · restaurant · Gürgenpınarı Mahallesi, Boğaz Caddesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b117",
+            "heading": "Başkent Mangalbaşı",
+            "paragraphs": [
+              "Merkez · restaurant · Tuna Mahallesi, Hendek Yanı Caddesi 48/C, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b118",
+            "heading": "Güner Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Kırtepe Mahallesi, Yemeniciler Sokak 31/A, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b119",
+            "heading": "Halil Amca Güven Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Demirciler Mahallesi, Hendek Yanı Caddesi 118, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b120",
+            "heading": "Uyanlar Cafe",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu İnkum İskele Mevkii, 16. Sokak No:2, İnkum, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b121",
+            "heading": "Anıl Balıkçılık",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Aşağı Çarşı Sokak No:13, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b122",
+            "heading": "As74 Pide Kebab Restaurant",
+            "paragraphs": [
+              "Ulus · restaurant · Bartın-Safranbolu Yolu, 74610 Abdipaşa, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b151",
+            "heading": "İnkumu Kerem'in Yeri",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu İnkum İskele Mevkii, 10. Sokak No:2, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b152",
+            "heading": "İnkumu MTT Restorant",
+            "paragraphs": [
+              "Merkez · restaurant · 10. Sokak No:11, 74110 Karasu, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b153",
+            "heading": "Darkale Otel & Restaurant",
+            "paragraphs": [
+              "Çakraz (Amasra) · restaurant · Çakrazşeyhler Mahallesi No:17/A, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b154",
+            "heading": "Çakraz Yakamoz Balık Evi",
+            "paragraphs": [
+              "Çakraz (Amasra) · restaurant · Çakrazova Merkez Mahallesi, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b155",
+            "heading": "Liman Restaurant",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Kayıkçılar Sokak No:12/1, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b156",
+            "heading": "Huzur Pide Ve Lahmacun Salonu",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Atatürk Caddesi No:12, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b157",
+            "heading": "Çınar Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Saz Mahallesi, Uğur Mumcu Caddesi No:42, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b158",
+            "heading": "Konak Aile Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Saz Mahallesi, Atatürk Caddesi No:14A, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b159",
+            "heading": "Kumluca Balık Restaurant Ulus",
+            "paragraphs": [
+              "Ulus · restaurant · Kumluca Beldesi, Merkez Mahallesi, Menderes Caddesi No:11, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b160",
+            "heading": "Terminal Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Kumluca Beldesi, Merkez Mahallesi, Haydar Demirci Caddesi, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b161",
+            "heading": "Kozcağız Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Eskihamidiye Merkez Mahallesi, Mustafa Kemal Paşa Caddesi No:28, Kozcağız, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b162",
+            "heading": "Kardeşler Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Hasankadı Merkez Mahallesi, 6 Nolu Sokak No:1, Hasankadı, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b163",
+            "heading": "Çiğdem Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Abdipaşa Yeşilpazar Mahallesi, Atatürk Caddesi No:9, Ulus/Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/mustafa-amcanin-yeri-canli-balik-restaurant/",
+          "https://yemek.com/amasrada-ne-yenir/",
+          "https://amasra.com.tr/amasranin-en-iyi-5-restorani/",
+          "https://www.enuygun.com/bilgi/amasra-da-ne-yenir-1/",
+          "https://amasrasofrasi.com.tr/",
+          "https://amasra.com.tr/amasra-kahvalti-mekanlari-en-iyi-5-yer/",
+          "https://amasra.com.tr/donerci-nail-usta/",
+          "https://amasra.com.tr/turkan-hanimin-yeri/",
+          "https://dogarestaurantbartin.com/",
+          "https://qrfix.com.tr/blog/bartin/bartin-en-iyi-kahvalti-mekanlari-en-iyi-10-yer",
+          "https://www.anneelievyemekleri.com/",
+          "https://blog.obilet.com/bartinda-ne-yenir-nerede-yenir/",
+          "https://www.bulurum.com/dir/et-lokantalari/bartin/",
+          "https://yandex.com.tr/maps/org/uyanlar_cafe/143780781141/",
+          "https://yandex.com.tr/maps/org/anil_balikcilik/198606998166/",
+          "https://mekanlar.com/mekan/as74-pide-kebab-restaurant",
+          "https://yandex.com.tr/maps/org/inkumu_kerem_in_yeri/168666000670/",
+          "https://mekanlar.com/mekan/inkumu-mtt-restorant",
+          "https://yandex.com.tr/maps/org/darkale_otel_restaurant/45753674246/",
+          "https://yandex.com.tr/maps/org/cakraz_yakamoz_balik_evi/217317914463/",
+          "https://yandex.com.tr/maps/org/liman_restaurant/244391072366/",
+          "https://yandex.com.tr/maps/org/huzur_pide_ve_lahmacun_salonu_kurucasile/128396952161/",
+          "https://yandex.com.tr/maps/org/cinar_lokantasi/225857011878/",
+          "https://yandex.com.tr/maps/org/konak_aile_lokantasi/49955013096/",
+          "https://yandex.com.tr/maps/org/kumluca_balik_restaurant_ulus/70984719785/",
+          "https://yandex.com.tr/maps/org/terminal_lokantasi/105827722639/",
+          "https://yandex.com.tr/maps/org/kozcagiz_lokantasi/225636751932/",
+          "https://yandex.com.tr/maps/org/kardesler_lokantasi/80281848370/",
+          "https://yandex.com.tr/maps/org/cigdem_lokantasi/126593387653/"
+        ]
+      },
+      "en": {
+        "title": "Bartın Restaurants & Dining",
+        "summary": "Discover Amasra salad, fresh Black Sea seafood, home-style eateries and regional dishes across Bartın’s districts.",
+        "content": "Discover Amasra salad, fresh Black Sea seafood, home-style eateries and regional dishes across Bartın’s districts.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-restaurants-b001",
+            "heading": "Mustafa Amca'nın Yeri - Canlı Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Küçük Liman Cad. No:8, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b002",
+            "heading": "Amasra Sofrası",
+            "paragraphs": [
+              "Amasra · restaurant · Kum Mahallesi, Hamam Sk. No:2/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b003",
+            "heading": "Günbatımı Balık Restoran - İbrahim Amca'nın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. No:5, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b004",
+            "heading": "Çeşmi Cihan Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Kaleiçi, Büyük Liman Cad. No:21, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b005",
+            "heading": "Çınar Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. No:1/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b006",
+            "heading": "Lotis Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant · Büyük Liman Cad., Kaleiçi, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b007",
+            "heading": "Anne Eli Ev Yemekleri",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Küçük Liman Cd. 15/A, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b008",
+            "heading": "Turgut Reis Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kaleiçi, Gen. Mithat Ceylan Cd., 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b009",
+            "heading": "Marina Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kum Mahallesi, General Mithat Ceylan 2. Caddesi No:13, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b010",
+            "heading": "PierWood Cafe",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Turgut Işık Cd. No:1, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b011",
+            "heading": "Dönerci Nail Usta",
+            "paragraphs": [
+              "Amasra · restaurant · Kum, Gen. Mithat Ceylan Cd. No:9, 74300 Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b012",
+            "heading": "Türkan Hanım'ın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b013",
+            "heading": "Nurşen Hanım'ın Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b014",
+            "heading": "Balıkçının Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b015",
+            "heading": "Amasra Balık Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b016",
+            "heading": "Mavi Yeşil Restaurant",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b017",
+            "heading": "Sesamos Cafe Nedim'in Yeri",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b018",
+            "heading": "Amasra Pidesi Haydar Usta",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b019",
+            "heading": "Karadeniz Pidecisi",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b020",
+            "heading": "Carlos Midye",
+            "paragraphs": [
+              "Amasra · restaurant"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b101",
+            "heading": "Doğa Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 903. Sokak No:15/A, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b102",
+            "heading": "Derya Gurme Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 899. Sokak No:18/A D:B, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b103",
+            "heading": "Nejla'nın Yeri Cafe & Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Gölbucağı Mahallesi, 103. Sokak No:10/C, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b104",
+            "heading": "Moi",
+            "paragraphs": [
+              "Merkez · restaurant · Orta, Rıfat Ilgaz Sokak No:1, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b105",
+            "heading": "Bartın Yöresel Anne Eli Ev Yemekleri",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, 897. Sokak No:14/A, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b106",
+            "heading": "Akkaşoğlu Restaurant Steak House & Kahvaltı",
+            "paragraphs": [
+              "Merkez · restaurant · Gecen, Aşağıdüz Mevkii No:36, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b107",
+            "heading": "Southill Cafe & Restaurant Bartın",
+            "paragraphs": [
+              "Merkez · restaurant · Cumhuriyet Mahallesi, Cumhuriyet Caddesi No:22, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b108",
+            "heading": "AsmaAltı Köy Kahvaltısı",
+            "paragraphs": [
+              "Merkez · restaurant · Muratbey Köyü Yolu, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b109",
+            "heading": "Café De Limon",
+            "paragraphs": [
+              "Merkez · restaurant · Kemer Köprü, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b110",
+            "heading": "Koza Restaurant",
+            "paragraphs": [
+              "Merkez · restaurant · Kemerköprü Mahallesi, Sıtmayanı Caddesi No:79, 74100 Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b111",
+            "heading": "Beykonağı Ocakbaşı",
+            "paragraphs": [
+              "Merkez · restaurant · Köyortası Mahallesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b112",
+            "heading": "Mercan İskender",
+            "paragraphs": [
+              "Merkez · restaurant · Kırtepe Mahallesi, İpçiler Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b113",
+            "heading": "Sezgin Pide",
+            "paragraphs": [
+              "Merkez · restaurant · Köyortası Mahallesi, Esmer Kuyu Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b114",
+            "heading": "Ata Fırın",
+            "paragraphs": [
+              "Merkez · restaurant · Orta Mahalle, Su Terazisi Sokak No:3, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b115",
+            "heading": "Mengen Restoran",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu Mahallesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b116",
+            "heading": "Recep'in Yeri Et Mangal",
+            "paragraphs": [
+              "Merkez · restaurant · Gürgenpınarı Mahallesi, Boğaz Caddesi, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b117",
+            "heading": "Başkent Mangalbaşı",
+            "paragraphs": [
+              "Merkez · restaurant · Tuna Mahallesi, Hendek Yanı Caddesi 48/C, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b118",
+            "heading": "Güner Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Kırtepe Mahallesi, Yemeniciler Sokak 31/A, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b119",
+            "heading": "Halil Amca Güven Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Demirciler Mahallesi, Hendek Yanı Caddesi 118, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b120",
+            "heading": "Uyanlar Cafe",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu İnkum İskele Mevkii, 16. Sokak No:2, İnkum, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b121",
+            "heading": "Anıl Balıkçılık",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Aşağı Çarşı Sokak No:13, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b122",
+            "heading": "As74 Pide Kebab Restaurant",
+            "paragraphs": [
+              "Ulus · restaurant · Bartın-Safranbolu Yolu, 74610 Abdipaşa, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b151",
+            "heading": "İnkumu Kerem'in Yeri",
+            "paragraphs": [
+              "Merkez · restaurant · Karasu İnkum İskele Mevkii, 10. Sokak No:2, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b152",
+            "heading": "İnkumu MTT Restorant",
+            "paragraphs": [
+              "Merkez · restaurant · 10. Sokak No:11, 74110 Karasu, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b153",
+            "heading": "Darkale Otel & Restaurant",
+            "paragraphs": [
+              "Çakraz (Amasra) · restaurant · Çakrazşeyhler Mahallesi No:17/A, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b154",
+            "heading": "Çakraz Yakamoz Balık Evi",
+            "paragraphs": [
+              "Çakraz (Amasra) · restaurant · Çakrazova Merkez Mahallesi, Amasra/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b155",
+            "heading": "Liman Restaurant",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Kayıkçılar Sokak No:12/1, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b156",
+            "heading": "Huzur Pide Ve Lahmacun Salonu",
+            "paragraphs": [
+              "Kurucaşile · restaurant · Liman Mahallesi, Atatürk Caddesi No:12, Kurucaşile/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b157",
+            "heading": "Çınar Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Saz Mahallesi, Uğur Mumcu Caddesi No:42, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b158",
+            "heading": "Konak Aile Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Saz Mahallesi, Atatürk Caddesi No:14A, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b159",
+            "heading": "Kumluca Balık Restaurant Ulus",
+            "paragraphs": [
+              "Ulus · restaurant · Kumluca Beldesi, Merkez Mahallesi, Menderes Caddesi No:11, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b160",
+            "heading": "Terminal Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Kumluca Beldesi, Merkez Mahallesi, Haydar Demirci Caddesi, Ulus/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b161",
+            "heading": "Kozcağız Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Eskihamidiye Merkez Mahallesi, Mustafa Kemal Paşa Caddesi No:28, Kozcağız, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b162",
+            "heading": "Kardeşler Lokantası",
+            "paragraphs": [
+              "Merkez · restaurant · Hasankadı Merkez Mahallesi, 6 Nolu Sokak No:1, Hasankadı, Bartın Merkez/Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-restaurants-b163",
+            "heading": "Çiğdem Lokantası",
+            "paragraphs": [
+              "Ulus · restaurant · Abdipaşa Yeşilpazar Mahallesi, Atatürk Caddesi No:9, Ulus/Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://amasra.com.tr/mustafa-amcanin-yeri-canli-balik-restaurant/",
+          "https://yemek.com/amasrada-ne-yenir/",
+          "https://amasra.com.tr/amasranin-en-iyi-5-restorani/",
+          "https://www.enuygun.com/bilgi/amasra-da-ne-yenir-1/",
+          "https://amasrasofrasi.com.tr/",
+          "https://amasra.com.tr/amasra-kahvalti-mekanlari-en-iyi-5-yer/",
+          "https://amasra.com.tr/donerci-nail-usta/",
+          "https://amasra.com.tr/turkan-hanimin-yeri/",
+          "https://dogarestaurantbartin.com/",
+          "https://qrfix.com.tr/blog/bartin/bartin-en-iyi-kahvalti-mekanlari-en-iyi-10-yer",
+          "https://www.anneelievyemekleri.com/",
+          "https://blog.obilet.com/bartinda-ne-yenir-nerede-yenir/",
+          "https://www.bulurum.com/dir/et-lokantalari/bartin/",
+          "https://yandex.com.tr/maps/org/uyanlar_cafe/143780781141/",
+          "https://yandex.com.tr/maps/org/anil_balikcilik/198606998166/",
+          "https://mekanlar.com/mekan/as74-pide-kebab-restaurant",
+          "https://yandex.com.tr/maps/org/inkumu_kerem_in_yeri/168666000670/",
+          "https://mekanlar.com/mekan/inkumu-mtt-restorant",
+          "https://yandex.com.tr/maps/org/darkale_otel_restaurant/45753674246/",
+          "https://yandex.com.tr/maps/org/cakraz_yakamoz_balik_evi/217317914463/",
+          "https://yandex.com.tr/maps/org/liman_restaurant/244391072366/",
+          "https://yandex.com.tr/maps/org/huzur_pide_ve_lahmacun_salonu_kurucasile/128396952161/",
+          "https://yandex.com.tr/maps/org/cinar_lokantasi/225857011878/",
+          "https://yandex.com.tr/maps/org/konak_aile_lokantasi/49955013096/",
+          "https://yandex.com.tr/maps/org/kumluca_balik_restaurant_ulus/70984719785/",
+          "https://yandex.com.tr/maps/org/terminal_lokantasi/105827722639/",
+          "https://yandex.com.tr/maps/org/kozcagiz_lokantasi/225636751932/",
+          "https://yandex.com.tr/maps/org/kardesler_lokantasi/80281848370/",
+          "https://yandex.com.tr/maps/org/cigdem_lokantasi/126593387653/"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

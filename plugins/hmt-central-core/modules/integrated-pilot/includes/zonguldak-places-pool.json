@@ -1,0 +1,738 @@
+{
+  "version": "1.1",
+  "province": "zonguldak",
+  "updated_at": "2026-11-21",
+  "records": [
+    {
+      "id": "ZNG-POI-001",
+      "name": "Zonguldak Maden Müzesi",
+      "district": "Merkez",
+      "category": "museum",
+      "description_tr": "Zonguldak’ın kömürle şekillenen geçmişini anlamak için iyi bir başlangıç. Madenciliğin çalışma koşullarını ve kent yaşamındaki yerini tanıtan sergileri gezerek şehrin neden “Karaelmas” adıyla anıldığını daha iyi kavrayabilirsiniz.",
+      "description_en": "Start at the Mining Museum to understand how coal shaped Zonguldak. The displays connect miners’ working lives with the city's history and explain why the region is known as the Black Diamond.",
+      "status": "verify_before_visit",
+      "museum_pass": "yes",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "admission_url": "https://muze.gov.tr/document/bakanlik_yonergesi_tr.pdf",
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-002",
+      "name": "Gökgöl Mağarası",
+      "district": "Merkez",
+      "category": "cave",
+      "description_tr": "Kayaların içinde oluşmuş sarkıt ve dikitleri yakından görmek isteyenler için dikkat çekici bir durak. Düzenlenmiş ziyaret güzergâhında ilerlerken mağaranın jeolojik yapısını inceleyebilirsiniz; gitmeden önce açık olduğu saatleri kontrol edin.",
+      "description_en": "Follow the visitor route through Gökgöl Cave to see stalactites, stalagmites and the rock formations made over time. Check current visiting hours before setting out.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-003",
+      "name": "Fener Bölgesi",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Şehrin sahilini ve tarihî dokusunu birlikte görmek için Fener çevresinde yürüyüş yapabilirsiniz. Manzara izlemek ve fotoğraf çekmek isteyenler için kısa bir şehir gezisine uygun bir durak.",
+      "description_en": "Take a walk through the Fener neighbourhood for a mix of coastal views and historic city streets. It suits a short stroll and a few photo stops without leaving the city centre far behind.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-004",
+      "name": "Kapuz Plajı",
+      "district": "Merkez",
+      "category": "coast",
+      "description_tr": "Merkezden çok uzaklaşmadan Karadeniz kıyısında vakit geçirmek isteyenlerin tercih edebileceği bir plaj. Denize girmeyi düşünüyorsanız dalga durumunu ve sezonluk hizmetleri önceden kontrol etmek önemli.",
+      "description_en": "Kapuz Beach offers a chance to spend time by the Black Sea close to central Zonguldak. If you plan to swim, check surf conditions and seasonal facilities first.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner",
+        "beaches"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-005",
+      "name": "Uzunmehmet Anıtı",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Zonguldak’ın kömürle kurduğu ilişkinin şehir hafızasında nasıl yer tuttuğunu görmek için Uzunmehmet Anıtı’na uğrayın. Anıtın hikâyesi, burada bir fotoğraf molasından fazlasını sunuyor: kentin madenle büyüyen kimliğini düşünmek için kısa ama anlamlı bir durak.",
+      "description_en": "The Uzunmehmet Monument is a stop for anyone curious about the city's coal-mining identity. Visit it alongside the museum to connect the historical story with its place in local memory.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-006",
+      "name": "Şarjöman Rapid İskelesi",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Liman kıyısındaki bu endüstri yapısı, kömürün madenlerden deniz taşımacılığına uzanan yolculuğunu hatırlatıyor. Eski yükleme sistemlerinin kent siluetini nasıl biçimlendirdiğini görmek isteyenler için ilginç; yapının içine girmek yerine güvenli ve izinli seyir noktalarından gözlemleyin.",
+      "description_en": "This industrial structure by the harbour recalls how coal was moved from the mines to ships. It is worth seeing as part of a walk exploring Zonguldak's working waterfront.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-007",
+      "name": "Harmankaya Şelaleleri",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Zonguldak’ın ormanlık vadilerinde yürümek, akan suyu ve doğal çevreyi yakından görmek isteyenler için bir rota. Patika ve zeminin mevsime göre zorlaşabileceğini hesaba katıp uygun ayakkabıyla yola çıkın.",
+      "description_en": "Harmankaya Waterfalls combine woodland trails with running water and a rugged valley setting. Choose suitable footwear and check path conditions, particularly after rain.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-008",
+      "name": "Zonguldak Kent Ormanı",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Şehir gezisinin temposunu düşürmek ve bir süre ağaçların arasında vakit geçirmek istiyorsanız Kent Ormanı’nı değerlendirin. Doğa yürüyüşü veya kısa bir nefes molası için uygun olabilir; mevsime göre yol ve tesis durumunu yola çıkmadan kontrol edin.",
+      "description_en": "If you need a break from urban sightseeing, Zonguldak City Forest is a place to slow down among the trees. A short nature stop fits easily into a city-focused day.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-009",
+      "name": "Karadeniz Ereğli Müzesi",
+      "district": "Karadeniz Ereğli",
+      "category": "museum",
+      "description_tr": "Ereğli’yi yalnızca sahiliyle değil, geçmişiyle de tanımak isteyenler için iyi bir durak. Bölgeden çıkarılan tarihî ve arkeolojik eserler, ilçenin farklı dönemlerini anlamaya yardımcı oluyor.",
+      "description_en": "Visit the Ereğli Museum to go beyond the seafront and learn about the district's older history. The collection helps place the surrounding archaeological sites in context.",
+      "status": "verify_before_visit",
+      "museum_pass": "free",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "admission_url": "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=ZNE01"
+    },
+    {
+      "id": "ZNG-POI-010",
+      "name": "Cehennemağzı Mağaraları",
+      "district": "Karadeniz Ereğli",
+      "category": "cave",
+      "description_tr": "Mitolojik anlatılarla anılan bu mağara alanı, Ereğli’de tarih ve doğal oluşumları aynı gezide görmek isteyenlere hitap ediyor. Kompleksin bölümlerinin erişim durumları değişebildiği için özellikle Ayazma bölümünü gitmeden önce kontrol edin.",
+      "description_en": "Cehennemağzı Caves are linked to ancient myths as well as the area's natural history. They are a useful stop for travellers who want a historical story rather than only a coastal viewpoint.",
+      "status": "verify_before_visit",
+      "museum_pass": "yes",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "admission_url": "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=ZCM02"
+    },
+    {
+      "id": "ZNG-POI-011",
+      "name": "Alemdar Gezi Müzesi",
+      "district": "Karadeniz Ereğli",
+      "category": "museum",
+      "description_tr": "Kurtuluş Savaşı döneminin denizcilik hikâyeleriyle ilgileniyorsanız Alemdar’ın öyküsünü burada tanıyabilirsiniz. Ereğli sahil gezisine tarih odaklı kısa bir ziyaret eklemek için uygun.",
+      "description_en": "The Alemdar Museum tells a maritime story connected to Turkey's War of Independence. Make time to read the exhibits if historic vessels and local seafaring interest you.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-012",
+      "name": "Karadeniz Ereğli Oyuncak Müzesi",
+      "district": "Karadeniz Ereğli",
+      "category": "museum",
+      "description_tr": "Ereğli’de çocuklarla yapılabilecek bir durak arıyorsanız Oyuncak Müzesi iyi bir seçenek olabilir. Oyuncakların biçimi ve geçmişi üzerinden kuşakların çocukluk dünyasını karşılaştırabilir, sahil yürüyüşüne kısa bir kapalı alan ziyareti ekleyebilirsiniz. Açılış koşullarını önceden doğrulayın.",
+      "description_en": "The Toy Museum is a family-friendly option in Ereğli, especially when travelling with children. Its collection can add a playful, indoor stop to a day otherwise spent on the coast.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-013",
+      "name": "Karadeniz Ereğli Belediyesi Kent Müzesi",
+      "district": "Karadeniz Ereğli",
+      "category": "museum",
+      "description_tr": "Ereğli’nin bugünkü yaşamını anlamak için eski fotoğraflara, gündelik eşyalara ve kent belleğine odaklanan bir müze ziyareti planlayın. Sahili gördükten sonra ilçenin geçmişine dair daha fazla fikir edinmek isteyenler için anlamlı bir tamamlayıcı durak.",
+      "description_en": "Ereğli's City Museum brings everyday local history into focus through objects and memories of the town. It is a good place to understand how the district changed over time.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-014",
+      "name": "Bozhane ve Fetih Çınarları",
+      "district": "Karadeniz Ereğli",
+      "category": "history",
+      "description_tr": "Bozhane çevresinde yürüyerek kıyı yaşamıyla kent tarihini aynı rotada buluşturabilirsiniz. Fetih Çınarları olarak anılan yaşlı ağaçlar, bölgenin geçmişini düşünmek ve kısa bir fotoğraf molası vermek için iyi bir durak; ağaçların kök ve gövdelerine zarar vermeden gezin.",
+      "description_en": "Walk around Bozhane to see coastal life alongside the area's historic plane trees. It is a relaxed place for a short wander and to explore the surrounding streets.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-015",
+      "name": "Karadeniz Ereğli Kalesi",
+      "district": "Karadeniz Ereğli",
+      "category": "history",
+      "description_tr": "Ereğli Kalesi’ni çevresindeki tarihî yerleşim izleriyle birlikte düşünün: burası ilçenin savunma geçmişini anlamak için bir başlangıç noktası. Yola çıkmadan kalıntıların ziyarete açık bölümünü öğrenin; her kısmının gezilebilir olduğunu varsaymayın.",
+      "description_en": "Ereğli Castle reflects the town's long strategic past. Explore the surrounding area with an eye on the landscape and old settlement pattern; check on-site access before travelling.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-016",
+      "name": "Krispos Anıt Mezarı",
+      "district": "Karadeniz Ereğli",
+      "category": "history",
+      "description_tr": "Antik mezar yapılarıyla ilgileniyorsanız Krispos Anıt Mezarı, Ereğli’nin tarih katmanlarını okumak için farklı bir durak. Burada bir müze gezisinden çok yerinde tarih izi arayacağınızı bilin; konum ve giriş koşullarını önceden teyit edin.",
+      "description_en": "The Krispos Monumental Tomb offers a glimpse into the ancient layers of Ereğli's history. It will appeal most to visitors interested in burial monuments and archaeology.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-017",
+      "name": "Balı Su Kemerleri",
+      "district": "Karadeniz Ereğli",
+      "category": "history",
+      "description_tr": "Balı Su Kemerleri, eski yerleşimlerde suyun nasıl taşındığını merak edenler için görülmeye değer tarihî mühendislik izleri sunuyor. Çevresini incelerken taş örgüyü ve kemer formunu gözlemleyebilir, fotoğraf çekebilirsiniz; yapı hassas olabileceği için üzerine çıkmayın.",
+      "description_en": "The Balı Aqueducts are a reminder of how earlier settlements moved water. Look for the surviving structures as part of a history-focused trip through Ereğli.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-018",
+      "name": "Filyos Tios (Tieion) Antik Kenti",
+      "district": "Çaycuma",
+      "category": "history",
+      "description_tr": "Filyos’ta deniz manzarasına ek olarak antik dönemin izlerini görmek isteyenler için bir durak. Arkeolojik alanı gezerken kalıntıların korunması için belirlenmiş ziyaret güzergâhlarına uyun.",
+      "description_en": "At ancient Tios (Tieion), the Filyos coastline meets the remains of an old settlement. Come for the archaeological context and the landscape, while respecting any restricted excavation areas.",
+      "status": "verify_before_visit",
+      "museum_pass": "free",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "admission_url": "https://muze.gov.tr/document/bakanlik_yonergesi_tr.pdf"
+    },
+    {
+      "id": "ZNG-POI-019",
+      "name": "Kadıoğlu Köyü Mozaik Kazı Alanı",
+      "district": "Çaycuma",
+      "category": "history",
+      "description_tr": "Mozaik buluntularıyla ilgi çeken bir arkeoloji alanı. Ancak resmî listede ziyarete kapalı olduğu belirtildiğinden bunu gezi rotanıza açık bir durak gibi eklemeyin; gelişmeleri resmî duyurulardan izleyin.",
+      "description_en": "The Kadıoğlu Village mosaic excavation site is known for archaeological finds, but the official listing reports it as closed to visitors. Treat it as a research point, not a guaranteed stop on your itinerary.",
+      "status": "closed",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-020",
+      "name": "Filyos Kuş Cenneti",
+      "district": "Çaycuma",
+      "category": "nature",
+      "description_tr": "Filyos çevresinde yalnızca deniz manzarası değil, sulak alan yaşamı da ilginizi çekiyorsa kuş gözlemi için vakit ayırın. Sessizce izlemek ve dürbünle çevreyi taramak ziyaretin en değerli kısmı; göç dönemlerinde görülebilen türler değişir, yuvalama alanlarına yaklaşmayın.",
+      "description_en": "The wetlands around Filyos are worth considering if you enjoy observing birds and quieter natural landscapes. Bring binoculars if you have them and avoid disturbing wildlife.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-021",
+      "name": "Göldağı Tabiat Parkı",
+      "district": "Çaycuma",
+      "category": "nature",
+      "description_tr": "Çaycuma çevresinde orman havası almak, manzaraya bakmak ve şehrin kalabalığından uzaklaşmak isteyenler Göldağı Tabiat Parkı’nı değerlendirebilir. Gezinizi hava durumuna göre planlayın; patika, piknik ve tesis imkânlarının güncel durumunu önceden öğrenin.",
+      "description_en": "Göldağı Nature Park is a woodland escape around Çaycuma. It works as a slower outdoor stop for fresh air, scenery and time away from busy streets.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-022",
+      "name": "Anıt Porsuk Ağacı",
+      "district": "Alaplı",
+      "category": "nature",
+      "description_tr": "Gümeli çevresindeki korunan doğayı ve anıt niteliğindeki porsuk ağacını görmek isteyenler için özel bir gezi noktası. Yol ve hava koşullarını önceden kontrol ederek doğal alana zarar vermeden ziyaret edin.",
+      "description_en": "The monumental yew near Gümeli is a reason to explore Alaplı's protected natural landscape. Plan the approach in advance and follow local conservation rules around the tree.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-023",
+      "name": "Gümeli, Bölüklü ve Bacaklı Yaylaları",
+      "district": "Alaplı",
+      "category": "nature",
+      "description_tr": "Gümeli, Bölüklü ve Bacaklı yaylaları, deniz kıyısından uzaklaşıp Zonguldak’ın yüksek kesimlerini görmek isteyenlere farklı bir manzara sunuyor. Yayla yolları ve hava koşulları hızla değişebildiğinden gündüz saatlerinde, uygun araç ve hazırlıkla gitmek daha güvenli.",
+      "description_en": "The Gümeli, Bölüklü and Bacaklı highlands show a different, upland side of Zonguldak. Expect changing mountain weather and check access conditions before driving up.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-024",
+      "name": "Devrek Bastoncular Çarşısı",
+      "district": "Devrek",
+      "category": "culture",
+      "description_tr": "Devrek’in simgesi hâline gelen el yapımı bastonları yakından incelemek için çarşıya uğrayabilirsiniz. Ahşap işçiliğini ve ustaların ürettiği farklı modelleri görmek isteyenler için alışverişten öte kültürel bir durak.",
+      "description_en": "Devrek's walking-stick bazaar is where the district's well-known craft comes into focus. Look at the carved details and, when possible, speak with makers about how the sticks are produced.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-025",
+      "name": "Madencioğlu Şelalesi",
+      "district": "Devrek",
+      "category": "nature",
+      "description_tr": "Devrek çevresinde su sesini dinlemek ve kısa bir doğa molası vermek istiyorsanız Madencioğlu Şelalesi’ni rotanıza alabilirsiniz. Zeminin ıslak ve kaygan olabileceğini hesaba katın; yağış sonrası dere kenarına fazla yaklaşmadan manzarayı izleyin.",
+      "description_en": "Madencioğlu Waterfall can be a welcome nature break around Devrek, with the sound of moving water as its main draw. Check the route and terrain before visiting.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-026",
+      "name": "Bostandüzü Mesire Alanı",
+      "district": "Devrek",
+      "category": "nature",
+      "description_tr": "Bostandüzü Mesire Alanı, yoğun bir kültür gezisi arasına doğada dinlenme molası eklemek isteyenlere hitap ediyor. Aileyle açık havada zaman geçirmek için düşünülebilir; masa, tuvalet ve diğer hizmetlerin mevcut olduğunu varsaymadan gitmeden önce kontrol edin.",
+      "description_en": "Bostandüzü Recreation Area suits anyone looking for an easy pause outdoors between cultural stops. It is more about relaxing in a green setting than rushing between sights.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-027",
+      "name": "Çanakçılar Özel Müzesi",
+      "district": "Gökçebey",
+      "category": "museum",
+      "description_tr": "Gökçebey’deki Çanakçılar Özel Müzesi, arkeoloji ve etnografya merakı olan ziyaretçilere bölgenin kültürel mirasına başka bir pencereden bakma imkânı verir. Koleksiyonları daha sakin incelemek için zaman ayırın; özel müzede ziyaret saatlerini ve giriş koşullarını önceden öğrenin.",
+      "description_en": "Çanakçılar Private Museum in Gökçebey offers a chance to see collections connected with archaeology and local culture. Check visitor arrangements before making a special journey.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-028",
+      "name": "Herkime Evleri",
+      "district": "Gökçebey",
+      "category": "culture",
+      "description_tr": "Herkime Evleri, Gökçebey’in kırsal mimarisine bakmak isteyenler için dikkat çekici. Yapıların biçimini ve köy dokusunu gözlemleyerek bölgenin geçmişteki yerleşim alışkanlıklarını daha iyi anlayabilirsiniz; özel mülklere izinsiz girmeyin.",
+      "description_en": "Herkime Houses are of interest for their rural architectural character. Observe the buildings respectfully, as access to individual properties may not be open to visitors.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-029",
+      "name": "Süzek Kanyonu Macera Parkuru",
+      "district": "Gökçebey",
+      "category": "nature",
+      "description_tr": "Süzek Kanyonu Macera Parkuru, düz bir sahil yürüyüşünden farklı olarak doğayla daha hareketli zaman geçirmek isteyenlere yönelik bir rota. Parkur koşulları ve olası etkinlikler değişebileceğinden gitmeden önce açık olup olmadığını ve gerekli güvenlik ekipmanını doğrulayın.",
+      "description_en": "Süzek Canyon Adventure Route offers a more active outing than a seaside stroll. Assess the path, weather and your equipment before attempting a canyon walk.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-030",
+      "name": "Filyos Plajı",
+      "district": "Çaycuma",
+      "category": "coast",
+      "description_tr": "Filyos’un Karadeniz kıyısını görmek, sahilde vakit geçirmek ve çevreyi keşfetmek için uğranabilecek bir nokta. Yüzme planı yapıyorsanız hava, dalga ve güvenlik koşullarını güncel olarak kontrol edin.",
+      "description_en": "Filyos Beach is a coastal stop for sea views and time by the sand. Swimming conditions on the Black Sea can change quickly, so check local warnings first.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner",
+        "beaches"
+      ]
+    },
+    {
+      "id": "ZNG-POI-031",
+      "name": "Varagel Tüneli (Fener Tünelleri)",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Zonguldak’ın madencilik ve taşımacılık geçmişinin kent dokusuna bıraktığı izleri görmek isteyenler için ilginç bir durak. Tünel çevresindeki erişim ve güvenlik koşullarını yerinde doğrulayın.",
+      "description_en": "The Varagel (Fener) tunnels are part of the industrial heritage that shaped Zonguldak. They make a compelling stop for those tracing the city's mining and transport history.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-032",
+      "name": "Değirmenağzı Şelaleleri",
+      "district": "Kozlu",
+      "category": "nature",
+      "description_tr": "Kozlu çevresindeki Değirmenağzı Şelaleleri, orman içi yürüyüşle su manzarasını bir araya getirmek isteyenlere uygun bir keşif noktası. Bu geziyi sıradan bir park ziyareti gibi planlamayın; patikaların kayganlaşabileceğini düşünerek sağlam ayakkabı tercih edin.",
+      "description_en": "Değirmenağzı Waterfalls near Kozlu combine woodland scenery with running water. Choose sturdy shoes and check whether paths are suitable after heavy rainfall.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-033",
+      "name": "Ölüce Deniz Feneri",
+      "district": "Karadeniz Ereğli",
+      "category": "coast",
+      "description_tr": "Ölüce Deniz Feneri’ne yönelirken asıl beklentiniz bir fener yapısını ve çevresindeki kıyı görünümünü görmek olmalı. Fotoğraf meraklıları için ilginç bir nokta; fenerin işletme sahasına veya güvenlik nedeniyle kapalı bölümlere girmeyin.",
+      "description_en": "Ölüce Lighthouse is best approached as a coastal landmark and viewpoint rather than an assumed open building. Check the approach and any access restrictions before you go.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner",
+        "beaches"
+      ]
+    },
+    {
+      "id": "ZNG-POI-034",
+      "name": "Filyos Bazalt Sütunları",
+      "district": "Çaycuma",
+      "category": "nature",
+      "description_tr": "Filyos Bazalt Sütunları, kayaların farklı biçimlerde nasıl oluşabildiğini yerinde gözlemlemek isteyenler için ilgi çekici bir jeoloji durağı. Kıyıdaki kayalık alanlarda güvenli mesafeyi koruyun; dalga ve kaygan zemin koşullarını önemseyin.",
+      "description_en": "Filyos Basalt Columns show how rock can form striking geometric shapes. This is a rewarding stop if you enjoy geology and photographing unusual natural textures.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-035",
+      "name": "Çayırköy Mağarası ve Değirmen",
+      "district": "Çaycuma",
+      "category": "cave",
+      "description_tr": "Çayırköy Mağarası ve değirmen izleri, doğal oluşumlarla eski kırsal üretim düzenini aynı gezide düşünmenizi sağlıyor. Mağara bölümlerine izinsiz girmeyin; güzergâhın açık ve güvenli olup olmadığını öğrenerek dışarıdan gözlem ve fotoğraf için plan yapın.",
+      "description_en": "Çayırköy Cave and the old mill traces bring together geology and the history of rural production. Check safe access before exploring the surroundings.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-036",
+      "name": "Danaağzı Tabiat Parkı",
+      "district": "Karadeniz Ereğli",
+      "category": "nature",
+      "description_tr": "Danaağzı Tabiat Parkı, Karadeniz kıyısının doğayla buluştuğu çevrede sakin bir mola arayanlara hitap ediyor. Manzarayı izlemek veya kısa yürüyüş yapmak için düşünebilirsiniz; kıyıda yüzme güvenliği ve parkın güncel kullanım koşullarını ayrıca kontrol edin.",
+      "description_en": "Danaağzı Nature Park offers a quiet break where the wooded landscape approaches the Black Sea coast. It suits visitors looking for scenery rather than a packed sightseeing schedule.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-037",
+      "name": "Güneşli Şelalesi",
+      "district": "Karadeniz Ereğli",
+      "category": "nature",
+      "description_tr": "Güneşli Şelalesi’nin çevresi, şehir merkezinden farklı bir doğal ortam görmek ve su manzarasıyla kısa süre geçirmek isteyenlere alternatif sunuyor. Ulaşım yolu ve yürüyüş zemini konusunda güncel bilgi alın; yağışlı günlerde kaygan kayalardan uzak durun.",
+      "description_en": "Güneşli Waterfall is a nature stop around Ereğli for those who enjoy streams and wooded landscapes. Check trail and weather conditions before leaving the main road.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-038",
+      "name": "İnönü Mağarası",
+      "district": "Karadeniz Ereğli",
+      "category": "cave",
+      "description_tr": "İnönü Mağarası, Ereğli çevresinin doğal ve arkeolojik geçmişine merak duyanlar için önemli bir isim. Burayı düzenli yürüyüş platformları olan turistik bir mağara sanmayın; izin, erişim ve koruma koşulları doğrulanmadan içeri girmeyi planlamayın.",
+      "description_en": "İnönü Cave interests visitors curious about both natural formations and the district's archaeological past. Confirm current access rules before adding it to your route.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-039",
+      "name": "Süzek Deresi Şelaleleri ve Kanyonu",
+      "district": "Gökçebey",
+      "category": "nature",
+      "description_tr": "Süzek Deresi Şelaleleri ve Kanyonu, suyun biçimlendirdiği dar vadileri ve doğal peyzajı görmek isteyen yürüyüş meraklılarına sesleniyor. Ziyaret öncesi güzergâh zorluğunu araştırın; dere seviyesi yükseldiğinde kanyon içine girmek riskli olabilir.",
+      "description_en": "Süzek Stream Waterfalls and Canyon reveal a landscape shaped by flowing water. Expect uneven terrain and plan around weather, water levels and available access.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-040",
+      "name": "Filyos Kalesi",
+      "district": "Çaycuma",
+      "category": "history",
+      "description_tr": "Filyos’un tarihî dokusunu Karadeniz manzarasıyla birlikte görmek isteyenler için bir ziyaret noktası. Kalenin erişime açık bölümlerini ve çevredeki güvenlik uyarılarını dikkate alın.",
+      "description_en": "Filyos Castle brings together a historic landmark and broad coastal scenery. Visit for a sense of the area's past, but verify access and preservation restrictions locally.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    },
+    {
+      "id": "ZNG-POI-041",
+      "name": "Karaelmas Maden Şehitleri Müzesi",
+      "district": "Merkez",
+      "category": "museum",
+      "description_tr": "Karaelmas Maden Şehitleri Müzesi, Zonguldak’ı tanırken madenciliğin yalnızca ekonomik değil insani yönünü de anlamak isteyenler için anlamlı. Maden emekçilerinin hatırasına odaklanan bu durakta acele etmeden gezmek, şehrin hafızasına daha yakından bakmanızı sağlar.",
+      "description_en": "The Karaelmas Mining Martyrs Museum focuses on the human cost of Zonguldak's mining history. It adds an important perspective to a visit centred on the city's coal heritage.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "https://www.zonguldak.bel.tr/",
+      "transport_note_tr": "Belediye ulaşım bilgilerini kontrol et; bu noktaya doğrudan hat doğrulanmadı.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ],
+      "transport_verified": false
+    },
+    {
+      "id": "ZNG-POI-042",
+      "name": "Devrek Baston Müzesi",
+      "district": "Devrek",
+      "category": "museum",
+      "description_tr": "Devrek Baston Müzesi’nde bir bastonun gündelik eşyadan nasıl ustalık eserine dönüştüğünü görmek için zaman ayırın. Bastonun ahşap, biçim ve süsleme özelliklerine dikkat edin; çarşı ziyaretinizle birleştirirseniz Devrek’in el sanatı geleneğini daha iyi kavrarsınız.",
+      "description_en": "Devrek Walking Stick Museum shows how an everyday object becomes a carefully crafted local speciality. The exhibits are most rewarding if you take time to notice the workmanship.",
+      "status": "verify_before_visit",
+      "museum_pass": "unknown",
+      "source": "https://www.visitzonguldak.com/tr/destinasyonlar",
+      "transport_url": "",
+      "transport_note_tr": "Bu nokta için doğrulanmış belediye otobüsü hattı bulunmuyor.",
+      "tags": [
+        "places",
+        "holiday_planner"
+      ]
+    }
+  ]
+}

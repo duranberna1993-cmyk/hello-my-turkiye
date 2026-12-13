@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "slots": 3402,
+    "empty": 3369,
+    "draft": 33
+  },
+  "by_topic": {
+    "places": {
+      "empty": 160,
+      "draft": 2
+    },
+    "holiday_planner": {
+      "empty": 162
+    },
+    "events": {
+      "empty": 160,
+      "draft": 2
+    },
+    "restaurants": {
+      "empty": 160,
+      "draft": 2
+    },
+    "accommodation": {
+      "empty": 160,
+      "draft": 2
+    },
+    "beaches": {
+      "empty": 160,
+      "draft": 2
+    },
+    "transport": {
+      "empty": 160,
+      "draft": 2
+    },
+    "history": {
+      "empty": 160,
+      "draft": 2
+    },
+    "shopping": {
+      "empty": 160,
+      "draft": 2
+    },
+    "education": {
+      "empty": 160,
+      "draft": 2
+    },
+    "medical": {
+      "empty": 160,
+      "draft": 2
+    },
+    "pharmacies": {
+      "empty": 160,
+      "draft": 2
+    },
+    "private_clinics": {
+      "empty": 160,
+      "draft": 2
+    },
+    "dentistry": {
+      "empty": 160,
+      "draft": 2
+    },
+    "psychology": {
+      "empty": 162
+    },
+    "opticians": {
+      "empty": 162
+    },
+    "hearing_aids": {
+      "empty": 162
+    },
+    "economy": {
+      "empty": 160,
+      "draft": 2
+    },
+    "municipality": {
+      "empty": 160,
+      "draft": 2
+    },
+    "sports": {
+      "empty": 160,
+      "draft": 2
+    },
+    "about": {
+      "empty": 161,
+      "draft": 1
+    }
+  },
+  "issues": [],
+  "passed": true
+}

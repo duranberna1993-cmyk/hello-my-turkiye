@@ -1,0 +1,303 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "dentistry",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Diş Sağlığı Rehberi",
+        "summary": "Bartın ve ilçelerindeki diş hekimi muayenehaneleri ve ağız-diş sağlığı merkezlerini inceleyin.",
+        "content": "Bartın ve ilçelerindeki diş hekimi muayenehaneleri ve ağız-diş sağlığı merkezlerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-dentistry-b001",
+            "heading": "Bartın Uzman Diş Kliniği (Özel Bartın Uzman Ağız ve Diş Sağlığı Polikliniği)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Cumhuriyet Cad. Yuvam Apt. No: 23/2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b002",
+            "heading": "Bartın Ağız, Çene Cerrahisi ve Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. İskele Cad. No: 47/A, Kat 1, Daire 2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b003",
+            "heading": "Dt. Elifcan Yaylı Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü, Bülent Ecevit Blv. 17/4, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b004",
+            "heading": "Güven Diş Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü Mah. Şadırvan Cad. No: 34 D: 5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b005",
+            "heading": "Özel Beyaz Ağız ve Diş Sağlığı Polikliniği (Ayşe Elif Aldıraklı Özcan)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Sepetçi Sok. No: 1, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b006",
+            "heading": "Dr. Aydın Şivet Diş Kliniği (Cihat Aydın Şivet)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Rüştiyeler Cad. İş Bankası Binası Kat: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b007",
+            "heading": "Özel Mavi Ağız ve Diş Sağlığı Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Sepetçi Sk. No: 4/b, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b008",
+            "heading": "Dt. Neslihan Can Aydın Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü, Şadırvan Cad. No: 49/3, Seç-Al Market üstü 2. kat, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b009",
+            "heading": "Bartın Yalı Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Gümrük Sk. Belediye Yalı İş Merkezi No: 2F Zemin Kat, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b010",
+            "heading": "Dt. Ethem Çelik",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Atatürk Cad. 13/B, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b011",
+            "heading": "Dt. Necdet Yaraş Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Cumhuriyet Cad. No: 47, Kozcağız, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b012",
+            "heading": "Dt. Mehmet Hamarat Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Karaköy Mah. Kadıoğlu Sok. No: 23/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.disdoktorum.com/",
+          "https://www.bulurum.com/dir/dis-hastaneleri-ve-klinikleri/bartin/",
+          "https://www.bartincenecerrahisi.com/iletisim-harita/",
+          "https://dtelifcanyaylidisklinigi.com/iletisim/",
+          "https://www.guvendis.com.tr/",
+          "https://dentisarea.com/clinics/beyaz-dis-klinik-bartin-ozel-beyaz-dis-klinigi-disci-dis-doktoru",
+          "https://disciler.net/disci/dis-klinigi/bartin/merkez-bartin/ozel-mavi-agiz-ve-dis-sagligi-poliklinigi/",
+          "https://www.doktorsitesi.com/uzmanlik-alanlari/dis-hekimi/bartin",
+          "https://www.doktortakvimi.com/profil/ethem-celik"
+        ]
+      },
+      "en": {
+        "title": "Bartın Dental Health Guide",
+        "summary": "Find dental practices and oral health providers across Bartın and its districts.",
+        "content": "Find dental practices and oral health providers across Bartın and its districts.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-dentistry-b001",
+            "heading": "Bartın Uzman Diş Kliniği (Özel Bartın Uzman Ağız ve Diş Sağlığı Polikliniği)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Cumhuriyet Cad. Yuvam Apt. No: 23/2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b002",
+            "heading": "Bartın Ağız, Çene Cerrahisi ve Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. İskele Cad. No: 47/A, Kat 1, Daire 2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b003",
+            "heading": "Dt. Elifcan Yaylı Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü, Bülent Ecevit Blv. 17/4, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b004",
+            "heading": "Güven Diş Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü Mah. Şadırvan Cad. No: 34 D: 5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b005",
+            "heading": "Özel Beyaz Ağız ve Diş Sağlığı Polikliniği (Ayşe Elif Aldıraklı Özcan)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Sepetçi Sok. No: 1, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b006",
+            "heading": "Dr. Aydın Şivet Diş Kliniği (Cihat Aydın Şivet)",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Rüştiyeler Cad. İş Bankası Binası Kat: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b007",
+            "heading": "Özel Mavi Ağız ve Diş Sağlığı Polikliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Sepetçi Sk. No: 4/b, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b008",
+            "heading": "Dt. Neslihan Can Aydın Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kemerköprü, Şadırvan Cad. No: 49/3, Seç-Al Market üstü 2. kat, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b009",
+            "heading": "Bartın Yalı Diş Kliniği",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Kırtepe Mah. Gümrük Sk. Belediye Yalı İş Merkezi No: 2F Zemin Kat, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b010",
+            "heading": "Dt. Ethem Çelik",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Atatürk Cad. 13/B, Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b011",
+            "heading": "Dt. Necdet Yaraş Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Cumhuriyet Cad. No: 47, Kozcağız, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-dentistry-b012",
+            "heading": "Dt. Mehmet Hamarat Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · dentistry · Karaköy Mah. Kadıoğlu Sok. No: 23/A, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.disdoktorum.com/",
+          "https://www.bulurum.com/dir/dis-hastaneleri-ve-klinikleri/bartin/",
+          "https://www.bartincenecerrahisi.com/iletisim-harita/",
+          "https://dtelifcanyaylidisklinigi.com/iletisim/",
+          "https://www.guvendis.com.tr/",
+          "https://dentisarea.com/clinics/beyaz-dis-klinik-bartin-ozel-beyaz-dis-klinigi-disci-dis-doktoru",
+          "https://disciler.net/disci/dis-klinigi/bartin/merkez-bartin/ozel-mavi-agiz-ve-dis-sagligi-poliklinigi/",
+          "https://www.doktorsitesi.com/uzmanlik-alanlari/dis-hekimi/bartin",
+          "https://www.doktortakvimi.com/profil/ethem-celik"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<section class="hmtz-planner"{{legacy_attributes}} data-hmt-holiday-planner="1" data-hmt-city="{{city_slug}}" lang="{{lang}}" aria-label="{{aria}}">
+  <div class="hmtz-planner-box">
+    <div class="hmtz-intro">
+      <div class="hmtz-kicker"><span class="hmtz-kicker__dot" aria-hidden="true"></span> HELLO MY TÜRKİYE <span class="hmtz-kicker__line" aria-hidden="true"></span> {{city_upper}}</div>
+      <div class="hmtz-intro__row">
+        <div>
+          <h2 id="hmtZFormTitle">{{intro_title}}</h2>
+          <p>{{intro_lead}}</p>
+        </div>
+        <div class="hmtz-stamp" aria-hidden="true"><span>01 — 30</span><small>{{stamp}}</small></div>
+      </div>
+    </div>
+    <div class="hmtz-form-panel">
+      <div class="hmtz-form-heading"><span>{{prefs_label}}</span><span>{{form_step}}</span></div>
+      <form class="hmtz-planner-form" id="hmtZPlannerForm" aria-labelledby="hmtZFormTitle">
+        <div class="hmtz-planner-field"><label for="hmtZCity">{{label_city}}</label><select id="hmtZCity" name="city"><option value="{{city_slug}}">{{city_name}}</option></select></div>
+        <div class="hmtz-planner-field"><label for="hmtZDays">{{label_days}}</label><select id="hmtZDays" name="days">
+          {{day_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZStyle">{{label_style}}</label><select id="hmtZStyle" name="style">
+          {{style_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZAccommodation">{{label_accommodation}}</label><select id="hmtZAccommodation" name="accommodation">
+          {{accommodation_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZBudget">{{label_budget}}</label><select id="hmtZBudget" name="budget">
+          {{budget_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZTransport">{{label_transport}}</label><select id="hmtZTransport" name="transport">
+          {{transport_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZTravelers">{{label_travelers}}</label><select id="hmtZTravelers" name="travelers">
+          {{travelers_options}}
+        </select></div>
+        <div class="hmtz-planner-field"><label for="hmtZInterest">{{label_interest}}</label><select id="hmtZInterest" name="interest">
+          {{interest_options}}
+        </select></div>
+        <div class="hmtz-action-row">
+          <div class="hmtz-action-help"><strong>{{action_help_title}}</strong><span>{{action_help_text}}</span></div>
+          <button class="hmtz-planner-button" id="hmtZCreatePlanBtn" type="submit" aria-controls="hmtZPlanResult">{{button_label}} <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <p class="hmtz-form-footnote">{{footnote}}</p>
+    </div>
+  </div>
+  <p class="hmtz-sr-only" id="hmtZLoadStatus" aria-live="polite">{{load_status}}</p>
+  <div class="hmtz-plan-result" id="hmtZPlanResult" role="region" aria-label="{{result_label}}" tabindex="-1"></div>
+  <p class="hmtz-sr-only" id="hmtZAnnounce" aria-live="polite" aria-atomic="true"></p>
+</section><noscript><p class="hmtz-planner-noscript">{{noscript}}</p></noscript>

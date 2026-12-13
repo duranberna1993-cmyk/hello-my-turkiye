@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "opticians",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Optikler ve Optisyenlik Rehberi",
+        "summary": "Optik mağazası seçerken ruhsat, reçeteye uygunluk, teslim ve satış sonrası koşullarını karşılaştırın.",
+        "content": "Zonguldak’ta gözlük veya optik ürün için mağaza ararken işletmenin güncel adresini ve optisyenlik ruhsatını kontrol edin. Yetki hakkında bilgi için İl Sağlık Müdürlüğü ve Türkiye İlaç ve Tıbbi Cihaz Kurumunun ilgili birimine başvurabilirsiniz.\n\nGözlük yaptıracaksanız reçetenizi yanınıza alın. Cam ve çerçeve seçeneklerinin toplam fiyatını, teslim süresini, ölçü ayarını ve garanti koşullarını ayrı ayrı sorun. Sonradan ayar veya servis gerekirse mağazaya ulaşımınızı da değerlendirin.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Gözlük seçmeden önce",
+            "paragraphs": [
+              "Güncel reçetenizi ve kullanıyorsanız mevcut gözlüğünüzü yanınıza alın. Mağazaya cam seçeneklerini, teslim süresini ve çerçevenin sonradan ayarlanıp ayarlanamayacağını sorun. Kullanım amacınızı anlatmanız teklifi karşılaştırmayı kolaylaştırır."
+            ]
+          },
+          {
+            "heading": "Teslim ve servis",
+            "paragraphs": [
+              "Gözlüğü teslim alırken çerçevenin oturuşunu ve yapılan ayarı mağazada kontrol edin. Garanti belgesi, fatura ve varsa sonraki bakım koşullarını isteyin. Özel cam veya lens siparişinde ürün ve teslim bilgisini yazılı teyit edin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Opticians and Optical Services in Zonguldak",
+        "summary": "Compare optical shops by licensing, prescription fulfilment, delivery and after-sales service.",
+        "content": "When choosing an optical shop in Zonguldak, check its current address and licence. The provincial health directorate and the national medicines and medical devices agency provide information on authorisation.\n\nBring your prescription when ordering glasses. Compare the full price of frames and lenses, delivery time, fitting and warranty terms. Also consider how easily you can return for adjustments or servicing.",
+        "sources": [
+          "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/satis-merkezleri-ve-uygulama-merkezleri",
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Before choosing glasses",
+            "paragraphs": [
+              "Bring your current prescription and existing glasses if you use them. Ask about lens options, delivery times and later frame adjustments. Explaining what you use your glasses for makes it easier to compare offers."
+            ]
+          },
+          {
+            "heading": "Collection and aftercare",
+            "paragraphs": [
+              "When collecting glasses, check the fit and adjustment at the shop. Ask for the warranty, invoice and any aftercare terms. If you order specialised lenses, confirm the product and delivery details in writing."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

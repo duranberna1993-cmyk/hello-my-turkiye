@@ -1,0 +1,22 @@
+﻿topic_key,konu,zonguldak_tr,zonguldak_en,toplam_taslak,oncelik,ziyaretci_ihtiyaci
+places,Gezilecek Yerler,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+holiday_planner,Tatil Planlayıcı,bos,bos,0,Yuksek,"1–30 günlük plan, çocuklu aile, bütçe, ulaşım"
+events,Etkinlik & Deneyimler,bos,bos,0,Yuksek,Tarih doğrulamalı etkinlik ve deneyim
+restaurants,Restoranlar,bos,bos,0,Yuksek,"Gerçek işletme, mutfak, konum, doğrulama"
+accommodation,Konaklama,bos,bos,0,Yuksek,"Gerçek konaklama, erişilebilirlik, rezervasyon"
+beaches,Deniz & Plajlar,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+transport,Ulaşım,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+history,Tarih & Kültür,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+shopping,Alışveriş,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+education,Eğitim,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+medical,Sağlık,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+pharmacies,Eczaneler,bos,bos,0,Yuksek,Resmî nöbetçi eczane bağlantısı; anlık bilgi uydurma
+private_clinics,Özel Klinikler,bos,bos,0,Yuksek,"Ruhsatlı klinik, branş, adres, kaynak"
+dentistry,Diş Sağlığı,bos,bos,0,Yuksek,"Klinik, hizmet, doğrulanmış iletişim"
+psychology,Psikoloji,bos,bos,0,Yuksek,Uzmanlık ve ruhsat bilgisi doğrulama
+opticians,Optikler,bos,bos,0,Yuksek,Doğrulanmış optik işletmeleri
+hearing_aids,İşitme Cihazları,bos,bos,0,Yuksek,Doğrulanmış işitme merkezi ve hizmetleri
+economy,Ekonomi & OSB,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+municipality,Belediyecilik & Projeler,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+sports,Spor,taslak,taslak,2,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle
+about,Hakkında,taslak,bos,1,Tamamlama,Mevcut taslağı derinleştir; kaynak ve yerel ayrıntı ekle

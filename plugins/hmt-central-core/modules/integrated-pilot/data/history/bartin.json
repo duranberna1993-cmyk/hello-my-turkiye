@@ -1,0 +1,520 @@
+{
+  "schema": "hmt-history-city-v1",
+  "province": "bartin",
+  "tr": {
+    "hero_title": "Bartın Tarih ve Kültür Rehberi",
+    "hero_lead": "Antik Parthenios Irmağı ve Amastris’ten Amasra Kalesi’ne, Kurucaşile’nin ahşap tekne tersanelerinden Tel Kırma geleneğine uzanan Bartın tarihini keşfedin.",
+    "intro": "Bartın’ın tarihi; antik Karadeniz liman kentlerini, Amasra’daki kale ve sur mirasını, Bartın Irmağı çevresinde gelişen ticaret kültürünü ve Merkez, Amasra, Ulus ile Kurucaşile’de yaşatılan el sanatlarını bir araya getirir.",
+    "closing": "Bartın’ı gerçekten tanımak; taş surlarını, ahşap tekne tezgâhlarını, ırmak vadisini ve kuşaktan kuşağa aktarılan el sanatlarını bir arada okumaktır.",
+    "sections": [
+      {
+        "heading": "Antik Çağ'da Parthenios Irmağı ve Bartın Adının Kökeni",
+        "paragraphs": [
+          "Bartın'ın adı, antik dönemde kentin içinden geçen ırmağa verilen Parthenios adına dayanır. Bartın Valiliği'nin aktardığı bilgilere göre antik coğrafyacılar bölgeyi \"Parthenia\" olarak anmış, kentin bugünkü adı da bu addan evrilmiştir. Efsaneye göre Parthenios, suların babası sayılan Okeanos'un oğullarından biridir ve adı \"Muhteşem Akan Su\" ya da \"Sular Tanrısı\" anlamıyla açıklanır.",
+          "Bu anlatı bir mitoloji ürünüdür; tarihsel bir olgu olarak değerlendirilmez, ancak bölgenin adını binlerce yıl koruduğunu göstermesi bakımından önemlidir. Bugünkü Bartın Irmağı, Kocaçay ile Kocanaz Çayı'nın Gazhane Burnu'nda birleşmesiyle oluşur; Kocaçay'ın uzunluğu 107 kilometredir ve ırmak yaklaşık 14 kilometrelik bir yatakla Boğaz mevkiinde Karadeniz'e ulaşır. Bartın ilinin Karadeniz kıyısı 59 kilometredir; ırmak bu kıyıda, Boğaz mevkisinde denize kavuşur. Irmağın adı, kentin kimliğinin suyla kurduğu bağı yansıtır: antik kaynaklarda Parthenios, Osmanlı döneminde Bartın olarak anılan akarsu, kıyısındaki yerleşmeye de adını vermiştir."
+        ],
+        "kicker": "ANTİK KARADENİZ",
+        "motif": "scroll",
+        "button": {
+          "label": "İlin tarihçesini incele",
+          "url": "https://www.bartin.gov.tr/bartin-tarihi-ve-cografi-yapisi"
+        },
+        "id": "74-history-001",
+        "image_file": "parthenios-bartin-adinin-kokeni.webp",
+        "is_ai_generated": true,
+        "image_alt": "Parthenios Irmağı, Bartın adının kökeni ve antik kaynakları gösteren temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Amastris'in Kuruluşu: Efsane ile Tarihin Ayrımı",
+        "paragraphs": [
+          "Amasra'nın tarihi, antik Sesamos kentine dayanır. Bartın Valiliği'ne göre kent, M.Ö. 12. yüzyılda Fenike kökenli Sayda kolonicileri tarafından Sesamos adıyla kurulmuş; aynı dönemde bölgede Amasra (Sesamos), Ereğli (Heraklia), Sinop (Sinope) ve Tekkeönü (Kromna) gibi koloni yerleşmeleri ortaya çıkmıştır. Homeros'un İlyada'sında Sesamos, Kytoros, Kromna ve Parthenios adları bölge coğrafyasıyla birlikte anılır.",
+          "Kentin bugünkü adı ise M.Ö. 302-286 yılları arasında bölgeyi yöneten Kraliçe Amastris'e bağlanır. Bartın Ticaret ve Sanayi Odası'nın İl Kültür ve Turizm Müdürlüğü verilerine dayanan tarihçesine göre Amastris, Kromna, Tios ve Kytoros kentlerini birleştirerek bölgenin merkezi haline getirmiş ve kent onun adını almıştır. Kraliçenin ölümüne ilişkin resmî anlatı, oğulları tarafından öldürülmesi ve cesedinin bir gemiyle denize açılarak batırılması yönündedir; bu olayın ayrıntıları antik kaynaklarda farklı biçimlerde aktarılır. Amasra'nın kuruluşuyla ilgili anlatılarda mitolojik öğelerle tarihsel veriler iç içe geçtiği için kentin kökeni incelenirken arkeolojik ve yazılı kanıtlar esas alınmalı, efsaneler tarihsel olgu olarak sunulmamalıdır."
+        ],
+        "kicker": "EFSANE VE KURULUŞ",
+        "motif": "column",
+        "button": null,
+        "id": "74-history-002",
+        "image_file": "amastrisin-kurulusu.webp",
+        "is_ai_generated": true,
+        "image_alt": "Kraliçe Amastris döneminde antik Amastris kentinin kuruluşunu betimleyen temsilî tarihî canlandırma",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Roma ve Bizans Döneminde Amasra",
+        "paragraphs": [
+          "M.Ö. 70 civarında bölge Roma egemenliğine girmiş, Amasra Bithynia-Pontus eyaletinin Pontus bölümünün başkenti olmuştur. Bu dönemde kentin bayındırlığı dikkat çeker: Vali Genç Plinius, İmparator Traianus'a yazdığı mektupta Amastris'i zarif ve bakımlı bir kent olarak över. Kentin kuzeyindeki Kuşkayası, İmparator Claudius (M.S. 41-54) döneminde kayaya oyulmuş anıtsal bir düzenlemedir; resmî kaynaklar bu eseri dünyada benzeri bulunmayan bir Roma anıtı olarak tanımlar. M.S.",
+          "395'te Roma İmparatorluğu'nun bölünmesiyle Amasra Bizans egemenliğine girmiştir. Amasra Kalesi'nin bazı bölümleri Roma dönemine tarihlenir; surlar sonraki yüzyıllarda Cenevizliler ve Osmanlılar tarafından onarılıp kullanılmıştır. Kentteki 9. yüzyıla ait Bizans kilisesi, 1460'taki Osmanlı fethi sırasında Fatih Camii'ne dönüştürülmüştür. Amasra, Roma ve Bizans yüzyıllarında limanı ve konumu sayesinde bölgesel bir merkez olmayı sürdürmüştür. Bu katmanlı miras, kentin Antik Çağ'dan Orta Çağ'a kesintisiz bir yerleşim olduğunu gösterir."
+        ],
+        "kicker": "ROMA VE BİZANS",
+        "motif": "castle",
+        "button": null,
+        "id": "74-history-003",
+        "image_file": "roma-bizans-amasra.webp",
+        "is_ai_generated": true,
+        "image_alt": "Roma ve Bizans döneminde surlarla çevrili Amasra yarımadası ve limanını gösteren temsilî canlandırma",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Ceneviz Ticaret Yolu ve Amasra'nın Liman Kimliği",
+        "paragraphs": [
+          "1261-1460 yılları arasında Amasra, Karadeniz'deki Ceneviz ticaret kolonilerinden biriydi. Bartın Ticaret ve Sanayi Odası'nın İl Kültür ve Turizm Müdürlüğü verilerine dayanan tarihçesine göre kent, bu dönemde Cenevizlilerin bölgedeki önemli liman üslerinden biri olarak işlev gördü; kalenin surları Cenevizliler tarafından onarıldı ve kullanıldı. Ceneviz ticaret yolu, 11. ile 15.",
+          "yüzyıllar arasında Akdeniz'i Karadeniz'e bağlayan bir ticaret ağıydı. Bu ağ üzerindeki kaleler ve surlu yerleşmeler arasında Yoros, Galata Kulesi, Amasra, Sinop, Akçakoca, Foça ve Çandarlı sayılır; Amasra bu zincirde Karadeniz'in ticari merkezlerinden biri olarak anılır. Amasra Kalesi, \"Ceneviz Ticaret Yolu'nda Akdeniz'den Karadeniz'e Kadar Kale ve Surlu Yerleşimleri\" adlı dosya kapsamında UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır. Bu statü, kalenin Dünya Mirası ilan edildiği anlamına gelmez; geçici liste yalnızca alanın kalıcı listeye aday gösterildiğini ifade eder. Ceneviz dönemi, Amasra'nın çok uluslu bir liman kenti kimliğinin önemli bir parçası olarak görülür."
+        ],
+        "kicker": "DENİZ TİCARETİ",
+        "motif": "ship",
+        "button": null,
+        "id": "74-history-004",
+        "image_file": "ceneviz-amasra-liman.webp",
+        "is_ai_generated": true,
+        "image_alt": "Ceneviz ticaret yolları ve Amasra liman kimliğini anlatan temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Amasra Kalesi'nin İki Kütlesi: Sormagir ve Zindan Surları",
+        "paragraphs": [
+          "Amasra Kalesi, ilçe merkezinin iskeletini oluşturan yarımada üzerinde, birbirine bir köprüyle bağlanan iki ana kütleden oluşur. Kültür ve Turizm Bakanlığı Kültür Portalı'ndaki tanıma göre bu kütlelerden biri Boztepe'deki Sormagir Kalesi, diğeri Zindan Kalesi'dir; iki kütle Boztepe Kemeri olarak da anılan Kemere Köprüsü ile birleşir. Kale, Cenevizliler döneminde de kullanılmış ve 14. ile 15. yüzyıllarda ciddi onarımlar görmüştür.",
+          "Doğu surları 65 metre, üzerinde sekiz burç bulunan güney surları 300 metre kadardır; Kemere Köprü'den itibaren kuzey surlarının büyük bölümü yıkılmıştır. Sormagir Kalesi'nin kuzey ve kuzeybatısı denize çok dik bir yar halinde indiği için bu kesimde sur yapılmamıştır. Duvarlarda yer yer kule boşlukları, iç taksimatlar, Cenova armaları ile Eros, Medusa, kartal ve öküzbaşı gibi figürler görülür. Yarımada, Tekke Tepesi, Küçük Ada, Boztepe ve Zindan adalarının alüvyal alana bağlanmasıyla oluşmuştur; batıdaki küçük liman ile doğudaki büyük liman kalenin iki yanında uzanır. Kale içinde Fatih Camii, şapel ve bedesten kalıntısı gibi yapılar bulunur. Kalenin ilk kuruluş tarihi açılan kaynaklarda net biçimde verilmez; bugün görülen surların büyük ölçüde Ceneviz ve Osmanlı dönemlerini yansıttığı söylenebilir."
+        ],
+        "kicker": "KIYI SAVUNMASI",
+        "motif": "castle",
+        "button": {
+          "label": "Amasra Kaymakamlığı",
+          "url": "https://www.amasra.gov.tr/"
+        },
+        "id": "74-history-005",
+        "image_file": "amasra-kalesi-sormagir-zindan.webp",
+        "is_ai_generated": true,
+        "image_alt": "Amasra Kalesi'nin Sormagir ve Zindan surlarını Kemere Köprüsü ile gösteren temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "1460 Fethi: Fatih Sultan Mehmet'in Amasra Seferi",
+        "paragraphs": [
+          "Amasra'nın Osmanlı topraklarına katılması, Fatih Sultan Mehmet'in Kuzey Anadolu seferinin parçasıdır. Bartın Valiliği'nin tarih sayfasına göre seferin hedefi Amasra, Kastamonu ve Sinop'tu; donanma Mehmet Paşa komutasında hareket etti. İsfendiyaroğulları Beyi İsmail Bey, Fatih'e hediyeler göndererek bağlılığını bildirdi. Fatih, Ekim ayında Bartın'a gelerek ordugâhını bugünkü Orduyeri'ne kurdu ve Ceneviz Senyoru'ndan Amasra'yı kan dökülmeden teslim aldı. Böylece 1261'den beri Ceneviz kolonisi olan kent, 1460'ta Osmanlı egemenliğine girdi.",
+          "Bölge daha önce 1392'de Osmanlı yönetimine geçmiş, 1402 Ankara Savaşı'ndan sonra beyliklerin eline bırakılmıştı; 1460-1461 seferleri Osmanlı yönetimini kalıcı kıldı. Fetih sırasında kale içindeki 9. yüzyıldan kalma Bizans kilisesi camiye çevrildi; bugünkü Fatih Camii bu yapıdır. Amasra Belediyesi'nin tarih sayfası fetih tarihini Ekim 1460 olarak verir. Aynı sayfada aktarılan ve rivayet olarak nitelenen anlatıya göre Fatih, Amasra'yı görünce \"Lala, lala! Çeşm-i Cihan bu mu ola!\" demiştir; bu söz yaygın bir gelenek olarak aktarılır, belgeli bir kayda dayandığı gösterilmemiştir."
+        ],
+        "kicker": "OSMANLI FETHİ",
+        "motif": "amphora",
+        "button": null,
+        "id": "74-history-006",
+        "image_file": "amasra-1460-fethi.webp",
+        "is_ai_generated": true,
+        "image_alt": "1460 yılında Fatih Sultan Mehmet'in Amasra seferini betimleyen temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Osmanlı'dan Cumhuriyet'e Amasra'nın İdari Statüsü",
+        "paragraphs": [
+          "Amasra, Osmanlı döneminde bir kaza, yani ilçe olarak yönetildi. Bartın Valiliği'nin tarih sayfası, \"Osmanlı döneminde ilçe iken Cumhuriyetle birlikte bucak statüsüne düşürülen Amasra\"nın 1987 yılında yeniden ilçe olduğunu belirtir. Kentin bağlı olduğu idari çerçeve dönem dönem değişti: 1460-1692 arasında Bolu Sancağı, 1692-1811 arasında voyvodalık, 1811'den sonra Kastamonu Vilayeti'ne bağlı Bolu Sancağı. 1867'de Bartın kaza statüsü kazandı ve 1876'da belediye teşkilatı kuruldu; Amasra bu yapı içinde küçük bir kıyı kazası olarak varlığını sürdürdü.",
+          "Cumhuriyet'in ilk yıllarında Bartın, 1924'te Zonguldak iline bağlı bir ilçe oldu ve Amasra bu ilçeye bağlandı. Amasra 1987'de yeniden ilçe statüsü aldı; 1991'de Bartın il olunca yeni ilin dört ilçesinden biri oldu. Bu süreç, küçük bir liman kentinin idari statüsünün dönem dönem daralıp genişlediğini gösterir. Açılan kaynaklarda Amasra'nın Osmanlı dönemindeki nüfusu, mahalleleri ve ekonomisine ilişkin ayrıntılı veri bulunmaz; bu nedenle dönem, idari çerçeve üzerinden anlatılmıştır."
+        ],
+        "kicker": "İDARİ TARİH",
+        "motif": "museum",
+        "button": null,
+        "id": "74-history-007",
+        "image_file": "amasra-idari-statu.webp",
+        "is_ai_generated": true,
+        "image_alt": "Osmanlı'dan Cumhuriyet'e Amasra'nın idari statüsündeki dönüşümü özetleyen temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Oniki Divan'dan Belediyeye: Bartın'ın Pazar Merkezi Olarak Yükselişi",
+        "paragraphs": [
+          "Bartın adının kökeni, antik dönemde ırmağa verilen Parthenios adına dayandırılır; yöreye Parthenia dendiği ve adın zamanla Bartın'a dönüştüğü belirtilir. Kentin çekirdeği, Kocaçay ile Kocanaz'ın Gazhane Burnu'nda birleştiği, denize yakın alanda gelişmiştir. Ancak Bartın'ın bir yerleşme ve pazar merkezi olarak öne çıkması Osmanlı'nın son yüzyıllarına denk gelir. Bartın Valiliği'nin tarih sayfasına göre kent, çevresindeki divanların ürünlerinin toplandığı bir pazar merkeziydi ve \"Oniki Divan\" adıyla anılan bir örgütlenmeye sahipti. 1867'de kaza, yani ilçe statüsü kazanan Bartın'da 1876'da belediye teşkilatı kuruldu.",
+          "Bu iki adım, Tanzimat sonrası taşra yönetiminin yeniden düzenlendiği dönemde kentin idari ağırlığının arttığını gösterir. Yöre 1692-1811 arasında voyvodalıkla yönetildi; 1811'den sonra Kastamonu Vilayeti'ne bağlı Bolu Sancağı içinde yer aldı. Kentin 19. yüzyıldaki nüfusu ve ticaret hacmi açılan kaynaklarda ayrıntılı biçimde verilmez; dönem, idari düzenlemeler üzerinden izlenebilmektedir. Yine de Oniki Divan düzeni ile 1867 kazası ve 1876 belediyesi, Bartın'ın çevresindeki kırsal alanın merkezi haline geldiğini göstermesi bakımından önemlidir."
+        ],
+        "kicker": "PAZAR VE KENT",
+        "motif": "book",
+        "button": null,
+        "id": "74-history-008",
+        "image_file": "oniki-divan-bartin-pazar.webp",
+        "is_ai_generated": true,
+        "image_alt": "Oniki Divan'dan belediyeye Bartın'ın pazar merkezi olarak yükselişini anlatan temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Bartın'da Ormancılığın Kurumsallaşması: 1943 Orman İşletmesi",
+        "paragraphs": [
+          "Bartın'da ormancılığın kurumsal bir kimlik kazanması Cumhuriyet dönemine denk gelir. Orman Genel Müdürlüğü'nün yayımladığı kurum tarihine göre Bartın Orman İşletme Müdürlüğü 1943 yılında kurulmuş, kuruluş yıllarında Bolu Orman Bölge Müdürlüğüne bağlı olarak çalışmıştır. 1967 yılında Zonguldak Orman Bölge Müdürlüğü kurulunca Bartın, bu bölge müdürlüğüne bağlı dokuz orman işletme müdürlüğünden biri olmuştur.",
+          "Bugün müdürlük bünyesinde Amasra, Arıt, Bartın, Dumanlı, Günye, Gölderesi, Hasankadı, İnkum, Kozcağız, Kurucaşile ve Yenihan olmak üzere on bir orman işletme şefliği, bir kadastro şefliği, on bir koruma merkezi, iki satış deposu ve iki yangın gözetleme kulesi bulunur. Bu yapı, orman işlerinin yalnız ağaç kesimi değil; kadastro, koruma, satış ve yangın gözetleme gibi başlıklarla örgütlendiğini gösterir. Bartın ekonomisinde orman ürünleri ve mobilyanın önde gelen sektörler arasında sayılması, bu kurumsal geçmişin günümüze uzanan sonucu olarak değerlendirilebilir. Kurum tarihi, 1943 öncesinde yöredeki ormancılık faaliyetlerinin ayrıntısını vermez; bu nedenle anlatı, kuruluş sonrası dönemle sınırlı tutulmuştur."
+        ],
+        "kicker": "ORMANCILIK MİRASI",
+        "motif": "leaf",
+        "button": null,
+        "id": "74-history-009",
+        "image_file": "bartin-1943-orman-isletmesi.webp",
+        "is_ai_generated": true,
+        "image_alt": "1943 Orman İşletmesi ile Bartın'da ormancılığın kurumsallaşmasını anlatan temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Amasra Taşkömürü: 1848'de Başlayan Madencilik Tarihi",
+        "paragraphs": [
+          "Amasra, Türkiye'nin tek taşkömürü havzası olarak tanımlanan Zonguldak havzasının doğu ucunda yer alır. Türkiye Taşkömürü Kurumu'nun Amasra Taşkömürleri İşletme Müessesesi sayfasındaki kurum tarihine göre Amasra Karboniferi'ndeki ilk üretim faaliyetleri 1848 yılında başlamıştır. Özel kişilerce açılan altı ocakta sürdürülen üretim, aralıklarla 1940 yılına kadar devam etmiştir. Saha 1953 yılında E.K.İ.'ye devredilmiş ve Tarlaağzı Köyü'nde devlet sermayesiyle kurulan ilk ocak faaliyete başlamıştır.",
+          "1965'te Demirci Deresi galerisi, 1973'te EKİ Amasra Bölge Müdürlüğü devreye girmiş; 1 Ocak 1984'te TTK Amasra Taşkömürleri İşletme Müessesesi kurulmuştur. Müessesenin ruhsat sahası yaklaşık 49 kilometrekare, Amasra-A sahası 13,5 kilometrekare olup eksi 400 kotuna kadar uzanır. Bu kronoloji, kömür madenciliğinin özel girişimle başlayıp devlet işletmeciliğine geçtiği bir süreci gösterir. Kurum sayfası, 1848 öncesi arama faaliyetlerine ilişkin ayrıntı vermez; havzanın jeolojik olarak Birinci Jeolojik Zamanda oluştuğu ise Amasra'nın tanıtımında belirtilir."
+        ],
+        "kicker": "MADENCİLİK TARİHİ",
+        "motif": "gem",
+        "button": null,
+        "id": "74-history-010",
+        "image_file": "amasra-taskomuru-1848.webp",
+        "is_ai_generated": true,
+        "image_alt": "1848'de başlayan Amasra taşkömürü madenciliği tarihini anlatan temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Kurucaşile: Kromna Adlı Antik Kentten Ahşap Tekne Tersanelerine",
+        "paragraphs": [
+          "Kurucaşile'nin tarihi, kaynaklarda üç bin yıl öncesine götürülür. Bartın Valiliği'nin ilçe tanıtımına göre ilçede ilkçağda, başta Fenikeliler olmak üzere Miletos'lu ve Megaralı gemiciler tarafından kurulan Kromna adında bir site bulunuyordu. Yöre Roma, Bizans ve Ceneviz hâkimiyetlerinden sonra Türk yönetimine geçti; bölgede görülen ilk Türk komutanı, Kutalmışoğlu Süleyman Bey'in komutasındaki Kara Tiğin'dir. Yıldırım Bayezid 1395'te bölgeyi Candaroğullarından alarak Osmanlı topraklarına katmıştır.",
+          "İlçe bugün 159 kilometrekarelik yüzölçümünün yüzde kırkı ormanla kaplı, dar tarım alanlarına sahip bir kıyı yerleşmesidir. Bartın Ticaret ve Sanayi Odası'nın ekonomi sayfası, Kurucaşile'nin Kapısuyu ve Tekkeönü tersanelerinde ahşap tekne yapımının sürdüğünü belirtir. Bu bilgi, ilçede tekne üretiminin yaşayan bir zanaat olduğunu gösterir; ancak tersanelerin ne zaman kurulduğu açılan kaynaklarda yer almaz. Kromna adının ve antik gemicilerin bıraktığı denizcilik geleneğinin bugünkü tekne yapımıyla doğrudan bağı da belgelenmiş değildir."
+        ],
+        "kicker": "YAŞAYAN ZANAAT",
+        "motif": "ship",
+        "button": null,
+        "id": "74-history-011",
+        "image_file": "kurucasile-kromna-tersane.webp",
+        "is_ai_generated": true,
+        "image_alt": "Antik Kromna'dan ahşap tekne tersanelerine Kurucaşile tarihini anlatan temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "1991: 3760 Sayılı Kanunla Bartın'ın İl Olması",
+        "paragraphs": [
+          "Bartın, 1924'ten 1991'e kadar Zonguldak iline bağlı bir ilçe olarak yönetildi. Bartın Valiliği'nin tarih sayfasına göre kent, 28 Ağustos 1991 tarihli ve 3760 sayılı Kanun'la il statüsü kazandı; uygulama 7 Eylül 1991'de yürürlüğe girdi. Yeni il, merkez ilçeyle birlikte Amasra, Kurucaşile ve Ulus ilçelerinden oluştu. Bu ilçelerin ikisi il olmadan önce kurulmuştu: Ulus 1944'te, Kurucaşile 1957'de ilçe statüsü almış, Amasra ise 1987'de yeniden ilçe olmuştu.",
+          "Valiliğin verdiği bilgiye göre Bartın'da ayrıca Kozcağız, Kumluca, Abdipaşa ve Hasankadı beldeleri, toplam sekiz belediye ve 258 köy bulunuyordu. İl oluşu, yönetim merkezinin Zonguldak'tan ayrılarak kendi valiliğine, il özel idaresine ve il müdürlüklerine kavuşması anlamına geliyordu. 1991 düzenlemesi, Bartın'ın Osmanlı'dan beri süren kaza kimliğinin ardından idari bakımdan en üst basamağa çıktığı adım olarak değerlendirilebilir. Kaynaklar, il oluş sürecinin gerekçeleri ve Meclis görüşmelerine ilişkin ayrıntı vermez."
+        ],
+        "kicker": "İL OLUŞ SÜRECİ",
+        "motif": "scroll",
+        "button": null,
+        "id": "74-history-012",
+        "image_file": "bartin-1991-il-olmasi.webp",
+        "is_ai_generated": true,
+        "image_alt": "1991 yılında 3760 sayılı kanunla Bartın'ın il oluşunu özetleyen temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Ulus'un Tarihi ve Adının Kökenine İlişkin Açıklamalar",
+        "paragraphs": [
+          "Ulus, Bartın'ın güneyinde, denizden uzak bir ilçedir. Bartın Valiliği'nin ilçe tanıtımına göre Ulus'un tarihi milattan önce 3000 yıllarına kadar götürülür. Milattan önce 800 ile 2000 yılları arasında bölgeye önce doğudan, sonra batıdan akınlar ve göçler olmuş; Hititler ile çağdaşı Gasgolar bu bölgede uzun süre barınmıştır. Anadolu Selçukluları döneminde Ulus, Candaroğlu Beyliği'nin sınırları içinde kaldı ve Osmanlı döneminde küçük bir yerleşme olarak varlığını sürdürdü.",
+          "İlçenin adı, kaynakta yaygın bir açıklamayla \"üleşmek\" fiilinden türeyen \"ülüş\" sözcüğüne, oradan da Moğolcada bir ülkenin şehzadeye verilen parçasını anlatan \"ulus\" kelimesine bağlanır. Ulus, Osmanlı idari düzeninde Safranbolu'ya bağlı bir nahiye idi; 8 Ağustos 1944'te ilçe statüsü kazanarak Zonguldak'a bağlandı, 1991'de Bartın il olunca bu ile geçti. İlçe 713 kilometrekarelik alana ve yaklaşık 200 metre rakıma sahiptir. Açılan kaynaklarda Arıt'ın ayrı bir tarihçesi bulunmaz; Arıt adı yalnızca orman işletme şeflikleri arasında geçer."
+        ],
+        "kicker": "İLÇE HAFIZASI",
+        "motif": "castle",
+        "button": null,
+        "id": "74-history-013",
+        "image_file": "ulus-tarihi-adi.webp",
+        "is_ai_generated": true,
+        "image_alt": "Ulus'un tarihi ve adının kökenine ilişkin açıklamaları özetleyen temsilî tarihî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Bartın Evleri: Ahşap, Taş ve Kayrakla Örülen Sivil Mimarlık",
+        "paragraphs": [
+          "Bartın evleri, Osmanlı sivil mimarlık geleneğinin Batı Karadeniz'deki örnekleri arasında sayılır. Kültür ve Turizm Bakanlığı Kültür Portalı'ndaki tanıtıma göre bu evlerde yer yer Art Nouveau ve Barok etkiler görülür. Evler genellikle iki katlıdır; alt kat taş, üst kat ahşap malzemeyle inşa edilmiştir. Bahçeler \"daraba\" adı verilen çitlerle çevrilir, girişler \"gulluk\" denilen kapı düzeniyle sağlanır.",
+          "Avlularda kayrak taşıyla döşeli yollar, taş kuyular, giyotin ve yuvarlak pencereler dikkat çeker; saçak altlarında \"kuşluk\" adı verilen silmeler bulunur. Evin iç düzeninde \"dışar\" denilen sofa ile \"içer\" odaları ayrılır; \"yük dolabı\", \"hamam\", \"ocak\", \"hergil dolabı\" ve \"hum içer\" gibi mekânlar geleneksel yaşayışın izlerini taşır. Bu öğeler, Bartın evlerinin yalnız barınma değil, üretim ve misafirlik düzenini de barındıran bir mimari anlayışa dayandığını gösterir. Tanıtım metni, \"Mitolojiden Gezginlere Bartın Kültür ve Turizm Envanteri\" adlı yayına dayanır. Açılan kaynak, evlerin yapım tarihleri ve sayıları konusunda ayrıntı vermez."
+        ],
+        "kicker": "SİVİL MİMARİ",
+        "motif": "museum",
+        "button": null,
+        "id": "74-history-014",
+        "image_file": "bartin-evleri-mimarlik.webp",
+        "is_ai_generated": true,
+        "image_alt": "Ahşap, taş ve kayrakla örülen geleneksel Bartın evleri sivil mimarisini anlatan temsilî infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      },
+      {
+        "heading": "Tel Kırma: Osmanlı Geleneğinden Bugüne Tel İşleme Sanatı",
+        "paragraphs": [
+          "Tel kırma, ince gümüş ya da bakır tellerin kesilerek kumaş üzerine işlenmesiyle yapılan geleneksel bir el sanatıdır. Amasra Belediyesi'nin tanıtım sayfasına göre tekniğin kökeni Osmanlı dönemine kadar götürülür. İşlemede teller \"kırma\" adı verilen biçimde kısa parçalara ayrılarak kumaşa tutturulur; bu nedenle zanaatın adı da bu işlemden gelir. Tel kırma yalnız Bartın ve çevresinde değil, Karadeniz bölgesinin başka kesimlerinde ve İç Anadolu'da da farklı tekniklerle uygulanır.",
+          "İşlemeler genellikle siyah ve lacivert gibi koyu renkli kumaşlar üzerine yapılır; açık renk zeminlerde telin parlaklığı daha az görünür. Ürünler arasında gelin başörtüleri ve bindallılar, masa örtüleri, giysiler ve hediyelik eşyalar sayılır. Bu kullanım alanları, tel kırmayı hem gündelik hem törensel bir zanaat olarak konumlandırır. Tanıtım sayfası, tekniğin Bartın'a ne zaman geldiğine ve ilk ustalarına ilişkin tarihsel bilgi vermez. Bu nedenle kayıt, zanaatın yöredeki varlığını ve bugünkü üretimini konu alır; kökenine dair kesin bir tarih ileri sürmez."
+        ],
+        "kicker": "GELENEKSEL EL SANATI",
+        "motif": "book",
+        "button": {
+          "label": "Bartın gezi noktaları",
+          "url": "__PLACES_CANONICAL__"
+        },
+        "id": "74-history-015",
+        "image_file": "tel-kirma-sanati.webp",
+        "is_ai_generated": true,
+        "image_alt": "Osmanlı geleneğinden bugüne Bartın Tel Kırma el işleme sanatını anlatan temsilî kültürel infografik",
+        "image_caption": "Temsilî tarihî canlandırma; gerçek arşiv fotoğrafı değildir."
+      }
+    ],
+    "sources": [
+      "https://www.bartin.gov.tr/bartin-tarihi-ve-cografi-yapisi",
+      "https://www.bartin.gov.tr/amasra",
+      "https://bartintso.org.tr/bartin-tarihce",
+      "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-kalesi",
+      "https://www.ogm.gov.tr/zonguldakobm/kurulusumuz/bartin-orman-isletme-mudurlugu",
+      "https://www.taskomuru.gov.tr/ttk/amasra-t-i-m/",
+      "https://www.bartin.gov.tr/kurucasile",
+      "https://www.bartin.gov.tr/ulus",
+      "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/bartin-evler",
+      "https://amasra.com.tr/bartin-tel-kirmasi-nedir/"
+    ],
+    "hero": {
+      "image_file": "bartin-tarih-kultur-kapak.webp",
+      "alt": "Amasra Kalesi, Kemere Köprüsü ve Bartın kıyı tarihini yansıtan manzara"
+    }
+  },
+  "en": {
+    "hero_title": "Bartın History and Culture Guide",
+    "hero_lead": "Trace Bartın’s story from the ancient Parthenios River and Amastris to Amasra Castle, wooden boatbuilding in Kurucaşile, and traditional Tel Kırma.",
+    "intro": "Bartın’s heritage brings together ancient Black Sea port cities, Ottoman coastal fortresses, river trade along the Bartın Irmağı, and living crafts preserved in Merkez, Amasra, Ulus, and Kurucaşile.",
+    "closing": "Understanding Bartın means reading its stone fortresses, wooden boatyards, river valley, and living handicrafts together.",
+    "sections": [
+      {
+        "heading": "The Parthenios River in Antiquity and the Origin of the Name Bartın",
+        "paragraphs": [
+          "The name Bartın derives from Parthenios, the name given in antiquity to the river that flows through the city. According to the Bartın Governorship, ancient geographers called the region \"Parthenia\", and the town's present name evolved from that word. In legend Parthenios is one of the sons of Oceanus, father of the waters, and his name is explained as \"Magnificently Flowing Water\" or \"God of Waters\". This is a mythological tale, not a historical fact, yet it matters as evidence that the region has kept its name for thousands of years.",
+          "Today's Bartın River is formed where the Kocaçay and the Kocanaz meet at Gazhane Burnu. The Kocaçay is 107 kilometres long, and the river reaches the Black Sea after a further stretch of about 14 kilometres at a spot known as Boğaz. The province of Bartın has 59 kilometres of Black Sea coastline, and the river meets the sea on this coast at Boğaz. The river's name reflects the bond between the city and its water: Parthenios in ancient sources, Bartın in Ottoman times, the stream gave its name to the settlement on its banks."
+        ],
+        "kicker": "ANCIENT BLACK SEA",
+        "motif": "scroll",
+        "button": {
+          "label": "Explore province history",
+          "url": "https://www.bartin.gov.tr/bartin-tarihi-ve-cografi-yapisi"
+        },
+        "id": "74-history-001",
+        "image_file": "parthenios-bartin-adinin-kokeni-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic showing the Parthenios River and the origin of the name Bartın",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The Founding of Amastris: Separating Legend from History",
+        "paragraphs": [
+          "Amasra's history goes back to the ancient city of Sesamos. According to the Bartın Governorship, the city was founded in the 12th century BC under the name Sesamos by Phoenician colonists from Sidon, and in the same period colonial settlements such as Amasra (Sesamos), Ereğli (Herakleia), Sinop (Sinope) and Tekkeönü (Kromna) appeared in the region. Homer's Iliad mentions Sesamos, Kytoros, Kromna and Parthenios together with the geography of the area.",
+          "The city's present name is linked to Queen Amastris, who ruled the region between 302 and 286 BC. According to the history published by the Bartın Chamber of Commerce and Industry, based on data from the Provincial Directorate of Culture and Tourism, Amastris united the cities of Kromna, Tios and Kytoros, made the place the centre of the region, and the city took her name. The official account of her death says that she was killed by her sons and that her body was carried out to sea on a ship and sunk; the details are told differently in ancient sources. Because legend and historical record are intertwined in the story of Amasra's foundation, archaeological and written evidence should be the basis of any inquiry, and legends should not be presented as fact."
+        ],
+        "kicker": "FOUNDATION & MYTH",
+        "motif": "column",
+        "button": null,
+        "id": "74-history-002",
+        "image_file": "amastrisin-kurulusu.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical illustration depicting the founding of ancient Amastris under Queen Amastris",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Amasra in the Roman and Byzantine Eras",
+        "paragraphs": [
+          "Around 70 BC the region came under Roman rule, and Amasra became the capital of the Pontic part of the province of Bithynia-Pontus. The city's prosperity in this period is well documented: in a letter to the Emperor Trajan, the governor Pliny the Younger praised Amastris as an elegant and well-kept city. Kuşkayası, north of the town, is a monumental arrangement carved into the rock in the reign of Claudius (AD 41-54); official sources describe it as a Roman monument without parallel in the world. When the Roman Empire was divided in AD 395, Amasra passed into Byzantine hands.",
+          "Parts of Amasra Castle date from the Roman period; its walls were repaired and used by the Genoese and the Ottomans in later centuries. The ninth-century Byzantine church in the town was converted into the Fatih Mosque during the Ottoman conquest of 1460. Throughout the Roman and Byzantine centuries Amasra remained a regional centre thanks to its harbour and position. This layered heritage shows that the city has been continuously inhabited from antiquity into the Middle Ages."
+        ],
+        "kicker": "ROMAN & BYZANTINE",
+        "motif": "castle",
+        "button": null,
+        "id": "74-history-003",
+        "image_file": "roma-bizans-amasra.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical illustration of the fortified Amasra peninsula and harbour in the Roman and Byzantine eras",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The Genoese Trade Route and Amasra's Identity as a Port",
+        "paragraphs": [
+          "Between 1261 and 1460 Amasra was one of the Genoese trading colonies on the Black Sea. According to the history published by the Bartın Chamber of Commerce and Industry, based on data from the Provincial Directorate of Culture and Tourism, the town served in this period as one of the Genoese network's important port bases, and the castle walls were repaired and used by the Genoese. The Genoese trade route was a commercial network linking the Mediterranean to the Black Sea between the 11th and 15th centuries.",
+          "The castles and walled settlements along it include Yoros, the Galata Tower, Amasra, Sinop, Akçakoca, Foça and Çandarlı; Amasra is named in this chain as one of the Black Sea's commercial centres. Amasra Castle was entered on UNESCO's Tentative List of World Heritage within the dossier \"Castles and Walled Settlements along the Genoese Trade Route from the Mediterranean to the Black Sea\". This status does not mean the castle has been declared a World Heritage Site; the tentative list only indicates that the site has been nominated as a candidate for the permanent list. The Genoese period is regarded as an essential part of Amasra's identity as a multi-ethnic port town."
+        ],
+        "kicker": "MARITIME TRADE",
+        "motif": "ship",
+        "button": null,
+        "id": "74-history-004",
+        "image_file": "ceneviz-amasra-liman-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic illustrating Genoese trade routes and Amasra's port identity",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The Two Masses of Amasra Castle: the Sormagir and Zindan Walls",
+        "paragraphs": [
+          "Amasra Castle consists of two main masses connected by a bridge on the peninsula that forms the skeleton of the district centre. According to the description on the Culture Portal of the Ministry of Culture and Tourism, one of these masses is the Sormagir Castle on Boztepe and the other is the Zindan Castle; the two are joined by the Kemere Bridge, also known as the Boztepe Arch. The castle was also used in the Genoese period and underwent serious repairs in the 14th and 15th centuries. The eastern walls are 65 metres long, the southern walls, which carry eight bastions, about 300 metres; from the Kemere Bridge onwards much of the northern wall has collapsed.",
+          "Because the north and north-west sides of the Sormagir Castle drop to the sea as a very steep cliff, no wall was built on that section. The walls show tower recesses, internal subdivisions, Genoese coats of arms and figures such as Eros, Medusa, an eagle and an ox head. The peninsula was formed when the islets of Tekke Tepesi, Küçük Ada, Boztepe and Zindan were joined to the alluvial shore; the small harbour to the west and the large harbour to the east lie on either side of the castle. Inside the castle stand structures such as the Fatih Mosque, a chapel and the remains of a bedesten. The opened sources do not state clearly when the castle was first founded; the walls visible today may be said largely to reflect the Genoese and Ottoman periods."
+        ],
+        "kicker": "COASTAL DEFENCE",
+        "motif": "castle",
+        "button": {
+          "label": "Amasra District Governorate",
+          "url": "https://www.amasra.gov.tr/"
+        },
+        "id": "74-history-005",
+        "image_file": "amasra-kalesi-sormagir-zindan-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic of Amasra Castle's Sormagir and Zindan walls linked by Kemere Bridge",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The Conquest of 1460: Mehmed the Conqueror's Amasra Campaign",
+        "paragraphs": [
+          "Amasra's incorporation into Ottoman territory was part of Mehmed the Conqueror's campaign in northern Anatolia. According to the history page of the Bartın Governor's Office, the campaign's targets were Amasra, Kastamonu and Sinop, and the fleet set out under the command of Mehmet Pasha. İsmail Bey, ruler of the İsfendiyaroğulları, sent gifts to Mehmed and declared his loyalty. Mehmed came to Bartın in October, pitched his camp at what is now Orduyeri, and received Amasra from the Genoese lord without bloodshed. The town, a Genoese colony since 1261, thus passed into Ottoman hands in 1460.",
+          "The region had first come under Ottoman rule in 1392 and had been left to the principalities after the Battle of Ankara in 1402; the campaigns of 1460-1461 made Ottoman rule permanent. During the conquest the 9th-century Byzantine church inside the castle was converted into a mosque; this is the present Fatih Mosque. The history page of the Amasra Municipality gives the date of the conquest as October 1460. According to the account on the same page, described there as a popular tradition, Mehmed exclaimed on seeing Amasra, \"Lala, lala! Is this the eye of the world?\" The saying is passed down as a widely told legend, and it has not been shown to rest on a documented record."
+        ],
+        "kicker": "OTTOMAN ERA",
+        "motif": "amphora",
+        "button": null,
+        "id": "74-history-006",
+        "image_file": "amasra-1460-fethi-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic depicting Mehmed the Conqueror's 1460 Amasra campaign",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Amasra's Administrative Status from the Ottoman Era to the Republic",
+        "paragraphs": [
+          "In the Ottoman period Amasra was administered as a kaza, that is, a district. The history page of the Bartın Governor's Office states that Amasra, \"a district in the Ottoman period, was reduced to the status of a bucak with the Republic\" and became a district again in 1987. The administrative framework to which the town belonged changed over time: the Sanjak of Bolu between 1460 and 1692, a voyvodalık between 1692 and 1811, and after 1811 the Sanjak of Bolu within the Province of Kastamonu. Bartın gained district status in 1867 and a municipal organisation was established in 1876; Amasra continued to exist within this structure as a small coastal district.",
+          "In the early years of the Republic, Bartın became a district of Zonguldak province in 1924, and Amasra was attached to it. Amasra regained district status in 1987 and, when Bartın became a province in 1991, became one of the new province's four districts. This sequence shows how the administrative status of a small port town narrowed and widened over time. The opened sources do not provide detailed data on Amasra's population, neighbourhoods or economy in the Ottoman period; the era is therefore described through its administrative framework."
+        ],
+        "kicker": "ADMINISTRATIVE HISTORY",
+        "motif": "museum",
+        "button": null,
+        "id": "74-history-007",
+        "image_file": "amasra-idari-statu-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic tracing Amasra's administrative status from the Ottoman era to the Republic",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "From the Twelve Divans to a Municipality: Bartın's Rise as a Market Centre",
+        "paragraphs": [
+          "The origin of the name Bartın is traced to Parthenios, the name given to the river in antiquity; the area was called Parthenia and the name is said to have turned into Bartın over time. The core of the town developed close to the sea, where the Kocaçay and the Kocanaz meet at Gazhane Burnu. Bartın's emergence as a settlement and market centre, however, belongs to the last centuries of the Ottoman era. According to the history page of the Bartın Governor's Office, the town was a market centre where the produce of the surrounding divans was gathered, and it possessed an organisation known as the \"Twelve Divans\".",
+          "Bartın gained kaza, that is district, status in 1867, and a municipal organisation was established there in 1876. These two steps show the town's growing administrative weight during the reorganisation of provincial government after the Tanzimat reforms. The area was administered as a voyvodalık between 1692 and 1811 and afterwards formed part of the Sanjak of Bolu within the Province of Kastamonu. The opened sources do not give detailed figures for the town's population and trade volume in the 19th century; the period can be followed through its administrative arrangements. Even so, the Twelve Divans system, the district of 1867 and the municipality of 1876 are significant in showing that Bartın had become the centre of its surrounding countryside."
+        ],
+        "kicker": "MARKET & CITY",
+        "motif": "book",
+        "button": null,
+        "id": "74-history-008",
+        "image_file": "oniki-divan-bartin-pazar-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on Bartın's rise from the Twelve Divans to a municipal market centre",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The Institutionalisation of Forestry in Bartın: The 1943 Forest Enterprise",
+        "paragraphs": [
+          "Forestry in Bartın acquired an institutional identity in the Republican period. According to the institutional history published by the General Directorate of Forestry, the Bartın Forest Enterprise Directorate was founded in 1943 and worked in its early years under the Bolu Regional Forestry Directorate. When the Zonguldak Regional Forestry Directorate was established in 1967, Bartın became one of the nine forest enterprise directorates attached to it.",
+          "Today the directorate includes eleven forest enterprise units, at Amasra, Arıt, Bartın, Dumanlı, Günye, Gölderesi, Hasankadı, İnkum, Kozcağız, Kurucaşile and Yenihan, together with one cadastral unit, eleven protection centres, two sales depots and two fire observation towers. This structure shows that forest work was organised not only around felling but also around cadastre, protection, sales and fire watching. The fact that forest products and furniture are counted among Bartın's leading economic sectors can be seen as the present-day outcome of this institutional past. The institutional history does not give details of forestry activity in the area before 1943; the account is therefore limited to the period after the directorate's foundation."
+        ],
+        "kicker": "FORESTRY HERITAGE",
+        "motif": "leaf",
+        "button": null,
+        "id": "74-history-009",
+        "image_file": "bartin-1943-orman-isletmesi-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on the 1943 institutionalisation of forestry in Bartın",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Amasra Hard Coal: A Mining History Beginning in 1848",
+        "paragraphs": [
+          "Amasra lies at the eastern end of the Zonguldak basin, described as Turkey's only hard-coal basin. According to the institutional history on the page of the Turkish Hard Coal Authority's Amasra Hard Coal Enterprise, the first production activities in the Amasra coal measures began in 1848. Production carried on in six pits opened by private individuals, continuing intermittently until 1940. The field was transferred to E.K.İ.",
+          "in 1953, and the first pit established with state capital in Tarlaağzı village began operating. The Demirci Deresi gallery followed in 1965 and the EKİ Amasra Regional Directorate in 1973; on 1 January 1984 the TTK Amasra Hard Coal Enterprise was founded. The enterprise's concession area covers about 49 square kilometres, with the Amasra-A field extending over 13.5 square kilometres down to the minus 400 level. This chronology shows a process in which coal mining began with private enterprise and passed into state operation. The institutional page gives no details of prospecting before 1848; the geological formation of the basin in the Primary period is noted in the introduction to Amasra."
+        ],
+        "kicker": "MINING HISTORY",
+        "motif": "gem",
+        "button": null,
+        "id": "74-history-010",
+        "image_file": "amasra-taskomuru-1848-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on Amasra hard coal mining history starting in 1848",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Kurucaşile: From the Ancient Town of Kromna to Wooden Boatyards",
+        "paragraphs": [
+          "The history of Kurucaşile is traced back three thousand years in the sources. According to the district introduction of the Bartın Governor's Office, in antiquity the district contained a settlement called Kromna, founded by sailors from Miletos and Megara along with the Phoenicians above all. After Roman, Byzantine and Genoese rule the area passed into Turkish hands; the first Turkish commander seen in the region was Kara Tiğin, under Kutalmışoğlu Süleyman Bey. Yıldırım Bayezid took the region from the Candaroğulları in 1395 and joined it to Ottoman territory.",
+          "Today the district is a coastal settlement with 159 square kilometres of land, forty per cent of it forested and with very little farmland. The economy page of the Bartın Chamber of Commerce and Industry notes that wooden boat building continues at the Kapısuyu and Tekkeönü boatyards in Kurucaşile. This shows that boat production is a living craft in the district, but the opened sources do not say when the boatyards were founded. Nor is a direct link documented between the name Kromna and the seafaring tradition of the ancient sailors and the boat building of today."
+        ],
+        "kicker": "LIVING CRAFT",
+        "motif": "ship",
+        "button": null,
+        "id": "74-history-011",
+        "image_file": "kurucasile-kromna-tersane-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on Kurucaşile from ancient Kromna to wooden boatyards",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "1991: Bartın Becomes a Province under Law No. 3760",
+        "paragraphs": [
+          "From 1924 until 1991 Bartın was administered as a district attached to Zonguldak province. According to the history page of the Bartın Governor's Office, the town gained provincial status through Law No. 3760, dated 28 August 1991, and the change took effect on 7 September 1991. The new province consisted of the central district together with the districts of Amasra, Kurucaşile and Ulus.",
+          "Two of these had been established before the province itself: Ulus became a district in 1944 and Kurucaşile in 1957, while Amasra regained district status in 1987. According to the Governor's Office, Bartın also contained the townships of Kozcağız, Kumluca, Abdipaşa and Hasankadı, making eight municipalities and 258 villages in all. Becoming a province meant that the administrative centre was separated from Zonguldak and acquired its own governor's office, provincial special administration and provincial directorates. The 1991 arrangement can be seen as the step by which Bartın, after a long identity as a kaza dating from Ottoman times, rose to the highest level of civil administration. The sources do not give details of the reasoning behind the change or of the parliamentary debates."
+        ],
+        "kicker": "PROVINCEHOOD",
+        "motif": "scroll",
+        "button": null,
+        "id": "74-history-012",
+        "image_file": "bartin-1991-il-olmasi-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on Bartın becoming a province in 1991 under Law No. 3760",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "The History of Ulus and Explanations of Its Name",
+        "paragraphs": [
+          "Ulus is a district in the south of Bartın, away from the sea. According to the district introduction of the Bartın Governor's Office, the history of Ulus is traced back to 3000 BC. Between 2000 and 800 BC the region saw raids and migrations first from the east and then from the west, and the Hittites together with their contemporaries the Gasga people lived in the area for a long time. In the period of the Anatolian Seljuks Ulus remained within the borders of the Candaroğlu principality, and in Ottoman times it continued as a small settlement.",
+          "The district's name is connected, in a widely repeated explanation given by the source, to the word \"ülüş\", derived from the verb \"üleşmek\", and thence to the Mongolian \"ulus\", meaning the portion of a country given to a prince. In the Ottoman administrative order Ulus was a nahiye attached to Safranbolu; it gained district status on 8 August 1944 and was attached to Zonguldak, passing to Bartın when that city became a province in 1991. The district covers 713 square kilometres at an altitude of about 200 metres. The opened sources contain no separate history of Arıt; the name Arıt appears only among the forest enterprise units."
+        ],
+        "kicker": "DISTRICT MEMORY",
+        "motif": "castle",
+        "button": null,
+        "id": "74-history-013",
+        "image_file": "ulus-tarihi-adi-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative historical infographic on the history of Ulus and explanations of its name",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Bartın Houses: Domestic Architecture Built of Timber, Stone and Slate",
+        "paragraphs": [
+          "Bartın houses are counted among the examples of Ottoman domestic architecture in the western Black Sea region. According to the introduction on the Culture Portal of the Ministry of Culture and Tourism, these houses show Art Nouveau and Baroque influences in places. They are generally two-storey, with the ground floor built of stone and the upper floor of timber. Gardens are enclosed by fences called \"daraba\", and entrances are provided through a door arrangement known as \"gulluk\".",
+          "In the courtyards, paths paved with slate, stone wells, and guillotine and round windows attract attention, while the eaves carry mouldings called \"kuşluk\". Inside, the house is divided into a sofa called \"dışar\" and rooms called \"içer\"; spaces such as the \"yük dolabı\", \"hamam\", \"ocak\", \"hergil dolabı\" and \"hum içer\" bear the traces of traditional life. These elements show that Bartın houses rest on an architectural understanding that accommodated not only shelter but also production and hospitality. The introductory text is based on the publication \"Bartın Culture and Tourism Inventory, from Mythology to Travellers\". The opened source does not give details about the construction dates or the number of the houses."
+        ],
+        "kicker": "CIVIL ARCHITECTURE",
+        "motif": "museum",
+        "button": null,
+        "id": "74-history-014",
+        "image_file": "bartin-evleri-mimarlik-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative infographic depicting traditional Bartın timber, stone and slate domestic architecture",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      },
+      {
+        "heading": "Tel Kırma: The Art of Wire Embroidery from Ottoman Tradition to Today",
+        "paragraphs": [
+          "Tel kırma is a traditional handicraft made by cutting fine silver or copper wire and embroidering it onto fabric. According to the introduction page of the Amasra Municipality, the origin of the technique is traced back to the Ottoman period. In the embroidery the wires are divided into short pieces in a process called \"kırma\" and fastened to the cloth; the craft takes its name from this step. Tel kırma is practised not only in Bartın and its surroundings but also in other parts of the Black Sea region and in Central Anatolia, with different techniques.",
+          "The work is usually done on dark fabrics such as black and navy, since the shine of the wire shows less on light grounds. The products include bridal headscarves and bindallı garments, table covers, clothing and souvenirs. These uses place tel kırma as both an everyday and a ceremonial craft. The introduction page gives no historical information about when the technique reached Bartın or who its first masters were. This record therefore deals with the craft's presence in the area and its production today, and does not put forward a precise date for its origins."
+        ],
+        "kicker": "TRADITIONAL NEEDLEWORK",
+        "motif": "book",
+        "button": {
+          "label": "Explore places in Bartın",
+          "url": "__PLACES_CANONICAL__"
+        },
+        "id": "74-history-015",
+        "image_file": "tel-kirma-sanati-en.webp",
+        "is_ai_generated": true,
+        "image_alt": "Representative cultural infographic on Bartın's traditional Tel Kırma wire embroidery art",
+        "image_caption": "Representative historical illustration; not an archival photograph."
+      }
+    ],
+    "sources": [
+      "https://www.bartin.gov.tr/bartin-tarihi-ve-cografi-yapisi",
+      "https://www.bartin.gov.tr/amasra",
+      "https://bartintso.org.tr/bartin-tarihce",
+      "https://www.kulturportali.gov.tr/turkiye/bartin/gezilecekyer/amasra-kalesi",
+      "https://www.ogm.gov.tr/zonguldakobm/kurulusumuz/bartin-orman-isletme-mudurlugu",
+      "https://www.taskomuru.gov.tr/ttk/amasra-t-i-m/",
+      "https://www.bartin.gov.tr/kurucasile",
+      "https://www.bartin.gov.tr/ulus",
+      "https://www.kulturportali.gov.tr/turkiye/bartin/kulturatlasi/bartin-evler",
+      "https://amasra.com.tr/bartin-tel-kirmasi-nedir/"
+    ],
+    "hero": {
+      "image_file": "bartin-tarih-kultur-kapak.webp",
+      "alt": "Amasra Castle, Kemere Bridge and Bartın coastal heritage landscape"
+    }
+  }
+}

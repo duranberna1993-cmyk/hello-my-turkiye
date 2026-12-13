@@ -1,0 +1,74 @@
+/* HMT 81 shared layout v1 — page #9596 only; no global Wordpress/Astra changes.
+   All 21 topic views use one file. Existing card motion, motif and ad scheduling
+   CSS are inherited; only the presentation shell is composed here. */
+body.page-id-9596.hmt-bartin-pilot{--hmt81-accent:#a3263a;--hmt81-deep:#24212b;--hmt81-paper:#faf7f0;--hmt81-ink:#2f292e;--hmt81-gutter:clamp(16px,3.4vw,64px)}
+/* WP theme content is full width ONLY on this one pilot page. */
+body.page-id-9596.hmt-bartin-pilot :is(#masthead,.site-header,#colophon,.site-footer){display:none!important}
+body.page-id-9596.hmt-bartin-pilot :is(#content,.site-content,.site-content>.ast-container,.ast-container,#primary,.content-area,.site-main,article.page,.entry-content,.entry-content>.wp-block-shortcode,.entry-content>.wp-block-group,.entry-content>.wp-block-group>.wp-block-group__inner-container){width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;float:none!important}
+body.page-id-9596.hmt-bartin-pilot .site-content{overflow-x:clip}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site{width:100%;max-width:none;margin:0;padding:0;background:#fffdfa;overflow:clip;--hmtbp-paper:var(--hmt81-paper)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site :is(.hmtbp81__top,.hmtbp81__footer){font-family:Tienne,Georgia,serif}
+/* One shared top bar, same routes and bilingual controls as reference */
+body.page-id-9596.hmt-bartin-pilot .hmtbp81__top{position:relative;z-index:3;display:grid;grid-template-columns:minmax(155px,220px) 1fr auto;align-items:center;gap:clamp(12px,2.4vw,35px);padding:18px var(--hmt81-gutter);background:#fffaf5;border-bottom:1px solid #e5d9cc;color:#482c38}
+.hmtbp81__logo,.hmtbp81__footer-brand{display:inline-flex;flex-direction:column;line-height:1.03;gap:3px;letter-spacing:.06em;text-decoration:none!important}
+.hmtbp81__logo span,.hmtbp81__footer-brand span{font:800 clamp(20px,2.3vw,31px)/1.05 Tienne,Georgia,serif}
+.hmtbp81__logo strong,.hmtbp81__footer-brand strong{font:800 clamp(24px,2.5vw,35px)/1.05 Tienne,Georgia,serif;letter-spacing:.085em}
+.hmtbp81__logo{color:#99263f!important}.hmtbp81__toplinks,.hmtbp81__langs{display:flex;gap:clamp(10px,1.5vw,24px);align-items:center;flex-wrap:wrap}
+.hmtbp81__toplinks a,.hmtbp81__langs a{color:#6b3448!important;font:700 clamp(12px,1.15vw,15px)/1.35 Tienne,Georgia,serif;text-decoration:none!important;padding:7px 0;white-space:normal}
+.hmtbp81__toplinks a:is(:hover,:focus-visible),.hmtbp81__langs a:is(:hover,:focus-visible){color:var(--hmt81-accent,#a3263a)!important;text-decoration:underline!important;text-underline-offset:5px}
+.hmtbp81__langs{gap:7px;white-space:nowrap}.hmtbp81__langs a{padding:7px 11px;border:1px solid #ddc9bf;border-radius:8px;background:#fff}.hmtbp81__langs .is-current{background:#99263f;color:#fff!important;border-color:#99263f}
+/* Hero is full viewport width, not a floating/card-size block. No invented city photos. */
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(580px,78vh,820px);width:100%;border:0;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:clamp(75px,8vw,145px) var(--hmt81-gutter);overflow:hidden;background:#3c343c;gap:10px}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero-stage{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(95deg,rgba(22,21,28,.87) 0%,rgba(40,25,35,.79) 49%,rgba(70,40,49,.24) 100%),var(--hmt-hero-cover,radial-gradient(circle at 83% 30%,#b8c8bb 0%,#7f9d98 23%,#355e69 50%,#293b49 72%,#272733 100%));background-size:cover;background-position:center}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero-stage:before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(-17deg,transparent 0 28px,rgba(255,255,255,.075) 29px 30px,transparent 31px 60px);mask-image:linear-gradient(90deg,transparent 43%,black 100%)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero-stage:after{content:"";position:absolute;right:8%;top:18%;width:clamp(180px,28vw,430px);aspect-ratio:1;border:1px solid rgba(255,247,232,.17);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.023)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero-symbol{position:absolute;right:18%;top:28%;font-size:clamp(85px,16vw,240px);color:rgba(255,243,231,.21);line-height:1}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero-sample{position:absolute;right:var(--hmt81-gutter);bottom:22px;max-width:45%;font:700 10px/1.3 system-ui,sans-serif;color:#fff8ee;letter-spacing:.13em;text-align:right}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero:after{display:none}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero> :not(.hmtbp2__hero-stage){z-index:1;position:relative}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero h1{font-size:clamp(54px,8vw,116px)!important;line-height:1.03!important;margin:12px 0!important;max-width:1100px}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero h2{font-size:clamp(27px,4.2vw,59px)!important;max-width:1000px;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero p{max-width:800px;font-size:clamp(17px,1.7vw,22px);line-height:1.7!important;color:#fff4ed!important}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero .hmtbp2__hero-mark{right:3%;top:6%;opacity:.13}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__hero .hmtbp2__cta{border-radius:7px;padding:14px 21px;background:var(--hmt81-accent,#a3263a);color:white!important}
+/* Continuous fullwidth editorial sections, readable text near left/right edges. */
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site>.hmtbp2__notice{border:0;border-left:4px solid var(--hmt81-accent,#a3263a);border-radius:0;background:#fff5e7;margin:0;padding:13px var(--hmt81-gutter);font-size:13px}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__topic-rail{width:100%;max-width:none;padding:13px var(--hmt81-gutter);margin:0;background:#f8eee8;border-bottom:1px solid #e9d9cf;border-radius:0;box-shadow:none;gap:10px}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__intro-feature{width:100%;margin:0;padding:0 var(--hmt81-gutter);border:0;border-radius:0;background:linear-gradient(120deg,#fffaf4,#f9eee4);box-shadow:none}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__intro-copy{padding:clamp(24px,5vw,65px) clamp(14px,3vw,52px) clamp(24px,5vw,65px) 0}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__chapter{width:100%;margin:0!important;padding:clamp(22px,3.6vw,55px) var(--hmt81-gutter)!important;border:0!important;border-bottom:1px solid #eee2d5!important;border-radius:0!important;box-shadow:none!important;gap:clamp(24px,4vw,70px)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__chapter::before{top:20px;right:calc(var(--hmt81-gutter) + 3px)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__story-bridge{width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0 var(--hmt81-gutter);min-height:250px;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);background:linear-gradient(110deg,#f7ede7,#f4f7f2)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__bridge-copy{padding:clamp(25px,4vw,55px) clamp(13px,3vw,45px) clamp(25px,4vw,55px) 0}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__business-zone{margin:0;padding:clamp(32px,4vw,65px) var(--hmt81-gutter);width:100%;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#fff9f0,#f1e9e3)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__business-zone[data-business-zone=bottom]{background:linear-gradient(135deg,#f6f5ef,#fff8ed)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__business-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,28px)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__directory{width:100%;margin:0;padding:clamp(30px,4vw,60px) var(--hmt81-gutter);border:0;border-radius:0;box-shadow:none;background:#fffdf9}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site :is(.hmtbp2__district-demo,.hmtbp2__owner-portal,.hmtbp2__other-topics,.hmtbp2__topics,.hmtbp2__home-intro,.hmtbp2__home-note){width:100%;margin:0;border-radius:0;border:0;box-shadow:none;padding:clamp(28px,4.2vw,62px) var(--hmt81-gutter)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__district-demo{background:linear-gradient(120deg,#fffaf1,#f7eee5)}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__owner-portal{background:#f9f2eb}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__other-topics{background:#faf0e8}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__topics{background:#faf8f4}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__home-intro{background:#fff9f0}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__home-note{background:#f8f2e9}
+body.page-id-9596.hmt-bartin-pilot .hmtbp2__site :where(.hmtbp2__visual,.hmtbp2__visual-card,.hmtbp2__placeholder){max-width:100%}
+/* Deep common footer. Dark fullwidth shell, four adaptive columns. */
+body.page-id-9596.hmt-bartin-pilot .hmtbp81__footer{background:#24212b;color:#efebe6;padding:clamp(40px,5vw,75px) var(--hmt81-gutter) 0;margin:0;width:100%}
+.hmtbp81__footer-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr 1.1fr;gap:clamp(22px,4vw,58px);align-items:start;max-width:1800px;margin:0 auto}
+.hmtbp81__footer-brand{color:#fff!important;margin-bottom:18px}.hmtbp81__footer-brand span{color:#fff}.hmtbp81__footer-brand strong{color:#ff6470}
+.hmtbp81__footer p{color:#e2d9d5;font:400 14px/1.8 Tienne,Georgia,serif;margin:0 0 17px}
+.hmtbp81__footer h2{color:#fff!important;font:700 clamp(18px,1.5vw,23px)/1.3 Tienne,Georgia,serif!important;margin:0 0 23px!important}
+.hmtbp81__footer ul{list-style:none!important;padding:0!important;margin:0!important}.hmtbp81__footer li{margin:0 0 11px!important;padding:0!important}
+.hmtbp81__footer-col a,.hmtbp81__footer-langs a{color:#f5efec!important;text-decoration:none!important;font:400 14px/1.5 Tienne,Georgia,serif}
+.hmtbp81__footer a:is(:hover,:focus-visible){color:#ffb3b9!important;text-decoration:underline!important;text-underline-offset:5px}
+.hmtbp81__footer-langs{display:flex;gap:13px;margin-top:17px}.hmtbp81__footer-langs a{font-weight:700}
+.hmtbp81__search{margin-top:22px}.hmtbp81__search label{display:block;color:#fff;font:700 14px Tienne,Georgia,serif;margin-bottom:10px}
+.hmtbp81__search>div{display:flex;gap:6px;max-width:310px}.hmtbp81__search input[type=search]{min-width:0;width:100%;flex:1;border:1px solid #75676f;background:#fff;color:#2e2531;border-radius:6px;padding:11px 10px;min-height:43px}
+.hmtbp81__search button{border:0;border-radius:6px;background:var(--hmt81-accent,#a3263a);color:#fff;min-height:43px;padding:10px 17px;font:700 13px Tienne,Georgia,serif;cursor:pointer}
+.hmtbp81__footer-business .hmtbp81__footer-primary,.hmtbp81__footer-business .hmtbp81__footer-login{display:block;width:fit-content;max-width:100%;padding:10px 15px;min-height:42px;margin-bottom:8px;border-radius:7px;font:700 13px/1.5 Tienne,Georgia,serif;text-decoration:none!important}
+.hmtbp81__footer-business .hmtbp81__footer-primary{color:#fff!important;background:var(--hmt81-accent,#a3263a)}.hmtbp81__footer-business .hmtbp81__footer-login{color:#fff!important;border:1px solid #caaeb8;background:transparent}
+.hmtbp81__footer-bottom{padding:27px 0 32px;border-top:1px solid #5a4c56;margin-top:clamp(35px,5vw,75px);color:#fff;text-align:center;letter-spacing:.13em;font:800 clamp(18px,2.4vw,30px)/1.3 Tienne,Georgia,serif}
+/* Responsive without horizontal overflow or fake mobile hover. */
+@media(max-width:1024px){body.page-id-9596.hmt-bartin-pilot .hmtbp81__top{grid-template-columns:1fr auto}.hmtbp81__toplinks{grid-row:2;grid-column:1 / -1;justify-content:center}.hmtbp81__langs{justify-content:flex-end}.hmtbp81__footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body.page-id-9596.hmt-bartin-pilot{--hmt81-gutter:16px}body.page-id-9596.hmt-bartin-pilot .hmtbp81__top{grid-template-columns:1fr auto;gap:12px;padding:14px 16px}.hmtbp81__logo span{font-size:18px}.hmtbp81__logo strong{font-size:22px}.hmtbp81__toplinks{justify-content:flex-start;gap:9px 16px}.hmtbp81__toplinks a{font-size:12px}.hmtbp81__langs a{font-size:11px;padding:5px 8px}.hmtbp2__hero-sample{font-size:9px!important}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero{min-height:620px;padding:65px 18px 50px}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero h1{font-size:clamp(40px,11vw,64px)!important}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__hero h2{font-size:clamp(24px,7vw,34px)!important}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__intro-feature{grid-template-columns:minmax(0,1fr);padding:0 16px}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__chapter{grid-template-columns:1fr;gap:14px;padding:24px 16px!important}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__story-bridge{grid-template-columns:1fr;padding:0 16px}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site .hmtbp2__business-grid{grid-template-columns:1fr}body.page-id-9596.hmt-bartin-pilot .hmtbp2__site :is(.hmtbp2__business-zone,.hmtbp2__directory,.hmtbp2__district-demo,.hmtbp2__owner-portal,.hmtbp2__other-topics,.hmtbp2__topics,.hmtbp2__home-intro,.hmtbp2__home-note){padding:26px 16px}.hmtbp81__footer-grid{grid-template-columns:1fr;gap:30px}.hmtbp81__footer{padding-top:42px!important}}
+@media(prefers-reduced-motion:reduce){body.page-id-9596.hmt-bartin-pilot .hmtbp81__top *,body.page-id-9596.hmt-bartin-pilot .hmtbp81__footer *{scroll-behavior:auto;transition:none!important}}

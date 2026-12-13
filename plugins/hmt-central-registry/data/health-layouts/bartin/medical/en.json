@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "class": "hmt-medical-cover-v2",
+    "title": "Bartın Medical Guide",
+    "description": "From respiratory support devices to orthopaedic products, home care equipment and everyday health supplies: discover what to look for in Bartın and how to reach registered businesses.",
+    "eyebrow": "BARTIN · HEALTH AND MEDICAL",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Current central cover"
+  },
+  "top": "Featured medical businesses in Bartın",
+  "bottom": "Other businesses in health and medical",
+  "directory": {
+    "title": "Where to start looking for a medical supplier in Bartın?",
+    "copy": [
+      "{{shared:directory_copy_0}}",
+      "{{shared:directory_copy_1}}"
+    ],
+    "list": "Bartın Medical Businesses"
+  },
+  "districts": {
+    "title": "Your roadmap for medical needs across 4 districts",
+    "description": "{{shared:districts_description}}",
+    "entries": {
+      "Merkez": {
+        "preview": "Start with current medical supply records in the centre.",
+        "text": "Review current medical supply records in Bartın Merkez. Confirm the device model, service conditions and SGK support with the retailer.",
+        "destination": "Bartın Merkez, Bartın, Türkiye"
+      },
+      "Amasra": {
+        "preview": "Plan options and travel in the coastal district.",
+        "text": "For basic medical needs in Amasra, check registered options in the district centre; compare with Bartın Merkez for specialised devices.",
+        "destination": "Amasra Merkez, Bartın, Türkiye"
+      },
+      "Ulus": {
+        "preview": "Check records and delivery options in the district centre.",
+        "text": "For medical needs in Ulus, review registered options in the district centre; if the product is unavailable, contact businesses in Bartın Merkez.",
+        "destination": "Ulus Merkez, Bartın, Türkiye"
+      },
+      "Kurucaşile": {
+        "preview": "Consider the travel distance.",
+        "text": "For medical needs in Kurucaşile, check options in the district centre; plan your route in advance for products requiring special measurement or devices.",
+        "destination": "Kurucaşile Merkez, Bartın, Türkiye"
+      }
+    }
+  },
+  "guide": [
+    {
+      "class": "hmt-medical-chapters",
+      "id": "hmt-medical-quick-guide",
+      "html": "<header class=\"hmt-medical-chapters__intro\"><span class=\"hmt-medical-eyebrow\">UNDERSTAND MEDICAL PRODUCTS</span><h2>Search for the right product in the right place</h2><p>Even when grouped under the same heading, medical products differ in purpose and after-sales support. Decide which service you need before browsing businesses in Bartın.</p></header><div class=\"hmt-medical-scenes\" aria-label=\"Medical product areas\"><article class=\"hmt-medical-scene hmt-medical-scene--breath\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">01</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">RESPIRATORY SUPPORT</span><h3>Model and fitting support for respiratory devices</h3><p>For CPAP, BPAP and oxygen support systems, device type, mask fit and maintenance supplies matter. Before choosing a new device, discuss your physician's requirements, compatible accessories and technical service scope with an authorised supplier.</p><p class=\"hmt-medical-scene__hint\">Ask about: Device model, fitting support, mask options, maintenance and service.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--mobility\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">02</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">ORTHOTICS AND MOBILITY</span><h3>Sizing and individual fit in orthopaedic products</h3><p>When looking for an orthosis, brace, walking aid or wheelchair, do not rely on product photos alone. Ask about proper sizing, adjustability, portability and suitability for the intended use. Seek specialist assessment when needed.</p><p class=\"hmt-medical-scene__hint\">Ask about: Sizing, trial availability, compatible parts, delivery and warranty terms.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--home\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">03</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">HOME CARE</span><h3>Setup and accessibility for home care equipment</h3><p>When choosing a hospital bed, pressure-relief mattress, bathroom aid or transfer equipment, consider room dimensions, doorway widths and caregiver use. Clarify transport, installation and potential maintenance for bulky items in advance.</p><p class=\"hmt-medical-scene__hint\">Ask about: Room measurements, installation, usage training, delivery and service.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--monitor\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">04</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">HOME MONITORING</span><h3>Reliable equipment for blood pressure and glucose tracking</h3><p>When choosing a blood pressure monitor, check cuff size and ease of use; for a blood glucose meter, check compatible test strips and consumables. Follow a healthcare professional's guidance for interpreting readings and monitoring frequency.</p><p class=\"hmt-medical-scene__hint\">Ask about: Cuff size, test strip compatibility, calibration and consumable supply.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--nebulizer\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">05</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">NEBULISERS AND ACCESSORIES</span><h3>Check chamber and mask compatibility when buying a nebuliser</h3><p>Nebulisers are devices used to deliver appropriately prescribed medications via inhalation. Device and accessory choice should match the treatment plan. Ask about mask or mouthpiece options, cleaning methods and spare parts availability.</p><p class=\"hmt-medical-scene__hint\">Ask about: Accessory compatibility, cleaning instructions, warranty and spare parts.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--care\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">06</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">DAILY CARE AND CONSUMABLES</span><h3>Hygiene and intended use in care consumables</h3><p>Wound care products, medical gloves, protective pads and similar consumables serve distinct purposes. Check packaging integrity, expiry dates and manufacturer instructions; consult healthcare staff when clinical care is required.</p><p class=\"hmt-medical-scene__hint\">Ask about: Packaging, intended use, product size and storage conditions.</p></div></article></div>"
+    },
+    "top",
+    {
+      "class": "hmt-medical-checklist",
+      "id": "hmt-medical-checklist",
+      "html": "{{shared:guide_2_html}}"
+    },
+    {
+      "class": "hmt-medical-portals",
+      "id": "hmt-medical-official",
+      "html": "{{shared:guide_3_html}}"
+    }
+  ],
+  "after": [
+    "bottom",
+    {
+      "class": "hmt-medical-related",
+      "id": "hmt-medical-related-guides",
+      "html": "<header class=\"hmt-medical-related__heading\"><span class=\"hmt-medical-eyebrow\">HEALTH GUIDES</span><h2>Other health guides for your needs</h2><p>Jump quickly to related Bartın health topics that complement your medical product search.</p></header><nav class=\"hmt-medical-related__grid\" aria-label=\"Related Bartın health guides\"><a class=\"hmt-medical-related__item\" href=\"{{topic:health}}\"><strong>Health</strong><span>Reach hospitals, family medicine, appointments and public health services.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:pharmacies}}\"><strong>Pharmacies</strong><span>Browse pharmacy addresses and switch to the official list for current on-duty info.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:private_clinics}}\"><strong>Private Clinics</strong><span>Explore contact details and application terms for private hospitals and clinics.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:dentistry}}\"><strong>Dental Health</strong><span>Access the guide for oral and dental examinations, treatments and clinics.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:psychology}}\"><strong>Psychology</strong><span>Read the guide on psychological support, session types and choosing a specialist.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:opticians}}\"><strong>Opticians</strong><span>Compare spectacle lenses, frames and location details for optical shops.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:hearing_aids}}\"><strong>Hearing Aids</strong><span>Open the guide for hearing aid centres, fitting and after-sales support.</span></a></nav>"
+    },
+    {
+      "class": "hmt-medical-register",
+      "id": "hmt-medical-business-register",
+      "html": "<div class=\"hmt-medical-register__text\"><span class=\"hmt-medical-eyebrow\">BARTIN · FOR BUSINESSES</span><h2>Feature your business in the guide</h2><p>Add your medical business for free or apply to claim your existing business card. Submissions are reviewed by an administrator.</p></div><div class=\"hmt-medical-register__actions\"><a class=\"hmt-medical-register__primary\" href=\"{{page:listeleme-ekle}}\">List Your Business Free</a><a href=\"#hmtfood-list\">Choose a Business to Claim</a></div>"
+    },
+    "more",
+    {
+      "class": "hmt-medical-faq",
+      "id": "hmt-medical-faq",
+      "html": "{{shared:after_4_html}}"
+    }
+  ],
+  "registration_url": "{{page:listeleme-ekle}}",
+  "neutral_listing_ids": [],
+  "i18n": {
+    "lang": "en",
+    "basic_listing_label": "BASIC GUIDE LISTING",
+    "recommended_label": "HELLO MY RECOMMENDS",
+    "source_label": "MONTHLY MEMBERSHIP BENEFITS",
+    "target_label": "HELLO MY TÜRKİYE",
+    "sponsored_label": "SPONSORED PROMOTION",
+    "register_button": "List Your Business Free",
+    "filter_hint": "{{shared:i18n_filter_hint}}",
+    "route_label": "Get Directions",
+    "route_aria": "Get directions to %s district centre"
+  }
+}

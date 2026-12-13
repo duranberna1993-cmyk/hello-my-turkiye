@@ -1,0 +1,83 @@
+{
+  "bodyClass": "hmt-psy-premium",
+  "hero": {
+    "class": "hmt-psy-hero",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Mevcut merkezî kapak",
+    "html": "<span class=\"hmtip__eyebrow\">BARTIN · PSİKOLOJİ VE RUH SAĞLIĞI</span><h2>Bartın Psikoloji ve Psikolojik Destek Rehberi</h2><p>Bir psikolog, psikolojik danışman veya ruh sağlığı uzmanına başvurmayı düşünüyorsanız aradığınız destek türünü ve uzmanın yetkinliğini öğrenerek başlayın. İlçeye göre kayıtlı merkezleri inceleyin; görüşme şekli, gizlilik, ücret ve randevu koşullarını doğrudan kurumdan doğrulayın.</p><div class=\"hmt-psy-hero-stats\"><b>{{listing_count}}</b> işletme kaydı <span>·</span> <b>8</b> ilçe filtresi</div><nav class=\"hmt-psy-hero-actions\" aria-label=\"Psikoloji hızlı bağlantılar\"><a class=\"hmt-psy-btn\" href=\"#hmtfood-list\">İşletmeleri Keşfet <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:iletisim}}\">İşletmeni Tanıt <span aria-hidden=\"true\">↗</span></a></nav>"
+  },
+  "guide": [
+    {
+      "id": "hmt-psy-find",
+      "class": "hmt-psy-discovery",
+      "html": "<div class=\"hmt-psy-discovery__intro\"><span class=\"hmt-psy-art hmt-psy-art--brain\" aria-hidden=\"true\"></span><span class=\"hmt-psy-eyebrow\">DOĞRU DESTEKLE BAŞLAYIN</span><h2>Size uygun psikolojik destek hizmetini nasıl bulabilirsiniz?</h2><p>Önce hangi konuda görüşmek istediğinizi belirleyin. Yetişkin, çocuk-ergen, aile veya çift görüşmeleri ile klinik değerlendirme farklı uzmanlıklar ve çalışma biçimleri gerektirebilir. Burada yer alan kayıtlar Bartın’daki tüm ruh sağlığı hizmetlerinin resmî envanteri değildir.</p><p><strong>İlk görüşmeden önce</strong> uzmanın eğitimini, yetki ve mesleki unvanını, çalışma yöntemini ve gizlilik koşullarını sorabilirsiniz. Psikolojik danışmanlık ile tıbbi tanı, reçete ve psikiyatri değerlendirmesi aynı hizmet değildir.</p><div class=\"hmt-psy-discovery__quick\"><a class=\"hmt-psy-btn\" href=\"#hmt-psy-public\">Kamu Ruh Sağlığı Hizmetleri <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"#hmtfood-list\">Kayıtlı İşletmeler <span aria-hidden=\"true\">↗</span></a></div></div><div class=\"hmt-psy-discovery__filter\"><span class=\"hmt-psy-art hmt-psy-art--route\" aria-hidden=\"true\"></span><span class=\"hmt-psy-eyebrow\">İLÇE FİLTRESİ</span><h3>İlçeye göre keşfet</h3><p>İlçenizi seçin; yalnızca rehberde kayıtlı olan işletmeler listelensin.</p></div>"
+    },
+    {
+      "id": "hmt-psy-types",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_1_html}}"
+    },
+    "top",
+    {
+      "id": "hmt-psy-public",
+      "class": "hmt-psy-section",
+      "html": "<div class=\"hmt-psy-heading hmt-psy-heading--brain\"><span class=\"hmt-psy-heading__tag\">KAMU RUH SAĞLIĞI HİZMETLERİ</span><h2>Bartın’da kamu kurumlarından destek almak</h2><p>Ruh sağlığı ve hastalıkları poliklinikleri tıbbi değerlendirme ve takip hizmeti verir. Psikolojik destek ve toplum ruh sağlığı hizmetlerinin kapsamı farklıdır. Resmî kurum sayfaları ve kamu randevu sistemleri üzerinden doğru başvuru yerini öğrenin.</p></div><div class=\"hmt-psy-portal-grid\"><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--brain\" aria-hidden=\"true\"></span><h3>Bartın Devlet Hastanesi · Psikiyatri</h3><p><strong>Bartın Merkez</strong> · Ruh Sağlığı ve Hastalıkları polikliniğinin resmî hizmet açıklamasını okuyun. Güncel hekim ve muayene randevusu için MHRS üzerinden kontrol edin.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Psikiyatri Birimini Aç <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--heart\" aria-hidden=\"true\"></span><h3>Bartın Devlet Hastanesi · Toplum Ruh Sağlığı Merkezi</h3><p><strong>Bartın Merkez</strong> · Belirli ruhsal hastalıkları olan bireylere yönelik toplum temelli takip ve destek hizmetlerini tanıyın. Başvuru ve kabul koşullarını kurumdan öğrenin; genel psikolog randevu hattı değildir.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">TRSM Resmî Bilgileri <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--shield\" aria-hidden=\"true\"></span><h3>Bartın İl Sağlık Müdürlüğü</h3><p><strong>İl genelinde</strong> · İl ve ilçelerdeki kamu sağlık tesisleri ve güncel duyurular için resmî kurumu inceleyin. Psikiyatri branşını ve hizmet verilen hastaneyi MHRS üzerinden doğrulayın.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">İl Sağlık Müdürlüğü <span aria-hidden=\"true\">↗</span></a></article></div><div class=\"hmt-psy-notice\"><p><strong>İlçeler için:</strong> Ayrı bir “Bartın İlçelerini Keşfet” turizm bölümü oluşturulmaz. İlçe filtresi kayıtlı işletmeleri seçer; kamu hastanelerinin psikiyatri randevularını MHRS’den kontrol edin. Her ilçede bağımsız bir ruh sağlığı merkezi bulunduğu varsayılmaz.</p></div>"
+    },
+    {
+      "id": "hmt-psy-choice",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_4_html}}"
+    },
+    "list",
+    {
+      "id": "hmt-psy-rights",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_6_html}}"
+    },
+    {
+      "id": "hmt-psy-official",
+      "class": "hmt-psy-section",
+      "html": "<div class=\"hmt-psy-heading hmt-psy-heading--file\"><span class=\"hmt-psy-heading__tag\">RESMÎ SAĞLIK BAĞLANTILARI</span><h2>Doğru işlemler için resmî sistemler</h2><p>Kamu psikiyatri randevusu, kişisel sağlık kayıtları ve Bartın kamu sağlık kurumları hakkında bilgi için resmî hizmetlerden yararlanın. Bu bağlantılar özel psikolog seansı rezervasyonu oluşturmaz.</p></div><div class=\"hmt-psy-portal-grid\"><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · Kamu psikiyatri randevuları</h3><p>Sağlık Bakanlığına bağlı uygun kamu sağlık kuruluşlarında psikiyatri branşına ilişkin randevuları arayın. Özel danışmanlık seansı için kullanılmaz.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">MHRS’ye Git <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--file\" aria-hidden=\"true\"></span><h3>e-Nabız · Sağlık kayıtları</h3><p>Hesabınızda mevcut olan sağlık raporlarını, tetkikleri ve tıbbi kayıtları güvenli biçimde inceleyin.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://enabiz.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">e-Nabız’a Git <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--shield\" aria-hidden=\"true\"></span><h3>e-Devlet · Sağlık işlemleri</h3><p>Kamu kurumlarının elektronik sağlık hizmetlerine kişisel hesabınız üzerinden erişin.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://www.turkiye.gov.tr/saglik-bakanligi\" target=\"_blank\" rel=\"noopener noreferrer\">e-Devlet Sağlık Hizmetleri <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--heart\" aria-hidden=\"true\"></span><h3>Bartın İl Sağlık Müdürlüğü</h3><p>Sağlık tesisleri, kurum bilgileri ve güncel resmî duyuruları inceleyin.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Resmî Kurum Sitesi <span aria-hidden=\"true\">↗</span></a></article></div>"
+    },
+    {
+      "id": "hmt-psy-emergency",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_8_html}}"
+    },
+    {
+      "id": "hmt-psy-faq",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_9_html}}"
+    },
+    {
+      "id": "hmt-psy-related",
+      "class": "hmt-psy-section",
+      "html": "<div class=\"hmt-psy-heading hmt-psy-heading--brain\"><span class=\"hmt-psy-heading__tag\">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık başlıklarına geçin</h2><p>Ruh sağlığı alanının yanında ihtiyaç duyabileceğiniz tıbbi hizmet ve işletme rehberlerine ayrı bağlantılardan ulaşın. Psikoloji sayfası kendisine bağlantı vermez.</p></div><nav class=\"hmt-psy-related-grid\" aria-label=\"Diğer sağlık rehberleri\"><a class=\"hmt-psy-related-card\" href=\"{{topic:medical}}\"><span class=\"hmt-psy-art hmt-psy-art--shield\" aria-hidden=\"true\"></span><span>01</span><h3>Medikal</h3><p>Tıbbi cihazlar, ortopedik ürünler ve evde bakım malzemeleri rehberi.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:health}}\"><span class=\"hmt-psy-art hmt-psy-art--heart\" aria-hidden=\"true\"></span><span>02</span><h3>Sağlık</h3><p>Hastaneler, aile sağlığı, kamu randevuları ve sağlık hizmetleri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:pharmacies}}\"><span class=\"hmt-psy-art hmt-psy-art--pill\" aria-hidden=\"true\"></span><span>03</span><h3>Eczaneler</h3><p>Eczane adresleri, ilaç temini ve nöbetçi eczane resmî bağlantıları.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:private_clinics}}\"><span class=\"hmt-psy-art hmt-psy-art--file\" aria-hidden=\"true\"></span><span>04</span><h3>Özel Klinikler</h3><p>Özel hastane ve klinik türleri, başvuru ve iletişim seçenekleri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:dentistry}}\"><span class=\"hmt-psy-art hmt-psy-art--tooth\" aria-hidden=\"true\"></span><span>05</span><h3>Diş Sağlığı</h3><p>Ağız ve diş muayenesi, kamu merkezleri ve diş tedavileri rehberi.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:opticians}}\"><span class=\"hmt-psy-art hmt-psy-art--monitor\" aria-hidden=\"true\"></span><span>06</span><h3>Optikler</h3><p>Gözlük, cam ve optik işletmelerinin adres ve iletişim bilgileri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-psy-related-card\" href=\"{{topic:hearing_aids}}\"><span class=\"hmt-psy-art hmt-psy-art--hearing\" aria-hidden=\"true\"></span><span>07</span><h3>İşitme Cihazları</h3><p>İşitme cihazı uygulama merkezleri ve satış sonrası destek.</p><strong>Rehberi Aç ↗</strong></a></nav>"
+    }
+  ],
+  "after": [
+    {
+      "class": "hmt-psy-register",
+      "html": "<div><span class=\"hmt-psy-eyebrow\">BARTIN · İŞLETMELER İÇİN</span><h2>Psikoloji işletmenizin rehber kaydını yönetin</h2><p>Psikoloji veya danışmanlık alanında faaliyet gösteren işletmenizi ücretsiz ekleyebilir ya da mevcut kaydınızı sahiplenmek için başvurabilirsiniz. Yayınlanan mesleki yetkinlik ve iletişim bilgilerinin doğruluğu kontrol edilmelidir.</p></div><nav><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:listeleme-ekle}}\">İşletmeni Ücretsiz Ekle <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:sign-in-2}}\">İşletme Girişi <span aria-hidden=\"true\">↗</span></a></nav>"
+    },
+    "more"
+  ],
+  "filter": {
+    "class": "hmt-psy-filter",
+    "slot": ".hmt-psy-discovery__filter"
+  },
+  "list": {
+    "class": "hmt-psy-directory",
+    "title": "Bartın’da Kayıtlı Psikoloji İşletmeleri"
+  },
+  "top": {
+    "class": "hmt-psy-native-banner",
+    "labels": {
+      "h2": "Bartın’daki Psikolojik Destek İşletmelerini Keşfedin"
+    }
+  },
+  "bottom": {
+    "class": "",
+    "labels": {}
+  }
+}

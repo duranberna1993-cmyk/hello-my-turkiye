@@ -1,0 +1,29 @@
+HELLO MY TURKIYE — ZONGULDAK RESTORAN PILOT v24
+
+Yalnızca test WordPress kopyası. Üretim sitesi için onay değildir.
+
+Hedef klasör: public_html/hmt-test/wp-content/plugins/hmt-central-core/
+ZIP'in içindeki modules/ dizinini bu klasörün içine çıkarın.
+WordPress > Eklenti Yükle ekranını kullanmayın.
+Önceki v23 dosyalarını ayrı kurmanız gerekmez.
+
+DÜZELTMELER
+- Restoranlar konu rotasında v23 özel sayfa çalışırken, eski topicbody
+  artık ikinci kere üretilmiyor. 20 diğer konu mevcut yapısını koruyor.
+- Mevcut Zonguldak Motion City üst/alt tasarımı korunuyor.
+- İlçe ve yemek filtresi; 20 işletme kartı; 9 konuya uygun temsili
+  yemek fotoğrafı; 4 profil/üyelik tanıtımı ve açıklayıcı vitrinler.
+- Bannerlar Bilet.com B69AC2F93, GetYourGuide 5XYKUXC.
+- Yeni üst CTA bağlantıları sayfa içindeki gerçek bölümlere gidiyor.
+- Üyelik satın alma, işletme sahiplenme, gerçek ödeme, dönüşüm ölçümü
+  ve gerçek reklam veren kaydı BU PAKETLE KURULMAZ.
+- Hiçbir işletmeye sahte sponsor veya editör onayı atanmıyor.
+- Resimler işletmenin kendi fotoğrafı değil, temsili görseller.
+
+YEREL QA (2026-11-20):
+- 5 PHP sözdizimi kontrolü geçti
+- PHP ile üretilen HTML: 20 kart / 3 vitrin / 4 plan / 8 ilçe / 2 partner
+- 9 yemek görseli ve 21 konu WebP dosyası var
+- Eskiden iki kez çıkan topicbody kodu restoran dalında atlandı
+- Gerçek WordPress, canlı mobil tarayıcı, ödeme ve ortaklık komisyon
+  testi henüz doğrulanmadı; otomatik Chromium ziyareti engellendi.

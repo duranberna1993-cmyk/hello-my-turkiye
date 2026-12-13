@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "province": "duzce",
+  "language": "tr",
+  "seo": {
+    "title": "Düzce Konaklama Rehberi | Hello My Türkiye",
+    "description": "Düzce’de şehir otellerinden Akçakoca kıyılarına, orman ve yayla konaklamalarına kadar rotanıza uygun seçenekleri keşfedin."
+  },
+  "hero": {
+    "title": "Düzce Konaklama Rehberi",
+    "eyebrow": "Düzce · KONAKLAMA REHBERİ",
+    "summary": "Düzce’de şehir otellerinden Akçakoca kıyılarına, orman ve yayla konaklamalarına kadar rotanıza uygun seçenekleri keşfedin.",
+    "cta": "Konaklama seçeneklerini keşfet",
+    "media_id": 10547,
+    "media_alt": "Akçakoca Ceneviz Kalesi yarımadası ve Karadeniz kıyısı"
+  },
+  "intro": {
+    "kicker": "ŞEHRİ TANI · KONAKLAMANI SEÇ",
+    "title": "Düzce Konaklama: Nerede Kalınır?",
+    "lead": "Düzce’de şehir otellerinden Akçakoca kıyılarına, orman ve yayla konaklamalarına kadar rotanıza uygun seçenekleri keşfedin.",
+    "cards": [
+      {
+        "title": "Şehirde kültür molası",
+        "motif": "building",
+        "text": "Konuralp’i keşfedip akşam Düzce çarşısına dönün."
+      },
+      {
+        "title": "Karadeniz’e uyanın",
+        "motif": "wave",
+        "text": "Akçakoca’da sahil yürüyüşü, gün batımı ve yerel lezzetleri birleştirin."
+      },
+      {
+        "title": "Orman ve yaylada",
+        "motif": "pine",
+        "text": "Doğaya yakın konaklamada yol, ısınma ve mevsimsel hizmetleri öğrenin."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "HER İLÇENİN AYRI BİR RİTMİ",
+      "title": "Düzce Konaklama Bölgeleri",
+      "lead": "Rotanıza uygun ilçeyi seçin; her ilçede doğrulanmış tesis bulunmayabilir.",
+      "cards": [
+        {
+          "title": "Merkez",
+          "motif": "building",
+          "text": "Konuralp Antik Tiyatrosu ve şehir merkezine yakın kalın. Aydınpınar ve Samandere şelalelerine ayrı bir gün ayırın.",
+          "district_slug": "merkez"
+        },
+        {
+          "title": "Akçakoca",
+          "motif": "wave",
+          "text": "Sahil, Ceneviz Kalesi ve tarihi Yukarı Mahalle için kıyıya erişimi ve yaz yoğunluğunu değerlendirin.",
+          "district_slug": "akcakoca"
+        },
+        {
+          "title": "Gölyaka",
+          "motif": "pine",
+          "text": "Efteni Gölü ve Güzeldere Şelalesi çevresinde doğaya yakın bir mola planlayın. Yol koşullarını önceden öğrenin.",
+          "district_slug": "golyaka"
+        },
+        {
+          "title": "Kaynaşlı",
+          "motif": "pine",
+          "text": "Topuk Yaylası ve orman rotaları için ulaşım, rakım ve ısınma olanaklarına dikkat edin.",
+          "district_slug": "kaynasli"
+        },
+        {
+          "title": "Yığılca",
+          "motif": "compass",
+          "text": "Sarıkaya Mağarası ve orman yollarına gündüz zaman ayırın. Yerel tesis yoksa dönüş rotanıza yakın konaklayın.",
+          "district_slug": "yigilca"
+        },
+        {
+          "title": "Cumayeri",
+          "motif": "route",
+          "text": "Melen ve Dokuzdeğirmen rafting programına uygun, buluşma noktasına yakın bir konaklama planlayın.",
+          "district_slug": "cumayeri"
+        },
+        {
+          "title": "Çilimli",
+          "motif": "home",
+          "text": "Kırsal yaşamı ve yerel lezzetleri keşfederken ilçedeki seçenekleri, gerekirse Merkez ile karşılaştırın.",
+          "district_slug": "cilimli"
+        },
+        {
+          "title": "Gümüşova",
+          "motif": "route",
+          "text": "İstanbul–Ankara güzergâhında iş ve geçiş yolculukları için ana yola erişimi değerlendirin.",
+          "district_slug": "gumusova"
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "TATİL TARZINA GÖRE",
+      "title": "Otel mi, Pansiyon mu, Bungalov mu?",
+      "lead": "Konaklama tarzlarını karşılaştırın, hizmetleri işletmeden doğrulayın.",
+      "cards": [
+        {
+          "title": "Şehir otelleri",
+          "motif": "building",
+          "text": "Konum, giriş saatleri ve otoparkı karşılaştırın."
+        },
+        {
+          "title": "Butik otel ve pansiyon",
+          "motif": "key",
+          "text": "Kahvaltı, oda düzeni ve iptal koşullarını öğrenin."
+        },
+        {
+          "title": "Bungalov ve doğa konaklaması",
+          "motif": "pine",
+          "text": "Isınma, yol erişimi ve güvenliği kontrol edin."
+        },
+        {
+          "title": "Apart ve aile konaklaması",
+          "motif": "home",
+          "text": "Mutfak ve yatak düzenini değerlendirin."
+        },
+        {
+          "title": "Kamp ve karavan",
+          "motif": "tent",
+          "text": "İzinli alanları kullanın; tesis olanaklarını teyit edin."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "KONAKLADIĞIN YERDEN KEŞFET",
+      "title": "Konaklamayı Gezi Rotasına Dönüştür",
+      "lead": "Konaklama noktanıza göre ziyaretlerinizi planlayın.",
+      "cards": [
+        {
+          "title": "Bir gece, bir antik kent",
+          "motif": "building",
+          "text": "Merkez’de konaklayarak Konuralp’i keşfedin."
+        },
+        {
+          "title": "İki gece deniz ve tarih",
+          "motif": "wave",
+          "text": "Akçakoca sahili ve tarihi mahallelere zaman ayırın."
+        },
+        {
+          "title": "Şelale ve yaylalar",
+          "motif": "pine",
+          "text": "Gölyaka ve Kaynaşlı rotalarını ayrı günlere bölün."
+        },
+        {
+          "title": "Düzce’yi ilçe ilçe keşfet",
+          "motif": "route",
+          "text": "Farklı konaklama durakları planlayın; Melen ve Yığılca’ya ulaşımı hesaba katın."
+        }
+      ],
+      "links": [
+        {
+          "topic": "places",
+          "label": "Gezilecek Yerler"
+        },
+        {
+          "topic": "holiday_planner",
+          "label": "Tatil Planlayıcı"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "home",
+      "kicker": "GÜZEL BİR KONAKLAMA İÇİN",
+      "title": "Düzce Konaklamasında Küçük Ayrıntılar",
+      "lead": "Rezervasyondan önce ihtiyaçlarınızı ve koşulları karşılaştırın.",
+      "cards": [
+        {
+          "title": "Konumu rotanız belirlesin",
+          "motif": "compass",
+          "text": "Sahile, kültür noktalarına veya orman yollarına mesafeyi karşılaştırın."
+        },
+        {
+          "title": "Kahvaltı ve çıkış",
+          "motif": "coffee",
+          "text": "Kahvaltı, mutfak ve erken çıkış olanaklarını öğrenin."
+        },
+        {
+          "title": "Mevsimsel yol koşulları",
+          "motif": "route",
+          "text": "Kışın yol erişimini, yazın otoparkı önceden kontrol edin."
+        },
+        {
+          "title": "Ailece rahat konaklama",
+          "motif": "home",
+          "text": "Yatak, erişilebilirlik ve çocuk güvenliği koşullarını sorun."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "MERAK EDİLENLER",
+      "title": "Düzce Konaklama Hakkında Sık Sorulanlar",
+      "lead": "Konaklama planlarken sık karşılaşılan sorular.",
+      "qa": [
+        {
+          "q": "İlk kez Düzce’ye geliyorum, nerede kalmalıyım?",
+          "a": "Kültür için Merkez, deniz için Akçakoca, doğa için Kaynaşlı çevresini karşılaştırın."
+        },
+        {
+          "q": "Her gece şehir merkezine dönmek gerekir mi?",
+          "a": "Hayır. Ertesi günün rotasına yakın bir konaklama yolculuğu kısaltabilir."
+        },
+        {
+          "q": "Kamp için nelere dikkat etmeliyim?",
+          "a": "İzin, su, elektrik, tuvalet ve yol erişimini teyit edin."
+        },
+        {
+          "q": "Fiyatı ve müsaitliği nasıl öğrenirim?",
+          "a": "Doğrudan işletmeye sorun; rehber rezervasyon onayı vermez."
+        },
+        {
+          "q": "İşletme kaydımı nasıl güncellerim?",
+          "a": "Mevcut karttaki sahiplenme bağlantısından başvurun ve doğrulama sürecini tamamlayın."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+    "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html"
+  ]
+}

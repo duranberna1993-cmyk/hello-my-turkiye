@@ -1,0 +1,993 @@
+{
+    "schema": "hmt-pool-shard-v1",
+    "topic": "accommodation",
+    "part": 2,
+    "cities": {
+        "bitlis": {
+            "tr": null,
+            "en": null
+        },
+        "bolu": {
+            "tr": null,
+            "en": null
+        },
+        "burdur": {
+            "tr": null,
+            "en": null
+        },
+        "bursa": {
+            "tr": null,
+            "en": null
+        },
+        "canakkale": {
+            "tr": null,
+            "en": null
+        },
+        "cankiri": {
+            "tr": null,
+            "en": null
+        },
+        "corum": {
+            "tr": null,
+            "en": null
+        },
+        "denizli": {
+            "tr": null,
+            "en": null
+        },
+        "diyarbakir": {
+            "tr": null,
+            "en": null
+        },
+        "duzce": {
+            "tr": {
+                "title": "Düzce Konaklama Rehberi",
+                "summary": "Düzce’de şehir otellerinden Akçakoca kıyılarına, orman ve yayla konaklamalarına kadar rotanıza uygun seçenekleri keşfedin.",
+                "content": "Düzce’de şehir otellerinden Akçakoca kıyılarına, orman ve yayla konaklamalarına kadar rotanıza uygun seçenekleri keşfedin.",
+                "editorial_status": "approved",
+                "sources": [
+                    "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+                    "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html"
+                ],
+                "sections": [
+                    {
+                        "id": "81-accommodation-legacy-469",
+                        "heading": "Ramada by Wyndham Düzce",
+                        "paragraphs": [
+                            "Merkez · accommodation · Kültür Mah., Akasya Sok. No:12, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-428",
+                        "heading": "Turan Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Camikebir Mah., 659. Sok. No:8, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-430",
+                        "heading": "Konsopa Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · D-100 Karayolu üzeri, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-432",
+                        "heading": "Hızel Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Azmimilli Mah., Halil Öz Sok. No:1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-458",
+                        "heading": "Grand Otel Konuralp",
+                        "paragraphs": [
+                            "Merkez · accommodation · Şehit Murat Demir Mah., Prof. Dr. Necmettin Erbakan Cad. No:51, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1043",
+                        "heading": "Toptepe Panorama",
+                        "paragraphs": [
+                            "Merkez · accommodation · Gölormanı Köyü, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-463",
+                        "heading": "Rome Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Terzialiler Mah., Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1044",
+                        "heading": "Academia Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Orhan Gazi Mah., Prof. Dr. Necmettin Erbakan Cad. No:109, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-472",
+                        "heading": "Akçakoca Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Ereğli Cad. No:35, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1045",
+                        "heading": "Saklıköy Resort Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Kalkın Mücavir Mah., Köy İçi Sok. No:8, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1047",
+                        "heading": "Diapolis Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · İnönü Cad. No:31, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1048",
+                        "heading": "Eftelya Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Ereğli Cad. No:251, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-477",
+                        "heading": "Turkuaz Beach Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad. No:77, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1051",
+                        "heading": "Vadi Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Sapak Mevkii No:20, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1052",
+                        "heading": "Akçakoca Bayraktar Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad., Çınar Sok., Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1053",
+                        "heading": "Akçaşehir Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Mücavir Mah., 2. Sok. No:98/A-L, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1054",
+                        "heading": "Özkan Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Camii 2 Sok. No:11/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1055",
+                        "heading": "Sindoma Habitat Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Orkide Sok. No:35/A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-475",
+                        "heading": "Tekir Köy Evi",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Sazköy, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1058",
+                        "heading": "Akar Palas Suit Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Uzunmustafa Mah., Uzunmustafa Cad. No:48, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1060",
+                        "heading": "Alp Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Cedidiye Mah., Büyük Cami Sok. No:19, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1066",
+                        "heading": "Kaplanoğlu Bungalov",
+                        "paragraphs": [
+                            "Merkez · accommodation · Aydınpınar Köyü No:14/4, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1069",
+                        "heading": "Öz Dağıstanlığı Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Şerefiye Mah., Gaziantep Cad., Ümit Sok. No:8, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1070",
+                        "heading": "Park Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Azmimilli Mah., Gazhane Cad. No:40-1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1073",
+                        "heading": "Sivrikaya Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Cedidiye Mah., Zincirlikuyu Sok. No:4-112, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1074",
+                        "heading": "Şelale Değirmen Yayla Evleri",
+                        "paragraphs": [
+                            "Merkez · accommodation · Samandere Köyü, Bucakkurulu Mevkii No:14/1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1075",
+                        "heading": "Taşlı Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Sancaklar Mah., Akçakoca Karayolu Cad. No:163, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1076",
+                        "heading": "Alsa Tatil Köyü",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Sahil Mevkii Mücavir Alan No:6, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1077",
+                        "heading": "Bahçeli Ev Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Hacıoğlu Cad. No:44-1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1078",
+                        "heading": "Beyaz Çınar Butik Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad. No:25-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1080",
+                        "heading": "Çakıl Apart",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Doğancılar Mevkii, Doğancılar Küme Evleri No:81/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1081",
+                        "heading": "Çınar Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Mücavir Hasan Çavuş Köyü, 2. Sok. No:5/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1082",
+                        "heading": "Demir Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Mücavir Hasan Çavuş Köyü, 2. Sok. No:56, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1083",
+                        "heading": "Deniz Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Edilli Köyü, 2-7 Nolu Sok. No:12/A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1084",
+                        "heading": "Deniz Yıldızı Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hasan Çavuş Köyü, Mücahir Mah., 101 Sok., Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1085",
+                        "heading": "Emel Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Ankara Cad. No:39, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1086",
+                        "heading": "Georgia Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı, Mücavir 2. Sok. No:84, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1087",
+                        "heading": "Giritli Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı, Mücavir 2. Sok. No:146, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1088",
+                        "heading": "Hamsi Butik Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacıyusuflar Mah., İstanbul Cad. No:20, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1089",
+                        "heading": "Hello Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Mücavir Mevkii 106. Sok. No:5, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1090",
+                        "heading": "Huzur Tatil Köyü",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Kalkın Köyü, 2-8 Nolu Sok. No:5, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1091",
+                        "heading": "Koçan Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., İşgören Cad. No:22, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1092",
+                        "heading": "Martı Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Çayağzı Köyü, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1093",
+                        "heading": "Palanın Yeri",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Sahil Mevkii No:12, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1094",
+                        "heading": "Parla Beach Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Hüsnü Gonca Cad. No:8-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1095",
+                        "heading": "Prestij Apart",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Ankara Cad. No:48, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1096",
+                        "heading": "Sümbüllü Konak Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Cumhuriyet Mah., Park Cad. No:26, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1097",
+                        "heading": "Deniz Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Yalı Mah., Pazar Sok. No:9, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1098",
+                        "heading": "Wolf Garden",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Susam Sok. No:6, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1099",
+                        "heading": "Yeni Çınar Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Bülbül Sok. No:15-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1100",
+                        "heading": "Yılmaz Kamping Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Çayağzı Köyü, Kumpınar Mevkii, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1101",
+                        "heading": "Durmuşoğlu Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Merkez, Ankara Cad. No:19, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1057",
+                        "heading": "Fenerbahçe Topuk Yaylası Tesisleri",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Topuk Yaylası, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1102",
+                        "heading": "İnci Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Darıyeri Hasan Bey Köyü, Güldere Mevkii No:1, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1103",
+                        "heading": "Kumbasar Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Merkez Mah., Kültür Cad. No:50, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1105",
+                        "heading": "Beyaz Konak Otel",
+                        "paragraphs": [
+                            "Cumayeri · accommodation · Orta Mah., Şehit Turgut Duman Cad. No:10, Cumayeri, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    }
+                ]
+            },
+            "en": {
+                "title": "Düzce Accommodation Guide",
+                "summary": "Find your base in Düzce, from the city centre and the Akçakoca coast to forest and highland stays.",
+                "content": "Find your base in Düzce, from the city centre and the Akçakoca coast to forest and highland stays.",
+                "editorial_status": "approved",
+                "sources": [
+                    "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+                    "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html"
+                ],
+                "sections": [
+                    {
+                        "id": "81-accommodation-legacy-469",
+                        "heading": "Ramada by Wyndham Düzce",
+                        "paragraphs": [
+                            "Merkez · accommodation · Kültür Mah., Akasya Sok. No:12, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-428",
+                        "heading": "Turan Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Camikebir Mah., 659. Sok. No:8, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-430",
+                        "heading": "Konsopa Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · D-100 Karayolu üzeri, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-432",
+                        "heading": "Hızel Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Azmimilli Mah., Halil Öz Sok. No:1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-458",
+                        "heading": "Grand Otel Konuralp",
+                        "paragraphs": [
+                            "Merkez · accommodation · Şehit Murat Demir Mah., Prof. Dr. Necmettin Erbakan Cad. No:51, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1043",
+                        "heading": "Toptepe Panorama",
+                        "paragraphs": [
+                            "Merkez · accommodation · Gölormanı Köyü, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-463",
+                        "heading": "Rome Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Terzialiler Mah., Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1044",
+                        "heading": "Academia Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Orhan Gazi Mah., Prof. Dr. Necmettin Erbakan Cad. No:109, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-472",
+                        "heading": "Akçakoca Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Ereğli Cad. No:35, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1045",
+                        "heading": "Saklıköy Resort Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Kalkın Mücavir Mah., Köy İçi Sok. No:8, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1047",
+                        "heading": "Diapolis Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · İnönü Cad. No:31, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1048",
+                        "heading": "Eftelya Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Ereğli Cad. No:251, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-477",
+                        "heading": "Turkuaz Beach Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad. No:77, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1051",
+                        "heading": "Vadi Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Sapak Mevkii No:20, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1052",
+                        "heading": "Akçakoca Bayraktar Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad., Çınar Sok., Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1053",
+                        "heading": "Akçaşehir Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Mücavir Mah., 2. Sok. No:98/A-L, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1054",
+                        "heading": "Özkan Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Camii 2 Sok. No:11/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1055",
+                        "heading": "Sindoma Habitat Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Ayazlı Mah., Orkide Sok. No:35/A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-475",
+                        "heading": "Tekir Köy Evi",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Sazköy, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1058",
+                        "heading": "Akar Palas Suit Pansiyon",
+                        "paragraphs": [
+                            "Merkez · accommodation · Uzunmustafa Mah., Uzunmustafa Cad. No:48, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1060",
+                        "heading": "Alp Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Cedidiye Mah., Büyük Cami Sok. No:19, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1066",
+                        "heading": "Kaplanoğlu Bungalov",
+                        "paragraphs": [
+                            "Merkez · accommodation · Aydınpınar Köyü No:14/4, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1069",
+                        "heading": "Öz Dağıstanlığı Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Şerefiye Mah., Gaziantep Cad., Ümit Sok. No:8, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1070",
+                        "heading": "Park Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Azmimilli Mah., Gazhane Cad. No:40-1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1073",
+                        "heading": "Sivrikaya Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Cedidiye Mah., Zincirlikuyu Sok. No:4-112, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1074",
+                        "heading": "Şelale Değirmen Yayla Evleri",
+                        "paragraphs": [
+                            "Merkez · accommodation · Samandere Köyü, Bucakkurulu Mevkii No:14/1, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1075",
+                        "heading": "Taşlı Otel",
+                        "paragraphs": [
+                            "Merkez · accommodation · Sancaklar Mah., Akçakoca Karayolu Cad. No:163, Merkez, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1076",
+                        "heading": "Alsa Tatil Köyü",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Sahil Mevkii Mücavir Alan No:6, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1077",
+                        "heading": "Bahçeli Ev Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Hacıoğlu Cad. No:44-1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1078",
+                        "heading": "Beyaz Çınar Butik Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Atatürk Cad. No:25-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1080",
+                        "heading": "Çakıl Apart",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Doğancılar Mevkii, Doğancılar Küme Evleri No:81/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1081",
+                        "heading": "Çınar Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Mücavir Hasan Çavuş Köyü, 2. Sok. No:5/1, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1082",
+                        "heading": "Demir Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Mücavir Hasan Çavuş Köyü, 2. Sok. No:56, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1083",
+                        "heading": "Deniz Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Edilli Köyü, 2-7 Nolu Sok. No:12/A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1084",
+                        "heading": "Deniz Yıldızı Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hasan Çavuş Köyü, Mücahir Mah., 101 Sok., Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1085",
+                        "heading": "Emel Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Ankara Cad. No:39, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1086",
+                        "heading": "Georgia Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı, Mücavir 2. Sok. No:84, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1087",
+                        "heading": "Giritli Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı, Mücavir 2. Sok. No:146, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1088",
+                        "heading": "Hamsi Butik Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacıyusuflar Mah., İstanbul Cad. No:20, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1089",
+                        "heading": "Hello Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Mücavir Mevkii 106. Sok. No:5, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1090",
+                        "heading": "Huzur Tatil Köyü",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Kalkın Köyü, 2-8 Nolu Sok. No:5, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1091",
+                        "heading": "Koçan Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., İşgören Cad. No:22, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1092",
+                        "heading": "Martı Kamping",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Çayağzı Köyü, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1093",
+                        "heading": "Palanın Yeri",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Melenağzı Köyü, Sahil Mevkii No:12, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1094",
+                        "heading": "Parla Beach Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Hüsnü Gonca Cad. No:8-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1095",
+                        "heading": "Prestij Apart",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Osmaniye Mah., Ankara Cad. No:48, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1096",
+                        "heading": "Sümbüllü Konak Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Cumhuriyet Mah., Park Cad. No:26, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1097",
+                        "heading": "Deniz Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Yalı Mah., Pazar Sok. No:9, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1098",
+                        "heading": "Wolf Garden",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Susam Sok. No:6, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1099",
+                        "heading": "Yeni Çınar Otel",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Hacı Yusuflar Mah., Bülbül Sok. No:15-A, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1100",
+                        "heading": "Yılmaz Kamping Pansiyon",
+                        "paragraphs": [
+                            "Akçakoca · accommodation · Çayağzı Köyü, Kumpınar Mevkii, Akçakoca, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1101",
+                        "heading": "Durmuşoğlu Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Merkez, Ankara Cad. No:19, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1057",
+                        "heading": "Fenerbahçe Topuk Yaylası Tesisleri",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Topuk Yaylası, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1102",
+                        "heading": "İnci Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Darıyeri Hasan Bey Köyü, Güldere Mevkii No:1, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1103",
+                        "heading": "Kumbasar Otel",
+                        "paragraphs": [
+                            "Kaynaşlı · accommodation · Merkez Mah., Kültür Cad. No:50, Kaynaşlı, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-accommodation-legacy-1105",
+                        "heading": "Beyaz Konak Otel",
+                        "paragraphs": [
+                            "Cumayeri · accommodation · Orta Mah., Şehit Turgut Duman Cad. No:10, Cumayeri, Düzce, Türkiye"
+                        ],
+                        "links": []
+                    }
+                ]
+            }
+        },
+        "edirne": {
+            "tr": null,
+            "en": null
+        },
+        "elazig": {
+            "tr": null,
+            "en": null
+        },
+        "erzincan": {
+            "tr": null,
+            "en": null
+        },
+        "erzurum": {
+            "tr": null,
+            "en": null
+        },
+        "eskisehir": {
+            "tr": null,
+            "en": null
+        },
+        "gaziantep": {
+            "tr": null,
+            "en": null
+        },
+        "giresun": {
+            "tr": null,
+            "en": null
+        }
+    }
+}

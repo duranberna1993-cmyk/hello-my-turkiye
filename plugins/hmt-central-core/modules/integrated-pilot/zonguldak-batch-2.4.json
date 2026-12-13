@@ -1,0 +1,54 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "dentistry",
+    "lang": "tr",
+    "title": "Zonguldak Ağız ve Diş Sağlığı Rehberi",
+    "summary": "Kamu ağız ve diş sağlığı merkezlerini ve başvuru yollarını öğrenin.",
+    "content": "Zonguldak İl Sağlık Müdürlüğünün kamu hastaneleri listesinde Zonguldak Ağız ve Diş Sağlığı Merkezi ve Karadeniz Ereğli Ağız ve Diş Sağlığı Merkezi yer alır. Kurumun 15 Mayıs 2026 tarihli duyurusuna göre Karadeniz Ereğli Ağız ve Diş Sağlığı Merkezi, 16 Mayıs 2026 itibarıyla Ömerli Mahallesi Kaynarca Caddesi No:299 adresindeki yeni binasında hizmet vermeye başlamıştır. Ziyaretçiler güncel adres, erişilebilirlik, hizmet kapsamı, randevu ve sevk koşullarını ilgili sağlık kurumundan doğrulamalıdır. Çocuklar, yaşlılar ve engelli bireyler için uygun hizmet birimleri önceden sorulmalıdır. Bu rehber hekim önerisi veya anlık randevu garantisi sunmaz.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+      "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html",
+      "https://zonguldakism.saglik.gov.tr/TR-384610/zonguldak-kdz-eregli-agiz-ve-dis-sagligi-merkezimiz-yeni-binasinda-hizmet-verecek.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "dentistry",
+    "lang": "en",
+    "title": "Dental Care Guide for Zonguldak",
+    "summary": "Find official public dental care centres and verify appointment arrangements.",
+    "content": "The Zonguldak Provincial Health Directorate lists the Zonguldak Oral and Dental Health Centre and the Karadeniz Ereğli Oral and Dental Health Centre among public healthcare facilities. An official announcement dated 15 May 2026 states that the Ereğli centre would begin serving patients at its new building at Ömerli Mahallesi, Kaynarca Caddesi No. 299 from 16 May 2026. Patients should verify current address, accessibility, services, appointments and referral rules directly with the provider. Families and people requiring accessible care should ask about suitable facilities in advance. This guide does not provide medical advice or guarantee an appointment.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/TR-42468/kamu-hastaneleri.html",
+      "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html",
+      "https://zonguldakism.saglik.gov.tr/TR-384610/zonguldak-kdz-eregli-agiz-ve-dis-sagligi-merkezimiz-yeni-binasinda-hizmet-verecek.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "private_clinics",
+    "lang": "tr",
+    "title": "Zonguldak Özel Sağlık Kuruluşları Rehberi",
+    "summary": "Özel hastaneleri resmî kurum kaynakları üzerinden karşılaştırmaya başlayın.",
+    "content": "Zonguldak İl Sağlık Müdürlüğünün 5 Mart 2026 tarihli özellikli hizmetler tablosunda Özel Level Hastanesi, Özel Echomar Hastanesi ve Özel Anadolu Hastanesi adları yer alır. Bu tablo bir hizmet birimi envanteridir; bütün özel kliniklerin eksiksiz veya güncel listesi değildir. Ziyaretçiler seçtikleri kurumun ruhsatını, branşını, hekimini, ücretini, sigorta anlaşmalarını, erişilebilirliğini ve randevu durumunu doğrudan doğrulamalıdır. Aileler, yerel halk, iş seyahatindekiler ve yabancı ziyaretçiler için dil desteği ve ulaşım bilgileri de önemlidir. Listelenmek bir kalite sıralaması veya tavsiye anlamına gelmez.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "private_clinics",
+    "lang": "en",
+    "title": "Private Healthcare Providers in Zonguldak",
+    "summary": "Use official health authority information as a starting point for provider checks.",
+    "content": "The Zonguldak Provincial Health Directorate’s specialised services table dated 5 March 2026 names Özel Level Hospital, Özel Echomar Hospital and Özel Anadolu Hospital. This is an inventory of selected hospital services, not a comprehensive or continuously updated directory of all private clinics. Visitors should independently verify licensing, specialty, clinicians, fees, insurance coverage, accessibility, language support and appointment availability with each provider. Listing a provider does not imply endorsement or a quality ranking.",
+    "sources": [
+      "https://zonguldakism.saglik.gov.tr/TR-113283/ozellikli-hizmetler.html"
+    ],
+    "editorial_status": "draft"
+  }
+]

@@ -1,0 +1,1732 @@
+{
+  "schema": 1,
+  "city": "zonguldak",
+  "names": {
+    "tr": "Zonguldak",
+    "en": "Zonguldak"
+  },
+  "planner": {
+    "aria": {
+      "tr": "Zonguldak kişisel tatil planlayıcısı",
+      "en": "Zonguldak personal holiday planner"
+    },
+    "kicker": {
+      "tr": "ZONGULDAK",
+      "en": "ZONGULDAK"
+    },
+    "intro_title": {
+      "tr": "Seyahatini kendine göre <em>tasarla.</em>",
+      "en": "Plan a trip <em>your way.</em>"
+    },
+    "intro_lead": {
+      "tr": "Karadeniz’in maden mirasından kıyı kasabalarına, bir güne de otuz güne de sığan kişisel bir keşif planı.",
+      "en": "Build an itinerary for one to thirty days, from the Black Sea’s mining heritage to its coastal towns."
+    },
+    "legacy_attributes": {
+      "data-hmt-zonguldak-planner": "1"
+    }
+  },
+  "layout": {
+    "kicker": {
+      "tr": "ŞEHRİ TANI · ROTANI BELİRLE",
+      "en": "GET TO KNOW THE CITY · PLAN YOUR ROUTE"
+    },
+    "title": {
+      "tr": "Tatil Planlayıcı · Zonguldak",
+      "en": "Holiday Planner · Zonguldak"
+    },
+    "lead": {
+      "tr": "Zonguldak’ta bir günlük geziden uzun bir tatil rotasına kadar, önce yolculuğunuzun temel kararlarını belirleyin.",
+      "en": "From a day trip to a longer stay, start with the key decisions for your visit to Zonguldak."
+    },
+    "prefixes": {
+      "tr": [
+        "PLANLAMAYA BAŞLAMADAN:",
+        "1 GÜNLÜK MERKEZ ODAKLI ÖRNEK:",
+        "2–3 GÜNLÜK SEÇENEK:",
+        "DOĞA VE AİLE:",
+        "KONAKLAMA VE YEMEK:"
+      ],
+      "en": [
+        "BEFORE PLANNING:",
+        "ONE DAY IN CENTRAL ZONGULDAK:",
+        "TWO OR THREE DAYS:",
+        "NATURE AND FAMILIES:",
+        "STAYS AND FOOD:"
+      ]
+    },
+    "labels": {
+      "tr": [
+        "Planlamaya başlamadan",
+        "1 günlük merkez odaklı örnek",
+        "2–3 günlük seçenek",
+        "Doğa ve aile",
+        "Konaklama ve yemek"
+      ],
+      "en": [
+        "Before you plan",
+        "One day in central Zonguldak",
+        "A two- or three-day trip",
+        "Nature and families",
+        "Stays and food"
+      ]
+    },
+    "route_titles": {
+      "tr": [
+        "Bir günü dolu ama rahat geçirin",
+        "İkinci günü ilçelere ayırın"
+      ],
+      "en": [
+        "Build an unhurried day",
+        "Save the second day for a district"
+      ]
+    },
+    "tip_no_suffix": {
+      "tr": " / SEYAHAT REHBERİ",
+      "en": " / TRAVEL GUIDE"
+    },
+    "district_kicker": {
+      "tr": "İLÇELERİ KEŞFET",
+      "en": "EXPLORE THE DISTRICTS"
+    }
+  },
+  "keywords": {
+    "tr": {
+      "food": [
+        "lezzet",
+        "pazar",
+        "çarşı",
+        "çarşısı"
+      ],
+      "nature": [
+        "şelale",
+        "orman",
+        "yayla",
+        "mağara"
+      ],
+      "sea": [
+        "sahil",
+        "plaj",
+        "filyos"
+      ],
+      "history": [
+        "antik",
+        "müze",
+        "kale",
+        "tarih"
+      ],
+      "adventure": [
+        "kanyon",
+        "şelale",
+        "yayla"
+      ],
+      "photo": [
+        "manzara",
+        "fener",
+        "kale",
+        "sahil"
+      ],
+      "food_interest": [
+        "lezzet",
+        "pazar",
+        "çarşı"
+      ]
+    },
+    "en": {
+      "food": [
+        "flavour",
+        "market",
+        "bazaar"
+      ],
+      "nature": [
+        "waterfall",
+        "forest",
+        "highland",
+        "cave"
+      ],
+      "sea": [
+        "coast",
+        "beach",
+        "filyos"
+      ],
+      "history": [
+        "ancient",
+        "museum",
+        "castle",
+        "historic"
+      ],
+      "adventure": [
+        "canyon",
+        "waterfall",
+        "highland"
+      ],
+      "photo": [
+        "view",
+        "lighthouse",
+        "castle",
+        "coast"
+      ],
+      "food_interest": [
+        "flavour",
+        "market",
+        "bazaar"
+      ]
+    }
+  },
+  "areas": [
+    {
+      "key": "merkez",
+      "name": {
+        "tr": "Zonguldak Merkez",
+        "en": "Central Zonguldak"
+      }
+    },
+    {
+      "key": "kozlu",
+      "name": {
+        "tr": "Kozlu",
+        "en": "Kozlu"
+      }
+    },
+    {
+      "key": "kilimli",
+      "name": {
+        "tr": "Kilimli",
+        "en": "Kilimli"
+      }
+    },
+    {
+      "key": "caycuma",
+      "name": {
+        "tr": "Çaycuma ve Filyos",
+        "en": "Çaycuma and Filyos"
+      }
+    },
+    {
+      "key": "gokcebey",
+      "name": {
+        "tr": "Gökçebey",
+        "en": "Gökçebey"
+      }
+    },
+    {
+      "key": "devrek",
+      "name": {
+        "tr": "Devrek",
+        "en": "Devrek"
+      }
+    },
+    {
+      "key": "eregli",
+      "name": {
+        "tr": "Kdz. Ereğli",
+        "en": "Karadeniz Ereğli"
+      }
+    },
+    {
+      "key": "alapli",
+      "name": {
+        "tr": "Alaplı",
+        "en": "Alaplı"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "name": {
+        "tr": "Maden Müzesi ve Kent Tarihi",
+        "en": "Mining Museum and City History"
+      },
+      "type": "culture",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Zonguldak Maden Müzesi",
+          "Uzunmehmet Anıtı",
+          "Zonguldak kent merkezi"
+        ],
+        "en": [
+          "Zonguldak Mining Museum",
+          "Uzunmehmet Monument",
+          "Zonguldak city centre"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Fener ve Varagel Tarih Yolu",
+        "en": "The Lighthouse and Varagel Heritage Trail"
+      },
+      "type": "culture",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Zonguldak Feneri",
+          "Fener Gezi Yolu",
+          "Varagel Tüneli çevresi"
+        ],
+        "en": [
+          "Zonguldak Lighthouse",
+          "Lighthouse Walking Trail",
+          "Area around the Varagel Tunnel"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Gökgöl Mağarası ve Jeoloji",
+        "en": "Gökgöl Cave and Geology"
+      },
+      "type": "nature",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Gökgöl Mağarası",
+          "Maden Müzesi çevresi",
+          "Zonguldak kent manzaraları"
+        ],
+        "en": [
+          "Gökgöl Cave",
+          "Area around the Mining Museum",
+          "Views across Zonguldak"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Harmankaya Şelaleleri Doğa Günü",
+        "en": "A Nature Day at Harmankaya Waterfalls"
+      },
+      "type": "adventure",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Harmankaya Şelaleleri",
+          "Elvanpazarcık doğa çevresi",
+          "Kent Ormanı"
+        ],
+        "en": [
+          "Harmankaya Waterfalls",
+          "Countryside near Elvanpazarcık",
+          "City Forest"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Kapuz ve Fener Sahili",
+        "en": "Kapuz Beach and the Lighthouse Coast"
+      },
+      "type": "sea",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Kapuz Plajı",
+          "Fener Bölgesi",
+          "Zonguldak sahil hattı"
+        ],
+        "en": [
+          "Kapuz Beach",
+          "Lighthouse district",
+          "Zonguldak coastline"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Uzunmehmet ve Liman Kültürü",
+        "en": "Uzunmehmet and Port Heritage"
+      },
+      "type": "mixed",
+      "area": "merkez",
+      "places": {
+        "tr": [
+          "Uzunmehmet Anıtı",
+          "Şarjöman Rapid İskelesi çevresi",
+          "Zonguldak kent merkezi"
+        ],
+        "en": [
+          "Uzunmehmet Monument",
+          "Area around the Şarjöman Rapid Pier",
+          "Zonguldak city centre"
+        ]
+      },
+      "breakfast": {
+        "tr": "Zonguldak merkezde kahvaltı",
+        "en": "Breakfast in central Zonguldak"
+      },
+      "lunch": {
+        "tr": "Merkezde yöresel yemek seçenekleri",
+        "en": "Local lunch options in central Zonguldak"
+      },
+      "dinner": {
+        "tr": "Zonguldak merkezde akşam yemeği",
+        "en": "Dinner in central Zonguldak"
+      },
+      "hotel": {
+        "tr": "Zonguldak merkezindeki konaklama seçenekleri",
+        "en": "Accommodation options in central Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Merkez çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around central Zonguldak"
+      },
+      "camp": {
+        "tr": "Merkez çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around central Zonguldak"
+      },
+      "nature": {
+        "tr": "Merkez çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around central Zonguldak"
+      }
+    },
+    {
+      "name": {
+        "tr": "Cehennemağzı Mağaraları",
+        "en": "Cehennemağzı Caves"
+      },
+      "type": "culture",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Cehennemağzı Mağaraları",
+          "Kdz. Ereğli Müzesi",
+          "Bozhane kıyısı"
+        ],
+        "en": [
+          "Cehennemağzı Caves",
+          "Karadeniz Ereğli Museum",
+          "Bozhane waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Alemdar Müze Gemisi ve Sahil",
+        "en": "Alemdar Museum Ship and the Coast"
+      },
+      "type": "culture",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Alemdar Gezi Müzesi",
+          "Bozhane ve Fetih Çınarları",
+          "Kdz. Ereğli sahili"
+        ],
+        "en": [
+          "Alemdar Museum Ship",
+          "Bozhane and the Fetih Plane Trees",
+          "Karadeniz Ereğli waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ereğli Kalesi ve Anıtlar",
+        "en": "Ereğli Castle and Monuments"
+      },
+      "type": "culture",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Kdz. Ereğli Kalesi",
+          "Krispos Anıt Mezarı",
+          "Ereğli tarihî kent çevresi"
+        ],
+        "en": [
+          "Karadeniz Ereğli Castle",
+          "Krispos Monumental Tomb",
+          "Ereğli’s historic centre"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ereğli Müzeler Günü",
+        "en": "A Day at Ereğli’s Museums"
+      },
+      "type": "culture",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Kdz. Ereğli Oyuncak Müzesi",
+          "Kdz. Ereğli Belediyesi Kent Müzesi",
+          "Kdz. Ereğli Müzesi"
+        ],
+        "en": [
+          "Karadeniz Ereğli Toy Museum",
+          "Karadeniz Ereğli Municipal City Museum",
+          "Karadeniz Ereğli Museum"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Balı Su Kemerleri Kültür Rotası",
+        "en": "Balı Aqueducts Heritage Route"
+      },
+      "type": "culture",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Balı Su Kemerleri",
+          "Balı Köyü çevresi",
+          "Kdz. Ereğli merkez"
+        ],
+        "en": [
+          "Balı Aqueducts",
+          "Area around Balı Village",
+          "Central Karadeniz Ereğli"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ereğli Sahil ve Fotoğraf",
+        "en": "Ereğli Waterfront and Photography"
+      },
+      "type": "sea",
+      "area": "eregli",
+      "places": {
+        "tr": [
+          "Bozhane sahili",
+          "Alemdar Gezi Müzesi çevresi",
+          "Fetih Çınarları"
+        ],
+        "en": [
+          "Bozhane waterfront",
+          "Area around the Alemdar Museum Ship",
+          "Fetih Plane Trees"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kdz. Ereğli’de kahvaltı",
+        "en": "Breakfast in Karadeniz Ereğli"
+      },
+      "lunch": {
+        "tr": "Ereğli merkezde öğle yemeği",
+        "en": "Lunch in central Ereğli"
+      },
+      "dinner": {
+        "tr": "Ereğli sahilinde akşam yemeği",
+        "en": "Dinner on the Ereğli waterfront"
+      },
+      "hotel": {
+        "tr": "Kdz. Ereğli konaklama seçenekleri",
+        "en": "Accommodation options in Karadeniz Ereğli"
+      },
+      "bungalow": {
+        "tr": "Eregli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Ereğli"
+      },
+      "camp": {
+        "tr": "Eregli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Ereğli"
+      },
+      "nature": {
+        "tr": "Eregli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Ereğli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Filyos Antik Kent ve Kale",
+        "en": "Ancient Filyos and its Castle"
+      },
+      "type": "culture",
+      "area": "caycuma",
+      "places": {
+        "tr": [
+          "Filyos Tieion Antik Kenti",
+          "Filyos Kalesi",
+          "Filyos sahili"
+        ],
+        "en": [
+          "Ancient Tieion in Filyos",
+          "Filyos Castle",
+          "Filyos waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Çaycuma / Filyos çevresinde kahvaltı",
+        "en": "Breakfast around Çaycuma or Filyos"
+      },
+      "lunch": {
+        "tr": "Çaycuma – Filyos çevresinde öğle yemeği",
+        "en": "Lunch around Çaycuma or Filyos"
+      },
+      "dinner": {
+        "tr": "Çaycuma veya Filyos’ta akşam yemeği",
+        "en": "Dinner in Çaycuma or Filyos"
+      },
+      "hotel": {
+        "tr": "Çaycuma / Filyos konaklama seçenekleri",
+        "en": "Accommodation options in Çaycuma or Filyos"
+      },
+      "bungalow": {
+        "tr": "Caycuma çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Çaycuma"
+      },
+      "camp": {
+        "tr": "Caycuma çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Çaycuma"
+      },
+      "nature": {
+        "tr": "Caycuma çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Çaycuma"
+      }
+    },
+    {
+      "name": {
+        "tr": "Filyos Kuşları ve Doğa",
+        "en": "Birdlife and Nature in Filyos"
+      },
+      "type": "nature",
+      "area": "caycuma",
+      "places": {
+        "tr": [
+          "Filyos Kuş Cenneti çevresi",
+          "Filyos Çayı kıyısı",
+          "Filyos sahil hattı"
+        ],
+        "en": [
+          "Area around Filyos Bird Sanctuary",
+          "Banks of the Filyos River",
+          "Filyos coastline"
+        ]
+      },
+      "breakfast": {
+        "tr": "Çaycuma / Filyos çevresinde kahvaltı",
+        "en": "Breakfast around Çaycuma or Filyos"
+      },
+      "lunch": {
+        "tr": "Çaycuma – Filyos çevresinde öğle yemeği",
+        "en": "Lunch around Çaycuma or Filyos"
+      },
+      "dinner": {
+        "tr": "Çaycuma veya Filyos’ta akşam yemeği",
+        "en": "Dinner in Çaycuma or Filyos"
+      },
+      "hotel": {
+        "tr": "Çaycuma / Filyos konaklama seçenekleri",
+        "en": "Accommodation options in Çaycuma or Filyos"
+      },
+      "bungalow": {
+        "tr": "Caycuma çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Çaycuma"
+      },
+      "camp": {
+        "tr": "Caycuma çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Çaycuma"
+      },
+      "nature": {
+        "tr": "Caycuma çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Çaycuma"
+      }
+    },
+    {
+      "name": {
+        "tr": "Göldağı Tabiat Parkı",
+        "en": "Göldağı Nature Park"
+      },
+      "type": "nature",
+      "area": "caycuma",
+      "places": {
+        "tr": [
+          "Göldağı Tabiat Parkı",
+          "Çaycuma merkez",
+          "Filyos Çayı çevresi"
+        ],
+        "en": [
+          "Göldağı Nature Park",
+          "Central Çaycuma",
+          "Area around the Filyos River"
+        ]
+      },
+      "breakfast": {
+        "tr": "Çaycuma / Filyos çevresinde kahvaltı",
+        "en": "Breakfast around Çaycuma or Filyos"
+      },
+      "lunch": {
+        "tr": "Çaycuma – Filyos çevresinde öğle yemeği",
+        "en": "Lunch around Çaycuma or Filyos"
+      },
+      "dinner": {
+        "tr": "Çaycuma veya Filyos’ta akşam yemeği",
+        "en": "Dinner in Çaycuma or Filyos"
+      },
+      "hotel": {
+        "tr": "Çaycuma / Filyos konaklama seçenekleri",
+        "en": "Accommodation options in Çaycuma or Filyos"
+      },
+      "bungalow": {
+        "tr": "Caycuma çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Çaycuma"
+      },
+      "camp": {
+        "tr": "Caycuma çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Çaycuma"
+      },
+      "nature": {
+        "tr": "Caycuma çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Çaycuma"
+      }
+    },
+    {
+      "name": {
+        "tr": "Filyos Roma İzleri",
+        "en": "Roman Heritage in Filyos"
+      },
+      "type": "culture",
+      "area": "caycuma",
+      "places": {
+        "tr": [
+          "Tios Antik Tiyatro çevresi",
+          "Filyos Tieion Antik Kenti",
+          "Filyos Kalesi"
+        ],
+        "en": [
+          "Area around the ancient theatre at Tios",
+          "Ancient Tieion in Filyos",
+          "Filyos Castle"
+        ]
+      },
+      "breakfast": {
+        "tr": "Çaycuma / Filyos çevresinde kahvaltı",
+        "en": "Breakfast around Çaycuma or Filyos"
+      },
+      "lunch": {
+        "tr": "Çaycuma – Filyos çevresinde öğle yemeği",
+        "en": "Lunch around Çaycuma or Filyos"
+      },
+      "dinner": {
+        "tr": "Çaycuma veya Filyos’ta akşam yemeği",
+        "en": "Dinner in Çaycuma or Filyos"
+      },
+      "hotel": {
+        "tr": "Çaycuma / Filyos konaklama seçenekleri",
+        "en": "Accommodation options in Çaycuma or Filyos"
+      },
+      "bungalow": {
+        "tr": "Caycuma çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Çaycuma"
+      },
+      "camp": {
+        "tr": "Caycuma çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Çaycuma"
+      },
+      "nature": {
+        "tr": "Caycuma çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Çaycuma"
+      }
+    },
+    {
+      "name": {
+        "tr": "Çaycuma Kent ve Vadi",
+        "en": "Çaycuma Town and Valley"
+      },
+      "type": "mixed",
+      "area": "caycuma",
+      "places": {
+        "tr": [
+          "Çaycuma kent merkezi",
+          "Filyos Çayı çevresi",
+          "Çaycuma yerel pazar çevresi"
+        ],
+        "en": [
+          "Çaycuma town centre",
+          "Area around the Filyos River",
+          "Area around Çaycuma’s local market"
+        ]
+      },
+      "breakfast": {
+        "tr": "Çaycuma / Filyos çevresinde kahvaltı",
+        "en": "Breakfast around Çaycuma or Filyos"
+      },
+      "lunch": {
+        "tr": "Çaycuma – Filyos çevresinde öğle yemeği",
+        "en": "Lunch around Çaycuma or Filyos"
+      },
+      "dinner": {
+        "tr": "Çaycuma veya Filyos’ta akşam yemeği",
+        "en": "Dinner in Çaycuma or Filyos"
+      },
+      "hotel": {
+        "tr": "Çaycuma / Filyos konaklama seçenekleri",
+        "en": "Accommodation options in Çaycuma or Filyos"
+      },
+      "bungalow": {
+        "tr": "Caycuma çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Çaycuma"
+      },
+      "camp": {
+        "tr": "Caycuma çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Çaycuma"
+      },
+      "nature": {
+        "tr": "Caycuma çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Çaycuma"
+      }
+    },
+    {
+      "name": {
+        "tr": "Devrek Baston Sanatı",
+        "en": "Devrek Walking Stick Craft"
+      },
+      "type": "culture",
+      "area": "devrek",
+      "places": {
+        "tr": [
+          "Devrek Bastoncular Çarşısı",
+          "Devrek merkez",
+          "Devrek el sanatları dükkânları"
+        ],
+        "en": [
+          "Devrek Walking Stick Market",
+          "Central Devrek",
+          "Devrek craft shops"
+        ]
+      },
+      "breakfast": {
+        "tr": "Devrek merkezde kahvaltı",
+        "en": "Breakfast in central Devrek"
+      },
+      "lunch": {
+        "tr": "Devrek’te yöresel öğle yemeği",
+        "en": "A local lunch in Devrek"
+      },
+      "dinner": {
+        "tr": "Devrek merkezde akşam yemeği",
+        "en": "Dinner in central Devrek"
+      },
+      "hotel": {
+        "tr": "Devrek çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Devrek"
+      },
+      "bungalow": {
+        "tr": "Devrek çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Devrek"
+      },
+      "camp": {
+        "tr": "Devrek çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Devrek"
+      },
+      "nature": {
+        "tr": "Devrek çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Devrek"
+      }
+    },
+    {
+      "name": {
+        "tr": "Madencioğlu Şelalesi ve Orman",
+        "en": "Madencioğlu Waterfall and Forest"
+      },
+      "type": "nature",
+      "area": "devrek",
+      "places": {
+        "tr": [
+          "Madencioğlu Şelalesi",
+          "Devrek orman çevresi",
+          "Devrek merkez"
+        ],
+        "en": [
+          "Madencioğlu Waterfall",
+          "Forests around Devrek",
+          "Central Devrek"
+        ]
+      },
+      "breakfast": {
+        "tr": "Devrek merkezde kahvaltı",
+        "en": "Breakfast in central Devrek"
+      },
+      "lunch": {
+        "tr": "Devrek’te yöresel öğle yemeği",
+        "en": "A local lunch in Devrek"
+      },
+      "dinner": {
+        "tr": "Devrek merkezde akşam yemeği",
+        "en": "Dinner in central Devrek"
+      },
+      "hotel": {
+        "tr": "Devrek çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Devrek"
+      },
+      "bungalow": {
+        "tr": "Devrek çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Devrek"
+      },
+      "camp": {
+        "tr": "Devrek çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Devrek"
+      },
+      "nature": {
+        "tr": "Devrek çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Devrek"
+      }
+    },
+    {
+      "name": {
+        "tr": "Bostandüzü Doğa Rotası",
+        "en": "Bostandüzü Nature Route"
+      },
+      "type": "nature",
+      "area": "devrek",
+      "places": {
+        "tr": [
+          "Bostandüzü Ormaniçi Dinlenme Alanı",
+          "Devrek ilçe merkezi",
+          "Devrek Bastoncular Çarşısı"
+        ],
+        "en": [
+          "Bostandüzü Forest Recreation Area",
+          "Devrek district centre",
+          "Devrek Walking Stick Market"
+        ]
+      },
+      "breakfast": {
+        "tr": "Devrek merkezde kahvaltı",
+        "en": "Breakfast in central Devrek"
+      },
+      "lunch": {
+        "tr": "Devrek’te yöresel öğle yemeği",
+        "en": "A local lunch in Devrek"
+      },
+      "dinner": {
+        "tr": "Devrek merkezde akşam yemeği",
+        "en": "Dinner in central Devrek"
+      },
+      "hotel": {
+        "tr": "Devrek çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Devrek"
+      },
+      "bungalow": {
+        "tr": "Devrek çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Devrek"
+      },
+      "camp": {
+        "tr": "Devrek çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Devrek"
+      },
+      "nature": {
+        "tr": "Devrek çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Devrek"
+      }
+    },
+    {
+      "name": {
+        "tr": "Devrek Kültür ve Lezzet",
+        "en": "Devrek Culture and Local Food"
+      },
+      "type": "mixed",
+      "area": "devrek",
+      "places": {
+        "tr": [
+          "Devrek ilçe merkezi",
+          "Devrek Bastoncular Çarşısı",
+          "Bostandüzü doğa çevresi"
+        ],
+        "en": [
+          "Devrek district centre",
+          "Devrek Walking Stick Market",
+          "Countryside around Bostandüzü"
+        ]
+      },
+      "breakfast": {
+        "tr": "Devrek merkezde kahvaltı",
+        "en": "Breakfast in central Devrek"
+      },
+      "lunch": {
+        "tr": "Devrek’te yöresel öğle yemeği",
+        "en": "A local lunch in Devrek"
+      },
+      "dinner": {
+        "tr": "Devrek merkezde akşam yemeği",
+        "en": "Dinner in central Devrek"
+      },
+      "hotel": {
+        "tr": "Devrek çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Devrek"
+      },
+      "bungalow": {
+        "tr": "Devrek çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Devrek"
+      },
+      "camp": {
+        "tr": "Devrek çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Devrek"
+      },
+      "nature": {
+        "tr": "Devrek çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Devrek"
+      }
+    },
+    {
+      "name": {
+        "tr": "Çanakçılar Müzesi ve Gökçebey",
+        "en": "Çanakçılar Museum and Gökçebey"
+      },
+      "type": "culture",
+      "area": "gokcebey",
+      "places": {
+        "tr": [
+          "Çanakçılar A.Ş. Özel Müzesi",
+          "Gökçebey ilçe merkezi",
+          "Gökçebey yerel yaşam alanları"
+        ],
+        "en": [
+          "Çanakçılar Private Museum",
+          "Gökçebey district centre",
+          "Local neighbourhoods in Gökçebey"
+        ]
+      },
+      "breakfast": {
+        "tr": "Gökçebey’de kahvaltı",
+        "en": "Breakfast in Gökçebey"
+      },
+      "lunch": {
+        "tr": "Gökçebey merkezde öğle yemeği",
+        "en": "Lunch in central Gökçebey"
+      },
+      "dinner": {
+        "tr": "Gökçebey’de akşam yemeği",
+        "en": "Dinner in Gökçebey"
+      },
+      "hotel": {
+        "tr": "Gökçebey çevresi konaklama seçenekleri",
+        "en": "Accommodation options around Gökçebey"
+      },
+      "bungalow": {
+        "tr": "Gokcebey çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Gökçebey"
+      },
+      "camp": {
+        "tr": "Gokcebey çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Gökçebey"
+      },
+      "nature": {
+        "tr": "Gokcebey çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Gökçebey"
+      }
+    },
+    {
+      "name": {
+        "tr": "Herkime Evleri ve Köy Yaşamı",
+        "en": "Herkime Houses and Village Life"
+      },
+      "type": "culture",
+      "area": "gokcebey",
+      "places": {
+        "tr": [
+          "Herkime Evleri",
+          "Herkime Köyü",
+          "Gökçebey merkez"
+        ],
+        "en": [
+          "Herkime Houses",
+          "Herkime Village",
+          "Central Gökçebey"
+        ]
+      },
+      "breakfast": {
+        "tr": "Gökçebey’de kahvaltı",
+        "en": "Breakfast in Gökçebey"
+      },
+      "lunch": {
+        "tr": "Gökçebey merkezde öğle yemeği",
+        "en": "Lunch in central Gökçebey"
+      },
+      "dinner": {
+        "tr": "Gökçebey’de akşam yemeği",
+        "en": "Dinner in Gökçebey"
+      },
+      "hotel": {
+        "tr": "Gökçebey çevresi konaklama seçenekleri",
+        "en": "Accommodation options around Gökçebey"
+      },
+      "bungalow": {
+        "tr": "Gokcebey çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Gökçebey"
+      },
+      "camp": {
+        "tr": "Gokcebey çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Gökçebey"
+      },
+      "nature": {
+        "tr": "Gokcebey çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Gökçebey"
+      }
+    },
+    {
+      "name": {
+        "tr": "Süzek Kanyonu Doğa Deneyimi",
+        "en": "A Nature Trip to Süzek Canyon"
+      },
+      "type": "adventure",
+      "area": "gokcebey",
+      "places": {
+        "tr": [
+          "Süzek Kanyonu Macera Parkuru",
+          "Gökçebey orman manzaraları",
+          "Gökçebey merkez"
+        ],
+        "en": [
+          "Süzek Canyon Adventure Trail",
+          "Forest views around Gökçebey",
+          "Central Gökçebey"
+        ]
+      },
+      "breakfast": {
+        "tr": "Gökçebey’de kahvaltı",
+        "en": "Breakfast in Gökçebey"
+      },
+      "lunch": {
+        "tr": "Gökçebey merkezde öğle yemeği",
+        "en": "Lunch in central Gökçebey"
+      },
+      "dinner": {
+        "tr": "Gökçebey’de akşam yemeği",
+        "en": "Dinner in Gökçebey"
+      },
+      "hotel": {
+        "tr": "Gökçebey çevresi konaklama seçenekleri",
+        "en": "Accommodation options around Gökçebey"
+      },
+      "bungalow": {
+        "tr": "Gokcebey çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Gökçebey"
+      },
+      "camp": {
+        "tr": "Gokcebey çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Gökçebey"
+      },
+      "nature": {
+        "tr": "Gokcebey çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Gökçebey"
+      }
+    },
+    {
+      "name": {
+        "tr": "Gökçebey Irmak ve Orman",
+        "en": "Gökçebey River and Forest"
+      },
+      "type": "nature",
+      "area": "gokcebey",
+      "places": {
+        "tr": [
+          "Filyos Irmağı çevresi",
+          "Gökçebey merkez",
+          "Gökçebey ormanlık alanları"
+        ],
+        "en": [
+          "Area around the Filyos River",
+          "Central Gökçebey",
+          "Woodlands around Gökçebey"
+        ]
+      },
+      "breakfast": {
+        "tr": "Gökçebey’de kahvaltı",
+        "en": "Breakfast in Gökçebey"
+      },
+      "lunch": {
+        "tr": "Gökçebey merkezde öğle yemeği",
+        "en": "Lunch in central Gökçebey"
+      },
+      "dinner": {
+        "tr": "Gökçebey’de akşam yemeği",
+        "en": "Dinner in Gökçebey"
+      },
+      "hotel": {
+        "tr": "Gökçebey çevresi konaklama seçenekleri",
+        "en": "Accommodation options around Gökçebey"
+      },
+      "bungalow": {
+        "tr": "Gokcebey çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Gökçebey"
+      },
+      "camp": {
+        "tr": "Gokcebey çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Gökçebey"
+      },
+      "nature": {
+        "tr": "Gokcebey çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Gökçebey"
+      }
+    },
+    {
+      "name": {
+        "tr": "Gümeli Kadim Porsuk Ağacı",
+        "en": "The Ancient Gümeli Yew"
+      },
+      "type": "nature",
+      "area": "alapli",
+      "places": {
+        "tr": [
+          "Gümeli Anıt Porsuk Ağacı",
+          "Gümeli Tabiat Anıtı çevresi",
+          "Gümeli yerleşimi"
+        ],
+        "en": [
+          "Gümeli Monumental Yew",
+          "Area around Gümeli Natural Monument",
+          "Gümeli village"
+        ]
+      },
+      "breakfast": {
+        "tr": "Alaplı’da kahvaltı",
+        "en": "Breakfast in Alaplı"
+      },
+      "lunch": {
+        "tr": "Alaplı’da öğle yemeği",
+        "en": "Lunch in Alaplı"
+      },
+      "dinner": {
+        "tr": "Alaplı’da akşam yemeği",
+        "en": "Dinner in Alaplı"
+      },
+      "hotel": {
+        "tr": "Alaplı / Ereğli çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Alaplı or Ereğli"
+      },
+      "bungalow": {
+        "tr": "Alapli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Alaplı"
+      },
+      "camp": {
+        "tr": "Alapli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Alaplı"
+      },
+      "nature": {
+        "tr": "Alapli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Alaplı"
+      }
+    },
+    {
+      "name": {
+        "tr": "Bölüklü ve Bacaklı Yaylaları",
+        "en": "Bölüklü and Bacaklı Highlands"
+      },
+      "type": "nature",
+      "area": "alapli",
+      "places": {
+        "tr": [
+          "Bölüklü Yayla",
+          "Bacaklı Yayla",
+          "Gümeli yayla çevresi"
+        ],
+        "en": [
+          "Bölüklü Highland",
+          "Bacaklı Highland",
+          "Gümeli highlands"
+        ]
+      },
+      "breakfast": {
+        "tr": "Alaplı’da kahvaltı",
+        "en": "Breakfast in Alaplı"
+      },
+      "lunch": {
+        "tr": "Alaplı’da öğle yemeği",
+        "en": "Lunch in Alaplı"
+      },
+      "dinner": {
+        "tr": "Alaplı’da akşam yemeği",
+        "en": "Dinner in Alaplı"
+      },
+      "hotel": {
+        "tr": "Alaplı / Ereğli çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Alaplı or Ereğli"
+      },
+      "bungalow": {
+        "tr": "Alapli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Alaplı"
+      },
+      "camp": {
+        "tr": "Alapli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Alaplı"
+      },
+      "nature": {
+        "tr": "Alapli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Alaplı"
+      }
+    },
+    {
+      "name": {
+        "tr": "Alaplı Sahil ve Irmak",
+        "en": "Alaplı Coast and River"
+      },
+      "type": "sea",
+      "area": "alapli",
+      "places": {
+        "tr": [
+          "Alaplı sahil hattı",
+          "Alaplı Irmağı çevresi",
+          "Alaplı Belediye Plaj Tesisleri"
+        ],
+        "en": [
+          "Alaplı coastline",
+          "Area around the Alaplı River",
+          "Alaplı Municipal Beach Facilities"
+        ]
+      },
+      "breakfast": {
+        "tr": "Alaplı’da kahvaltı",
+        "en": "Breakfast in Alaplı"
+      },
+      "lunch": {
+        "tr": "Alaplı’da öğle yemeği",
+        "en": "Lunch in Alaplı"
+      },
+      "dinner": {
+        "tr": "Alaplı’da akşam yemeği",
+        "en": "Dinner in Alaplı"
+      },
+      "hotel": {
+        "tr": "Alaplı / Ereğli çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Alaplı or Ereğli"
+      },
+      "bungalow": {
+        "tr": "Alapli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Alaplı"
+      },
+      "camp": {
+        "tr": "Alapli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Alaplı"
+      },
+      "nature": {
+        "tr": "Alapli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Alaplı"
+      }
+    },
+    {
+      "name": {
+        "tr": "Türkali ve Göbü Plajları",
+        "en": "Türkali and Göbü Beaches"
+      },
+      "type": "sea",
+      "area": "kilimli",
+      "places": {
+        "tr": [
+          "Türkali Plajı",
+          "Göbü Plajı",
+          "Kilimli sahili"
+        ],
+        "en": [
+          "Türkali Beach",
+          "Göbü Beach",
+          "Kilimli waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kilimli çevresinde kahvaltı",
+        "en": "Breakfast around Kilimli"
+      },
+      "lunch": {
+        "tr": "Türkali / Göbü çevresinde öğle yemeği",
+        "en": "Lunch around Türkali or Göbü"
+      },
+      "dinner": {
+        "tr": "Kilimli’de akşam yemeği",
+        "en": "Dinner in Kilimli"
+      },
+      "hotel": {
+        "tr": "Kilimli / Zonguldak çevresinde konaklama seçenekleri",
+        "en": "Accommodation options around Kilimli or Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Kilimli çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kilimli"
+      },
+      "camp": {
+        "tr": "Kilimli çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kilimli"
+      },
+      "nature": {
+        "tr": "Kilimli çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Kilimli"
+      }
+    },
+    {
+      "name": {
+        "tr": "Ilıksu ve Değirmenağzı",
+        "en": "Ilıksu and Değirmenağzı"
+      },
+      "type": "sea",
+      "area": "kozlu",
+      "places": {
+        "tr": [
+          "Ilıksu Plajı",
+          "Değirmenağzı Plajı",
+          "Kozlu sahil hattı"
+        ],
+        "en": [
+          "Ilıksu Beach",
+          "Değirmenağzı Beach",
+          "Kozlu waterfront"
+        ]
+      },
+      "breakfast": {
+        "tr": "Kozlu’da kahvaltı",
+        "en": "Breakfast in Kozlu"
+      },
+      "lunch": {
+        "tr": "Kozlu sahil çevresinde öğle yemeği",
+        "en": "Lunch on the Kozlu waterfront"
+      },
+      "dinner": {
+        "tr": "Kozlu’da akşam yemeği",
+        "en": "Dinner in Kozlu"
+      },
+      "hotel": {
+        "tr": "Kozlu / Zonguldak konaklama seçenekleri",
+        "en": "Accommodation options in Kozlu or Zonguldak"
+      },
+      "bungalow": {
+        "tr": "Kozlu çevresinde uygunluk teyitli bungalov alternatifleri",
+        "en": "Check bungalow availability around Kozlu"
+      },
+      "camp": {
+        "tr": "Kozlu çevresinde izinli kamp alanlarını kontrol edin",
+        "en": "Check for permitted campsites around Kozlu"
+      },
+      "nature": {
+        "tr": "Kozlu çevresinde doğa konaklaması alternatifleri",
+        "en": "Nature stays around Kozlu"
+      }
+    }
+  ],
+  "topic": {
+    "tr": {
+      "title": "Zonguldak Tatil Planlayıcı: ilgi alanına göre rota oluştur",
+      "summary": "Zonguldak merkez, Karadeniz Ereğli ve Filyos çevresindeki tarih, doğa ve deniz seçeneklerini süreye, ulaşım biçimine ve ziyaretçi ihtiyacına göre değerlendirme rehberi.",
+      "content": "PLANLAMAYA BAŞLAMADAN: Kaç gün kalacağınızı, nereden geleceğinizi, özel araç kullanıp kullanmayacağınızı, çocuk veya hareket kısıtlılığı olan yolcu bulunup bulunmadığını ve ilgi alanınızı belirleyin. Bu metin, canlı rezervasyon veya otomatik rota hesaplama hizmeti değildir.\n\n1 GÜNLÜK MERKEZ ODAKLI ÖRNEK: Zonguldak Maden Müzesi, Fener Bölgesi ve uygun koşullarda Gökgöl Mağarası. Ziyaret saatleri, ulaşım ve erişilebilirlik bilgilerini ilgili kurumdan önceden doğrulayın.\n\n2–3 GÜNLÜK SEÇENEK: Merkez programına ayrı bir gün olarak Karadeniz Ereğli Müzesi, Alemdar Gezi Müzesi ve Cehennemağzı Mağaralarını; başka bir gün olarak Filyos Tieion Antik Kenti çevresini değerlendirin. Bunlar seçeneklerdir; ulaşım süreleri hesaplanmış, birbiri ardına uygulanabilir kesin güzergâh değildir.\n\nDOĞA VE AİLE: Harmankaya Şelaleleri veya Gümeli yaylaları gibi alanları seçerken hava, zemin, güvenlik ve çocukların ihtiyaçlarını kontrol edin. Plaj kullanımında deniz koşulları ve cankurtaran hizmeti ayrıca doğrulanmalıdır.\n\nKONAKLAMA VE YEMEK: İl Kültür ve Turizm Müdürlüğünün belgeli tesis listeleri başlangıç kaynağıdır; oda, fiyat, müsaitlik, erişilebilirlik ve beslenme koşulları işletmeden teyit edilmelidir.",
+      "sources": [
+        "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+        "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+      ],
+      "editorial_status": "approved",
+      "sections": [
+        {
+          "heading": "Bir günü dolu ama rahat geçirin",
+          "paragraphs": [
+            "Sabah için tek bir ana durak seçin. Merkezde Maden Müzesi, yağış durumuna göre Gökgöl Mağarası veya kıyı yürüyüşüyle eşleşebilir. Öğle arasını ve dönüşü plana baştan ekleyin. Çocuklarla gezerken her durak arasında dinlenme payı bırakmak daha rahat bir gün sağlar."
+          ]
+        },
+        {
+          "heading": "İkinci günü ilçelere ayırın",
+          "paragraphs": [
+            "İki gününüz varsa ikinci gün Filyos veya Karadeniz Ereğli’ye odaklanın. Konaklama yerinizi seçmeden önce ertesi sabah hangi yönde yola çıkacağınızı düşünün. Uçuş ya da trenle dönüyorsanız son güne uzak bir gezi koymadan önce terminale ulaşım süresini hesaplayın."
+          ]
+        }
+      ],
+      "city": "zonguldak",
+      "topic": "holiday_planner",
+      "lang": "tr"
+    },
+    "en": {
+      "title": "Zonguldak Trip Planner: choose a route for your interests",
+      "summary": "An introductory guide to planning visits around central Zonguldak, Karadeniz Ereğli and Filyos based on trip length, mobility and interests.",
+      "content": "BEFORE PLANNING: Decide how many days you have, your arrival point, whether you have a car, and any requirements involving children or limited mobility. This is editorial guidance, not a live booking or travel-time calculation service.\n\nONE DAY IN CENTRAL ZONGULDAK: Consider the Mining Museum, the Fener district and, subject to access and opening arrangements, Gökgöl Cave. Confirm opening hours, transport and accessibility with the operators.\n\nTWO OR THREE DAYS: Consider a separate day for the Ereğli Museum, Alemdar Ship Museum and Cehennemağzı Caves, and another for the Filyos/Tieion archaeological area. These are possible groupings, not a verified timetable or optimized driving itinerary.\n\nNATURE AND FAMILIES: For Harmankaya Waterfalls or the Gümeli highlands, check weather, trail safety, transport and suitability for children. For beaches, check sea conditions and lifeguard availability independently.\n\nSTAYS AND FOOD: Official lists of licensed accommodation and food establishments can help with initial discovery, but prices, vacancies, dietary options and accessibility require direct confirmation.",
+      "sources": [
+        "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html",
+        "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+      ],
+      "editorial_status": "approved",
+      "sections": [
+        {
+          "heading": "Build an unhurried day",
+          "paragraphs": [
+            "Choose one main stop for the morning. Pair the Mining Museum with Gökgöl Cave or a waterfront walk according to the weather. Put lunch and the return journey in the plan from the start, and leave breaks between stops if you are travelling with children."
+          ]
+        },
+        {
+          "heading": "Save the second day for a district",
+          "paragraphs": [
+            "With two days, focus on either Filyos or Karadeniz Ereğli on the second day. Think about which direction you will travel in the morning before booking a stay. If you fly or take a train home, work out the terminal transfer before adding a distant stop on your last day."
+          ]
+        }
+      ],
+      "city": "zonguldak",
+      "topic": "holiday_planner",
+      "lang": "en"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "places",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Gezilecek Yerler",
+        "summary": "Maden Müzesi, Gökgöl Mağarası, Filyos Tios Antik Kenti ve Karadeniz Ereğli Müzesi Zonguldak'ın öne çıkan ziyaret noktaları arasındadır.",
+        "content": "Zonguldak'ı keşfetmek için il merkezindeki Maden Müzesi, Gökgöl Mağarası, Fener Bölgesi ve Kapuz Plajı başlangıç noktalarıdır. İl Kültür ve Turizm Müdürlüğünün resmî gezilecek yerler listesinde bu noktalar ayrı ayrı yer alır. Merkezde kısa süre geçirecek ziyaretçiler, müze ve mağara gibi farklı deneyimleri aynı gün planlamadan önce ulaşım sürelerini ve giriş koşullarını kontrol etmelidir.\n\nKaradeniz Ereğli'de Ereğli Müzesi, Cehennemağzı Mağaraları ve Alemdar Gezi Müzesi tarih ve kültür meraklıları için farklı seçeneklerdir. Çaycuma-Filyos çevresinde Filyos Tieion Antik Kenti; Devrek'te Bastoncular Çarşısı ilçe bazlı keşif için resmî listede bulunur. Kadıoğlu Köyü Mozaik Kazı Alanı aynı listede kapalı olarak belirtilmiştir; açık bir ziyaret noktası gibi planlanmamalıdır.\n\nAileler ve çocuklu ziyaretçiler için rota seçerken yürüyüş mesafesi, dinlenme molası, tuvalet imkânı ve hava koşulları ayrıca değerlendirilmelidir. Hareket kısıtlılığı olan ziyaretçiler mağara, tarihi alan ve doğa rotalarının güncel erişilebilirlik durumunu işletmeci kurumdan teyit etmelidir.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Merkezde yarım gün",
+            "paragraphs": [
+              "Kent merkezinde sahil yürüyüşünü Maden Müzesi ile birleştirin. Müzeyi önce ziyaret ederseniz kıyı boyunca karşılaşacağınız liman ve sanayi manzaralarını daha iyi anlamlandırırsınız. Yağmurlu bir günde açık hava yürüyüşünü kısa tutup müzeye daha fazla zaman ayırabilirsiniz."
+            ]
+          },
+          {
+            "heading": "Filyos ve Ereğli için ayrı rotalar",
+            "paragraphs": [
+              "Filyos’ta kıyı ile Tios çevresini aynı geziye sığdırabilirsiniz. Karadeniz Ereğli’de ise müzeye ve kıyıya ayrı zaman ayırın. Toplu taşımayla gezecekseniz son dönüş seferini yola çıkmadan belirleyin ve açılış bilgilerini resmî kaynaktan kontrol edin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Places to Visit in Zonguldak",
+        "summary": "The Mining Museum, Gökgöl Cave, the ancient city of Tios at Filyos and Karadeniz Ereğli Museum are among Zonguldak's notable attractions.",
+        "content": "For an introduction to Zonguldak, the provincial culture and tourism authority identifies the Mining Museum, Gökgöl Cave, the Fener district and Kapuz Beach as notable attractions in the central district. Visitors with limited time can choose between industrial heritage, cave scenery and the coast, but should check travel times, admission conditions and opening information before setting out.\n\nKaradeniz Ereğli offers the Ereğli Museum, Cehennemağzı Caves and the Alemdar Museum Ship. The official attractions list also identifies the Filyos Tieion archaeological site in the Çaycuma area and the traditional walking-stick makers' bazaar in Devrek. The Kadıoğlu village mosaic excavation area is marked as closed in that list and should not be presented as an open attraction.\n\nFamilies may wish to plan rest breaks, facilities and suitable walking distances rather than attempting too many stops in one day. Visitors with reduced mobility should ask the relevant site operator about current step-free access, terrain and facilities, especially for caves, historic sites and outdoor routes.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Half a day in the city",
+            "paragraphs": [
+              "Pair a waterfront walk with the Mining Museum. Visiting the museum first gives you context for the harbour and industrial landscape you see along the coast. On a rainy day, shorten the walk and spend more time indoors."
+            ]
+          },
+          {
+            "heading": "Separate trips to Filyos and Ereğli",
+            "paragraphs": [
+              "In Filyos, pair the shore with the area around ancient Tios. In Karadeniz Ereğli, give the museum and the waterfront time of their own. If you rely on public transport, find your last return service before leaving and check official visitor hours."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

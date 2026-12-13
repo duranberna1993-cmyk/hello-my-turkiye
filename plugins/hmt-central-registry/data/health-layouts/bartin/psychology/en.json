@@ -1,0 +1,90 @@
+{
+  "bodyClass": "hmt-psy-premium",
+  "hero": {
+    "class": "hmt-psy-hero",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Current central cover",
+    "html": "<span class=\"hmtip__eyebrow\">BARTIN · PSYCHOLOGY AND MENTAL HEALTH</span><h2>Bartın Psychology and Psychological Support Guide</h2><p>If you are considering seeing a psychologist, psychological counsellor or mental health professional, start by identifying the type of support you need and checking the professional's qualifications. Explore registered centres by district and confirm session format, confidentiality, fees and appointment terms directly with the provider.</p><div class=\"hmt-psy-hero-stats\"><b>{{listing_count}}</b> business listings <span>·</span> <b>8</b> district filters</div><nav class=\"hmt-psy-hero-actions\" aria-label=\"Psychology quick links\"><a class=\"hmt-psy-btn\" href=\"#hmtfood-list\">Explore Businesses <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:iletisim}}\">Promote Your Business <span aria-hidden=\"true\">↗</span></a></nav>"
+  },
+  "guide": [
+    {
+      "id": "hmt-psy-find",
+      "class": "hmt-psy-discovery",
+      "html": "<div class=\"hmt-psy-discovery__intro\"><span class=\"hmt-psy-art hmt-psy-art--brain\" aria-hidden=\"true\"></span><span class=\"hmt-psy-eyebrow\">START WITH THE RIGHT SUPPORT</span><h2>How can you find psychological support that suits you?</h2><p>First identify the issue you would like to discuss. Adult, child and adolescent, family or couples sessions and clinical assessment may require different expertise and methods. The listings here are not an official inventory of all mental health services in Bartın.</p><p><strong>Before your first session</strong>, you can ask about the professional's training, authorisation and title, approach and confidentiality conditions. Psychological counselling is not the same as medical diagnosis, prescribing medication or psychiatric assessment.</p><div class=\"hmt-psy-discovery__quick\"><a class=\"hmt-psy-btn\" href=\"#hmt-psy-public\">Public Mental Health Services <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"#hmtfood-list\">Registered Businesses <span aria-hidden=\"true\">↗</span></a></div></div><div class=\"hmt-psy-discovery__filter\"><span class=\"hmt-psy-art hmt-psy-art--route\" aria-hidden=\"true\"></span><span class=\"hmt-psy-eyebrow\">DISTRICT FILTER</span><h3>Explore by district</h3><p>Select a district to show only businesses registered in the guide.</p></div>"
+    },
+    {
+      "id": "hmt-psy-types",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_1_html}}"
+    },
+    "top",
+    {
+      "id": "hmt-psy-public",
+      "class": "hmt-psy-section",
+      "html": "<div class=\"hmt-psy-heading hmt-psy-heading--brain\"><span class=\"hmt-psy-heading__tag\">PUBLIC MENTAL HEALTH SERVICES</span><h2>Getting support from public institutions in Bartın</h2><p>Psychiatry outpatient clinics provide medical assessment and follow-up. Psychological support and community mental health services have different scopes. Find the appropriate service through official institution websites and public appointment systems.</p></div><div class=\"hmt-psy-portal-grid\"><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--brain\" aria-hidden=\"true\"></span><h3>Bartın State Hospital · Psychiatry</h3><p><strong>Bartın Merkez</strong> · Read the official description of the psychiatry outpatient clinic. Check MHRS for current doctors and appointments.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Psychiatry Department <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--heart\" aria-hidden=\"true\"></span><h3>Bartın State Hospital · Community Mental Health Centre</h3><p><strong>Bartın Merkez</strong> · Learn about community-based follow-up and support for people with specific mental health conditions. Ask the institution about referral and admission criteria; it is not a general psychologist appointment service.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Official Centre Information <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--shield\" aria-hidden=\"true\"></span><h3>Bartın Provincial Health Directorate</h3><p><strong>Province-wide</strong> · Consult the official institution for public health facilities and current announcements in the province and districts. Verify the psychiatry specialty and hospital through MHRS.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Provincial Health Directorate <span aria-hidden=\"true\">↗</span></a></article></div><div class=\"hmt-psy-notice\"><p><strong>For the districts:</strong> A separate tourism section called “Explore Bartın's Districts” is not included. The district filter selects registered businesses; check public hospital psychiatry appointments through MHRS. An independent mental health centre is not assumed to exist in every district.</p></div>"
+    },
+    {
+      "id": "hmt-psy-choice",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_4_html}}"
+    },
+    "list",
+    {
+      "id": "hmt-psy-rights",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_6_html}}"
+    },
+    {
+      "id": "hmt-psy-official",
+      "class": "hmt-psy-section",
+      "html": "<div class=\"hmt-psy-heading hmt-psy-heading--file\"><span class=\"hmt-psy-heading__tag\">OFFICIAL HEALTH LINKS</span><h2>Official systems for the right services</h2><p>Use official services for public psychiatry appointments, personal health records and information about Bartın public health institutions. These links do not book private psychology sessions.</p></div><div class=\"hmt-psy-portal-grid\"><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · Public psychiatry appointments</h3><p>Search for psychiatry appointments at eligible public health facilities affiliated with the Ministry of Health. This service is not used for private counselling sessions.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to MHRS <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--file\" aria-hidden=\"true\"></span><h3>e-Nabız · Health records</h3><p>Securely review health reports, test results and medical records available in your account.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://enabiz.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to e-Nabız <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--shield\" aria-hidden=\"true\"></span><h3>e-Devlet · Health services</h3><p>Access electronic public health services through your personal account.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://www.turkiye.gov.tr/saglik-bakanligi\" target=\"_blank\" rel=\"noopener noreferrer\">e-Devlet Health Services <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-psy-portal\"><span class=\"hmt-psy-art hmt-psy-art--heart\" aria-hidden=\"true\"></span><h3>Bartın Provincial Health Directorate</h3><p>Explore health facilities, institution information and current official announcements.</p><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Official Institution Website <span aria-hidden=\"true\">↗</span></a></article></div>"
+    },
+    {
+      "id": "hmt-psy-emergency",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_8_html}}"
+    },
+    {
+      "id": "hmt-psy-faq",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_9_html}}"
+    },
+    {
+      "id": "hmt-psy-related",
+      "class": "hmt-psy-section",
+      "html": "{{shared:guide_10_html}}"
+    }
+  ],
+  "after": [
+    {
+      "class": "hmt-psy-register",
+      "html": "<div><span class=\"hmt-psy-eyebrow\">BARTIN · FOR BUSINESSES</span><h2>Manage your psychology business listing</h2><p>You can add your psychology or counselling business for free or apply to claim an existing listing. Published professional qualifications and contact information should be verified.</p></div><nav><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:listeleme-ekle}}\">Add Your Business for Free <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-psy-btn hmt-psy-btn--light\" href=\"{{page:sign-in-2}}\">Business Login <span aria-hidden=\"true\">↗</span></a></nav>"
+    },
+    "more"
+  ],
+  "filter": {
+    "class": "hmt-psy-filter",
+    "slot": ".hmt-psy-discovery__filter"
+  },
+  "list": {
+    "class": "hmt-psy-directory",
+    "title": "Registered Psychology Businesses in Bartın"
+  },
+  "top": {
+    "class": "hmt-psy-native-banner",
+    "labels": {
+      "h2": "Explore Psychology and Counselling Businesses in Bartın"
+    }
+  },
+  "bottom": {
+    "class": "",
+    "labels": {}
+  },
+  "i18n": {
+    "lang": "en",
+    "basic_listing_label": "BASIC GUIDE LISTING",
+    "recommended_label": "HELLO MY RECOMMENDS",
+    "source_label": "MONTHLY MEMBERSHIP BENEFITS",
+    "target_label": "HELLO MY TÜRKİYE"
+  }
+}

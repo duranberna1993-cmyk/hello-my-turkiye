@@ -1,0 +1,75 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "shopping",
+  "part": 4,
+  "cities": {
+    "kocaeli": {
+      "tr": null,
+      "en": null
+    },
+    "konya": {
+      "tr": null,
+      "en": null
+    },
+    "kutahya": {
+      "tr": null,
+      "en": null
+    },
+    "malatya": {
+      "tr": null,
+      "en": null
+    },
+    "manisa": {
+      "tr": null,
+      "en": null
+    },
+    "mardin": {
+      "tr": null,
+      "en": null
+    },
+    "mersin": {
+      "tr": null,
+      "en": null
+    },
+    "mugla": {
+      "tr": null,
+      "en": null
+    },
+    "mus": {
+      "tr": null,
+      "en": null
+    },
+    "nevsehir": {
+      "tr": null,
+      "en": null
+    },
+    "nigde": {
+      "tr": null,
+      "en": null
+    },
+    "ordu": {
+      "tr": null,
+      "en": null
+    },
+    "osmaniye": {
+      "tr": null,
+      "en": null
+    },
+    "rize": {
+      "tr": null,
+      "en": null
+    },
+    "sakarya": {
+      "tr": null,
+      "en": null
+    },
+    "samsun": {
+      "tr": null,
+      "en": null
+    },
+    "sanliurfa": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

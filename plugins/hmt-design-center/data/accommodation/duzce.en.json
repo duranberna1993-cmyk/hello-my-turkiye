@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "province": "duzce",
+  "language": "en",
+  "seo": {
+    "title": "Düzce Accommodation Guide | Hello My Türkiye",
+    "description": "Find your base in Düzce, from the city centre and the Akçakoca coast to forest and highland stays."
+  },
+  "hero": {
+    "title": "Düzce Accommodation Guide",
+    "eyebrow": "Düzce · ACCOMMODATION GUIDE",
+    "summary": "Find your base in Düzce, from the city centre and the Akçakoca coast to forest and highland stays.",
+    "cta": "Explore accommodation options",
+    "media_id": 10547,
+    "media_alt": "Akçakoca coastline and Genoese castle peninsula"
+  },
+  "intro": {
+    "kicker": "GET TO KNOW THE CITY · CHOOSE YOUR STAY",
+    "title": "Where Should You Stay in Düzce?",
+    "lead": "Find your base in Düzce, from the city centre and the Akçakoca coast to forest and highland stays.",
+    "cards": [
+      {
+        "title": "Culture in the city",
+        "motif": "building",
+        "text": "Explore Konuralp and return to Düzce’s bazaar in the evening."
+      },
+      {
+        "title": "Wake up by the Black Sea",
+        "motif": "wave",
+        "text": "Combine coastal walks, sunsets and local seafood in Akçakoca."
+      },
+      {
+        "title": "Forests and highlands",
+        "motif": "pine",
+        "text": "Choose a base near nature; check access, heating and seasonal services."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "EACH DISTRICT HAS ITS OWN RHYTHM",
+      "title": "Where to Stay in Düzce",
+      "lead": "Choose the district around your itinerary; some districts may not have a verified listing.",
+      "cards": [
+        {
+          "title": "Central district",
+          "motif": "building",
+          "text": "Stay near ancient Konuralp and the city centre. Allow a separate day for Aydınpınar and Samandere waterfalls.",
+          "district_slug": "merkez"
+        },
+        {
+          "title": "Akçakoca",
+          "motif": "wave",
+          "text": "Compare coastal access and summer crowds for the waterfront, Genoese castle and historic Yukarı Mahalle.",
+          "district_slug": "akcakoca"
+        },
+        {
+          "title": "Gölyaka",
+          "motif": "pine",
+          "text": "Plan a nature break around Lake Efteni and Güzeldere Waterfall. Check road conditions in advance.",
+          "district_slug": "golyaka"
+        },
+        {
+          "title": "Kaynaşlı",
+          "motif": "pine",
+          "text": "For Topuk Plateau and woodland routes, compare access, altitude and heating.",
+          "district_slug": "kaynasli"
+        },
+        {
+          "title": "Yığılca",
+          "motif": "compass",
+          "text": "Visit Sarıkaya Cave and forest routes in daylight. Choose a base near your return route if local lodging is unavailable.",
+          "district_slug": "yigilca"
+        },
+        {
+          "title": "Cumayeri",
+          "motif": "route",
+          "text": "Choose accommodation near the meeting point for rafting on the Melen at Dokuzdeğirmen.",
+          "district_slug": "cumayeri"
+        },
+        {
+          "title": "Çilimli",
+          "motif": "home",
+          "text": "Explore rural life and local flavours; compare local stays with options in central Düzce if needed.",
+          "district_slug": "cilimli"
+        },
+        {
+          "title": "Gümüşova",
+          "motif": "route",
+          "text": "Consider main-road access for business and transit stays along the Istanbul–Ankara corridor.",
+          "district_slug": "gumusova"
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "CHOOSE YOUR STAY STYLE",
+      "title": "Hotel, Guesthouse or Bungalow?",
+      "lead": "Compare accommodation styles and confirm facilities.",
+      "cards": [
+        {
+          "title": "City hotels",
+          "motif": "building",
+          "text": "Compare location, check-in and parking."
+        },
+        {
+          "title": "Boutique hotels and guesthouses",
+          "motif": "key",
+          "text": "Ask about breakfast, room layouts and cancellation."
+        },
+        {
+          "title": "Bungalows and nature stays",
+          "motif": "pine",
+          "text": "Check heating, access and safety."
+        },
+        {
+          "title": "Apartments and family stays",
+          "motif": "home",
+          "text": "Check kitchen and bed arrangements."
+        },
+        {
+          "title": "Camping and caravans",
+          "motif": "tent",
+          "text": "Use permitted areas and confirm facilities."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "EXPLORE FROM YOUR BASE",
+      "title": "Turn Your Stay into a Travel Route",
+      "lead": "Plan visits from your accommodation base.",
+      "cards": [
+        {
+          "title": "One night and an ancient city",
+          "motif": "building",
+          "text": "Explore Konuralp from a central base."
+        },
+        {
+          "title": "Two nights by the sea",
+          "motif": "wave",
+          "text": "Spend time on Akçakoca’s coast and historic neighbourhoods."
+        },
+        {
+          "title": "Waterfalls and highlands",
+          "motif": "pine",
+          "text": "Split Gölyaka and Kaynaşlı into separate days."
+        },
+        {
+          "title": "Explore district by district",
+          "motif": "route",
+          "text": "Plan separate bases and allow time for Melen and Yığılca."
+        }
+      ],
+      "links": [
+        {
+          "topic": "places",
+          "label": "Places to Visit"
+        },
+        {
+          "topic": "holiday_planner",
+          "label": "Holiday Planner"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "home",
+      "kicker": "FOR A COMFORTABLE STAY",
+      "title": "Small Details That Matter in Düzce",
+      "lead": "Compare your needs and conditions before booking.",
+      "cards": [
+        {
+          "title": "Choose by itinerary",
+          "motif": "compass",
+          "text": "Compare distance to the coast, cultural sites or woodland routes."
+        },
+        {
+          "title": "Breakfast and departure",
+          "motif": "coffee",
+          "text": "Confirm breakfast, kitchen facilities and early check-out."
+        },
+        {
+          "title": "Seasonal road conditions",
+          "motif": "route",
+          "text": "Check winter access and summer parking."
+        },
+        {
+          "title": "Family comfort",
+          "motif": "home",
+          "text": "Ask about beds, accessibility and child safety."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "COMMON QUESTIONS",
+      "title": "Frequently Asked Questions About Düzce Accommodation",
+      "lead": "Common questions when planning your stay.",
+      "qa": [
+        {
+          "q": "Where should I stay first?",
+          "a": "Compare central Düzce for culture, Akçakoca for the coast and Kaynaşlı for nature."
+        },
+        {
+          "q": "Must I return to the city each night?",
+          "a": "No. A base near the next destination can save travel time."
+        },
+        {
+          "q": "What should I check for camping?",
+          "a": "Confirm permission, water, power, toilets and road access."
+        },
+        {
+          "q": "How can I check prices and availability?",
+          "a": "Ask the property directly; the guide does not confirm bookings."
+        },
+        {
+          "q": "How can I update my business listing?",
+          "a": "Use the claim link on your existing listing and complete verification."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://duzce.ktb.gov.tr/tr-382824/turizm-isletme-belgeli-konaklama-tesisleri.html",
+    "https://duzce.ktb.gov.tr/TR-382825/basit-konaklama-turizm-isletme-belgeli-tesisler.html"
+  ]
+}

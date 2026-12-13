@@ -1,0 +1,1 @@
+HMT 1.0 - 21 logical topic pools, adaptive shard routing. Optional manifest keys: topic_parts: {topic: count 1..32}, topic_routes: {topic: {city: shard_number}}. Legacy routes are supported. Files remain read-only. No auto creation of WP pages. Content requires editorial_status approved, title, content, HTTPS sources. Local PHP tests do not prove live WP compatibility.

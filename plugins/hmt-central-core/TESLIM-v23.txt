@@ -1,0 +1,8 @@
+HMT Zonguldak v23 – Restoranlar Üyelik Pilot
+
+Yalnızca hmt-test Zonguldak restoranlar deneyimi etkilenir.
+Dört model: ücretsiz, sahiplenilmiş/gelişmiş, bağımsız editoryal seçim, reklam/sponsorlu.
+Gerçek ödeme/üyelik iş akışı ve tıklama analitiği kurulmadı; sunum/avantaj metinleri hazırlandı.
+Ziyaretçiye test/demo etiketi koyulmaz. Önceden var olan şeffaf Reklam/Ortaklık etiketleri korunur.
+Sahte yorum, yıldız veya sponsor bilgisi girilmedi.
+Kurulumda zip içindeki modules dizinini YALNIZCA public_html/hmt-test/wp-content/plugins/hmt-central-core altına ayıklayın. Canlıya yüklemeyin.

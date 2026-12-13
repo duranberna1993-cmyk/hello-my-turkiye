@@ -1,0 +1,21 @@
+HMT / Motion City — Kalıcı işletme eylemleri (merkezi v28)
+
+DEĞİŞİKLİK
+- İşletmeni Ücretsiz Ekle / İşletme Girişi artık Directorist ve shortcode kontrolüne bağlı değil.
+- İşletme rehberinin alt alanında iki düğme daima basılır.
+- Türkçe: /listeleme-ekle/ ve /kontrol-paneli/
+- English: /en/add-listing/ ve paylaşılan /kontrol-paneli/
+- URL'ler WordPress get_permalink/home_url ile oluşturulur; hmt-test kopyası kendi
+  alt dizininde kalır.
+- İleride 81 ilde aynı Motion City footer kullanıldığında ek değişiklik gerektirmez.
+- Sadece Motion City bileşenini kullanan HMT sayfaları kapsanır; henüz diğer tüm
+  WordPress tema sayfalarına genel footer uygulanmamıştır.
+- Directorist'in kapalı olması düğmelerin görünmesini engellemez. Başvuru/sahiplenme
+  süreci ve giriş akışının gerçekten çalışması ayrı entegrasyon konusudur.
+- Ana sayfa, diğer 20 konu, işletme kaydı ve Polylang verisi değiştirilmez.
+
+GÜVENLİK
+Paket bir mevcut eklenti dosya alt dizini yamasıdır; WordPress Eklenti Yükle ile
+kurulmaz. Hedef yalnızca TEST: public_html/hmt-test/wp-content/plugins/hmt-central-core/
+Senkronizasyon veya canlıya dağıtım otomatik yapılmaz. Sunucuda uygulanmadıkça
+WordPress sayfasında değişiklik beklenmez.

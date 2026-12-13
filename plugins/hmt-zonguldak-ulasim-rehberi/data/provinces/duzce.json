@@ -1,0 +1,1044 @@
+{
+    "schema": 1,
+    "province": "duzce",
+    "tr": {
+        "schema_ready": true,
+        "name": "Düzce",
+        "title": "Düzce Ulaşım Rehberi",
+        "kicker": "İKİ METROPOL ARASINDA · DOĞAYA AÇILAN YOLLAR",
+        "summary": "Otogar, otoyol, havalimanı ve tren bağlantıları, şehir içi ulaşım, sekiz ilçe, taksi ve araç kiralama.",
+        "intro": "İstanbul–Ankara koridorundan Karadeniz sahiline ve yayla yollarına uzanan yolculuğunuzu varış noktanıza göre planlayın. Güncel sefer bağlantılarını, ilçe ulaşımını ve yerel işletmeleri tek rehberde inceleyin.",
+        "lead": "Varış noktanızı, aktarmaları ve dönüş yolculuğunu birlikte planlayın; yayımlanan sefer ve ücret bilgileri değişebilir.",
+        "arrival_title": "Düzce’ye Varışın Üç Bağlantısı",
+        "roads_title": "Düzce Yollarına Yakından Bakın",
+        "faq_title": "Düzce Ulaşımı Hakkında Merak Edilenler",
+        "sections": [
+            {
+                "id": "nasil-gidilir",
+                "icon": "🧭",
+                "tag": "İKİ METROPOL ARASINDA",
+                "title": "Düzce’ye Nasıl Gidilir?",
+                "paras": [
+                    "Düzce, İstanbul ile Ankara arasındaki D100 ve Anadolu Otoyolu (O-4/TEM) koridorundadır. Şehirlerarası otobüs ve özel araçla doğrudan ulaşabilirsiniz. Deniz kıyısı Akçakoca’ya, doğa rotalarına ve üniversiteye ulaşım için varış noktanızı önceden belirleyin.",
+                    "İl sınırları içinde düzenli yolcu havalimanı veya aktif yolcu treni istasyonu bulunmuyor. Uçak ve tren tercihinde komşu illerden karayolu aktarması planlayın."
+                ],
+                "links": [
+                    [
+                        "Resmî ulaşım rehberi",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "Düzce merkez haritası",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "karayolu",
+                "icon": "🚗",
+                "tag": "KARAYOLU BAĞLANTILARI",
+                "title": "İstanbul, Ankara ve Komşu İllerden",
+                "paras": [
+                    "Kültür ve Turizm Müdürlüğünün yayımladığı yaklaşık merkez mesafeleri: İstanbul 217 km, Ankara 236 km, Bursa 228 km, Kocaeli 106 km, Sakarya 69 km. Mesafeler başlangıç noktası ve seçilen güzergâha göre değişir.",
+                    "O-4 üzerinden Düzce çıkışını, D100 üzerinden şehir merkezini takip edin. Akçakoca için kuzeyde D655 yönünü kullanın. Otoyol geçiş ücretlerini ve güncel yol durumunu KGM’den kontrol edin."
+                ],
+                "links": [
+                    [
+                        "KGM yol durumu",
+                        "https://www.kgm.gov.tr/"
+                    ],
+                    [
+                        "İl ulaşım bilgileri",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "Şehir merkezi yol tarifi",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "otogar",
+                "icon": "🚌",
+                "tag": "ŞEHİRLERARASI ULAŞIM",
+                "title": "Düzce Şehirlerarası Otobüs Terminali",
+                "paras": [
+                    "Darıcı Mahallesi’ndeki şehirlerarası terminalden kent merkezine ve ilçelere devam edebilirsiniz. Terminal danışma: 0380 523 22 45. Belediye ulaşım iletişim sayfası, otogar ve yerel ulaşım bağlantıları için başvuru noktasıdır.",
+                    "Biletinizi alırken otobüsün Düzce terminaline uğradığını, ilçe aktarmasının kalkış noktasını ve son dönüşü kontrol edin."
+                ],
+                "links": [
+                    [
+                        "Otogar konumu",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20%C5%9Eehirleraras%C4%B1%20Otob%C3%BCs%20Terminali%20Dar%C4%B1c%C4%B1"
+                    ],
+                    [
+                        "Belediye iletişim",
+                        "https://duzce.bel.tr/iletisim"
+                    ],
+                    [
+                        "Otobüs bileti ara",
+                        "https://www.bilet.com/?referrer=B69AC2F93",
+                        "affiliate"
+                    ]
+                ]
+            },
+            {
+                "id": "havalimani",
+                "icon": "✈️",
+                "tag": "HAVAYOLU AKTARMASI",
+                "title": "Uçakla Gelenler İçin Havalimanları",
+                "paras": [
+                    "Düzce’de düzenli yolcu havalimanı yoktur. Batıdan İstanbul Sabiha Gökçen, doğudan Ankara Esenboğa üzerinden ulaşım planlanabilir. Zonguldak Çaycuma da uçuş güzergâhı uygunsa değerlendirilebilecek bölgesel bir seçenektir.",
+                    "Uçağın iniş saatine göre şehirlerarası otobüs, araç kiralama veya önceden ayarlanmış transfer seçin. Düzce’ye doğrudan havalimanı servisi bulunduğu varsayılmamalıdır."
+                ],
+                "links": [
+                    [
+                        "Sabiha Gökçen",
+                        "https://www.sabihagokcen.aero/"
+                    ],
+                    [
+                        "Esenboğa",
+                        "https://www.esenbogaairport.com/"
+                    ],
+                    [
+                        "Çaycuma",
+                        "https://zonguldakhavalimani.com.tr/"
+                    ]
+                ]
+            },
+            {
+                "id": "tren",
+                "icon": "🚆",
+                "tag": "DEMİRYOLU AKTARMASI",
+                "title": "Arifiye Üzerinden Tren Bağlantısı",
+                "paras": [
+                    "Düzce’ye doğrudan çalışan yolcu treni bulunmuyor. Sakarya’nın Arifiye istasyonu üzerinden uygun tren seferini seçip Düzce’ye karayoluyla devam edebilirsiniz.",
+                    "Trenin Arifiye’de durduğunu TCDD e-Bilet üzerinden kontrol edin. İstasyondan Düzce’ye doğrudan servis olduğunu varsaymayın; Sakarya’daki devam bağlantısını ayrıca planlayın."
+                ],
+                "links": [
+                    [
+                        "TCDD e-Bilet",
+                        "https://ebilet.tcddtasimacilik.gov.tr/"
+                    ],
+                    [
+                        "Arifiye tren saatleri",
+                        "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri"
+                    ],
+                    [
+                        "Arifiye istasyonu",
+                        "https://www.google.com/maps/search/?api=1&query=Arifiye%20Tren%20%C4%B0stasyonu%20Sakarya"
+                    ]
+                ]
+            },
+            {
+                "id": "sehirici",
+                "icon": "🚍",
+                "tag": "KENT İÇİ ULAŞIM",
+                "title": "Düzce Ulaşım ve Kent Kart",
+                "paras": [
+                    "Düzce Ulaşım’ın hareket saatleri sayfasından güncel hatları kontrol edin. Şehir merkezi, otogar ve Konuralp/üniversite yönüne gideceğiniz hattı varış durağına göre seçin.",
+                    "Kent Kart yükleme, dolum noktaları ve iletişim için işletmenin kendi bağlantılarını kullanın. Ulaşım iletişim: 0532 170 76 81."
+                ],
+                "links": [
+                    [
+                        "Hareket saatleri",
+                        "https://www.duzceulasim.com/hareket-saatleri/"
+                    ],
+                    [
+                        "Kart dolumu",
+                        "https://duzceulasim.com/kart-dolumu/"
+                    ],
+                    [
+                        "Dolum noktaları",
+                        "https://duzceulasim.com/dolum-noktalari/"
+                    ],
+                    [
+                        "Ulaşım iletişim",
+                        "https://duzceulasim.com/iletisim/"
+                    ]
+                ]
+            },
+            {
+                "id": "ilceler",
+                "icon": "🧭",
+                "tag": "SEKİZ İLÇE",
+                "title": "Düzce’nin Sekiz İlçesine Ulaşım",
+                "paras": [
+                    "Merkez, Konuralp ve Beyköy aynı merkez ilçe kapsamındadır. İl Kültür ve Turizm Müdürlüğü, merkezden Akçakoca 38 km, Çilimli 15 km, Cumayeri 21 km, Gölyaka 20 km, Gümüşova 20 km, Kaynaşlı 15 km ve Yığılca 36 km yaklaşık mesafe bildiriyor.",
+                    "Akçakoca kuzey kıyısı; Cumayeri ve Gümüşova batı bağlantısı; Çilimli kuzeybatı; Gölyaka güneybatı; Kaynaşlı doğu; Yığılca kuzeydoğu yönündedir. İlçe minibüslerinde terminal veya kalkış noktasını ve dönüş saatini işletmeye sorun."
+                ],
+                "links": [
+                    [
+                        "İlçe ulaşım bilgileri",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "İlçe otobüsleri duyurusu (2019)",
+                        "https://duzce.bel.tr/haber/ilce-otobusleri-terminale-tasiniyor"
+                    ],
+                    [
+                        "Merkez",
+                        "https://www.google.com/maps/search/?api=1&query=Merkez%20D%C3%BCzce"
+                    ],
+                    [
+                        "Akçakoca",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20D%C3%BCzce"
+                    ],
+                    [
+                        "Cumayeri",
+                        "https://www.google.com/maps/search/?api=1&query=Cumayeri%20D%C3%BCzce"
+                    ],
+                    [
+                        "Çilimli",
+                        "https://www.google.com/maps/search/?api=1&query=%C3%87ilimli%20D%C3%BCzce"
+                    ],
+                    [
+                        "Gölyaka",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%B6lyaka%20D%C3%BCzce"
+                    ],
+                    [
+                        "Gümüşova",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%BCm%C3%BC%C5%9Fova%20D%C3%BCzce"
+                    ],
+                    [
+                        "Kaynaşlı",
+                        "https://www.google.com/maps/search/?api=1&query=Kayna%C5%9Fl%C4%B1%20D%C3%BCzce"
+                    ],
+                    [
+                        "Yığılca",
+                        "https://www.google.com/maps/search/?api=1&query=Y%C4%B1%C4%9F%C4%B1lca%20D%C3%BCzce"
+                    ]
+                ]
+            },
+            {
+                "id": "taksi",
+                "icon": "🚕",
+                "tag": "DOĞRUDAN ULAŞIM",
+                "title": "Taksi ve Özel Transfer",
+                "paras": [
+                    "Otogar, Konuralp, hastane, sahil ve ilçe merkezleri için lisanslı taksi veya transfer seçin. Alınış noktanızı ve tam varış adresini paylaşın; şehir dışı yolculuğun ücretlendirme esasını önceden öğrenin.",
+                    "Aşağıdaki merkezî işletme rehberinde yayımlanan kayıtları ilçe ve hizmet türüne göre filtreleyebilirsiniz."
+                ],
+                "links": [
+                    [
+                        "Düzce taksi durakları",
+                        "https://www.google.com/maps/search/?api=1&query=Taksi%20Dura%C4%9F%C4%B1%20D%C3%BCzce"
+                    ],
+                    [
+                        "Akçakoca taksi",
+                        "https://www.google.com/maps/search/?api=1&query=Taksi%20Dura%C4%9F%C4%B1%20Ak%C3%A7akoca"
+                    ]
+                ]
+            },
+            {
+                "id": "kiralama",
+                "icon": "🔑",
+                "tag": "ÖZGÜRCE KEŞFEDİN",
+                "title": "Düzce Araç Kiralama",
+                "paras": [
+                    "Kırsal yayla, şelale, sahil ve mağara rotalarını birleştirmek için kiralık araç pratik olabilir. Ehliyet ve yaş koşullarını, sigorta kapsamını, depozitoyu, kilometre sınırını ve araç teslim noktasını önceden kontrol edin.",
+                    "Araç kiralama işletmelerini aşağıdaki ortak rehberden inceleyin. Geçiş ücretleri, yakıt ve olası tek yön teslim masraflarını bütçenize ekleyin."
+                ],
+                "links": [
+                    [
+                        "Araç kiralama noktaları",
+                        "https://www.google.com/maps/search/?api=1&query=Ara%C3%A7%20kiralama%20D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "otopark",
+                "icon": "🅿️",
+                "tag": "ŞEHİRDE HAREKET",
+                "title": "Otopark, Yürüyüş ve Erişilebilirlik",
+                "paras": [
+                    "Merkezde çarşı ve Anıtpark çevresinde kısa ziyaretleri yürüyerek planlayın. Konuralp’in arkeolojik alanları ve Akçakoca’nın tarihî sokaklarında park ve yaya erişimi farklı olabilir. Tekerlekli sandalye, çocuk arabası veya büyük bagajla seyahatte araç ve durak erişilebilirliğini önceden sorun."
+                ],
+                "links": [
+                    [
+                        "Merkez otoparkları",
+                        "https://www.google.com/maps/search/?api=1&query=Otopark%20D%C3%BCzce%20Merkez"
+                    ],
+                    [
+                        "Belediye",
+                        "https://duzce.bel.tr/"
+                    ]
+                ]
+            },
+            {
+                "id": "plaj",
+                "icon": "🌊",
+                "tag": "KARADENİZ KIYISI",
+                "title": "Akçakoca ve Plajlara Ulaşım",
+                "paras": [
+                    "Düzce merkezden D655 üzerinden Akçakoca’ya ulaşılır. Akçakoca merkez sahili, Çuhallı, Ceneviz Kalesi ve Edilli yönlerini farklı duraklar olarak planlayın; tüm plajlara aynı toplu taşıma hattı gitmeyebilir. Yaz döneminde trafik ve park koşulları değişebilir."
+                ],
+                "links": [
+                    [
+                        "Akçakoca merkez",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20D%C3%BCzce"
+                    ],
+                    [
+                        "Çuhallı Plajı",
+                        "https://www.google.com/maps/search/?api=1&query=%C3%87uhall%C4%B1%20Plaj%C4%B1%20Ak%C3%A7akoca"
+                    ]
+                ]
+            },
+            {
+                "id": "gezilecek",
+                "icon": "📍",
+                "tag": "DOĞA VE KÜLTÜR",
+                "title": "Şelalelere, Yaylalara ve Konuralp’e",
+                "paras": [
+                    "Konuralp Antik Kenti merkez ilçeden, Efteni Gölü ve Güzeldere Şelalesi Gölyaka yönünden, Samandere Şelalesi Merkez ilçeden, Melen rafting alanı Cumayeri yönünden, Topuk Yaylası Kaynaşlı ve Sarıkaya Mağarası Yığılca yönünden planlanır. Kırsal durakların son kilometreleri için araç erişimini kontrol edin."
+                ],
+                "links": [
+                    [
+                        "Konuralp",
+                        "https://www.google.com/maps/search/?api=1&query=Konuralp%20Antik%20Kenti"
+                    ],
+                    [
+                        "Güzeldere",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%BCzeldere%20%C5%9Eelalesi%20G%C3%B6lyaka"
+                    ],
+                    [
+                        "Melen rafting",
+                        "https://www.google.com/maps/search/?api=1&query=Dokuzde%C4%9Firmen%20Rafting%20Cumayeri"
+                    ],
+                    [
+                        "Topuk Yaylası",
+                        "https://www.google.com/maps/search/?api=1&query=Topuk%20Yaylas%C4%B1%20Kayna%C5%9Fl%C4%B1"
+                    ]
+                ]
+            },
+            {
+                "id": "hizmet",
+                "icon": "🏙️",
+                "tag": "GÜNLÜK YAŞAM",
+                "title": "Üniversite, Hastane ve Kamu Hizmetleri",
+                "paras": [
+                    "Düzce Üniversitesi’nin ana kampüsü Konuralp bölgesindedir; birim veya randevu adresini kurumun sitesinden doğrulayın. Atatürk Devlet Hastanesi ile Düzce Üniversitesi Hastanesi farklı tesislerdir. Toplu taşıma için güncel durak ve hat bilgisini kullanın. Acil yardım gerektiğinde 112’yi arayın."
+                ],
+                "links": [
+                    [
+                        "Düzce Üniversitesi",
+                        "https://duzce.edu.tr/"
+                    ],
+                    [
+                        "Atatürk Devlet Hastanesi",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Atat%C3%BCrk%20Devlet%20Hastanesi"
+                    ],
+                    [
+                        "Üniversite hastanesi",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20%C3%9Cniversitesi%20Hastanesi%20Konuralp"
+                    ],
+                    [
+                        "Hareket saatleri",
+                        "https://www.duzceulasim.com/hareket-saatleri/"
+                    ]
+                ]
+            },
+            {
+                "id": "liman",
+                "icon": "⚓",
+                "tag": "DENİZ KIYISI",
+                "title": "Akçakoca Limanı ve Deniz Ulaşımı",
+                "paras": [
+                    "Akçakoca limanı kıyı yaşamı ve balıkçılıkla bağlantılıdır. Düzce’ye ulaşım için düzenli şehirlerarası yolcu feribotu doğrulanmamıştır; ana ulaşım karayoludur. Gezi teknesi varsa faaliyet ve hava koşulları için yetkili işletmeden güncel bilgi alın."
+                ],
+                "links": [
+                    [
+                        "Akçakoca Belediyesi",
+                        "https://akcakoca.bel.tr/"
+                    ],
+                    [
+                        "Liman konumu",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20Bal%C4%B1k%C3%A7%C4%B1%20Bar%C4%B1na%C4%9F%C4%B1"
+                    ]
+                ]
+            },
+            {
+                "id": "plan",
+                "icon": "🗓️",
+                "tag": "YOLCULUĞUNUZU PLANLAYIN",
+                "title": "Bir, İki veya Üç Gün İçin Ulaşım Planı",
+                "paras": [
+                    "Bir gün: Merkez ve Konuralp. İki gün: Akçakoca kıyıları veya Gölyaka doğa duraklarını ayrı bir gün ekleyin. Üç gün: Cumayeri Melen, Kaynaşlı yayla veya Yığılca mağara rotasından birini seçin. Günlük son durağınızı, konaklama bölgenizi ve dönüş bağlantınızı birlikte planlayın."
+                ],
+                "links": [
+                    [
+                        "Yol durumu",
+                        "https://www.kgm.gov.tr/"
+                    ],
+                    [
+                        "Otobüs bileti",
+                        "https://www.bilet.com/?referrer=B69AC2F93",
+                        "affiliate"
+                    ]
+                ]
+            }
+        ],
+        "faqs": [
+            [
+                "Düzce’ye en kolay nasıl gidilir?",
+                "O-4/TEM ve D100 üzerinden özel araçla ya da şehirlerarası otobüsle."
+            ],
+            [
+                "Düzce’de havalimanı var mı?",
+                "Düzenli yolcu havalimanı yok. Sabiha Gökçen, Esenboğa veya uygun bölgesel uçuşla Çaycuma üzerinden karayolu aktarması planlayın."
+            ],
+            [
+                "Trenle Düzce’ye gidilebilir mi?",
+                "Doğrudan yolcu treni yok; Arifiye üzerinden karayoluna aktarılabilir."
+            ],
+            [
+                "Halk otobüsü saatleri ve kart dolumu nereden öğrenilir?",
+                "Düzce Ulaşım’ın hareket saatleri, kart dolumu ve dolum noktaları sayfalarından."
+            ],
+            [
+                "Akçakoca merkezden ne kadar uzak?",
+                "İl Kültür ve Turizm Müdürlüğü yaklaşık 38 km bildiriyor. Seçtiğiniz sahil durağına göre değişir."
+            ],
+            [
+                "Bilet.com araması ve ödeme nasıl çalışır?",
+                "Seçilen kalkış, varış ve tarih desteklenen aramaya aktarılır. Bilet seçimi ve ödeme Bilet.com’da yapılır."
+            ]
+        ],
+        "facts": [
+            {
+                "Seçenekler": "Otobüs · özel araç",
+                "Aktarma": "Uçak / tren",
+                "Ana bağlantı": "O-4 · D100",
+                "Dönüş": "Önceden planla"
+            },
+            {
+                "İstanbul": "217 km",
+                "Ankara": "236 km",
+                "Sakarya": "69 km",
+                "Yol durumu": "KGM"
+            },
+            {
+                "Terminal": "Darıcı Mah.",
+                "Danışma": "0380 523 22 45",
+                "Bilet": "Bilet.com",
+                "Devam": "Kent içi / ilçeler"
+            },
+            {
+                "Batı": "Sabiha Gökçen",
+                "Doğu": "Esenboğa",
+                "Bölgesel": "Çaycuma",
+                "Devam": "Karayolu"
+            },
+            {
+                "İstasyon": "Arifiye",
+                "İl": "Sakarya",
+                "Sefer": "TCDD",
+                "Devam": "Karayolu"
+            },
+            {
+                "İşletme": "Düzce Ulaşım",
+                "Kart": "Kent Kart",
+                "Hatlar": "Hareket saatleri",
+                "İletişim": "0532 170 76 81"
+            }
+        ],
+        "tips": [
+            "Hareket saatlerini ve kart dolum hizmetlerini yola çıkmadan kontrol edin.",
+            "Havalimanı ve tren aktarmalarını ayrıca planlayın; Düzce’ye doğrudan yolcu uçuşu veya tren yoktur.",
+            "Yayla ve kırsal rotalarda hava ve yol koşullarını değerlendirin.",
+            "Taksi ücretini ve araç kiralama koşullarını işletmeden öğrenin."
+        ],
+        "photos": [
+            {
+                "id": "duzce-arrival",
+                "url": "upload:/uploads/2026/12/duzce-akcakoca-ceneviz-kalesi.webp",
+                "alt": "Akçakoca kıyısı, Düzce",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-road",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-terminal",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-airport",
+                "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
+                "alt": "Zonguldak Çaycuma Havalimanı, bölgesel aktarma seçeneği",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-rail",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-city-bus",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-districts",
+                "url": "upload:/uploads/2026/12/duzce-guzeldere-selalesi.jpeg",
+                "alt": "Gölyaka Güzeldere Şelalesi, Düzce",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-taxi",
+                "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
+                "alt": "Türkiye’de taksi – temsili ulaşım fotoğrafı",
+                "credit": "",
+                "credit_url": "https://www.pexels.com/photo/7487218/",
+                "source_credit": "Pexels"
+            },
+            {
+                "id": "duzce-rental",
+                "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
+                "alt": "Araç anahtarı teslimi – temsili fotoğraf",
+                "credit": "",
+                "credit_url": "https://www.pexels.com/photo/97079/",
+                "source_credit": "Pexels"
+            }
+        ],
+        "hero_photo": {
+            "file": "assets/province-photos/duzce/ulasim-kapak.webp",
+            "alt": "Akçakoca Karadeniz kıyısı, Düzce"
+        },
+        "directory_open": true
+    },
+    "en": {
+        "schema_ready": true,
+        "name": "Düzce",
+        "title": "Düzce Transport Guide",
+        "kicker": "BETWEEN TWO METROPOLISES · ROADS TO NATURE",
+        "summary": "Coach terminal, motorway, airport and rail connections, city buses, eight districts, taxis and car rental.",
+        "intro": "From the Istanbul–Ankara corridor to the Black Sea coast and highland roads, plan your journey around your destination. Find official timetables, local connections and transport businesses in one guide.",
+        "lead": "Plan your final destination, transfers and return journey together; published schedules and fares may change.",
+        "arrival_title": "Three Gateways to Düzce",
+        "roads_title": "A Closer Look at Düzce’s Roads",
+        "faq_title": "Frequently Asked Questions About Düzce Transport",
+        "sections": [
+            {
+                "id": "nasil-gidilir",
+                "icon": "🧭",
+                "tag": "BETWEEN TWO METROPOLISES",
+                "title": "Getting to Düzce",
+                "paras": [
+                    "Düzce lies on the D100 and O-4 (TEM) motorway corridor between Istanbul and Ankara. Intercity coaches and private cars provide direct access. Choose your final destination in advance, whether Akçakoca on the coast, a nature route or the university.",
+                    "There is no scheduled passenger airport or active passenger railway station within the province. Plan an onward road transfer if travelling by air or rail."
+                ],
+                "links": [
+                    [
+                        "Official transport guide",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "Central Düzce map",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "karayolu",
+                "icon": "🚗",
+                "tag": "ROAD CONNECTIONS",
+                "title": "From Istanbul, Ankara and Neighbouring Provinces",
+                "paras": [
+                    "Approximate distances to the city centre published by the provincial tourism directorate: Istanbul 217 km, Ankara 236 km, Bursa 228 km, Kocaeli 106 km and Sakarya 69 km. Actual distance depends on your start and route.",
+                    "Use the Düzce exit from the O-4 or follow the D100 into town. For Akçakoca, head north along the D655. Check motorway charges and road conditions through KGM."
+                ],
+                "links": [
+                    [
+                        "KGM road information",
+                        "https://www.kgm.gov.tr/"
+                    ],
+                    [
+                        "Provincial transport information",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "Directions to city centre",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "otogar",
+                "icon": "🚌",
+                "tag": "INTERCITY TRAVEL",
+                "title": "Düzce Intercity Coach Terminal",
+                "paras": [
+                    "The intercity terminal is in Darıcı neighbourhood. Continue to the centre or districts from there. Terminal information: +90 380 523 22 45. Check the municipality’s transport contacts for terminal and local connections.",
+                    "Confirm the coach calls at Düzce terminal, where the district connection leaves from, and the final return service before booking."
+                ],
+                "links": [
+                    [
+                        "Terminal location",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20%C5%9Eehirleraras%C4%B1%20Otob%C3%BCs%20Terminali%20Dar%C4%B1c%C4%B1"
+                    ],
+                    [
+                        "Municipality contacts",
+                        "https://duzce.bel.tr/iletisim"
+                    ],
+                    [
+                        "Search coach tickets",
+                        "https://www.bilet.com/?referrer=B69AC2F93",
+                        "affiliate"
+                    ]
+                ]
+            },
+            {
+                "id": "havalimani",
+                "icon": "✈️",
+                "tag": "AIRPORT CONNECTIONS",
+                "title": "Airports for Onward Travel",
+                "paras": [
+                    "Düzce has no scheduled passenger airport. Istanbul Sabiha Gökçen to the west and Ankara Esenboğa to the east are alternatives. Zonguldak Çaycuma is another regional option if the flight route suits you.",
+                    "Choose an intercity coach, rental car or prearranged transfer according to arrival time. Do not assume a direct airport shuttle to Düzce is available."
+                ],
+                "links": [
+                    [
+                        "Sabiha Gökçen Airport",
+                        "https://www.sabihagokcen.aero/"
+                    ],
+                    [
+                        "Esenboğa Airport",
+                        "https://www.esenbogaairport.com/"
+                    ],
+                    [
+                        "Zonguldak Airport",
+                        "https://zonguldakhavalimani.com.tr/"
+                    ]
+                ]
+            },
+            {
+                "id": "tren",
+                "icon": "🚆",
+                "tag": "RAIL CONNECTIONS",
+                "title": "Rail via Arifiye",
+                "paras": [
+                    "No passenger train runs directly to Düzce. Choose a suitable service to Arifiye station in Sakarya and continue by road.",
+                    "Confirm your train stops at Arifiye through TCDD e-Ticket. Do not assume a direct shuttle from the station to Düzce; arrange the onward connection separately."
+                ],
+                "links": [
+                    [
+                        "TCDD e-Ticket",
+                        "https://ebilet.tcddtasimacilik.gov.tr/"
+                    ],
+                    [
+                        "Arifiye railway information",
+                        "https://www.arifiye.bel.tr/arifiye-rehberi/tren-saatleri"
+                    ],
+                    [
+                        "Arifiye station map",
+                        "https://www.google.com/maps/search/?api=1&query=Arifiye%20Tren%20%C4%B0stasyonu%20Sakarya"
+                    ]
+                ]
+            },
+            {
+                "id": "sehirici",
+                "icon": "🚍",
+                "tag": "CITY TRANSPORT",
+                "title": "Düzce City Buses and Travel Card",
+                "paras": [
+                    "Use Düzce Ulaşım’s timetable page to check current city routes. Choose services to the centre, coach terminal or Konuralp/university according to your final stop.",
+                    "Use the operator’s own pages for travel-card top-ups, sales locations and contact information. Transport contact: +90 532 170 76 81."
+                ],
+                "links": [
+                    [
+                        "Timetables",
+                        "https://www.duzceulasim.com/hareket-saatleri/"
+                    ],
+                    [
+                        "Card top-up",
+                        "https://duzceulasim.com/kart-dolumu/"
+                    ],
+                    [
+                        "Top-up locations",
+                        "https://duzceulasim.com/dolum-noktalari/"
+                    ],
+                    [
+                        "Transport contacts",
+                        "https://duzceulasim.com/iletisim/"
+                    ]
+                ]
+            },
+            {
+                "id": "ilceler",
+                "icon": "🧭",
+                "tag": "EIGHT DISTRICTS",
+                "title": "Getting Around All Eight Districts",
+                "paras": [
+                    "Merkez includes Konuralp and Beyköy. The provincial tourism directorate gives approximate distances from central Düzce: Akçakoca 38 km, Çilimli 15 km, Cumayeri 21 km, Gölyaka 20 km, Gümüşova 20 km, Kaynaşlı 15 km and Yığılca 36 km.",
+                    "Akçakoca is on the northern coast; Cumayeri and Gümüşova lie west, Çilimli northwest, Gölyaka southwest, Kaynaşlı east and Yığılca northeast. Confirm district minibus departure points and return times with the operator."
+                ],
+                "links": [
+                    [
+                        "District travel information",
+                        "https://duzce.ktb.gov.tr/TR-211332/ulasim.html"
+                    ],
+                    [
+                        "District bus terminal notice (2019)",
+                        "https://duzce.bel.tr/haber/ilce-otobusleri-terminale-tasiniyor"
+                    ],
+                    [
+                        "Merkez",
+                        "https://www.google.com/maps/search/?api=1&query=Merkez%20D%C3%BCzce"
+                    ],
+                    [
+                        "Akçakoca",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20D%C3%BCzce"
+                    ],
+                    [
+                        "Cumayeri",
+                        "https://www.google.com/maps/search/?api=1&query=Cumayeri%20D%C3%BCzce"
+                    ],
+                    [
+                        "Çilimli",
+                        "https://www.google.com/maps/search/?api=1&query=%C3%87ilimli%20D%C3%BCzce"
+                    ],
+                    [
+                        "Gölyaka",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%B6lyaka%20D%C3%BCzce"
+                    ],
+                    [
+                        "Gümüşova",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%BCm%C3%BC%C5%9Fova%20D%C3%BCzce"
+                    ],
+                    [
+                        "Kaynaşlı",
+                        "https://www.google.com/maps/search/?api=1&query=Kayna%C5%9Fl%C4%B1%20D%C3%BCzce"
+                    ],
+                    [
+                        "Yığılca",
+                        "https://www.google.com/maps/search/?api=1&query=Y%C4%B1%C4%9F%C4%B1lca%20D%C3%BCzce"
+                    ]
+                ]
+            },
+            {
+                "id": "taksi",
+                "icon": "🚕",
+                "tag": "DIRECT TRAVEL",
+                "title": "Taxis and Private Transfers",
+                "paras": [
+                    "Choose a licensed taxi or transfer for the terminal, Konuralp, hospital, coast and district centres. Provide your pickup point and full destination; agree how intercity journeys are charged before departure.",
+                    "Filter published records in the central business directory below by district and service type."
+                ],
+                "links": [
+                    [
+                        "Find taxi ranks in Düzce",
+                        "https://www.google.com/maps/search/?api=1&query=Taksi%20Dura%C4%9F%C4%B1%20D%C3%BCzce"
+                    ],
+                    [
+                        "Find taxis in Akçakoca",
+                        "https://www.google.com/maps/search/?api=1&query=Taksi%20Dura%C4%9F%C4%B1%20Ak%C3%A7akoca"
+                    ]
+                ]
+            },
+            {
+                "id": "kiralama",
+                "icon": "🔑",
+                "tag": "EXPLORE AT YOUR OWN PACE",
+                "title": "Car Rental in Düzce",
+                "paras": [
+                    "A rental car can be useful for combining highlands, waterfalls, coast and cave routes. Confirm licence and age requirements, insurance, deposit, mileage limits and collection point before booking.",
+                    "Browse car rental operators in the shared directory below. Allow for tolls, fuel and possible one-way return fees."
+                ],
+                "links": [
+                    [
+                        "Car rental locations",
+                        "https://www.google.com/maps/search/?api=1&query=Ara%C3%A7%20kiralama%20D%C3%BCzce%20Merkez"
+                    ]
+                ]
+            },
+            {
+                "id": "otopark",
+                "icon": "🅿️",
+                "tag": "GETTING AROUND TOWN",
+                "title": "Parking, Walking and Accessibility",
+                "paras": [
+                    "Plan short visits around the central market and Anıtpark on foot. Parking and pedestrian access vary around Konuralp’s archaeological sites and Akçakoca’s historic streets. Check accessible vehicles and stops ahead of travel with a wheelchair, pushchair or large luggage."
+                ],
+                "links": [
+                    [
+                        "Central parking",
+                        "https://www.google.com/maps/search/?api=1&query=Otopark%20D%C3%BCzce%20Merkez"
+                    ],
+                    [
+                        "Municipality",
+                        "https://duzce.bel.tr/"
+                    ]
+                ]
+            },
+            {
+                "id": "plaj",
+                "icon": "🌊",
+                "tag": "BLACK SEA COAST",
+                "title": "Reaching Akçakoca and the Beaches",
+                "paras": [
+                    "The D655 links central Düzce to Akçakoca. Plan the central seafront, Çuhallı, Genoese Castle and Edilli as separate stops; the same public transport service may not cover every beach. Summer traffic and parking conditions vary."
+                ],
+                "links": [
+                    [
+                        "Akçakoca town centre",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20D%C3%BCzce"
+                    ],
+                    [
+                        "Çuhallı Beach",
+                        "https://www.google.com/maps/search/?api=1&query=%C3%87uhall%C4%B1%20Plaj%C4%B1%20Ak%C3%A7akoca"
+                    ]
+                ]
+            },
+            {
+                "id": "gezilecek",
+                "icon": "📍",
+                "tag": "NATURE AND CULTURE",
+                "title": "Waterfalls, Highlands and Konuralp",
+                "paras": [
+                    "Plan Konuralp ancient city from the central district, Efteni Lake and Güzeldere Waterfall via Gölyaka, Samandere Waterfall via Merkez, Melen rafting via Cumayeri, Topuk Plateau via Kaynaşlı and Sarıkaya Cave via Yığılca. Check vehicle access on the final kilometres to rural sites."
+                ],
+                "links": [
+                    [
+                        "Konuralp",
+                        "https://www.google.com/maps/search/?api=1&query=Konuralp%20Antik%20Kenti"
+                    ],
+                    [
+                        "Güzeldere",
+                        "https://www.google.com/maps/search/?api=1&query=G%C3%BCzeldere%20%C5%9Eelalesi%20G%C3%B6lyaka"
+                    ],
+                    [
+                        "Melen rafting",
+                        "https://www.google.com/maps/search/?api=1&query=Dokuzde%C4%9Firmen%20Rafting%20Cumayeri"
+                    ],
+                    [
+                        "Topuk Plateau",
+                        "https://www.google.com/maps/search/?api=1&query=Topuk%20Yaylas%C4%B1%20Kayna%C5%9Fl%C4%B1"
+                    ]
+                ]
+            },
+            {
+                "id": "hizmet",
+                "icon": "🏙️",
+                "tag": "EVERYDAY LIFE",
+                "title": "University, Hospital and Public Services",
+                "paras": [
+                    "Düzce University’s main campus is in Konuralp; confirm the exact department or appointment address on the institution’s site. Atatürk State Hospital and Düzce University Hospital are different facilities. Check current public transport stops and routes. For emergencies, dial 112."
+                ],
+                "links": [
+                    [
+                        "Düzce University",
+                        "https://duzce.edu.tr/"
+                    ],
+                    [
+                        "Atatürk State Hospital",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20Atat%C3%BCrk%20Devlet%20Hastanesi"
+                    ],
+                    [
+                        "University hospital",
+                        "https://www.google.com/maps/search/?api=1&query=D%C3%BCzce%20%C3%9Cniversitesi%20Hastanesi%20Konuralp"
+                    ],
+                    [
+                        "Timetables",
+                        "https://www.duzceulasim.com/hareket-saatleri/"
+                    ]
+                ]
+            },
+            {
+                "id": "liman",
+                "icon": "⚓",
+                "tag": "COASTAL CONNECTIONS",
+                "title": "Akçakoca Harbour and Sea Travel",
+                "paras": [
+                    "Akçakoca harbour is associated with coastal life and fishing. No scheduled intercity passenger ferry to Düzce has been verified; road travel remains the principal connection. If boat trips are available, ask the authorised operator about operation and weather conditions."
+                ],
+                "links": [
+                    [
+                        "Akçakoca Municipality",
+                        "https://akcakoca.bel.tr/"
+                    ],
+                    [
+                        "Harbour location",
+                        "https://www.google.com/maps/search/?api=1&query=Ak%C3%A7akoca%20Bal%C4%B1k%C3%A7%C4%B1%20Bar%C4%B1na%C4%9F%C4%B1"
+                    ]
+                ]
+            },
+            {
+                "id": "plan",
+                "icon": "🗓️",
+                "tag": "PLAN YOUR JOURNEY",
+                "title": "Transport for One, Two or Three Days",
+                "paras": [
+                    "One day: Merkez and Konuralp. Two days: add a separate day for the Akçakoca coast or Gölyaka nature stops. Three days: choose a route to Melen in Cumayeri, the Kaynaşlı highlands or the Yığılca cave. Plan the last stop, accommodation area and return connection together."
+                ],
+                "links": [
+                    [
+                        "Road conditions",
+                        "https://www.kgm.gov.tr/"
+                    ],
+                    [
+                        "Coach tickets",
+                        "https://www.bilet.com/?referrer=B69AC2F93",
+                        "affiliate"
+                    ]
+                ]
+            }
+        ],
+        "faqs": [
+            [
+                "What is the easiest way to reach Düzce?",
+                "By private car on the O-4/TEM or D100, or by intercity coach."
+            ],
+            [
+                "Does Düzce have an airport?",
+                "No scheduled passenger airport. Plan road transfers from Sabiha Gökçen, Esenboğa or Çaycuma if a regional flight suits your route."
+            ],
+            [
+                "Can I reach Düzce by train?",
+                "There is no direct passenger train; connect by road via Arifiye."
+            ],
+            [
+                "Where can I check city bus times and top up my card?",
+                "Use Düzce Ulaşım’s timetables, card top-up and top-up location pages."
+            ],
+            [
+                "How far is Akçakoca from the city centre?",
+                "The provincial tourism directorate gives approximately 38 km; the actual distance depends on your coastal stop."
+            ],
+            [
+                "How do Bilet.com search and payment work?",
+                "Supported departure, destination and date are sent to the search. Ticket selection and payment take place on Bilet.com."
+            ]
+        ],
+        "facts": [
+            {
+                "Options": "Coach · private car",
+                "Transfer": "Air / rail",
+                "Main roads": "O-4 · D100",
+                "Return": "Plan ahead"
+            },
+            {
+                "Istanbul": "217 km",
+                "Ankara": "236 km",
+                "Sakarya": "69 km",
+                "Road conditions": "KGM"
+            },
+            {
+                "Terminal": "Darıcı",
+                "Information": "+90 380 523 22 45",
+                "Tickets": "Bilet.com",
+                "Onward": "City / districts"
+            },
+            {
+                "West": "Sabiha Gökçen",
+                "East": "Esenboğa",
+                "Regional": "Çaycuma",
+                "Onward": "By road"
+            },
+            {
+                "Station": "Arifiye",
+                "Province": "Sakarya",
+                "Services": "TCDD",
+                "Onward": "By road"
+            },
+            {
+                "Operator": "Düzce Ulaşım",
+                "Card": "Kent Kart",
+                "Routes": "Timetables",
+                "Contact": "+90 532 170 76 81"
+            }
+        ],
+        "tips": [
+            "Check the latest bus timetable and travel-card services before leaving.",
+            "Confirm airport and train transfers independently; there is no direct passenger airport or railway in Düzce.",
+            "Allow for weather and road conditions on highland and rural journeys.",
+            "Agree taxi charges and rental conditions directly with the operator."
+        ],
+        "photos": [
+            {
+                "id": "duzce-arrival",
+                "url": "upload:/uploads/2026/12/duzce-akcakoca-ceneviz-kalesi.webp",
+                "alt": "Akçakoca coast, Düzce",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-road",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-terminal",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-airport",
+                "url": "upload:/uploads/2026/11/hmt-zonguldak-ulasim-kullanici-havalimani.webp",
+                "alt": "Zonguldak Çaycuma Airport, a regional transfer option",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-rail",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-city-bus",
+                "url": "",
+                "alt": "",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-districts",
+                "url": "upload:/uploads/2026/12/duzce-guzeldere-selalesi.jpeg",
+                "alt": "Güzeldere Waterfall, Gölyaka, Düzce",
+                "credit": "",
+                "credit_url": ""
+            },
+            {
+                "id": "duzce-taxi",
+                "url": "upload:/uploads/2026/11/hmt-ulasim-taksi-gercek-turkiye-pexels-7487218.jpg",
+                "alt": "Taxi in Türkiye – illustrative transport photo",
+                "credit": "",
+                "credit_url": "https://www.pexels.com/photo/7487218/",
+                "source_credit": "Pexels"
+            },
+            {
+                "id": "duzce-rental",
+                "url": "upload:/uploads/2026/11/hmt-ulasim-arac-kiralama-anahtar-teslim-pexels-97079.jpg",
+                "alt": "Car key handover – illustrative photo",
+                "credit": "",
+                "credit_url": "https://www.pexels.com/photo/97079/",
+                "source_credit": "Pexels"
+            }
+        ],
+        "hero_photo": {
+            "file": "assets/province-photos/duzce/ulasim-kapak.webp",
+            "alt": "Akçakoca coast, Düzce"
+        },
+        "directory_open": true
+    }
+}

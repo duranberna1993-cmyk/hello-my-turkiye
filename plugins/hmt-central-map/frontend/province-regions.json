@@ -1,0 +1,326 @@
+{
+  "TUR010": {
+    "region": "Marmara",
+    "color": "#9d80bc"
+  },
+  "TUR011": {
+    "region": "Marmara",
+    "color": "#a387c0"
+  },
+  "TUR016": {
+    "region": "Marmara",
+    "color": "#a88ec4"
+  },
+  "TUR017": {
+    "region": "Marmara",
+    "color": "#ae95c7"
+  },
+  "TUR022": {
+    "region": "Marmara",
+    "color": "#b39ccb"
+  },
+  "TUR034": {
+    "region": "Marmara",
+    "color": "#b8a3cf"
+  },
+  "TUR039": {
+    "region": "Marmara",
+    "color": "#beaad2"
+  },
+  "TUR041": {
+    "region": "Marmara",
+    "color": "#c3b1d6"
+  },
+  "TUR054": {
+    "region": "Marmara",
+    "color": "#c9b8da"
+  },
+  "TUR059": {
+    "region": "Marmara",
+    "color": "#cebfdd"
+  },
+  "TUR077": {
+    "region": "Marmara",
+    "color": "#d3c6e1"
+  },
+  "TUR003": {
+    "region": "Ege",
+    "color": "#c97384"
+  },
+  "TUR009": {
+    "region": "Ege",
+    "color": "#cd7e8e"
+  },
+  "TUR020": {
+    "region": "Ege",
+    "color": "#d18998"
+  },
+  "TUR035": {
+    "region": "Ege",
+    "color": "#d694a1"
+  },
+  "TUR043": {
+    "region": "Ege",
+    "color": "#da9fab"
+  },
+  "TUR045": {
+    "region": "Ege",
+    "color": "#deaab5"
+  },
+  "TUR048": {
+    "region": "Ege",
+    "color": "#e2b6bf"
+  },
+  "TUR064": {
+    "region": "Ege",
+    "color": "#e7c1c8"
+  },
+  "TUR001": {
+    "region": "Akdeniz",
+    "color": "#db8961"
+  },
+  "TUR007": {
+    "region": "Akdeniz",
+    "color": "#de926d"
+  },
+  "TUR015": {
+    "region": "Akdeniz",
+    "color": "#e19c7a"
+  },
+  "TUR031": {
+    "region": "Akdeniz",
+    "color": "#e4a586"
+  },
+  "TUR032": {
+    "region": "Akdeniz",
+    "color": "#e7ae93"
+  },
+  "TUR033": {
+    "region": "Akdeniz",
+    "color": "#e9b89f"
+  },
+  "TUR046": {
+    "region": "Akdeniz",
+    "color": "#ecc1ac"
+  },
+  "TUR080": {
+    "region": "Akdeniz",
+    "color": "#efcab8"
+  },
+  "TUR006": {
+    "region": "İç Anadolu",
+    "color": "#d5b567"
+  },
+  "TUR018": {
+    "region": "İç Anadolu",
+    "color": "#d7b86e"
+  },
+  "TUR026": {
+    "region": "İç Anadolu",
+    "color": "#d9bc75"
+  },
+  "TUR038": {
+    "region": "İç Anadolu",
+    "color": "#dbbf7c"
+  },
+  "TUR040": {
+    "region": "İç Anadolu",
+    "color": "#ddc283"
+  },
+  "TUR042": {
+    "region": "İç Anadolu",
+    "color": "#dfc68a"
+  },
+  "TUR050": {
+    "region": "İç Anadolu",
+    "color": "#e0c991"
+  },
+  "TUR051": {
+    "region": "İç Anadolu",
+    "color": "#e2cd98"
+  },
+  "TUR058": {
+    "region": "İç Anadolu",
+    "color": "#e4d09f"
+  },
+  "TUR066": {
+    "region": "İç Anadolu",
+    "color": "#e6d3a6"
+  },
+  "TUR068": {
+    "region": "İç Anadolu",
+    "color": "#e8d7ad"
+  },
+  "TUR070": {
+    "region": "İç Anadolu",
+    "color": "#eadab4"
+  },
+  "TUR071": {
+    "region": "İç Anadolu",
+    "color": "#ecdebb"
+  },
+  "TUR005": {
+    "region": "Karadeniz",
+    "color": "#8cb096"
+  },
+  "TUR008": {
+    "region": "Karadeniz",
+    "color": "#90b299"
+  },
+  "TUR014": {
+    "region": "Karadeniz",
+    "color": "#94b59d"
+  },
+  "TUR019": {
+    "region": "Karadeniz",
+    "color": "#98b7a0"
+  },
+  "TUR028": {
+    "region": "Karadeniz",
+    "color": "#9bbaa4"
+  },
+  "TUR029": {
+    "region": "Karadeniz",
+    "color": "#9fbda7"
+  },
+  "TUR037": {
+    "region": "Karadeniz",
+    "color": "#a3bfaa"
+  },
+  "TUR052": {
+    "region": "Karadeniz",
+    "color": "#a7c2ae"
+  },
+  "TUR053": {
+    "region": "Karadeniz",
+    "color": "#aac4b1"
+  },
+  "TUR055": {
+    "region": "Karadeniz",
+    "color": "#aec7b5"
+  },
+  "TUR057": {
+    "region": "Karadeniz",
+    "color": "#b2cab8"
+  },
+  "TUR060": {
+    "region": "Karadeniz",
+    "color": "#b5ccbc"
+  },
+  "TUR061": {
+    "region": "Karadeniz",
+    "color": "#b9cfbf"
+  },
+  "TUR067": {
+    "region": "Karadeniz",
+    "color": "#bdd1c2"
+  },
+  "TUR069": {
+    "region": "Karadeniz",
+    "color": "#c1d4c6"
+  },
+  "TUR074": {
+    "region": "Karadeniz",
+    "color": "#c4d6c9"
+  },
+  "TUR078": {
+    "region": "Karadeniz",
+    "color": "#c8d9cd"
+  },
+  "TUR081": {
+    "region": "Karadeniz",
+    "color": "#ccdcd0"
+  },
+  "TUR004": {
+    "region": "Doğu Anadolu",
+    "color": "#7f9ebe"
+  },
+  "TUR012": {
+    "region": "Doğu Anadolu",
+    "color": "#84a2c0"
+  },
+  "TUR013": {
+    "region": "Doğu Anadolu",
+    "color": "#89a6c3"
+  },
+  "TUR023": {
+    "region": "Doğu Anadolu",
+    "color": "#8faac6"
+  },
+  "TUR024": {
+    "region": "Doğu Anadolu",
+    "color": "#94afc9"
+  },
+  "TUR025": {
+    "region": "Doğu Anadolu",
+    "color": "#9ab3cc"
+  },
+  "TUR030": {
+    "region": "Doğu Anadolu",
+    "color": "#9fb7ce"
+  },
+  "TUR036": {
+    "region": "Doğu Anadolu",
+    "color": "#a5bbd1"
+  },
+  "TUR044": {
+    "region": "Doğu Anadolu",
+    "color": "#aabfd4"
+  },
+  "TUR049": {
+    "region": "Doğu Anadolu",
+    "color": "#b0c3d7"
+  },
+  "TUR062": {
+    "region": "Doğu Anadolu",
+    "color": "#b5c7d9"
+  },
+  "TUR065": {
+    "region": "Doğu Anadolu",
+    "color": "#bbcbdc"
+  },
+  "TUR075": {
+    "region": "Doğu Anadolu",
+    "color": "#c0d0df"
+  },
+  "TUR076": {
+    "region": "Doğu Anadolu",
+    "color": "#c6d4e2"
+  },
+  "TUR002": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#bf8e7d"
+  },
+  "TUR021": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#c49686"
+  },
+  "TUR027": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#c89e8f"
+  },
+  "TUR047": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#cda598"
+  },
+  "TUR056": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#d1ada1"
+  },
+  "TUR063": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#d5b5aa"
+  },
+  "TUR072": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#dabdb3"
+  },
+  "TUR073": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#dec5bc"
+  },
+  "TUR079": {
+    "region": "Güneydoğu Anadolu",
+    "color": "#e3ccc5"
+  }
+}

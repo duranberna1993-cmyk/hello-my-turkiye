@@ -1,0 +1,227 @@
+{
+  "sections": [
+    {
+      "id": "nasil-gidilir",
+      "icon": "🧭",
+      "tag": "BEFORE YOU SET OUT",
+      "title": "How to Get to Zonguldak? Your First Travel Decision",
+      "paras": [
+        "There is no single right way to reach Zonguldak. Someone staying in the city centre should not follow the same plan as a visitor who wants to see the Filyos and Ereğli coasts within a few days. Decide where you will spend the night, which districts you will visit and how you will travel back. A bus into the centre makes it possible to explore the bazaar and Fener on foot, while visiting nature areas in several districts on the same day may require a car.",
+        "Zonguldak’s appearance on a map can be misleading: the coastal settlement continues through neighbourhoods built among steep hills. An address that looks close to the centre may not be an easy walk with luggage. Compare the road routes from Istanbul, Ankara, Bartın, Karabük and Düzce, the railway from Karabük and flights via Çaycuma–Saltukova, while also considering the final part of the journey."
+      ],
+      "links": [
+        ["Check road conditions", "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"],
+        ["TCDD tickets and services", "https://ebilet.tcddtasimacilik.gov.tr/"]
+      ]
+    },
+    {
+      "id": "karayolu",
+      "icon": "🚗",
+      "tag": "ENTERING THE REGION",
+      "title": "Reaching Zonguldak by Road from Istanbul, Ankara and Neighbouring Provinces",
+      "paras": [
+        "For travellers arriving from Istanbul, the Karadeniz Ereğli approach is important; for those coming from Ankara and Bolu, the Devrek connection stands out. Approaching from the east via Bartın and Karabük involves different routes in the final section. Instead of entering only “Zonguldak” into navigation, set your hotel, coach terminal, museum or district as the destination for a better starting point.",
+        "Rainy Black Sea weather, fog on wooded slopes and winding passes can make a journey feel longer than the distance on paper. If you are travelling in the evening or during winter, do not leave the rest stop until the last minute. When travelling with children or planning to see two districts in one day, allow time to rest between arrival and the return journey."
+      ],
+      "links": [
+        ["KGM road conditions", "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"],
+        ["Directions to Zonguldak", "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%2C%20T%C3%BCrkiye"]
+      ]
+    },
+    {
+      "id": "otogar",
+      "icon": "🚌",
+      "tag": "ARRIVING BY COACH",
+      "title": "Zonguldak 100th Anniversary Coach Terminal: What to Do After Arrival",
+      "paras": [
+        "Arriving by coach in Zonguldak does not necessarily mean the journey is over. Around the 100th Anniversary Coach Terminal, first clarify the neighbourhood where you will stay or the district to which you will continue. For a short walk in the centre, finding the bazaar may be enough; for Kozlu, Kilimli, Çaycuma or Ereğli, check where the next service departs.",
+        "If you have a large suitcase, a pushchair or limited mobility, walking to an address that looks nearby on the map may be tiring. Before taking a taxi, clarify the destination and payment method. If you are continuing to another district, check the last service in particular. Planning the connection after the terminal when buying an intercity ticket can make a significant difference."
+      ],
+      "links": [
+        ["Coach terminal on the map", "https://www.google.com/maps/search/?api=1&query=Zonguldak%20100.%20Y%C4%B1l%20Otogar%C4%B1"],
+        ["Bilet.com coach tickets", "https://www.bilet.com/?referrer=B69AC2F93", "affiliate"]
+      ]
+    },
+    {
+      "id": "havalimani",
+      "icon": "✈️",
+      "tag": "BY AIR",
+      "title": "Zonguldak Çaycuma Airport: From Saltukova to the Centre and Districts",
+      "paras": [
+        "The first thing air travellers need to know is that the airport is not in the city centre but in the Saltukova area of Çaycuma district. After landing, a second journey begins towards Zonguldak Central district, Filyos, Bartın or another district. The road distance to the city centre is given as approximately 59 kilometres; the actual time depends on your destination and traffic.",
+        "If your flight arrives in the evening or you are staying outside Çaycuma, it is more comfortable to arrange a transfer before landing. Do not assume a shuttle is available; verify that it operates on your flight day and at your arrival time. For airport taxis, private transfers and car hire, ask in advance about luggage, child-seat requirements and price conditions."
+      ],
+      "links": [
+        ["Official airport website", "https://zonguldakhavalimani.com.tr/"],
+        ["Official flight schedule", "https://zonguldakhavalimani.com.tr/seferler/"],
+        ["Directions to the airport", "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%20Caycuma%20Havalimani"]
+      ]
+    },
+    {
+      "id": "tren",
+      "icon": "🚆",
+      "tag": "BY RAIL",
+      "title": "Zonguldak by Train: Filyos, Çaycuma, Gökçebey and the Karabük Line",
+      "paras": [
+        "In Zonguldak, the train is not only a transport option but also part of the city’s history shaped by coal, the port and working life. The regional railway extending from Karabük offers an alternative to the road for travellers visiting Gökçebey, Çaycuma and Filyos. Arriving at a station and walking towards the coast creates a different rhythm from a car trip, although the train does not pass directly beside every beach or attraction.",
+        "If you are travelling to Filyos by train, calculate the walk from the station to the coast you want to visit, your return service and the weather in advance. If you are continuing through Çaycuma or Gökçebey, check whether a transfer is needed. Regional train ticketing and schedules can change, so consult official TCDD channels and, when necessary, the station ticket office rather than relying on an old online timetable."
+      ],
+      "links": [
+        ["TCDD Taşımacılık e-Ticket", "https://ebilet.tcddtasimacilik.gov.tr/"],
+        ["Directions to Zonguldak railway station", "https://www.google.com/maps/search/?api=1&query=Zonguldak%20Tren%20Gar%C4%B1"]
+      ]
+    },
+    {
+      "id": "sehirici",
+      "icon": "🚍",
+      "tag": "IN THE CITY",
+      "title": "City Transport: Public Buses, Minibuses and ZonKart",
+      "paras": [
+        "In Zonguldak’s neighbourhoods rising from the coast, walking distance alone is not a reliable measure. Two streets may look close on a map while slopes, steps and traffic change your plan, especially with luggage or children. When travelling from the bazaar to a neighbourhood, from the coach terminal to your accommodation or to the station, make sure you are travelling in the right direction and check the last service.",
+        "The ZonKart mobile app used on municipal buses can be used to view routes and stops and manage services such as a virtual card, balance and top-ups. For a physical card, check the municipality’s current card centres and authorised sellers. A card-distribution point at Çarşı Bus Stop was announced in June 2026; verify through the app or municipality that it still operates. Card systems, fares and hours can change, so an official link is more reliable than a fixed price list on this page."
+      ],
+      "links": [
+        ["ZonKart for Android", "https://play.google.com/store/apps/details?id=com.asis.zonguldakulasim"],
+        ["ZonKart for iPhone", "https://apps.apple.com/tr/app/zonkart/id6759276999"],
+        ["Zonguldak Municipality", "https://www.zonguldak.bel.tr/"],
+        ["Municipal contact and information", "https://www.zonguldak.bel.tr/iletisim/"]
+      ]
+    },
+    {
+      "id": "ilceler",
+      "icon": "🗺️",
+      "tag": "EIGHT DISTRICTS",
+      "title": "Reaching Zonguldak’s Districts: Plan a One-Day Programme Properly",
+      "paras": [
+        "Seeing Zonguldak’s eight districts side by side on a map does not show the differences in travel time. Ereğli and Alaplı lie towards the coast; the Çaycuma, Gökçebey and Filyos connections follow another direction; Devrek is inland; and Kozlu and Kilimli should be considered closer to the centre. Instead of targeting many stops in every district on the same day, group nearby places for a more comfortable visit.",
+        "On interdistrict minibus and bus connections, the departure point, last service and return time are important. A visitor exploring Karadeniz Ereğli may need a different evening plan for returning to a central hotel from someone waiting for sunset on the Filyos coast. Select the district and open directions, then use the relevant travel and business guides to decide what you want to see there. This guide uses selectable links rather than creating separate content pages for each district."
+      ],
+      "links": [
+        ["Official information about Zonguldak’s districts", "https://zonguldak.ktb.gov.tr/TR-92527/ilceler.html"]
+      ]
+    },
+    {
+      "id": "taksi",
+      "icon": "🚕",
+      "tag": "DIRECT TRANSPORT",
+      "title": "Taxis and Private Transfers: Separate Short Journeys from Interdistrict Travel",
+      "paras": [
+        "In Zonguldak, a taxi can be practical for late arrivals, travel with large luggage or families who do not want multiple transfers. However, a short city journey should not be treated in the same way as a longer airport–centre or centre–Ereğli trip. Before calling a vehicle, clarify the pickup point, full destination address and payment basis. For a private transfer, written confirmation of the price, waiting conditions and possible extra charges can be useful.",
+        "The presence of a taxi app elsewhere in Türkiye does not mean you can call a vehicle in Zonguldak at that moment. We could not verify a Zonguldak service on the official coverage pages of BiTaksi or Martı TAG, so we do not present them as operating services here. Instead, we show local taxi-rank locations and transport businesses verified on our site. Whichever app or rank you use, check the vehicle and driver details before starting the journey."
+      ],
+      "links": [
+        ["Zonguldak taxi ranks on the map", "https://www.google.com/maps/search/?api=1&query=Zonguldak%20taksi%20duraklar%C4%B1"],
+        ["Zonguldak transport businesses", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=transport#hmtip-services"]
+      ]
+    },
+    {
+      "id": "kiralama",
+      "icon": "🚙",
+      "tag": "CAR HIRE",
+      "title": "Car Hire: Explore Different Districts at Your Own Pace",
+      "paras": [
+        "If you want to start the day at the Mining Museum in the city centre and later continue to a cave, the coast or another district, a hire car offers flexibility. This option can be considered when public transport is infrequent or when travelling to nature areas. Remember, however, that a route that looks short in navigation can differ in road quality, weather and parking.",
+        "When hiring a car, ask about the collection point, daily mileage limit, deposit, insurance cover, additional-driver conditions and child seats one by one. If you collect at the airport and return in another district, ask about the different drop-off charge. You can contact listed businesses directly for current offers; inclusion in the guide does not guarantee vehicle availability or a fixed price."
+      ],
+      "links": [
+        ["Car-hire businesses on the map", "https://www.google.com/maps/search/?api=1&query=Zonguldak%20ara%C3%A7%20kiralama"],
+        ["Go to local businesses", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=transport#hmtip-services"]
+      ]
+    },
+    {
+      "id": "otopark",
+      "icon": "🅿️",
+      "tag": "WALKING AND ACCESS",
+      "title": "Parking, Walking and Accessible Transport",
+      "paras": [
+        "Leaving the car in one place and exploring the centre on foot can work well for some Zonguldak visits, but account for slopes and steps on streets rising from the coast. You may be able to drive close to a café, museum or hotel without finding a safe parking space in the same place. When choosing a car park, check entry height, charges, opening hours and walking distance.",
+        "If you are travelling with a pushchair, wheelchair or limited mobility, “close to the centre” is not enough on its own. Ask the accommodation about accessible entrances and suitable drop-off points, and check official information about ramps, lifts and steps at the museum or stop you plan to visit. We avoid labelling a place as accessible without verification."
+      ],
+      "links": [
+        ["Car parks in central Zonguldak", "https://www.google.com/maps/search/?api=1&query=Zonguldak%20otopark"],
+        ["Information from the municipality", "https://www.zonguldak.bel.tr/iletisim/"]
+      ]
+    },
+    {
+      "id": "plaj",
+      "icon": "🌊",
+      "tag": "REACHING THE COAST",
+      "title": "How to Reach the Kapuz, Filyos, Türkali and Ereğli Coasts?",
+      "paras": [
+        "Zonguldak’s coast is not a single beach. Kapuz can be treated as a short seaside break near the centre, while Filyos and Türkali require time on an eastbound route and the Ereğli coast follows another. A beach photograph may be attractive, but in summer the decisive questions are how you will get there and how you will return.",
+        "If travelling to Filyos by train, research the walk from the station; for Kapuz, check city access; and for more distant coves, investigate parking and return connections in advance. This section explains transport to the coast. For sea safety, beach services, visits with children and current swimming warnings, use the Beaches guide. Black Sea wave and current conditions can change quickly, so always base swimming decisions on current local warnings."
+      ],
+      "links": [
+        ["Beaches guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=beaches"],
+        ["Directions to Filyos", "https://www.google.com/maps/dir/?api=1&destination=Filyos%2C%20Caycuma%2C%20Zonguldak"]
+      ]
+    },
+    {
+      "id": "gezilecek",
+      "icon": "🏛️",
+      "tag": "PLACES TO VISIT",
+      "title": "Reaching the Mining Museum, Gökgöl Cave and Tieion",
+      "paras": [
+        "Combining the Zonguldak Mining Museum and the Fener area in one central outing is one way to avoid unnecessary transfers. Gökgöl Cave should be treated as a separate stop; if you plan to continue there after the museum, calculate the visiting time and return route. For a coastal itinerary, Tieion in Filyos and Cehennemağzı Caves on the Ereğli side belong to different routes.",
+        "Linking stops in the same area is more enjoyable than continually extending the list. Make sure the navigation destination is the actual museum entrance or a suitable parking point. This page focuses on roads and transfers; for historical background, visiting conditions and other details, the Places to Visit and History & Culture guides are the better sources."
+      ],
+      "links": [
+        ["Places to Visit", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=places"],
+        ["History & Culture", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=history"],
+        ["Directions to Gökgöl Cave", "https://www.google.com/maps/dir/?api=1&destination=Gokgol%20Magarasi%2C%20Zonguldak"]
+      ]
+    },
+    {
+      "id": "hizmet",
+      "icon": "🏨",
+      "tag": "EVERYDAY LIFE",
+      "title": "Reaching Hotels, Restaurants, Hospitals, Universities and Business Centres",
+      "paras": [
+        "Not everyone travels to Zonguldak for a holiday. People also come for university registration, hospital appointments, interviews at industrial facilities or family visits. In these cases, use the institution’s full address rather than only the district name. Different university campuses, health facilities and industrial businesses can be far apart, and going to the wrong point may cause you to miss an appointment.",
+        "When choosing accommodation, ask the business how to reach it from the coach terminal, railway station or airport. Planning dinner near the area you will explore can prevent an unnecessary journey at the end of the day. This guide provides the necessary transport links; use Accommodation for hotel details, Restaurants for food options and the relevant topic guides for health and education services."
+      ],
+      "links": [
+        ["Accommodation guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=accommodation"],
+        ["Restaurants guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=restaurants"],
+        ["Education guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=education"],
+        ["Health guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=health"]
+      ]
+    },
+    {
+      "id": "liman",
+      "icon": "⚓",
+      "tag": "SEA AND TRADE",
+      "title": "Zonguldak Port and the Real Role of the Sea Route",
+      "paras": [
+        "It is difficult to understand Zonguldak’s transport history without seeing the port. Coal and freight transport played a decisive role in the development of coastal settlements and railway connections. When walking around the port, consider the open Black Sea view alongside the commercial fabric that recalls the city’s industrial past.",
+        "One important point must not be confused: the presence of a port does not mean a regular passenger ferry operates. Official descriptions of Zonguldak port focus on commercial and freight transport. We therefore do not publish an unverified ferry timetable, ticket price or passenger connection. If a current passenger route opens, it should be added only after an official operator announcement."
+      ],
+      "links": [
+        ["Zonguldak Provincial Directorate of Culture and Tourism", "https://zonguldak.ktb.gov.tr/"],
+        ["History & Culture guide", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=history"]
+      ]
+    },
+    {
+      "id": "plan",
+      "icon": "📍",
+      "tag": "PLAN YOUR VISIT",
+      "title": "One, Two or Three Days: Adjust the Transport Route to the Season",
+      "paras": [
+        "With one day, focus on nearby stops in central Zonguldak and clarify the connections between the coach terminal, city centre, Fener and Mining Museum in advance. With two days, spending one in the centre and one towards Filyos or Ereğli may be more restful. On visits of three days or more, consider Devrek, Çaycuma, Gökçebey or Alaplı as separate routes. These are planning approaches, not routes with precisely calculated durations.",
+        "Rain and fog in Zonguldak can change the pace of coastal and forest journeys. If you will use public transport on the return journey, do not remain at a distant point until sunset without checking the last service. When travelling with children, older people or anyone with accessibility needs, prepare a programme with fewer transfers. Use the existing Trip Planner to select detailed stops according to your time and interests; this page does not create a second, conflicting planning system."
+      ],
+      "links": [
+        ["Open the Trip Planner", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=holiday_planner"],
+        ["Events & Experiences", "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/?hmt_konu=events"]
+      ]
+    }
+  ],
+  "faqs": [
+    ["What is the easiest way to get to Zonguldak?", "It depends on the city you are travelling from and your final address in Zonguldak. Compare coach, car, Çaycuma Airport and the regional railway from Karabük. If you are continuing to a district, check the connection in advance."],
+    ["Is Çaycuma Airport in the city centre?", "No. It is in the Saltukova area of Çaycuma district. The road distance to central Zonguldak is approximately 59 kilometres. Check shuttle, taxi or transfer information in official airport sources for your travel day."],
+    ["Can I reach Filyos and Çaycuma by train?", "The regional Zonguldak–Karabük railway connection is one of the transport options in this direction. Verify current services and ticket conditions through TCDD Taşımacılık or at the station."],
+    ["Where can I get a city bus card in Zonguldak?", "The ZonKart app provides virtual-card, authorised-seller and card-centre information. A physical-card distribution point at Çarşı Bus Stop was announced in June 2026; verify the current sales location through the app or municipality."],
+    ["Do BiTaksi or Martı TAG operate in Zonguldak?", "We could not verify a Zonguldak service on these apps’ official coverage lists, so we do not present them as confirmed services. You can call a local taxi rank directly or find one on the map."],
+    ["Are the route and date entered in the Bilet.com box transferred automatically?", "No. Our affiliate link was verified, but an official Bilet.com integration accepting route and date parameters could not be confirmed. The information is displayed on this page; you may need to complete the search again on Bilet.com."]
+  ]
+}

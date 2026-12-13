@@ -1,0 +1,1 @@
+HMT 1.9: Salt okunur kaynak ve editoryal durum denetimi. Mevcut 1.8 verileri korunur. content-coverage-audit.py, 21 konu x 81 il x TR/EN alanını kontrol eder; yalnızca yerel dosyaları okur. Kaynak URL biçimini kontrol eder, kaynağın içeriğini doğrulamaz. Canlı WordPress test edilmedi.

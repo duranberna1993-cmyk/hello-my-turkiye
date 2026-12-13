@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "province": "shared",
+  "language": "tr",
+  "seo": {
+    "title": "{city} Alışveriş Rehberi | Çarşılar ve Yöresel Ürünler",
+    "description": "{city_loc} yerel çarşıları, el sanatlarını, semt pazarlarını ve alışveriş işletmelerini keşfedin."
+  },
+  "hero": {
+    "kicker": "HELLO MY TÜRKİYE · {city_upper}",
+    "title": "{city} Alışveriş Rehberi",
+    "summary": "Çarşıların renkleri, yerel el sanatları ve yöresel ürünler",
+    "cta_primary": "İşletmeleri keşfet",
+    "cta_secondary": "İşletmeni tanıt"
+  },
+  "intro": {
+    "lead": "{city_loc} alışveriş, şehir merkezindeki çarşıları ve ilçelerdeki üretici pazarlarıyla yerel kültürü yakından tanıma fırsatı sunar.",
+    "nav": [
+      {
+        "href": "#hmtshop-carsi",
+        "label": "Çarşı ve pazarlar"
+      },
+      {
+        "href": "#hmtshop-pazar",
+        "label": "Yöresel ürünler"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "hmtshop-carsi",
+      "kicker": "01 · ŞEHRİN ALIŞVERİŞ NOKTALARI",
+      "title": "{city} çarşıları ve ilçe merkezleri",
+      "paragraphs": [
+        "{city} merkez ve ilçelerdeki cadde mağazaları, çarşılar ve yerel işletmeler günlük ihtiyaçlar ile hediyelik eşya seçeneklerini bir arada sunar."
+      ],
+      "alt": "Yerel çarşı ve alışveriş tezgâhı"
+    },
+    {
+      "id": "hmtshop-pazar",
+      "kicker": "02 · YÖRESEL ÜRÜNLER VE PAZARLAR",
+      "title": "Üretici pazarları ve yöresel tatlar",
+      "paragraphs": [
+        "Semt ve üretici pazarlarında mevsimlik taze ürünler ve yöresel lezzetler bulunabilir. Pazar günlerini ve çalışma saatlerini ziyaret öncesinde teyit edin."
+      ],
+      "alt": "Yerel üretici pazarı"
+    }
+  ],
+  "directory_heading": "{city} Alışveriş İşletmeleri",
+  "cta": {
+    "kicker": "YEREL ESNAFA DESTEK",
+    "title": "{city_loc} işletmeniz mi var?",
+    "text": "Mağazanızı, atölyenizi veya yöresel ürün işletmenizi Hello My Türkiye rehberine ücretsiz ekleyebilir, mevcut kaydınızı sahiplenerek bilgilerinizi güncelleyebilirsiniz.",
+    "button": "İşletmeni Ücretsiz Ekle →"
+  }
+}

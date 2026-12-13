@@ -1,0 +1,89 @@
+{
+  "bodyClass": "hmt-hear-premium",
+  "hero": {
+    "class": "hmt-hear-hero",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Mevcut merkezî kapak",
+    "html": "<span class=\"hmtip__eyebrow\">BARTIN · İŞİTME CİHAZLARI VE UYGULAMA MERKEZLERİ</span><h2>Bartın İşitme Cihazı Merkezleri</h2><p>İşitme cihazı ararken önce işitme kaybının uzman tarafından değerlendirilmesi ve uygun cihazın kişiye göre ayarlanması önemlidir. Bartın’daki kayıtlı merkezlerin konum ve iletişim bilgilerini inceleyin; deneme, programlama, bakım ve takip hizmetlerini doğrudan öğrenin.</p><div class=\"hmt-hear-hero-stats\"><b>{{listing_count}}</b> işletme kaydı <span>·</span> <b>8</b> ilçe filtresi</div><nav class=\"hmt-hear-hero-actions\" aria-label=\"İşitme cihazları rehberi hızlı bağlantıları\"><a class=\"hmt-hear-btn\" href=\"#hmtfood-list\">İşletmeleri Keşfet <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:iletisim}}\">İşletmeni Tanıt <span aria-hidden=\"true\">↗</span></a></nav>"
+  },
+  "guide": [
+    {
+      "id": "hmt-hear-find",
+      "class": "hmt-hear-discovery",
+      "html": "<div class=\"hmt-hear-discovery__intro\"><span class=\"hmt-hear-art hmt-hear-art--hearing\" aria-hidden=\"true\"></span><span class=\"hmt-hear-eyebrow\">İŞİTME MERKEZİ ARAMAYA BURADAN BAŞLAYIN</span><h2>İhtiyacınıza uygun işitme merkezini nasıl bulabilirsiniz?</h2><p>İlçenizi seçerek kayıtlı işitme cihazı merkezlerini daraltın. Kartlarda adres, telefon ve yol tarifi bilgilerine ulaşabilirsiniz. Listelenen üç merkez, Bartın’daki bütün işletmelerin resmî envanteri değildir.</p><p><strong>Cihaz seçmeden önce</strong> varsa KBB muayene ve işitme testi sonuçlarınızı hazırlayın. Cihazın size uygunluğu, ilk ayar ve takip hizmetleri için uzman değerlendirmesi gerekir; listede görünmesi belirli bir ürünün stokta olduğu anlamına gelmez.</p><div class=\"hmt-hear-discovery__quick\"><a class=\"hmt-hear-btn\" href=\"#hmt-hear-public\">KBB ve İşitme Testi <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"#hmtfood-list\">İşletme Kartlarına Git <span aria-hidden=\"true\">↗</span></a></div></div><div class=\"hmt-hear-discovery__filter\"><span class=\"hmt-hear-art hmt-hear-art--sound\" aria-hidden=\"true\"></span><span class=\"hmt-hear-eyebrow\">İLÇE FİLTRESİ</span><h3>İlçeye göre keşfet</h3><p>Bir ilçe seçin; yalnızca rehberimizde kayıtlı olan merkezler listelensin.</p></div>"
+    },
+    {
+      "id": "hmt-hear-types",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_1_html}}"
+    },
+    "top",
+    {
+      "id": "hmt-hear-public",
+      "class": "hmt-hear-section",
+      "html": "<div class=\"hmt-hear-heading hmt-hear-heading--heart\"><span class=\"hmt-hear-heading__tag\">İŞİTME TESTİ VE KBB</span><h2>Bartın’da işitme değerlendirmesine nereden başlanır?</h2><p>Kulak burun boğaz uzmanı tıbbi değerlendirmeyi yapar; odyometri ve işitmeye yardımcı cihaz uygulaması da kendi uzmanlık ve yetki kapsamlarında yürütülür. Ağrı, akıntı veya ani işitme değişikliğinde yalnızca cihaz aramak yerine sağlık kuruluşuna başvurun.</p></div><div class=\"hmt-hear-portal-grid\"><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--hearing\" aria-hidden=\"true\"></span><h3>Bartın Devlet Hastanesi · KBB</h3><p>Hastanenin Kulak Burun Boğaz Hastalıkları biriminin resmî bilgilerini inceleyin. Güncel hekim ve randevu uygunluğunu ayrıca doğrulayın.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">KBB Birimi <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · KBB muayene randevusu</h3><p>Kamu sağlık kuruluşlarında KBB poliklinikleri için uygun randevuları araştırın. Bu bağlantı özel cihaz denemesi rezervasyonu başlatmaz.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">MHRS’ye Git <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--shield\" aria-hidden=\"true\"></span><h3>Bartın İl Sağlık Müdürlüğü</h3><p>İl genelindeki sağlık tesisleri ve resmî sağlık hizmetlerini inceleyin. Her ilçede bağımsız bir işitme cihazı merkezi olduğunu varsaymayın.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Resmî İl Sağlık Sitesi <span aria-hidden=\"true\">↗</span></a></article></div><div class=\"hmt-hear-note\"><strong>İşitme testi notu:</strong> Test sonucu ve tıbbi ihtiyaç uzman tarafından değerlendirilir; cihaz merkezi bir sağlık kuruluşunun tanı hizmetinin yerine geçmez.</div>"
+    },
+    {
+      "id": "hmt-hear-choice",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_4_html}}"
+    },
+    {
+      "id": "hmt-hear-sgk",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_5_html}}"
+    },
+    "list",
+    {
+      "id": "hmt-hear-care",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_7_html}}"
+    },
+    {
+      "id": "hmt-hear-official",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_8_html}}"
+    },
+    {
+      "id": "hmt-hear-emer",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_9_html}}"
+    },
+    {
+      "id": "hmt-hear-faq",
+      "class": "hmt-hear-section",
+      "html": "<div class=\"hmt-hear-heading hmt-hear-heading--help\"><span class=\"hmt-hear-heading__tag\">SIK SORULAN SORULAR</span><h2>İşitme cihazı seçiminde en çok merak edilenler</h2><p>Muayene, cihaz türü, SGK koşulları, garanti ve günlük kullanım konusunda sık karşılaşılan sorulara kısa ama açıklayıcı yanıtlar.</p></div><div class=\"hmt-hear-faq-grid\"><article><span>01</span><h3>İşitme cihazından önce KBB muayenesi gerekir mi?</h3><p>İşitme kaybının türü ve tıbbi nedenleri uzman değerlendirmesi gerektirir. SGK işlemleri için de güncel rapor ve reçete koşullarını öğrenin.</p></article><article><span>02</span><h3>Her işitme cihazı herkes için uygun mudur?</h3><p>Hayır. İşitme testi, kulak yapısı, kullanım gereksinimi ve kişisel ayar cihaz seçimini etkiler. Modelin küçük veya pahalı olması tek başına uygunluk göstergesi değildir.</p></article><article><span>03</span><h3>Kulak arkası ve kulak içi cihazlar nasıl ayrılır?</h3><p>Cihazın kulağa yerleşimi, pil ya da şarj seçeneği, ayar ve bakım kolaylığı değişebilir. Uygun türü işitme sonuçlarınıza göre değerlendirin.</p></article><article><span>04</span><h3>İlk ayardan sonra yeniden kontrol gerekir mi?</h3><p>Günlük ses deneyiminize göre takip ve yeniden programlama gerekebilir. Cihazın teslim ve deneme koşullarını önceden öğrenin.</p></article><article><span>05</span><h3>SGK işitme cihazının bütün bedelini karşılar mı?</h3><p>Destek; sağlık raporu, reçete, sözleşmeli merkez ve güncel SGK koşullarına bağlıdır. Kesin ödeme miktarını SGK ve merkezden doğrulayın.</p></article><article><span>06</span><h3>Şarjlı cihazlarda pil değişimi yapılabilir mi?</h3><p>Modelin batarya tasarımına ve servis politikasına göre değişir. Garanti, değişim süresi ve maliyeti satıcıdan öğrenin.</p></article><article><span>07</span><h3>Cihaz ıslanır veya çalışmazsa ne yapılmalı?</h3><p>Üreticinin önerdiği güvenli yöntemleri izleyin. Uygun olmayan ısıtıcı, kimyasal veya müdahalelerden kaçının; teknik servisle görüşün.</p></article><article><span>08</span><h3>Listede Bartın’daki bütün işitme merkezleri var mı?</h3><p>Hayır. Bu sayfadaki merkezler yalnızca mevcut rehber profilleridir. İlçe filtresi bütün ruhsatlı merkezlerin resmî listesi değildir.</p></article></div>"
+    },
+    {
+      "id": "hmt-hear-related",
+      "class": "hmt-hear-section",
+      "html": "<div class=\"hmt-hear-heading hmt-hear-heading--hearing\"><span class=\"hmt-hear-heading__tag\">SAĞLIK REHBERLERİ</span><h2>Diğer sağlık başlıklarını keşfedin</h2><p>İşitme cihazı araştırmasını tamamlayabilecek sağlık ve medikal konularına kendi rehberlerinden geçin. Bu sayfa kendisine yeniden bağlantı vermez.</p></div><nav class=\"hmt-hear-related-grid\" aria-label=\"İlgili sağlık rehberleri\"><a class=\"hmt-hear-related-card\" href=\"{{topic:medical}}\"><span class=\"hmt-hear-art hmt-hear-art--shield\" aria-hidden=\"true\"></span><span>01</span><h3>Medikal</h3><p>Tıbbi cihazlar, evde bakım ve ortopedik ürünlere yönelik işletme rehberi.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:health}}\"><span class=\"hmt-hear-art hmt-hear-art--heart\" aria-hidden=\"true\"></span><span>02</span><h3>Sağlık</h3><p>Kamu hastaneleri, KBB başvuruları ve randevu yönlendirmeleri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:pharmacies}}\"><span class=\"hmt-hear-art hmt-hear-art--pill\" aria-hidden=\"true\"></span><span>03</span><h3>Eczaneler</h3><p>Eczane, ilaç temini ve resmî nöbetçi eczane sorgulama bilgileri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:private_clinics}}\"><span class=\"hmt-hear-art hmt-hear-art--file\" aria-hidden=\"true\"></span><span>04</span><h3>Özel Klinikler</h3><p>Özel hastane ve klinik hizmetleri için iletişim ve başvuru seçenekleri.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:dentistry}}\"><span class=\"hmt-hear-art hmt-hear-art--tooth\" aria-hidden=\"true\"></span><span>05</span><h3>Diş Sağlığı</h3><p>Ağız ve diş sağlığı kuruluşları ve bakım rehberi.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:psychology}}\"><span class=\"hmt-hear-art hmt-hear-art--brain\" aria-hidden=\"true\"></span><span>06</span><h3>Psikoloji</h3><p>Psikolojik danışmanlık ve ruh sağlığı başlıkları.</p><strong>Rehberi Aç ↗</strong></a><a class=\"hmt-hear-related-card\" href=\"{{topic:opticians}}\"><span class=\"hmt-hear-art hmt-hear-art--glasses\" aria-hidden=\"true\"></span><span>07</span><h3>Optikler</h3><p>Gözlük camları, çerçeveler ve optik mağazalarının rehberi.</p><strong>Rehberi Aç ↗</strong></a></nav>"
+    }
+  ],
+  "after": [
+    {
+      "class": "hmt-hear-register",
+      "html": "<div><span class=\"hmt-hear-eyebrow\">BARTIN · İŞLETMELER İÇİN</span><h2>İşitme merkezi kaydınızı yönetin</h2><p>İşitme cihazı uygulama merkezinizi ücretsiz ekleyebilir veya mevcut işletme kartınızı sahiplenmek için başvurabilirsiniz. İletişim ve faaliyet bilgilerini doğru girin; başvurular yönetici kontrolünden geçebilir.</p></div><nav><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:listeleme-ekle}}\">İşletmeni Ücretsiz Ekle <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:sign-in-2}}\">İşletme Girişi <span aria-hidden=\"true\">↗</span></a></nav>"
+    },
+    "more"
+  ],
+  "filter": {
+    "class": "hmt-hear-filter",
+    "slot": ".hmt-hear-discovery__filter"
+  },
+  "list": {
+    "class": "hmt-hear-directory",
+    "title": "Bartın’da Kayıtlı İşitme Cihazı Merkezleri"
+  },
+  "top": {
+    "class": "hmt-hear-native-banner",
+    "labels": {
+      "h2": "Bartın İşitme Cihazı Merkezlerini Keşfedin",
+      "p": "{{shared:top_labels_p}}"
+    }
+  },
+  "bottom": {
+    "class": "",
+    "labels": {}
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "events",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Etkinlik ve Deneyim Rehberi",
+        "summary": "Kültür, sanat ve yerel etkinlikleri resmî duyurulardan takip edin.",
+        "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü duyurularında kültür, sanat ve turizm etkinlikleriyle ilgili ilanlar yer alır. Ziyaretçiler etkinliğin tarihi, yeri, bilet koşulları, yaş sınırı ve erişilebilirliğini etkinliği düzenleyen kurumdan ayrıca doğrulamalıdır. Aileler çocuklara uygun programları; öğrenciler ücretsiz veya indirimli etkinlikleri; yerel halk kültür-sanat duyurularını takip edebilir.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92813/duyurular.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Takvimi nereden takip etmeli?",
+            "paragraphs": [
+              "İl merkezi ve ilçelerin programları ayrı kanallardan duyurulabilir. Gitmek istediğiniz tarih belli olunca belediye veya organizatör takviminde mekânı, saati, giriş koşulunu ve rezervasyon gerekip gerekmediğini birlikte kontrol edin."
+            ]
+          },
+          {
+            "heading": "Boş kalan zamana bir deneyim seçin",
+            "paragraphs": [
+              "Etkinlik iptal olur veya bilet kalmazsa yakın bir kapalı ziyaret noktası belirleyin. Örneğin merkezde kültür programının yanına müze ziyareti, açık havanın uygun olduğu bir günde ise kıyı yürüyüşü ekleyin. Akşam programları için dönüşü önceden planlayın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Events and Experiences in Zonguldak",
+        "summary": "Follow official announcements for cultural events and local experiences.",
+        "content": "The Provincial Directorate of Culture and Tourism publishes announcements about cultural and tourism-related activities. Visitors should confirm each event’s date, venue, ticket terms, age restrictions and accessibility with the organiser. Families may look for child-friendly programmes, students for free or discounted activities, and residents for cultural events.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92813/duyurular.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Where to check the calendar",
+            "paragraphs": [
+              "The city and its districts may announce programmes separately. Once you know your dates, check the venue, start time, admission conditions and booking requirements with the municipality or organiser."
+            ]
+          },
+          {
+            "heading": "Plan one alternative",
+            "paragraphs": [
+              "Keep an indoor stop nearby in case an event is cancelled or tickets sell out. In the city centre, pair a cultural programme with a museum visit or a waterfront walk if the weather suits. For evening events, plan the return before you go."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

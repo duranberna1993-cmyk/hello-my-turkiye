@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://data.humdata.org/dataset/cod-ab-tur",
+    "title": "Türkiye - Subnational Administrative Boundaries",
+    "license": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+    "licenseUrl": "http://creativecommons.org/licenses/by/3.0/igo/legalcode",
+    "attribution": "General Command of Mapping (obtained by Regional IM Working Group - Europe)",
+    "adaptation": "Hello My Türkiye - SVG conversion",
+    "retrievedAt": "2026-11-25T14:42:27.220Z",
+    "featureCount": 81
+  },
+  "provinces": {
+    "TUR001": {
+      "name": {
+        "tr": "Adana",
+        "en": "Adana"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/adana/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/adana/"
+      },
+      "description": {
+        "tr": "Seyhan Nehri, tarihi Taşköprü, Anavarza Antik Kenti ve geleneksel Adana mutfağı şehrin keşif duraklarıdır.",
+        "en": "Explore the Seyhan River, historic Stone Bridge, ancient Anavarza and Adana's traditional cuisine."
+      },
+      "sourceName": "Adana",
+      "wpId": {
+        "tr": 2782,
+        "en": 2783
+      },
+      "image": "assets/cities/tur001.jpg"
+    },
+    "TUR002": {
+      "name": {
+        "tr": "Adıyaman",
+        "en": "Adiyaman"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/adiyaman/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/adiyaman/"
+      },
+      "description": {
+        "tr": "Nemrut Dağı'nın anıtsal heykelleri, Arsameia ve Cendere Köprüsü ile Kommagene mirasının izini sürün.",
+        "en": "Discover the monumental statues of Mount Nemrut, Arsameia and Cendere Bridge through the heritage of Commagene."
+      },
+      "sourceName": "Adiyaman",
+      "wpId": {
+        "tr": 2826,
+        "en": 2827
+      },
+      "image": "assets/cities/tur002.jpg"
+    },
+    "TUR003": {
+      "name": {
+        "tr": "Afyonkarahisar",
+        "en": "Afyonkarahisar"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/afyonkarahisar/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/afyonkarahisar/"
+      },
+      "description": {
+        "tr": "Frig Vadisi'nin kaya anıtları, tarihi Afyon Kalesi, termal kaynaklar ve yöresel lezzetler bir arada.",
+        "en": "Discover the Phrygian Valley's rock monuments, Afyon Castle, thermal springs and regional cuisine."
+      },
+      "sourceName": "Afyonkarahi̇sar",
+      "wpId": {
+        "tr": 2870,
+        "en": 2871
+      },
+      "image": "assets/cities/tur003.jpg"
+    },
+    "TUR004": {
+      "name": {
+        "tr": "Ağrı",
+        "en": "Agri"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/agri/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/agri/"
+      },
+      "description": {
+        "tr": "Ağrı Dağı'nın görkemli manzarası, İshak Paşa Sarayı ve Doğubayazıt'ın tarihi dokusunu keşfedin.",
+        "en": "Explore the majestic scenery of Mount Ararat, Ishak Pasha Palace and historic Dogubayazit."
+      },
+      "sourceName": "Ağri",
+      "wpId": {
+        "tr": 2914,
+        "en": 2915
+      },
+      "image": "assets/cities/tur004.jpg"
+    },
+    "TUR068": {
+      "name": {
+        "tr": "Aksaray",
+        "en": "Aksaray"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/aksaray/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/aksaray/"
+      },
+      "description": {
+        "tr": "Ihlara Vadisi'nin kaya kiliseleri, Selime'nin tarihi yapıları ve Sultanhanı Kervansarayı Aksaray'ın kültür mirasını yansıtır.",
+        "en": "Explore Ihlara Valley's rock churches, historic Selime and the Sultanhanı Caravanserai."
+      },
+      "sourceName": "Aksaray",
+      "wpId": {
+        "tr": 7028,
+        "en": 7031
+      },
+      "image": "assets/cities/tur068.jpg"
+    },
+    "TUR005": {
+      "name": {
+        "tr": "Amasya",
+        "en": "Amasya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/amasya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/amasya/"
+      },
+      "description": {
+        "tr": "Yeşilırmak kıyısındaki geleneksel evler, Pontus kaya mezarları ve tarihi Amasya Kalesi şehrin kimliğini oluşturur.",
+        "en": "Discover traditional riverside houses, Pontic rock tombs and historic Amasya Castle."
+      },
+      "sourceName": "Amasya",
+      "wpId": {
+        "tr": 2958,
+        "en": 2959
+      },
+      "image": "assets/cities/tur005.jpg"
+    },
+    "TUR006": {
+      "name": {
+        "tr": "Ankara",
+        "en": "Ankara"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/ankara/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/ankara/"
+      },
+      "description": {
+        "tr": "Anıtkabir, Ankara Kalesi, Anadolu Medeniyetleri Müzesi ve Beypazarı ile başkentin kültürel zenginliğini keşfedin.",
+        "en": "Explore Türkiye's capital through Anıtkabir, Ankara Castle, the Museum of Anatolian Civilizations and Beypazarı."
+      },
+      "sourceName": "Ankara",
+      "wpId": {
+        "tr": 3002,
+        "en": 3003
+      },
+      "image": "assets/cities/tur006.jpg"
+    },
+    "TUR007": {
+      "name": {
+        "tr": "Antalya",
+        "en": "Antalya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/antalya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/antalya/"
+      },
+      "description": {
+        "tr": "Kaleiçi'nin tarihi sokaklarından antik kentlere, turkuaz koylardan Toros Dağları'na uzanan Akdeniz güzellikleri.",
+        "en": "Discover historic Kaleici, ancient cities, turquoise bays and the Taurus Mountains."
+      },
+      "sourceName": "Antalya",
+      "wpId": {
+        "tr": 2637,
+        "en": 2662
+      },
+      "image": "assets/cities/antalya-kaleici.jpg"
+    },
+    "TUR075": {
+      "name": {
+        "tr": "Ardahan",
+        "en": "Ardahan"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/ardahan/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/ardahan/"
+      },
+      "description": {
+        "tr": "Çıldır Gölü, yüksek yaylalar ve tarihi kaleler Ardahan'ın doğal ve kültürel zenginliklerini oluşturur.",
+        "en": "Discover Ardahan's Lake Cildir, highland landscapes and historic castles."
+      },
+      "sourceName": "Ardahan",
+      "wpId": {
+        "tr": 7404,
+        "en": 7408
+      },
+      "image": "assets/cities/tur075.jpg"
+    },
+    "TUR008": {
+      "name": {
+        "tr": "Artvin",
+        "en": "Artvin"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/artvin/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/artvin/"
+      },
+      "description": {
+        "tr": "Karagöl'ün ormanlarla çevrili manzarası, Macahel'in doğal dokusu ve Kaçkar yaylaları Artvin'de keşfedilmeyi bekler.",
+        "en": "Explore Artvin's forest-fringed Karagol, the Macahel Valley and the Kackar highlands."
+      },
+      "sourceName": "Artvi̇n",
+      "wpId": {
+        "tr": 3088,
+        "en": 3089
+      },
+      "image": "assets/cities/tur008.jpg"
+    },
+    "TUR009": {
+      "name": {
+        "tr": "Aydın",
+        "en": "Aydin"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/aydin/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/aydin/"
+      },
+      "description": {
+        "tr": "Kuşadası'nın Ege kıyıları, Didim'in antik mirası ve zeytin bahçeleriyle Aydın, tarih ve deniz tatilini buluşturur.",
+        "en": "Aydin combines the Aegean shores of Kusadasi, the ancient heritage of Didim and scenic olive groves."
+      },
+      "sourceName": "Aydin",
+      "wpId": {
+        "tr": 2405,
+        "en": 2730
+      },
+      "image": "assets/cities/tur009.jpg"
+    },
+    "TUR010": {
+      "name": {
+        "tr": "Balıkesir",
+        "en": "Balikesir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/balikesir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/balikesir/"
+      },
+      "description": {
+        "tr": "Ayvalık'ın tarihi sokakları, Cunda Adası, Kazdağları ve Ege kıyıları Balıkesir'in farklı keşif rotalarını oluşturur.",
+        "en": "Discover Ayvalik's historic streets, Cunda Island, the Kaz Mountains and Balikesir's Aegean coastline."
+      },
+      "sourceName": "Balikesi̇r",
+      "wpId": {
+        "tr": 2229,
+        "en": 3174
+      },
+      "image": "assets/cities/tur010.jpg"
+    },
+    "TUR074": {
+      "name": {
+        "tr": "Bartın",
+        "en": "Bartin"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bartin/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bartin/"
+      },
+      "description": {
+        "tr": "Amasra'nın tarihi limanı, Karadeniz kıyıları ve yemyeşil doğasıyla unutulmaz bir keşif rotası.",
+        "en": "Explore Amasra's historic harbour, Black Sea coastline and lush landscapes."
+      },
+      "sourceName": "Bartin",
+      "wpId": {
+        "tr": 7349,
+        "en": 7351
+      },
+      "image": "assets/cities/bartin.jpg"
+    },
+    "TUR072": {
+      "name": {
+        "tr": "Batman",
+        "en": "Batman"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/batman/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/batman/"
+      },
+      "description": {
+        "tr": "Hasankeyf'in tarihi mirası, Dicle Nehri'nin manzaraları ve Mor Kiryakus Manastırı ile Batman'ı tanıyın.",
+        "en": "Discover Batman through the heritage of Hasankeyf, the Tigris River and Mor Kiryakus Monastery."
+      },
+      "sourceName": "Batman",
+      "wpId": {
+        "tr": 7229,
+        "en": 7235
+      },
+      "image": "assets/cities/tur072.jpg"
+    },
+    "TUR069": {
+      "name": {
+        "tr": "Bayburt",
+        "en": "Bayburt"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bayburt/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bayburt/"
+      },
+      "description": {
+        "tr": "Bayburt Kalesi, Çoruh Vadisi, Baksı Müzesi ve Aydıntepe Yer Altı Şehri farklı keşif deneyimleri sunar.",
+        "en": "Explore Bayburt Castle, the Coruh Valley, Baksi Museum and Aydintepe Underground City."
+      },
+      "sourceName": "Bayburt",
+      "wpId": {
+        "tr": 7085,
+        "en": 7087
+      },
+      "image": "assets/cities/tur069.jpg"
+    },
+    "TUR011": {
+      "name": {
+        "tr": "Bilecik",
+        "en": "Bilecik"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bilecik/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bilecik/"
+      },
+      "description": {
+        "tr": "Söğüt'ün Osmanlı kuruluş mirası, tarihi türbeler ve doğal vadiler Bilecik'in kültür rotalarını şekillendirir.",
+        "en": "Discover Bilecik's historic tombs, natural valleys and Sogut's early Ottoman heritage."
+      },
+      "sourceName": "Bi̇leci̇k",
+      "wpId": {
+        "tr": 2231,
+        "en": 5113
+      },
+      "image": "assets/cities/tur011.jpg"
+    },
+    "TUR012": {
+      "name": {
+        "tr": "Bingöl",
+        "en": "Bingol"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bingol/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bingol/"
+      },
+      "description": {
+        "tr": "Yüzen Adalar, yüksek dağlar, yaylalar ve doğal kaynaklar Bingöl'ün doğayla iç içe keşif duraklarıdır.",
+        "en": "Explore Bingol's floating islands, mountain scenery, highlands and natural springs."
+      },
+      "sourceName": "Bi̇ngöl",
+      "wpId": {
+        "tr": 5131,
+        "en": 5132
+      },
+      "image": "assets/cities/tur012.jpg"
+    },
+    "TUR013": {
+      "name": {
+        "tr": "Bitlis",
+        "en": "Bitlis"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bitlis/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bitlis/"
+      },
+      "description": {
+        "tr": "Ahlat'ın Selçuklu mirası, Nemrut Krater Gölü ve Van Gölü kıyıları Bitlis'in keşif rotalarında buluşur.",
+        "en": "Discover Ahlat's Seljuk heritage, Nemrut Crater Lake and the shores of Lake Van in Bitlis."
+      },
+      "sourceName": "Bi̇tli̇s",
+      "wpId": {
+        "tr": 5157,
+        "en": 5158
+      },
+      "image": "assets/cities/tur013.jpg"
+    },
+    "TUR014": {
+      "name": {
+        "tr": "Bolu",
+        "en": "Bolu"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bolu/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bolu/"
+      },
+      "description": {
+        "tr": "Abant, Yedigöller ve gölleri çevreleyen ormanlarıyla doğanın huzurunu yaşatan bir şehir.",
+        "en": "Discover the peaceful lakes and forests of Abant and Yedigoller."
+      },
+      "sourceName": "Bolu",
+      "wpId": {
+        "tr": 211,
+        "en": 5180
+      },
+      "image": "assets/cities/bolu-yedigoller.jpg"
+    },
+    "TUR015": {
+      "name": {
+        "tr": "Burdur",
+        "en": "Burdur"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/burdur/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/burdur/"
+      },
+      "description": {
+        "tr": "Salda Gölü'nün turkuaz suları, Sagalassos Antik Kenti ve doğal güzellikleriyle Göller Yöresi'ni keşfedin.",
+        "en": "Explore Lake Salda's turquoise waters, the ancient city of Sagalassos and the landscapes of the Lakes Region."
+      },
+      "sourceName": "Burdur",
+      "wpId": {
+        "tr": 2604,
+        "en": 2633
+      },
+      "image": "assets/cities/tur015.jpg"
+    },
+    "TUR016": {
+      "name": {
+        "tr": "Bursa",
+        "en": "Bursa"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/bursa/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/bursa/"
+      },
+      "description": {
+        "tr": "Ulu Cami, Cumalıkızık'ın tarihi evleri, Uludağ ve İznik'in kültürel mirası Bursa'nın zenginliğini yansıtır.",
+        "en": "Explore Bursa's Grand Mosque, historic Cumalikizik, Mount Uludag and the cultural heritage of Iznik."
+      },
+      "sourceName": "Bursa",
+      "wpId": {
+        "tr": 2168,
+        "en": 2348
+      },
+      "image": "assets/cities/tur016.jpg"
+    },
+    "TUR017": {
+      "name": {
+        "tr": "Çanakkale",
+        "en": "Canakkale"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/canakkale/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/canakkale/"
+      },
+      "description": {
+        "tr": "Troya'nın binlerce yıllık tarihi, Gelibolu'nun hatıraları, Bozcaada ve Gökçeada'nın eşsiz kıyıları.",
+        "en": "Discover ancient Troy, the history of Gallipoli and the beautiful shores of Bozcaada and Gokceada."
+      },
+      "sourceName": "Çanakkale",
+      "wpId": {
+        "tr": 2204,
+        "en": 5241
+      },
+      "image": "assets/cities/canakkale-sehitler-abidesi.jpg"
+    },
+    "TUR018": {
+      "name": {
+        "tr": "Çankırı",
+        "en": "Cankiri"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/cankiri/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/cankiri/"
+      },
+      "description": {
+        "tr": "Tuz Mağarası, Ilgaz Dağları ve tarihi Çankırı evleri şehrin doğal ve kültürel keşif noktalarıdır.",
+        "en": "Discover Cankiri's Salt Cave, Ilgaz Mountains and traditional historic houses."
+      },
+      "sourceName": "Çankiri",
+      "wpId": {
+        "tr": 2250,
+        "en": 5274
+      },
+      "image": "assets/cities/tur018.jpg"
+    },
+    "TUR019": {
+      "name": {
+        "tr": "Çorum",
+        "en": "Corum"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/corum/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/corum/"
+      },
+      "description": {
+        "tr": "Hattuşa, Alacahöyük ve Şapinuva'nın arkeolojik mirasıyla Çorum'da Anadolu tarihinin izini sürün.",
+        "en": "Trace Anatolian history through Corum's archaeological heritage at Hattusa, Alacahoyuk and Sapinuwa."
+      },
+      "sourceName": "Çorum",
+      "wpId": {
+        "tr": 5312,
+        "en": 5314
+      },
+      "image": "assets/cities/tur019.jpg"
+    },
+    "TUR020": {
+      "name": {
+        "tr": "Denizli",
+        "en": "Denizli"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/denizli/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/denizli/"
+      },
+      "description": {
+        "tr": "Pamukkale'nin beyaz travertenleri, Hierapolis'in antik mirası ve termal kaynaklarıyla Denizli'yi keşfedin.",
+        "en": "Discover Denizli through Pamukkale's white travertines, ancient Hierapolis and its thermal springs."
+      },
+      "sourceName": "Deni̇zli̇",
+      "wpId": {
+        "tr": 2734,
+        "en": 2751
+      },
+      "image": "assets/cities/tur020.jpg"
+    },
+    "TUR021": {
+      "name": {
+        "tr": "Diyarbakır",
+        "en": "Diyarbakir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/diyarbakir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/diyarbakir/"
+      },
+      "description": {
+        "tr": "Diyarbakır Surları, Hevsel Bahçeleri, tarihi Ulu Cami ve geleneksel taş mimarisi şehrin kültür mirasını yansıtır.",
+        "en": "Explore Diyarbakir's historic walls, Hevsel Gardens, Grand Mosque and traditional stone architecture."
+      },
+      "sourceName": "Di̇yarbakir",
+      "wpId": {
+        "tr": 5360,
+        "en": 5363
+      },
+      "image": "assets/cities/tur021.jpg"
+    },
+    "TUR081": {
+      "name": {
+        "tr": "Düzce",
+        "en": "Duzce"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/duzce/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/duzce/"
+      },
+      "description": {
+        "tr": "Akçakoca'nın Karadeniz sahilleri, Konuralp'in tarihi, şelaleler ve yemyeşil yaylalar Düzce'nin keşif duraklarıdır.",
+        "en": "Explore Duzce's Black Sea coastline in Akcakoca, historic Konuralp, waterfalls and green highlands."
+      },
+      "sourceName": "Düzce",
+      "wpId": {
+        "tr": 219,
+        "en": 1723
+      },
+      "image": "assets/cities/duzce-panorama.jpg"
+    },
+    "TUR022": {
+      "name": {
+        "tr": "Edirne",
+        "en": "Edirne"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/edirne/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/edirne/"
+      },
+      "description": {
+        "tr": "Selimiye Camii, tarihi köprüler ve Osmanlı mirasıyla Edirne, Trakya'nın kültür ve lezzet duraklarından biridir.",
+        "en": "Discover Edirne's Selimiye Mosque, historic bridges, Ottoman heritage and Thracian cuisine."
+      },
+      "sourceName": "Edi̇rne",
+      "wpId": {
+        "tr": 2193,
+        "en": 2388
+      },
+      "image": "assets/cities/edirne-selimiye.jpg"
+    },
+    "TUR023": {
+      "name": {
+        "tr": "Elazığ",
+        "en": "Elazig"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/elazig/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/elazig/"
+      },
+      "description": {
+        "tr": "Harput'un tarihi sokakları, Hazar Gölü'nün manzaraları ve geleneksel yöre mutfağıyla Elazığ'ı keşfedin.",
+        "en": "Discover Elazig's historic Harput, scenic Lake Hazar and traditional regional cuisine."
+      },
+      "sourceName": "Elaziğ",
+      "wpId": {
+        "tr": 5419,
+        "en": 5421
+      },
+      "image": "assets/cities/tur023.jpg"
+    },
+    "TUR024": {
+      "name": {
+        "tr": "Erzincan",
+        "en": "Erzincan"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/erzincan/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/erzincan/"
+      },
+      "description": {
+        "tr": "Kemaliye'nin tarihi evleri, Karanlık Kanyon ve Girlevik Şelalesi Erzincan'ın doğal ve kültürel güzelliklerini yansıtır.",
+        "en": "Explore Erzincan's historic Kemaliye houses, Dark Canyon and Girlevik Waterfall."
+      },
+      "sourceName": "Erzi̇ncan",
+      "wpId": {
+        "tr": 5451,
+        "en": 5452
+      },
+      "image": "assets/cities/tur024.jpg"
+    },
+    "TUR025": {
+      "name": {
+        "tr": "Erzurum",
+        "en": "Erzurum"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/erzurum/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/erzurum/"
+      },
+      "description": {
+        "tr": "Palandöken Dağı, Çifte Minareli Medrese ve Yakutiye Medresesi ile Erzurum'un kış turizmini ve tarihi mirasını keşfedin.",
+        "en": "Discover Erzurum's winter landscapes at Palandoken and its historic Twin Minaret and Yakutiye madrasas."
+      },
+      "sourceName": "Erzurum",
+      "wpId": {
+        "tr": 5484,
+        "en": 5485
+      },
+      "image": "assets/cities/tur025.jpg"
+    },
+    "TUR026": {
+      "name": {
+        "tr": "Eskişehir",
+        "en": "Eskisehir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/eskisehir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/eskisehir/"
+      },
+      "description": {
+        "tr": "Odunpazarı'nın renkli evleri, Porsuk Çayı, müzeler ve Frig mirası Eskişehir'in keşif rotalarını oluşturur.",
+        "en": "Explore Eskisehir's colourful Odunpazari houses, Porsuk River, museums and Phrygian heritage."
+      },
+      "sourceName": "Eski̇şehir",
+      "wpId": {
+        "tr": 5510,
+        "en": 5511
+      },
+      "image": "assets/cities/tur026.jpg"
+    },
+    "TUR027": {
+      "name": {
+        "tr": "Gaziantep",
+        "en": "Gaziantep"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/gaziantep/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/gaziantep/"
+      },
+      "description": {
+        "tr": "Zeugma mozaikleri, tarihi Bakırcılar Çarşısı ve zengin Antep mutfağı Gaziantep'in kültürel kimliğini yansıtır.",
+        "en": "Discover Gaziantep's Zeugma mosaics, historic Coppersmiths' Bazaar and rich culinary heritage."
+      },
+      "sourceName": "Gazi̇antep",
+      "wpId": {
+        "tr": 5543,
+        "en": 5544
+      },
+      "image": "assets/cities/tur027.jpg"
+    },
+    "TUR028": {
+      "name": {
+        "tr": "Giresun",
+        "en": "Giresun"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/giresun/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/giresun/"
+      },
+      "description": {
+        "tr": "Giresun Adası, Kümbet Yaylası, tarihi kale ve fındık bahçeleri Karadeniz'in doğal güzelliklerini bir araya getirir.",
+        "en": "Explore Giresun Island, Kumbet Plateau, the historic castle and surrounding hazelnut orchards."
+      },
+      "sourceName": "Gi̇resun",
+      "wpId": {
+        "tr": 5567,
+        "en": 5568
+      },
+      "image": "assets/cities/tur028.jpg"
+    },
+    "TUR029": {
+      "name": {
+        "tr": "Gümüşhane",
+        "en": "Gumushane"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/gumushane/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/gumushane/"
+      },
+      "description": {
+        "tr": "Karaca Mağarası, Santa Harabeleri ve yüksek yaylalarıyla Gümüşhane farklı doğa ve tarih deneyimleri sunar.",
+        "en": "Discover Gumushane's Karaca Cave, historic Santa ruins and mountain highlands."
+      },
+      "sourceName": "Gümüşhane",
+      "wpId": {
+        "tr": 5598,
+        "en": 5599
+      },
+      "image": "assets/cities/tur029.jpg"
+    },
+    "TUR030": {
+      "name": {
+        "tr": "Hakkâri",
+        "en": "Hakkari"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/hakkari/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/hakkari/"
+      },
+      "description": {
+        "tr": "Cilo Dağları, Sat Buzul Gölleri ve yüksek vadiler Hakkâri'nin etkileyici dağ manzaralarını oluşturur.",
+        "en": "Discover Hakkari's dramatic mountain landscapes, the Cilo Mountains and Sat glacial lakes."
+      },
+      "sourceName": "Hakkari̇",
+      "wpId": {
+        "tr": 5630,
+        "en": 5632
+      },
+      "image": "assets/cities/tur030.jpg"
+    },
+    "TUR031": {
+      "name": {
+        "tr": "Hatay",
+        "en": "Hatay"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/hatay/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/hatay/"
+      },
+      "description": {
+        "tr": "Antakya'nın çok kültürlü mirası, Titus Tüneli, Akdeniz kıyıları ve Hatay mutfağı bölgenin zengin kimliğini yansıtır.",
+        "en": "Discover Hatay's multicultural heritage, Titus Tunnel, Mediterranean coastline and distinctive cuisine."
+      },
+      "sourceName": "Hatay",
+      "wpId": {
+        "tr": 5656,
+        "en": 5658
+      },
+      "image": "assets/cities/tur031.jpg"
+    },
+    "TUR076": {
+      "name": {
+        "tr": "Iğdır",
+        "en": "Igdir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/igdir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/igdir/"
+      },
+      "description": {
+        "tr": "Ağrı Dağı manzaraları, Aras Vadisi ve Tuzluca'nın tuz mağaraları Iğdır'ın doğal güzelliklerini oluşturur.",
+        "en": "Explore Igdir's Mount Ararat views, Aras Valley and the salt caves of Tuzluca."
+      },
+      "sourceName": "Iğdir",
+      "wpId": {
+        "tr": 7462,
+        "en": 7464
+      },
+      "image": "assets/cities/tur076.jpg"
+    },
+    "TUR032": {
+      "name": {
+        "tr": "Isparta",
+        "en": "Isparta"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/isparta/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/isparta/"
+      },
+      "description": {
+        "tr": "Gül bahçeleri, lavanta tarlaları ve Eğirdir Gölü'nün manzaralarıyla Isparta, doğayla iç içe keşifler sunar.",
+        "en": "Isparta offers rose gardens, lavender fields and scenic discoveries around Lake Egirdir."
+      },
+      "sourceName": "Isparta",
+      "wpId": {
+        "tr": 2753,
+        "en": 2775
+      },
+      "image": "assets/cities/tur032.jpg"
+    },
+    "TUR034": {
+      "name": {
+        "tr": "İstanbul",
+        "en": "Istanbul"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/istanbul/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/istanbul/"
+      },
+      "description": {
+        "tr": "Boğaz'ın eşsiz manzaraları, tarihi yarımada, saraylar ve geleneksel çarşılarla İstanbul'un kültürel zenginliğini keşfedin.",
+        "en": "Explore Istanbul's Bosphorus views, historic peninsula, palaces and traditional bazaars."
+      },
+      "sourceName": "İstanbul",
+      "wpId": {
+        "tr": 2162,
+        "en": 2324
+      },
+      "image": "assets/cities/tur034.jpg"
+    },
+    "TUR035": {
+      "name": {
+        "tr": "İzmir",
+        "en": "Izmir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/izmir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/izmir/"
+      },
+      "description": {
+        "tr": "Kordon'un deniz manzarası, Efes Antik Kenti, Bergama ve Çeşme'nin kıyıları İzmir'in keşif rotalarında buluşur.",
+        "en": "Discover Izmir's waterfront, ancient Ephesus, Pergamon and the shores of Cesme."
+      },
+      "sourceName": "İzmi̇r",
+      "wpId": {
+        "tr": 2245,
+        "en": 2332
+      },
+      "image": "assets/cities/tur035.jpg"
+    },
+    "TUR046": {
+      "name": {
+        "tr": "Kahramanmaraş",
+        "en": "Kahramanmaras"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kahramanmaras/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kahramanmaras/"
+      },
+      "description": {
+        "tr": "Geleneksel Maraş dondurması, Başkonuş Yaylası ve tarihi Germanicia mozaikleri şehrin kültürel değerleri arasındadır.",
+        "en": "Discover Kahramanmaras through its traditional ice cream, Baskonus Plateau and ancient Germanicia mosaics."
+      },
+      "sourceName": "Kahramanmaraş",
+      "wpId": {
+        "tr": 6139,
+        "en": 6142
+      },
+      "image": "assets/cities/tur046.jpg"
+    },
+    "TUR078": {
+      "name": {
+        "tr": "Karabük",
+        "en": "Karabuk"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/karabuk/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/karabuk/"
+      },
+      "description": {
+        "tr": "Safranbolu'nun tarihi konakları, Tokatlı Kanyonu ve Yenice ormanları Karabük'ün keşif duraklarıdır.",
+        "en": "Explore Karabuk's historic Safranbolu mansions, Tokatli Canyon and Yenice forests."
+      },
+      "sourceName": "Karabük",
+      "wpId": {
+        "tr": 2233,
+        "en": 7567
+      },
+      "image": "assets/cities/tur078.jpg"
+    },
+    "TUR070": {
+      "name": {
+        "tr": "Karaman",
+        "en": "Karaman"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/karaman/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/karaman/"
+      },
+      "description": {
+        "tr": "Binbir Kilise'nin tarihi kalıntıları, Karaman Kalesi ve Taşkale'nin kaya ambarlarıyla Anadolu mirasını keşfedin.",
+        "en": "Discover Karaman's Anatolian heritage through the Binbir Kilise ruins, Karaman Castle and Taskale rock granaries."
+      },
+      "sourceName": "Karaman",
+      "wpId": {
+        "tr": 7133,
+        "en": 7136
+      },
+      "image": "assets/cities/karaman-merkez.jpg"
+    },
+    "TUR036": {
+      "name": {
+        "tr": "Kars",
+        "en": "Kars"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kars/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kars/"
+      },
+      "description": {
+        "tr": "Ani'nin tarihi kalıntıları, Sarıkamış'ın çam ormanları ve Kars'ın taş mimarisi farklı keşif deneyimleri sunar.",
+        "en": "Explore the historic ruins of Ani, Sarikamis pine forests and Kars's distinctive stone architecture."
+      },
+      "sourceName": "Kars",
+      "wpId": {
+        "tr": 5789,
+        "en": 5790
+      },
+      "image": "assets/cities/tur036.jpg"
+    },
+    "TUR037": {
+      "name": {
+        "tr": "Kastamonu",
+        "en": "Kastamonu"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kastamonu/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kastamonu/"
+      },
+      "description": {
+        "tr": "Küre Dağları, Valla Kanyonu, tarihi konaklar ve Karadeniz sahilleri Kastamonu'nun doğal ve kültürel zenginliğini yansıtır.",
+        "en": "Discover Kastamonu's Kure Mountains, Valla Canyon, historic mansions and Black Sea coastline."
+      },
+      "sourceName": "Kastamonu",
+      "wpId": {
+        "tr": 2292,
+        "en": 2358
+      },
+      "image": "assets/cities/tur037.jpg"
+    },
+    "TUR038": {
+      "name": {
+        "tr": "Kayseri",
+        "en": "Kayseri"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kayseri/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kayseri/"
+      },
+      "description": {
+        "tr": "Erciyes Dağı, Soğanlı Vadisi, Selçuklu eserleri ve geleneksel Kayseri mutfağı şehrin keşif rotalarını oluşturur.",
+        "en": "Explore Kayseri's Mount Erciyes, Soganli Valley, Seljuk heritage and traditional cuisine."
+      },
+      "sourceName": "Kayseri̇",
+      "wpId": {
+        "tr": 5851,
+        "en": 5852
+      },
+      "image": "assets/cities/tur038.jpg"
+    },
+    "TUR079": {
+      "name": {
+        "tr": "Kilis",
+        "en": "Kilis"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kilis/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kilis/"
+      },
+      "description": {
+        "tr": "Tarihi taş evler, Oylum Höyük, zeytinlikler ve geleneksel mutfağıyla Kilis'in kültürünü tanıyın.",
+        "en": "Discover Kilis through its historic stone houses, Oylum archaeological mound, olive groves and local cuisine."
+      },
+      "sourceName": "Ki̇li̇s",
+      "wpId": {
+        "tr": 7630,
+        "en": 7633
+      },
+      "image": "assets/cities/tur079.jpg"
+    },
+    "TUR071": {
+      "name": {
+        "tr": "Kırıkkale",
+        "en": "Kirikkale"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kirikkale/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kirikkale/"
+      },
+      "description": {
+        "tr": "Kızılırmak Vadisi, tarihi Çeşnigir Köprüsü ve yöresel kültürüyle Kırıkkale'yi keşfedin.",
+        "en": "Discover Kirikkale's Kizilirmak Valley, historic Cesnigir Bridge and regional culture."
+      },
+      "sourceName": "Kirikkale",
+      "wpId": {
+        "tr": 7179,
+        "en": 7181
+      },
+      "image": "assets/cities/tur071.jpg"
+    },
+    "TUR039": {
+      "name": {
+        "tr": "Kırklareli",
+        "en": "Kirklareli"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kirklareli/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kirklareli/"
+      },
+      "description": {
+        "tr": "İğneada longoz ormanları, Dupnisa Mağarası ve Istranca Dağları Kırklareli'nin doğal keşif duraklarıdır.",
+        "en": "Explore Kirklareli's Igneada floodplain forests, Dupnisa Cave and Strandzha Mountains."
+      },
+      "sourceName": "Kirklareli̇",
+      "wpId": {
+        "tr": 2190,
+        "en": 2397
+      },
+      "image": "assets/cities/tur039.jpg"
+    },
+    "TUR040": {
+      "name": {
+        "tr": "Kırşehir",
+        "en": "Kirsehir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kirsehir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kirsehir/"
+      },
+      "description": {
+        "tr": "Ahi Evran'ın mirası, Cacabey Medresesi ve Neşet Ertaş'ın müzik kültürü Kırşehir'in kimliğini oluşturur.",
+        "en": "Discover Kirsehir's Ahi Evran heritage, Cacabey Madrasa and the musical legacy of Neset Ertas."
+      },
+      "sourceName": "Kirşehi̇r",
+      "wpId": {
+        "tr": 5926,
+        "en": 5927
+      },
+      "image": "assets/cities/tur040.jpg"
+    },
+    "TUR041": {
+      "name": {
+        "tr": "Kocaeli",
+        "en": "Kocaeli"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kocaeli/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kocaeli/"
+      },
+      "description": {
+        "tr": "Kartepe'nin dağ manzaraları, Maşukiye'nin doğal güzellikleri ve Kerpe'nin Karadeniz kıyıları Kocaeli'de buluşur.",
+        "en": "Explore Kocaeli's Kartepe mountain scenery, Masukiye landscapes and Kerpe's Black Sea coastline."
+      },
+      "sourceName": "Kocaeli̇",
+      "wpId": {
+        "tr": 2170,
+        "en": 2375
+      },
+      "image": "assets/cities/tur041.jpg"
+    },
+    "TUR042": {
+      "name": {
+        "tr": "Konya",
+        "en": "Konya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/konya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/konya/"
+      },
+      "description": {
+        "tr": "Mevlânâ'nın mirası, Selçuklu mimarisi ve Çatalhöyük'ün binlerce yıllık tarihiyle Konya'yı tanıyın.",
+        "en": "Discover Konya through Rumi's legacy, Seljuk architecture and the ancient settlement of Catalhoyuk."
+      },
+      "sourceName": "Konya",
+      "wpId": {
+        "tr": 2668,
+        "en": 2705
+      },
+      "image": "assets/cities/tur042.jpg"
+    },
+    "TUR043": {
+      "name": {
+        "tr": "Kütahya",
+        "en": "Kutahya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/kutahya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/kutahya/"
+      },
+      "description": {
+        "tr": "Geleneksel çini sanatı, Aizanoi Antik Kenti ve Frig Vadisi Kütahya'nın kültür ve tarih rotalarını oluşturur.",
+        "en": "Discover Kutahya's traditional ceramic art, ancient Aizanoi and the Phrygian Valley."
+      },
+      "sourceName": "Kütahya",
+      "wpId": {
+        "tr": 2237,
+        "en": 6037
+      },
+      "image": "assets/cities/tur043.jpg"
+    },
+    "TUR044": {
+      "name": {
+        "tr": "Malatya",
+        "en": "Malatya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/malatya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/malatya/"
+      },
+      "description": {
+        "tr": "Arslantepe Höyüğü, Levent Vadisi ve kayısı bahçeleri Malatya'nın tarihi ve doğal değerlerini yansıtır.",
+        "en": "Discover Malatya's Arslantepe archaeological mound, Levent Valley and apricot orchards."
+      },
+      "sourceName": "Malatya",
+      "wpId": {
+        "tr": 6071
+      },
+      "image": "assets/cities/tur044.jpg"
+    },
+    "TUR045": {
+      "name": {
+        "tr": "Manisa",
+        "en": "Manisa"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/manisa/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/manisa/"
+      },
+      "description": {
+        "tr": "Sardes Antik Kenti, Spil Dağı ve üzüm bağlarıyla Manisa'nın tarihini ve doğal güzelliklerini keşfedin.",
+        "en": "Explore Manisa's ancient Sardis, Mount Spil and vineyard landscapes."
+      },
+      "sourceName": "Mani̇sa",
+      "wpId": {
+        "tr": 2242,
+        "en": 6102
+      },
+      "image": "assets/cities/tur045.jpg"
+    },
+    "TUR047": {
+      "name": {
+        "tr": "Mardin",
+        "en": "Mardin"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/mardin/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/mardin/"
+      },
+      "description": {
+        "tr": "Taş konaklar, tarihi medreseler, Midyat ve Mezopotamya Ovası'nın manzaraları Mardin'in kültürel kimliğini yansıtır.",
+        "en": "Discover Mardin's stone mansions, historic madrasas, Midyat and views across the Mesopotamian plains."
+      },
+      "sourceName": "Mardi̇n",
+      "wpId": {
+        "tr": 6183,
+        "en": 6185
+      },
+      "image": "assets/cities/tur047.jpg"
+    },
+    "TUR033": {
+      "name": {
+        "tr": "Mersin",
+        "en": "Mersin"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/mersin/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/mersin/"
+      },
+      "description": {
+        "tr": "Kızkalesi, Cennet ve Cehennem obrukları, antik kentler ve Akdeniz sahilleri Mersin'in keşif rotalarında buluşur.",
+        "en": "Explore Mersin's Maiden's Castle, Heaven and Hell sinkholes, ancient cities and Mediterranean shores."
+      },
+      "sourceName": "Mersi̇n",
+      "wpId": {
+        "tr": 5712,
+        "en": 5714
+      },
+      "image": "assets/cities/tur033.jpg"
+    },
+    "TUR048": {
+      "name": {
+        "tr": "Muğla",
+        "en": "Mugla"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/mugla/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/mugla/"
+      },
+      "description": {
+        "tr": "Bodrum'un tarihi, Ölüdeniz'in turkuaz suları, Datça'nın koyları ve Likya'nın izleri Muğla'da buluşur.",
+        "en": "Explore historic Bodrum, Oludeniz's turquoise waters, Datca's bays and Muğla's Lycian heritage."
+      },
+      "sourceName": "Muğla",
+      "wpId": {
+        "tr": 2571,
+        "en": 2601
+      },
+      "image": "assets/cities/tur048.jpg"
+    },
+    "TUR049": {
+      "name": {
+        "tr": "Muş",
+        "en": "Mus"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/mus/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/mus/"
+      },
+      "description": {
+        "tr": "Muş Ovası, laleler, tarihi Murat Köprüsü ve Malazgirt'in Anadolu tarihindeki yeri şehrin özgün değerleridir.",
+        "en": "Discover the Mus Plain, tulips, historic Murat Bridge and Malazgirt's place in Anatolian history."
+      },
+      "sourceName": "Muş",
+      "wpId": {
+        "tr": 6257,
+        "en": 6259
+      },
+      "image": "assets/cities/tur049.jpg"
+    },
+    "TUR050": {
+      "name": {
+        "tr": "Nevşehir",
+        "en": "Nevsehir"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/nevsehir/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/nevsehir/"
+      },
+      "description": {
+        "tr": "Kapadokya'nın peri bacaları, kaya oyma yapıları, yer altı şehirleri ve vadileriyle Nevşehir'i keşfedin.",
+        "en": "Discover Nevsehir's Cappadocian fairy chimneys, rock-cut architecture, underground cities and valleys."
+      },
+      "sourceName": "Nevşehi̇r",
+      "wpId": {
+        "tr": 2534,
+        "en": 2562
+      },
+      "image": "assets/cities/tur050.jpg"
+    },
+    "TUR051": {
+      "name": {
+        "tr": "Niğde",
+        "en": "Nigde"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/nigde/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/nigde/"
+      },
+      "description": {
+        "tr": "Aladağlar'ın dağ manzaraları, Gümüşler Manastırı ve tarihi Niğde Kalesi doğa ile kültürü buluşturur.",
+        "en": "Explore Nigde's Aladaglar mountain landscapes, Gumusler Monastery and historic castle."
+      },
+      "sourceName": "Ni̇ğde",
+      "wpId": {
+        "tr": 6316,
+        "en": 6319
+      },
+      "image": "assets/cities/tur051.jpg"
+    },
+    "TUR052": {
+      "name": {
+        "tr": "Ordu",
+        "en": "Ordu"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/ordu/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/ordu/"
+      },
+      "description": {
+        "tr": "Boztepe'nin Karadeniz manzarası, Perşembe Yaylası, Yason Burnu ve fındık bahçeleri Ordu'nun güzelliklerini yansıtır.",
+        "en": "Discover Ordu's Black Sea views from Boztepe, Persembe Plateau, Cape Yason and hazelnut orchards."
+      },
+      "sourceName": "Ordu",
+      "wpId": {
+        "tr": 6358,
+        "en": 6360
+      },
+      "image": "assets/cities/tur052.jpg"
+    },
+    "TUR080": {
+      "name": {
+        "tr": "Osmaniye",
+        "en": "Osmaniye"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/osmaniye/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/osmaniye/"
+      },
+      "description": {
+        "tr": "Karatepe-Aslantaş'ın arkeolojik mirası, Kastabala Antik Kenti ve Amanos Dağları Osmaniye'nin keşif duraklarıdır.",
+        "en": "Explore Osmaniye's archaeological heritage at Karatepe-Aslantas, ancient Kastabala and the Amanos Mountains."
+      },
+      "sourceName": "Osmani̇ye",
+      "wpId": {
+        "tr": 7719,
+        "en": 7725
+      },
+      "image": "assets/cities/tur080.jpg"
+    },
+    "TUR053": {
+      "name": {
+        "tr": "Rize",
+        "en": "Rize"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/rize/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/rize/"
+      },
+      "description": {
+        "tr": "Ayder Yaylası, Fırtına Vadisi, tarihi taş köprüler ve çay bahçeleri Rize'nin doğal güzelliklerini oluşturur.",
+        "en": "Discover Rize's Ayder Plateau, Firtina Valley, historic stone bridges and tea gardens."
+      },
+      "sourceName": "Ri̇ze",
+      "wpId": {
+        "tr": 6398,
+        "en": 6399
+      },
+      "image": "assets/cities/tur053.jpg"
+    },
+    "TUR054": {
+      "name": {
+        "tr": "Sakarya",
+        "en": "Sakarya"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/sakarya/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/sakarya/"
+      },
+      "description": {
+        "tr": "Sapanca Gölü, Acarlar Longozu, Taraklı'nın tarihi evleri ve Karasu sahilleriyle Sakarya'yı keşfedin.",
+        "en": "Explore Sakarya's Lake Sapanca, Acarlar floodplain forest, historic Tarakli houses and Karasu beaches."
+      },
+      "sourceName": "Sakarya",
+      "wpId": {
+        "tr": 2067,
+        "en": 6429
+      },
+      "image": "assets/cities/tur054.jpg"
+    },
+    "TUR055": {
+      "name": {
+        "tr": "Samsun",
+        "en": "Samsun"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/samsun/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/samsun/"
+      },
+      "description": {
+        "tr": "Bandırma Vapuru'nun tarihi mirası, Amisos Tepesi ve Kızılırmak Deltası Samsun'un kültür ve doğa rotalarını oluşturur.",
+        "en": "Discover Samsun through the historic Bandirma ferry, Amisos Hill and the Kizilirmak Delta."
+      },
+      "sourceName": "Samsun",
+      "wpId": {
+        "tr": 6473,
+        "en": 6474
+      },
+      "image": "assets/cities/tur055.jpg"
+    },
+    "TUR063": {
+      "name": {
+        "tr": "Şanlıurfa",
+        "en": "Sanliurfa"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/sanliurfa/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/sanliurfa/"
+      },
+      "description": {
+        "tr": "Göbeklitepe, Balıklıgöl, Harran'ın geleneksel evleri ve zengin Urfa mutfağı binlerce yıllık kültürü yansıtır.",
+        "en": "Explore Gobeklitepe, Balikligol, Harran's traditional houses and Sanliurfa's rich culinary heritage."
+      },
+      "sourceName": "Şanliurfa",
+      "wpId": {
+        "tr": 6803,
+        "en": 6806
+      },
+      "image": "assets/cities/tur063.jpg"
+    },
+    "TUR056": {
+      "name": {
+        "tr": "Siirt",
+        "en": "Siirt"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/siirt/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/siirt/"
+      },
+      "description": {
+        "tr": "Botan Vadisi'nin etkileyici manzaraları, Tillo'nun kültürel mirası ve geleneksel Siirt mutfağı farklı keşifler sunar.",
+        "en": "Discover Siirt's dramatic Botan Valley, Tillo's cultural heritage and traditional cuisine."
+      },
+      "sourceName": "Si̇i̇rt",
+      "wpId": {
+        "tr": 6512,
+        "en": 6514
+      },
+      "image": "assets/cities/tur056.jpg"
+    },
+    "TUR057": {
+      "name": {
+        "tr": "Sinop",
+        "en": "Sinop"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/sinop/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/sinop/"
+      },
+      "description": {
+        "tr": "Hamsilos'un doğal koyu, İnceburun, tarihi Sinop Cezaevi ve Karadeniz kıyıları şehrin keşif duraklarıdır.",
+        "en": "Explore Sinop's Hamsilos Bay, Inceburun, historic prison and Black Sea coastline."
+      },
+      "sourceName": "Si̇nop",
+      "wpId": {
+        "tr": 2295,
+        "en": 2369
+      },
+      "image": "assets/cities/tur057.jpg"
+    },
+    "TUR073": {
+      "name": {
+        "tr": "Şırnak",
+        "en": "Sirnak"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/sirnak/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/sirnak/"
+      },
+      "description": {
+        "tr": "Cudi Dağı'nın manzaraları, Cizre'nin tarihi mirası ve Dicle Vadisi Şırnak'ın doğal ve kültürel değerleridir.",
+        "en": "Discover Sirnak's Mount Cudi landscapes, Cizre's historic heritage and the Tigris Valley."
+      },
+      "sourceName": "Şirnak",
+      "wpId": {
+        "tr": 7290,
+        "en": 7294
+      },
+      "image": "assets/cities/tur073.jpg"
+    },
+    "TUR058": {
+      "name": {
+        "tr": "Sivas",
+        "en": "Sivas"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/sivas/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/sivas/"
+      },
+      "description": {
+        "tr": "Divriği Ulu Camii ve Darüşşifası, tarihi medreseler, Kangal ve geniş Anadolu manzaraları Sivas'ın kimliğini yansıtır.",
+        "en": "Discover Sivas through the Great Mosque and Hospital of Divrigi, historic madrasas, Kangal and Anatolian landscapes."
+      },
+      "sourceName": "Si̇vas",
+      "wpId": {
+        "tr": 6589,
+        "en": 6592
+      },
+      "image": "assets/cities/tur058.jpg"
+    },
+    "TUR059": {
+      "name": {
+        "tr": "Tekirdağ",
+        "en": "Tekirdag"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/tekirdag/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/tekirdag/"
+      },
+      "description": {
+        "tr": "Şarköy'ün üzüm bağları, Uçmakdere'nin yamaçları, Marmara kıyıları ve geleneksel Tekirdağ mutfağını keşfedin.",
+        "en": "Explore Tekirdag's Sarkoy vineyards, Ucmakdere hillsides, Marmara coastline and traditional cuisine."
+      },
+      "sourceName": "Teki̇rdağ",
+      "wpId": {
+        "tr": 2187,
+        "en": 6633
+      },
+      "image": "assets/cities/tur059.jpg"
+    },
+    "TUR060": {
+      "name": {
+        "tr": "Tokat",
+        "en": "Tokat"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/tokat/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/tokat/"
+      },
+      "description": {
+        "tr": "Ballıca Mağarası, Tokat'ın tarihi hanları, Niksar Kalesi ve geleneksel yazmacılık şehrin özgün mirasını oluşturur.",
+        "en": "Discover Tokat's Ballica Cave, historic inns, Niksar Castle and traditional block printing."
+      },
+      "sourceName": "Tokat",
+      "wpId": {
+        "tr": 6670,
+        "en": 6673
+      },
+      "image": "assets/cities/tur060.jpg"
+    },
+    "TUR061": {
+      "name": {
+        "tr": "Trabzon",
+        "en": "Trabzon"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/trabzon/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/trabzon/"
+      },
+      "description": {
+        "tr": "Sümela Manastırı, Uzungöl, tarihi Trabzon Ayasofyası ve Karadeniz yaylaları şehrin kültür ve doğa rotalarında buluşur.",
+        "en": "Explore Trabzon's Sumela Monastery, Uzungol, historic Hagia Sophia and Black Sea highlands."
+      },
+      "sourceName": "Trabzon",
+      "wpId": {
+        "tr": 6720,
+        "en": 6721
+      },
+      "image": "assets/cities/tur061.jpg"
+    },
+    "TUR062": {
+      "name": {
+        "tr": "Tunceli",
+        "en": "Tunceli"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/tunceli/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/tunceli/"
+      },
+      "description": {
+        "tr": "Munzur Vadisi, Ovacık'ın dağ manzaraları ve Pertek Kalesi Tunceli'nin doğal ve tarihi güzelliklerini yansıtır.",
+        "en": "Discover Tunceli's Munzur Valley, Ovacik mountain landscapes and historic Pertek Castle."
+      },
+      "sourceName": "Tunceli̇",
+      "wpId": {
+        "tr": 6758,
+        "en": 6762
+      },
+      "image": "assets/cities/tur062.jpg"
+    },
+    "TUR064": {
+      "name": {
+        "tr": "Uşak",
+        "en": "Usak"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/usak/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/usak/"
+      },
+      "description": {
+        "tr": "Ulubey Kanyonları, Blaundos Antik Kenti ve geleneksel halıcılık kültürü Uşak'ın keşif duraklarıdır.",
+        "en": "Explore Usak's Ulubey Canyons, ancient Blaundos and traditional carpet-weaving heritage."
+      },
+      "sourceName": "Uşak",
+      "wpId": {
+        "tr": 6839,
+        "en": 6841
+      },
+      "image": "assets/cities/tur064.jpg"
+    },
+    "TUR065": {
+      "name": {
+        "tr": "Van",
+        "en": "Van"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/van/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/van/"
+      },
+      "description": {
+        "tr": "Van Gölü, Akdamar Adası, Van Kalesi ve geleneksel Van kahvaltısı şehrin özgün güzelliklerini oluşturur.",
+        "en": "Discover Lake Van, Akdamar Island, Van Castle and the city's traditional breakfast culture."
+      },
+      "sourceName": "Van",
+      "wpId": {
+        "tr": 6897,
+        "en": 6899
+      },
+      "image": "assets/cities/tur065.jpg"
+    },
+    "TUR077": {
+      "name": {
+        "tr": "Yalova",
+        "en": "Yalova"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/yalova/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/yalova/"
+      },
+      "description": {
+        "tr": "Termal kaynakları, Yürüyen Köşk, Sudüşen Şelalesi ve Marmara kıyılarıyla Yalova'yı keşfedin.",
+        "en": "Explore Yalova's thermal springs, Walking Mansion, Sudusen Waterfall and Marmara coastline."
+      },
+      "sourceName": "Yalova",
+      "wpId": {
+        "tr": 2184,
+        "en": 7511
+      },
+      "image": "assets/cities/tur077.jpg"
+    },
+    "TUR066": {
+      "name": {
+        "tr": "Yozgat",
+        "en": "Yozgat"
+      },
+      "status": "soon",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/yozgat/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/yozgat/"
+      },
+      "description": {
+        "tr": "Yozgat Çamlığı, Sarıkaya'nın tarihi Roma Hamamı ve Kerkenes'in arkeolojik mirası Anadolu'nun farklı yüzlerini yansıtır.",
+        "en": "Discover Yozgat's pine forests, historic Roman baths at Sarikaya and the archaeological heritage of Kerkenes."
+      },
+      "sourceName": "Yozgat",
+      "wpId": {
+        "tr": 6951,
+        "en": 6953
+      },
+      "image": "assets/cities/tur066.jpg"
+    },
+    "TUR067": {
+      "name": {
+        "tr": "Zonguldak",
+        "en": "Zonguldak"
+      },
+      "status": "live",
+      "url": {
+        "tr": "https://hellomyturkiye.com/hmt-test/sehirler/zonguldak/",
+        "en": "https://hellomyturkiye.com/hmt-test/en/cities/zonguldak/"
+      },
+      "description": {
+        "tr": "Karadeniz kıyısında, kömür madenciliğinin mirası, yemyeşil ormanları, mağaraları ve sahilleriyle keşfedilmeyi bekleyen bir şehir.",
+        "en": "A Black Sea city shaped by its coal mining heritage, lush forests, caves and scenic coastline."
+      },
+      "sourceName": "Zonguldak",
+      "image": "assets/cities/zonguldak.jpg",
+      "wpId": {
+        "tr": 6984,
+        "en": 6985
+      }
+    }
+  }
+}

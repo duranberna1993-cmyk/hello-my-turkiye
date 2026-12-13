@@ -1,0 +1,50 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "accommodation",
+    "lang": "tr",
+    "title": "Zonguldak Konaklama Rehberi",
+    "summary": "Merkez, Ereğli, Devrek, Çaycuma ve diğer ilçelerde konaklama seçeneklerini resmî tesis envanterinden araştırın.",
+    "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü, turizm işletme belgeli ve basit konaklama belgeli tesisleri ilçe ve türleriyle ayrı listeler halinde yayımlar. Merkezde oteller ve pansiyonlar; Karadeniz Ereğli, Devrek ve Çaycuma gibi ilçelerde farklı konaklama seçenekleri listelenmektedir. Aileler oda kapasitesi, çocuk koşulları ve erişilebilirliği; iş seyahatindeki ziyaretçiler ulaşım ve çalışma olanaklarını; gezginler ise konum ve ulaşımı tesise doğrudan sorarak teyit etmelidir. Listede bulunmak güncel boş oda, fiyat, kalite veya işletmenin açık olduğu anlamına gelmez. Rezervasyon öncesi güncel belge, fiyat, iptal koşulu ve uygunluk kontrol edilmelidir.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "accommodation",
+    "lang": "en",
+    "title": "Where to Stay in Zonguldak",
+    "summary": "Use the official accommodation register to explore options across central Zonguldak and its districts.",
+    "content": "The Zonguldak Provincial Directorate of Culture and Tourism publishes separate lists of tourism-certified accommodation and establishments with basic accommodation certificates, including their districts and types. Listings cover hotels and guesthouses in central Zonguldak and options in districts such as Karadeniz Ereğli, Devrek and Çaycuma. Families should confirm room capacity, child policies and accessibility; business visitors should check transport and work facilities; other travellers should verify location and access. A listing does not confirm current availability, rates, quality or opening status. Check certification, prices, cancellation terms and availability directly before booking.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "restaurants",
+    "lang": "tr",
+    "title": "Zonguldak Yeme İçme ve Restoran Rehberi",
+    "summary": "Resmî turizm belgeli yeme içme tesisleri listesiyle başlayın; güncel menü ve çalışma saatlerini ayrıca doğrulayın.",
+    "content": "Zonguldak İl Kültür ve Turizm Müdürlüğünün turizm belgeli yeme içme tesisleri listesinde Çaycuma, Merkez, Karadeniz Ereğli ve Kozlu ilçelerinden işletmeler yer alır. Bu liste ildeki bütün restoranları kapsamaz ve herhangi bir işletmenin güncel açık olduğunu, fiyatlarını veya rezervasyon durumunu göstermez. Aileler çocuk menüsü ve erişilebilirlik; beslenme kısıtlaması olanlar alerjen bilgisi; turistler yöresel yemek seçenekleri için işletmeyle doğrudan görüşmelidir. İşletme kartları için adres, telefon, çalışma saati ve doğrulama tarihi ayrıca tutulmalı; teyit edilmemiş bilgiler yayımlanmamalıdır.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383125/turizm-belgeli-yeme-icme-tesisleri.html"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "restaurants",
+    "lang": "en",
+    "title": "Restaurants and Dining in Zonguldak",
+    "summary": "Start with the official list of tourism-certified dining establishments and verify practical details separately.",
+    "content": "The Zonguldak Provincial Directorate of Culture and Tourism lists tourism-certified food and beverage establishments in districts including Çaycuma, central Zonguldak, Karadeniz Ereğli and Kozlu. This is not a complete directory of restaurants and does not establish current opening hours, prices or booking availability. Families should check child-friendly options and accessibility; people with dietary restrictions should ask about allergens; visitors seeking local dishes should contact establishments directly. Individual business profiles should include separately verified address, contact details, hours and verification date rather than invented information.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383125/turizm-belgeli-yeme-icme-tesisleri.html"
+    ],
+    "editorial_status": "draft"
+  }
+]

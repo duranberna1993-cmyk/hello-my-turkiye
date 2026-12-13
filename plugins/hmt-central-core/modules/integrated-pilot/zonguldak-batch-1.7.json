@@ -1,0 +1,50 @@
+[
+  {
+    "topic": "transport",
+    "lang": "tr",
+    "title": "Zonguldak Ulaşım Rehberi",
+    "summary": "Zonguldak’a karayolu, demiryolu ve Çaycuma/Saltukova üzerinden havayoluyla erişim seçenekleri bulunur.",
+    "content": "Zonguldak İl Kültür ve Turizm Müdürlüğü, ilde karayolu bağlantılarının yanı sıra Zonguldak garının demiryolu ulaşımındaki rolünü ve Çaycuma/Saltukova havaalanını tanıtır. İl içi ve şehirler arası seyahatlerde güncel tren, otobüs ve uçuş saatleri ilgili işletmecilerden kontrol edilmelidir. Limanlar ağırlıklı olarak yük taşımacılığına hizmet verir; düzenli yolcu feribotu varmış gibi değerlendirilmemelidir.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+    ],
+    "city": "zonguldak",
+    "editorial_status": "draft"
+  },
+  {
+    "topic": "transport",
+    "lang": "en",
+    "title": "Getting to and Around Zonguldak",
+    "summary": "Zonguldak has road and rail links and air access through the Çaycuma/Saltukova airport.",
+    "content": "The provincial Directorate of Culture and Tourism describes Zonguldak’s road connections, its railway station and the airport in the Çaycuma/Saltukova area. Travelers should confirm current train, coach and flight schedules directly with operators. The province’s ports primarily serve freight; they should not be presented as regular passenger ferry connections.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-92528/ulasim.html"
+    ],
+    "city": "zonguldak",
+    "editorial_status": "draft"
+  },
+  {
+    "topic": "economy",
+    "lang": "tr",
+    "title": "Zonguldak Ekonomisi ve Endüstri Mirası",
+    "summary": "Madencilik ve endüstri mirası Zonguldak’ın ekonomik kimliğinin önemli parçalarıdır.",
+    "content": "Zonguldak’ın taşkömürü ve madencilik geçmişi, ilin sanayi ve çalışma kültürünün şekillenmesinde belirleyici olmuştur. İl Kültür ve Turizm Müdürlüğünün duyurusuna göre Zonguldak Maden Müzesi Avrupa Endüstri Mirası Rotası ağına üye olmuştur. Bu içerik tarihsel ekonomik kimliği anlatır; güncel istihdam, üretim veya yatırım rakamı iddia etmez.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-308999/zonguldak-maden-muzesi-avrupa-endustri-mirasi-rotasina-.html"
+    ],
+    "city": "zonguldak",
+    "editorial_status": "draft"
+  },
+  {
+    "topic": "economy",
+    "lang": "en",
+    "title": "Zonguldak Economy and Industrial Heritage",
+    "summary": "Coal mining and industrial heritage are central to Zonguldak’s economic identity.",
+    "content": "Zonguldak’s coal-mining history has strongly shaped its industrial and working culture. The provincial Directorate of Culture and Tourism reports that the Zonguldak Mining Museum joined the European Route of Industrial Heritage network. This overview describes the province’s historical economic identity and does not claim current employment, production or investment figures.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-308999/zonguldak-maden-muzesi-avrupa-endustri-mirasi-rotasina-.html"
+    ],
+    "city": "zonguldak",
+    "editorial_status": "draft"
+  }
+]

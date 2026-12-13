@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "province": "duzce",
+  "province_name": "Düzce",
+  "language": "tr",
+  "updated": "2026-12-12",
+  "seo": {
+    "focus_keyword": "Düzce restoranlar",
+    "title": "Düzce Restoranlar ve Yeme-İçme Rehberi | Hello My Türkiye",
+    "description": "Düzce köftesi, Konuralp pirinci, Düzce acıkası ve Akçakoca’nın deniz sofralarını ilçelere göre keşfedin."
+  },
+  "hero": {
+    "kicker": "KIYIDAN YAYLAYA · DÜZCE SOFRALARI",
+    "heading": "Düzce Restoranlar ve Yeme-İçme Rehberi",
+    "summary": "Düzce köftesi, Konuralp pirinci, Düzce acıkası ve Akçakoca’nın deniz sofralarını ilçelere göre keşfedin.",
+    "cta": "Düzce restoranlarını keşfet",
+    "image_id": 1954,
+    "alt": "Düzce yemekleri"
+  },
+  "sources": [
+    {
+      "id": "cografi",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Coğrafi İşaretli Ürünler",
+      "url": "https://duzce.ktb.gov.tr/TR-249197/cografi-isaretli-urunler.html"
+    },
+    {
+      "id": "kofte",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Düzce Köftesi",
+      "url": "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html"
+    },
+    {
+      "id": "melenguccegi",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Akçakoca Melengücceği Tatlısı",
+      "url": "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html"
+    },
+    {
+      "id": "acikasi",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Düzce Acıkası",
+      "url": "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html"
+    },
+    {
+      "id": "konuralp",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Konuralp Pirinci",
+      "url": "https://duzce.ktb.gov.tr/TR-249203/konuralp-pirinci.html"
+    },
+    {
+      "id": "akcakoca",
+      "title": "Düzce İl Kültür ve Turizm Müdürlüğü · Akçakoca",
+      "url": "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html"
+    },
+    {
+      "id": "cilimli",
+      "title": "Turkish Patent / Çilimli Siyah Pirinç",
+      "url": "https://ci.turkpatent.gov.tr/veri-tabani?q=pirin%C3%A7&countryId=1&sort=name&dir=asc"
+    }
+  ],
+  "editorial": {
+    "kicker": "ŞEHRİN TADINI KEŞFET",
+    "title": "Düzce Yöresel Mutfak ve Lezzet Rehberi",
+    "intro": [
+      "Düzce’de güzel bir yemek molası, bazen çarşıdaki küçük bir lokantada bazen de Akçakoca’nın deniz havasında başlar. Şehrin geleneksel tatlarını keşfederken kendinize uzun bir sofra molası ayırın.",
+      "Sıcacık bir pide, ev usulü bir tabak yemek ya da çayın yanında tatlı… Gezinize damak tadınıza uygun bir durak ekleyin."
+    ],
+    "culture_kicker": "SOFRANIN KEYFİ",
+    "culture_title": "Bir Sofrada Buluşalım",
+    "culture": [
+      "Yemek molasını yalnızca karnınızı doyurmak için değil, birlikte vakit geçirmek için de değerlendirin. Birkaç farklı lezzeti ortaya söyleyip paylaşmak, yeni tatlarla tanışmanın en güzel yollarından biridir.",
+      "Acele etmeden yenen bir öğle yemeği, ardından bir fincan Türk kahvesi; Düzce gezinizin en güzel anılarından biri olabilir."
+    ],
+    "specialties": [
+      {
+        "name": "Konuralp Pirinci",
+        "category": "Coğrafi işaret",
+        "description": "Kasaba pirinci olarak da anılan ve geçmişi 1800’lü yıllara uzanan pirinç.",
+        "source": "konuralp"
+      },
+      {
+        "name": "Yufkalı Konuralp Pilavı",
+        "category": "Yöresel yemek",
+        "description": "Konuralp pirinci ve yufkayla hazırlanan pilav; günün menüsünü işletmeden sorun.",
+        "source": "cografi"
+      },
+      {
+        "name": "Çilimli Siyah Pirinç",
+        "category": "Coğrafi işaret",
+        "description": "Çilimli’de üretilen, koyu rengiyle dikkat çeken pirinç.",
+        "source": "cilimli"
+      },
+      {
+        "name": "Akçakoca Mancarlı Pide",
+        "category": "Fırın ve hamur işi",
+        "description": "Akçakoca’nın yerel ürünlerinden mancarlı pide; fırınlarda günün ürününü sorun.",
+        "source": "cografi"
+      },
+      {
+        "name": "Düzce Fındıklı Tahin Helvası",
+        "category": "Tatlı",
+        "description": "Fındıkla hazırlanan yöresel tahin helvası.",
+        "source": "cografi"
+      },
+      {
+        "name": "Akçakoca Balıkları",
+        "category": "Deniz mutfağı",
+        "description": "Kıyı ilçesinde balık türleri ve fiyatlar mevsime göre değişebilir.",
+        "source": "akcakoca"
+      }
+    ],
+    "districts_title": "Düzce İlçe İlçe Yeme-İçme Keşfi",
+    "districts_kicker": "İLÇE İLÇE · Düzce",
+    "districts": [
+      {
+        "name": "Merkez",
+        "description": "Konuralp antik kenti, Samandere ve Aydınpınar gezilerini merkez ilçedeki yemek duraklarıyla birleştirin."
+      },
+      {
+        "name": "Akçakoca",
+        "description": "Kıyı sofralarını keşfedin; melengücceği tatlısını sorun."
+      },
+      {
+        "name": "Cumayeri",
+        "description": "İlçe merkezindeki lokantaları ve kafeleri değerlendirin."
+      },
+      {
+        "name": "Çilimli",
+        "description": "Siyah pirinç ve günün menüsünü işletmeden sorun."
+      },
+      {
+        "name": "Gölyaka",
+        "description": "Efteni Gölü ve Güzeldere gezilerini yemek molasıyla birleştirin."
+      },
+      {
+        "name": "Gümüşova",
+        "description": "İlçe merkezindeki lokantaları ve ulaşım seçeneklerini karşılaştırın."
+      },
+      {
+        "name": "Kaynaşlı",
+        "description": "Topuk Yaylası ve orman gezileriniz için yemek durağı seçin."
+      },
+      {
+        "name": "Yığılca",
+        "description": "Sarıkaya Mağarası ve doğa rotaları sonrasında ilçe merkezini keşfedin."
+      }
+    ],
+    "tips_title": "Güzel Bir Yemek Molası İçin",
+    "tips": [
+      {
+        "title": "Sofranın havası",
+        "text": "Grubunuza ve gezi temponuza uygun bir mekân seçin."
+      },
+      {
+        "title": "Yöresel tat peşinde",
+        "text": "Günün menüsünü, malzemeleri ve alerjenleri işletmeden öğrenin."
+      },
+      {
+        "title": "Geziyle yemeği birleştirin",
+        "text": "Yola çıkmadan önce adresi ve ulaşım seçeneklerini karşılaştırın."
+      }
+    ],
+    "routes_title": "Düzce Lezzet Rotaları",
+    "routes": [
+      {
+        "name": "Merkez ve Konuralp",
+        "text": "Konuralp antik kent gezisini yakın bir lokantada öğle yemeğiyle birleştirin."
+      },
+      {
+        "name": "Akçakoca kıyısı ve iç kesim",
+        "text": "Kıyı sofralarına ayrı bir gün ayırın; iç kesimde doğa rotalarına yemek durakları ekleyin."
+      }
+    ],
+    "faqs_title": "Düzce Yeme-İçme Hakkında Sık Sorulanlar",
+    "faqs": [
+      {
+        "question": "Yöresel yemekleri nerede bulabilirim?",
+        "answer": "Günün menüsünü ve yöresel tarifleri işletmeye sorun."
+      },
+      {
+        "question": "Restoranları nasıl filtrelerim?",
+        "answer": "İlçe veya lezzet kategorisini seçin. Türü belirtilmemiş işletmeler Diğer altında görünür."
+      },
+      {
+        "question": "İşletmemi ekleyebilir miyim?",
+        "answer": "Ücretsiz işletme kaydı oluşturabilir veya mevcut kaydı sahiplenebilirsiniz."
+      },
+      {
+        "question": "Fiyatlar ve menüler güncel mi?",
+        "answer": "Güncel fiyat ve menüyü doğrudan işletmeden teyit edin."
+      }
+    ],
+    "featured_dishes": [
+      {
+        "id": "duzce-koftesi",
+        "title": "Düzce Köftesi",
+        "description": "Düzce yaylalarında beslenen dana veya kuzu etinden yapılan, mısır unu katılan ve meşe odunu közünde pişirilen köfte.",
+        "media_id": 0,
+        "alt": "Düzce Köftesi",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html"
+      },
+      {
+        "id": "akcakoca-melenguccegi-tatlisi",
+        "title": "Akçakoca Melengücceği Tatlısı",
+        "description": "Akçakoca’da yaşatılan, manda kaymağı ve ceviz ya da fındıkla hazırlanan geleneksel tatlı.",
+        "media_id": 0,
+        "alt": "Akçakoca Melengücceği Tatlısı",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html"
+      },
+      {
+        "id": "duzce-acikasi",
+        "title": "Düzce Acıkası",
+        "description": "Geleneksel yöntemlerle hazırlanan yöresel meze.",
+        "media_id": 0,
+        "alt": "Düzce Acıkası",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html"
+      }
+    ],
+    "featured_dishes_title": "Düzce’nin Üç Öne Çıkan Lezzeti",
+    "featured_dishes_intro": "Coğrafi işaretli üç yerel tat.",
+    "show_story_links": false,
+    "visitor_notes": {
+      "kicker": "GÜNÜN TADINI ÇIKAR",
+      "title": "Her Ana Yakışan Bir Yemek Molası",
+      "intro": "Gezi boyunca sofraya ayıracağınız küçük aralar, günü daha keyifli hale getirir.",
+      "items": [
+        {
+          "name": "Sabahın ilk lokması",
+          "description": "Çay, sıcak ekmek ve sevdiğiniz kahvaltılıklarla güne yavaşça başlayın."
+        },
+        {
+          "name": "Gezinin ortasında",
+          "description": "Uzun bir keşif gününde sıcak bir çorba veya günün ev yemeğiyle enerji toplayın."
+        },
+        {
+          "name": "Tatlı bir ara",
+          "description": "Kısa bir kahve molasını tatlıyla tamamlayın; sevdiklerinizle sohbetin tadını çıkarın."
+        },
+        {
+          "name": "Günü sofrada bitirin",
+          "description": "Akşam yemeğinde farklı tabakları paylaşın, günün en güzel anlarını birlikte hatırlayın."
+        }
+      ]
+    },
+    "replace_district_explorer": true
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "province": "zonguldak",
+  "language": "tr",
+  "seo": {
+    "focus_keyword": "Zonguldak konaklama",
+    "title": "Zonguldak Konaklama Rehberi | Oteller, Pansiyonlar, Bungalovlar",
+    "description": "Zonguldak konaklama rehberi: Merkez, Ereğli, Filyos ve Devrek’te otel, pansiyon, bungalov ve kamp seçeneklerini ilçe ve türe göre keşfedin."
+  },
+  "hero": {
+    "eyebrow": "KARAELMASIN ŞEHRİ · KARADENİZ’DE BİR MOLA",
+    "title": "Zonguldak Konaklama Rehberi",
+    "summary": "Denize açılan bir sabah, yemyeşil bir vadi ya da çarşıya yakın bir şehir oteli… Zonguldak’ta nerede kalacağınızı, gezinin ritmine göre seçin.",
+    "cta": "Konaklama seçeneklerini keşfet",
+    "media_id": 9555,
+    "media_alt": "Karadeniz kıyısı manzaralı butik konaklama terası; Zonguldak rehberi için hazırlanmış dijital görsel"
+  },
+  "intro": {
+    "kicker": "ŞEHRİ TANI · KALACAĞIN YERİ SEÇ",
+    "title": "Zonguldak’ta Nerede Kalınır?",
+    "lead": "Zonguldak’ta konaklamanın güzel yanı, sabah nasıl uyanmak istediğinize göre farklı bir yön seçebilmeniz. Bir gününüzü Fener’in deniz havasına, başka bir gününüzü Ereğli’nin sahil yürüyüşlerine ayırabilir; daha sakin bir kaçamak için Devrek’in ve Çaycuma’nın çevresine bakabilirsiniz.",
+    "cards": [
+      {
+        "motif": "lighthouse",
+        "title": "Şehirle iç içe",
+        "text": "Merkezde kalırsanız liman, Fener Bölgesi, müze ve çarşıyı aynı geziye sığdırmak daha kolay olur. İş seyahati veya kısa şehir molası için rahat bir başlangıç."
+      },
+      {
+        "motif": "wave",
+        "title": "Karadeniz’in kıyısında",
+        "text": "Ereğli ve Filyos çevresinde sabahı sahil havasıyla başlatıp akşamı kıyı yürüyüşüyle tamamlayabilirsiniz. Deniz manzarası arayanlar önce konumu karşılaştırsın."
+      },
+      {
+        "motif": "pine",
+        "title": "Doğaya yakın bir mola",
+        "text": "Devrek, Çaycuma ve ormanlara uzanan yollar, sakinlik arayanlara başka bir tempo sunuyor. Bungalov, pansiyon ya da kamp seçimi yaparken gezeceğiniz yöne bakın."
+      }
+    ]
+  },
+  "editorial": [
+    {
+      "key": "districts",
+      "motif": "compass",
+      "kicker": "HER İLÇENİN AYRI BİR RİTMİ",
+      "title": "Zonguldak’ta Hangi İlçede Kalınır?",
+      "lead": "Aynı şehirde iki farklı sabah mümkün: birinde liman manzarasına bakar, diğerinde kıyı köylerine veya orman yollarına çıkarsınız. Konaklama yerini yalnız oda fotoğrafına göre değil, ertesi günün gezi yönüne göre de seçin.",
+      "cards": [
+        {
+          "title": "Merkez",
+          "motif": "lighthouse",
+          "text": "Fener Bölgesi, Zonguldak Maden Müzesi ve liman çevresini görmek isteyenler için pratik bir üs. Kısa ziyaretlerde şehir hayatına yakın kalmak günün kalanını yürüyüşlere ayırmanızı kolaylaştırır."
+        },
+        {
+          "title": "Karadeniz Ereğli",
+          "motif": "wave",
+          "text": "Sahil boyunca uzanan yürüyüşleri, Alemdar Gezi Müzesi’ni ve Cehennemağzı Mağaralarını bir programa yerleştirebilirsiniz. Akşamı kıyı tarafında geçirmek isteyenler için güçlü bir seçenek."
+        },
+        {
+          "title": "Çaycuma ve Filyos",
+          "motif": "shell",
+          "text": "Filyos kıyısı, Tieion Antik Kenti çevresi ve sahil gezisini bir araya getirmek isteyenlere hitap eder. Çaycuma merkezinden mi Filyos’tan mı hareket edeceğinizi düşünmek yer seçiminde yardımcı olur."
+        },
+        {
+          "title": "Devrek",
+          "motif": "pine",
+          "text": "Bastoncular Çarşısı ve çevredeki yeşil rotalarla daha sakin bir konaklama hissi sunar. Vadi boyunca gezmeyi sevenler ve ilçede vakit geçirmek isteyenler için hoş bir durak."
+        },
+        {
+          "title": "Kozlu",
+          "motif": "wave",
+          "text": "Zonguldak merkezine yakın kalıp kıyı hattını da değerlendirmek isteyenler için bakılabilecek bölgelerden. Gezi duraklarınızın hangi tarafta kaldığına göre ulaşımı düşünün."
+        },
+        {
+          "title": "Kilimli",
+          "motif": "shell",
+          "text": "Kıyı karakteri ve çevredeki koylarla daha sessiz bir rota arayanlara farklı bir pencere açar. Listede bulunan işletmelerin konumlarını harita üzerinden karşılaştırın."
+        },
+        {
+          "title": "Alaplı",
+          "motif": "leaf",
+          "text": "Ereğli’nin batısından Gümeli çevresine uzanan doğa gezileri için bir başlangıç noktası olabilir. Yayla ve orman planı yapıyorsanız gününüzü tek yönde tasarlayın."
+        },
+        {
+          "title": "Gökçebey",
+          "motif": "pine",
+          "text": "İlçenin yeşil çevresini ve Göldağı tarafını keşfetmek isteyenlere daha dingin bir tempo vadediyor. Konaklama kartlarında ilçeyi seçerek mevcut kayıtları görün."
+        }
+      ]
+    },
+    {
+      "key": "types",
+      "motif": "key",
+      "kicker": "TATİL TARZINA GÖRE",
+      "title": "Otel mi, Pansiyon mu, Bungalov mu?",
+      "lead": "Tek bir doğru konaklama türü yok. Bir gezide merkezi bir otel hayatı kolaylaştırırken, başka bir gezide küçük bir pansiyonun sıcaklığı veya doğaya yakın bir bungalov tam aradığınız atmosfer olabilir.",
+      "cards": [
+        {
+          "title": "Şehir otelleri",
+          "motif": "building",
+          "text": "Geziye erken başlayıp akşam rahatça dinlenmek isteyenlerin ilk baktığı seçenek. İş yolculuğu, kısa hafta sonu gezisi ve merkezde geçen günler için konum önem kazanır."
+        },
+        {
+          "title": "Butik otel ve pansiyon",
+          "motif": "key",
+          "text": "Daha küçük ölçekli, sakin bir konaklama arıyorsanız pansiyon ve butik tesisleri inceleyin. Mahalle havasına yakın durakları tercih etmek şehri farklı bir ritimde tanıtır."
+        },
+        {
+          "title": "Bungalov ve doğa konaklaması",
+          "motif": "pine",
+          "text": "Orman sesiyle başlayan bir sabah fikri hoşunuza gidiyorsa bungalovlara bakın. Manzaradan sonra ulaşım yolunu ve tesisin sunduğu gerçek olanakları karşılaştırmak seçimi kolaylaştırır."
+        },
+        {
+          "title": "Apart ve aile konaklaması",
+          "motif": "home",
+          "text": "Birden çok gece kalacak aileler ve daha bağımsız hareket etmeyi sevenler için apart seçenekleri cazip olabilir. Oda düzeni ve yatak sayısına göre seçim yapın."
+        },
+        {
+          "title": "Kamp ve karavan",
+          "motif": "tent",
+          "text": "Doğayla iç içe ve daha sade bir konaklama arayanlar kamp alanlarını değerlendirebilir. Kıyı havası, orman ve gün batımının tadı burada farklıdır; alanın sunduğu hizmetler belirleyici olur."
+        }
+      ]
+    },
+    {
+      "key": "plans",
+      "motif": "route",
+      "kicker": "KONAKLADIĞIN YERDEN KEŞFET",
+      "title": "Konaklamayı Gezi Rotasına Dönüştür",
+      "lead": "Oteliniz yalnızca günün sonunda döndüğünüz yer olmasın. Ön kapısından çıktığınızda hangi yöne gideceğinizi bilmek, Zonguldak gezisinin keyfini artırır.",
+      "cards": [
+        {
+          "title": "Bir günlük şehir molası",
+          "motif": "lighthouse",
+          "text": "Merkezde konaklama, Fener’e ve Maden Müzesi’ne ayrılan bir güne yakışır. Kıyı manzarasıyla dinlenme molası verin; dönüş yolunuzu günün başında düşünün."
+        },
+        {
+          "title": "İki gün kıyı keşfi",
+          "motif": "wave",
+          "text": "Bir günü Karadeniz Ereğli’nin sahiline, diğerini Filyos ve Çaycuma çevresine ayırın. İki uzak ilçeyi aynı gün yetiştirmeye çalışmak yerine tek yöne odaklanın."
+        },
+        {
+          "title": "Doğada yavaşlayan hafta sonu",
+          "motif": "pine",
+          "text": "Devrek, Gökçebey veya Alaplı yönünde doğa ağırlıklı bir program kurabilirsiniz. Gümeli yaylaları ve Göldağı çevresi, açık havaya ayrılan zamanın öne çıktığı rotalara ilham verir."
+        }
+      ],
+      "links": [
+        {
+          "label": "Gezilecek Yerler",
+          "topic": "places"
+        },
+        {
+          "label": "Tatil Planlayıcı",
+          "topic": "holiday_planner"
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "motif": "rosette",
+      "kicker": "GÜZEL BİR KONAKLAMA İÇİN",
+      "title": "Zonguldak’ta Kalırken Küçük Ayrıntılar",
+      "lead": "Bazen güzel bir tatilin sırrı büyük kararlarda değil, küçük seçimlerde saklıdır. Pencereden görünen manzara kadar ertesi gün kapıdan çıktığınızda sizi bekleyen yol da önemlidir.",
+      "cards": [
+        {
+          "title": "Manzara mı, merkez mi?",
+          "motif": "wave",
+          "text": "Deniz manzarası mı istiyorsunuz, akşam çarşıya çıkmak mı? Fotoğraflardan önce harita konumunu açmak bu soruya daha iyi cevap verir."
+        },
+        {
+          "title": "Kahvaltı ve oda düzeni",
+          "motif": "coffee",
+          "text": "Uzun bir gezi günü için sabahın rahat başlaması önemlidir. Kahvaltı seçeneğini ve kaç kişinin hangi odada kalacağını karttaki işletmeyle görüşün."
+        },
+        {
+          "title": "Arabasıyla gelenler",
+          "motif": "compass",
+          "text": "Kıyı ve ilçeler arasında gezecekseniz otoparkı ve tesisin ulaşım yolunu dikkate alın. Şehir merkezindeki dar sokaklarla kırsal yollar birbirinden farklı deneyimler sunabilir."
+        },
+        {
+          "title": "Aile ve uzun konaklama",
+          "motif": "home",
+          "text": "Çocuklarla seyahat ederken rahat oda düzeni, mutfak olanağı ve dinlenme alanı daha fazla önem kazanır. Günlük programınıza uygun bir üs seçin."
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "motif": "rosette",
+      "kicker": "MERAK EDİLENLER",
+      "title": "Zonguldak Konaklama Hakkında Sık Sorulanlar",
+      "lead": "Konaklama yerini seçerken en sık karşılaşılan sorulara kısa cevaplar.",
+      "qa": [
+        {
+          "q": "Zonguldak’a ilk kez geliyorsam nerede kalmalıyım?",
+          "a": "Merkezde konaklamak, Fener Bölgesi, liman ve Maden Müzesi ağırlıklı bir geziyi kolaylaştırabilir. Ereğli ve Filyos gezileriniz için ayrıca yön planlayın."
+        },
+        {
+          "q": "Filyos’a yakın konaklama hangi ilçede aranır?",
+          "a": "Filyos, Çaycuma ilçesindedir. İlçe filtresinde Çaycuma’yı seçerek bölgedeki kayıtlı otel ve pansiyonlara ulaşabilirsiniz."
+        },
+        {
+          "q": "Zonguldak’ta bungalov ve kamp seçenekleri var mı?",
+          "a": "Rehberin konaklama kayıtlarında bungalov, pansiyon ve kamp kategorileri bulunuyor. Tür filtresini kullanarak mevcut seçenekleri listeleyebilirsiniz."
+        },
+        {
+          "q": "Çocuklu aileler için hangi konaklama türü uygun?",
+          "a": "Aile odası veya apart aramak iyi bir başlangıç olabilir. Konaklayacak kişi sayısına, oda yerleşimine ve günlük gezi planına göre karar verin."
+        },
+        {
+          "q": "Fiyat ve rezervasyon nasıl öğrenilir?",
+          "a": "Hello My Türkiye işletme kartlarından telefon ve yol tarifi bağlantılarına ulaşabilirsiniz. Fiyat ve oda müsaitliğini doğrudan tesisle görüşerek öğrenebilirsiniz."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Zonguldak İl Kültür ve Turizm Müdürlüğü – Konaklama Tesisleri",
+      "url": "https://zonguldak.ktb.gov.tr/TR-383122/nerede-konaklanir.html"
+    },
+    {
+      "name": "Zonguldak İl Kültür ve Turizm Müdürlüğü – Gezilecek Yerler",
+      "url": "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+    }
+  ]
+}

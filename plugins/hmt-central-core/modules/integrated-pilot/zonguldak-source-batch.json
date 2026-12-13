@@ -1,0 +1,27 @@
+[
+  {
+    "city": "zonguldak",
+    "topic": "history",
+    "lang": "tr",
+    "title": "Zonguldak Tarih ve Kültür",
+    "summary": "Zonguldak, 1 Nisan 1924 tarihinde il statüsü kazanmıştır. Kentin tarihi, Karadeniz kıyısındaki yerleşimler ve kömür madenciliğiyle şekillenmiştir.",
+    "content": "Zonguldak 14 Mayıs 1920 tarihinde müstakil mutasarrıflık olmuş, 1 Nisan 1924 tarihinde il olarak teşkilatlanmıştır. İlin idari sınırları zaman içinde değişmiş; Bartın 1991, Karabük 1995 yılında ayrı il olmuştur. Ereğli’deki Alemdar Olayı, Millî Mücadele döneminin önemli yerel tarih başlıklarındandır.",
+    "sources": [
+      "https://zonguldak.ktb.gov.tr/TR-383139/tarihce.html",
+      "https://www.zonguldak.bel.tr/tarihce"
+    ],
+    "editorial_status": "draft"
+  },
+  {
+    "city": "zonguldak",
+    "topic": "about",
+    "lang": "tr",
+    "title": "Zonguldak Hakkında",
+    "summary": "Batı Karadeniz’de bulunan Zonguldak sekiz ilçeden oluşur: Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu.",
+    "content": "Zonguldak’ın sekiz ilçesi vardır: Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu. İlçeler Hello My Türkiye il ana sayfasında butonlarla gösterilir; ayrı ilçe sayfası açılmaz.",
+    "sources": [
+      "https://zonguldak.afad.gov.tr/kurumlar/zonguldak.afad/Genel/ZONGULDAK_IRAP.pdf"
+    ],
+    "editorial_status": "draft"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "shopping",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Yerel Ürünler ve El Sanatları",
+        "summary": "Devrek bastonculuğu ve Ereğli elpek bezi, yerel zanaatları tanımak isteyenler için öne çıkan başlıklardır.",
+        "content": "İl Kültür ve Turizm Müdürlüğünün geleneksel el sanatları envanterinde Devrek baston yapımı ve Ereğli'de elpek bezi dokumacılığı yer alır. Müdürlüğün gezilecek yerler listesinde Devrek Bastoncular Çarşısı da bulunur. Ziyaretçiler alışverişten önce atölyelerin ve satış noktalarının güncel çalışma bilgilerini kontrol etmelidir.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-93805/geleneksel-el-sanatlari.html",
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Çarşı gezisini bir rotaya bağlayın",
+            "paragraphs": [
+              "Merkezde alışverişi yürüyüş, yemek veya müze öncesi kısa bir durak olarak planlayın. Bir ilçeyi ziyaret ediyorsanız o gün çarşı ve sahil çevresini birlikte keşfedin. Yöresel ürün almak için üretim yeri, saklama koşulu ve paketlemenin dönüş yolculuğuna uygunluğunu sorun."
+            ]
+          },
+          {
+            "heading": "Pazarlar ve günlük ihtiyaçlar",
+            "paragraphs": [
+              "Belirli bir semt pazarına yöneliyorsanız gününü ve adresini belediye listesinde teyit edin. Büyük alışveriş veya çocuklu ziyaret için otoparkı ve erişimi önceden düşünün. Hediyelik ürünlerde fiyatı, fişi ve gerekirse değişim koşulunu alışveriş sırasında öğrenin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Zonguldak Local Crafts and Shopping",
+        "summary": "Devrek walking sticks and Ereğli's elpek weaving are notable traditional crafts of the province.",
+        "content": "The provincial Culture and Tourism Directorate documents walking-stick craftsmanship in Devrek and elpek cloth weaving in Ereğli. Its visitor attractions list also includes the Devrek Walking Stick Makers' Bazaar. Visitors should verify current workshop and shop opening information before visiting.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-93805/geleneksel-el-sanatlari.html",
+          "https://zonguldak.ktb.gov.tr/TR-383121/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Make shopping part of the route",
+            "paragraphs": [
+              "Build a brief shopping stop into a city walk, meal or museum visit. On a district day, explore the town centre and waterfront together. When buying local food, ask where it was made, how it should be stored and whether it is packed for travel."
+            ]
+          },
+          {
+            "heading": "Markets and everyday shopping",
+            "paragraphs": [
+              "Check the municipality for the address and day of a market before setting out. Look into parking and access for larger purchases or family trips. Ask about prices, receipts and any applicable exchange terms while you shop."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

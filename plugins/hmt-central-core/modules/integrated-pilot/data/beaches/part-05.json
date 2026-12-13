@@ -1,0 +1,105 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "beaches",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Deniz ve Plajlar",
+        "summary": "Merkezde Kapuz Plajı ile başlayın. Kıyı rotasını seçmeden önce belediyenin güncel duyurusunu kontrol edin.",
+        "content": "Kapuz Plajı, il merkezinde deniz kıyısına uğramak isteyenler için Kültür ve Turizm Müdürlüğünün listelediği duraklardan biri. Kıyıyı daha geniş gezmek istiyorsanız ilçe tanıtımlarından diğer kıyı noktalarını inceleyin ve dönüş ulaşımını da hesaba katın.\n\nYüzmek için gidiyorsanız aynı gün yerel duyurulardan deniz durumuna, yüzme uyarılarına ve cankurtaran hizmetine bakın. Çocuklu ziyaretlerde giriş koşulları, tuvalet, gölge ve ulaşım gibi ayrıntıları önceden öğrenmek gezinizi kolaylaştırır.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92527/ilceler.html",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Kıyı gezisini planlayın",
+            "paragraphs": [
+              "Filyos, Kapuz ve Ereğli hattı farklı başlangıç noktaları sunar. Konakladığınız yere ve dönüş ulaşımına göre bir kıyıya odaklanın. Soyunma alanı, duş ve otopark gibi olanakların ziyaret gününüzde açık olup olmadığını yerel işletme veya belediyeden öğrenin."
+            ]
+          },
+          {
+            "heading": "Denize girmeden önce",
+            "paragraphs": [
+              "Karadeniz’de koşullar değişebilir. Suya girmeden önce kıyıdaki uyarıları ve güncel yerel duyuruları kontrol edin. Deniz elverişli değilse kıyı manzarası, yürüyüş ve yakın bir kültür durağı ile günü yeniden planlayabilirsiniz."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Zonguldak Beaches and Coast",
+        "summary": "Start with Kapuz Beach in central Zonguldak and check current local notices before choosing a coastal stop.",
+        "content": "Kapuz Beach is one of the coastal stops listed by the provincial culture and tourism directorate in central Zonguldak. To explore farther along the coast, use the district guides to choose another stop and plan your return transport.\n\nIf you intend to swim, check local notices for sea conditions, swimming warnings and lifeguard provision on the day. For a family outing, check access, toilets, shade and transport in advance.",
+        "sources": [
+          "https://zonguldak.ktb.gov.tr/TR-92527/ilceler.html",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Plan your coastal stop",
+            "paragraphs": [
+              "Filyos, Kapuz and the Ereğli coast offer different starting points. Choose one coast based on where you are staying and how you will return. Check with the operator or municipality whether changing facilities, showers and parking are operating on your visit date."
+            ]
+          },
+          {
+            "heading": "Before entering the water",
+            "paragraphs": [
+              "Conditions on the Black Sea can change. Check local notices and warnings posted at the beach before entering. If swimming conditions are poor, make the day a coastal walk with a nearby cultural stop."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

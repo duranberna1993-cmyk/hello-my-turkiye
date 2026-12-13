@@ -1,0 +1,1 @@
+HMT 0.9: 21 konu x 5 dosya = 105 JSON havuz dosyasi. 81 il deterministik olarak 5 parcaya dagitilir. Her kayit TR/EN bagimsizdir. Bos kayitlar bilerek bos birakilmistir; hicbir bilgi uydurulmaz. Sadece editorial_status=approved, title, content ve HTTPS kaynaklar mevcutsa Bridge filtresine aktarilir. WordPress sayfalarina yazma yoktur. Yalnizca test/staging ortamina yukleyin.

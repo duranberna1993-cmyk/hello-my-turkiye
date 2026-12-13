@@ -1,0 +1,189 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "hearing_aids",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın İşitme Cihazları",
+        "summary": "Bartın’daki işitme cihazı merkezlerinin adres ve iletişim bilgilerini inceleyin.",
+        "content": "Bartın’daki işitme cihazı merkezlerinin adres ve iletişim bilgilerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-hearing-aids-b001",
+            "heading": "Helix İşitme Cihazları - Bartın Şubesi",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Tuna Mah. Hendek Yanı Cad. No:165/C (Hastane Altı Mevkii), Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b002",
+            "heading": "Soysal İşitme Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Tuna Mah. Hendek Yanı Cad. No:176/B, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b003",
+            "heading": "Furkan Medikal",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Turna Mah. Hendek Yanı Cad. No:221/B, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b004",
+            "heading": "Duyum İşitme Cihazları (Duyum İşitme Cih. Sa. Uyg. - Fatih Balcı)",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Hendek Yanı Cad. No:237, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b005",
+            "heading": "Derya Yağcı İşitme Cihazları",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Kırıkçı Zeliha Ana Sok. No:20, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://helixisitme.com/helix_sube/helix-isitme-cihazlari-bartin-subesi/",
+          "https://www.soysalisitme.com/",
+          "https://www.widex.com/tr-tr/shop-finder/shop-details/tr/74100/bartin/soysal-isitme-cih-satis-ve-uygulama-merkezi/034c59d4-6f37-476a-80c4-65ae776f4c92",
+          "https://www.bulurum.com/dir/isitme-cihazlari/bartin/",
+          "https://yandex.com.tr/maps/103681/bartin/category/hearing_aids/184106054/",
+          "https://tued.com.tr/anlasmali-kurumlarimiz/bartin-ili-anlasmali-kurumlar/",
+          "https://www.signia.net/tr-tr/store-locator/shop-details/tr/74100/bartin/duyum-isitme-cihsauygfatih-balci/8bde6f74-1ec1-4f81-a726-2e5eff2b9e1c",
+          "https://www.firmasec.com/firma/cczrc-bartin-isitme-merkezi/"
+        ]
+      },
+      "en": {
+        "title": "Bartın Hearing Aids",
+        "summary": "Find hearing-aid centres in Bartın.",
+        "content": "Find hearing-aid centres in Bartın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-hearing-aids-b001",
+            "heading": "Helix İşitme Cihazları - Bartın Şubesi",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Tuna Mah. Hendek Yanı Cad. No:165/C (Hastane Altı Mevkii), Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b002",
+            "heading": "Soysal İşitme Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Tuna Mah. Hendek Yanı Cad. No:176/B, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b003",
+            "heading": "Furkan Medikal",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Turna Mah. Hendek Yanı Cad. No:221/B, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b004",
+            "heading": "Duyum İşitme Cihazları (Duyum İşitme Cih. Sa. Uyg. - Fatih Balcı)",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Hendek Yanı Cad. No:237, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-hearing-aids-b005",
+            "heading": "Derya Yağcı İşitme Cihazları",
+            "paragraphs": [
+              "Bartın Merkez · hearing_aids · Kırıkçı Zeliha Ana Sok. No:20, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://helixisitme.com/helix_sube/helix-isitme-cihazlari-bartin-subesi/",
+          "https://www.soysalisitme.com/",
+          "https://www.widex.com/tr-tr/shop-finder/shop-details/tr/74100/bartin/soysal-isitme-cih-satis-ve-uygulama-merkezi/034c59d4-6f37-476a-80c4-65ae776f4c92",
+          "https://www.bulurum.com/dir/isitme-cihazlari/bartin/",
+          "https://yandex.com.tr/maps/103681/bartin/category/hearing_aids/184106054/",
+          "https://tued.com.tr/anlasmali-kurumlarimiz/bartin-ili-anlasmali-kurumlar/",
+          "https://www.signia.net/tr-tr/store-locator/shop-details/tr/74100/bartin/duyum-isitme-cihsauygfatih-balci/8bde6f74-1ec1-4f81-a726-2e5eff2b9e1c",
+          "https://www.firmasec.com/firma/cczrc-bartin-isitme-merkezi/"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

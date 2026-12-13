@@ -1,0 +1,104 @@
+/* Zonguldak Education 1.1.0: visual parity with the ACTUAL existing Beaches stylesheet.
+   No changes to Beaches, other topic routes, HMT Core or global page markup. */
+body.page-id-6984 .hmted.hmt-dc-beaches--guide{--beach-burgundy:#a3263a;--beach-deep:#552333;--beach-paper:#fffaf3;--beach-sand:#efdfc8;--beach-ink:#342936;margin:0 auto 42px;padding:26px clamp(14px,3.5vw,58px) 50px!important;max-width:1450px;background:linear-gradient(180deg,#fcf6ed,#fffaf5 52%,#faf2e9);border:1px solid #e8d8cd;border-radius:22px;color:var(--beach-ink);font-family:Tienne,Georgia,serif}
+body.page-id-6984 .hmted .hmted-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(410px,40vw,570px);margin:-7px 0 32px;overflow:hidden;border-radius:16px 16px 30px 30px;background:#2c2526;box-shadow:0 15px 35px rgba(50,28,38,.12);padding:clamp(24px,4vw,64px)}
+body.page-id-6984 .hmted .hmted-hero-photo{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center 45%;z-index:-2;filter:saturate(1.02) contrast(1.03)}
+body.page-id-6984 .hmted .hmted-hero-glow{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,37,48,.85) 0%,rgba(24,44,53,.56) 58%,rgba(24,41,50,.16) 100%)}
+body.page-id-6984 .hmted .hmted-hero-inner{position:relative;max-width:790px;z-index:2}
+body.page-id-6984 .hmted .hmted-eyebrow{display:inline-block;color:#fff!important;background:linear-gradient(115deg,#662039,#a3263a);padding:10px 17px;border-radius:9px;font-weight:700;font-size:12px;letter-spacing:.10em;margin-bottom:16px}
+body.page-id-6984 .hmted .hmted-hero h2{font:700 clamp(32px,4vw,59px)/1.17 Tienne,Georgia,serif!important;color:#fff!important;text-shadow:0 3px 22px rgba(0,0,0,.36);margin:0 0 17px!important}
+body.page-id-6984 .hmted .hmted-hero p{font:400 clamp(14px,1.3vw,18px)/1.9 Tienne,Georgia,serif!important;color:#fff!important;max-width:690px;margin:0 0 23px;text-shadow:0 2px 10px rgba(0,0,0,.28)}
+body.page-id-6984 .hmted .hmted-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+body.page-id-6984 .hmted .hmted-hero-actions a{display:inline-flex;align-items:center;background:#a41424;color:#fff!important;font:700 13px Tienne,Georgia,serif;padding:11px 15px;border-radius:9px;text-decoration:none!important;box-shadow:0 5px 14px rgba(34,15,21,.13)}
+body.page-id-6984 .hmted .hmted-hero-actions a:hover{background:#762134}
+body.page-id-6984 .hmted .hmted-hero-orn{pointer-events:none;position:absolute;top:18px;right:26px;background:url('motifs/graduation.svg') center/contain no-repeat;width:125px;height:125px;opacity:.23}
+body.page-id-6984 .hmted .hmted-intro{margin:0 0 24px;padding:23px 29px 19px}
+body.page-id-6984 .hmted .hmted-intro .hmt-beach-heading{margin:0 0 8px}
+body.page-id-6984 .hmted .hmted-heading{display:flex;align-items:center;gap:18px;position:relative;margin:32px 0 16px}
+body.page-id-6984 .hmted .hmted-heading .hmt-beach-heading-art{flex:0 0 104px;display:block;width:104px;height:67px;background-repeat:no-repeat;background-size:contain;background-position:center;opacity:.85}
+body.page-id-6984 .hmted .hmted-heading[data-hmted-motif='book'] .hmt-beach-heading-art{background-image:url('motifs/book.svg')}
+body.page-id-6984 .hmted .hmted-heading[data-hmted-motif='graduation'] .hmt-beach-heading-art{background-image:url('motifs/graduation.svg')}
+body.page-id-6984 .hmted .hmted-heading[data-hmted-motif='lightbulb'] .hmt-beach-heading-art{background-image:url('motifs/lightbulb.svg')}
+body.page-id-6984 .hmted .hmted-quick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+body.page-id-6984 .hmted .hmted-quick a{background:#fffaf3;border:1px solid #ddc5bb;border-radius:9px;color:#713245!important;padding:9px 11px;font:700 12px/1.4 Tienne,Georgia,serif;text-decoration:none!important;transition:background .2s ease,border-color .2s ease}
+body.page-id-6984 .hmted .hmted-quick a:hover{background:#f1e1d4;border-color:#ac6371}
+body.page-id-6984 .hmted .hmted-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 43px}
+body.page-id-6984 .hmted .hmted-card{min-width:0;padding:14px 14px 23px}
+body.page-id-6984 .hmted .hmted-card .hmted-pic{position:relative;min-height:242px;padding:10px 9px 15px;overflow:hidden}
+body.page-id-6984 .hmted .hmted-card .hmted-photo{position:relative;display:block;height:242px!important;min-height:242px;width:100%!important;border-radius:14px;object-fit:cover;filter:saturate(.99);box-shadow:0 8px 22px rgba(40,25,32,.15);transition:transform .7s cubic-bezier(.2,.86,.3,1),filter .5s ease}
+body.page-id-6984 .hmted .hmted-card:hover .hmted-photo{transform:scale(1.045);filter:saturate(1.06)}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='book'] .hmt-beach-img-motif{background-image:url('motifs/book.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='pencil'] .hmt-beach-img-motif{background-image:url('motifs/pencil.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='cap'] .hmt-beach-img-motif{background-image:url('motifs/graduation.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='gear'] .hmt-beach-img-motif{background-image:url('motifs/gear.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='lightbulb'] .hmt-beach-img-motif{background-image:url('motifs/lightbulb.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='heart'] .hmt-beach-img-motif{background-image:url('motifs/heart.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='calendar'] .hmt-beach-img-motif{background-image:url('motifs/calendar.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='library'] .hmt-beach-img-motif{background-image:url('motifs/library.svg')}
+body.page-id-6984 .hmted .hmted-card .hmted-card-body{padding:9px 13px 3px;display:flex;flex-direction:column;flex:1}
+body.page-id-6984 .hmted .hmted-card .hmt-beach-area{font-size:14px;font-weight:700;line-height:1.6;margin:5px 0 14px}
+body.page-id-6984 .hmted .hmted-card .hmt-beach-text{font-size:14.5px!important;line-height:1.83!important;flex:none;margin-bottom:13px}
+body.page-id-6984 .hmted .hmted-card .hmt-beach-note{font-size:13.5px!important;line-height:1.76!important;margin:0 0 15px;color:#695b61}
+body.page-id-6984 .hmted .hmted-actions{display:flex;align-items:flex-end;flex:1;margin-top:13px}
+body.page-id-6984 .hmted .hmted-btn{font-family:Tienne,Georgia,serif;font-size:13px;line-height:1.5;max-width:100%;text-decoration:none!important}
+body.page-id-6984 .hmted .hmted-midbanner{margin:18px auto 47px;padding:19px clamp(0px,1.4vw,18px);background:linear-gradient(180deg,#f5e9de,#fff9f0);border-top:3px solid #a3263a;border-bottom:3px solid #a3263a;border-radius:12px}
+body.page-id-6984 .hmted .hmted-midbanner .hmtcb-topic-placement{margin:0!important}
+body.page-id-6984 .hmted .hmted-midbanner .hmtcb-zone-head h2{font-family:Tienne,Georgia,serif!important;color:#552333!important}
+body.page-id-6984 .hmted .hmted-guidance{margin:45px 0 40px;padding:23px clamp(18px,3vw,34px);background:#f0e6da;border:1px solid #e0cfc1;border-radius:20px}
+body.page-id-6984 .hmted .hmted-guidance .hmt-beach-lead{margin:10px 0 22px;max-width:930px}
+body.page-id-6984 .hmted .hmted-guidance-links{display:flex;flex-wrap:wrap;gap:11px}
+body.page-id-6984 .hmted .hmted-faq{margin:0 0 10px}
+body.page-id-6984 .hmted.hmted-motion .hmted-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+body.page-id-6984 .hmted.hmted-motion .hmted-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){body.page-id-6984 .hmted .hmted-grid{grid-template-columns:1fr;gap:21px}body.page-id-6984 .hmted .hmted-card .hmted-pic{min-height:210px}body.page-id-6984 .hmted .hmted-card .hmted-photo{height:245px!important;min-height:245px}}
+@media(max-width:720px){body.page-id-6984 .hmted.hmt-dc-beaches--guide{border-radius:15px;padding:18px 14px 30px!important}body.page-id-6984 .hmted .hmted-hero{min-height:480px;padding:28px 18px}body.page-id-6984 .hmted .hmted-hero h2{font-size:35px!important}body.page-id-6984 .hmted .hmted-hero-actions a{font-size:11px;padding:9px 11px}body.page-id-6984 .hmted .hmted-heading .hmt-beach-heading-art{flex-basis:66px;width:66px;height:49px}body.page-id-6984 .hmted .hmted-intro{padding:18px 14px}body.page-id-6984 .hmted .hmted-quick{gap:7px}body.page-id-6984 .hmted .hmted-quick a{font-size:11px;padding:8px}body.page-id-6984 .hmted .hmted-midbanner{padding:10px 0}}
+@media(max-width:400px){body.page-id-6984 .hmted .hmted-hero h2{font-size:30px!important}body.page-id-6984 .hmted .hmted-card .hmted-photo{height:210px!important;min-height:210px}}
+@media(prefers-reduced-motion:reduce){body.page-id-6984 .hmted .hmted-reveal,body.page-id-6984 .hmted .hmted-photo{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* HMT Zonguldak Egitim 1.2.0 — academic ornaments only. This block is strictly scoped to the Education topic. */
+body.page-id-6984 .hmted { --edu-wine:#8e2c43; --edu-gold:#c39b70; --edu-paper:#fffaf3; }
+body.page-id-6984 .hmted.hmt-dc-beaches--guide {
+  background-image:linear-gradient(180deg,rgba(252,246,237,.98),rgba(255,250,244,.98) 52%,rgba(250,242,233,.98)),url('motifs/academic-pattern.svg');
+  background-size:auto,245px 245px; background-repeat:no-repeat,repeat;
+}
+/* A real academic seal, not generic compass/wave/tourism decoration. */
+body.page-id-6984 .hmted .hmted-hero { border:1px solid rgba(226,196,151,.52); }
+body.page-id-6984 .hmted .hmted-hero::before {content:'';position:absolute;inset:13px;z-index:1;border:1px solid rgba(255,242,209,.26);border-radius:8px 8px 21px 21px;pointer-events:none}
+body.page-id-6984 .hmted .hmted-hero-orn { width:108px;height:108px;right:20px;top:20px;opacity:.9;background-image:url('motifs/graduation.svg');background-size:62px 62px;background-color:rgba(253,243,220,.88);border:2px solid rgba(213,177,116,.9);outline:4px double rgba(255,236,192,.55);outline-offset:4px;border-radius:50%;background-position:center;box-shadow:0 9px 32px rgba(20,11,8,.25);z-index:2; }
+body.page-id-6984 .hmted .hmted-hero-inner { z-index:3; }
+body.page-id-6984 .hmted .hmted-hero h2::after {content:'';display:block;width:min(265px,68%);height:30px;margin-top:13px;background:url('motifs/academic-divider.svg') left center/100% 100% no-repeat;filter:brightness(1.7)}
+/* Motifmedallions on all editorial section headings. */
+body.page-id-6984 .hmted .hmted-heading { padding:21px 22px 26px 18px;border:1px solid rgba(184,137,104,.38);border-radius:18px;background:linear-gradient(120deg,rgba(250,237,225,.73),rgba(255,252,246,.94));box-shadow:0 8px 19px rgba(82,38,40,.035);min-width:0; }
+body.page-id-6984 .hmted .hmted-heading .hmt-beach-heading-art {flex:0 0 74px;width:74px;height:74px;min-width:74px;max-width:74px;border-radius:50%;border:2px solid #d2ad7a;background-color:#fff9ed;background-size:58% auto;background-position:center;background-repeat:no-repeat;box-shadow:0 4px 14px rgba(95,48,42,.10),inset 0 0 0 5px #f6eddd;opacity:1;}
+body.page-id-6984 .hmted .hmted-heading::after {content:'';position:absolute;left:110px;bottom:0;width:min(350px,calc(100% - 130px));height:26px;background:url('motifs/academic-divider.svg') left center/contain no-repeat;opacity:.9;pointer-events:none}
+body.page-id-6984 .hmted .hmted-heading[data-hmted-motif='lightbulb'] .hmt-beach-heading-art{background-image:url('motifs/microscope.svg')}
+/* Every one of the eight education categories carries a distinct educational stamp. */
+body.page-id-6984 .hmted .hmted-card {position:relative;border:1px solid rgba(149,57,79,.3);border-top:4px solid var(--edu-wine);border-radius:16px;overflow:hidden;background:#fffaf4;box-shadow:0 9px 25px rgba(62,30,32,.075)}
+body.page-id-6984 .hmted .hmted-card::before {content:'';position:absolute;right:27px;top:25px;width:63px;height:63px;z-index:4;border-radius:50%;border:2px solid #c8a778;background-color:rgba(255,250,242,.97);background-image:var(--edu-icon);background-repeat:no-repeat;background-size:62% 62%;background-position:center;box-shadow:0 4px 12px rgba(53,23,28,.17),inset 0 0 0 4px #f4eadb;pointer-events:none}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='book']{--edu-icon:url('motifs/school.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='pencil']{--edu-icon:url('motifs/pencil.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='cap']{--edu-icon:url('motifs/graduation.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='gear']{--edu-icon:url('motifs/microscope.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='lightbulb']{--edu-icon:url('motifs/lightbulb.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='heart']{--edu-icon:url('motifs/guidance.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='calendar']{--edu-icon:url('motifs/calendar.svg')}
+body.page-id-6984 .hmted .hmted-card[data-hmted-motif='library']{--edu-icon:url('motifs/library.svg')}
+body.page-id-6984 .hmted .hmted-card .hmt-beach-img-motif{display:none!important}
+body.page-id-6984 .hmted .hmted-card .hmted-card-body h3{position:relative;padding-bottom:20px;margin-bottom:12px}
+body.page-id-6984 .hmted .hmted-card .hmted-card-body h3::after{content:'';position:absolute;left:0;bottom:0;width:min(270px,85%);height:23px;background:url('motifs/academic-divider.svg') left center/contain no-repeat;opacity:.96;pointer-events:none}
+body.page-id-6984 .hmted .hmted-intro {position:relative;overflow:hidden;background-color:rgba(255,252,247,.9);border:1px solid #e3cbb8;border-radius:18px}
+body.page-id-6984 .hmted .hmted-intro::before {content:'';position:absolute;right:15px;bottom:12px;width:78px;height:78px;background:url('motifs/book.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
+body.page-id-6984 .hmted .hmted-midbanner {position:relative;overflow:hidden;background:linear-gradient(180deg,#f3e6dc,#fffaf3);border:2px solid #ae5061;border-radius:16px;}
+body.page-id-6984 .hmted .hmted-midbanner::before {content:'';position:absolute;top:5px;right:10px;width:54px;height:54px;background:url('motifs/school.svg') center/contain no-repeat;opacity:.16;pointer-events:none}
+body.page-id-6984 .hmted .hmted-guidance {position:relative;background-image:linear-gradient(95deg,#f0e6da,#f8eee2)}
+body.page-id-6984 .hmted .hmted-guidance::after {content:'';position:absolute;right:18px;bottom:17px;width:69px;height:69px;background:url('motifs/graduation.svg') center/contain no-repeat;opacity:.12;pointer-events:none}
+body.page-id-6984 .hmted .hmted-quick a::before{content:'';width:14px;height:14px;display:inline-block;margin-right:6px;background:url('motifs/book.svg') center/contain no-repeat;vertical-align:-2px}
+@media(max-width:720px){
+  body.page-id-6984 .hmted .hmted-hero-orn{height:67px;width:67px;background-size:37px 37px;top:21px;right:20px;opacity:.8}
+  body.page-id-6984 .hmted .hmted-heading{padding:15px 12px 25px 12px;gap:12px}
+  body.page-id-6984 .hmted .hmted-heading .hmt-beach-heading-art{flex:0 0 51px;width:51px;min-width:51px;height:51px;max-width:51px}
+  body.page-id-6984 .hmted .hmted-heading::after{left:78px;width:calc(100% - 85px)}
+  body.page-id-6984 .hmted .hmted-card::before{height:46px;width:46px;right:24px;top:22px}
+  body.page-id-6984 .hmted .hmted-card .hmted-card-body h3{padding-bottom:19px}
+}
+@media(prefers-reduced-motion:reduce){body.page-id-6984 .hmted .hmted-card::before,body.page-id-6984 .hmted .hmted-card .hmted-card-body h3::after{transition:none!important}}

@@ -1,0 +1,84 @@
+/* Hello My Türkiye — Zonguldak pilot. All selectors scoped to the existing topic route. */
+.hmtip--motion .hmtz-planner{--hz-paper:#f7f3eb;--hz-ink:#201d1b;--hz-brown:#302825;--hz-red:#a71724;--hz-white:#fffaf2;--hz-line:#e6ddd0;--hz-muted:#685e58;--hz-radius:18px;max-width:100%;width:100%;margin:1.75rem 0 2.5rem;color:var(--hz-ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;isolation:isolate}
+.hmtip--motion .hmtz-planner,.hmtip--motion .hmtz-planner *{box-sizing:border-box}
+.hmtip--motion .hmtz-planner :is(h2,h3,h4,p){margin-top:0}
+.hmtip--motion .hmtz-planner-box{border:1px solid #d8cbbc;border-radius:22px;background:var(--hz-white);box-shadow:0 24px 70px #241a1620;overflow:hidden}
+.hmtip--motion .hmtz-intro{position:relative;padding:clamp(25px,4vw,48px);color:var(--hz-white);background:radial-gradient(circle at 100% 0%,#74453d 0,transparent 37%),linear-gradient(120deg,#231c1b,#42322e 76%,#271f1d);overflow:hidden}
+.hmtip--motion .hmtz-intro:after{content:"";position:absolute;right:-35px;top:40px;width:245px;height:245px;border:1px solid #ffffff21;border-radius:50%;pointer-events:none}
+.hmtip--motion .hmtz-kicker{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;font-weight:800;color:#f7e7d9}
+.hmtip--motion .hmtz-kicker__dot{display:block;background:#db4852;width:8px;height:8px;border-radius:50%;flex:none}
+.hmtip--motion .hmtz-kicker__line{height:1px;width:25px;background:#ddc1b5}
+.hmtip--motion .hmtz-intro__row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:27px;position:relative;z-index:1}
+.hmtip--motion .hmtz-intro h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4vw,54px);font-weight:500;line-height:1.09;letter-spacing:-.038em;color:var(--hz-white);margin:0 0 16px;max-width:750px}
+.hmtip--motion .hmtz-intro h2 em{font-weight:400;color:#f2cfc2}
+.hmtip--motion .hmtz-intro p{font-size:15px;line-height:1.7;color:#e4d5cf;max-width:560px;margin:0}
+.hmtip--motion .hmtz-stamp{display:flex;align-items:center;justify-content:center;flex-direction:column;flex:none;width:112px;height:112px;border:1px solid #ffffff54;border-radius:50%;text-align:center;transform:rotate(9deg)}
+.hmtip--motion .hmtz-stamp span{font:500 24px/1.2 Georgia,serif;letter-spacing:-.02em}
+.hmtip--motion .hmtz-stamp small{font-size:9px;line-height:1.45;letter-spacing:.11em;margin-top:3px}
+.hmtip--motion .hmtz-form-panel{padding:clamp(20px,3.8vw,46px)}
+.hmtip--motion .hmtz-form-heading{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hz-line);padding-bottom:13px;margin-bottom:22px;font-size:11px;font-weight:800;letter-spacing:.15em;color:#8b5048}
+.hmtip--motion .hmtz-form-heading span:last-child{color:#988b81}
+.hmtip--motion .hmtz-planner-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;align-items:end;margin:0}
+.hmtip--motion .hmtz-planner-field{min-width:0}
+.hmtip--motion .hmtz-planner-field label{display:block;font-size:12px;font-weight:750;margin-bottom:9px;color:#3e3430;line-height:1.45}
+.hmtip--motion .hmtz-planner-field select{display:block;width:100%;max-width:100%;height:52px;min-height:52px;padding:0 34px 0 13px;border:1px solid #d7c9bc;border-radius:10px;background:#fffaf5;color:#312521;font:500 13.5px/1.3 Arial,Helvetica,sans-serif;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a71724' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;box-shadow:0 3px 9px #6c383508;transition:border-color .2s,box-shadow .2s}
+.hmtip--motion .hmtz-planner-field select:hover{border-color:#b28e82}
+.hmtip--motion .hmtz-planner-field select:focus-visible{outline:3px solid #d89482;outline-offset:2px;border-color:var(--hz-red)}
+.hmtip--motion .hmtz-action-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--hz-line);padding-top:20px;margin-top:2px}
+.hmtip--motion .hmtz-action-help{display:flex;flex-direction:column;gap:4px;max-width:48%;font-size:12px;color:#86766d}
+.hmtip--motion .hmtz-action-help strong{font:500 22px/1.1 Georgia,serif;color:#3b2b27}
+.hmtip--motion .hmtz-planner-button{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;min-width:270px;max-width:100%;min-height:56px;background:var(--hz-red);border:1px solid #87141d;border-radius:9px;color:#fffaf2;font:700 14px/1.25 Arial,Helvetica,sans-serif;cursor:pointer;padding:15px 18px;box-shadow:0 11px 24px #a7172430;transition:background .2s,transform .2s,box-shadow .2s;text-decoration:none}
+.hmtip--motion .hmtz-planner-button span{font-size:23px;font-weight:400;line-height:.7}
+.hmtip--motion .hmtz-planner-button:hover{background:#81131c;transform:translateY(-2px);box-shadow:0 14px 28px #a7172433}
+.hmtip--motion .hmtz-planner-button:focus-visible,.hmtip--motion .hmtz-days-toolbar button:focus-visible,.hmtip--motion .hmtz-day summary:focus-visible{outline:3px solid #d89482;outline-offset:3px}
+.hmtip--motion .hmtz-form-footnote{font-size:11px;color:#82756d;margin:17px 0 0}
+.hmtip--motion .hmtz-plan-result{display:none;margin:28px 0 0;max-width:100%;scroll-margin-top:30px}
+.hmtip--motion .hmtz-plan-result:empty{display:none}
+.hmtip--motion .hmtz-plan-box{border-radius:22px;overflow:hidden;background:#27211f;border:1px solid #463732;box-shadow:0 25px 75px #1b14152b;color:#fffaf2}
+.hmtip--motion .hmtz-plan-head{padding:clamp(24px,3.8vw,44px);background:radial-gradient(circle at 90% 2%,#76443d77,transparent 40%),linear-gradient(130deg,#332724,#241c1a);border-bottom:1px solid #685048}
+.hmtip--motion .hmtz-plan-head__eyebrow{font-size:11px;letter-spacing:.21em;font-weight:800;color:#efa497;margin-bottom:13px}
+.hmtip--motion .hmtz-plan-head h2{font:500 clamp(26px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;color:#fffaf2;margin:0 0 12px}
+.hmtip--motion .hmtz-plan-head p{font-size:14px;line-height:1.7;color:#d8c7bf;margin:0;max-width:650px}
+.hmtip--motion .hmtz-preferences{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:24px clamp(18px,3.8vw,44px);background:#372d29;border-bottom:1px solid #51423e}
+.hmtip--motion .hmtz-preference{display:flex;flex-direction:column;gap:4px;min-width:0;padding:13px 14px;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:9px}
+.hmtip--motion .hmtz-preference span{font-size:10px;letter-spacing:.09em;color:#c9b3aa;font-weight:700;text-transform:uppercase}
+.hmtip--motion .hmtz-preference strong{font-size:13px;font-weight:700;color:#fff8ef;overflow-wrap:anywhere}
+.hmtip--motion .hmtz-days-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:23px clamp(18px,3.8vw,44px) 8px}
+.hmtip--motion .hmtz-days-toolbar h3{font:500 26px/1.2 Georgia,serif;color:#fff8ef;margin:0}
+.hmtip--motion .hmtz-days-toolbar button{border:1px solid #ad897c;border-radius:7px;background:transparent;color:#fce9de;padding:10px 14px;font:700 12px/1.2 Arial,sans-serif;cursor:pointer}
+.hmtip--motion .hmtz-days-toolbar button:hover{background:#ffffff14}
+.hmtip--motion .hmtz-day-list{padding:10px clamp(18px,3.8vw,44px) 25px;display:grid;gap:12px}
+.hmtip--motion .hmtz-day{margin:0;background:#fffaf2;border:1px solid #e5d7c6;border-radius:14px;color:#2f2521;overflow:hidden;box-shadow:0 5px 22px #06030313}
+.hmtip--motion .hmtz-day summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;list-style:none;background:#fffaf2}
+.hmtip--motion .hmtz-day summary::-webkit-details-marker{display:none}
+.hmtip--motion .hmtz-day[open] summary{background:#f8eee5;border-bottom:1px solid #e6d5c8}
+.hmtip--motion .hmtz-day__number{display:grid;place-items:center;flex:none;width:45px;height:45px;border:1px solid #b2756b;border-radius:50%;color:#9c2730;font-size:12px;font-weight:800;letter-spacing:.05em}
+.hmtip--motion .hmtz-day__heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hmtip--motion .hmtz-day__heading strong{font:500 clamp(17px,2vw,22px)/1.2 Georgia,serif;color:#281e1c}
+.hmtip--motion .hmtz-day__heading small{font-size:11px;letter-spacing:.06em;color:#8d675c;text-transform:uppercase}
+.hmtip--motion .hmtz-day__chevron{font-size:22px;line-height:1;color:#98212b;transition:transform .2s}
+.hmtip--motion .hmtz-day[open] .hmtz-day__chevron{transform:rotate(45deg)}
+.hmtip--motion .hmtz-day__body{padding:8px clamp(14px,3vw,32px) 26px}
+.hmtip--motion .hmtz-day__timeline{border-left:1px solid #e9ded4;margin:10px 0 0 8px}
+.hmtip--motion .hmtz-day-item{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:10px 0 10px 18px;position:relative}
+.hmtip--motion .hmtz-day-item:before{content:"";position:absolute;top:16px;left:-4px;background:#a71724;width:7px;height:7px;border-radius:50%}
+.hmtip--motion .hmtz-day-item time{color:#97333c;font-size:12px;font-weight:800;letter-spacing:.02em;padding-top:2px}
+.hmtip--motion .hmtz-day-item strong{display:block;color:#332b27;font-size:13px;font-weight:800;margin-bottom:4px}
+.hmtip--motion .hmtz-day-item .hmtz-item-text{color:#5c524d;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.hmtip--motion .hmtz-transport-box{display:flex;gap:14px;align-items:flex-start;padding:15px 18px;border-radius:9px;border:1px solid #ebd3ca;background:#fff2e9;color:#57423c;margin:18px 0 0 8px}
+.hmtip--motion .hmtz-transport-box strong{font-size:13px;color:#85212b;white-space:nowrap}
+.hmtip--motion .hmtz-transport-box span{font-size:12px;line-height:1.6}
+.hmtip--motion .hmtz-plan-note{margin:0;padding:23px clamp(18px,3.8vw,44px) 30px;color:#d6c4bb;background:#231b1a;border-top:1px solid #59473f;font-size:12px;line-height:1.8}
+.hmtip--motion .hmtz-plan-note strong{color:#ffefdf}
+.hmtip--motion .hmtz-error{padding:18px;border:1px solid #bc5b54;border-radius:8px;color:#7f1723;background:#fff2ed;font-size:14px}
+.hmtip--motion .hmtz-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.hmtip--motion .hmtz-planner-noscript{padding:16px;border:1px solid #b93b36;color:#7b2527;background:#fff6f2}
+@media(max-width:1100px){.hmtip--motion .hmtz-planner-form{grid-template-columns:repeat(2,minmax(0,1fr))}.hmtip--motion .hmtz-preferences{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.hmtip--motion .hmtz-planner{margin:1rem 0 1.8rem}.hmtip--motion .hmtz-planner-box,.hmtip--motion .hmtz-plan-box{border-radius:14px}.hmtip--motion .hmtz-intro{padding:25px 20px}.hmtip--motion .hmtz-intro__row{margin-top:20px}.hmtip--motion .hmtz-intro h2{font-size:31px}.hmtip--motion .hmtz-intro p{font-size:13px}.hmtip--motion .hmtz-stamp{display:none}.hmtip--motion .hmtz-form-panel{padding:22px 17px}.hmtip--motion .hmtz-planner-form{grid-template-columns:1fr;gap:15px}.hmtip--motion .hmtz-planner-field select{min-height:49px;height:49px}.hmtip--motion .hmtz-form-heading{font-size:10px}.hmtip--motion .hmtz-action-row{flex-direction:column;align-items:stretch}.hmtip--motion .hmtz-action-help{max-width:100%}.hmtip--motion .hmtz-planner-button{width:100%;min-width:0}.hmtip--motion .hmtz-preferences{gap:7px;padding:18px 15px}.hmtip--motion .hmtz-preference{padding:10px}.hmtip--motion .hmtz-preference strong{font-size:12px}.hmtip--motion .hmtz-days-toolbar{flex-wrap:wrap;padding:20px 16px 7px}.hmtip--motion .hmtz-days-toolbar h3{font-size:23px}.hmtip--motion .hmtz-day-list{padding:8px 15px 22px}.hmtip--motion .hmtz-day summary{gap:11px;padding:15px 12px}.hmtip--motion .hmtz-day__number{width:36px;height:36px;font-size:10px}.hmtip--motion .hmtz-day__heading strong{font-size:17px}.hmtip--motion .hmtz-day__body{padding:6px 17px 20px}.hmtip--motion .hmtz-day-item{grid-template-columns:46px minmax(0,1fr);gap:8px;padding-left:15px}.hmtip--motion .hmtz-day-item time{font-size:11px}.hmtip--motion .hmtz-day-item .hmtz-item-text{font-size:12px}.hmtip--motion .hmtz-transport-box{flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){.hmtip--motion .hmtz-planner *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Final: transparent full-coverage notice and high-contrast keyboard focus */
+.hmtip--motion .hmtz-coverage-note{padding:12px 15px;margin-top:16px!important;background:#45342c;border-left:3px solid #e6a797;border-radius:6px;color:#ffe9d9!important;font-size:13px}
+.hmtip--motion .hmtz-day summary:focus-visible{outline:3px solid #a71724;outline-offset:-3px}
+.hmtip--motion .hmtz-plan-result:focus{outline:none}
+@media print{.hmtip--motion .hmtz-day,.hmtip--motion .hmtz-plan-box{break-inside:avoid}.hmtip--motion .hmtz-day__body{display:block!important}.hmtip--motion .hmtz-plan-result{display:block!important}}

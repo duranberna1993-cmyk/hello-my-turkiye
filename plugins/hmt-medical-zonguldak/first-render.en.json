@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "class": "hmt-medical-cover-v2",
+    "title": "Zonguldak Medical Guide",
+    "description": "From respiratory support devices to orthopaedic products, home care equipment and everyday health supplies: discover what to look for in Zonguldak and how to reach registered businesses.",
+    "eyebrow": "ZONGULDAK · HEALTH AND MEDICAL",
+    "src": "{{site}}wp-content/uploads/2026/11/zonguldak-medikal-mavi-kapak.jpg",
+    "alt": "Zonguldak Medical Guide with blue medical technology icons"
+  },
+  "top": "Featured medical businesses in Zonguldak",
+  "bottom": "Other businesses in health and medical",
+  "directory": {
+    "title": "Where to start looking for a medical supplier in Zonguldak?",
+    "copy": [
+      "First select your district and the product group you need to narrow down current business listings. Suppliers of general medical consumables and orthopaedic products may serve different needs.",
+      "You can use the address, phone and map links on the business cards below. Appearing in the directory does not mean a business sells or stocks a specific product."
+    ],
+    "list": "Zonguldak Medical Businesses"
+  },
+  "districts": {
+    "title": "Your roadmap for medical needs across 8 districts",
+    "description": "Not every product or service is available in every district. Use the district cards below to see where to start your search, and confirm exact addresses and directions on each registered business profile.",
+    "entries": {
+      "Merkez": {
+        "preview": "Start with the central bazaar and registered suppliers.",
+        "text": "Start with registered medical suppliers along Gazipaşa Avenue and the central bazaar. Confirm the device model, size and stock availability by phone before setting out.",
+        "destination": "Zonguldak Merkez, Zonguldak, Türkiye"
+      },
+      "Karadeniz Ereğli": {
+        "preview": "Compare product groups and service networks in the district.",
+        "text": "Compare medical listings around Murtaza and Müftü neighbourhoods. If you are looking for an orthopaedic support item or specialist device, ask about product range and delivery terms in advance.",
+        "destination": "Karadeniz Ereğli Merkez, Zonguldak, Türkiye"
+      },
+      "Çaycuma": {
+        "preview": "Explore home care and medical supply options.",
+        "text": "Review medical business listings around Çay Neighbourhood. Check in advance whether home care supplies or a specific device are currently in stock.",
+        "destination": "Çaycuma Merkez, Zonguldak, Türkiye"
+      },
+      "Devrek": {
+        "preview": "Ask about stock and delivery times for specialist products.",
+        "text": "Check current business options in the district first. If the item you need is unavailable, call suppliers in Merkez or Çaycuma to compare delivery options.",
+        "destination": "Devrek Merkez, Zonguldak, Türkiye"
+      },
+      "Kozlu": {
+        "preview": "Compare with medical listings in nearby districts.",
+        "text": "Explore options in the district centre for health and care supplies. For specialist devices, call Zonguldak Merkez suppliers to compare stock and service terms.",
+        "destination": "Kozlu Merkez, Zonguldak, Türkiye"
+      },
+      "Kilimli": {
+        "preview": "Confirm product availability and access before visiting.",
+        "text": "Check current local options for everyday care supplies. If no suitable listing is available, contact medical suppliers in Merkez to avoid an unnecessary trip.",
+        "destination": "Kilimli Merkez, Zonguldak, Türkiye"
+      },
+      "Alaplı": {
+        "preview": "Also review Ereğli options for specialist needs.",
+        "text": "Check the district centre for basic medical supplies, and compare Karadeniz Ereğli listings for items requiring custom sizing or specialist devices. Ask about delivery and return terms beforehand.",
+        "destination": "Alaplı Merkez, Zonguldak, Türkiye"
+      },
+      "Gökçebey": {
+        "preview": "Broaden your options with Çaycuma and Merkez listings.",
+        "text": "After checking options in the district centre, you can contact businesses in Çaycuma and Zonguldak Merkez when searching for specialist devices. Confirm product compatibility and stock availability.",
+        "destination": "Gökçebey Merkez, Zonguldak, Türkiye"
+      }
+    }
+  },
+  "guide": [
+    {
+      "class": "hmt-medical-chapters",
+      "id": "hmt-medical-quick-guide",
+      "html": "<header class=\"hmt-medical-chapters__intro\"><span class=\"hmt-medical-eyebrow\">UNDERSTAND MEDICAL PRODUCTS</span><h2>Search for the right product in the right place</h2><p>Even when grouped under the same heading, medical products differ in purpose and after-sales support. Decide which service you need before browsing businesses in Zonguldak.</p></header><div class=\"hmt-medical-scenes\" aria-label=\"Medical product areas\"><article class=\"hmt-medical-scene hmt-medical-scene--breath\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">01</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">RESPIRATORY SUPPORT</span><h3>Model and fitting support for respiratory devices</h3><p>For CPAP, BPAP and oxygen support systems, device type, mask fit and maintenance supplies matter. Before choosing a new device, discuss your physician's requirements, compatible accessories and technical service scope with an authorised supplier.</p><p class=\"hmt-medical-scene__hint\">Ask about: Device model, fitting support, mask options, maintenance and service.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--mobility\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">02</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">ORTHOTICS AND MOBILITY</span><h3>Sizing and individual fit in orthopaedic products</h3><p>When looking for an orthosis, brace, walking aid or wheelchair, do not rely on product photos alone. Ask about proper sizing, adjustability, portability and suitability for the intended use. Seek specialist assessment when needed.</p><p class=\"hmt-medical-scene__hint\">Ask about: Sizing, trial availability, compatible parts, delivery and warranty terms.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--home\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">03</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">HOME CARE</span><h3>Setup and accessibility for home care equipment</h3><p>When choosing a hospital bed, pressure-relief mattress, bathroom aid or transfer equipment, consider room dimensions, doorway widths and caregiver use. Clarify transport, installation and potential maintenance for bulky items in advance.</p><p class=\"hmt-medical-scene__hint\">Ask about: Room measurements, installation, usage training, delivery and service.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--monitor\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">04</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">HOME MONITORING</span><h3>Reliable equipment for blood pressure and glucose tracking</h3><p>When choosing a blood pressure monitor, check cuff size and ease of use; for a blood glucose meter, check compatible test strips and consumables. Follow a healthcare professional's guidance for interpreting readings and monitoring frequency.</p><p class=\"hmt-medical-scene__hint\">Ask about: Cuff size, test strip compatibility, calibration and consumable supply.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--nebulizer\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">05</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">NEBULISERS AND ACCESSORIES</span><h3>Check chamber and mask compatibility when buying a nebuliser</h3><p>Nebulisers are devices used to deliver appropriately prescribed medications via inhalation. Device and accessory choice should match the treatment plan. Ask about mask or mouthpiece options, cleaning methods and spare parts availability.</p><p class=\"hmt-medical-scene__hint\">Ask about: Accessory compatibility, cleaning instructions, warranty and spare parts.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--care\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">06</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">DAILY CARE AND CONSUMABLES</span><h3>Hygiene and intended use in care consumables</h3><p>Wound care products, medical gloves, protective pads and similar consumables serve distinct purposes. Check packaging integrity, expiry dates and manufacturer instructions; consult healthcare staff when clinical care is required.</p><p class=\"hmt-medical-scene__hint\">Ask about: Packaging, intended use, product size and storage conditions.</p></div></article></div>"
+    },
+    "top",
+    {
+      "class": "hmt-medical-checklist",
+      "id": "hmt-medical-checklist",
+      "html": "<header class=\"hmt-medical-checklist__head\"><span class=\"hmt-medical-eyebrow\">BEFORE YOU BUY</span><h2>Four checks for a safe and informed choice</h2><p>Finding the right product is not just about comparing prices. Business authorisation, product registration, setup and after-sales support are also part of the decision.</p></header><div class=\"hmt-medical-checklist__grid\"><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">I</span><h3>Confirm the product name and size</h3><p>Bring your prescription or specialist recommendation if you have one. If you are buying a compatible part for an existing device, note the brand and model number.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">II</span><h3>Verify authorisation and product registration</h3><p>Ask about the required sales authorisation for the product type. For covered medical devices, check the Product Tracking System (ÜTS) and official channels.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">III</span><h3>Compare service alongside price</h3><p>Get written confirmation of whether the quote includes accessories, installation, training, delivery or initial maintenance.</p></article><article class=\"hmt-medical-checklist__item\"><span class=\"hmt-medical-checklist__no\">IV</span><h3>Ask about after-delivery support</h3><p>Request the warranty certificate, user instructions, invoice and technical service contact details. Confirm return and exchange rules for the specific product type.</p></article></div><p class=\"hmt-medical-checklist__notice\">This guide is for business discovery and product checks; it does not replace an individual medical evaluation or product prescription.</p>"
+    },
+    {
+      "class": "hmt-medical-portals",
+      "id": "hmt-medical-official",
+      "html": "<header class=\"hmt-medical-portals__head\"><span class=\"hmt-medical-eyebrow\">OFFICIAL HEALTH PROCEDURES</span><h2>Access the right health service through official channels</h2><p>Trusted official systems for doctor appointments, health records, medical device lookup and reimbursement details are listed here. These links do not initiate a medical product sale or reservation.</p></header><div class=\"hmt-medical-portals__grid\"><article class=\"hmt-medical-portal hmt-medical-portal--mhrs\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">✚</span><h3>MHRS · Doctor appointment</h3><p>Search and manage examination appointments at eligible public healthcare institutions affiliated with the Ministry of Health.</p><a class=\"hmt-medical-button\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to MHRS ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--enabiz\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">♡</span><h3>e-Nabız · Health records</h3><p>Access your lab results, imaging, prescriptions and health reports through your secure personal account, when available.</p><a class=\"hmt-medical-button\" href=\"https://enabiz.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to e-Nabız ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--uts\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">✓</span><h3>ÜTS · Product and company lookup</h3><p>Review Product Tracking System records for covered medical devices and registered companies.</p><a class=\"hmt-medical-button\" href=\"https://utsuygulama.saglik.gov.tr/UTS/\" target=\"_blank\" rel=\"noopener noreferrer\">ÜTS Lookup ↗</a></article><article class=\"hmt-medical-portal hmt-medical-portal--edevlet\"><span class=\"hmt-medical-portal__icon\" aria-hidden=\"true\">▤</span><h3>e-Devlet · Official services</h3><p>Access electronic public services offered by the Ministry of Health and related institutions.</p><a class=\"hmt-medical-button\" href=\"https://www.turkiye.gov.tr/saglik-bakanligi\" target=\"_blank\" rel=\"noopener noreferrer\">e-Devlet Services ↗</a></article></div><div class=\"hmt-medical-portal-footer\"><div><strong>SGK and medical supply support</strong><p>Reimbursement may vary depending on prescription, health report, device type and current Health Implementation Communiqué rules. Check official terms before purchasing.</p></div><a class=\"hmt-medical-button\" href=\"https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22\" target=\"_blank\" rel=\"noopener noreferrer\">SGK Guidance ↗</a></div><div class=\"hmt-medical-urgent\"><div><span class=\"hmt-medical-urgent__label\">EMERGENCY</span><strong>Call 112 in life-threatening situations</strong><p>112 Emergency Call Centre is for urgent medical help, not for medical store or appointment enquiries.</p></div><a href=\"tel:112\" class=\"hmt-medical-button hmt-medical-button--light\">Call 112</a><div><span class=\"hmt-medical-urgent__label\">APPOINTMENT LINE</span><strong>MHRS Alo 182</strong><p>182 is the MHRS appointment line; it is not an emergency call number.</p></div><a href=\"tel:182\" class=\"hmt-medical-button hmt-medical-button--light\">Call 182</a></div>"
+    }
+  ],
+  "after": [
+    "bottom",
+    {
+      "class": "hmt-medical-related",
+      "id": "hmt-medical-related-guides",
+      "html": "<header class=\"hmt-medical-related__heading\"><span class=\"hmt-medical-eyebrow\">HEALTH GUIDES</span><h2>Other health guides for your needs</h2><p>Jump quickly to related Zonguldak health topics that complement your medical product search.</p></header><nav class=\"hmt-medical-related__grid\" aria-label=\"Related Zonguldak health guides\"><a class=\"hmt-medical-related__item\" href=\"{{topic:health}}\"><strong>Health</strong><span>Reach hospitals, family medicine, appointments and public health services.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:pharmacies}}\"><strong>Pharmacies</strong><span>Browse pharmacy addresses and switch to the official list for current on-duty info.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:private_clinics}}\"><strong>Private Clinics</strong><span>Explore contact details and application terms for private hospitals and clinics.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:dentistry}}\"><strong>Dental Health</strong><span>Access the guide for oral and dental examinations, treatments and clinics.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:psychology}}\"><strong>Psychology</strong><span>Read the guide on psychological support, session types and choosing a specialist.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:opticians}}\"><strong>Opticians</strong><span>Compare spectacle lenses, frames and location details for optical shops.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:hearing_aids}}\"><strong>Hearing Aids</strong><span>Open the guide for hearing aid centres, fitting and after-sales support.</span></a></nav>"
+    },
+    {
+      "class": "hmt-medical-register",
+      "id": "hmt-medical-business-register",
+      "html": "<div class=\"hmt-medical-register__text\"><span class=\"hmt-medical-eyebrow\">ZONGULDAK · FOR BUSINESSES</span><h2>Feature your business in the guide</h2><p>Add your medical business for free or apply to claim your existing business card. Submissions are reviewed by an administrator.</p></div><div class=\"hmt-medical-register__actions\"><a class=\"hmt-medical-register__primary\" href=\"{{page:listeleme-ekle}}\">List Your Business Free</a><a href=\"#hmtfood-list\">Choose a Business to Claim</a></div>"
+    },
+    "more",
+    {
+      "class": "hmt-medical-faq",
+      "id": "hmt-medical-faq",
+      "html": "<header class=\"hmt-medical-faq__head\"><span class=\"hmt-medical-eyebrow\">FREQUENTLY ASKED QUESTIONS</span><h2>Common questions when searching for medical products</h2><p>Short answers you may need most before visiting a supplier.</p></header><div class=\"hmt-medical-faq__grid\"><article><h3>Does every medical supplier carry the same devices?</h3><p>No. Product lines and stock vary by supplier. Call ahead especially for respiratory support devices, custom-sized orthotics and large care equipment.</p></article><article><h3>Why is ÜTS registration important?</h3><p>The Product Tracking System (ÜTS) is used to look up registration records for covered medical devices. Consult official sources for registration and sales authorisation.</p></article><article><h3>Does SGK support apply to every product?</h3><p>No. Eligibility varies depending on the product, medical report, prescription and current regulations. Confirm up-to-date terms with SGK and an authorised seller before applying.</p></article><article><h3>What can I do if a product is not available in my district?</h3><p>Check the business cards and contact channels first. Ask suppliers in neighbouring districts about stock, delivery and installation if required.</p></article><article><h3>Can medical devices be rented?</h3><p>Rental may be available for certain equipment, though not every supplier offers this service. Confirm contract, maintenance responsibility, deposit and delivery/collection terms in writing.</p></article><article><h3>What should I check when buying medical products online?</h3><p>Verify the seller's corporate details and product description. Review exchange and return conditions related to hygiene, personal use and medical device regulations before buying.</p></article><article><h3>How should I prepare for hospital bed delivery and setup?</h3><p>Share the room dimensions, doorway and lift widths, and power outlet access. Plan delivery and installation directly with the supplier.</p></article><article><h3>Who should I contact for spare parts or service?</h3><p>Keep the brand, model and serial number (if any) from your purchase receipt ready. Verify the authorised service network and warranty coverage with the seller or manufacturer.</p></article></div>"
+    }
+  ],
+  "registration_url": "{{page:listeleme-ekle}}",
+  "neutral_listing_ids": [
+    "9194",
+    "9195",
+    "9197"
+  ],
+  "i18n": {
+    "lang": "en",
+    "basic_listing_label": "BASIC GUIDE LISTING",
+    "recommended_label": "HELLO MY RECOMMENDS",
+    "source_label": "MONTHLY MEMBERSHIP BENEFITS",
+    "target_label": "HELLO MY TÜRKİYE",
+    "sponsored_label": "SPONSORED PROMOTION",
+    "register_button": "List Your Business Free",
+    "filter_hint": "Filter medical businesses by district and service type",
+    "route_label": "Get Directions",
+    "route_aria": "Get directions to %s district centre"
+  }
+}

@@ -1,0 +1,1 @@
+HMT Ortak Tasarım Kabuğu v1.3.0: gerçek canlı ekran görüntüsü üzerinden onaylanan 4 yatay görsel; WordPress wpautop kaynaklı boş grid öğeleri temizliği; mevcut Tienne/motif; yasal sayfa kontrastı ve KVKK bağlantı işleme; Hakkımızda pusula notu ayrışması; İletişim brand & slogan. SEO/form/legal text korunur.

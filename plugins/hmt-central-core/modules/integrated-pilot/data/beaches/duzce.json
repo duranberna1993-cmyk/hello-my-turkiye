@@ -1,0 +1,1265 @@
+{
+  "schema": "hmt-beaches-city-v1",
+  "province": "duzce",
+  "coastal": true,
+  "tr": {
+    "hero": {
+      "eyebrow": "DÜZCE · YEŞİLİN MAVİYE UZANDIĞI KIYILAR",
+      "heading": "Düzce Deniz ve Plajlar",
+      "title": "Düzce Deniz ve Plajlar",
+      "description": "Akçakoca’nın yaklaşık 35 km uzanan Karadeniz kıyısında plajları, tarihi kale çevresini, sahil yürüyüşlerini ve 2026 Mavi Bayraklı durakları keşfedin.",
+      "lead": "Akçakoca’nın yaklaşık 35 km uzanan Karadeniz kıyısında plajları, tarihi kale çevresini, sahil yürüyüşlerini ve 2026 Mavi Bayraklı durakları keşfedin.",
+      "cta": "Plajları keşfet",
+      "image_id": 10547,
+      "alt": "Akçakoca Ceneviz Kalesi yarımadası ve Karadeniz kıyısı"
+    },
+    "intro": {
+      "eyebrow": "AKÇAKOCA · KIYI REHBERİ",
+      "title": "Düzce’nin Karadeniz’e açılan kapısı",
+      "lead": "Merkez kumsallarından kale çevresine ve köy kıyılarına uzanan 16 durak. Olanaklar yayımlanmış yerel bilgilere dayanır ve sezona göre değişebilir. Mavi Bayrak durumu 2026 duyurusuna aittir."
+    },
+    "featured": [
+      {
+        "id": "81-beaches-ceneviz-kalesi",
+        "title": "Ceneviz Kalesi Plajı",
+        "district": "Akçakoca",
+        "description": "Kalenin yanındaki kumlu kıyı, tarih ve deniz manzarasını bir araya getirir. 2026 Mavi Bayrak duyurusunda yer alır. Koruma alanındaki işaretli güzergâhları kullanın.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "2026",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 10547,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_context": "Akçakoca Ceneviz Kalesi yarımadası ve Karadeniz kıyısı",
+        "fact_sources": [
+          "https://eniyiyer.com/duzce-akcakoca-plajlari-ve-deniz-rehberi/",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli"
+        }
+      },
+      {
+        "id": "81-beaches-cuhalli",
+        "title": "Çuhallı Plajı",
+        "district": "Akçakoca",
+        "description": "İlçe merkezindeki hareketli kumsal, sahil yürüyüşü ve yeme içme duraklarıyla bir günü birleştirmek isteyenlere uygundur.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "cuhalli.webp",
+        "image_context": "Çuhallı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/cuhalli-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/cuhalli-plaji-1024x683.jpg"
+      },
+      {
+        "id": "81-beaches-marti",
+        "title": "Martı Plajı",
+        "district": "Akçakoca",
+        "description": "2026 Mavi Bayrak ödüllü halk plajı. TÜRÇEV kaydında kumlu zemin, duş, soyunma alanı, erişilebilir WC ve rampa yer alıyor. Sezon ve işletme koşullarını doğrulayın.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "2026",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "marti.webp",
+        "image_context": "Martı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli",
+          "parking": "Teyit gerekli"
+        },
+        "image_source_url_candidate": "https://avatars.mds.yandex.net/get-altay/19996834/2a0000019e6507d7a101ebe4b373ea4fc75e/M_height"
+      },
+      {
+        "id": "81-beaches-kadinlar",
+        "title": "Kadınlar Plajı",
+        "district": "Akçakoca",
+        "description": "Kadınlara yönelik mahremiyet esaslı plaj. 2026 Mavi Bayrak duyurusunda yer alır; TÜRÇEV kum ve çakıl, duş ve soyunma kabinlerini bildiriyor. Giriş kurallarını önceden öğrenin.",
+        "surface": "Kum / çakıl",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "2026",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "kadinlar.webp",
+        "image_context": "Kadınlar Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://www.abitas.com.tr/hizmetler/",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb400.jpg"
+      },
+      {
+        "id": "81-beaches-degirmenagzi",
+        "title": "Değirmenağzı Plajı",
+        "district": "Akçakoca",
+        "description": "MTA adıyla da anılan kıyı alanı, Akçakoca’nın merkez çevresindeki deniz duraklarından biridir. Yalnız açık ve işaretli yüzme kesimlerini kullanın.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "—",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "degirmenagzi.webp",
+        "image_context": "Değirmenağzı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/degirmenagzi-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli",
+          "shower": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/degirmenagzi1-1024x576.jpeg"
+      },
+      {
+        "id": "81-beaches-cinaralti",
+        "title": "Çınaraltı Plajı",
+        "district": "Akçakoca",
+        "description": "Eski rehberde Çınar Plajı olarak geçen kıyı, resmî turizm rehberinde Çınaraltı adıyla yer alır. Deniz koşullarına göre sahil gezisi planlayın.",
+        "surface": "Kum",
+        "admission": "Ücretsiz olarak belirtiliyor",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "cinaralti.webp",
+        "image_context": "Çınaraltı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/cinaralti-plaji/"
+        ],
+        "fact_display": {
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/cinaralti1-1024x576.jpeg"
+      }
+    ],
+    "more": [
+      {
+        "id": "81-beaches-edilli",
+        "title": "Edilli Ağzı Plajı",
+        "district": "Akçakoca",
+        "description": "Akçakoca’nın batı yönündeki kıyı duraklarından. İşaretli erişim ve sezonluk hizmetleri kontrol edin.",
+        "surface": "Kum",
+        "admission": "Ücretsiz olarak belirtiliyor",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "edilli.webp",
+        "image_context": "Edilli Ağzı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/edilli-agzi-plaji/"
+        ],
+        "fact_display": {
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/edilli1-1024x576.jpeg"
+      },
+      {
+        "id": "81-beaches-kalkin",
+        "title": "Kalkın Plajı",
+        "district": "Akçakoca",
+        "description": "Batı kıyı rotasında yer alan plaj. Açık deniz koşulları ve sezonluk hizmetleri ziyaret günü değerlendirin.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "—",
+        "parking": "yes",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "kalkin.webp",
+        "image_context": "Kalkın Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://calaguide.com/tr/plajlar/turkiye/kalk-n-plaj-2bc859",
+          "https://hangiplaj.com/plajlar/duzce/akcakoca"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb2401.jpg"
+      },
+      {
+        "id": "81-beaches-pasalar",
+        "title": "Paşalar Plajı",
+        "district": "Akçakoca",
+        "description": "Batı sahil hattında bir alternatif. Kıyıda dinlenme ile sahil rotasını birleştirebilirsiniz.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "pasalar.webp",
+        "image_context": "Paşalar Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Teyit gerekli",
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://www.denizhaber.net/d/other/pasalar4.jpg"
+      },
+      {
+        "id": "81-beaches-akevler",
+        "title": "Akevler Plajı",
+        "district": "Akçakoca",
+        "description": "Resmî deniz turizmi rehberinde listelenen kıyı noktasıdır. Güncel yüzme statüsü ve tesisleri yerinde doğrulayın.",
+        "surface": "Kum",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "akevler.webp",
+        "image_context": "Akevler Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/akevler-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://visitakcakoca.com/img/foto/il-akevler-plaji-1600.jpg"
+      },
+      {
+        "id": "81-beaches-ayazli",
+        "title": "Ayazlı Plajı",
+        "district": "Akçakoca",
+        "description": "Ayazlı çevresindeki kıyı, ilçe merkezinin dışına uzanan sahil keşfine eklenebilir. Güncel erişimi kontrol edin.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "ayazli.webp",
+        "image_context": "Ayazlı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Teyit gerekli",
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/k84191a.jpg"
+      },
+      {
+        "id": "81-beaches-limoncuk",
+        "title": "Limoncuk Plajı",
+        "district": "Akçakoca",
+        "description": "Akçakoca’nın resmî kıyı rehberindeki duraklardan biridir. Tesis ve yüzme izni konusunda güncel bilgi alın.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "limoncuk.webp",
+        "image_context": "Limoncuk Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Teyit gerekli",
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb403.jpg"
+      },
+      {
+        "id": "81-beaches-akkaya",
+        "title": "Akkaya Plajı",
+        "district": "Akçakoca",
+        "description": "Akkaya köyündeki mesire alanından orman içi yürüyüşle kıyıya ulaşılabildiği resmî rehberde belirtilir. Doğa ve deniz manzarasını birleştiren bir duraktır.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "akkaya.webp",
+        "image_context": "Akkaya Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Teyit gerekli",
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://avatars.mds.yandex.net/get-altay/16399547/2a0000019828b20f5e3c8258271c08cccd23/orig"
+      },
+      {
+        "id": "81-beaches-cayagzi",
+        "title": "Çayağzı Plajı",
+        "district": "Akçakoca",
+        "description": "Resmî turizm rehberindeki kıyı noktalarındandır. Yalnız izinli alanlarda suya girin; akarsu ağızlarından uzak durun.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "cayagzi.webp",
+        "image_context": "Çayağzı Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Teyit gerekli",
+          "shower": "Çevrede var (rehber kaydı)",
+          "wc": "Teyit gerekli",
+          "parking": "Çevrede var (rehber kaydı)",
+          "blue": "2026 ödülü yok"
+        },
+        "fact_sources": [
+          "https://calaguide.com/tr/plajlar/turkiye/cayagz-halk-plaj-967f32"
+        ],
+        "image_source_url_candidate": "https://akcakoca.com/wp-content/uploads/2023/09/cayagzi-1.jpg"
+      },
+      {
+        "id": "81-beaches-karaburun",
+        "title": "Karaburun Plajı",
+        "district": "Akçakoca",
+        "description": "Batı sahil rotasının duraklarından. Ziyaret öncesi yerel yüzme alanı ve erişim duyurularını kontrol edin.",
+        "surface": "Kum",
+        "admission": "Ücretsiz olarak belirtiliyor",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · KIYI",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "karaburun.webp",
+        "image_context": "Karaburun Plajı",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/karaburun-plaji/"
+        ],
+        "fact_display": {
+          "shower": "Teyit gerekli",
+          "wc": "Teyit gerekli",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/2022-05-13.jpg"
+      },
+      {
+        "id": "81-beaches-melenagzi",
+        "title": "Melenağzı Sahili",
+        "district": "Akçakoca",
+        "description": "Büyük Melen’in denizle buluştuğu kıyı, yalnız manzara ve kıyı kültürü için listelenmiştir. 15 Haziran 2026 tarihli yayımlanmış komisyon kararında denize giriş yasak alan olarak geçer. Burada yüzme önerilmez.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "MANZARA · YÜZME YOK",
+        "image_id": 0,
+        "public_transport": "Akçakoca içi ulaşım ve sezonluk seferler için belediye bilgilerini kontrol edin.",
+        "image_file": "melenagzi.webp",
+        "image_context": "Melenağzı Sahili",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Teyit gerekli",
+          "admission": "Manzara; yüzme yasak",
+          "shower": "Doğrulanmadı",
+          "wc": "Doğrulanmadı",
+          "parking": "Teyit gerekli",
+          "blue": "2026 ödülü yok"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/k84198a.jpg"
+      }
+    ],
+    "comparison": {
+      "title": "Plajları karşılaştırın",
+      "kicker": "PRATİK BİLGİLER",
+      "intro": "Yayımlanmış olanaklar gösterilir; ziyaret öncesi güncel hizmetleri doğrulayın. Melenağzı yalnız manzara durağıdır; yüzme önerilmez."
+    },
+    "route": {
+      "title": "Kıyıda üç farklı gün",
+      "kicker": "ROTANIZI SEÇİN",
+      "plans": [
+        {
+          "badge": "MERKEZ",
+          "title": "Çuhallı ve sahil yürüyüşü",
+          "description": "Çuhallı kıyısında başlayın, merkez sahilinde yürüyüp yerel lezzetlere zaman ayırın."
+        },
+        {
+          "badge": "TARİH",
+          "title": "Kale ve gün batımı",
+          "description": "Ceneviz Kalesi çevresinde işaretli alanları gezip açık görüşlü güvenli bir sahil noktasında gün batımını izleyin."
+        },
+        {
+          "badge": "DOĞA",
+          "title": "Akkaya ve doğu kıyısı",
+          "description": "Akkaya mesire alanını sahil manzarasıyla birleştirin. Erişim koşullarını önceden öğrenin."
+        }
+      ]
+    },
+    "food": {
+      "title": "Denizden sonra",
+      "kicker": "YÖRESEL LEZZETLER",
+      "lead": "Sahil gününü yerel mutfakla tamamlayın.",
+      "items": [
+        {
+          "title": "Balık ve deniz ürünleri",
+          "description": "Akçakoca merkezinde mevsimlik balık seçeneklerini değerlendirin."
+        },
+        {
+          "title": "Yöresel tatlar",
+          "description": "Melengücceği tatlısı ve yöresel ürünlere zaman ayırın."
+        },
+        {
+          "title": "Sahil molası",
+          "description": "Yürüyüş sonrasında merkezde bir çay veya kahve molası verin."
+        }
+      ]
+    },
+    "transport": {
+      "title": "Akçakoca kıyılarına ulaşım",
+      "kicker": "YOLCULUK",
+      "lead": "Kıyı boyunca ulaşım seçenekleri mevsime göre değişebilir.",
+      "items": [
+        {
+          "title": "Toplu taşıma",
+          "description": "Düzce–Akçakoca ve ilçe içi seferleri yetkili işletmeciye sorun."
+        },
+        {
+          "title": "Özel araç",
+          "description": "İşaretli sahil yollarını kullanın; park ve erişim koşulları sezona göre değişebilir."
+        },
+        {
+          "title": "Yürüyüş",
+          "description": "Merkez sahilinde belirlenmiş yaya yollarını tercih edin."
+        }
+      ],
+      "links": [
+        {
+          "label": "Akçakoca Belediyesi",
+          "url": "https://www.akcakoca.bel.tr/"
+        }
+      ]
+    },
+    "safety": {
+      "title": "Güvenli deniz keyfi",
+      "kicker": "DENİZE GİRMEDEN ÖNCE",
+      "lead": "Mavi Bayrak ödülü günlük yüzme izni veya güvenlik garantisi değildir.",
+      "tips": [
+        "Sadece açık, izinli ve cankurtaran gözetimindeki alanlarda yüzün.",
+        "Bayrakları ve görevlilerin uyarılarını takip edin; dalgalı veya akıntılı suda yüzmeyin.",
+        "Melenağzı ve liman ağzında denize girmeyin."
+      ],
+      "url": "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "cta": "Kaymakamlık duyuruları"
+    },
+    "faq": [
+      {
+        "q": "Düzce’nin denize kıyısı nerede?",
+        "a": "Karadeniz kıyısı Akçakoca ilçesindedir."
+      },
+      {
+        "q": "2026 Mavi Bayraklı plajlar hangileri?",
+        "a": "İl Kültür ve Turizm Müdürlüğünün 2026 duyurusuna göre Ceneviz Kalesi, Kadınlar ve Martı plajları. 2027 durumu ayrıca açıklanacaktır."
+      },
+      {
+        "q": "Melenağzı’nda yüzülebilir mi?",
+        "a": "Hayır; bu rehber yalnız manzara durağı olarak tanıtır. Güncel yasak ve uyarıları uygulayın."
+      },
+      {
+        "q": "Giriş ve tesis bilgileri ne kadar güncel?",
+        "a": "Yayımlanmış yerel bilgiler sezona göre değişebilir. Kesinleşmeyen alanlarda ziyaret öncesi teyit gerektiği açıkça belirtilir."
+      },
+      {
+        "q": "Hangi mevsim uygun?",
+        "a": "Yaz döneminde açık ve izinli yüzme alanları; diğer mevsimlerde hava koşullarına uygun sahil yürüyüşleri tercih edilebilir."
+      }
+    ],
+    "seo": {
+      "title": "Düzce Deniz ve Plajlar | Hello My Türkiye",
+      "description": "Akçakoca’nın yaklaşık 35 km uzanan Karadeniz kıyısında plajları, tarihi kale çevresini, sahil yürüyüşlerini ve 2026 Mavi Bayraklı durakları keşfedin."
+    },
+    "sources": [
+      "https://duzce.ktb.gov.tr/TR-236586/deniz-turizmi.html",
+      "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1020",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2242",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+      "https://duzce.ktb.gov.tr/TR-213303/akkaya-piknik-ve-mesire-alani.html",
+      "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "https://kamuistihdam.com.tr/duyuru/7324",
+      "https://www.akcakoca.bel.tr/",
+      "https://eniyiyer.com/duzce-akcakoca-plajlari-ve-deniz-rehberi/",
+      "https://www.abitas.com.tr/hizmetler/",
+      "https://turanotel.com/cuhalli-plaji/",
+      "https://turanotel.com/degirmenagzi-plaji/",
+      "https://turanotel.com/cinaralti-plaji/",
+      "https://turanotel.com/edilli-agzi-plaji/",
+      "https://turanotel.com/akevler-plaji/",
+      "https://turanotel.com/karaburun-plaji/",
+      "https://calaguide.com/tr/plajlar/turkiye/kalk-n-plaj-2bc859",
+      "https://hangiplaj.com/plajlar/duzce/akcakoca",
+      "https://calaguide.com/tr/plajlar/turkiye/cayagz-halk-plaj-967f32"
+    ]
+  },
+  "en": {
+    "hero": {
+      "eyebrow": "DÜZCE · WHERE GREEN MEETS BLUE",
+      "heading": "Düzce Beaches & Coastline",
+      "title": "Düzce Beaches & Coastline",
+      "description": "Explore beaches, the historic castle coast, shore walks and 2026 Blue Flag locations along Akçakoca’s roughly 35 km of Black Sea coastline.",
+      "lead": "Explore beaches, the historic castle coast, shore walks and 2026 Blue Flag locations along Akçakoca’s roughly 35 km of Black Sea coastline.",
+      "cta": "Explore beaches",
+      "image_id": 10547,
+      "alt": "Akçakoca castle peninsula and Black Sea coast"
+    },
+    "intro": {
+      "eyebrow": "AKÇAKOCA · COASTAL GUIDE",
+      "title": "Düzce’s gateway to the Black Sea",
+      "lead": "Sixteen stops, from town beaches to the castle and village shores. Facilities are based on published local information and can change seasonally. Blue Flag status refers to the 2026 award announcement."
+    },
+    "featured": [
+      {
+        "id": "81-beaches-ceneviz-kalesi",
+        "title": "Ceneviz Castle Beach",
+        "district": "Akçakoca",
+        "description": "A sandy shore beside the castle combines coastal scenery and heritage. Listed in the 2026 Blue Flag announcement. Follow marked paths in the protected area.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "2026",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 10547,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_context": "Akçakoca castle peninsula and Black Sea coast",
+        "fact_sources": [
+          "https://eniyiyer.com/duzce-akcakoca-plajlari-ve-deniz-rehberi/",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally"
+        }
+      },
+      {
+        "id": "81-beaches-cuhalli",
+        "title": "Çuhallı Beach",
+        "district": "Akçakoca",
+        "description": "A lively central beach for combining a shore walk with local dining.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "cuhalli.webp",
+        "image_context": "Çuhallı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/cuhalli-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/cuhalli-plaji-1024x683.jpg"
+      },
+      {
+        "id": "81-beaches-marti",
+        "title": "Martı Beach",
+        "district": "Akçakoca",
+        "description": "A public beach awarded Blue Flag in 2026. The TÜRÇEV profile lists sand, showers, changing areas, an accessible toilet and a ramp. Check seasonal arrangements.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "2026",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "marti.webp",
+        "image_context": "Martı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally",
+          "parking": "Confirm locally"
+        },
+        "image_source_url_candidate": "https://avatars.mds.yandex.net/get-altay/19996834/2a0000019e6507d7a101ebe4b373ea4fc75e/M_height"
+      },
+      {
+        "id": "81-beaches-kadinlar",
+        "title": "Women’s Beach",
+        "district": "Akçakoca",
+        "description": "A women-only beach designed for privacy. Listed in the 2026 Blue Flag announcement; TÜRÇEV describes sand and pebbles, showers and changing rooms. Check admission rules.",
+        "surface": "Sand / pebbles",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "yes",
+        "blue": "2026",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "kadinlar.webp",
+        "image_context": "Women’s Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://www.abitas.com.tr/hizmetler/",
+          "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb400.jpg"
+      },
+      {
+        "id": "81-beaches-degirmenagzi",
+        "title": "Değirmenağzı Beach",
+        "district": "Akçakoca",
+        "description": "Also known as MTA, this coastal stop lies around Akçakoca town. Use only open, marked swimming sections.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "—",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "degirmenagzi.webp",
+        "image_context": "Değirmenağzı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/degirmenagzi-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally",
+          "shower": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/degirmenagzi1-1024x576.jpeg"
+      },
+      {
+        "id": "81-beaches-cinaralti",
+        "title": "Çınaraltı Beach",
+        "district": "Akçakoca",
+        "description": "Called Çınar Beach in the earlier guide and Çınaraltı in the official tourism guide. Plan a shore visit according to conditions.",
+        "surface": "Sand",
+        "admission": "Reported free",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "cinaralti.webp",
+        "image_context": "Çınaraltı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/cinaralti-plaji/"
+        ],
+        "fact_display": {
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/cinaralti1-1024x576.jpeg"
+      }
+    ],
+    "more": [
+      {
+        "id": "81-beaches-edilli",
+        "title": "Edilli Ağzı Beach",
+        "district": "Akçakoca",
+        "description": "A coastal stop west of Akçakoca. Check marked access and seasonal services.",
+        "surface": "Sand",
+        "admission": "Reported free",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "edilli.webp",
+        "image_context": "Edilli Ağzı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/edilli-agzi-plaji/"
+        ],
+        "fact_display": {
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/edilli1-1024x576.jpeg"
+      },
+      {
+        "id": "81-beaches-kalkin",
+        "title": "Kalkın Beach",
+        "district": "Akçakoca",
+        "description": "A beach on the western coastal route. Check open-sea conditions and seasonal services on the day.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "—",
+        "parking": "yes",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "kalkin.webp",
+        "image_context": "Kalkın Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://calaguide.com/tr/plajlar/turkiye/kalk-n-plaj-2bc859",
+          "https://hangiplaj.com/plajlar/duzce/akcakoca"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally",
+          "wc": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb2401.jpg"
+      },
+      {
+        "id": "81-beaches-pasalar",
+        "title": "Paşalar Beach",
+        "district": "Akçakoca",
+        "description": "An alternative on the western shore for a coastal outing and rest stop.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "pasalar.webp",
+        "image_context": "Paşalar Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Confirm locally",
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://www.denizhaber.net/d/other/pasalar4.jpg"
+      },
+      {
+        "id": "81-beaches-akevler",
+        "title": "Akevler Beach",
+        "district": "Akçakoca",
+        "description": "A coastal location listed in the official tourism guide. Verify current swimming status and facilities.",
+        "surface": "Sand",
+        "admission": "—",
+        "shower": "yes",
+        "wc": "yes",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "akevler.webp",
+        "image_context": "Akevler Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/akevler-plaji/"
+        ],
+        "fact_display": {
+          "admission": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://visitakcakoca.com/img/foto/il-akevler-plaji-1600.jpg"
+      },
+      {
+        "id": "81-beaches-ayazli",
+        "title": "Ayazlı Beach",
+        "district": "Akçakoca",
+        "description": "The shore around Ayazlı can be part of an outing beyond the town centre. Check current access.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "ayazli.webp",
+        "image_context": "Ayazlı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Confirm locally",
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/k84191a.jpg"
+      },
+      {
+        "id": "81-beaches-limoncuk",
+        "title": "Limoncuk Beach",
+        "district": "Akçakoca",
+        "description": "A coastal stop in the official guide. Check current facilities and swimming permissions.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "limoncuk.webp",
+        "image_context": "Limoncuk Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Confirm locally",
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/sb403.jpg"
+      },
+      {
+        "id": "81-beaches-akkaya",
+        "title": "Akkaya Beach",
+        "district": "Akçakoca",
+        "description": "The official guide describes a forest walk from Akkaya’s picnic area to the shore, combining woodland and sea scenery.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "akkaya.webp",
+        "image_context": "Akkaya Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Confirm locally",
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://avatars.mds.yandex.net/get-altay/16399547/2a0000019828b20f5e3c8258271c08cccd23/orig"
+      },
+      {
+        "id": "81-beaches-cayagzi",
+        "title": "Çayağzı Beach",
+        "district": "Akçakoca",
+        "description": "Listed in the official coastal guide. Enter the water only where permitted and stay clear of river mouths.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "tilt",
+        "motif": "shell",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "cayagzi.webp",
+        "image_context": "Çayağzı Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Confirm locally",
+          "shower": "Nearby (guide listing)",
+          "wc": "Confirm locally",
+          "parking": "Nearby (guide listing)",
+          "blue": "Not awarded in 2026"
+        },
+        "fact_sources": [
+          "https://calaguide.com/tr/plajlar/turkiye/cayagz-halk-plaj-967f32"
+        ],
+        "image_source_url_candidate": "https://akcakoca.com/wp-content/uploads/2023/09/cayagzi-1.jpg"
+      },
+      {
+        "id": "81-beaches-karaburun",
+        "title": "Karaburun Beach",
+        "district": "Akçakoca",
+        "description": "A stop on the western coastal route. Check local bathing-zone and access notices before visiting.",
+        "surface": "Sand",
+        "admission": "Reported free",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "spread",
+        "motif": "anchor",
+        "kicker": "AKÇAKOCA · COAST",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "karaburun.webp",
+        "image_context": "Karaburun Beach",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_sources": [
+          "https://turanotel.com/karaburun-plaji/"
+        ],
+        "fact_display": {
+          "shower": "Confirm locally",
+          "wc": "Confirm locally",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://turanotel.com/wp-content/uploads/2023/12/2022-05-13.jpg"
+      },
+      {
+        "id": "81-beaches-melenagzi",
+        "title": "Melenağzı Coast",
+        "district": "Akçakoca",
+        "description": "Where the Büyük Melen meets the sea, listed for scenery and coastal culture only. The published commission decision dated 15 June 2026 identifies this as a no-swimming area. Do not swim here.",
+        "surface": "—",
+        "admission": "—",
+        "shower": "—",
+        "wc": "—",
+        "parking": "—",
+        "blue": "—",
+        "style": "fan",
+        "motif": "wave",
+        "kicker": "SCENERY · NO SWIMMING",
+        "image_id": 0,
+        "public_transport": "Check municipal information for local and seasonal transport.",
+        "image_file": "melenagzi.webp",
+        "image_context": "Melenağzı Coast",
+        "image_source": "user_supplied_archive_20261212",
+        "image_rights": "user_supplied_staging_review_publication_permission_pending",
+        "fact_display": {
+          "surface": "Confirm locally",
+          "admission": "Scenery only; no swimming",
+          "shower": "Not confirmed",
+          "wc": "Not confirmed",
+          "parking": "Confirm locally",
+          "blue": "Not awarded in 2026"
+        },
+        "image_source_url_candidate": "https://cdn.kod8.in/duzceyegelsene.com/k84198a.jpg"
+      }
+    ],
+    "comparison": {
+      "title": "Compare coastal stops",
+      "kicker": "PRACTICAL INFORMATION",
+      "intro": "Published facilities are shown; confirm current services before visiting. Melenağzı is a scenery stop, not a bathing recommendation."
+    },
+    "route": {
+      "title": "Three coastal day ideas",
+      "kicker": "CHOOSE YOUR ROUTE",
+      "plans": [
+        {
+          "badge": "TOWN",
+          "title": "Çuhallı and the promenade",
+          "description": "Start at Çuhallı, walk along the central waterfront and enjoy local food."
+        },
+        {
+          "badge": "HERITAGE",
+          "title": "Castle and sunset",
+          "description": "Visit marked areas around the castle and enjoy the sunset from a safe, open-view spot."
+        },
+        {
+          "badge": "NATURE",
+          "title": "Akkaya and the eastern coast",
+          "description": "Combine Akkaya’s picnic area with coastal scenery. Check access in advance."
+        }
+      ]
+    },
+    "food": {
+      "title": "After the beach",
+      "kicker": "LOCAL FLAVOURS",
+      "lead": "Round off a coastal day with local food.",
+      "items": [
+        {
+          "title": "Fish and seafood",
+          "description": "Explore seasonal fish dishes in Akçakoca town."
+        },
+        {
+          "title": "Local flavours",
+          "description": "Try melengücceği dessert and local products."
+        },
+        {
+          "title": "Waterfront break",
+          "description": "Take a tea or coffee break after your walk."
+        }
+      ]
+    },
+    "transport": {
+      "title": "Getting to the Akçakoca coast",
+      "kicker": "GETTING AROUND",
+      "lead": "Transport options along the coast can change seasonally.",
+      "items": [
+        {
+          "title": "Public transport",
+          "description": "Confirm Düzce–Akçakoca and local services with the operator."
+        },
+        {
+          "title": "By car",
+          "description": "Use marked coastal roads; parking and access may vary by season."
+        },
+        {
+          "title": "On foot",
+          "description": "Use designated pedestrian routes on the central waterfront."
+        }
+      ],
+      "links": [
+        {
+          "label": "Akçakoca Municipality",
+          "url": "https://www.akcakoca.bel.tr/"
+        }
+      ]
+    },
+    "safety": {
+      "title": "Enjoy the coast safely",
+      "kicker": "BEFORE SWIMMING",
+      "lead": "A Blue Flag award is not a daily swimming permission or safety guarantee.",
+      "tips": [
+        "Swim only in open, permitted, lifeguarded zones.",
+        "Follow flags and staff warnings; do not swim in rough seas or currents.",
+        "Do not swim at Melenağzı or the harbour entrance."
+      ],
+      "url": "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "cta": "District governor notices"
+    },
+    "faq": [
+      {
+        "q": "Where is Düzce’s coastline?",
+        "a": "The Black Sea coastline is in Akçakoca district."
+      },
+      {
+        "q": "Which beaches received Blue Flag in 2026?",
+        "a": "The provincial tourism office’s 2026 announcement names Ceneviz Castle, Women’s Beach and Martı. Check the 2027 awards separately."
+      },
+      {
+        "q": "Can I swim at Melenağzı?",
+        "a": "No; this guide lists it for scenery only. Follow current prohibitions and warnings."
+      },
+      {
+        "q": "How current are entry fees and facilities?",
+        "a": "Published local information may change by season. Where details have not been established, we explicitly ask visitors to confirm them."
+      },
+      {
+        "q": "When should I visit?",
+        "a": "Choose open, permitted bathing areas in summer and weather-appropriate shore walks in other seasons."
+      }
+    ],
+    "seo": {
+      "title": "Düzce Beaches & Coastline | Hello My Türkiye",
+      "description": "Explore beaches, the historic castle coast, shore walks and 2026 Blue Flag locations along Akçakoca’s roughly 35 km of Black Sea coastline."
+    },
+    "sources": [
+      "https://duzce.ktb.gov.tr/TR-236586/deniz-turizmi.html",
+      "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1020",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2242",
+      "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+      "https://duzce.ktb.gov.tr/TR-213303/akkaya-piknik-ve-mesire-alani.html",
+      "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "https://kamuistihdam.com.tr/duyuru/7324",
+      "https://www.akcakoca.bel.tr/",
+      "https://eniyiyer.com/duzce-akcakoca-plajlari-ve-deniz-rehberi/",
+      "https://www.abitas.com.tr/hizmetler/",
+      "https://turanotel.com/cuhalli-plaji/",
+      "https://turanotel.com/degirmenagzi-plaji/",
+      "https://turanotel.com/cinaralti-plaji/",
+      "https://turanotel.com/edilli-agzi-plaji/",
+      "https://turanotel.com/akevler-plaji/",
+      "https://turanotel.com/karaburun-plaji/",
+      "https://calaguide.com/tr/plajlar/turkiye/kalk-n-plaj-2bc859",
+      "https://hangiplaj.com/plajlar/duzce/akcakoca",
+      "https://calaguide.com/tr/plajlar/turkiye/cayagz-halk-plaj-967f32"
+    ]
+  }
+}

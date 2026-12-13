@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "province": "duzce",
+  "province_name": "Duzce",
+  "language": "en",
+  "updated": "2026-12-12",
+  "seo": {
+    "focus_keyword": "Duzce restaurants",
+    "title": "Duzce Restaurants and Food Guide | Hello My Türkiye",
+    "description": "Discover Düzce köftesi, Konuralp rice, Düzce acıkası and the seafood tables of Akçakoca district by district."
+  },
+  "hero": {
+    "kicker": "FROM THE COAST TO THE LOCAL TABLE",
+    "heading": "Duzce Restaurants and Food Guide",
+    "summary": "Discover Düzce köftesi, Konuralp rice, Düzce acıkası and the seafood tables of Akçakoca district by district.",
+    "cta": "Duzce restaurant guide",
+    "image_id": 1954,
+    "alt": "Duzce dishes"
+  },
+  "sources": [
+    {
+      "id": "cografi",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Coğrafi İşaretli Ürünler",
+      "url": "https://duzce.ktb.gov.tr/TR-249197/cografi-isaretli-urunler.html"
+    },
+    {
+      "id": "kofte",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Düzce Köftesi",
+      "url": "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html"
+    },
+    {
+      "id": "melenguccegi",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Akçakoca Melengücceği Tatlısı",
+      "url": "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html"
+    },
+    {
+      "id": "acikasi",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Düzce Acıkası",
+      "url": "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html"
+    },
+    {
+      "id": "konuralp",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Konuralp Pirinci",
+      "url": "https://duzce.ktb.gov.tr/TR-249203/konuralp-pirinci.html"
+    },
+    {
+      "id": "akcakoca",
+      "title": "Duzce Provincial Directorate of Culture and Tourism · Akçakoca",
+      "url": "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html"
+    },
+    {
+      "id": "cilimli",
+      "title": "Turkish Patent / Çilimli Siyah Pirinç",
+      "url": "https://ci.turkpatent.gov.tr/veri-tabani?q=pirin%C3%A7&countryId=1&sort=name&dir=asc"
+    }
+  ],
+  "editorial": {
+    "kicker": "DISCOVER THE CITY’S FLAVOURS",
+    "title": "Duzce Cuisine and Local Food Guide",
+    "intro": [
+      "A good meal in Duzce might begin at a small eatery near the market or in the sea air of Akçakoca. Make time for a leisurely meal while discovering the city’s traditional flavours.",
+      "A warm pide, a home-style dish or something sweet with tea: find a delicious stop to suit your day."
+    ],
+    "culture_kicker": "THE JOY OF THE TABLE",
+    "culture_title": "Let’s Gather Around the Table",
+    "culture": [
+      "Take a meal break not just to eat, but to spend time together. Sharing a few different dishes is a lovely way to discover new flavours.",
+      "An unhurried lunch followed by Turkish coffee might become one of your favourite memories of Duzce."
+    ],
+    "specialties": [
+      {
+        "name": "Konuralp Pirinci",
+        "category": "Geographical indication",
+        "description": "Known locally as kasaba pirinci, this rice has a history extending back to the nineteenth century.",
+        "source": "konuralp"
+      },
+      {
+        "name": "Yufkalı Konuralp Pilavı",
+        "category": "Regional dish",
+        "description": "Pilaf made with Konuralp rice and yufka pastry; ask about the day’s menu.",
+        "source": "cografi"
+      },
+      {
+        "name": "Çilimli Siyah Pirinç",
+        "category": "Geographical indication",
+        "description": "Distinctive dark rice produced in Çilimli.",
+        "source": "cilimli"
+      },
+      {
+        "name": "Akçakoca Mancarlı Pide",
+        "category": "Bakery and pastry",
+        "description": "A local pide from Akçakoca; ask bakeries about availability.",
+        "source": "cografi"
+      },
+      {
+        "name": "Düzce Fındıklı Tahin Helvası",
+        "category": "Sweet",
+        "description": "Local tahini halva prepared with hazelnuts.",
+        "source": "cografi"
+      },
+      {
+        "name": "Akçakoca Balıkları",
+        "category": "Seafood",
+        "description": "Fish species and prices in the coastal district vary by season.",
+        "source": "akcakoca"
+      }
+    ],
+    "districts_title": "Duzce District Dining Guide",
+    "districts_kicker": "DISTRICT BY DISTRICT · Duzce",
+    "districts": [
+      {
+        "name": "Central district",
+        "description": "Combine Konuralp ancient city, Samandere and Aydınpınar with dining stops in the central district."
+      },
+      {
+        "name": "Akçakoca",
+        "description": "Explore coastal dining and ask about melengücceği dessert."
+      },
+      {
+        "name": "Cumayeri",
+        "description": "Browse eateries and cafés in the district centre."
+      },
+      {
+        "name": "Çilimli",
+        "description": "Ask about black rice and the daily menu."
+      },
+      {
+        "name": "Gölyaka",
+        "description": "Combine trips around Efteni Lake and Güzeldere with dining stops."
+      },
+      {
+        "name": "Gümüşova",
+        "description": "Compare eateries and access in the district centre."
+      },
+      {
+        "name": "Kaynaşlı",
+        "description": "Choose a dining stop for your Topuk Plateau or forest visit."
+      },
+      {
+        "name": "Yığılca",
+        "description": "Explore the district centre after visiting Sarıkaya Cave and nature routes."
+      }
+    ],
+    "tips_title": "Choosing a Place to Eat",
+    "tips": [
+      {
+        "title": "Atmosphere",
+        "text": "Choose a place that suits your group and schedule."
+      },
+      {
+        "title": "Local dishes",
+        "text": "Ask about the daily menu, ingredients and allergens."
+      },
+      {
+        "title": "Location",
+        "text": "Compare the address and transport options before travelling."
+      }
+    ],
+    "routes_title": "Duzce Food Routes",
+    "routes": [
+      {
+        "name": "Central Duzce and Konuralp",
+        "text": "Combine the ancient city at Konuralp with a lunch stop."
+      },
+      {
+        "name": "Akçakoca coast and inland",
+        "text": "Plan coastal dining and inland nature routes on separate days."
+      }
+    ],
+    "faqs_title": "Duzce Dining FAQ",
+    "faqs": [
+      {
+        "question": "Where can I find local dishes?",
+        "answer": "Ask restaurants about the daily menu and regional recipes."
+      },
+      {
+        "question": "How do I filter restaurants?",
+        "answer": "Select a district or a cuisine category. Unspecified cuisines are shown under Other."
+      },
+      {
+        "question": "Can I add my business?",
+        "answer": "Use the free business registration or claim an existing listing."
+      },
+      {
+        "question": "Are prices and menus current?",
+        "answer": "Confirm these directly with the business."
+      }
+    ],
+    "featured_dishes": [
+      {
+        "id": "duzce-koftesi",
+        "title": "Düzce Köftesi",
+        "description": "Made from beef or lamb raised on the Duzce highlands, mixed with corn flour and grilled over oak embers.",
+        "media_id": 0,
+        "alt": "Düzce Köftesi",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249201/duzce-koftesi.html"
+      },
+      {
+        "id": "akcakoca-melenguccegi-tatlisi",
+        "title": "Akçakoca Melengücceği Tatlısı",
+        "description": "A traditional dessert from Akçakoca prepared with buffalo cream and walnuts or hazelnuts.",
+        "media_id": 0,
+        "alt": "Akçakoca Melengücceği Tatlısı",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249198/akcakoca-melenguccegi-tatlisi.html"
+      },
+      {
+        "id": "duzce-acikasi",
+        "title": "Düzce Acıkası",
+        "description": "A local meze prepared using traditional methods.",
+        "media_id": 0,
+        "alt": "Düzce Acıkası",
+        "source_url": "https://duzce.ktb.gov.tr/TR-249202/duzce-acikasi.html"
+      }
+    ],
+    "featured_dishes_title": "Three Signature Flavours of Duzce",
+    "featured_dishes_intro": "Three registered local tastes.",
+    "show_story_links": false,
+    "visitor_notes": {
+      "kicker": "SAVOUR THE DAY",
+      "title": "A Delicious Break for Every Part of the Day",
+      "intro": "Little breaks around the table can make a day of exploring even more enjoyable.",
+      "items": [
+        {
+          "name": "A gentle morning",
+          "description": "Start slowly with tea, warm bread and your favourite breakfast foods."
+        },
+        {
+          "name": "Midday refuel",
+          "description": "Recharge during a long day of exploring with a hot soup or a home-style dish."
+        },
+        {
+          "name": "Something sweet",
+          "description": "Pair a short coffee break with dessert and enjoy some time together."
+        },
+        {
+          "name": "Finish around the table",
+          "description": "Share different dishes at dinner and recall your favourite moments of the day."
+        }
+      ]
+    },
+    "replace_district_explorer": true
+  }
+}

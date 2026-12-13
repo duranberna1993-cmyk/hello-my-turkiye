@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f4">
+  <title>Türkiye'yi keşfet — Hello My Türkiye</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Hello My Türkiye">Hello My <span>Türkiye</span></a>
+    <div class="language-switch" role="group" aria-label="Language">
+      <button type="button" data-language="tr" aria-pressed="true">TR</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" data-i18n="eyebrow">81 İL. SINIRSIZ KEŞİF.</p>
+      <h1 id="page-title" data-i18n="title">Türkiye’yi kendi ritminizde keşfedin.</h1>
+      <p class="intro-copy" data-i18n="intro">
+        Haritada bir şehir seçin; kıyıdan dağlara, tarihten sofralara uzanan
+        yolculuğunuza başlayın.
+      </p>
+    </section>
+
+    <section class="map-layout" aria-label="Interactive Türkiye map">
+      <div class="map-card">
+        <div class="map-heading">
+          <div>
+            <p class="eyebrow" data-i18n="mapEyebrow">Şehir rehberi</p>
+            <h2 data-i18n="mapTitle">Türkiye haritası</h2>
+          </div>
+          <span class="map-count" id="map-count">— / 81</span>
+        </div>
+
+        <div class="map-viewport" id="map-viewport">
+          <div class="map-loading" id="map-loading" role="status" data-i18n="loading">
+            Harita yükleniyor…
+          </div>
+          <object
+            id="turkey-map"
+            class="turkey-map"
+            type="image/svg+xml"
+            data="data/turkey-provinces.svg"
+            aria-label="Türkiye il haritası">
+          </object>
+          <div class="map-error" id="map-error" hidden></div>
+        </div>
+
+        <div class="map-legend" aria-label="Map status legend">
+          <span><i class="legend-dot live"></i><span data-i18n="legendLive">Yayında</span></span>
+          <span><i class="legend-dot planned"></i><span data-i18n="legendPlanned">Hazırlanıyor</span></span>
+          <span><i class="legend-dot soon"></i><span data-i18n="legendSoon">Yakında</span></span>
+        </div>
+      </div>
+
+      <aside class="detail-card" id="detail-card" aria-live="polite" aria-atomic="true">
+        <img id="city-photo" class="city-photo" alt="" hidden>
+        <p class="eyebrow" data-i18n="detailEyebrow">Bir şehir seçin</p>
+        <h2 id="detail-name" data-i18n="detailTitle">Bir sonraki durağınız neresi?</h2>
+        <p id="detail-description" data-i18n="detailIntro">
+          Şehirlerin üzerine gelin veya klavyeyle odaklanın. Yayındaki şehirler
+          kendi rehber sayfalarına bağlanır.
+        </p>
+        <a id="detail-link" class="detail-link" target="_top" href="#" hidden>
+          <span data-i18n="explore">Şehri keşfet</span><span aria-hidden="true">↗</span>
+        </a>
+        <span id="detail-status" class="status-pill" hidden></span>
+      </aside>
+    </section>
+
+    <p class="source-note" data-i18n="sourceNote">
+      Coğrafi veri kaynağı doğrulandıktan sonra belirtilecektir.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hello My Türkiye</span>
+    <span data-i18n="footer">Türkiye’nin hikâyesi, şehir şehir.</span>
+  </footer>
+
+  <script src="map.js" defer></script>
+  <script src="city-search.js" defer></script>
+<script src="map-zoom.js" defer></script>
+<script src="embed.js" defer></script>
+</body>
+</html>

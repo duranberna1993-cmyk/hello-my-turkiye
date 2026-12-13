@@ -1,0 +1,323 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "psychology",
+  "part": 1,
+  "cities": {
+    "adana": {
+      "tr": null,
+      "en": null
+    },
+    "adiyaman": {
+      "tr": null,
+      "en": null
+    },
+    "afyonkarahisar": {
+      "tr": null,
+      "en": null
+    },
+    "agri": {
+      "tr": null,
+      "en": null
+    },
+    "aksaray": {
+      "tr": null,
+      "en": null
+    },
+    "amasya": {
+      "tr": null,
+      "en": null
+    },
+    "ankara": {
+      "tr": null,
+      "en": null
+    },
+    "antalya": {
+      "tr": null,
+      "en": null
+    },
+    "ardahan": {
+      "tr": null,
+      "en": null
+    },
+    "artvin": {
+      "tr": null,
+      "en": null
+    },
+    "aydin": {
+      "tr": null,
+      "en": null
+    },
+    "balikesir": {
+      "tr": null,
+      "en": null
+    },
+    "bartin": {
+      "tr": {
+        "title": "Bartın Psikoloji ve Danışmanlık",
+        "summary": "Bartın’da psikolojik danışmanlık hizmeti sunan merkezlerin iletişim ve konum bilgilerini inceleyin.",
+        "content": "Bartın’da psikolojik danışmanlık hizmeti sunan merkezlerin iletişim ve konum bilgilerini inceleyin.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-psychology-b001",
+            "heading": "Psiko Öğrenme Bartın Eğitim ve Psikolojik Danışmanlık Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Sepetçi Sok. No: 4/1 İç Kapı No: 5, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b002",
+            "heading": "Değişim Akademi ve Psikolojik Hizmetler (Psk. Ayşin Akdağ)",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Cumhuriyet Cad. No: 23 Yuvam Apt. Kat: 2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b003",
+            "heading": "Artemis Psikoloji ve Gelişim Atölyesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Borazanlar Mah. Hürriyet Cad. Kubaoğlu Apart. No: 59/24, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b004",
+            "heading": "KOÇ Aile Danışmanlık ve Eğitim Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kemer Köprü Mah. Çatmaca Sk. Ceylan Plaza A Blok No: 9B, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b005",
+            "heading": "Aramızda Psikoloji (Nazan Kuru Çetin)",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Bülent Ecevit Bul. No: 56D, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b006",
+            "heading": "Psk. Burcu Kök Ergül Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Kocabekir Sok. No: 14 Daire 3, Teknik İnşaat Deriş Apt., Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b007",
+            "heading": "Psk. Dan. Öyküm Altan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. 611. Sokak No: 8 D: 2, Bilginler Gayrimenkul Apartmanı, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b008",
+            "heading": "Uzm. Psk. Dan. Özge Çağlar Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kültür Mah. Kültür Sok. No: 21 Daire 14, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b009",
+            "heading": "Klinik Psikolog Ayyüce Özyıldız Psikolojik Danışmanlık Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · İpçiler Sok. No: 2 D: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b010",
+            "heading": "Uzm. Klinik Psikolog Tuğba Keser Psikolojik Danışma Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Davut Fırıncıoğlu Cad. No: 51/5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b011",
+            "heading": "Dr. Nevruz Kazankaya Klinik Psikolog Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Hanımeli Apt., Kavaf Sok. No: 20 D: 2, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b012",
+            "heading": "Alev Altun Aile Danışmanlığı",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Yukarı Çarşı Cd. No: 14/2, Bartın Merkez / Bartın (DoktorTakvimi kaydında Gölbucağı Mah.)"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b013",
+            "heading": "Psk. Zeynep Diğna Çil Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · 163. Sokak, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.doktorsitesi.com/uzmanlik-alanlari/psikolojik-danisman/bartin",
+          "https://firmarehberim.com/psiko-ogrenme-bartin-egitim-ve-psikolojik-danismanlik-merkezi-merkez",
+          "https://www.doktortakvimi.com/psikoloji/bartin",
+          "https://www.doktortakvimi.com/aysin-akdag/psikoloji/bartin",
+          "https://artemispsikoloji.com/",
+          "https://firmarehberim.com/koc-aile-danismanlik-ve-egitim-merkezi-merkez",
+          "https://iyipsikolog.com/bartinin-en-iyi-psikologlari-10-uzman-isim-mezuniyet-bilgileri-ve-iletisim-bilgileri",
+          "https://www.yasampsikoloji.com/",
+          "https://yandex.com.tr/maps/org/aramizda_psikoloji/118481900984/",
+          "https://www.doktorsitesi.com/klinik-psikolog-ayyuce-ozyildiz/psikoloji/bartin",
+          "https://www.doktorsitesi.com/klinik-psikolog-tugba-keser/psikoloji/bartin"
+        ]
+      },
+      "en": {
+        "title": "Bartın Psychology & Counselling",
+        "summary": "Browse psychological counselling providers in Bartın.",
+        "content": "Browse psychological counselling providers in Bartın.",
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "id": "74-psychology-b001",
+            "heading": "Psiko Öğrenme Bartın Eğitim ve Psikolojik Danışmanlık Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Sepetçi Sok. No: 4/1 İç Kapı No: 5, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b002",
+            "heading": "Değişim Akademi ve Psikolojik Hizmetler (Psk. Ayşin Akdağ)",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Cumhuriyet Cad. No: 23 Yuvam Apt. Kat: 2, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b003",
+            "heading": "Artemis Psikoloji ve Gelişim Atölyesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Borazanlar Mah. Hürriyet Cad. Kubaoğlu Apart. No: 59/24, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b004",
+            "heading": "KOÇ Aile Danışmanlık ve Eğitim Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kemer Köprü Mah. Çatmaca Sk. Ceylan Plaza A Blok No: 9B, 74100 Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b005",
+            "heading": "Aramızda Psikoloji (Nazan Kuru Çetin)",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Bülent Ecevit Bul. No: 56D, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b006",
+            "heading": "Psk. Burcu Kök Ergül Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. Kocabekir Sok. No: 14 Daire 3, Teknik İnşaat Deriş Apt., Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b007",
+            "heading": "Psk. Dan. Öyküm Altan Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kırtepe Mah. 611. Sokak No: 8 D: 2, Bilginler Gayrimenkul Apartmanı, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b008",
+            "heading": "Uzm. Psk. Dan. Özge Çağlar Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Kültür Mah. Kültür Sok. No: 21 Daire 14, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b009",
+            "heading": "Klinik Psikolog Ayyüce Özyıldız Psikolojik Danışmanlık Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · İpçiler Sok. No: 2 D: 3, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b010",
+            "heading": "Uzm. Klinik Psikolog Tuğba Keser Psikolojik Danışma Merkezi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Davut Fırıncıoğlu Cad. No: 51/5, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b011",
+            "heading": "Dr. Nevruz Kazankaya Klinik Psikolog Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Hanımeli Apt., Kavaf Sok. No: 20 D: 2, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b012",
+            "heading": "Alev Altun Aile Danışmanlığı",
+            "paragraphs": [
+              "Bartın Merkez · psychology · Yukarı Çarşı Cd. No: 14/2, Bartın Merkez / Bartın (DoktorTakvimi kaydında Gölbucağı Mah.)"
+            ],
+            "links": []
+          },
+          {
+            "id": "74-psychology-b013",
+            "heading": "Psk. Zeynep Diğna Çil Muayenehanesi",
+            "paragraphs": [
+              "Bartın Merkez · psychology · 163. Sokak, Bartın Merkez / Bartın"
+            ],
+            "links": []
+          }
+        ],
+        "sources": [
+          "https://www.doktorsitesi.com/uzmanlik-alanlari/psikolojik-danisman/bartin",
+          "https://firmarehberim.com/psiko-ogrenme-bartin-egitim-ve-psikolojik-danismanlik-merkezi-merkez",
+          "https://www.doktortakvimi.com/psikoloji/bartin",
+          "https://www.doktortakvimi.com/aysin-akdag/psikoloji/bartin",
+          "https://artemispsikoloji.com/",
+          "https://firmarehberim.com/koc-aile-danismanlik-ve-egitim-merkezi-merkez",
+          "https://iyipsikolog.com/bartinin-en-iyi-psikologlari-10-uzman-isim-mezuniyet-bilgileri-ve-iletisim-bilgileri",
+          "https://www.yasampsikoloji.com/",
+          "https://yandex.com.tr/maps/org/aramizda_psikoloji/118481900984/",
+          "https://www.doktorsitesi.com/klinik-psikolog-ayyuce-ozyildiz/psikoloji/bartin",
+          "https://www.doktorsitesi.com/klinik-psikolog-tugba-keser/psikoloji/bartin"
+        ]
+      }
+    },
+    "batman": {
+      "tr": null,
+      "en": null
+    },
+    "bayburt": {
+      "tr": null,
+      "en": null
+    },
+    "bilecik": {
+      "tr": null,
+      "en": null
+    },
+    "bingol": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

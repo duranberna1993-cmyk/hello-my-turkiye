@@ -1,0 +1,970 @@
+{
+  "schema": "hmt-events-city-v1",
+  "province": "duzce",
+  "tr": {
+    "hero_eyebrow": "ORMANDAN NEHİRE, YAYLADAN KARADENİZ’E",
+    "hero_title": "Düzce Etkinlikleri ve Deneyimleri",
+    "hero_lead": "Melen’in akıntısında kürek çekmekten Akçakoca’da gün batımını izlemeye, yayla şenliğinden sahne programına kadar Düzce’de merakınıza göre bir gün planlayın.",
+    "intro_eyebrow": "DÜZCE · ETKİNLİK & DENEYİMLER",
+    "intro_title": "Düzce’de Şehrin Ritmi: Nehir, Yayla, Sahne ve Kıyı",
+    "intro_lead": "Düzce’nin etkinlik hayatı tek bir meydanda toplanmaz. Cumayeri’nde nehir, Kaynaşlı’da motor sporları, Akçakoca’da deniz ve festival, Gölyaka ile Yığılca’da yayla ve doğa şenlikleri, merkezde ise tiyatro ve konser takvimi birbirini tamamlar.",
+    "panels": [
+      {
+        "kicker": "NEHİR & YAYLA",
+        "title": "Melen’de Kürek, Yaylada Sessizlik",
+        "text": "Dokuzdeğirmen çevresindeki rafting parkuru, su değirmenleri ve köy yolu; Gölyaka ile Kaynaşlı yaylaları ise kamp ve yürüyüş için serin bir mola sunar."
+      },
+      {
+        "kicker": "KIYI & SAHNE",
+        "title": "Akçakoca’dan Merkeze Uzanan Gün",
+        "text": "Akçakoca’da plaj, liman ve gün batımı; Düzce merkezde Kültür Merkezi’nde tiyatro, stand-up ve konser. Bir günü denizle, bir akşamı sahneyle tamamlayın."
+      }
+    ],
+    "foot_note": "Festival tarihleri, mekânlar ve bilet bilgileri organizatörlere göre değişebilir. Kayıtlı tarihler yayımlanmış programlara dayanır; geçmiş programlar ayrı işaretlenir, yeni tarihler duyurulana kadar yaklaşan etkinlik sayılmaz.",
+    "intro_context": [
+      "Tarihli programları yıl boyu süren deneyimlerden ayrı tutun. Yeni bir tarih, organizatörün duyurusu ve bilet bilgisiyle kesinleşir; bu rehberde ilan edilmemiş bir gelecek tarih yaklaşan etkinlik gibi gösterilmez.",
+      "Festival olmayan günlerde de plan doldurulabilir: sabah bir şelale ya da yayla, öğleden sonra Melen kıyısı, akşam Akçakoca’da deniz havası. İlçeler arası yollar kısa görünse de vadi ve dağ geçitlerinden geçtiği için günü tek bir bölgede toplamak daha rahat olur.",
+      "Çocuklu gezginler için bilim merkezi ve atölyeler, doğaseverler için yürüyüş parkurları, kültür meraklıları için Konuralp ve kent sahnesi farklı hızlarda ilerleyen seçenekler sunar."
+    ],
+    "cards": [
+      {
+        "id": "81-events-001",
+        "title": "Anlatanadam Stand Up",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "13 Aralık 2026, 19.00",
+        "venue": "Düzce Belediyesi Kültür Merkezi",
+        "description": "Stand-up sanatçısı Anlatanadam, 13 Aralık 2026 Pazar akşamı saat 19.00’da Düzce Belediyesi Kültür Merkezi’nde sahne alacak. Gösterinin biletleri kentteki bilet platformlarında satışta.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/anlatanadam-standup",
+        "end_date": "2026-12-13"
+      },
+      {
+        "id": "81-events-002",
+        "title": "Ali Rıza Tanyeli: Kendime Düşünceler (stand-up)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "13 Aralık 2026, 20.30",
+        "venue": "Editör Pub (Konsopa Otel)",
+        "description": "Ali Rıza Tanyeli’nin ‘Kendime Düşünceler’ adlı stand-up gösterisi 13 Aralık 2026 Pazar akşamı saat 20.30’da Editör Pub’da. Bilet ve kontenjan bilgisi gösterinin satış sayfasında.",
+        "url": "https://bilettakvimi.com/duzce/ali-riza-tanyeli-kendime-dusunceler-stand-up-13-aralik-2026",
+        "end_date": "2026-12-13"
+      },
+      {
+        "id": "81-events-003",
+        "title": "Sanal Gerçekler (tiyatro)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "15 Aralık 2026, 20.00",
+        "venue": "Kefeli Sanat Atölye Sahne",
+        "description": "‘Sanal Gerçekler’ adlı tiyatro oyunu 15 Aralık 2026 Salı akşamı saat 20.00’de Kefeli Sanat Atölye Sahne’de sahnelenecek. Biletler gösterinin satış sayfasında.",
+        "url": "https://bilettakvimi.com/duzce/sanal-gercekler-15-aralik-2026",
+        "end_date": "2026-12-15"
+      },
+      {
+        "id": "81-events-004",
+        "title": "Bir Halk Düşmanı (tiyatro)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "18 Aralık 2026, 20.00",
+        "venue": "Kefeli Sanat Atölye Sahne",
+        "description": "‘Bir Halk Düşmanı’ adlı oyun 18 Aralık 2026 Cuma akşamı saat 20.00’de Kefeli Sanat Atölye Sahne’de. Oyunun biletleri satış platformlarında listeleniyor.",
+        "url": "https://bilettakvimi.com/duzce/bir-halk-dusmani-18-aralik-2026",
+        "end_date": "2026-12-18"
+      },
+      {
+        "id": "81-events-005",
+        "title": "NOX Fight Arena",
+        "district": "Düzce Merkez",
+        "type": "spor",
+        "status": "future_announced",
+        "dates_display": "19 Aralık 2026, 18.00",
+        "venue": "Bahçeşehir Spor Salonu",
+        "description": "Dövüş sporları organizasyonu NOX Fight Arena, 19 Aralık 2026 Cumartesi akşamı saat 18.00’de Bahçeşehir Spor Salonu’nda yapılacak. Biletler Bubilet üzerinden satışta.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/nox-fight-arena",
+        "end_date": "2026-12-19"
+      },
+      {
+        "id": "81-events-006",
+        "title": "Hansel ve Gretel’in Eğlenceli Öyküsü (çocuk tiyatrosu)",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "future_announced",
+        "dates_display": "20 Aralık 2026, 15.00",
+        "venue": "Düzce Belediyesi Kültür Merkezi",
+        "description": "Hansel ve Gretel’in öyküsünden uyarlanan çocuk tiyatrosu 20 Aralık 2026 Pazar günü saat 15.00’de Düzce Belediyesi Kültür Merkezi’nde. Yaş sınırı ve bilet bilgisi için etkinlik sayfasına bakın.",
+        "url": "https://bilettakvimi.com/duzce/hansel-ve-gretel-in-eglenceli-oykusu-20-aralik-2026",
+        "end_date": "2026-12-20"
+      },
+      {
+        "id": "81-events-007",
+        "title": "Özgür Turhan: Yepyenisi",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "23 Aralık 2026, 20.30",
+        "venue": "Düzce Belediyesi Kültür Merkezi",
+        "description": "Özgür Turhan’ın ‘Yepyenisi’ gösterisi 23 Aralık 2026 Çarşamba akşamı saat 20.30’da Düzce Belediyesi Kültür Merkezi’nde. Biletler Bubilet üzerinden satışta.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/ozgur-turhan-yepyenisi",
+        "end_date": "2026-12-23"
+      },
+      {
+        "id": "81-events-008",
+        "title": "Boşanma Teklifi (tiyatro)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "26 Aralık 2026, 20.00",
+        "venue": "Düzce Belediyesi Kültür Merkezi",
+        "description": "‘Boşanma Teklifi’ adlı tiyatro oyunu 26 Aralık 2026 Cumartesi akşamı saat 20.00’de Düzce Belediyesi Kültür Merkezi’nde sahnelenecek. Bilet fiyatları satış kanalına göre değişebilir; güncel bilgiyi bilet sayfasından doğrulayın.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/bosanma-teklifi-oyunu",
+        "end_date": "2026-12-26"
+      },
+      {
+        "id": "81-events-009",
+        "title": "Nasreddin Hoca, Noel Baba’ya Karşı (çocuk gösterisi)",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "future_announced",
+        "dates_display": "27 Aralık 2026",
+        "venue": "Agama Coffee Roastery",
+        "description": "Nasreddin Hoca ile Noel Baba’yı buluşturan çocuk gösterisi 27 Aralık 2026 Pazar günü Agama Coffee Roastery’de. Gösteri saati ve kontenjan için bilet sayfasını kontrol edin.",
+        "url": "https://biletimgo.com/etkinlik/nasreddin-hoca-noel-babaya-karsi-35173",
+        "end_date": "2026-12-27"
+      },
+      {
+        "id": "81-events-010",
+        "title": "Yılbaşı Oyun Gecesi",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "31 Aralık 2026, 21.00",
+        "venue": "Agama Coffee Roastery",
+        "description": "Yılbaşı Oyun Gecesi 31 Aralık 2026 Perşembe akşamı saat 21.00’de Agama Coffee Roastery’de yapılacak. Katılım koşulları ve bilet bilgisi BiletimGO sayfasında.",
+        "url": "https://biletimgo.com/etkinlik/yilbasi-oyun-gecesi-35337",
+        "end_date": "2026-12-31"
+      },
+      {
+        "id": "81-events-011",
+        "title": "Yusuf Bilal Altıntaş: Entel Maganda (stand-up)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "3 Ocak 2027",
+        "venue": "Editör Pub",
+        "description": "Yusuf Bilal Altıntaş’ın ‘Entel Maganda’ stand-up gösterisi 3 Ocak 2027’de Editör Pub’da. Gösteri saati ve bilet bilgisi satış sayfasında duyurulur.",
+        "url": "https://eventpal.co/duzce/etkinlikler/yusuf-bilal-altintas-entel-maganda-stand-up--DL76P63J",
+        "end_date": "2027-01-03"
+      },
+      {
+        "id": "81-events-012",
+        "title": "Miray Akovalıgil: Ya Bende Bir Şey Yoksa?",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "past",
+        "dates_display": "9 Aralık 2026",
+        "venue": "Düzce Kültür Merkezi Celil Yağız Sahnesi",
+        "description": "Miray Akovalıgil’in ‘Ya Bende Bir Şey Yoksa?’ gösterisi 9 Aralık 2026’da Düzce Kültür Merkezi Celil Yağız Sahnesi’nde yapıldı. Tarihli kayıt, gelecek sezon için yaklaşan program anlamına gelmez.",
+        "url": "https://eventpal.co/duzce/etkinlikler/miray-akovaligil-ya-bende-bir-sey-yoksa--TDzYp6d7"
+      },
+      {
+        "id": "81-events-013",
+        "title": "20. Akçakoca Palamut Briç Festivali",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "10-11 Ekim 2026",
+        "venue": "Akçakoca",
+        "description": "Türkiye Briç Federasyonu takvimindeki 20. Akçakoca Palamut Briç Festivali 10-11 Ekim 2026 tarihlerinde yapıldı. Salon ve program ayrıntıları organizasyon duyurularında yer aldı.",
+        "url": "https://tbricfed.org.tr/takvim/20-akcakoca-palamut-bric-festivali"
+      },
+      {
+        "id": "81-events-014",
+        "title": "2. Akçakoca Uluslararası Suluboya Festivali",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "2-6 Ekim 2026",
+        "venue": "Akçakoca, Konuralp Antik Tiyatrosu, Efteni Gölü ve Korugöl",
+        "description": "Akçakoca Turizm Tanıtma Derneği’nin düzenlediği 2. Uluslararası Suluboya Festivali 2 Ekim 2026’da başladı ve beş gün sürdü. 16 ülkeden 81 ressamın katıldığı programın Konuralp ayağında antik tiyatro ve Efteni Gölü de resmedildi.",
+        "url": "https://www.duzce.bel.tr/haber/antik-tiyatro-dunyaca-unlu-suluboya-ressamlarini-agirladi"
+      },
+      {
+        "id": "81-events-015",
+        "title": "PETLAS 2026 Türkiye Offroad Şampiyonası Düzce Ayağı",
+        "district": "Kaynaşlı",
+        "type": "spor",
+        "status": "past",
+        "dates_display": "12-14 Haziran 2026",
+        "venue": "Yaylagöl Göleti ve Sarıçökek köyü, Kaynaşlı",
+        "description": "TOSFED takvimindeki PETLAS 2026 Türkiye Offroad Şampiyonası’nın üçüncü ayağı 12-14 Haziran 2026’da Kaynaşlı’da yapıldı. 18 araç ve 36 sporcunun mücadele ettiği yarışlar Yaylagöl Göleti çevresindeki mukavemet etabı ile Sarıçökek’teki seyirci etabından oluştu.",
+        "url": "https://www.tosfed.org.tr/kaynaslida-heyecan-dolu-hafta-sonu"
+      },
+      {
+        "id": "81-events-016",
+        "title": "Düzce Bilim Şenliği",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "past",
+        "dates_display": "24-26 Eylül 2026",
+        "venue": "Düzce Bilim Merkezi",
+        "description": "Düzce Belediyesi Bilim Merkezi’nin ev sahipliğindeki Düzce Bilim Şenliği 24-26 Eylül 2026’da yapıldı. Üç günlük programda atölyeler, bilim gösterileri, sergi alanları ve halk günü etkinlikleri yer aldı.",
+        "url": "https://duzce.bel.tr/haber/duzce-bilim-senligi-basliyor"
+      },
+      {
+        "id": "81-events-017",
+        "title": "Fındık Hasat Şenliği",
+        "district": "Çilimli",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "18 Ağustos 2026",
+        "venue": "Mahirağa Mahallesi, Çilimli",
+        "description": "2026 fındık hasat sezonunun başlangıcı, 18 Ağustos 2026’da Çilimli’nin Mahirağa Mahallesi’nde düzenlenen Fındık Hasat Şenliği ile kutlandı. Programda halk oyunları, stantlar ve temsili hasat yer aldı.",
+        "url": "https://duzce.tarimorman.gov.tr/Haber/1532/Cilimlide-Findik-Hasat-Senligi-Duzenlendi"
+      },
+      {
+        "id": "81-events-018",
+        "title": "Kardüz Yayla Şenliği",
+        "district": "Gölyaka",
+        "type": "festival",
+        "status": "recurring",
+        "dates_display": "Yeni tarih açıklanmadı",
+        "venue": "Kardüz Yaylası, Gölyaka",
+        "description": "Gölyaka Belediyesi’nin düzenlediği Kardüz Yayla Şenliği, İl Kültür ve Turizm Müdürlüğü kayıtlarında geleneksel olarak ağustosun ilk haftasında yapılan bir şenlik olarak yer alır. Yeni dönem tarihi duyurulmadı; geçmiş tarihler yaklaşan program sayılmaz.",
+        "url": "https://duzce.ktb.gov.tr/TR-213269/karduz-yayla-senligi.html"
+      },
+      {
+        "id": "81-events-019",
+        "title": "Akçakoca Hamsi Festivali",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "recurring",
+        "dates_display": "Yeni tarih açıklanmadı",
+        "venue": "Çuhallı Çarşısı ve Kumsal Sokak, Akçakoca",
+        "description": "Akçakoca’da hamsi mevsiminde düzenlenen geleneksel festival; önceki edisyonlarda halk konserleri ve balık ikramı yapıldı. Yeni dönem tarihi Akçakoca Belediyesi tarafından açıklanana kadar bu kayıt yaklaşan etkinlik değildir.",
+        "url": "https://akcakoca.bel.tr/"
+      }
+    ],
+    "seo": {
+      "title": "Düzce Etkinlikleri ve Deneyimleri | Hello My Türkiye",
+      "description": "Düzce’de rafting, yayla kampı, Akçakoca su sporları, motor sporları, festivaller ve sahne programları: tarihli etkinlikler ve yıl boyu deneyimler."
+    },
+    "experience_sections": [
+      {
+        "title": "Düzce’de Yaklaşan Programlar",
+        "tag": "GÜNCEL PROGRAMLAR",
+        "paragraphs": [
+          "Düzce’de sahne programları çoğunlukla Düzce Belediyesi Kültür Merkezi ve bünyesindeki Celil Yağız Sahnesi’nde, çocuk atölyeleri ise Düzce Bilim Merkezi ve Çocuk Üniversitesi’nde yoğunlaşır. Aşağıdaki tarihli kayıtlar ilan edilmiş programları gösterir; bilet, saat ve yaş sınırı için etkinliğin kendi sayfasına bakın."
+        ],
+        "links": [
+          [
+            "Düzce etkinlik biletleri",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "Düzce Belediyesi",
+            "https://duzce.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "title": "Festivaller, Şenlikler ve Yerel Takvim",
+        "tag": "YEREL GELENEKLER",
+        "paragraphs": [
+          "Hıdırellez şenlikleri, yayla buluşmaları, fındık hasadı ve Akçakoca’nın kıyı festivalleri Düzce’nin yerel takvimini oluşturur. İl Kültür ve Turizm Müdürlüğü’nün festival listesinde Çilimli, Gölyaka, Gümüşova, Yığılca ve merkez ilçe için ayrı başlıklar bulunur. Yeni dönem tarihleri için belediye duyurularını izleyin; geçmiş tarihleri yaklaşan program gibi değerlendirmeyin."
+        ],
+        "links": [
+          [
+            "Festival ve şenlikler",
+            "https://duzce.ktb.gov.tr/TR-70713/festival-ve-senlikler.html"
+          ],
+          [
+            "Düzce Belediyesi",
+            "https://duzce.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "title": "Kültür, Sanat ve Sahne",
+        "tag": "SAHNE & SANAT",
+        "paragraphs": [
+          "Düzce Belediyesi Kültür Merkezi’nin büyük salonu ve Celil Yağız Sahnesi tiyatro, stand-up ve konser programlarının ana adresidir. Konuralp Müzesi’nde Prusias ad Hypium’dan çıkan eserler, antik tiyatro ve kent surları ise gündüz rotasını oluşturur. Akşam programını önceden kontrol edin; bazı gösterilerin biletleri haftalar önce tükenebiliyor."
+        ],
+        "links": [
+          [
+            "Bilet ve programlar",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "Tarih ve Kültür",
+            "?hmt_konu=history"
+          ]
+        ]
+      },
+      {
+        "title": "Doğa Yürüyüşleri, Fotoğraf ve Doğa Gözlemciliği",
+        "tag": "YEŞİL ROTALAR",
+        "paragraphs": [
+          "Düzce Doğa Yürüyüş Parkurları kitapçığına göre Akçakoca–Aktaş Şelalesi parkuru orta zorlukta 10 km, Altınçay–Çayağzı 11 km, Kaynaşlı Topuk–Eğrelti–Yeniyurt–Sinekli–Abant hattı 18 km, Dokuzdeğirmen–Melenağzı güzergâhı 24 km’dir. Aktaş parkurunda dere içinden yürümek gerekebilir; su geçirmez ayakkabı alın.",
+          "Efteni Gölü 150’den fazla göçmen kuş türüne ev sahipliği yapar. Güzeldere ve Samandere şelaleleri sonbaharda renk değişimi için, Akçakoca kıyısı gün batımı için iyi birer fotoğraf durağıdır. Erken saatlerde yola çıkın ve hava koşullarını önceden kontrol edin."
+        ],
+        "links": [
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ],
+          [
+            "Düzce İl Kültür ve Turizm",
+            "https://duzce.ktb.gov.tr/"
+          ]
+        ],
+        "audience": "Yürüyüş, fotoğraf ve kuş gözlemi meraklıları."
+      },
+      {
+        "title": "Yayla, Kamp ve Karavan",
+        "tag": "ÇADIR & KARAVAN",
+        "paragraphs": [
+          "Topuk, Güzeldere, Kardüz, Torkul ve Hasanlar çevresi çadır ve karavan için farklı seçenekler sunar; Güzeldere Tabiat Parkı’nda ücretli kamp alanı ve kır evleri, Akçakoca kıyısında sahil kampları bulunur. Altyapı her yerde aynı değildir: su, elektrik, tuvalet ve sinyal durumunu gitmeden önce sorun.",
+          "Yayla yolları virajlı ve kışın zordur. Rakım yüksek olduğundan yaz gecesi bile serin geçer; kalın uyku tulumu ve fener alın."
+        ],
+        "links": [
+          [
+            "Konaklama",
+            "?hmt_konu=accommodation"
+          ],
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Çadır, karavan ve serin yayla arayanlar."
+      },
+      {
+        "title": "Akçakoca: Deniz, Su Sporları ve Kıyı",
+        "tag": "DENİZ & SU SPORLARI",
+        "paragraphs": [
+          "Akçakoca, Düzce’nin denize kıyısı olan tek ilçesidir; yaklaşık 35 kilometrelik sahil şeridi plajları, yalıyarları ve koyları birbirine bağlar. 2009’da Kalkın Köyü açıklarında 29 metre derinliğe batırılan C-47 tipi uçak, dalış turizminin yapay resiflerinden biridir.",
+          "Yelken, SUP, su jeti ve flyboard için açık işletmeleri ve hava koşullarını kontrol edin. Yüzme için izin verilen alanları ve cankurtaran duyurularını izleyin."
+        ],
+        "links": [
+          [
+            "Deniz ve Plajlar",
+            "?hmt_konu=beaches"
+          ],
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Yüzmek, dalmak ve kıyıda vakit geçirmek isteyenler."
+      },
+      {
+        "title": "Rafting: Melen Çayı ve Dokuzdeğirmen",
+        "tag": "NEHİR & MACERA",
+        "paragraphs": [
+          "Büyük Melen, Cumayeri ilçesine bağlı Dokuzdeğirmen’den itibaren yaklaşık 12-13 kilometrelik bir rafting parkuru sunar. Parkur 3+ zorluk derecesindedir; bot, kask ve can yeleği yetkili işletmeler tarafından sağlanır. Rafting sezonu genellikle şubatta başlar ve ekime kadar sürer; bahar aylarında su daha yüksektir.",
+          "Köyün adı, Melen üzerindeki dokuz su değirmeninden gelir. Köy meydanındaki anıt çınar ve eski evler, rafting öncesi ya da sonrası kısa bir yürüyüş için değer. Rezervasyonu önceden yapın; işletmenin güncel sezon, saat ve güvenlik koşullarını sorun."
+        ],
+        "links": [
+          [
+            "Melenci Rafting",
+            "https://www.melencirafting.com/"
+          ],
+          [
+            "Melen Macera Rafting",
+            "https://www.melenmacerarafting.com/"
+          ],
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "İlk kez rafting yapacaklar ve doğa içinde hareket arayanlar."
+      },
+      {
+        "title": "Yöresel Lezzet Deneyimleri",
+        "tag": "GASTRONOMİ",
+        "paragraphs": [
+          "Düzce mutfağı göç kültürlerinin izini taşır: Çerkes ve Abaza yemekleri, Boşnak böreği, Gürcü hinkali ve Karadeniz balık sofrası bir arada. Düzce köftesi ile Akçakoca melengücceği 2017’de, Konuralp pirinci 2019’da coğrafi işaret aldı.",
+          "Pazarlardan fındık, kestane balı ve Yığılca balı alabilirsiniz. Akçakoca’da mancarlı pide ve melengücceği, merkezde Düzce köftesi ve şıra, Yığılca’da bal üreticileri rotanın doğal duraklarıdır."
+        ],
+        "links": [
+          [
+            "Restoranlar",
+            "?hmt_konu=restaurants"
+          ],
+          [
+            "Alışveriş",
+            "?hmt_konu=shopping"
+          ]
+        ],
+        "audience": "Yerel mutfak ve pazar ürünleri peşinde olanlar."
+      },
+      {
+        "title": "Çocuklu Aileler İçin Düzce",
+        "tag": "AİLE & ÇOCUK",
+        "paragraphs": [
+          "Düzce Bilim Merkezi çocuklara yönelik robotik, kodlama, matematik ve uzay-havacılık alanlarında ücretsiz eğitim verir; aynı yapı içindeki Sıfır Atık Oyuncak Müzesi ve Çocuk Üniversitesi başka atölyeler sunar. Kaynaşlı Gırgın Çayırı, Akçakoca Cumayanı ve Gümüşova Dereköy mesire alanı aile pikniği için uygundur.",
+          "Atölye kaydı için merkezi arayın; kontenjan sınırlıdır ve program yaş grubuna göre değişir."
+        ],
+        "links": [
+          [
+            "Düzce Belediyesi",
+            "https://duzce.bel.tr/"
+          ],
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Çocuklarıyla etkinlik arayan aileler."
+      },
+      {
+        "title": "Motor Sporları ve Off-Road",
+        "tag": "MOTOR & PARKUR",
+        "paragraphs": [
+          "Kaynaşlı Motor Sporları Merkezi 2015’te Darıyeri Hasanbey Köyü sınırlarında açıldı; motokros, enduro, ATV, off-road ve dağ bisikleti yarışlarına ev sahipliği yapar. Yörükler Yaylası ve Kocayayla’da geleneksel off-road organizasyonları düzenlenir.",
+          "Yarış takvimi için TOSFED ve Kaynaşlı Belediyesi duyurularına bakın. Seyirci alanları ve ulaşım, etkinliğe göre değişebilir."
+        ],
+        "links": [
+          [
+            "TOSFED yarış takvimi",
+            "https://www.tosfed.org.tr/"
+          ],
+          [
+            "Kaynaşlı Belediyesi",
+            "https://www.kaynasli.bel.tr/"
+          ]
+        ],
+        "audience": "Motor sporları izleyicileri ve off-road meraklıları."
+      },
+      {
+        "title": "Düzce’de Akşam Ne Yapılır?",
+        "tag": "AKŞAM & SAHNE",
+        "paragraphs": [
+          "Akşam için iki farklı Düzce var: merkezde Kültür Merkezi’nde tiyatro, stand-up ve konser; Akçakoca’da liman çevresinde yürüyüş ve gün batımı. Biletli program sonrası dönüş ulaşımını önceden planlayın."
+        ],
+        "links": [
+          [
+            "Etkinlik biletleri",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "Ulaşım",
+            "?hmt_konu=transport"
+          ]
+        ]
+      },
+      {
+        "title": "Mevsimlere Göre Düzce",
+        "tag": "İLKBAHAR · YAZ · SONBAHAR · KIŞ",
+        "paragraphs": [
+          "Düzce’nin nehir, yayla ve kıyı deneyimlerini mevsime ve ilan edilen programlara göre planlayın."
+        ],
+        "links": [
+          [
+            "Gezilecek Yerler",
+            "?hmt_konu=places"
+          ],
+          [
+            "Deniz ve Plajlar",
+            "?hmt_konu=beaches"
+          ]
+        ],
+        "seasons": [
+          "İlkbahar: şelalelerin suyu bol; yürüyüşte kaygan zemin ve hava koşullarına dikkat.",
+          "Yaz: Akçakoca kıyısı, yayla şenlikleri ve rafting sezonu; rezervasyonu erken yapın.",
+          "Sonbahar: Güzeldere ve Samandere çevresinde renk değişimi; Efteni’de kuş gözlem zamanı.",
+          "Kış: merkezde sahne programları, Bilim Merkezi atölyeleri ve kapalı mekân kültür rotaları."
+        ]
+      }
+    ],
+    "more_title": "Düzce’de Yaşayabileceğiniz Başka Deneyimler"
+  },
+  "en": {
+    "hero_eyebrow": "FROM FOREST RIVERS TO THE BLACK SEA COAST",
+    "hero_title": "Düzce Events and Experiences",
+    "hero_lead": "From paddling the Melen to watching the sunset in Akçakoca, from a highland celebration to an evening on stage, plan a day in Düzce around what you are curious about.",
+    "intro_eyebrow": "DÜZCE · EVENTS & EXPERIENCES",
+    "intro_title": "The Rhythm of Düzce: River, Plateau, Stage and Coast",
+    "intro_lead": "Düzce’s event life is not gathered in a single square. The river in Cumayeri, motorsport in Kaynaşlı, sea and festivals in Akçakoca, highland and nature celebrations in Gölyaka and Yığılca, and theatre and concerts in the centre all complement one another.",
+    "panels": [
+      {
+        "kicker": "RIVER & HIGHLANDS",
+        "title": "A Paddle on the Melen, Quiet on the Plateau",
+        "text": "The rafting stretch around Dokuzdeğirmen, its watermills and village road; the plateaus of Gölyaka and Kaynaşlı offer a cool pause for camping and walking."
+      },
+      {
+        "kicker": "COAST & STAGE",
+        "title": "A Day Running from Akçakoca to the Centre",
+        "text": "Beach, harbour and sunset in Akçakoca; theatre, stand-up and concerts at the Culture Centre in central Düzce. End a day by the sea with an evening on stage."
+      }
+    ],
+    "foot_note": "Festival dates, venues and ticket details may change from year to year. Recorded dates reflect published programmes; past events are marked separately, and unannounced future dates are not presented as upcoming events.",
+    "intro_context": [
+      "Keep dated programmes separate from year-round experiences. A new date is confirmed by the organiser’s announcement and ticket information; this guide does not present an unannounced future date as an upcoming event.",
+      "Even without a festival, the day can be filled: a waterfall or plateau in the morning, the Melen riverside in the afternoon, sea air in Akçakoca in the evening. Road distances between districts look short, but the roads pass through valleys and mountain sections, so it is easier to focus each day on one area.",
+      "Families with children can turn to the science centre and its workshops, nature lovers to the walking trails, and culture seekers to Konuralp and the city stage; each moves at its own pace."
+    ],
+    "cards": [
+      {
+        "id": "81-events-001",
+        "title": "Anlatanadam Stand-Up",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "13 December 2026, 7 pm",
+        "venue": "Düzce Municipality Culture Centre",
+        "description": "Stand-up artist Anlatanadam will perform at the Düzce Municipality Culture Centre on Sunday 13 December 2026 at 7 pm. Tickets are on sale through the city’s ticketing platforms.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/anlatanadam-standup",
+        "end_date": "2026-12-13"
+      },
+      {
+        "id": "81-events-002",
+        "title": "Ali Rıza Tanyeli: Thoughts to Myself (stand-up)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "13 December 2026, 8:30 pm",
+        "venue": "Editör Pub (Konsopa Hotel)",
+        "description": "Ali Rıza Tanyeli’s stand-up show ‘Thoughts to Myself’ takes place at Editör Pub on Sunday 13 December 2026 at 8:30 pm. Ticket and availability information is on the show’s sales page.",
+        "url": "https://bilettakvimi.com/duzce/ali-riza-tanyeli-kendime-dusunceler-stand-up-13-aralik-2026",
+        "end_date": "2026-12-13"
+      },
+      {
+        "id": "81-events-003",
+        "title": "Sanal Gerçekler / Virtual Realities (theatre)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "15 December 2026, 8 pm",
+        "venue": "Kefeli Sanat Atölye Sahne",
+        "description": "The play ‘Sanal Gerçekler’ (Virtual Realities) will be staged at Kefeli Sanat Atölye Sahne on Tuesday 15 December 2026 at 8 pm. Tickets are listed on the show’s sales page.",
+        "url": "https://bilettakvimi.com/duzce/sanal-gercekler-15-aralik-2026",
+        "end_date": "2026-12-15"
+      },
+      {
+        "id": "81-events-004",
+        "title": "Bir Halk Düşmanı / An Enemy of the People (theatre)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "18 December 2026, 8 pm",
+        "venue": "Kefeli Sanat Atölye Sahne",
+        "description": "The play ‘Bir Halk Düşmanı’ will be performed at Kefeli Sanat Atölye Sahne on Friday 18 December 2026 at 8 pm. Tickets are listed on the ticketing platforms.",
+        "url": "https://bilettakvimi.com/duzce/bir-halk-dusmani-18-aralik-2026",
+        "end_date": "2026-12-18"
+      },
+      {
+        "id": "81-events-005",
+        "title": "NOX Fight Arena",
+        "district": "Düzce Merkez",
+        "type": "spor",
+        "status": "future_announced",
+        "dates_display": "19 December 2026, 6 pm",
+        "venue": "Bahçeşehir Sports Hall",
+        "description": "Combat sports event NOX Fight Arena takes place at Bahçeşehir Sports Hall on Saturday 19 December 2026 at 6 pm. Tickets are on sale through Bubilet.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/nox-fight-arena",
+        "end_date": "2026-12-19"
+      },
+      {
+        "id": "81-events-006",
+        "title": "Hansel and Gretel’s Fun Story (children’s theatre)",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "future_announced",
+        "dates_display": "20 December 2026, 3 pm",
+        "venue": "Düzce Municipality Culture Centre",
+        "description": "A children’s theatre adaptation of the Hansel and Gretel tale will be staged at the Düzce Municipality Culture Centre on Sunday 20 December 2026 at 3 pm. Check the event page for age limits and tickets.",
+        "url": "https://bilettakvimi.com/duzce/hansel-ve-gretel-in-eglenceli-oykusu-20-aralik-2026",
+        "end_date": "2026-12-20"
+      },
+      {
+        "id": "81-events-007",
+        "title": "Özgür Turhan: Yepyenisi",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "23 December 2026, 8:30 pm",
+        "venue": "Düzce Municipality Culture Centre",
+        "description": "Özgür Turhan’s show ‘Yepyenisi’ will be performed at the Düzce Municipality Culture Centre on Wednesday 23 December 2026 at 8:30 pm. Tickets are on sale through Bubilet.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/ozgur-turhan-yepyenisi",
+        "end_date": "2026-12-23"
+      },
+      {
+        "id": "81-events-008",
+        "title": "Boşanma Teklifi / The Divorce Proposal (theatre)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "26 December 2026, 8 pm",
+        "venue": "Düzce Municipality Culture Centre",
+        "description": "The play ‘Boşanma Teklifi’ will be staged at the Düzce Municipality Culture Centre on Saturday 26 December 2026 at 8 pm. Prices can differ between sales channels; confirm the current details on the ticket page.",
+        "url": "https://bubilet.com.tr/duzce/etkinlik/bosanma-teklifi-oyunu",
+        "end_date": "2026-12-26"
+      },
+      {
+        "id": "81-events-009",
+        "title": "Nasreddin Hoca vs Santa Claus (children’s show)",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "future_announced",
+        "dates_display": "27 December 2026",
+        "venue": "Agama Coffee Roastery",
+        "description": "A children’s show bringing Nasreddin Hoca and Santa Claus together takes place at Agama Coffee Roastery on Sunday 27 December 2026. Check the ticket page for show time and availability.",
+        "url": "https://biletimgo.com/etkinlik/nasreddin-hoca-noel-babaya-karsi-35173",
+        "end_date": "2026-12-27"
+      },
+      {
+        "id": "81-events-010",
+        "title": "New Year Game Night",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "31 December 2026, 9 pm",
+        "venue": "Agama Coffee Roastery",
+        "description": "New Year Game Night will be held at Agama Coffee Roastery on Thursday 31 December 2026 at 9 pm. Participation conditions and ticket details are on the BiletimGO page.",
+        "url": "https://biletimgo.com/etkinlik/yilbasi-oyun-gecesi-35337",
+        "end_date": "2026-12-31"
+      },
+      {
+        "id": "81-events-011",
+        "title": "Yusuf Bilal Altıntaş: Entel Maganda (stand-up)",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "future_announced",
+        "dates_display": "3 January 2027",
+        "venue": "Editör Pub",
+        "description": "Yusuf Bilal Altıntaş’s stand-up show ‘Entel Maganda’ takes place at Editör Pub on 3 January 2027. The show time and ticket details will be announced on the sales page.",
+        "url": "https://eventpal.co/duzce/etkinlikler/yusuf-bilal-altintas-entel-maganda-stand-up--DL76P63J",
+        "end_date": "2027-01-03"
+      },
+      {
+        "id": "81-events-012",
+        "title": "Miray Akovalıgil: What If There’s Nothing Wrong with Me?",
+        "district": "Düzce Merkez",
+        "type": "kültür",
+        "status": "past",
+        "dates_display": "9 December 2026",
+        "venue": "Düzce Culture Centre, Celil Yağız Stage",
+        "description": "Miray Akovalıgil’s show was performed at the Celil Yağız Stage of the Düzce Culture Centre on 9 December 2026. The dated record does not mean the show is on again next season.",
+        "url": "https://eventpal.co/duzce/etkinlikler/miray-akovaligil-ya-bende-bir-sey-yoksa--TDzYp6d7"
+      },
+      {
+        "id": "81-events-013",
+        "title": "20th Akçakoca Palamut Bridge Festival",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "10-11 October 2026",
+        "venue": "Akçakoca",
+        "description": "The 20th Akçakoca Palamut Bridge Festival, listed in the Turkish Bridge Federation calendar, was held on 10-11 October 2026. Venue and programme details were published in the organisers’ announcements.",
+        "url": "https://tbricfed.org.tr/takvim/20-akcakoca-palamut-bric-festivali"
+      },
+      {
+        "id": "81-events-014",
+        "title": "2nd Akçakoca International Watercolour Festival",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "2-6 October 2026",
+        "venue": "Akçakoca, Konuralp Ancient Theatre, Efteni Lake and Korugöl",
+        "description": "Organised by the Akçakoca Tourism Promotion Association, the 2nd International Watercolour Festival opened on 2 October 2026 and ran for five days. Eighty-one painters from 16 countries took part; the Konuralp leg included painting at the ancient theatre and Efteni Lake.",
+        "url": "https://www.duzce.bel.tr/haber/antik-tiyatro-dunyaca-unlu-suluboya-ressamlarini-agirladi"
+      },
+      {
+        "id": "81-events-015",
+        "title": "PETLAS 2026 Turkish Off-Road Championship – Düzce Round",
+        "district": "Kaynaşlı",
+        "type": "spor",
+        "status": "past",
+        "dates_display": "12-14 June 2026",
+        "venue": "Yaylagöl Pond and Sarıçökek village, Kaynaşlı",
+        "description": "The third round of the PETLAS 2026 Turkish Off-Road Championship in the TOSFED calendar was held in Kaynaşlı on 12-14 June 2026. Eighteen vehicles and 36 competitors took part in the endurance stage around Yaylagöl Pond and the spectator stage at Sarıçökek.",
+        "url": "https://www.tosfed.org.tr/kaynaslida-heyecan-dolu-hafta-sonu"
+      },
+      {
+        "id": "81-events-016",
+        "title": "Düzce Science Festival",
+        "district": "Düzce Merkez",
+        "type": "aile",
+        "status": "past",
+        "dates_display": "24-26 September 2026",
+        "venue": "Düzce Science Centre",
+        "description": "Hosted by the Düzce Municipality Science Centre, the Düzce Science Festival was held on 24-26 September 2026. The three-day programme included workshops, science shows, exhibition areas and a public day.",
+        "url": "https://duzce.bel.tr/haber/duzce-bilim-senligi-basliyor"
+      },
+      {
+        "id": "81-events-017",
+        "title": "Hazelnut Harvest Celebration",
+        "district": "Çilimli",
+        "type": "festival",
+        "status": "past",
+        "dates_display": "18 August 2026",
+        "venue": "Mahirağa neighbourhood, Çilimli",
+        "description": "The start of the 2026 hazelnut harvest was celebrated with a Hazelnut Harvest Celebration in Mahirağa, Çilimli, on 18 August 2026. The programme included folk dances, stalls and a symbolic harvest.",
+        "url": "https://duzce.tarimorman.gov.tr/Haber/1532/Cilimlide-Findik-Hasat-Senligi-Duzenlendi"
+      },
+      {
+        "id": "81-events-018",
+        "title": "Kardüz Highland Festival",
+        "district": "Gölyaka",
+        "type": "festival",
+        "status": "recurring",
+        "dates_display": "New date not announced",
+        "venue": "Kardüz Plateau, Gölyaka",
+        "description": "Organised by Gölyaka Municipality, the Kardüz Highland Festival appears in the Provincial Culture and Tourism Directorate records as a festival traditionally held in the first week of August. A date for the next edition has not been announced; past dates are not upcoming programmes.",
+        "url": "https://duzce.ktb.gov.tr/TR-213269/karduz-yayla-senligi.html"
+      },
+      {
+        "id": "81-events-019",
+        "title": "Akçakoca Anchovy Festival",
+        "district": "Akçakoca",
+        "type": "festival",
+        "status": "recurring",
+        "dates_display": "New date not announced",
+        "venue": "Çuhallı Bazaar and Kumsal Street, Akçakoca",
+        "description": "A traditional festival held in Akçakoca during the anchovy season; previous editions included public concerts and fish served to visitors. Until Akçakoca Municipality announces the next date, this record is not an upcoming event.",
+        "url": "https://akcakoca.bel.tr/"
+      }
+    ],
+    "seo": {
+      "title": "Düzce Events and Experiences | Hello My Türkiye",
+      "description": "Rafting, plateau camps, Akçakoca water sports, motorsport, festivals and stage programmes in Düzce: dated events and year-round experiences."
+    },
+    "experience_sections": [
+      {
+        "title": "Upcoming Programmes in Düzce",
+        "tag": "CURRENT PROGRAMMES",
+        "paragraphs": [
+          "Stage programmes in Düzce cluster mainly at the Düzce Municipality Culture Centre and its Celil Yağız Stage, while children’s workshops are run by the Düzce Science Centre and Children’s University. The dated records below reflect announced programmes; check each event page for tickets, times and age limits."
+        ],
+        "links": [
+          [
+            "Düzce event tickets",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "Düzce Municipality",
+            "https://duzce.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "title": "Festivals, Celebrations and the Local Calendar",
+        "tag": "LOCAL TRADITIONS",
+        "paragraphs": [
+          "Hıdırellez celebrations, highland gatherings, the hazelnut harvest and Akçakoca’s coastal festivals make up Düzce’s local calendar. The Provincial Culture and Tourism Directorate’s festival list has separate entries for Çilimli, Gölyaka, Gümüşova, Yığılca and the central district. Follow municipal announcements for new dates; do not treat past dates as upcoming programmes."
+        ],
+        "links": [
+          [
+            "Festivals and celebrations",
+            "https://duzce.ktb.gov.tr/TR-70713/festival-ve-senlikler.html"
+          ],
+          [
+            "Düzce Municipality",
+            "https://duzce.bel.tr/"
+          ]
+        ]
+      },
+      {
+        "title": "Culture, Art and the Stage",
+        "tag": "STAGE & ART",
+        "paragraphs": [
+          "The main hall of the Düzce Municipality Culture Centre and the Celil Yağız Stage are the principal addresses for theatre, stand-up and concerts. At the Konuralp Museum, finds from Prusias ad Hypium, the ancient theatre and the city walls shape a daytime route. Check the evening programme in advance; tickets for some shows sell out weeks ahead."
+        ],
+        "links": [
+          [
+            "Tickets and programmes",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "History and Culture",
+            "?hmt_konu=history"
+          ]
+        ]
+      },
+      {
+        "title": "Hiking, Photography and Nature Watching",
+        "tag": "GREEN ROUTES",
+        "paragraphs": [
+          "According to the Düzce Walking Trails booklet, the Akçakoca–Aktaş Waterfall trail is 10 km of moderate difficulty, Altınçay–Çayağzı is 11 km, the Kaynaşlı Topuk–Eğrelti–Yeniyurt–Sinekli–Abant route is 18 km, and the Dokuzdeğirmen–Melenağzı route is 24 km. The Aktaş trail may require walking in the stream; bring waterproof shoes.",
+          "Efteni Lake hosts more than 150 migratory bird species. Güzeldere and Samandere waterfalls are good autumn photography stops, while the Akçakoca coast is a sunset favourite. Set out early and check the weather."
+        ],
+        "links": [
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ],
+          [
+            "Düzce Provincial Culture and Tourism",
+            "https://duzce.ktb.gov.tr/"
+          ]
+        ],
+        "audience": "Walkers, photographers and birdwatchers."
+      },
+      {
+        "title": "Plateaus, Camping and Caravans",
+        "tag": "TENT & CARAVAN",
+        "paragraphs": [
+          "Topuk, Güzeldere, Kardüz, Torkul and the Hasanlar area offer different options for tents and caravans; Güzeldere Nature Park has a paid campsite and cottages, and there are coastal camps around Akçakoca. Facilities are not the same everywhere: ask about water, electricity, toilets and phone signal before setting off.",
+          "Plateau roads are winding and difficult in winter. Altitude makes even summer nights cool; bring a warm sleeping bag and a torch."
+        ],
+        "links": [
+          [
+            "Accommodation",
+            "?hmt_konu=accommodation"
+          ],
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Tent, caravan and cool highland seekers."
+      },
+      {
+        "title": "Akçakoca: Sea, Water Sports and Coast",
+        "tag": "SEA & WATER SPORTS",
+        "paragraphs": [
+          "Akçakoca is the only Düzce district on the sea; its roughly 35-kilometre coastline links beaches, cliffs and coves. The C-47 aircraft sunk 29 metres deep off Kalkın village in 2009 is one of the artificial reefs used by divers.",
+          "For sailing, SUP, jet ski and flyboard, check which operators are open and what the weather is doing. Follow authorised swimming areas and lifeguard notices."
+        ],
+        "links": [
+          [
+            "Sea and Beaches",
+            "?hmt_konu=beaches"
+          ],
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Those who want to swim, dive and spend time on the coast."
+      },
+      {
+        "title": "Rafting: the Melen River and Dokuzdeğirmen",
+        "tag": "RIVER & ADVENTURE",
+        "paragraphs": [
+          "From Dokuzdeğirmen in Cumayeri district, the Büyük Melen offers a rafting stretch of about 12-13 kilometres. The route is graded 3+, and boats, helmets and life jackets are supplied by authorised operators. The season usually runs from February to October; spring water levels are higher.",
+          "The village takes its name from the nine watermills on the Melen. The ancient plane tree in the village square and the old houses are worth a short walk before or after rafting. Book ahead and ask the operator about the current season, timings and safety conditions."
+        ],
+        "links": [
+          [
+            "Melenci Rafting",
+            "https://www.melencirafting.com/"
+          ],
+          [
+            "Melen Macera Rafting",
+            "https://www.melenmacerarafting.com/"
+          ],
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "First-time rafters and anyone looking for movement in nature."
+      },
+      {
+        "title": "Local Food Experiences",
+        "tag": "GASTRONOMY",
+        "paragraphs": [
+          "Düzce’s cuisine carries the traces of migrant cultures: Circassian and Abkhaz dishes, Bosnian pastry, Georgian hinkali and a Black Sea fish table side by side. Düzce meatballs and Akçakoca melengücceği received geographical indications in 2017, Konuralp rice in 2019.",
+          "Hazelnuts, chestnut honey and Yığılca honey can be bought in the markets. In Akçakoca, mancar pide and melengücceği; in the centre, Düzce meatballs and şıra; in Yığılca, honey producers are natural stops along the route."
+        ],
+        "links": [
+          [
+            "Restaurants",
+            "?hmt_konu=restaurants"
+          ],
+          [
+            "Shopping",
+            "?hmt_konu=shopping"
+          ]
+        ],
+        "audience": "Travellers following local cuisine and market produce."
+      },
+      {
+        "title": "Düzce for Families with Children",
+        "tag": "FAMILY & CHILDREN",
+        "paragraphs": [
+          "The Düzce Science Centre offers free children’s workshops in robotics, coding, mathematics and space-aviation; the Zero Waste Toy Museum and Children’s University in the same complex run further workshops. Recreation areas such as Gırgın Meadow in Kaynaşlı, Cumayanı in Akçakoca and Dereköy in Gümüşova suit family picnics.",
+          "Call the centre to register for workshops; capacity is limited and programmes vary by age group."
+        ],
+        "links": [
+          [
+            "Düzce Municipality",
+            "https://duzce.bel.tr/"
+          ],
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ]
+        ],
+        "audience": "Families looking for things to do with children."
+      },
+      {
+        "title": "Motorsport and Off-Road",
+        "tag": "MOTOR & TRACK",
+        "paragraphs": [
+          "The Kaynaşlı Motorsport Centre opened in 2015 within Darıyeri Hasanbey village and hosts motocross, enduro, ATV, off-road and mountain-bike races. Traditional off-road events are organised at Yörükler Plateau and Kocayayla.",
+          "Check TOSFED and Kaynaşlı Municipality announcements for the race calendar. Spectator areas and access can change from event to event."
+        ],
+        "links": [
+          [
+            "TOSFED race calendar",
+            "https://www.tosfed.org.tr/"
+          ],
+          [
+            "Kaynaşlı Municipality",
+            "https://www.kaynasli.bel.tr/"
+          ]
+        ],
+        "audience": "Motorsport spectators and off-road enthusiasts."
+      },
+      {
+        "title": "Evenings in Düzce",
+        "tag": "EVENING & STAGE",
+        "paragraphs": [
+          "There are two different Düzce evenings: theatre, stand-up and concerts at the Culture Centre in the centre, or a walk and sunset around the harbour in Akçakoca. Plan your return transport in advance after a ticketed show."
+        ],
+        "links": [
+          [
+            "Event tickets",
+            "https://www.bubilet.com.tr/duzce"
+          ],
+          [
+            "Transport",
+            "?hmt_konu=transport"
+          ]
+        ]
+      },
+      {
+        "title": "Düzce by Season",
+        "tag": "SPRING · SUMMER · AUTUMN · WINTER",
+        "paragraphs": [
+          "Plan Düzce’s river, plateau and coastal experiences around the season and the programmes that have actually been announced."
+        ],
+        "links": [
+          [
+            "Places to Visit",
+            "?hmt_konu=places"
+          ],
+          [
+            "Sea and Beaches",
+            "?hmt_konu=beaches"
+          ]
+        ],
+        "seasons": [
+          "Spring: waterfalls are full; watch for slippery ground and weather on walks.",
+          "Summer: the Akçakoca coast, highland festivals and rafting season; book early.",
+          "Autumn: colour around Güzeldere and Samandere; birdwatching time at Efteni.",
+          "Winter: stage programmes in the centre, Science Centre workshops and indoor culture routes."
+        ]
+      }
+    ],
+    "more_title": "More Experiences to Enjoy in Düzce"
+  }
+}

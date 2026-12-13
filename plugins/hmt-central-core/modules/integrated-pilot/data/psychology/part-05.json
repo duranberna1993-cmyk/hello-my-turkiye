@@ -1,0 +1,107 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "psychology",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Ruh Sağlığı ve Psikososyal Destek Rehberi",
+        "summary": "Zonguldak’ta ruh sağlığı desteği için resmî kurumları ve randevu kanallarını bulun.",
+        "content": "Zonguldak’ta ruh sağlığı desteği arıyorsanız kamu hastanelerinin ilgili polikliniklerini İl Sağlık Müdürlüğü ve MHRS üzerinden inceleyebilirsiniz. Başvuruyu planlarken kurumdan hangi birimin yaş grubunuza ve başvuru ihtiyacınıza uygun olduğunu öğrenin.\n\nAtatürk Devlet Hastanesinin Toplum Ruh Sağlığı Merkezi, kurumun açıkladığı belirli takip ve destek hizmetleri için ayrı bir başvuru noktasıdır. Başvuru koşullarını ve uygunluğu merkezin kendi sayfasından veya kurumdan kontrol edin.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/",
+          "https://zonguldakataturkdh.saglik.gov.tr/TR-1490830/toplum-ruh-sagligi-merkezi-site-ek-bina.html",
+          "https://mhrs.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Uygun hizmeti arayın",
+            "paragraphs": [
+              "Hizmeti araştırırken yaş grubu, başvuru konusu ve görüşme biçimi hakkında bilgi isteyin. Kurumun ilgili birimiyle iletişime geçerek randevu kanalını, yüz yüze ya da çevrim içi görüşme seçeneğini ve varsa yönlendirme gerekliliğini öğrenin."
+            ]
+          },
+          {
+            "heading": "Görüşme düzeni",
+            "paragraphs": [
+              "İlk görüşmeyi planlarken uzmanın çalışma alanı, görüşme süresi, ücret, iptal ve gizlilik koşullarını sorun. Çocuk ve ergenler için ebeveynin katılımı veya ön görüşme istenip istenmediğini kurumdan öğrenin."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Mental Health and Psychosocial Support in Zonguldak",
+        "summary": "Find official mental health services and appointment channels in Zonguldak.",
+        "content": "If you are looking for mental health support in Zonguldak, use the provincial health directorate and MHRS to find relevant public outpatient services. Contact the provider to ask which department handles your age group and reason for referral.\n\nThe Atatürk State Hospital Community Mental Health Centre is a separate service for specific follow-up and support needs described by the hospital. Check its official page or contact the hospital about eligibility and access.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/",
+          "https://zonguldakataturkdh.saglik.gov.tr/TR-1490830/toplum-ruh-sagligi-merkezi-site-ek-bina.html",
+          "https://mhrs.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Find a service that fits",
+            "paragraphs": [
+              "When comparing services, ask which age groups they see, whether they address your reason for seeking support and how sessions are offered. Ask the relevant team how to book, whether it offers in-person or remote appointments and whether referral is required."
+            ]
+          },
+          {
+            "heading": "Arranging a first session",
+            "paragraphs": [
+              "Ask about the professional’s area of practice, session length, fees, cancellation and privacy arrangements. For children and teenagers, check whether a parent needs to attend or take part in an initial discussion."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

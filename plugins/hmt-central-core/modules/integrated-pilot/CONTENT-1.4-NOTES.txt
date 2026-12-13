@@ -1,0 +1,7 @@
+HMT 1.4: Zonguldak kaynakli taslak icerik ilk aktarim
+- Tarih & Kultur / TR: 1 taslak
+- Hakkinda / TR: 1 taslak
+- Kaynaklar: Zonguldak Kultur ve Turizm Mudurlugu, Belediye, AFAD IRAP
+- Onayli icerik: 0. Taslaklar ziyaretciye gosterilmemelidir.
+- Bu paket canli WordPress'e kurulmak icin hazir degildir.
+- .json.bak yedekleri paketten cikartilmistir; WordPress verileri degistirilmemistir.

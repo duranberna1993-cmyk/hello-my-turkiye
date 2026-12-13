@@ -1,0 +1,25 @@
+/* HMT Central Design Library 1.6.0. Applies ONLY to data-marked cards and headings.
+ * No rules on global H1/H2, business cards, legal pages or existing beach decks. */
+.hmt-ds-motif{position:relative;isolation:isolate;}
+.hmt-ds-motif::before{content:"";display:inline-block;vertical-align:middle;width:52px;height:52px;flex-shrink:0;margin-right:11px;background-image:var(--hmt-ds-icon);background-position:center;background-size:contain;background-repeat:no-repeat;opacity:.90;filter:drop-shadow(0 2px 2px rgba(95,37,58,.06));}
+.hmtmotion__discover-card .hmt-ds-motif::before{width:39px;height:39px;margin-right:8px;}
+.hmt-ds-motion{--hmt-ds-rotate:0deg;--hmt-ds-transform:none;--hmt-ds-delay:0ms;transform-origin:center bottom;transition:transform 460ms cubic-bezier(.18,.8,.2,1),box-shadow 460ms ease;will-change:auto;}
+.hmt-ds-motion img{transition:transform 540ms cubic-bezier(.2,.8,.25,1),filter 440ms ease;transform-origin:center center;}
+.hmt-ds-motion:is(:hover,:focus-visible,:focus-within) img{transform:var(--hmt-ds-transform,scale(1.035));filter:saturate(1.10)}
+.hmt-ds-motion[data-hmt-ds-motion="fan"]{--hmt-ds-transform:rotate(-3deg) scale(1.055)}
+.hmt-ds-motion[data-hmt-ds-motion="deck"]{--hmt-ds-transform:translateX(8px) rotate(3deg) scale(1.04)}
+.hmt-ds-motion[data-hmt-ds-motion="tilt"]{--hmt-ds-transform:perspective(650px) rotateY(-9deg) scale(1.03)}
+.hmt-ds-motion[data-hmt-ds-motion="lift"]{--hmt-ds-transform:translateY(-12px) scale(1.04)}
+.hmt-ds-motion[data-hmt-ds-motion="zoom"]{--hmt-ds-transform:scale(1.13)}
+.hmt-ds-motion[data-hmt-ds-motion="slide-left"]{--hmt-ds-transform:translateX(-12px) scale(1.05)}
+.hmt-ds-motion[data-hmt-ds-motion="slide-right"]{--hmt-ds-transform:translateX(12px) scale(1.05)}
+.hmt-ds-motion[data-hmt-ds-motion="float"]{--hmt-ds-transform:translateY(-7px) rotate(-2deg) scale(1.045)}
+.hmt-ds-motion[data-hmt-ds-motion="flip"]{--hmt-ds-transform:perspective(800px) rotateY(12deg) scale(1.035)}
+.hmt-ds-motion[data-hmt-ds-motion="orbit"]{--hmt-ds-transform:rotate(6deg) scale(1.07)}
+.hmt-ds-motion[data-hmt-ds-motion="skew"]{--hmt-ds-transform:skewX(-2deg) scale(1.035)}
+.hmt-ds-motion[data-hmt-ds-motion="rise"]{--hmt-ds-transform:translateY(-16px) scale(1.03)}
+.hmt-ds-motion[data-hmt-ds-motion="swing"]{--hmt-ds-transform:rotate(4deg) translateY(-4px) scale(1.03)}
+.hmt-ds-motion[data-hmt-ds-motion="parallax"]{--hmt-ds-transform:translateY(9px) scale(1.09)}
+.hmt-ds-motion[data-hmt-ds-motion="glide"]{--hmt-ds-transform:translate(-9px,-7px) rotate(-1deg) scale(1.04)}
+@media (prefers-reduced-motion:reduce){.hmt-ds-motion,.hmt-ds-motion img{transition:none!important;transform:none!important}.hmt-ds-motion:is(:hover,:focus-visible,:focus-within) img{transform:none!important;filter:none!important}}
+@media(max-width:650px){.hmt-ds-motif::before{width:38px;height:38px;margin-right:7px}.hmtmotion__discover-card .hmt-ds-motif::before{width:32px;height:32px}}

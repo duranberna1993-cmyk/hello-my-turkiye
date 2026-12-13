@@ -1,0 +1,2377 @@
+{
+    "schema": 1,
+    "city": "duzce",
+    "names": {
+        "tr": "Düzce",
+        "en": "Duzce"
+    },
+    "planner": {
+        "aria": {
+            "tr": "Düzce kişisel tatil planlayıcısı",
+            "en": "Düzce personal holiday planner"
+        },
+        "kicker": {
+            "tr": "DÜZCE",
+            "en": "DÜZCE"
+        },
+        "intro_title": {
+            "tr": "Düzce’de tatil, <em>senin temponda.</em>",
+            "en": "Discover Düzce <em>at your own pace.</em>"
+        },
+        "intro_lead": {
+            "tr": "Konuralp’in taş sokaklarından Efteni’nin su manzarasına, Akçakoca’nın gün batımından yüksek yaylalara… Bir gününüz de olsa otuz gününüz de, Düzce’yi kendi temponuzda keşfedin.",
+            "en": "From the ancient stones of Konuralp to Lake Efteni, from sunsets in Akçakoca to high mountain plateaus, discover Düzce at your own pace, whether you have one day or thirty."
+        }
+    },
+    "layout": {
+        "kicker": {
+            "tr": "BİR GÜN DE OLUR, OTUZ GÜN DE",
+            "en": "ONE DAY OR THIRTY"
+        },
+        "title": {
+            "tr": "Tatil Planlayıcı · Düzce",
+            "en": "Holiday Planner · Duzce"
+        },
+        "lead": {
+            "tr": "Konuralp’in taş sokaklarından Efteni’nin su manzarasına, Akçakoca’nın gün batımından yüksek yaylalara… Bir gününüz de olsa otuz gününüz de, Düzce’yi kendi temponuzda keşfedin.",
+            "en": "From the ancient stones of Konuralp to Lake Efteni, from sunsets in Akçakoca to high mountain plateaus, discover Düzce at your own pace, whether you have one day or thirty."
+        },
+        "prefixes": {
+            "tr": [
+                "YOLA ÇIKMADAN:",
+                "BİR GÜN:",
+                "İKİ ÜÇ GÜN:",
+                "AİLE VE DOĞA:",
+                "KONAKLAMA VE LEZZET:"
+            ],
+            "en": [
+                "BEFORE YOU GO:",
+                "ONE DAY:",
+                "TWO OR THREE DAYS:",
+                "FAMILY AND NATURE:",
+                "STAYS AND FLAVOURS:"
+            ]
+        },
+        "labels": {
+            "tr": [
+                "Yola çıkmadan önce",
+                "Bir gününüz varsa",
+                "İki üç güne ne sığar?",
+                "Çocuklarla ve doğada",
+                "Nerede kalmalı, ne tatmalı?"
+            ],
+            "en": [
+                "Before you set off",
+                "If you have one day",
+                "Two or three days",
+                "Families and the outdoors",
+                "Where to stay and what to taste"
+            ]
+        },
+        "route_titles": {
+            "tr": [
+                "Bir günü bir hikâyeye ayırın",
+                "Yolculuğa değil, keşfe zaman bırakın"
+            ],
+            "en": [
+                "Give each day its own story",
+                "Leave time for discovery, not just driving"
+            ]
+        },
+        "tip_no_suffix": {
+            "tr": " / SEYAHAT REHBERİ",
+            "en": " / TRAVEL GUIDE"
+        },
+        "district_kicker": {
+            "tr": "İLÇELERİ KEŞFET",
+            "en": "EXPLORE THE DISTRICTS"
+        },
+        "premium": {
+            "schema": 1,
+            "hero_image_id": 10548,
+            "hero_alt": {
+                "tr": "Düzce doğa manzarası",
+                "en": "Landscape in Düzce"
+            },
+            "featured_title": {
+                "tr": "Düzce’de dört unutulmaz keşif",
+                "en": "Four memorable discoveries in Düzce"
+            },
+            "featured_lead": {
+                "tr": "Kendinize dört ayrı gün ayırın; antik kentten ormana, yer altından Karadeniz kıyısına Düzce’nin farklı yüzleriyle tanışın.",
+                "en": "Give yourself four distinct days, from ancient ruins to forests, underground wonders and the Black Sea."
+            },
+            "featured": [
+                {
+                    "place_id": "81-places-045",
+                    "image_id": 1005,
+                    "title": {
+                        "tr": "Konuralp’in taşlarına kulak verin",
+                        "en": "Listen to the ancient stones of Konuralp"
+                    },
+                    "district": {
+                        "tr": "Merkez · Tarih ve kültür",
+                        "en": "Central district · History and culture"
+                    },
+                    "description": {
+                        "tr": "Konuralp’in antik tiyatrosunun taş sıralarında geçmişin izlerini keşfedin. Bir zamanlar kentin kalbinin attığı bu yerde, Düzce’nin yalnızca ormanlardan ibaret olmadığını hissedeceksiniz. Çarşıda Konuralp pirinciyle hazırlanan bir yemekle geziyi tamamlayın.",
+                        "en": "Discover the traces of the past in the stone seats of Konuralp’s ancient theatre. This historic heart of the city reveals a different side of Düzce. Finish the outing with a local meal featuring Konuralp rice."
+                    },
+                    "route": {
+                        "tr": "Merkez → Konuralp Antik Kenti → Antik Tiyatro → Konuralp Gazi Türbesi",
+                        "en": "Central Düzce → ancient city → ancient theatre → Konuralp Gazi Tomb"
+                    },
+                    "access": {
+                        "tr": "Merkezden Konuralp yönüne özel araç veya yerel ulaşım; kazı alanındaki açık bölümleri tercih edin.",
+                        "en": "Travel towards Konuralp by car or local transport; use the open visitor areas."
+                    },
+                    "duration": {
+                        "tr": "Yarım gün",
+                        "en": "Half day"
+                    },
+                    "experience": {
+                        "tr": "Tarih, fotoğraf, şehir keşfi",
+                        "en": "History, photography, city exploration"
+                    },
+                    "destination": "Prusias ad Hypium Antik Kenti, Konuralp, Düzce, Türkiye",
+                    "alt": {
+                        "tr": "Prusias ad Hypium Antik Kenti",
+                        "en": "Prusias ad Hypium Antik Kenti"
+                    }
+                },
+                {
+                    "place_id": "81-places-001",
+                    "image_id": 10546,
+                    "title": {
+                        "tr": "Güzeldere’de suyun peşine düşün",
+                        "en": "Follow the water at Güzeldere"
+                    },
+                    "district": {
+                        "tr": "Gölyaka · Doğa ve şelale",
+                        "en": "Gölyaka · Nature and waterfall"
+                    },
+                    "description": {
+                        "tr": "Ormanın içinden yükselen çağlayan sesi sizi şelalenin seyir noktalarına davet eder. Yürüyüşü aceleye getirmeden, ağaçların arasından süzülen ışığı ve suyun serinliğini keşfedin. Vaktiniz varsa Gölyaka’da ikinci bir gün Efteni Gölü’ne ayırın.",
+                        "en": "The roar of water draws you through the trees towards the waterfall viewpoints. Take your time with the light filtering through the forest and the cool air. If you have another day in Gölyaka, save it for Lake Efteni."
+                    },
+                    "route": {
+                        "tr": "Gölyaka → Güzeldere Tabiat Parkı → seyir noktaları",
+                        "en": "Gölyaka → Güzeldere Nature Park → viewpoints"
+                    },
+                    "access": {
+                        "tr": "Gölyaka üzerinden karayoluyla; rahat yürüyüş ayakkabısı alın, merdiven ve eğimli zeminleri hesaba katın.",
+                        "en": "Approach by road through Gölyaka; bring walking shoes and allow for steps and sloping terrain."
+                    },
+                    "duration": {
+                        "tr": "Yarım veya tam gün",
+                        "en": "Half or full day"
+                    },
+                    "experience": {
+                        "tr": "Orman yürüyüşü, fotoğraf, piknik",
+                        "en": "Woodland walks, photography, picnics"
+                    },
+                    "destination": "Güzeldere Şelalesi Tabiat Parkı, Gölyaka, Düzce, Türkiye",
+                    "alt": {
+                        "tr": "Güzeldere Şelalesi Tabiat Parkı",
+                        "en": "Güzeldere Şelalesi Tabiat Parkı"
+                    }
+                },
+                {
+                    "place_id": "81-places-027",
+                    "image_id": 1018,
+                    "title": {
+                        "tr": "Sarıkaya’nın yer altı dünyası",
+                        "en": "The underground world of Sarıkaya"
+                    },
+                    "district": {
+                        "tr": "Yığılca · Doğal miras",
+                        "en": "Yığılca · Natural heritage"
+                    },
+                    "description": {
+                        "tr": "Düzce’nin yemyeşil ormanlarından bambaşka bir dünyaya geçmek isteyenler için Sarıkaya’nın kaya oluşumları unutulmaz bir keşif fırsatı sunar. Mağaranın ziyarete açık düzenlenmiş bölümünü gezin, ardından Yığılca’da yöresel tatlara zaman ayırın.",
+                        "en": "For a different world beyond Düzce’s green forests, discover Sarıkaya’s remarkable rock formations. Visit the designated section when open, then take time for local flavours in Yığılca."
+                    },
+                    "route": {
+                        "tr": "Yığılca → Sarıkaya Mağarası → Yığılca merkez",
+                        "en": "Yığılca → Sarıkaya Cave → central Yığılca"
+                    },
+                    "access": {
+                        "tr": "Yığılca üzerinden karayolu; ziyaret açıklığını öğrenin. Kapalı bölümlere girmeyin.",
+                        "en": "Approach by road via Yığılca; confirm opening and stay out of closed sections."
+                    },
+                    "duration": {
+                        "tr": "Yarım gün",
+                        "en": "Half day"
+                    },
+                    "experience": {
+                        "tr": "Jeoloji, fotoğraf, doğa",
+                        "en": "Geology, photography, nature"
+                    },
+                    "destination": "Sarıkaya Mağarası, Yığılca, Düzce, Türkiye",
+                    "alt": {
+                        "tr": "Sarıkaya Mağarası",
+                        "en": "Sarıkaya Mağarası"
+                    }
+                },
+                {
+                    "place_id": "81-places-050",
+                    "image_id": 10547,
+                    "title": {
+                        "tr": "Akçakoca: Karadeniz’e açılan hikâye",
+                        "en": "Akçakoca: a story opening onto the Black Sea"
+                    },
+                    "district": {
+                        "tr": "Akçakoca · Deniz ve tarih",
+                        "en": "Akçakoca · Sea and history"
+                    },
+                    "description": {
+                        "tr": "Kale çevresinden Karadeniz’in ufkuna bakın, sonra Akçakoca’nın merkez camisini ve tarihî Yukarı Mahalle sokaklarını keşfedin. Akşamı sahilde bir yürüyüş ve mevsimlik balıkla tamamlamak, bu kıyı şehrini tanımanın en güzel yollarından biri.",
+                        "en": "Look out over the Black Sea from around the castle, then explore the central mosque and the historic streets of Yukarı Mahalle. Finish with a waterfront stroll and seasonal fish for a memorable introduction to this coastal town."
+                    },
+                    "route": {
+                        "tr": "Akçakoca → Ceneviz Kalesi → Merkez Camii → Yukarı Mahalle",
+                        "en": "Akçakoca → Genoese Castle → Central Mosque → Yukarı Mahalle"
+                    },
+                    "access": {
+                        "tr": "Akçakoca’ya karayolu veya ilçe ulaşımı; kale çevresindeki açık bölümlerden başlayın.",
+                        "en": "Reach Akçakoca by road or district transport; start with the open areas around the castle."
+                    },
+                    "duration": {
+                        "tr": "Tam gün",
+                        "en": "Full day"
+                    },
+                    "experience": {
+                        "tr": "Sahil, kültür, yöresel lezzetler",
+                        "en": "Coast, culture, local flavours"
+                    },
+                    "destination": "Ceneviz Kalesi, Akçakoca, Düzce, Türkiye",
+                    "alt": {
+                        "tr": "Ceneviz Kalesi",
+                        "en": "Ceneviz Kalesi"
+                    }
+                }
+            ],
+            "late_title": {
+                "tr": "Tatilinizi güzelleştiren küçük ayrıntılar",
+                "en": "Small details for a better holiday"
+            },
+            "faq_title": {
+                "tr": "Yola çıkmadan önce",
+                "en": "Before you go"
+            },
+            "warning": {
+                "tr": "Yayla ve şelale yolları hava durumuna göre değişebilir. Deniz koşullarını, açık ziyaret alanlarını ve rezervasyonları yolculuktan önce öğrenin. Rafting için yetkili işletme seçin.",
+                "en": "Highland and waterfall roads can change with the weather. Check sea conditions, open visitor areas and bookings before travelling. Use an authorised rafting operator."
+            },
+            "faq": [
+                {
+                    "q": {
+                        "tr": "Düzce’yi gezmek için kaç gün ayırmalıyım?",
+                        "en": "How many days should I spend in Düzce?"
+                    },
+                    "a": {
+                        "tr": "Üç gün Konuralp, Gölyaka ve Akçakoca’yı tanımak için güzel bir başlangıç. Yığılca, yaylalar ve Melen için ek günler ayırın.",
+                        "en": "Three days is a good start for Konuralp, Gölyaka and Akçakoca. Allow extra days for Yığılca, the highlands and the Melen."
+                    }
+                },
+                {
+                    "q": {
+                        "tr": "Çocuklarla hangi rota daha rahat olur?",
+                        "en": "Which routes are easier with children?"
+                    },
+                    "a": {
+                        "tr": "Konuralp’in açık alanları, Akçakoca sahil bandı ve şehir parkları daha kısa molalarla planlanabilir. Şelale ve yaylalarda zemine ve hava durumuna göre seçim yapın.",
+                        "en": "Open areas in Konuralp, the Akçakoca waterfront and city parks can be planned with short breaks. Choose waterfall and highland outings according to terrain and weather."
+                    }
+                },
+                {
+                    "q": {
+                        "tr": "Her gece Düzce Merkez’e dönmem gerekir mi?",
+                        "en": "Do I have to return to central Düzce every night?"
+                    },
+                    "a": {
+                        "tr": "Hayır. Akçakoca ve diğer ilçelerdeki uygun konaklama seçeneklerini araştırıp ertesi günün rotasına yakın kalabilirsiniz.",
+                        "en": "No. Look for suitable lodging near the next day’s route in Akçakoca or other districts."
+                    }
+                },
+                {
+                    "q": {
+                        "tr": "Plan gerçek yol süresi veya rezervasyon gösteriyor mu?",
+                        "en": "Does the plan show actual journey times or bookings?"
+                    },
+                    "a": {
+                        "tr": "Hayır. Saatler öneridir; yol tarifi bağlantılarından gerçek güzergâhı, işletmelerden fiyat ve müsaitliği öğrenin.",
+                        "en": "No. Times are suggestions; use directions for the actual route and check prices and availability with providers."
+                    }
+                }
+            ]
+        }
+    },
+    "keywords": {
+        "tr": {
+            "food": [
+                "lezzet",
+                "pazar",
+                "çarşı",
+                "mutfak",
+                "köfte",
+                "tatları",
+                "alışveriş"
+            ],
+            "nature": [
+                "şelale",
+                "orman",
+                "yayla",
+                "mağara",
+                "göl",
+                "çayır"
+            ],
+            "sea": [
+                "sahil",
+                "plaj",
+                "deniz",
+                "kıyı",
+                "yalıyar",
+                "gün batımı"
+            ],
+            "history": [
+                "antik",
+                "müze",
+                "kale",
+                "tarih",
+                "cami",
+                "türbe"
+            ],
+            "adventure": [
+                "kanyon",
+                "şelale",
+                "mağara",
+                "yürüyüş",
+                "rafting",
+                "motor",
+                "melen"
+            ],
+            "photo": [
+                "manzara",
+                "gün batımı",
+                "fotoğraf",
+                "kale",
+                "sahil",
+                "göl"
+            ],
+            "food_interest": [
+                "lezzet",
+                "pazar",
+                "çarşı",
+                "mutfak",
+                "köfte",
+                "tatları",
+                "alışveriş"
+            ]
+        },
+        "en": {
+            "food": [
+                "flavours",
+                "market",
+                "food",
+                "cuisine"
+            ],
+            "nature": [
+                "waterfall",
+                "forest",
+                "plateau",
+                "cave",
+                "lake"
+            ],
+            "sea": [
+                "coast",
+                "beach",
+                "sea",
+                "cliffs",
+                "sunset"
+            ],
+            "history": [
+                "ancient",
+                "museum",
+                "castle",
+                "historic",
+                "mosque",
+                "tomb"
+            ],
+            "adventure": [
+                "canyon",
+                "waterfall",
+                "cave",
+                "walk",
+                "rafting",
+                "motorsport"
+            ],
+            "photo": [
+                "view",
+                "sunset",
+                "photo",
+                "castle",
+                "coast",
+                "lake"
+            ],
+            "food_interest": [
+                "flavours",
+                "market",
+                "food",
+                "cuisine"
+            ]
+        }
+    },
+    "areas": [
+        {
+            "key": "merkez",
+            "name": {
+                "tr": "Düzce Merkez",
+                "en": "Central Düzce"
+            }
+        },
+        {
+            "key": "golyaka",
+            "name": {
+                "tr": "Gölyaka",
+                "en": "Gölyaka"
+            }
+        },
+        {
+            "key": "kaynasli",
+            "name": {
+                "tr": "Kaynaşlı",
+                "en": "Kaynaşlı"
+            }
+        },
+        {
+            "key": "yigilca",
+            "name": {
+                "tr": "Yığılca",
+                "en": "Yığılca"
+            }
+        },
+        {
+            "key": "cumayeri",
+            "name": {
+                "tr": "Cumayeri",
+                "en": "Cumayeri"
+            }
+        },
+        {
+            "key": "cilimli",
+            "name": {
+                "tr": "Çilimli",
+                "en": "Çilimli"
+            }
+        },
+        {
+            "key": "gumusova",
+            "name": {
+                "tr": "Gümüşova",
+                "en": "Gümüşova"
+            }
+        },
+        {
+            "key": "akcakoca",
+            "name": {
+                "tr": "Akçakoca",
+                "en": "Akçakoca"
+            }
+        }
+    ],
+    "routes": [
+        {
+            "name": {
+                "tr": "Konuralp’te antik bir gün",
+                "en": "An ancient day in Konuralp"
+            },
+            "type": "culture",
+            "area": "merkez",
+            "places": {
+                "tr": [
+                    "Prusias ad Hypium Antik Kenti",
+                    "Konuralp Antik Tiyatrosu",
+                    "Konuralp Gazi Türbesi"
+                ],
+                "en": [
+                    "Prusias ad Hypium ancient city",
+                    "Konuralp ancient theatre",
+                    "Konuralp Gazi Tomb"
+                ]
+            },
+            "breakfast": {
+                "tr": "Konuralp çarşısında sıcak çay ve kahvaltı",
+                "en": "Tea and breakfast in Konuralp"
+            },
+            "lunch": {
+                "tr": "Konuralp pirinciyle hazırlanan pilav ve ev yemekleri",
+                "en": "Rice dishes made with Konuralp rice and home cooking"
+            },
+            "dinner": {
+                "tr": "Düzce köftesiyle günü tamamlayın",
+                "en": "Finish the day with Düzce meatballs"
+            },
+            "hotel": {
+                "tr": "Düzce Merkez veya Konuralp çevresinde otel",
+                "en": "A hotel in central Düzce or around Konuralp"
+            },
+            "bungalow": {
+                "tr": "Düzce çevresinde rezervasyonlu bungalov",
+                "en": "A booked bungalow around Düzce"
+            },
+            "camp": {
+                "tr": "Merkez çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near central Düzce"
+            },
+            "nature": {
+                "tr": "Beyköy ve yayla yolu çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Beyköy and the highland road"
+            },
+            "access": {
+                "tr": "Konuralp yönüne gidin; antik kent ve tiyatro çevresini yürüyerek birleştirin.",
+                "en": "Head towards Konuralp; explore the ancient city and theatre on foot."
+            }
+        },
+        {
+            "name": {
+                "tr": "Düzce: çarşı, yerel tatlar ve Melen",
+                "en": "Düzce: markets, local flavours and Melen"
+            },
+            "type": "mixed",
+            "area": "merkez",
+            "places": {
+                "tr": [
+                    "Düzce şehir merkezi ve çarşı",
+                    "Melensu Park",
+                    "Beltur Meşelik Mesire Alanı"
+                ],
+                "en": [
+                    "Central Düzce and shopping streets",
+                    "Melensu Park",
+                    "Beltur Meşelik recreation area"
+                ]
+            },
+            "breakfast": {
+                "tr": "Merkezde esnaf fırınından sıcak kahvaltılık",
+                "en": "Fresh breakfast pastries from a local bakery"
+            },
+            "lunch": {
+                "tr": "Düzce köftesi, Konuralp pirinci veya yöresel mutfak",
+                "en": "Düzce meatballs, Konuralp rice or regional cooking"
+            },
+            "dinner": {
+                "tr": "Düzce’de yöresel tatlılarla akşamı tamamlayın",
+                "en": "Finish the evening with regional desserts in Düzce"
+            },
+            "hotel": {
+                "tr": "Düzce Merkez veya Konuralp çevresinde otel",
+                "en": "A hotel in central Düzce or around Konuralp"
+            },
+            "bungalow": {
+                "tr": "Düzce çevresinde rezervasyonlu bungalov",
+                "en": "A booked bungalow around Düzce"
+            },
+            "camp": {
+                "tr": "Merkez çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near central Düzce"
+            },
+            "nature": {
+                "tr": "Beyköy ve yayla yolu çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Beyköy and the highland road"
+            },
+            "access": {
+                "tr": "Çarşıyı yürüyerek keşfedin; Melensu Park ve Muncurlu’daki Meşelik alanına ayrı araç bağlantısı planlayın.",
+                "en": "Explore the shopping streets on foot; plan separate road connections to Melensu Park and Meşelik in Muncurlu."
+            }
+        },
+        {
+            "name": {
+                "tr": "Aydınpınar: beş çağlayanın arasında",
+                "en": "Aydınpınar: among five cascades"
+            },
+            "type": "nature",
+            "area": "merkez",
+            "places": {
+                "tr": [
+                    "Aydınpınar Şelaleleri Tabiat Parkı",
+                    "Aydınpınar şelalelerinin açık seyir noktaları",
+                    "Aydınpınar orman parkuru"
+                ],
+                "en": [
+                    "Aydınpınar Waterfalls Nature Park",
+                    "Open waterfall viewpoints",
+                    "Aydınpınar woodland trail"
+                ]
+            },
+            "breakfast": {
+                "tr": "Aydınpınar yolunda kahvaltı veya hazırladığınız piknik sepeti",
+                "en": "Breakfast on the way or a packed breakfast"
+            },
+            "lunch": {
+                "tr": "Şelale sesi eşliğinde izinli piknik alanında öğle molası",
+                "en": "Picnic lunch in a permitted area to the sound of waterfalls"
+            },
+            "dinner": {
+                "tr": "Merkezde fırın yemekleri ve yöresel tatlar",
+                "en": "Oven-cooked dishes and regional flavours in town"
+            },
+            "hotel": {
+                "tr": "Düzce Merkez veya Konuralp çevresinde otel",
+                "en": "A hotel in central Düzce or around Konuralp"
+            },
+            "bungalow": {
+                "tr": "Düzce çevresinde rezervasyonlu bungalov",
+                "en": "A booked bungalow around Düzce"
+            },
+            "camp": {
+                "tr": "Merkez çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near central Düzce"
+            },
+            "nature": {
+                "tr": "Beyköy ve yayla yolu çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Beyköy and the highland road"
+            },
+            "access": {
+                "tr": "Merkezden Aydınpınar yönüne ilerleyin; park içindeki açık yürüyüş yollarını kullanın.",
+                "en": "Head from the centre towards Aydınpınar; use the open trails inside the park."
+            }
+        },
+        {
+            "name": {
+                "tr": "Beyköy ve Kaledibi: ormandan termal molaya",
+                "en": "Beyköy and Kaledibi: forest and thermal break"
+            },
+            "type": "nature",
+            "area": "merkez",
+            "places": {
+                "tr": [
+                    "Beyköy",
+                    "Kaledibi Orman Parkı",
+                    "Derdin Kaplıcası (önceden rezervasyonla)"
+                ],
+                "en": [
+                    "Beyköy",
+                    "Kaledibi Forest Park",
+                    "Derdin thermal spa (book in advance)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Beyköy’de köy kahvaltısı seçenekleri",
+                "en": "Village-style breakfast around Beyköy"
+            },
+            "lunch": {
+                "tr": "Beyköy’de esnaf lokantası veya hazırlıklı piknik",
+                "en": "Lunch in Beyköy or a packed picnic"
+            },
+            "dinner": {
+                "tr": "Beyköy’de akşam yemeği veya termal tesiste yemek",
+                "en": "Dinner in Beyköy or at your booked thermal resort"
+            },
+            "hotel": {
+                "tr": "Beyköy/Kaledibi’de önceden rezervasyonlu termal konaklama veya Düzce Merkez oteli",
+                "en": "A pre-booked thermal stay in Beyköy/Kaledibi or a central Düzce hotel"
+            },
+            "bungalow": {
+                "tr": "Düzce çevresinde rezervasyonlu bungalov",
+                "en": "A booked bungalow around Düzce"
+            },
+            "camp": {
+                "tr": "Merkez çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near central Düzce"
+            },
+            "nature": {
+                "tr": "Beyköy ve yayla yolu çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Beyköy and the highland road"
+            },
+            "access": {
+                "tr": "Beyköy üzerinden Kaledibi yönü; Derdin için tesisin ulaşım ve otopark bilgisini öğrenin.",
+                "en": "Head via Beyköy towards Kaledibi; ask the thermal resort about access and parking."
+            }
+        },
+        {
+            "name": {
+                "tr": "Torkul ve Odayeri: yaylada bir gün",
+                "en": "A day on Torkul and Odayeri plateaus"
+            },
+            "type": "nature",
+            "area": "merkez",
+            "places": {
+                "tr": [
+                    "Torkul Yaylası ve Göleti",
+                    "Torkul gölet kıyısı",
+                    "Odayeri Yaylası (yol uygunsa)"
+                ],
+                "en": [
+                    "Torkul Plateau and pond",
+                    "Torkul pond shoreline",
+                    "Odayeri Plateau (if roads allow)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yayla yoluna çıkmadan peynir, ekmek ve çayla kahvaltı",
+                "en": "Cheese, bread and tea before the mountain drive"
+            },
+            "lunch": {
+                "tr": "Yaylada yanınızda getirdiğiniz azıkla piknik",
+                "en": "A packed picnic lunch on the plateau"
+            },
+            "dinner": {
+                "tr": "Düzce’ye dönüşte sıcak bir ev yemeği",
+                "en": "A warm home-style meal back in Düzce"
+            },
+            "hotel": {
+                "tr": "Düzce Merkez veya Konuralp çevresinde otel",
+                "en": "A hotel in central Düzce or around Konuralp"
+            },
+            "bungalow": {
+                "tr": "Düzce çevresinde rezervasyonlu bungalov",
+                "en": "A booked bungalow around Düzce"
+            },
+            "camp": {
+                "tr": "Merkez çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near central Düzce"
+            },
+            "nature": {
+                "tr": "Beyköy ve yayla yolu çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Beyköy and the highland road"
+            },
+            "access": {
+                "tr": "Yayla yoluna çıkmadan yol durumunu öğrenin; Odayeri bağlantısı uygun değilse Torkul’da kalın.",
+                "en": "Check mountain roads before departure; stay at Torkul if the Odayeri connection is unsuitable."
+            }
+        },
+        {
+            "name": {
+                "tr": "Efteni: kuşların dünyasına konuk olun",
+                "en": "Efteni: a day with the birds"
+            },
+            "type": "nature",
+            "area": "golyaka",
+            "places": {
+                "tr": [
+                    "Efteni Gölü Kuş Cenneti",
+                    "Efteni kuş gözlem noktaları",
+                    "Gölyaka merkez"
+                ],
+                "en": [
+                    "Lake Efteni bird sanctuary",
+                    "Efteni birdwatching points",
+                    "Central Gölyaka"
+                ]
+            },
+            "breakfast": {
+                "tr": "Gölyaka’da çay, peynir ve ekmekle güne başlayın",
+                "en": "Tea, cheese and bread in Gölyaka"
+            },
+            "lunch": {
+                "tr": "Gölyaka’da yöresel ev yemekleri",
+                "en": "Regional home cooking in Gölyaka"
+            },
+            "dinner": {
+                "tr": "Gölyaka’da sakin bir akşam sofrası",
+                "en": "An unhurried dinner in Gölyaka"
+            },
+            "hotel": {
+                "tr": "Gölyaka’da konaklama araştırın; uygun yer bulamazsanız Düzce Merkez",
+                "en": "Look for a stay in Gölyaka; central Düzce is a fallback"
+            },
+            "bungalow": {
+                "tr": "Gölyaka’da rezervasyonlu bungalov seçeneği",
+                "en": "A booked bungalow option around Gölyaka"
+            },
+            "camp": {
+                "tr": "Gölyaka’da izinli kamp alanı; koruma bölgelerinde kamp yapmayın",
+                "en": "Permitted camping in Gölyaka; avoid protected zones"
+            },
+            "nature": {
+                "tr": "Güzeldere ve Gölyaka çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Güzeldere and Gölyaka"
+            },
+            "access": {
+                "tr": "Gölyaka yönünden Efteni’nin izinli gözlem alanına ulaşın; sulak alana araçla girmeyin.",
+                "en": "Approach the permitted Efteni observation area from Gölyaka; keep vehicles out of the wetland."
+            }
+        },
+        {
+            "name": {
+                "tr": "Güzeldere: ormanın içinden gelen su sesi",
+                "en": "Güzeldere: water through the woods"
+            },
+            "type": "nature",
+            "area": "golyaka",
+            "places": {
+                "tr": [
+                    "Güzeldere Şelalesi Tabiat Parkı",
+                    "Güzeldere seyir terasları",
+                    "Güzeldere orman yolları"
+                ],
+                "en": [
+                    "Güzeldere Waterfall Nature Park",
+                    "Güzeldere viewpoints",
+                    "Güzeldere woodland paths"
+                ]
+            },
+            "breakfast": {
+                "tr": "Gölyaka’da kahvaltı, ardından ormana doğru",
+                "en": "Breakfast in Gölyaka before heading into the woods"
+            },
+            "lunch": {
+                "tr": "Güzeldere’de piknik veya açık park tesislerinde öğle molası",
+                "en": "Picnic or lunch at open park facilities"
+            },
+            "dinner": {
+                "tr": "Gölyaka’da yöresel yemeklerle günün yorgunluğunu atın",
+                "en": "Unwind over regional cooking in Gölyaka"
+            },
+            "hotel": {
+                "tr": "Gölyaka’da konaklama araştırın; uygun yer bulamazsanız Düzce Merkez",
+                "en": "Look for a stay in Gölyaka; central Düzce is a fallback"
+            },
+            "bungalow": {
+                "tr": "Gölyaka’da rezervasyonlu bungalov seçeneği",
+                "en": "A booked bungalow option around Gölyaka"
+            },
+            "camp": {
+                "tr": "Gölyaka’da izinli kamp alanı; koruma bölgelerinde kamp yapmayın",
+                "en": "Permitted camping in Gölyaka; avoid protected zones"
+            },
+            "nature": {
+                "tr": "Güzeldere ve Gölyaka çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Güzeldere and Gölyaka"
+            },
+            "access": {
+                "tr": "Gölyaka üzerinden Güzeldere’ye çıkın; park girişinden seyir noktalarına yürüyüşü ayrı planlayın.",
+                "en": "Drive via Gölyaka to Güzeldere; allow time to walk from the entrance to the viewpoints."
+            }
+        },
+        {
+            "name": {
+                "tr": "Kardüz ve Kızık: dağların ufkunda",
+                "en": "Kardüz and Kızık: mountain horizons"
+            },
+            "type": "nature",
+            "area": "golyaka",
+            "places": {
+                "tr": [
+                    "Kardüz Yaylası",
+                    "Kardüz yayla manzarası",
+                    "Kızık Yaylası (yol uygunsa)"
+                ],
+                "en": [
+                    "Kardüz Plateau",
+                    "Kardüz mountain views",
+                    "Kızık Plateau (if roads allow)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Gölyaka’dan yaylaya götüreceğiniz kahvaltılıkları alın",
+                "en": "Pick up breakfast provisions in Gölyaka"
+            },
+            "lunch": {
+                "tr": "Kardüz’de hazırlıklı öğle molası",
+                "en": "Packed lunch on Kardüz"
+            },
+            "dinner": {
+                "tr": "Gölyaka’da sıcak çorba ve akşam yemeği",
+                "en": "Hot soup and dinner in Gölyaka"
+            },
+            "hotel": {
+                "tr": "Gölyaka’da konaklama araştırın; uygun yer bulamazsanız Düzce Merkez",
+                "en": "Look for a stay in Gölyaka; central Düzce is a fallback"
+            },
+            "bungalow": {
+                "tr": "Gölyaka’da rezervasyonlu bungalov seçeneği",
+                "en": "A booked bungalow option around Gölyaka"
+            },
+            "camp": {
+                "tr": "Gölyaka’da izinli kamp alanı; koruma bölgelerinde kamp yapmayın",
+                "en": "Permitted camping in Gölyaka; avoid protected zones"
+            },
+            "nature": {
+                "tr": "Güzeldere ve Gölyaka çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Güzeldere and Gölyaka"
+            },
+            "access": {
+                "tr": "Gölyaka’da yayla yollarının durumunu öğrenin. Kızık’a geçiş uygun değilse Kardüz’de daha uzun mola verin.",
+                "en": "Check highland roads in Gölyaka. If the link to Kızık is unsuitable, spend longer at Kardüz."
+            }
+        },
+        {
+            "name": {
+                "tr": "Bakacak ve Yanık: yeşile doğru",
+                "en": "Bakacak and Yanık: into the green"
+            },
+            "type": "nature",
+            "area": "golyaka",
+            "places": {
+                "tr": [
+                    "Bakacak Şelalesi",
+                    "Bakacak Mesire Alanı",
+                    "Yanık Yaylası (yol uygunsa)"
+                ],
+                "en": [
+                    "Bakacak Waterfall",
+                    "Bakacak recreation area",
+                    "Yanık Plateau (if roads allow)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Bakacak gezisi öncesi Gölyaka’da kahvaltı",
+                "en": "Breakfast in Gölyaka before Bakacak"
+            },
+            "lunch": {
+                "tr": "Bakacak mesire alanında piknik",
+                "en": "Picnic at Bakacak recreation area"
+            },
+            "dinner": {
+                "tr": "Gölyaka’da köy ürünleriyle hazırlanmış yemekler arayın",
+                "en": "Look for dishes made with local produce in Gölyaka"
+            },
+            "hotel": {
+                "tr": "Gölyaka’da konaklama araştırın; uygun yer bulamazsanız Düzce Merkez",
+                "en": "Look for a stay in Gölyaka; central Düzce is a fallback"
+            },
+            "bungalow": {
+                "tr": "Gölyaka’da rezervasyonlu bungalov seçeneği",
+                "en": "A booked bungalow option around Gölyaka"
+            },
+            "camp": {
+                "tr": "Gölyaka’da izinli kamp alanı; koruma bölgelerinde kamp yapmayın",
+                "en": "Permitted camping in Gölyaka; avoid protected zones"
+            },
+            "nature": {
+                "tr": "Güzeldere ve Gölyaka çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Güzeldere and Gölyaka"
+            },
+            "access": {
+                "tr": "Bakacak’ı ana durak seçin; Yanık Yaylası’nı yalnız bağlantı yolu açıksa ekleyin.",
+                "en": "Make Bakacak the main stop; add Yanık Plateau only if the connecting road is open."
+            }
+        },
+        {
+            "name": {
+                "tr": "Topuk Yaylası: göletin çevresinde bir gün",
+                "en": "Topuk Plateau: a day by the pond"
+            },
+            "type": "nature",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Topuk Yaylası ve Göleti",
+                    "Topuk Göleti kıyısı",
+                    "Topuk Yaylası orman manzarası"
+                ],
+                "en": [
+                    "Topuk Plateau and pond",
+                    "Topuk pond shoreline",
+                    "Topuk woodland views"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kaynaşlı’da kahvaltı; yayla tesisleri açıksa gölet çevresi de güzel bir seçenek",
+                "en": "Breakfast in Kaynaşlı, or by the pond if plateau facilities are open"
+            },
+            "lunch": {
+                "tr": "Topuk Yaylası çevresinde öğle molası veya piknik",
+                "en": "Lunch or picnic near Topuk"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da dağ gezisinin ardından sıcak yemek",
+                "en": "A hot meal in Kaynaşlı after the mountain outing"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Kaynaşlı’dan Topuk yönüne çıkın; gölet çevresini araç yerine yürüyerek keşfedin.",
+                "en": "Head from Kaynaşlı towards Topuk; explore the pond on foot."
+            }
+        },
+        {
+            "name": {
+                "tr": "Dipsizgöl: gölet kıyısında sakinlik",
+                "en": "Dipsizgöl: a quiet lakeside day"
+            },
+            "type": "nature",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Çamlıpınar Göleti (Dipsizgöl)",
+                    "Çamlıpınar gölet kıyısı",
+                    "Kaynaşlı merkezi"
+                ],
+                "en": [
+                    "Çamlıpınar pond (Dipsizgöl)",
+                    "Çamlıpınar shoreline",
+                    "Central Kaynaşlı"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kaynaşlı’dan kahvaltılık alıp gölete doğru yola çıkın",
+                "en": "Pick up breakfast in Kaynaşlı before the pond"
+            },
+            "lunch": {
+                "tr": "Göletin izinli piknik alanında öğle yemeği",
+                "en": "Lunch in a permitted picnic area by the pond"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da esnaf lokantasında akşam yemeği",
+                "en": "Dinner at a local eatery in Kaynaşlı"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Kaynaşlı’dan Çamlıpınar Göleti güzergâhını izleyin; gölet kenarında park kurallarına uyun.",
+                "en": "Follow directions from Kaynaşlı to Çamlıpınar pond; observe local parking rules."
+            }
+        },
+        {
+            "name": {
+                "tr": "Sakarca ve Yörükler yaylaları",
+                "en": "Sakarca and Yörükler plateaus"
+            },
+            "type": "nature",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Sakarca Yaylası",
+                    "Darıyeri Yörükler Yaylası (yol uygunsa)",
+                    "Darıyeri çevresi"
+                ],
+                "en": [
+                    "Sakarca Plateau",
+                    "Darıyeri Yörükler Plateau (if roads allow)",
+                    "Around Darıyeri"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kaynaşlı’da erkenden kahvaltı edip yaylaya çıkın",
+                "en": "Early breakfast in Kaynaşlı before the highlands"
+            },
+            "lunch": {
+                "tr": "Yayla manzarasına karşı hazırladığınız yiyeceklerle öğle molası",
+                "en": "Packed lunch with highland views"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da dönüş yemeği",
+                "en": "Dinner back in Kaynaşlı"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Sakarca ve Darıyeri arasındaki yayla bağlantısını yola çıkmadan teyit edin; gerekirse tek yayla seçin.",
+                "en": "Confirm the highland link between Sakarca and Darıyeri; choose just one plateau if needed."
+            }
+        },
+        {
+            "name": {
+                "tr": "Gırgın Çayırı: ailece açık hava",
+                "en": "Gırgın meadow: family time outdoors"
+            },
+            "type": "nature",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Gırgın Çayırı",
+                    "Gırgın piknik alanı",
+                    "Kaynaşlı merkezi"
+                ],
+                "en": [
+                    "Gırgın meadow",
+                    "Gırgın picnic area",
+                    "Central Kaynaşlı"
+                ]
+            },
+            "breakfast": {
+                "tr": "Ailecek kahvaltı sepeti hazırlayıp Gırgın’a gidin",
+                "en": "Take a family breakfast basket to Gırgın"
+            },
+            "lunch": {
+                "tr": "İzinli piknik alanında ailece öğle sofrası",
+                "en": "Family lunch in a permitted picnic area"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da ailece akşam yemeği",
+                "en": "Family dinner in Kaynaşlı"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Kaynaşlı’dan Gırgın Çayırı’na yönelin; günün geri kalanını ilçe merkezine yakın tutun.",
+                "en": "Head from Kaynaşlı to Gırgın meadow and keep the rest of the day close to town."
+            }
+        },
+        {
+            "name": {
+                "tr": "Korugöl: ağaçların göle yansıdığı yer",
+                "en": "Korugöl: where trees meet the water"
+            },
+            "type": "nature",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Korugöl Tabiat Parkı (eski adı Kurugöl)",
+                    "Korugöl göl çevresi",
+                    "Kaynaşlı merkezi"
+                ],
+                "en": [
+                    "Korugöl Nature Park (formerly Kurugöl)",
+                    "Korugöl lakeside",
+                    "Central Kaynaşlı"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kaynaşlı’da kahvaltı; fotoğraf makinenizi yanınıza alın",
+                "en": "Breakfast in Kaynaşlı; bring your camera"
+            },
+            "lunch": {
+                "tr": "Korugöl’de hazırlıklı piknik veya Kaynaşlı’da öğle yemeği",
+                "en": "Packed picnic at Korugöl or lunch in Kaynaşlı"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da yöresel bir akşam yemeği",
+                "en": "Regional dinner in Kaynaşlı"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Navigasyonda Kaynaşlı Korugöl Tabiat Parkı’nı seçin; Akçakoca Kurugöl Kanyonu ile karıştırmayın.",
+                "en": "Choose Korugöl Nature Park in Kaynaşlı, not Kurugöl Canyon in Akçakoca."
+            }
+        },
+        {
+            "name": {
+                "tr": "Hasanlar: suyun çevresindeki köyler",
+                "en": "Hasanlar: villages around the water"
+            },
+            "type": "nature",
+            "area": "yigilca",
+            "places": {
+                "tr": [
+                    "Hasanlar Baraj Gölü izinli seyir noktaları",
+                    "Hasanlar çevresi",
+                    "Yığılca merkezi"
+                ],
+                "en": [
+                    "Permitted Hasanlar reservoir viewpoints",
+                    "Around Hasanlar",
+                    "Central Yığılca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yığılca’da kahvaltı ve yola hazırlık",
+                "en": "Breakfast and preparations in Yığılca"
+            },
+            "lunch": {
+                "tr": "Yığılca merkezinde ev yemekleri",
+                "en": "Home-style lunch in central Yığılca"
+            },
+            "dinner": {
+                "tr": "Yığılca’da sakin bir akşam sofrası",
+                "en": "An unhurried evening meal in Yığılca"
+            },
+            "hotel": {
+                "tr": "Yığılca’da konaklama araştırın; seçenek yoksa Düzce Merkez’e dönün",
+                "en": "Look for lodging in Yığılca; return to central Düzce if unavailable"
+            },
+            "bungalow": {
+                "tr": "Yığılca’da önceden rezervasyonlu bungalov araştırın",
+                "en": "Look for a pre-booked bungalow in Yığılca"
+            },
+            "camp": {
+                "tr": "Yığılca çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Yığılca"
+            },
+            "nature": {
+                "tr": "Yığılca’da rezervasyonlu doğa konaklaması araştırın",
+                "en": "Look for booked nature stays in Yığılca"
+            },
+            "access": {
+                "tr": "Yığılca güzergâhında barajın yalnız halka açık seyir noktalarını kullanın.",
+                "en": "Use only public viewpoints around the reservoir on the Yığılca route."
+            }
+        },
+        {
+            "name": {
+                "tr": "Sarıkaya: taşların sakladığı dünya",
+                "en": "Sarıkaya: a world hidden in stone"
+            },
+            "type": "nature",
+            "area": "yigilca",
+            "places": {
+                "tr": [
+                    "Sarıkaya Mağarası (açıksa)",
+                    "Sarıkaya ziyaret alanı",
+                    "Yığılca merkezi"
+                ],
+                "en": [
+                    "Sarıkaya Cave (if open)",
+                    "Sarıkaya visitor area",
+                    "Central Yığılca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yığılca’da erken kahvaltı",
+                "en": "Early breakfast in Yığılca"
+            },
+            "lunch": {
+                "tr": "Yığılca’da yerel bal ve yöresel yemekler arayın",
+                "en": "Look for local honey and regional food in Yığılca"
+            },
+            "dinner": {
+                "tr": "Yığılca’da mağara gezisinin ardından sıcak yemek",
+                "en": "A hot dinner in Yığılca after the cave visit"
+            },
+            "hotel": {
+                "tr": "Yığılca’da konaklama araştırın; seçenek yoksa Düzce Merkez’e dönün",
+                "en": "Look for lodging in Yığılca; return to central Düzce if unavailable"
+            },
+            "bungalow": {
+                "tr": "Yığılca’da önceden rezervasyonlu bungalov araştırın",
+                "en": "Look for a pre-booked bungalow in Yığılca"
+            },
+            "camp": {
+                "tr": "Yığılca çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Yığılca"
+            },
+            "nature": {
+                "tr": "Yığılca’da rezervasyonlu doğa konaklaması araştırın",
+                "en": "Look for booked nature stays in Yığılca"
+            },
+            "access": {
+                "tr": "Yığılca üzerinden Sarıkaya Mağarası yönüne ilerleyin; açık ziyaretçi girişini tercih edin.",
+                "en": "Head via Yığılca towards Sarıkaya Cave and use the open visitor entrance."
+            }
+        },
+        {
+            "name": {
+                "tr": "Saklıkent: su ve orman arasında",
+                "en": "Saklıkent: between water and forest"
+            },
+            "type": "nature",
+            "area": "yigilca",
+            "places": {
+                "tr": [
+                    "Saklıkent Şelalesi",
+                    "Yağcılar Köyü çevresi",
+                    "Yığılca merkezi"
+                ],
+                "en": [
+                    "Saklıkent Waterfall",
+                    "Around Yağcılar village",
+                    "Central Yığılca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yığılca’dan su ve kahvaltılık alıp şelaleye gidin",
+                "en": "Pick up water and breakfast in Yığılca"
+            },
+            "lunch": {
+                "tr": "Şelale gezisinden sonra Yığılca’da öğle molası",
+                "en": "Lunch in Yığılca after the waterfall"
+            },
+            "dinner": {
+                "tr": "Yığılca’da yöresel akşam yemeği",
+                "en": "Regional dinner in Yığılca"
+            },
+            "hotel": {
+                "tr": "Yığılca’da konaklama araştırın; seçenek yoksa Düzce Merkez’e dönün",
+                "en": "Look for lodging in Yığılca; return to central Düzce if unavailable"
+            },
+            "bungalow": {
+                "tr": "Yığılca’da önceden rezervasyonlu bungalov araştırın",
+                "en": "Look for a pre-booked bungalow in Yığılca"
+            },
+            "camp": {
+                "tr": "Yığılca çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Yığılca"
+            },
+            "nature": {
+                "tr": "Yığılca’da rezervasyonlu doğa konaklaması araştırın",
+                "en": "Look for booked nature stays in Yığılca"
+            },
+            "access": {
+                "tr": "Yağcılar çevresinden şelale yönünü takip edin; son yürüyüş bölümünü hava durumuna göre seçin.",
+                "en": "Follow directions around Yağcılar towards the waterfall; choose the final walking section according to conditions."
+            }
+        },
+        {
+            "name": {
+                "tr": "Yoğunpelit ve Mengen: suyun izinde",
+                "en": "Yoğunpelit and Mengen: following the water"
+            },
+            "type": "nature",
+            "area": "yigilca",
+            "places": {
+                "tr": [
+                    "Yoğunpelit Köyü",
+                    "Yoğunpelit Şelalesi",
+                    "Mengen Şelaleleri (erişim uygunsa)"
+                ],
+                "en": [
+                    "Yoğunpelit village",
+                    "Yoğunpelit Waterfall",
+                    "Mengen Waterfalls (if accessible)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Köy gezisi için Yığılca’dan kahvaltılık alın",
+                "en": "Pick up breakfast provisions in Yığılca"
+            },
+            "lunch": {
+                "tr": "Yanınızda getirdiğiniz azıkla doğada öğle molası",
+                "en": "Packed lunch during the nature outing"
+            },
+            "dinner": {
+                "tr": "Yığılca’da sıcak ev yemekleri",
+                "en": "Hot home-style dishes in Yığılca"
+            },
+            "hotel": {
+                "tr": "Yığılca’da konaklama araştırın; seçenek yoksa Düzce Merkez’e dönün",
+                "en": "Look for lodging in Yığılca; return to central Düzce if unavailable"
+            },
+            "bungalow": {
+                "tr": "Yığılca’da önceden rezervasyonlu bungalov araştırın",
+                "en": "Look for a pre-booked bungalow in Yığılca"
+            },
+            "camp": {
+                "tr": "Yığılca çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Yığılca"
+            },
+            "nature": {
+                "tr": "Yığılca’da rezervasyonlu doğa konaklaması araştırın",
+                "en": "Look for booked nature stays in Yığılca"
+            },
+            "access": {
+                "tr": "Yoğunpelit Köyü’nü başlangıç yapın; şelaleler arasındaki yol uygun değilse tek noktaya zaman ayırın.",
+                "en": "Start in Yoğunpelit village; if the link between waterfalls is unsuitable, focus on one."
+            }
+        },
+        {
+            "name": {
+                "tr": "Geyiklibel: kanyonun hikâyesi",
+                "en": "Geyiklibel: the story of the canyon"
+            },
+            "type": "nature",
+            "area": "yigilca",
+            "places": {
+                "tr": [
+                    "Geyiklibel Kanyonu Tabiat Parkı (Yılançatı)",
+                    "Geyiklibel açık seyir noktaları",
+                    "Yığılca merkezi"
+                ],
+                "en": [
+                    "Geyiklibel Canyon Nature Park (Yılançatı)",
+                    "Open Geyiklibel viewpoints",
+                    "Central Yığılca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yığılca’da kahvaltı, ardından kanyon yoluna çıkın",
+                "en": "Breakfast in Yığılca before heading to the canyon"
+            },
+            "lunch": {
+                "tr": "İzinli alanda piknik veya Yığılca’da öğle yemeği",
+                "en": "Permitted picnic or lunch in Yığılca"
+            },
+            "dinner": {
+                "tr": "Yığılca’da yavaş bir akşam yemeği",
+                "en": "A slow dinner in Yığılca"
+            },
+            "hotel": {
+                "tr": "Yığılca’da konaklama araştırın; seçenek yoksa Düzce Merkez’e dönün",
+                "en": "Look for lodging in Yığılca; return to central Düzce if unavailable"
+            },
+            "bungalow": {
+                "tr": "Yığılca’da önceden rezervasyonlu bungalov araştırın",
+                "en": "Look for a pre-booked bungalow in Yığılca"
+            },
+            "camp": {
+                "tr": "Yığılca çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Yığılca"
+            },
+            "nature": {
+                "tr": "Yığılca’da rezervasyonlu doğa konaklaması araştırın",
+                "en": "Look for booked nature stays in Yığılca"
+            },
+            "access": {
+                "tr": "Yığılca’dan Geyiklibel (Yılançatı) yönüne gidin; yalnız açık ve işaretli alanlarda kalın.",
+                "en": "Head from Yığılca towards Geyiklibel (Yılançatı); stay within open, marked areas."
+            }
+        },
+        {
+            "name": {
+                "tr": "Melen: köy, değirmen ve rafting",
+                "en": "Melen: village, mills and rafting"
+            },
+            "type": "mixed",
+            "area": "cumayeri",
+            "places": {
+                "tr": [
+                    "Dokuzdeğirmen Köyü",
+                    "Büyük Melen Nehri – yetkili işletmeyle rafting veya kıyı gezisi",
+                    "Dokuzdeğirmen su değirmenleri"
+                ],
+                "en": [
+                    "Dokuzdeğirmen village",
+                    "Büyük Melen River – rafting with an authorised operator or riverside visit",
+                    "Dokuzdeğirmen watermills"
+                ]
+            },
+            "breakfast": {
+                "tr": "Cumayeri’nde erken kahvaltı; rafting için önceden rezervasyon yapın",
+                "en": "Early breakfast in Cumayeri; book rafting ahead"
+            },
+            "lunch": {
+                "tr": "Dokuzdeğirmen’de nehir kıyısında açık bir işletmede öğle molası",
+                "en": "Lunch at an open riverside venue in Dokuzdeğirmen"
+            },
+            "dinner": {
+                "tr": "Cumayeri’nde günün macerasını anlatacağınız bir akşam sofrası",
+                "en": "Dinner in Cumayeri to share the day’s adventures"
+            },
+            "hotel": {
+                "tr": "Cumayeri veya Dokuzdeğirmen çevresinde konaklama araştırın",
+                "en": "Look for lodging around Cumayeri or Dokuzdeğirmen"
+            },
+            "bungalow": {
+                "tr": "Melen çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow near the Melen"
+            },
+            "camp": {
+                "tr": "Melen çevresinde taşkın riski olmayan izinli kamp alanı",
+                "en": "A permitted campsite away from flood-prone ground near the Melen"
+            },
+            "nature": {
+                "tr": "Dokuzdeğirmen çevresinde rezervasyonlu doğa konaklaması",
+                "en": "Look for a booked nature stay around Dokuzdeğirmen"
+            },
+            "access": {
+                "tr": "Cumayeri üzerinden Dokuzdeğirmen’e gidin; rafting varsa işletmenin buluşma noktasını ve servis düzenini öğrenin.",
+                "en": "Head via Cumayeri to Dokuzdeğirmen; for rafting, confirm the operator’s meeting point and shuttle arrangements."
+            }
+        },
+        {
+            "name": {
+                "tr": "Harmankaya: yeşilin içinden",
+                "en": "Harmankaya: through the green"
+            },
+            "type": "nature",
+            "area": "cumayeri",
+            "places": {
+                "tr": [
+                    "Harmankaya Şelalesi (erişim uygunsa)",
+                    "Harmankaya çevresindeki açık yürüyüş alanları",
+                    "Cumayeri merkezi"
+                ],
+                "en": [
+                    "Harmankaya Waterfall (if accessible)",
+                    "Open trails near Harmankaya",
+                    "Central Cumayeri"
+                ]
+            },
+            "breakfast": {
+                "tr": "Cumayeri’nde kahvaltı ve yürüyüş azığı",
+                "en": "Breakfast and trail provisions in Cumayeri"
+            },
+            "lunch": {
+                "tr": "Cumayeri’nde ev yemekleri veya izinli piknik",
+                "en": "Home cooking in Cumayeri or a permitted picnic"
+            },
+            "dinner": {
+                "tr": "Cumayeri’nde akşam yemeği",
+                "en": "Dinner in Cumayeri"
+            },
+            "hotel": {
+                "tr": "Cumayeri veya Dokuzdeğirmen çevresinde konaklama araştırın",
+                "en": "Look for lodging around Cumayeri or Dokuzdeğirmen"
+            },
+            "bungalow": {
+                "tr": "Melen çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow near the Melen"
+            },
+            "camp": {
+                "tr": "Melen çevresinde taşkın riski olmayan izinli kamp alanı",
+                "en": "A permitted campsite away from flood-prone ground near the Melen"
+            },
+            "nature": {
+                "tr": "Dokuzdeğirmen çevresinde rezervasyonlu doğa konaklaması",
+                "en": "Look for a booked nature stay around Dokuzdeğirmen"
+            },
+            "access": {
+                "tr": "Cumayeri’nden Harmankaya yönüne gidin; araçla erişilebilen noktadan sonrası için yürüyüş koşullarını öğrenin.",
+                "en": "Head from Cumayeri towards Harmankaya; check walking conditions beyond the accessible parking area."
+            }
+        },
+        {
+            "name": {
+                "tr": "Çilimli: kültür, inanç ve siyah pirinç",
+                "en": "Çilimli: culture, faith and black rice"
+            },
+            "type": "culture",
+            "area": "cilimli",
+            "places": {
+                "tr": [
+                    "Şeyh Aliyyü-l Muslihiddin Hazretleri, Oğulları ve Torunları Türbeleri",
+                    "Çilimli merkezi",
+                    "Çilimli yerel ürün alışverişi"
+                ],
+                "en": [
+                    "Tombs of Sheikh Aliyyü-l Muslihiddin and his family",
+                    "Central Çilimli",
+                    "Local produce shopping in Çilimli"
+                ]
+            },
+            "breakfast": {
+                "tr": "Çilimli’de kahvaltı",
+                "en": "Breakfast in Çilimli"
+            },
+            "lunch": {
+                "tr": "Çilimli siyah pirinciyle hazırlanan yemekleri sorun",
+                "en": "Ask for dishes made with Çilimli black rice"
+            },
+            "dinner": {
+                "tr": "Çilimli’de veya yakın Gümüşova’da akşam sofrası",
+                "en": "Dinner in Çilimli or nearby Gümüşova"
+            },
+            "hotel": {
+                "tr": "Çilimli’de konaklama araştırın; uygun seçenek yoksa Gümüşova veya Düzce Merkez",
+                "en": "Look for lodging in Çilimli; Gümüşova or central Düzce are fallbacks"
+            },
+            "bungalow": {
+                "tr": "Çilimli çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow near Çilimli"
+            },
+            "camp": {
+                "tr": "Çilimli çevresinde izinli kamp alanı araştırın",
+                "en": "Look for permitted camping near Çilimli"
+            },
+            "nature": {
+                "tr": "Çilimli ve yakın ilçelerde doğa konaklaması araştırın",
+                "en": "Look for nature stays in Çilimli or nearby districts"
+            },
+            "access": {
+                "tr": "Çilimli merkezi ve türbeler çevresini aynı gün içinde planlayın; kısa mesafelerde yürüyün.",
+                "en": "Plan central Çilimli and the tombs together; walk between nearby stops."
+            }
+        },
+        {
+            "name": {
+                "tr": "Gümüşova: köyler ve Dede Koru",
+                "en": "Gümüşova: villages and Dede Koru"
+            },
+            "type": "nature",
+            "area": "gumusova",
+            "places": {
+                "tr": [
+                    "Gümüşova Dereköy Piknik ve Mesire Alanı",
+                    "Gümüşova merkezi",
+                    "Çaybükü Dede Koru Türbesi (erişim uygunsa)"
+                ],
+                "en": [
+                    "Gümüşova Dereköy recreation area",
+                    "Central Gümüşova",
+                    "Dede Koru Tomb in Çaybükü (if accessible)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Gümüşova’da kahvaltı veya piknik sepeti",
+                "en": "Breakfast in Gümüşova or a picnic basket"
+            },
+            "lunch": {
+                "tr": "Dereköy’de piknik ya da Gümüşova’da öğle yemeği",
+                "en": "Picnic at Dereköy or lunch in Gümüşova"
+            },
+            "dinner": {
+                "tr": "Gümüşova’da yöresel ev yemekleri",
+                "en": "Regional home cooking in Gümüşova"
+            },
+            "hotel": {
+                "tr": "Gümüşova’da konaklama araştırın; uygun yer yoksa Düzce Merkez",
+                "en": "Look for lodging in Gümüşova; central Düzce is a fallback"
+            },
+            "bungalow": {
+                "tr": "Gümüşova çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow near Gümüşova"
+            },
+            "camp": {
+                "tr": "Gümüşova çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Gümüşova"
+            },
+            "nature": {
+                "tr": "Gümüşova çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays around Gümüşova"
+            },
+            "access": {
+                "tr": "Dereköy ve Çaybükü için ayrı yol tarifi açın; Gümüşova merkezini öğle molası olarak kullanın.",
+                "en": "Use separate directions for Dereköy and Çaybükü; make central Gümüşova your lunch stop."
+            }
+        },
+        {
+            "name": {
+                "tr": "Akçakoca: taş sokaklar ve deniz tarihi",
+                "en": "Akçakoca: old streets and maritime history"
+            },
+            "type": "culture",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Ceneviz Kalesi (açık bölümler)",
+                    "Akçakoca Merkez Camii",
+                    "Yukarı Mahalle tarihî evleri"
+                ],
+                "en": [
+                    "Genoese Castle (open areas)",
+                    "Akçakoca Central Mosque",
+                    "Historic houses of Yukarı Mahalle"
+                ]
+            },
+            "breakfast": {
+                "tr": "Yukarı Mahalle çevresinde kahvaltı seçenekleri",
+                "en": "Breakfast around Yukarı Mahalle"
+            },
+            "lunch": {
+                "tr": "Merkezde melengücceği tatlısına da yer bırakın",
+                "en": "Leave room for melengücceği dessert in town"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da mevsimlik balık ve salata",
+                "en": "Seasonal fish and salad in Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Akçakoca’ya geldikten sonra kale çevresini, merkezi ve Yukarı Mahalle’yi ayrı duraklar olarak planlayın.",
+                "en": "Once in Akçakoca, plan the castle area, town centre and Yukarı Mahalle as separate stops."
+            }
+        },
+        {
+            "name": {
+                "tr": "Akçakoca: kale kıyısından Kadınlar Plajı’na",
+                "en": "Akçakoca: from the castle coast to Women’s Beach"
+            },
+            "type": "sea",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Ceneviz Kalesi Plajı",
+                    "Kadınlar Plajı",
+                    "Akçakoca sahil bandı"
+                ],
+                "en": [
+                    "Genoese Castle Beach",
+                    "Women’s Beach",
+                    "Akçakoca waterfront"
+                ]
+            },
+            "breakfast": {
+                "tr": "Sahil kahvaltısıyla güne başlayın",
+                "en": "Start with a waterfront breakfast"
+            },
+            "lunch": {
+                "tr": "Sahilde balık ekmek veya hafif öğle yemeği",
+                "en": "Fish sandwich or a light lunch by the sea"
+            },
+            "dinner": {
+                "tr": "Akçakoca sahilinde gün batımına yakın yemek",
+                "en": "Dinner near sunset on the waterfront"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Kale kıyısı çevresinde uygun park noktasını seçin; plaj bağlantılarını kıyı yolundan takip edin.",
+                "en": "Choose suitable parking near the castle coast and follow coastal directions between beaches."
+            }
+        },
+        {
+            "name": {
+                "tr": "Çuhallı: deniz, liman ve gün batımı",
+                "en": "Çuhallı: sea, harbour and sunset"
+            },
+            "type": "sea",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Çuhallı Plajı",
+                    "Akçakoca Balıkçı Barınağı",
+                    "Çınaraltı Plajı çevresi"
+                ],
+                "en": [
+                    "Çuhallı Beach",
+                    "Akçakoca fishing harbour",
+                    "Around Çınaraltı Beach"
+                ]
+            },
+            "breakfast": {
+                "tr": "Çuhallı sahilinde kahvaltı seçenekleri",
+                "en": "Breakfast near Çuhallı beach"
+            },
+            "lunch": {
+                "tr": "Liman çevresinde balık ve yöresel mezeler",
+                "en": "Fish and regional starters near the harbour"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da sahil yürüyüşünün ardından akşam yemeği",
+                "en": "Dinner after a waterfront walk"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Çuhallı ve liman arasında sahil bandını takip edin; uygun kesimlerde yürümek daha keyifli.",
+                "en": "Follow the waterfront between Çuhallı and the harbour; walk where the shoreline allows."
+            }
+        },
+        {
+            "name": {
+                "tr": "Akçakoca’nın batı sahili",
+                "en": "Akçakoca’s western shore"
+            },
+            "type": "sea",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Değirmenağzı Plajı",
+                    "Karaburun Plajı",
+                    "Melenağzı kıyısı (seyir ve yürüyüş)"
+                ],
+                "en": [
+                    "Değirmenağzı Beach",
+                    "Karaburun Beach",
+                    "Melenağzı shore (views and walking)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Karaburun yönünde açık sahil işletmelerinden birinde kahvaltı",
+                "en": "Breakfast at an open coastal venue towards Karaburun"
+            },
+            "lunch": {
+                "tr": "Batı sahilinde deniz manzaralı öğle molası",
+                "en": "Lunch with sea views on the western shore"
+            },
+            "dinner": {
+                "tr": "Akçakoca merkezde Karadeniz mutfağı",
+                "en": "Black Sea cooking in central Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Batıya doğru Değirmenağzı, Karaburun ve Melenağzı kıyılarını sırayla değerlendirin; dönüşü baştan planlayın.",
+                "en": "Explore Değirmenağzı, Karaburun and Melenağzı westwards; plan the return in advance."
+            }
+        },
+        {
+            "name": {
+                "tr": "Fakıllı: kayaların altındaki serinlik",
+                "en": "Fakıllı: cool air beneath the rocks"
+            },
+            "type": "nature",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Fakıllı Mağarası (açıksa)",
+                    "Fakıllı Köyü çevresi",
+                    "Akçakoca merkezi"
+                ],
+                "en": [
+                    "Fakıllı Cave (if open)",
+                    "Around Fakıllı village",
+                    "Central Akçakoca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Akçakoca’da kahvaltı; mağara için ince bir üstlük alın",
+                "en": "Breakfast in Akçakoca; bring a light layer for the cave"
+            },
+            "lunch": {
+                "tr": "Fakıllı gezisinden sonra Akçakoca’da öğle yemeği",
+                "en": "Lunch in Akçakoca after Fakıllı"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da yöresel mutfak ve tatlı molası",
+                "en": "Regional cooking and dessert in Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Akçakoca merkezden Fakıllı Köyü yönüne gidin; mağara kapalıysa ilçe merkezine dönün.",
+                "en": "Head from central Akçakoca towards Fakıllı village; return to town if the cave is closed."
+            }
+        },
+        {
+            "name": {
+                "tr": "Cumayanı: asırlık çınarların gölgesinde",
+                "en": "Cumayanı: beneath ancient plane trees"
+            },
+            "type": "nature",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Cumayanı Piknik ve Mesire Alanı",
+                    "Cumayanı tarihî çevresi",
+                    "Göktepe Köyü çevresi"
+                ],
+                "en": [
+                    "Cumayanı recreation area",
+                    "Historic surroundings of Cumayanı",
+                    "Around Göktepe village"
+                ]
+            },
+            "breakfast": {
+                "tr": "Cumayanı gezisi için kahvaltı sepeti hazırlayın",
+                "en": "Pack a breakfast basket for Cumayanı"
+            },
+            "lunch": {
+                "tr": "Çınarların gölgesinde izinli piknik",
+                "en": "Permitted picnic beneath the plane trees"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da yöresel akşam sofrası",
+                "en": "Regional dinner in Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Göktepe Köyü yönünden Cumayanı mesire alanına ulaşın; ziyaretinizi bu çevrede tutun.",
+                "en": "Approach Cumayanı recreation area towards Göktepe village; keep the visit in this area."
+            }
+        },
+        {
+            "name": {
+                "tr": "Aktaş: köyden şelaleye",
+                "en": "Aktaş: from village to waterfall"
+            },
+            "type": "nature",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Aktaş Köyü",
+                    "Aktaş Şelalesi",
+                    "Aktaş açık yürüyüş parkuru"
+                ],
+                "en": [
+                    "Aktaş village",
+                    "Aktaş Waterfall",
+                    "Open Aktaş walking trail"
+                ]
+            },
+            "breakfast": {
+                "tr": "Akçakoca’dan köy gezisi için kahvaltılık alın",
+                "en": "Pick up breakfast provisions in Akçakoca"
+            },
+            "lunch": {
+                "tr": "Şelale gezisine azık götürün veya merkezde yemek yiyin",
+                "en": "Pack lunch for the waterfall or eat in town"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da balık ya da yöresel ev yemekleri",
+                "en": "Fish or regional home cooking in Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Aktaş Köyü yönüne gidin; şelalenin açık yürüyüş parkurunu koşullara göre değerlendirin.",
+                "en": "Head towards Aktaş village; use the open waterfall trail according to conditions."
+            }
+        },
+        {
+            "name": {
+                "tr": "Kaynaşlı: motor sporları ve yerel yaşam",
+                "en": "Kaynaşlı: motorsport and local life"
+            },
+            "type": "mixed",
+            "area": "kaynasli",
+            "places": {
+                "tr": [
+                    "Kaynaşlı Motor Sporları Merkezi (etkinlik varsa)",
+                    "Karaçalı Orhangazi Cuma Camii",
+                    "Kaynaşlı merkezi"
+                ],
+                "en": [
+                    "Kaynaşlı Motorsport Centre (if an event is on)",
+                    "Karaçalı Orhangazi Friday Mosque",
+                    "Central Kaynaşlı"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kaynaşlı’da kahvaltıyla güne başlayın",
+                "en": "Start with breakfast in Kaynaşlı"
+            },
+            "lunch": {
+                "tr": "Bolu Dağı güzergâhının yöresel yemeklerini deneyin",
+                "en": "Try regional dishes along the Bolu Mountain corridor"
+            },
+            "dinner": {
+                "tr": "Kaynaşlı’da yerel bir lokantada akşam yemeği",
+                "en": "Dinner at a local Kaynaşlı restaurant"
+            },
+            "hotel": {
+                "tr": "Kaynaşlı veya Bolu Dağı güzergâhında konaklama araştırın",
+                "en": "Look for a stay in Kaynaşlı or along the Bolu Mountain corridor"
+            },
+            "bungalow": {
+                "tr": "Kaynaşlı/Topuk çevresinde rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow around Kaynaşlı or Topuk"
+            },
+            "camp": {
+                "tr": "Kaynaşlı çevresinde yalnız izinli kamp alanı",
+                "en": "Permitted campsites only around Kaynaşlı"
+            },
+            "nature": {
+                "tr": "Topuk ve Kaynaşlı çevresinde doğa konaklaması araştırın",
+                "en": "Look for nature stays near Topuk and Kaynaşlı"
+            },
+            "access": {
+                "tr": "Motor sporları merkezine etkinlik varsa uğrayın; Karaçalı ve ilçe merkezini yerel bağlantılarla gezin.",
+                "en": "Visit the motorsport centre when an event is on; use local roads for Karaçalı and town."
+            }
+        },
+        {
+            "name": {
+                "tr": "Kurugöl: kanyonun yeşil yüzü",
+                "en": "Kurugöl: the green side of the canyon"
+            },
+            "type": "nature",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Akçakoca Kurugöl Kanyonu (izinli erişim varsa)",
+                    "Kurugöl açık seyir alanı",
+                    "Akçakoca merkezi"
+                ],
+                "en": [
+                    "Akçakoca Kurugöl Canyon (if access is permitted)",
+                    "Open Kurugöl viewpoint",
+                    "Central Akçakoca"
+                ]
+            },
+            "breakfast": {
+                "tr": "Kanyon gezisinden önce Akçakoca’da kahvaltı",
+                "en": "Breakfast in Akçakoca before the canyon"
+            },
+            "lunch": {
+                "tr": "Yürüyüş için hazırladığınız azık veya dönüşte merkezde yemek",
+                "en": "Packed trail lunch or food back in town"
+            },
+            "dinner": {
+                "tr": "Akçakoca’da dinlendirici bir akşam yemeği",
+                "en": "A relaxing dinner in Akçakoca"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Navigasyonda Akçakoca Kurugöl Kanyonu’nu seçin, Kaynaşlı Korugöl’ü değil.",
+                "en": "Choose Kurugöl Canyon in Akçakoca, not Korugöl in Kaynaşlı."
+            }
+        },
+        {
+            "name": {
+                "tr": "Soyat: kıyının başka bir yüzü",
+                "en": "Soyat: another face of the coast"
+            },
+            "type": "sea",
+            "area": "akcakoca",
+            "places": {
+                "tr": [
+                    "Soyat Yalıyarları (güvenli seyir noktaları)",
+                    "Akçakoca kıyı manzaraları",
+                    "Akkaya Plajı çevresi (kıyı gezisi)"
+                ],
+                "en": [
+                    "Soyat cliffs (safe viewpoints)",
+                    "Akçakoca coastal views",
+                    "Around Akkaya Beach (coastal visit)"
+                ]
+            },
+            "breakfast": {
+                "tr": "Akçakoca’da deniz havasıyla kahvaltı",
+                "en": "Breakfast with sea air in Akçakoca"
+            },
+            "lunch": {
+                "tr": "Kıyı gezisinden sonra Akçakoca’da öğle yemeği",
+                "en": "Lunch in Akçakoca after exploring the coast"
+            },
+            "dinner": {
+                "tr": "Deniz manzaralı bir akşam sofrası",
+                "en": "Dinner with a sea view"
+            },
+            "hotel": {
+                "tr": "Akçakoca’da sahil veya merkez oteli",
+                "en": "A waterfront or town-centre hotel in Akçakoca"
+            },
+            "bungalow": {
+                "tr": "Akçakoca’da rezervasyonlu bungalov araştırın",
+                "en": "Look for a booked bungalow in Akçakoca"
+            },
+            "camp": {
+                "tr": "Akçakoca çevresinde izinli kamp alanı",
+                "en": "A permitted campsite near Akçakoca"
+            },
+            "nature": {
+                "tr": "Akçakoca kırsalında rezervasyonlu doğa konaklaması",
+                "en": "A booked nature stay in rural Akçakoca"
+            },
+            "access": {
+                "tr": "Soyat ve Akkaya çevresinde yalnız güvenli seyir noktalarına gidin; falez kenarlarından uzak durun.",
+                "en": "Use safe viewpoints around Soyat and Akkaya; stay away from cliff edges."
+            }
+        }
+    ],
+    "topic": {
+        "tr": {
+            "city": "duzce",
+            "topic": "holiday_planner",
+            "lang": "tr",
+            "title": "Tatil Planlayıcı · Düzce",
+            "summary": "Konuralp’in taş sokaklarından Efteni’nin su manzarasına, Akçakoca’nın gün batımından yüksek yaylalara… Bir gününüz de olsa otuz gününüz de, Düzce’yi kendi temponuzda keşfedin.",
+            "content": "YOLA ÇIKMADAN: Kaç gününüz var? Antik taşların arasında dolaşmak, şelalelerin sesini dinlemek, yaylada güne başlamak ya da Akçakoca’da deniz havası almak… Önce kendi tatilinizin ritmini seçin.\n\nBİR GÜN: Bir günü Konuralp’e ayırıp çarşıda Düzce köftesiyle mola verin; deniz daha çok ilginizi çekiyorsa Akçakoca’nın sahilini seçin.\n\nİKİ ÜÇ GÜN: İkinci gün Gölyaka’da Efteni veya Güzeldere, üçüncü gün Akçakoca… Farklı manzaralara ayrı ayrı zaman bırakın. Ertesi günün rotasına yakın konaklamak tatili daha rahat kılar.\n\nAİLE VE DOĞA: Çocuklarla keşfin tadı küçük molalarda saklı. Sahil yürüyüşleri, parklar ve kısa açık patikaları seçin; doğa sporlarında yaş, deneyim ve koşullara uygun seçenekleri değerlendirin.\n\nKONAKLAMA VE LEZZET: Akçakoca’da mevsimlik balık, Konuralp pirinci, Düzce köftesi ve Çilimli siyah pirinci… Tatilinizi ilçelerin kendine özgü sofralarıyla zenginleştirin. Ertesi gün yola çıkacağınız bölgeye yakın otel, bungalov veya izinli kamp seçeneğini araştırın.",
+            "sources": [
+                "https://duzce.ktb.gov.tr/TR-70760/",
+                "https://duzce.ktb.gov.tr/TR-70732/yayla-turizmi.html",
+                "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+                "https://duzce.ktb.gov.tr/TR-211494/golyaka.html",
+                "https://duzce.ktb.gov.tr/TR-208158/yorukler-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-211545/korugol-tabiat-parki.html",
+                "https://duzce.ktb.gov.tr/TR-298817/kaynasli-ilcemizde-bulunan-kurugol-tabiat-parkinin-ismi-.html",
+                "https://duzce.ktb.gov.tr/TR-347633/duzce-il-kultur-ve-turizm-mudurumuz-sayin-ilknur-aynan-.html",
+                "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html",
+                "https://duzce.ktb.gov.tr/TR-211676/gumusova.html",
+                "https://duzce.ktb.gov.tr/TR-283459/gumusova-derekoy-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-236562/dede-koru-turbesi.html",
+                "https://www.bizimduzce.com/gumusovada-dedekoru-feryadi",
+                "https://duzce.ktb.gov.tr/TR-70705/",
+                "https://duzce.ktb.gov.tr/TR-209254/samandere-selalesi-tabiat-aniti.html",
+                "https://duzce.ktb.gov.tr/TR-207669/balikli-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208156/hera-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-207668/odayeri-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+                "https://duzce.ktb.gov.tr/TR-208115/derebalik-yaylasi.html",
+                "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/sirik-yaylasi-1",
+                "https://duzce.ktb.gov.tr/TR-211232/torkul-goleti-ve-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-236531/prusias-ad-hypium-antik-kenti.html",
+                "https://duzce.ktb.gov.tr/TR-211275/konuralp-antik-tiyatro.html",
+                "https://dosim.ktb.gov.tr/TR-321155/duzce.html",
+                "https://duzce.ktb.gov.tr/TR-317946/antik-kente-yolculuk-temasiyla-yuruyus-duzenlendi.html",
+                "https://duzce.ktb.gov.tr/TR-236552/turbeler.html",
+                "https://duzce.bel.tr/haber/beltur-meselik-mesire-alani-acildi",
+                "https://duzceyegelsene.com/kesfet/parklar/melensu-park",
+                "https://derdintermal.com/",
+                "https://duzce.ktb.gov.tr/TR-70734/karduz-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208111/purenli-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208163/kizik-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-213330/bakacak-selalesi-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-213314/degirmentepe-koyu-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/?_Dil=1",
+                "https://duzce.ktb.gov.tr/TR-211536/",
+                "https://duzce.ktb.gov.tr/TR-211248/dipsizgol-goleti.html",
+                "https://duzce.ktb.gov.tr/TR-208233/karacali-orhangazi-cuma-camii.html",
+                "https://duzce.ktb.gov.tr/TR-213324/girgin-cayiri-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-211878/geyiklibel-kanyonu-tabiat-parki.html",
+                "https://duzce.ktb.gov.tr/TR-211208/sarikaya-magarasi.html",
+                "https://duzce.ktb.gov.tr/TR-236607/saklikent-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-236608/yogunpelit-mengen-selaleleri.html",
+                "https://duzce.ktb.gov.tr/TR-211233/hasanlar-baraj-golu.html",
+                "https://www.yigilca.bel.tr/gezilecek-yerler",
+                "https://duzce.ktb.gov.tr/TR-236609/harmankaya-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-211637/cilimli.html",
+                "https://duzce.ktb.gov.tr/TR-213293/piknik-ve-mesire-alanlari.html",
+                "https://duzce.ktb.gov.tr/TR-211881/kurugol-kanyonu.html",
+                "https://duzce.ktb.gov.tr/TR-211206/fakilli-magarasi.html",
+                "https://duzce.ktb.gov.tr/TR-236606/aktas-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-213309/sariyayla-selalesi-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html",
+                "https://duzce.ktb.gov.tr/TR-211427/sivil-mimari.html",
+                "https://duzce.ktb.gov.tr/TR-236547/akcakoca-merkez-camii.html",
+                "https://duzce.ktb.gov.tr/TR-208190/hemsin-koyu-camii.html",
+                "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/tarh-orhangaz-cam",
+                "https://duzce.ktb.gov.tr/TR-227360/cesme.html",
+                "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+                "https://duzce.ktb.gov.tr/TR-213302/cumayani-piknik-ve-mesire-alani.html",
+                "https://yandex.com.tr/maps/org/cinaralti_plaji/200142810702/"
+            ],
+            "editorial_status": "approved",
+            "sections": [
+                {
+                    "heading": "Bir günü bir hikâyeye ayırın",
+                    "paragraphs": [
+                        "Sabah tek bir ana keşifle başlayın, öğle yemeğinde yöresel tatlara yer açın, akşam üzeri kısa bir ikinci durağa zaman bırakın. Her günün kendi hikâyesi olsun."
+                    ]
+                },
+                {
+                    "heading": "Yolculuğa değil, keşfe zaman bırakın",
+                    "paragraphs": [
+                        "İlçeleri bölge bölge keşfedin. Yayla gününü yaylada, sahil gününü deniz kenarında geçirin; aynı gün içinde uzak noktaları sırf listeyi tamamlamak için birleştirmeyin."
+                    ]
+                }
+            ]
+        },
+        "en": {
+            "city": "duzce",
+            "topic": "holiday_planner",
+            "lang": "en",
+            "title": "Holiday Planner · Duzce",
+            "summary": "From the ancient stones of Konuralp to Lake Efteni, from sunsets in Akçakoca to high mountain plateaus, discover Düzce at your own pace, whether you have one day or thirty.",
+            "content": "BEFORE YOU GO: How many days do you have? Ancient stones, the sound of waterfalls, mornings on the highlands or sea air in Akçakoca: choose the pace of your own holiday.\n\nONE DAY: Spend a day in Konuralp and pause for Düzce meatballs in town; if you prefer sea air, choose the Akçakoca coast.\n\nTWO OR THREE DAYS: On day two, choose Efteni or Güzeldere in Gölyaka; on day three, Akçakoca. Give each landscape its own time and stay near the next day’s route.\n\nFAMILY AND NATURE: With children, discovery is in the little breaks. Choose waterfront walks, parks and short open trails; match outdoor activities to age, experience and conditions.\n\nSTAYS AND FLAVOURS: Seasonal fish in Akçakoca, Konuralp rice, Düzce meatballs and Çilimli black rice: discover distinctive local tables and look for hotels, bungalows or permitted camps near the next day’s route.",
+            "sources": [
+                "https://duzce.ktb.gov.tr/TR-70760/",
+                "https://duzce.ktb.gov.tr/TR-70732/yayla-turizmi.html",
+                "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+                "https://duzce.ktb.gov.tr/TR-211494/golyaka.html",
+                "https://duzce.ktb.gov.tr/TR-208158/yorukler-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-211545/korugol-tabiat-parki.html",
+                "https://duzce.ktb.gov.tr/TR-298817/kaynasli-ilcemizde-bulunan-kurugol-tabiat-parkinin-ismi-.html",
+                "https://duzce.ktb.gov.tr/TR-347633/duzce-il-kultur-ve-turizm-mudurumuz-sayin-ilknur-aynan-.html",
+                "https://duzce.ktb.gov.tr/TR-211375/akcakoca.html",
+                "https://duzce.ktb.gov.tr/TR-211676/gumusova.html",
+                "https://duzce.ktb.gov.tr/TR-283459/gumusova-derekoy-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-236562/dede-koru-turbesi.html",
+                "https://www.bizimduzce.com/gumusovada-dedekoru-feryadi",
+                "https://duzce.ktb.gov.tr/TR-70705/",
+                "https://duzce.ktb.gov.tr/TR-209254/samandere-selalesi-tabiat-aniti.html",
+                "https://duzce.ktb.gov.tr/TR-207669/balikli-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208156/hera-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-207668/odayeri-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+                "https://duzce.ktb.gov.tr/TR-208115/derebalik-yaylasi.html",
+                "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/sirik-yaylasi-1",
+                "https://duzce.ktb.gov.tr/TR-211232/torkul-goleti-ve-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-236531/prusias-ad-hypium-antik-kenti.html",
+                "https://duzce.ktb.gov.tr/TR-211275/konuralp-antik-tiyatro.html",
+                "https://dosim.ktb.gov.tr/TR-321155/duzce.html",
+                "https://duzce.ktb.gov.tr/TR-317946/antik-kente-yolculuk-temasiyla-yuruyus-duzenlendi.html",
+                "https://duzce.ktb.gov.tr/TR-236552/turbeler.html",
+                "https://duzce.bel.tr/haber/beltur-meselik-mesire-alani-acildi",
+                "https://duzceyegelsene.com/kesfet/parklar/melensu-park",
+                "https://derdintermal.com/",
+                "https://duzce.ktb.gov.tr/TR-70734/karduz-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208111/purenli-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-208163/kizik-yaylasi.html",
+                "https://duzce.ktb.gov.tr/TR-213330/bakacak-selalesi-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-213314/degirmentepe-koyu-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/?_Dil=1",
+                "https://duzce.ktb.gov.tr/TR-211536/",
+                "https://duzce.ktb.gov.tr/TR-211248/dipsizgol-goleti.html",
+                "https://duzce.ktb.gov.tr/TR-208233/karacali-orhangazi-cuma-camii.html",
+                "https://duzce.ktb.gov.tr/TR-213324/girgin-cayiri-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-211878/geyiklibel-kanyonu-tabiat-parki.html",
+                "https://duzce.ktb.gov.tr/TR-211208/sarikaya-magarasi.html",
+                "https://duzce.ktb.gov.tr/TR-236607/saklikent-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-236608/yogunpelit-mengen-selaleleri.html",
+                "https://duzce.ktb.gov.tr/TR-211233/hasanlar-baraj-golu.html",
+                "https://www.yigilca.bel.tr/gezilecek-yerler",
+                "https://duzce.ktb.gov.tr/TR-236609/harmankaya-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-211637/cilimli.html",
+                "https://duzce.ktb.gov.tr/TR-213293/piknik-ve-mesire-alanlari.html",
+                "https://duzce.ktb.gov.tr/TR-211881/kurugol-kanyonu.html",
+                "https://duzce.ktb.gov.tr/TR-211206/fakilli-magarasi.html",
+                "https://duzce.ktb.gov.tr/TR-236606/aktas-selalesi.html",
+                "https://duzce.ktb.gov.tr/TR-213309/sariyayla-selalesi-piknik-ve-mesire-alani.html",
+                "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html",
+                "https://duzce.ktb.gov.tr/TR-211427/sivil-mimari.html",
+                "https://duzce.ktb.gov.tr/TR-236547/akcakoca-merkez-camii.html",
+                "https://duzce.ktb.gov.tr/TR-208190/hemsin-koyu-camii.html",
+                "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/tarh-orhangaz-cam",
+                "https://duzce.ktb.gov.tr/TR-227360/cesme.html",
+                "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+                "https://duzce.ktb.gov.tr/TR-213302/cumayani-piknik-ve-mesire-alani.html",
+                "https://yandex.com.tr/maps/org/cinaralti_plaji/200142810702/"
+            ],
+            "editorial_status": "approved",
+            "sections": [
+                {
+                    "heading": "Give each day its own story",
+                    "paragraphs": [
+                        "Begin with one main discovery, make room for local flavours at lunch and save a short second stop for the afternoon. Give each day its own story."
+                    ]
+                },
+                {
+                    "heading": "Leave time for discovery, not just driving",
+                    "paragraphs": [
+                        "Explore district by district. Spend highland days in the hills and coastal days by the sea; do not combine distant places just to complete a list."
+                    ]
+                }
+            ]
+        }
+    }
+}

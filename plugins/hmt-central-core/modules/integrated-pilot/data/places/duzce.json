@@ -1,0 +1,1235 @@
+{
+  "schema": "hmt-places-city-v1",
+  "province": "duzce",
+  "total": 76,
+  "records": [
+    {
+      "id": "81-places-003",
+      "name": "Aydınpınar Şelaleleri Tabiat Parkı",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Tek bir şelaleye bakıp dönmek yerine, Aydınpınar’da peş peşe gelen beş çağlayanın oluşturduğu orman atmosferini keşfetmeye gelin. Merkeze yakın bir doğa molası arayanlar için güzel bir başlangıçtır. Parkurların güncel durumunu kontrol ederek yürüyüşünüzü temponuza göre seçin.",
+      "description_en": "Come to Aydınpınar for more than a single waterfall: five successive cascades shape the character of this forest escape. It is a rewarding introduction to nature near the city. Check current trail conditions and choose a walk that suits your pace.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70705/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70705/",
+        "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html"
+      ]
+    },
+    {
+      "id": "81-places-004",
+      "name": "Samandere Şelalesi Tabiat Anıtı",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Samandere’de su yalnızca aşağıya dökülmez; kayaların arasındaki derin oyuklar ve çağlayanlar boyunca yolunu arar. Cadı Kazanı adı verilen oluşum bu korunan vadinin merak uyandıran ayrıntılarındandır. Beyköy yönünden ulaşılır. Suyun gücünü güvenli seyir alanlarından izleyin; ıslak basamaklara ve olası erişim kısıtlarına dikkat edin.",
+      "description_en": "At Samandere, water threads its way through deep rock hollows and cascades. The formation known as the Witch’s Cauldron is one of the protected valley’s intriguing features. Approach via Beyköy. Admire the force of the water from designated viewpoints and be mindful of wet steps and access restrictions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-209254/samandere-selalesi-tabiat-aniti.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-209254/samandere-selalesi-tabiat-aniti.html",
+        "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html"
+      ]
+    },
+    {
+      "id": "81-places-009",
+      "name": "Balıklı Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Gölormanı köyü sınırlarındaki Balıklı Yaylası, Elmacık Dağları’nın ormanla çevrili yüksek çayırlarından. Çam, gürgen ve kayınların çevrelediği açıklıkta doğanın değişen seslerine ve manzarasına zaman ayırın. Yayla gezinizin ulaşımını hava koşullarına göre planlayın.",
+      "description_en": "Balıklı, within Gölormanı village, is one of the forest-fringed highland meadows of the Elmacık Mountains. Take time to notice the sounds and views in the open ground surrounded by pine, hornbeam and beech. Plan access around weather conditions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-207669/balikli-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-207669/balikli-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-011",
+      "name": "Hera (Hira) Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Aktarlar köyü sınırlarındaki Hera, 1.500 metreye yükselen yayla doğasını tanımak için bir durak. Sarıçam ve kayın gibi ağaçların çevrelediği açıklıkta manzaraya zaman ayırın. Yüksek kesimde hava hızla değişebileceğinden dönüş yolunu önceden planlayın.",
+      "description_en": "Hera, within Aktarlar village, introduces the upland landscape at around 1,500 metres. Make time for views across the open ground framed by Scots pine and beech. Plan the return journey in advance, as weather can change in the highlands.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208156/hera-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208156/hera-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-012",
+      "name": "Odayeri Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Odayeri’ne gidenler için yaylanın yaşlı çınarları ayrı bir keşif sebebi. Çınardüzü çevresindeki bu yüksek alanı yürüyüş, doğa fotoğrafı ve manzara molası için değerlendirin. Torkul yönündeki bağlantıyı kullanmayı düşünüyorsanız parkurun durumunu önceden sorun.",
+      "description_en": "Odayeri’s old plane trees give visitors another reason to explore beyond the view. Enjoy the highland around Çınardüzü for walking, nature photography and a scenic break. Check trail conditions if you intend to continue towards Torkul.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-207668/odayeri-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-207668/odayeri-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-013",
+      "name": "Çiçekli Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Çiçekli, Merkez ilçenin yayla keşifleri arasında yer alır. Kocayayla ve Şehirli ile birlikte düşünülebilecek bu yüksek kesimlerde, aynı gün çok sayıda durak yerine yolun ve havanın izin verdiği sakin bir rota seçin.",
+      "description_en": "Çiçekli is among the upland destinations of the central district. In these highlands, which can be considered alongside Kocayayla and Şehirli, choose a relaxed route that suits road and weather conditions rather than trying to collect as many stops as possible.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html"
+      ]
+    },
+    {
+      "id": "81-places-018",
+      "name": "Derebalık Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Aydınpınar köyü sınırlarında, 1.400 metre rakımda yer alan Derebalık, doğa yürüyüşü ve fotoğraf için ayrı bir yayla seçeneği. Şelale gezisiyle aynı yönde düşünseniz de dağ yoluna çıkmadan önce ulaşım ve hava durumunu değerlendirin.",
+      "description_en": "Derebalık lies within Aydınpınar village at about 1,400 metres and offers another highland option for walking and photography. Although it can be considered alongside a waterfall outing in the same region, check mountain-road and weather conditions first.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208115/derebalik-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208115/derebalik-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-019",
+      "name": "Kocayayla",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Kocayayla, Şehirli, Çiçekli ve Sinekli ile birbirine bağlanan yayla grubunun duraklarından. Dağların açtığı geniş manzarayı keşfetmek için uygun mevsimde sakin bir gezi planlayın; motor sporları güzergâhlarını yürüyüş yolu sanmayın.",
+      "description_en": "Kocayayla forms part of the upland group linked with Şehirli, Çiçekli and Sinekli. Plan a relaxed outing in suitable weather to enjoy the broad mountain scenery, and do not mistake motorsport routes for walking trails.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+        "https://duzce.ktb.gov.tr/TR-208152/kocayayla.html"
+      ]
+    },
+    {
+      "id": "81-places-020",
+      "name": "Sırık Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Kavakbıçkı köyü sınırlarındaki Sırık Yaylası, 1.350 metre rakımıyla Düzce’nin yüksek kesimlerini keşfetmek isteyenlere ayrı bir seçenek sunar. Yaylanın kendisi kadar dağ yolunda değişen manzaraya da zaman ayırın; güncel yol koşullarını öğrenin.",
+      "description_en": "Sırık Plateau, within Kavakbıçkı village at around 1,350 metres, offers another way to explore Düzce’s uplands. Allow time for the changing views on the mountain road as well as the plateau itself, and confirm current road conditions.",
+      "museum_pass": "",
+      "admission_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/sirik-yaylasi-1",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/sirik-yaylasi-1"
+      ]
+    },
+    {
+      "id": "81-places-022",
+      "name": "Şehirli Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Şehirli Yaylası, Derdin köyü yönündeki Çiçekli ile birlikte anılan yürüyüş rotalarından. Bölgeyi fotoğraf ve doğa keşfi için düşünüyorsanız, bir yayladan diğerine geçişin güncel durumunu kontrol edin; patika ile araç yolunu birbirine karıştırmayın.",
+      "description_en": "Şehirli is named alongside Çiçekli in the walking route towards Derdin village. If you are exploring the area for photography and nature, confirm the current connection between plateaus and distinguish footpaths from vehicle routes.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211597/merkez-ilce.html",
+        "https://duzce.ktb.gov.tr/TR-211622/sehirli-yaylasi.html",
+        "https://www.kulturportali.gov.tr/turkiye/duzce/TurizmAktiviteleri/derdin-koyu-cicekli-ve-sehirli-yaylalari-yuruyus-parkuru"
+      ]
+    },
+    {
+      "id": "81-places-023",
+      "name": "Torkul Yaylası ve Göleti",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Torkul’da manzara, ormanın ortasında suyun yüzeyine taşınır. Uğurköy sınırlarındaki gölet çevresinde yavaş bir doğa molası planlayın; ağaçların sudaki yansımaları fotoğraf için özellikle ilgi çekici. Odayeri ile yürüyüş bağlantısı da bulunuyor, ancak rotanın güncel durumunu öğrenmeden yola çıkmayın.",
+      "description_en": "At Torkul, the woodland scenery is reflected in the water. Plan an unhurried nature break around the pond near Uğurköy, where reflections are a particular draw for photographers. A walking connection towards Odayeri is described in the tourism guide; check its current condition first.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211232/torkul-goleti-ve-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211232/torkul-goleti-ve-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-045",
+      "name": "Prusias ad Hypium Antik Kenti",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Konuralp’te modern şehir dokusunun arasından geçmişin taşları yükselir. MÖ üçüncü yüzyıla uzanan Prusias ad Hypium’un izlerini sürerken antik tiyatroyu ve çevredeki tarihî dokuyu birlikte düşünün. Burayı hızlıca fotoğraf çekip geçilecek bir nokta değil, geçmişin nasıl yaşandığını hayal edebileceğiniz bir kültür durağı olarak gezin. Kazı alanlarının güncel ziyaret sınırlarına uyun.",
+      "description_en": "In Konuralp, fragments of the ancient past emerge amid the modern neighbourhood. Follow the story of Prusias ad Hypium, whose history reaches back to the third century BCE, through the theatre and its surroundings. Rather than a quick photo stop, make it a chance to imagine life in the ancient city. Respect current excavation and visitor boundaries.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236531/prusias-ad-hypium-antik-kenti.html",
+      "image_id": 1005,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236531/prusias-ad-hypium-antik-kenti.html"
+      ]
+    },
+    {
+      "id": "81-places-046",
+      "name": "Konuralp Antik Tiyatrosu",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Konuralp’in antik tiyatrosunda dikkatinizi yalnızca sahneye değil, taşların oluşturduğu oturma düzenine de verin. Bugünün yerleşimi içinde antik bir kamusal yapının izlerini düşünmek, Konuralp gezisinin en etkileyici yanlarından. Kazı ve ziyaret sınırlarına uyun.",
+      "description_en": "At Konuralp’s ancient theatre, look beyond the stage to the arrangement of the stone seating. Imagining an ancient public building within today’s settlement is one of the most compelling parts of a Konuralp visit. Respect excavation and visitor boundaries.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211275/konuralp-antik-tiyatro.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211275/konuralp-antik-tiyatro.html"
+      ]
+    },
+    {
+      "id": "81-places-047",
+      "name": "Düzce Konuralp Müzesi",
+      "district": "Merkez",
+      "category": "museum",
+      "description_tr": "Antik kentin hikâyesini taşların ardındaki küçük ayrıntılarla tamamlamak için Konuralp Müzesi’ne zaman ayırın. Bahçede görülebilen mimari parçalar ve yazıtlar, kentin geçmişini daha anlaşılır kılar. Müzenin güncel ziyaret ve bilet koşullarını resmî sayfasından kontrol edin.",
+      "description_en": "Set aside time for Konuralp Museum to discover the details behind the ancient city’s story. Architectural fragments and inscriptions in the museum garden help bring the past into focus. Check current visiting and ticket information on the official page.",
+      "museum_pass": "",
+      "admission_url": "https://dosim.ktb.gov.tr/TR-321155/duzce.html",
+      "image_id": 1015,
+      "source_urls": [
+        "https://dosim.ktb.gov.tr/TR-321155/duzce.html"
+      ]
+    },
+    {
+      "id": "81-places-048",
+      "name": "Roma Köprüsü",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Konuralp’in Roma Köprüsü, antik tiyatronun dışında kentin gündelik ulaşımına dair merak uyandıran bir başka iz. Su kemerleri ve antik kent çevresiyle birlikte düşünün; devam eden kazı çalışmalarının ziyaret sınırlarına uyun.",
+      "description_en": "Konuralp’s Roman Bridge offers another intriguing trace of daily transport beyond the ancient theatre. Consider it alongside the aqueducts and ancient-city surroundings, respecting the visitor limits of ongoing excavations.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-317946/antik-kente-yolculuk-temasiyla-yuruyus-duzenlendi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-317946/antik-kente-yolculuk-temasiyla-yuruyus-duzenlendi.html"
+      ]
+    },
+    {
+      "id": "81-places-049",
+      "name": "Konuralp Gazi Türbesi",
+      "district": "Merkez",
+      "category": "history",
+      "description_tr": "Konuralp’in adını taşıyan türbe, antik kent gezisinde farklı bir tarih katmanına dikkat çekiyor. Burası bir inanç ve anma mekânı; sakin, saygılı bir ziyaretle bölgenin Osmanlı dönemine uzanan hafızasını da düşünün.",
+      "description_en": "The tomb bearing Konuralp’s name brings a different layer of history into an ancient-city outing. It is a place of faith and remembrance; visit respectfully and reflect on the area's Ottoman-era memory.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236552/turbeler.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236552/turbeler.html"
+      ]
+    },
+    {
+      "id": "81-places-021",
+      "name": "Keklik Yaylası",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Düzce’nin yayla koridorunda bir başka durak olan Keklik Yaylası, Uğur Köyü çevresinde yerel bilgilerle tarif ediliyor. Merkezden uzaklaşıp yayla havasını solumak isteyenler için keşfedilecek bir seçenek; yola çıkmadan köy bağlantısını, yolun araçla geçilebilirliğini ve hava durumunu öğrenin. Kesin konum ve mesafe henüz yerinde teyit edilmedi.",
+      "description_en": "Keklik is another stop along Düzce’s highland corridor, locally described as being around Uğur village. For a break from the city and a taste of highland air, consider an outing after checking the village access road, vehicle suitability and weather. Its precise location and driving distance still need local confirmation.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70732/yayla-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70732/yayla-turizmi.html",
+        "https://www.kulturportali.gov.tr/turkiye/duzce/turizmaktiviteleri/duzce-yaylalari-trans-yayla-turizmi"
+      ]
+    },
+    {
+      "id": "81-places-040",
+      "name": "Düzce Beltur Meşelik Mesire Alanı",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Muncurlu’da meşe ağaçlarının gölgesinde ailece bir açık hava molası verin. Eski Gölet Park adıyla bilinen çevrede, hastane yanındaki Meşelik alanı 2024 yılında belediye tarafından yeniden düzenlenerek açıldı. Açılışta piknik masaları, mangal alanları, büfe, tuvalet, mescit, bebek bakım odası ve otopark duyuruldu. Gitmeden güncel hizmetleri ve ateş yakma kurallarını kontrol edin.",
+      "description_en": "Take a family break beneath the oak trees in Muncurlu. The Meşelik recreation area beside the hospital, in the area formerly known locally as Gölet Park, reopened after municipal improvements in 2024. Picnic tables, barbecue facilities, a kiosk, toilets, a prayer room, baby-care facilities and parking were announced at opening. Check current facilities and fire restrictions before visiting.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.bel.tr/haber/beltur-meselik-mesire-alani-acildi",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.bel.tr/haber/beltur-meselik-mesire-alani-acildi",
+        "https://duzce.bel.tr/proje/muncurlu-park-projesi",
+        "https://duzceyegelsene.com/kesfet/goller/muncurlu-park-golet"
+      ]
+    },
+    {
+      "id": "81-places-063",
+      "name": "Melensu Park",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Şehirden uzaklaşmadan su kenarında vakit geçirmek isteyenler için Küçük Melen kıyısındaki Melensu Park güzel bir mola fikri. Mergiç ve Mamure çevresinde yürüyüşe zaman ayırın; köprüler ve nehir manzarası şehir içi gezisine farklı bir hava katar. Spor, piknik ve yeme içme imkânlarının güncel durumunu kontrol edin.",
+      "description_en": "For time by the water without leaving the city, Melensu Park along the Küçük Melen offers a pleasant break. Make time for a walk around Mergiç and Mamure; bridges and river views lend a different character to a city outing. Check current sports, picnic and dining facilities before relying on them.",
+      "museum_pass": "",
+      "admission_url": "https://duzceyegelsene.com/kesfet/parklar/melensu-park",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzceyegelsene.com/kesfet/parklar/melensu-park",
+        "https://duzce.bel.tr/haber/melensu-park-projesi"
+      ]
+    },
+    {
+      "id": "81-places-064",
+      "name": "Derdin Kaplıcası ve Termal Turizm",
+      "district": "Merkez",
+      "category": "nature",
+      "description_tr": "Beyköy yönündeki Kaledibi (Derdin) çevresi, Düzce’nin termal kaynaklarıyla tanınan duraklarından. Orman gezilerinden sonra dinlenmeye zaman ayırmak isteyenler için termal tatil fikri sunuyor. Bölgede özel Derdin Termal Resort & Spa tesisi bulunuyor; günübirlik giriş, rezervasyon ve havuzların açık olup olmadığını doğrudan işletmeden öğrenin. Burası ücretsiz halka açık kaplıca olarak değerlendirilmemeli.",
+      "description_en": "The Kaledibi (Derdin) area towards Beyköy is known for its thermal springs. It offers an idea for a restful thermal holiday after exploring the forests. The private Derdin Thermal Resort & Spa operates in the area; contact the property directly about day access, reservations and pool availability. Do not assume this is a free public bathing facility.",
+      "museum_pass": "",
+      "admission_url": "https://derdintermal.com/",
+      "image_id": 0,
+      "source_urls": [
+        "https://derdintermal.com/",
+        "https://duzceyegelsene.com/kesfet/termal-kaplica-ve-ilicalar/derdin-kaplicasi-ve-icmesi"
+      ]
+    },
+    {
+      "id": "81-places-001",
+      "name": "Güzeldere Şelalesi Tabiat Parkı",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Suyun sesini takip ederek ormanın içine doğru ilerleyin. Güzeldere’de asıl ödül, seyir noktalarından şelaleyi izlemek kadar yol boyunca değişen orman manzarasıdır. Fotoğraf çekmek için acele etmeyin; yağıştan sonra kayganlaşabilen yürüyüş yollarına uygun ayakkabıyla gelin. Gölyaka gezinizi Efteni Gölü ile birleştirebilirsiniz.",
+      "description_en": "Follow the sound of water into the forest. At Güzeldere, the changing woodland scenery is as rewarding as the waterfall itself. Take your time with photographs, and wear shoes suitable for paths that can become slippery after rain. Combine the outing with Efteni Lake in Gölyaka.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70705/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70705/",
+        "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html"
+      ]
+    },
+    {
+      "id": "81-places-002",
+      "name": "Efteni Gölü Kuş Cenneti",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Düzce’nin gürültülü şelalelerinden sonra Efteni’de bambaşka bir ritim sizi bekler. Elmacık Dağları’nın eteklerindeki bu sulak alanda manzarayı ve su kuşlarını izlemek için zaman ayırın. Bir dürbün gezinizin en güzel yol arkadaşı olabilir. Kuşların huzurunu bozmayın, yalnızca izin verilen gözlem noktalarını kullanın.",
+      "description_en": "After the rush of Düzce’s waterfalls, Efteni offers a gentler rhythm. Set aside time to watch the scenery and waterbirds at this wetland beneath the Elmacık Mountains. Binoculars make an excellent companion. Keep your distance from wildlife and use designated observation areas only.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70705/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70705/",
+        "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html"
+      ]
+    },
+    {
+      "id": "81-places-006",
+      "name": "Kardüz Yaylası",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Kardüz’de şehir manzarasının yerini yüksek yaylanın geniş ufku alır. Açık havada dağların kat kat uzandığı manzarayı seyretmek, yürüyüşe çıkmak ya da günün bir bölümünü sadece doğaya ayırmak için güzel bir duraktır. Kışın karla değişen yollar nedeniyle araç ve hava koşullarını önceden değerlendirin.",
+      "description_en": "At Kardüz the city gives way to the broad horizons of a highland plateau. On a clear day, take time to enjoy the layers of mountain scenery, walk or simply spend part of your day outdoors. In winter, check snow and road conditions before setting off.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70734/karduz-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70734/karduz-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-007",
+      "name": "Pürenli Yaylası",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Efteni ve Güzeldere’den yükselen bir yol, Pürenli’nin yayla manzarasına doğru açılır. Ormanın içinden geçip açık çayırlara ulaşma fikri bile bu gezinin keyifli yanlarından biri. Yayla bağlantıları Abant ve Odayeri yönüne uzanır; hepsini aynı güne sığdırmaya çalışmak yerine ulaşım koşullarına göre bir rota seçin.",
+      "description_en": "The road rising from the Efteni and Güzeldere area opens towards Pürenli’s highland scenery. The transition from woodland to open meadows is part of the appeal. Highland routes extend towards Abant and Odayeri; choose a manageable outing rather than trying to fit everything into one day.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208111/purenli-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208111/purenli-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-008",
+      "name": "Kızık Yaylası",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Gölyaka’nın 1.600 metre rakımlı Kızık Yaylası’nda açık ufuklar, ormanın ardından gelen yayla manzarasını tamamlar. Yerleşimlere uzak bu yüksek kesimde kısa bir fotoğraf molasını bile hazırlıksız planlamayın; hava, yol ve dönüş koşullarını önceden öğrenin.",
+      "description_en": "At Kızık, a highland of Gölyaka at about 1,600 metres, broad horizons open beyond the woods. Even a short photography stop in this remote upland deserves preparation: check weather, roads and the return route in advance.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208163/kizik-yaylasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208163/kizik-yaylasi.html"
+      ]
+    },
+    {
+      "id": "81-places-035",
+      "name": "Bakacak Şelalesi",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Bakacak’ta tek bir şelalenin ötesinde art arda sıralanan çağlayanlar var. Değirmendere çevresindeki ilk şelale için düzenlenmiş mesire alanını değerlendirin; diğer çağlayanlara ulaşmayı düşünürseniz patika ve su koşullarını önceden öğrenin.",
+      "description_en": "Bakacak is more than a single waterfall: a series of cascades lies in the Değirmendere area. Enjoy the developed recreation space around the first waterfall and check trail and water conditions before considering the others.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213330/bakacak-selalesi-piknik-ve-mesire-alani.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213330/bakacak-selalesi-piknik-ve-mesire-alani.html"
+      ]
+    },
+    {
+      "id": "81-places-056",
+      "name": "Muhap Dede Türbesi",
+      "district": "Gölyaka",
+      "category": "history",
+      "description_tr": "Muhap Dede Türbesi, Gölyaka’nın doğa turizminin yanında yerel inanç hafızasını da tanımak isteyenlere ayrı bir durak sunar. Türbenin ziyaret koşullarını öğrenin ve anma mekânının huzuruna saygılı davranın.",
+      "description_en": "Muhap Dede Tomb offers another stop for travellers interested in Gölyaka’s local spiritual heritage alongside its nature. Check visiting arrangements and respect the quiet of this place of remembrance.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211494/golyaka.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211494/golyaka.html"
+      ]
+    },
+    {
+      "id": "81-places-062",
+      "name": "Toptepe Seyir Terası",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Düzce Ovası’nı bir bütün olarak görmek isteyenler Toptepe'yi gezi seçeneklerine ekleyebilir. Açık bir günde ovayı çevreleyen dağların ve yerleşimlerin birbirine nasıl bağlandığını izlemek, şehir hakkında yeni bir bakış kazandırır. Seyir alanının güncel erişimini kontrol edin.",
+      "description_en": "For a view of the Düzce Plain as a whole, consider Toptepe. On a clear day, seeing how settlements and surrounding mountains fit together offers a new perspective on the province. Check current access to the viewpoint.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211494/golyaka.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211494/golyaka.html"
+      ]
+    },
+    {
+      "id": "81-places-066",
+      "name": "Değirmentepe Köyü Mesire Alanı",
+      "district": "Gölyaka",
+      "category": "nature",
+      "description_tr": "Aksu Deresi kıyısındaki Değirmentepe, Gölyaka'nın şelale ve göl gezilerinden sonra uzun bir dinlenme molası için değerlendirilebilir. Ağaçların gölgesindeki mesire alanında acele etmeden zaman geçirin; tesis ve piknik koşullarını önceden öğrenin.",
+      "description_en": "Değirmentepe beside the Aksu stream offers a longer rest after Gölyaka’s waterfall and lake visits. Spend unhurried time in the shaded recreation area, after checking facilities and picnic arrangements.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213314/degirmentepe-koyu-piknik-ve-mesire-alani.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213314/degirmentepe-koyu-piknik-ve-mesire-alani.html"
+      ]
+    },
+    {
+      "id": "81-places-005",
+      "name": "Topuk Yaylası ve Göleti",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Yayla yollarına ayırdığınız bir günün en sakin anı Topuk Göleti kıyısında olabilir. Ormanla çevrili su manzarası, fotoğraf çekmek ve şehir temposundan uzaklaşmak için güzel bir duraktır. Yaylaya çıkmadan hava ve yol şartlarını öğrenin; serin havalar için yanınıza bir kat daha giysi alın.",
+      "description_en": "A quiet moment beside Topuk Pond can be the highlight of a day in the highlands. Its woodland setting is an inviting place to take photographs and leave the pace of the city behind. Check weather and road conditions before heading uphill and pack an extra layer.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/?_Dil=1",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/?_Dil=1"
+      ]
+    },
+    {
+      "id": "81-places-010",
+      "name": "Sinekli Yaylası",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Sinekli, Abant’ın kuzeyindeki yayla grubunun parçası. Göknar ve kayın ormanları arasında genişleyen açıklık, yürüyüş ve doğa fotoğrafı için ilgi çekici bir manzara sunar. Yayla yollarının güncel durumunu öğrenip dönüş için zaman bırakın.",
+      "description_en": "Sinekli forms part of the highland group north of Abant. Its open ground among fir and beech woodland offers a compelling setting for walks and nature photography. Check the current state of upland roads and allow time for the return.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/",
+        "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/snekl-yaylasi"
+      ]
+    },
+    {
+      "id": "81-places-014",
+      "name": "Sakarca Yaylası",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Sakarca, Abant’ın kuzeyindeki yayla grubunda yer alır. Kaynaşlı çevresinden yüksek kesimlere çıkmak isteyenler için bir doğa gezisi fikridir; araç erişimini doğruladıktan sonra planlayın.",
+      "description_en": "Sakarca belongs to the upland group north of Abant. It offers an idea for a nature outing from the Kaynaşlı area; plan it after confirming vehicle access.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/"
+      ]
+    },
+    {
+      "id": "81-places-015",
+      "name": "İkizler Yaylası",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Kaynaşlı’nın yayla turizmi listesinde yer alan İkizler, kalabalık tatil merkezlerinden uzak bir doğa gezisi arayanların araştırabileceği duraklardan. Kesin yol ve ziyaret koşulları için yerel bilgi alın.",
+      "description_en": "İkizler, named in Kaynaşlı’s highland tourism directory, is a stop worth researching for an outing away from busy resorts. Obtain local information on the exact route and visitor conditions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/"
+      ]
+    },
+    {
+      "id": "81-places-016",
+      "name": "Eğrelti Yaylası",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Eğrelti, Kaynaşlı çevresindeki yaylalar arasında anılır. Dağ gezinizde orman ve açık arazi arasındaki değişimi keşfetmek istiyorsanız, önce ulaşım koşullarını öğrenerek rotanızı oluşturun.",
+      "description_en": "Eğrelti is named among the uplands of Kaynaşlı. If you want to explore the transition between woodland and open mountain scenery, establish access conditions before choosing your route.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/"
+      ]
+    },
+    {
+      "id": "81-places-017",
+      "name": "Yeniyurt Yaylası",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Yeniyurt, Kaynaşlı’nın yayla envanterinde Kütüklü adıyla da karşımıza çıkan bir durak. Diğer yaylalara geçişleri yol ve hava durumuna göre planlayın; yalnızca izinli güzergâhları kullanın.",
+      "description_en": "Yeniyurt, also known as Kütüklü in the highland inventory, is one of Kaynaşlı’s upland stops. Plan connections to neighbouring plateaus around road and weather conditions and use authorised routes only.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/"
+      ]
+    },
+    {
+      "id": "81-places-039",
+      "name": "Çamlıpınar Göleti / Dipsizgöl",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Dipsizgöl köyündeki gölet, ormanın içinde telaşsız zaman geçirmek isteyenler için bir mola fikri. Ağaçların suyla buluştuğu manzaraya karşı oturabilir, açık olan patikalarda kısa bir yürüyüş planlayabilirsiniz. Kamp ve piknik izinlerini önceden öğrenin.",
+      "description_en": "The pond at Dipsizgöl village offers an idea for an unhurried forest break. Sit facing the meeting of woodland and water or plan a short walk on open trails. Check camping and picnic rules before travelling.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211248/dipsizgol-goleti.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211248/dipsizgol-goleti.html"
+      ]
+    },
+    {
+      "id": "81-places-044",
+      "name": "Kaynaşlı Motor Sporları Merkezi",
+      "district": "Kaynaşlı",
+      "category": "culture",
+      "description_tr": "Kaynaşlı Motor Sporları Merkezi, bölgenin doğa ve motor sporlarına uzanan farklı keşiflerinden. Etkinlik izlemek isteyenler güncel yarış programını ve izleyici alanlarını organizatörlerden öğrenmeli; tesisin sürekli ziyaretçi kabul ettiği varsayılmamalı.",
+      "description_en": "Kaynaşlı Motorsport Centre represents a different side of the region’s outdoor and motor sports scene. Check current event schedules and spectator areas with organisers rather than assuming the facility is always open to visitors.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211536/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211536/"
+      ]
+    },
+    {
+      "id": "81-places-054",
+      "name": "Karaçalı Orhangazi Cuma Camii",
+      "district": "Kaynaşlı",
+      "category": "history",
+      "description_tr": "Karaçalı’daki Orhan Gazi Cuma Camii’nde asıl merak uyandıran şeylerden biri yapım tekniği. Ahşapların birbirine geçmesiyle kurulan çantı mimarisi, eski ustaların malzemeyi nasıl kullandığını gösteriyor. İbadet düzenine saygı göstererek yapıyı inceleyin.",
+      "description_en": "At Karaçalı’s Orhan Gazi Friday Mosque, one of the most intriguing details is its construction. The interlocking timber technique reveals how earlier craftspeople worked with wood. Explore respectfully around worship arrangements.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208233/karacali-orhangazi-cuma-camii.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208233/karacali-orhangazi-cuma-camii.html"
+      ]
+    },
+    {
+      "id": "81-places-065",
+      "name": "Gırgın Çayırı",
+      "district": "Kaynaşlı",
+      "category": "nature",
+      "description_tr": "Eskiköy çevresindeki Gırgın Çayırı, Kaynaşlı gezisinde ailece daha sakin bir mola fikri. Piknik ve çocuk oyun alanları resmî tanıtımda yer alıyor; güncel tesis durumunu kontrol ederek açık havada rahat bir zaman planlayın.",
+      "description_en": "Gırgın Meadow near Eskiköy offers a quieter family break on a Kaynaşlı outing. Picnic and children's play areas are mentioned in the official guide; check the current facilities before planning your outdoor time.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213324/girgin-cayiri-piknik-ve-mesire-alani.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213324/girgin-cayiri-piknik-ve-mesire-alani.html"
+      ]
+    },
+    {
+      "id": "81-places-024",
+      "name": "Geyiklibel Kanyonu Tabiat Parkı (Yılançatı)",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Yığılca’nın Karakaş ve Hoca köyleri çevresinde, Yedigöller yoluna uzanan ormanlık kanyon, küçük gölcükleri ve çağlayanlarıyla yolculuğa ayrı bir doğa molası katar. Eskiden Yılançatı adıyla bilinen parkı güvenli ve açık seyir noktalarından keşfedin. Güncel erişim ve yürüyüş koşullarını kontrol edin.",
+      "description_en": "In the forest around Karakaş and Hoca villages in Yığılca, this canyon along the road towards Yedigöller adds a nature break with small pools and cascades. Formerly known as Yılançatı, explore the park from safe, open viewing areas. Check current access and trail conditions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211878/geyiklibel-kanyonu-tabiat-parki.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211878/geyiklibel-kanyonu-tabiat-parki.html"
+      ]
+    },
+    {
+      "id": "81-places-027",
+      "name": "Sarıkaya Mağarası",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Yığılca’nın Sarıkaya köyü yakınında, doğanın yer altında oluşturduğu galeriler ve damlataşlar başka bir dünyanın kapısını aralar. Sarkıt ve dikitlerin biçimlerini incelemek, mağara gezisinin asıl heyecanıdır. Güncel ziyaret iznini ve açık güzergâhı öğrenmeden içeri girmeyin; doğal oluşumlara dokunmayın.",
+      "description_en": "Near Sarıkaya village in Yığılca, underground chambers and dripstone formations open a window onto a very different landscape. Take time to notice the shapes of stalactites and stalagmites. Confirm visitor access and permitted routes before entering, and do not touch the formations.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211208/sarikaya-magarasi.html",
+      "image_id": 1018,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211208/sarikaya-magarasi.html",
+        "https://www.yigilca.gov.tr/sarikaya-magarasi-projesi"
+      ]
+    },
+    {
+      "id": "81-places-032",
+      "name": "Saklıkent Şelalesi",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Yedigöller yolculuğuna küçük bir doğa molası eklemek istiyorsanız Yağcılar köyündeki Saklıkent’i aklınızda tutun. Yığılca merkezinden uzaklaşmadan suyun ve yeşilliğin bir araya geldiği bir manzaraya ulaşabilirsiniz. Mesire alanının açık olup olmadığını önceden kontrol edin.",
+      "description_en": "If you want a nature break on a journey towards Yedigöller, keep Saklıkent near Yağcılar village in mind. It offers a meeting of water and greenery not far from Yığılca town. Confirm the recreation area's current access before travelling.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236607/saklikent-selalesi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236607/saklikent-selalesi.html"
+      ]
+    },
+    {
+      "id": "81-places-037",
+      "name": "Yoğunpelit ve Mengen Şelaleleri",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Yoğunpelit köyü çevresindeki çağlayanlar, Yığılca'nın daha kırsal yüzünü görmek isteyenlere ayrı bir rota fikri sunuyor. Uzak bir köy gezisinde zamanınızı sıkıştırmayın; ulaşım ve ziyaret alanlarını önceden öğrenin.",
+      "description_en": "The cascades near Yoğunpelit village suggest a separate outing for those curious about rural Yığılca. Do not squeeze a more distant village trip into a tight schedule; check access and visitor areas first.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236608/yogunpelit-mengen-selaleleri.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236608/yogunpelit-mengen-selaleleri.html"
+      ]
+    },
+    {
+      "id": "81-places-038",
+      "name": "Hasanlar Baraj Gölü",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Hasanlar Baraj Gölü’nü yalnızca bir varış noktası olarak düşünmeyin. Göl çevresindeki yol boyunca manzaranın kıvrımlarla değişmesi, bu gezinin en güzel taraflarından. Güvenli ve izinli bir seyir noktasında durarak mevsimin renklerini izleyin; yüzme alanı olduğu varsayımıyla suya girmeyin.",
+      "description_en": "Think of Hasanlar Reservoir as more than a destination. The changing views along the winding lakeside road are part of its appeal. Stop at a safe authorised viewpoint to enjoy the seasonal colours, and do not assume that the reservoir is a designated swimming area.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211233/hasanlar-baraj-golu.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211233/hasanlar-baraj-golu.html"
+      ]
+    },
+    {
+      "id": "81-places-059",
+      "name": "Paşabükü Dişbudak Ağacı Tabiat Anıtı",
+      "district": "Yığılca",
+      "category": "nature",
+      "description_tr": "Yığılca’nın Kırık köyündeki Paşabükü dişbudak ağacı, doğal mirası tek bir ağaç üzerinden düşünmek için ilgi çekici bir durak. Korunan anıta zarar vermeden gözlem yapın; orman içindeki ulaşımı önceden öğrenin.",
+      "description_en": "The Paşabükü ash near Kırık village in Yığılca is a chance to appreciate natural heritage through a single tree. Observe without harming the protected monument and confirm access through the forest before travelling.",
+      "museum_pass": "",
+      "admission_url": "https://www.yigilca.bel.tr/gezilecek-yerler",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.yigilca.bel.tr/gezilecek-yerler"
+      ]
+    },
+    {
+      "id": "81-places-036",
+      "name": "Harmankaya Şelalesi",
+      "district": "Cumayeri",
+      "category": "nature",
+      "description_tr": "Melen’de geçen hareketli bir günün yanında Harmankaya bambaşka bir su deneyimi sunuyor. Köy çevresinde şelaleye uzanan yürüyüş güzergâhı, manzara kadar yolculuğu da önemli kılıyor. Orta zorlukta olarak tanıtılan parkurun güncel güvenliğini önceden öğrenin.",
+      "description_en": "Alongside an active day on the Melen, Harmankaya offers another way to experience water. The approach to the village waterfall makes the journey as important as the view. Check the current safety of the trail described as moderately difficult before setting out.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236609/harmankaya-selalesi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236609/harmankaya-selalesi.html"
+      ]
+    },
+    {
+      "id": "81-places-042",
+      "name": "Büyük Melen Nehri",
+      "district": "Cumayeri",
+      "category": "nature",
+      "description_tr": "Büyük Melen’in akışını kıyıdan izlemek bile Cumayeri gezisine farklı bir heyecan katar. Raftingi denemek isteyenler için Dokuzdeğirmen çevresi öne çıkıyor; yalnızca yetkili işletmelerle, uygun hava ve su koşullarında etkinlik planlayın.",
+      "description_en": "Watching the Büyük Melen flow is enough to add excitement to a Cumayeri outing. The area around Dokuzdeğirmen is known for rafting; arrange activities only with authorised operators and suitable weather and water conditions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70705/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70705/"
+      ]
+    },
+    {
+      "id": "81-places-043",
+      "name": "Dokuzdeğirmen Köyü",
+      "district": "Cumayeri",
+      "category": "nature",
+      "description_tr": "Dokuzdeğirmen’in adı, Melen’in sularıyla çalışan eski değirmenlerin hikâyesini taşır. Bugün vadiye gelenlerin ilgisini çeken bir başka deneyim raftingdir. Nehri kıyıdan seyretmek de başlı başına bir gezi fikri; rafting düşünüyorsanız uygun sezonu ve yetkili işletmelerin güvenlik koşullarını önceden araştırın.",
+      "description_en": "The name Dokuzdeğirmen recalls the old mills once powered by the Melen. Rafting is another experience that draws visitors to the valley today. Watching the river from the banks makes an outing in itself; if you plan to raft, check seasonal conditions and the safety arrangements of authorised operators.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70705/",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70705/"
+      ]
+    },
+    {
+      "id": "81-places-083",
+      "name": "Şeyh Aliyyü-l Muslihiddin Hazretleri, Oğulları ve Torunları Türbeleri",
+      "district": "Çilimli",
+      "category": "history",
+      "description_tr": "Çilimli’deki bu türbeler, Düzce’nin yalnız doğal güzelliklerden ibaret olmadığını gösteren yerel inanç mirası duraklarından. Şeyh Aliyyü-l Muslihiddin ve ailesinin anıldığı mekânı ziyaret koşullarını öğrenerek saygılı bir kültür gezisine dahil edin.",
+      "description_en": "These tombs in Çilimli reveal another side of Düzce beyond its natural scenery: local spiritual heritage. Include the place commemorating Şeyh Aliyyü-l Muslihiddin and his family in a respectful cultural outing after checking visitor arrangements.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211637/cilimli.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211637/cilimli.html",
+        "https://duzce.ktb.gov.tr/TR-236552/turbeler.html"
+      ]
+    },
+    {
+      "id": "81-places-084",
+      "name": "Gümüşova Dereköy Piknik ve Mesire Alanı",
+      "district": "Gümüşova",
+      "category": "nature",
+      "description_tr": "Gümüşova’dan geçerken Dereköy mesire alanını açık hava molası için değerlendirin. Resmî mesire alanları listesinde yer alan bu durak, yolculuk programınıza daha sakin bir dinlenme bölümü eklemek için bir seçenek. Tesislerin güncel durumunu öğrenmeden hizmet beklentisi oluşturmayın.",
+      "description_en": "When passing through Gümüşova, consider Dereköy recreation area for an outdoor break. Listed in the official recreation directory, it offers an option for a quieter pause on the journey. Check current facilities before relying on any particular services.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213293/piknik-ve-mesire-alanlari.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213293/piknik-ve-mesire-alanlari.html"
+      ]
+    },
+    {
+      "id": "81-places-026",
+      "name": "Kurugöl Kanyonu",
+      "district": "Akçakoca",
+      "category": "nature",
+      "description_tr": "Akçakoca’da denizi bir kenara bırakıp Kurugöl köyü çevresindeki akarsu vadisine yönelin. Kayalar ve yeşillik arasında ilerleyen su, sahil gezisinden çok farklı bir manzara sunar. Kanyonun zor bölümlerine hazırlıksız girmeyin; güvenli yürüyüş kesimlerini seçin.",
+      "description_en": "Leave the coast behind and head towards the stream valley around Kurugöl village. Water running among rocks and greenery offers a different landscape from the seaside. Avoid difficult canyon sections without preparation and choose safe walking areas.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211881/kurugol-kanyonu.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211881/kurugol-kanyonu.html"
+      ]
+    },
+    {
+      "id": "81-places-028",
+      "name": "Fakıllı Mağarası",
+      "district": "Akçakoca",
+      "category": "nature",
+      "description_tr": "Akçakoca tatilinde denizden ayrılıp Fakıllı köyüne yöneldiğinizde farklı bir doğa deneyimi sizi bekler. Mağara, kıyı gezisine eklenebilecek serin bir mola fikridir. Açık olup olmadığını, ziyaret kurallarını ve yürüyüş koşullarını yola çıkmadan öğrenin.",
+      "description_en": "Leave the coast for Fakıllı village and add a different kind of nature experience to your Akçakoca holiday. The cave offers the prospect of a cool break from a seaside outing. Check opening status, visitor rules and walking conditions before setting out.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211206/fakilli-magarasi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211206/fakilli-magarasi.html",
+        "https://magaralar.gov.tr/detail/fakili-magarasi/25"
+      ]
+    },
+    {
+      "id": "81-places-033",
+      "name": "Aktaş Şelalesi",
+      "district": "Akçakoca",
+      "category": "nature",
+      "description_tr": "Aktaş’a doğru ilerlerken deniz tatili bir orman gezisine dönüşür. Köy çevresindeki şelalenin yüksekten düşen suyu, sahilde geçen bir günün ardından bambaşka bir manzara sunar. Fotoğraf makinenizi alın; ıslak zeminde yürüyüşe uygun ayakkabı seçin.",
+      "description_en": "The journey towards Aktaş turns a seaside holiday into a woodland outing. The waterfall near the village tumbles from above, offering a striking contrast to a day at the beach. Bring a camera and shoes suited to wet ground.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236606/aktas-selalesi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236606/aktas-selalesi.html"
+      ]
+    },
+    {
+      "id": "81-places-034",
+      "name": "Sarıyayla Şelalesi",
+      "district": "Akçakoca",
+      "category": "nature",
+      "description_tr": "Sarıyayla, Akçakoca’nın kıyı dışındaki yüzünü keşfetmek için güzel bir fikir. Şelaleyi izleyerek günü ağırdan alabilir, izin verilen alanlarda piknik molası verebilirsiniz. Dönüşte sahil gezisine devam etmek yerine bu doğa durağına yeterince zaman bırakın.",
+      "description_en": "Sarıyayla is a pleasant way to discover the inland side of Akçakoca. Slow down by the waterfall and take a picnic break in permitted areas. Allow enough time for this nature outing rather than rushing straight back to the beach.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213309/sariyayla-selalesi-piknik-ve-mesire-alani.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213309/sariyayla-selalesi-piknik-ve-mesire-alani.html"
+      ]
+    },
+    {
+      "id": "81-places-050",
+      "name": "Ceneviz Kalesi",
+      "district": "Akçakoca",
+      "category": "history",
+      "description_tr": "Karadeniz’in manzarasıyla tarihî surların buluştuğu Ceneviz Kalesi, Akçakoca gezisinin karakterini değiştiren duraklardan. Deniz kıyısında geçirilen bir günü tarih ve manzarayla tamamlamak isteyenler için güzel bir fikir. Kalenin açık bölümlerini ve çevredeki ziyaret koşullarını önceden kontrol edin.",
+      "description_en": "Where historic walls meet Black Sea views, the Genoese Castle adds another dimension to an Akçakoca outing. It is a rewarding way to combine a day by the coast with history and scenery. Check which areas of the castle are accessible before visiting.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-471314/ilimizin-tarihi-kulturel-ve-turizm-degerlerinin-tanitimina-yonelik-duzce-ulusal-basin-agirlama-programi-gerceklestirildi.html"
+      ]
+    },
+    {
+      "id": "81-places-051",
+      "name": "Akçakoca Tarihi Evleri",
+      "district": "Akçakoca",
+      "category": "culture",
+      "description_tr": "Akçakoca’da sahilden Yukarı Mahalle’ye doğru bir kültür yürüyüşü planlayın. Geleneksel evlerin cephelerine, pencerelerine ve sokakla kurduğu ilişkiye dikkat edin. Buralar yaşayan mahalleler; özel mülkiyete ve sakinlerin mahremiyetine saygı gösterin.",
+      "description_en": "Plan a heritage walk from the Akçakoca coast towards Yukarı Mahalle. Notice traditional house façades, windows and their relationship with the street. These are living neighbourhoods, so respect private property and residents’ privacy.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-211427/sivil-mimari.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-211427/sivil-mimari.html"
+      ]
+    },
+    {
+      "id": "81-places-052",
+      "name": "Akçakoca Merkez Camii",
+      "district": "Akçakoca",
+      "category": "history",
+      "description_tr": "Akçakoca Merkez Camii’nin alışılmış kubbe düzeninden farklı çatısı, sahil kasabasının içinde hemen dikkat çeker. Türk otağ çadırından esinlenen tasarımını yürüyüşünüz sırasında yakından inceleyin; ibadet saatleri ve mekânın saygınlığına özen gösterin.",
+      "description_en": "Akçakoca Central Mosque catches the eye with a roof unlike the conventional dome. Take a closer look at its design inspired by the traditional Turkish tent during a town walk, while respecting worship times and the character of the site.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-236547/akcakoca-merkez-camii.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-236547/akcakoca-merkez-camii.html"
+      ]
+    },
+    {
+      "id": "81-places-053",
+      "name": "Hemşin Camii",
+      "district": "Akçakoca",
+      "category": "history",
+      "description_tr": "Hemşin Köyü Camii’nde ahşap minare, tavan ve minber işçiliğine dikkat edin. Artvin’den gelen Hemşinlilerin kurduğu köydeki bu yapı, Akçakoca’nın kırsal kültürünü keşfetmek için farklı bir durak. Ziyaretinizi ibadet düzenine göre planlayın.",
+      "description_en": "Notice the wooden minaret, ceiling and pulpit craftsmanship at Hemşin Village Mosque. In a village founded by Hemşin settlers from Artvin, the building offers a different way to explore Akçakoca’s rural culture. Plan your visit around worship arrangements.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-208190/hemsin-koyu-camii.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-208190/hemsin-koyu-camii.html"
+      ]
+    },
+    {
+      "id": "81-places-055",
+      "name": "Çayağzı Köyü Orhan Gazi Camii",
+      "district": "Akçakoca",
+      "category": "history",
+      "description_tr": "Çayağzı köyündeki Orhan Gazi Camii, erken Osmanlı dönemiyle ilişkilendirilen ahşap yapı geleneğini tanımak için bir durak. Çivi kullanılmadan birbirine geçirilen kütükler ve çevredeki mezar taşları, ziyaretçiye geçmişin zanaatını düşündürür.",
+      "description_en": "The Orhan Gazi Mosque in Çayağzı village offers a glimpse of timber building traditions associated with the early Ottoman period. Interlocking logs and nearby historic grave markers invite a closer look at the craftsmanship of the past.",
+      "museum_pass": "",
+      "admission_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/tarh-orhangaz-cam",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/tarh-orhangaz-cam"
+      ]
+    },
+    {
+      "id": "81-places-058",
+      "name": "Islahiyeli Hacı Ahmed Çeşmesi",
+      "district": "Akçakoca",
+      "category": "history",
+      "description_tr": "Osmaniye Mahallesi’nde yürürken Başar Sokak’taki tarihî çeşmenin küçük ayrıntılarına bakın. Cephedeki lale bezemeleri ve kitabesi, büyük anıtlar kadar gündelik hayatın mirasının da keşfedilmeye değer olduğunu hatırlatır.",
+      "description_en": "On a walk through Osmaniye, look closely at the historic fountain on Başar Street. Its tulip motifs and inscription remind visitors that everyday heritage can be as rewarding to explore as grand monuments.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-227360/cesme.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-227360/cesme.html"
+      ]
+    },
+    {
+      "id": "81-places-067",
+      "name": "Ceneviz Kalesi Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Kale manzarası ile Karadeniz kıyısını aynı geziye sığdırmak isteyenlerin duraklarından biri Ceneviz Kalesi Plajı. Tarihî yapıyı da görmeye vakit ayırın. Denize girmek için yalnızca o gün izin verilen ve güvenli olduğu belirtilen alanları kullanın.",
+      "description_en": "Ceneviz Castle Beach combines a historic landmark with the Black Sea coast. Set aside time for the castle as well as the shore. Swim only in areas designated safe and open on the day of your visit.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-068",
+      "name": "Çuhallı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Çuhallı, Akçakoca’da şehir ile deniz tatilinin bir araya geldiği kıyı duraklarından. Günü sahil yürüyüşü ve dinlenmeyle değerlendirebilir, yüzmeyi düşünüyorsanız güncel cankurtaran ve deniz koşullarını öğrenebilirsiniz.",
+      "description_en": "Çuhallı is one of the coastal stops where town life meets a seaside holiday. Enjoy a walk and a rest by the shore, and check current lifeguard arrangements and sea conditions if you intend to swim.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-069",
+      "name": "Kalkın Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Kalkın’ı Akçakoca’nın farklı kıyı kesimlerini keşfetmek için not edin. Aynı adla anılan farklı sahil bölümleri bulunabildiğinden yalnızca güncel olarak belirlenmiş yüzme alanlarını tercih edin.",
+      "description_en": "Keep Kalkın in mind when exploring different parts of the Akçakoca coastline. As different stretches may share the name, use only currently designated swimming areas.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-070",
+      "name": "Karaburun Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Karaburun, sahil boyunca yeni bir manzara görmek isteyenler için bir alternatif. Tatil gününüzü kıyı gezisi olarak planlayın; Karadeniz’de yüzme kararını dalga, akıntı ve güncel uyarılara göre verin.",
+      "description_en": "Karaburun offers another perspective on the coastline. Plan the day as a coastal outing and base any decision to swim in the Black Sea on waves, currents and current warnings.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-071",
+      "name": "Melenağzı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Melen’in denizle buluştuğu kıyıyı seyretmek için Melenağzı ayrı bir manzara sunar. Burası yüzme önerisi değildir: akıntı riski nedeniyle önceki resmî kararlarda denize girilmesi yasak alan olarak geçiyor. Kıyıda da güvenlik sınırlarına uyun.",
+      "description_en": "Melenağzı offers a view of the Melen meeting the sea. This is not a swimming recommendation: earlier official decisions identified it as prohibited for swimming because of current risks. Respect safety boundaries even while on shore.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-072",
+      "name": "Değirmenağzı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Değirmenağzı, kıyı tatilinde farklı bir sahil kesimini görmek isteyenlerin not edebileceği durak. Yüzme alanlarının sınırlarını ve deniz suyu koşullarını güncel duyurulardan öğrenerek günü planlayın.",
+      "description_en": "Değirmenağzı is worth noting for visitors wishing to explore another stretch of coast. Plan the day after checking current bathing-area boundaries and water conditions.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-073",
+      "name": "Kadınlar Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Kadınlar Plajı Akçakoca'nın resmî kıyı envanterinde yer alıyor. Ziyaret öncesinde güncel kullanım kurallarını, erişimi ve deniz güvenliği koşullarını öğrenin; adından hareketle hizmet ya da giriş şartı varsaymayın.",
+      "description_en": "Kadınlar Beach is included in Akçakoca’s official coastal inventory. Check current access, rules and sea safety before visiting rather than assuming facilities or admission conditions from its name.",
+      "museum_pass": "",
+      "admission_url": "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-074",
+      "name": "Akevler Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Akevler (Kemos), Akçakoca kıyılarını farklı noktalardan tanımak isteyenler için bir gezi adı. Geçmiş duyurulardaki yüzme sınıflandırmaları değişebildiğinden güncel resmî karar olmadan yüzmeyi önermiyoruz.",
+      "description_en": "Akevler (Kemos) is another named stop for exploring the Akçakoca shoreline. Because swimming classifications in past notices may change, swimming is not recommended without current official confirmation.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-075",
+      "name": "Ayazlı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Ayazlı kıyılarını geziye eklemek, Akçakoca'nın merkez dışındaki sahil yaşamına da bakmak için bir fırsat. Hangi kesimlerin halka açık olduğunu ve yüzme güvenliğini önceden kontrol edin.",
+      "description_en": "Adding the Ayazlı coast to an outing offers a chance to see seaside life beyond the central waterfront. Check which stretches have public access and confirm swimming safety in advance.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-077",
+      "name": "Limoncuk Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Limoncuk’un adı Akçakoca’nın deniz turizmi listesinde geçiyor. Burayı yüzme garantisiyle değil, kıyı keşfi olarak değerlendirin; önceki güvenlik kararlarında yüzme önerilmeyen alanlar arasında bulunuyor.",
+      "description_en": "Limoncuk is listed in Akçakoca’s coastal tourism directory. Consider it for coastal sightseeing rather than guaranteed swimming; previous safety decisions listed it among areas where swimming was discouraged.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-078",
+      "name": "Akkaya Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Akkaya çevresini kıyı ve doğa gezisi açısından düşünün. Kıyıda dinlenme ile denize girme koşulları aynı şey değildir; geçmiş güvenlik kararlarında yüzme önerilmeyen alanlardan biri olarak yer alıyor.",
+      "description_en": "Consider the Akkaya area for coastal and nature sightseeing. Resting on shore is not the same as having safe swimming conditions; previous safety decisions listed this area as unsuitable for recommended swimming.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-079",
+      "name": "Çayağzı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Çayağzı çevresinde kıyı manzarasıyla köyün tarihî camisini aynı kültür ve doğa gezisinde değerlendirebilirsiniz. Denize girmeyi ise güncel güvenlik kararlarına göre planlayın; geçmiş duyurularda yüzme önerilmiyor.",
+      "description_en": "Combine the coastal scenery around Çayağzı with the village’s historic mosque on a culture-and-nature outing. Make any swimming decision according to current safety notices; earlier decisions discouraged swimming here.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-70740/deniz-turizmi.html",
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-080",
+      "name": "Edilli Ağzı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Edilli kıyısına günü aceleye getirmeden vakit ayırın. Kıyı boyunca dinlenmek ve manzarayı izlemek güzel bir tatil fikri; yüzme alanı sınırlarını ve güncel cankurtaran hizmetini öğrenin.",
+      "description_en": "Allow unhurried time for the Edilli coast. Relaxing by the water and watching the scenery makes a pleasant holiday outing; confirm current swimming boundaries and lifeguard service.",
+      "museum_pass": "",
+      "admission_url": "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-081",
+      "name": "Paşalar Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Paşalar, Akçakoca’nın resmî kıyı kayıtlarında yer alan bir plaj. Günü sahilde geçirmek isteyenler, hava ve deniz durumuna göre plan yapmalı; yalnızca açık ve güvenli olarak duyurulan yüzme kesimlerini kullanmalı.",
+      "description_en": "Paşalar appears in Akçakoca’s official coastal records. Plan a day by the shore around weather and sea conditions, using only swimming sections currently announced as open and safe.",
+      "museum_pass": "",
+      "admission_url": "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+      "image_id": 0,
+      "source_urls": [
+        "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+        "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/akcakoca"
+      ]
+    },
+    {
+      "id": "81-places-060",
+      "name": "Cumayanı Piknik ve Mesire Alanı",
+      "district": "Akçakoca",
+      "category": "culture",
+      "description_tr": "Göktepe Köyü yakınlarında asırlık çınarların gölgesi, akarsu ve tarih aynı manzarada buluşur. Akçakoca’nın denizden uzaklaşmak istediğiniz bir gününde Cumayanı’na uğrayın; eski hamam kalıntısını, Evliya Camii ve Evliya Ahmet Dede Türbesi çevresini saygılı biçimde keşfedin. Piknik ve yürüyüş koşullarını önceden öğrenin.",
+      "description_en": "Near Göktepe village, centuries-old plane trees, a stream and local history share the same landscape. On a day away from Akçakoca’s beaches, visit Cumayanı and respectfully explore the surroundings of the historic bath ruins, Evliya Mosque and Evliya Ahmet Dede’s tomb. Check current picnic and walking arrangements first.",
+      "museum_pass": "",
+      "admission_url": "https://duzce.ktb.gov.tr/TR-213302/cumayani-piknik-ve-mesire-alani.html",
+      "image_id": 0,
+      "source_urls": [
+        "https://duzce.ktb.gov.tr/TR-213302/cumayani-piknik-ve-mesire-alani.html"
+      ]
+    },
+    {
+      "id": "81-places-076",
+      "name": "Çınaraltı Plajı",
+      "district": "Akçakoca",
+      "category": "coast",
+      "description_tr": "Akçakoca’nın Osmaniye Mahallesi kıyısındaki Çınaraltı, denizle şehir yaşamını aynı geziye katmak isteyenler için bir durak. Sahil boyunca yürüyüş yapın, deniz havasına zaman ayırın; yüzmek için o günün güvenlik duyurularına ve cankurtaran uyarılarına uyun. Çınar Plajı adı yerel kullanımlarda aynı yer için geçebilir.",
+      "description_en": "Çınaraltı on the Osmaniye neighbourhood waterfront is a stop for visitors who want to combine the sea with town life. Take a walk along the coast and enjoy the sea air; if swimming, follow that day’s safety notices and lifeguard instructions. The shortened name Çınar Plajı may refer to the same beach locally.",
+      "museum_pass": "",
+      "admission_url": "https://yandex.com.tr/maps/org/cinaralti_plaji/200142810702/",
+      "image_id": 0,
+      "source_urls": [
+        "https://yandex.com.tr/maps/org/cinaralti_plaji/200142810702/",
+        "https://www.duzcedamla.com/haber/28301524/akcakocanin-kalitesi-tescillendi-belediyeden-aciklama"
+      ]
+    }
+  ],
+  "editorial": {
+    "intro": {
+      "kicker": {
+        "tr": "SUYUN SESİNDEN KARADENİZ’İN KIYISINA",
+        "en": "FROM FOREST CASCADES TO THE BLACK SEA"
+      },
+      "title": {
+        "tr": "Düzce’de yolunuzu biraz da merakınız belirlesin",
+        "en": "Let curiosity lead the way in Düzce"
+      },
+      "paragraph": {
+        "tr": "Düzce’yi bir otoyol molasına sığdırmak haksızlık olur. Bir gününüzü ormanın içindeki çağlayanlara, bir diğerini Konuralp’in antik taşlarına, başka bir gününüzü de Akçakoca’nın deniz havasına ayırın. Gölyaka’da Efteni Gölü’nün sakinliğiyle tanışın; Cumayeri’nde Melen’in akışını seyredin. Yaylalar, mağaralar ve kıyı kasabaları birbirinden farklı keşifler sunuyor. Burada önemli olan kaç yer gördüğünüz değil, her durağa ayırdığınız zaman.",
+        "en": "Düzce deserves more than a motorway stop. Spend one day among forest cascades, another discovering the ancient stones of Konuralp and another breathing the sea air in Akçakoca. Slow down beside Efteni Lake in Gölyaka and watch the Melen flow through Cumayeri. The highlands, caves and coast each offer a different kind of escape. Rather than counting stops, give each one the time it deserves."
+      },
+      "notes": [
+        {
+          "title": {
+            "tr": "Şelalelerin çağrısı",
+            "en": "Follow the waterfalls"
+          },
+          "text": {
+            "tr": "Güzeldere, Aydınpınar ve Samandere birbirinin tekrarı değil. Birinde orman manzarası, diğerinde art arda gelen çağlayanlar, Samandere’de ise kayalar arasındaki suyun gücü ön plana çıkar. Yağışlı günlerde yürüyüş koşullarına özellikle dikkat edin.",
+            "en": "Güzeldere, Aydınpınar and Samandere each have their own character: woodland scenery, successive cascades and water carving through rock. Pay particular attention to walking conditions after rain."
+          }
+        },
+        {
+          "title": {
+            "tr": "Keşfetmeden önce küçük bir hazırlık",
+            "en": "A little preparation goes a long way"
+          },
+          "text": {
+            "tr": "Mağara ve kanyonlarda yalnızca ziyarete açık alanları kullanın. Yaylalarda yol ve hava durumunu, müzelerde açılış koşullarını, kıyıda ise deniz güvenliğini kontrol edin. Doğada çöp bırakmayın; korunan alanlardan hatıra olarak yalnız fotoğraf götürün.",
+            "en": "Use only designated visitor areas in caves and canyons. Check road and weather conditions for highland trips, opening arrangements for museums and sea safety on the coast. Leave no litter and take only photographs from protected natural areas."
+          }
+        },
+        {
+          "title": {
+            "tr": "Konuralp’te geçmişin peşine düşün",
+            "en": "Follow history in Konuralp"
+          },
+          "text": {
+            "tr": "Antik tiyatronun taşlarına, Roma köprüsüne ve müze koleksiyonuna ayrı ayrı zaman ayırın. Konuralp’te antik çağla yaşayan mahallenin yan yana oluşu, kültür gezisinin kendine has tarafıdır. Kazı ve müze ziyaret koşullarını öğrenmeden kapalı alanlara girmeyin.",
+            "en": "Make time for the stones of the ancient theatre, the Roman Bridge and the museum collection. In Konuralp, ancient heritage stands alongside a living neighbourhood, giving the cultural outing its particular character. Check excavation and museum access before entering restricted areas."
+          }
+        },
+        {
+          "title": {
+            "tr": "Bir gün de denize ayırın",
+            "en": "Save a day for the sea"
+          },
+          "text": {
+            "tr": "Akçakoca’da kıyı manzarasını, tarihî evleri ve köy camilerini aynı seyahatte keşfedebilirsiniz. Yüzme, kıyı yürüyüşünden ayrı bir karar: güncel resmî güvenlik duyurularına uyun. Gün batımı için halka açık güvenli bir sahil alanını tercih edin.",
+            "en": "In Akçakoca, discover coastal scenery, historic houses and village mosques during the same holiday. Swimming is a separate decision from walking by the sea: follow current official safety notices. Choose a safe public waterfront for sunset."
+          }
+        },
+        {
+          "title": {
+            "tr": "Doğal miras ile ziyaret edilebilir yerler aynı şey değil",
+            "en": "Natural heritage is not always a visitor attraction"
+          },
+          "text": {
+            "tr": "Çamlı, Aksu ve Gökçeağaç mağaraları ile Demirciönü Tabiatı Koruma Alanı, doğa envanterinin değerli parçalarıdır; düzenli turistik gezi listesine dahil edilmez. İzin ve güvenlik koşulları netleşmeden bu alanlara girmeyin.",
+            "en": "Çamlı, Aksu and Gökçeağaç caves and the Demirciönü nature reserve are valuable natural heritage, not regular visitor attractions. Do not enter without confirmed permissions and safety arrangements."
+          }
+        }
+      ]
+    },
+    "route_notes": [
+      {
+        "title": {
+          "tr": "Konuralp’te geçmişin izinde",
+          "en": "In the footsteps of ancient Konuralp"
+        },
+        "text": {
+          "tr": "Antik kent ve müzeyi aynı kültür gezisinde değerlendirin. Açık ziyaret alanlarını önceden öğrenerek çevreyi acele etmeden keşfedin.",
+          "en": "Combine the ancient city and museum in one cultural outing. Check accessible areas beforehand and explore without rushing."
+        }
+      },
+      {
+        "title": {
+          "tr": "Gölyaka’da suyun iki yüzü",
+          "en": "Two faces of water in Gölyaka"
+        },
+        "text": {
+          "tr": "Güzeldere’nin orman içindeki çağlayanlarını Efteni Gölü’nün dingin manzarasıyla birleştirin. Yol ve yürüyüş koşullarına göre programınızı oluşturun.",
+          "en": "Pair Güzeldere’s forest cascades with the still landscape of Efteni Lake. Shape your day around current road and walking conditions."
+        }
+      },
+      {
+        "title": {
+          "tr": "Akçakoca’da deniz ve kültür",
+          "en": "Sea and culture in Akçakoca"
+        },
+        "text": {
+          "tr": "Kale çevresini, Yukarı Mahalle’nin geleneksel evlerini ve merkez camisini keşfedin. Akşamı halka açık güvenli sahil yürüyüş alanlarından denizin renklerini izlemeye ayırın; Ceneviz Kalesi çevresi ve Değirmenağzı kıyısı için güncel erişimi kontrol edin. Şelale ve mağara gezilerini başka güne bırakın.",
+          "en": "Explore the castle area, the traditional houses of Yukarı Mahalle and the central mosque. Save the evening for watching the changing colours of the sea from a safe public waterfront; check access around the Genoese castle and Değirmenağzı coast. Leave waterfall and cave outings for another day."
+        }
+      },
+      {
+        "title": {
+          "tr": "Yığılca’da orman, su ve mağara",
+          "en": "Forests, water and caves in Yığılca"
+        },
+        "text": {
+          "tr": "Hasanlar Baraj Gölü, Saklıkent ve Sarıkaya çevresini erişim durumuna göre değerlendirin. Kanyon ve mağara gezilerinde güvenlik koşullarına uyun; dar bir günlük programa bütün durakları sıkıştırmayın.",
+          "en": "Consider the Hasanlar Reservoir, Saklıkent and Sarıkaya area according to current access. Observe safety conditions in canyons and caves; avoid squeezing every stop into a tight one-day schedule."
+        }
+      },
+      {
+        "title": {
+          "tr": "Cumayeri’nde Melen’in sesi",
+          "en": "The sound of the Melen in Cumayeri"
+        },
+        "text": {
+          "tr": "Dokuzdeğirmen çevresindeki nehir manzarasını Harmankaya Şelalesiyle birleştirmeyi düşünebilirsiniz. Su sporları yalnızca yetkili işletmeler ve uygun koşullarla planlanmalı.",
+          "en": "Consider pairing the river scenery near Dokuzdeğirmen with Harmankaya Waterfall. Arrange water sports only through authorised operators and in suitable conditions."
+        }
+      }
+    ],
+    "missing_image_policy": "placeholder",
+    "hero_record_id": "81-places-045"
+  }
+}

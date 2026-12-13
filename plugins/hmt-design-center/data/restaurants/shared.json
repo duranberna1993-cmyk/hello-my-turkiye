@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "province": "shared",
+  "province_name": "CITY_NAME",
+  "language": "tr",
+  "updated": "2026-12-08",
+  "seo": {
+    "focus_keyword": "CITY_NAME restoranlar",
+    "title": "CITY_NAME Restoranlar ve Yeme-İçme Rehberi | Hello My Türkiye",
+    "description": "CITY_NAME yöresel lezzet rehberini ve yayımlanmış restoran kayıtlarını keşfedin. İlçelere göre yemek duraklarını karşılaştırın."
+  },
+  "hero": {
+    "kicker": "ŞEHRİN SOFRASI · YÖRESEL LEZZETLER",
+    "heading": "CITY_NAME Restoranlar ve Yeme-İçme Rehberi",
+    "summary": "Yöresel tatları, yemek duraklarını ve yayımlanmış işletme kayıtlarını keşfedin. Gitmeden önce menüleri teyit edin.",
+    "cta": "CITY_NAME restoranlarını keşfet",
+    "image_id": 9540,
+    "alt": "Temsili Türk mutfağı sofrası; işletme fotoğrafı değildir"
+  },
+  "sources": [],
+  "editorial": {
+    "kicker": "ŞEHRİN TADINI KEŞFET",
+    "title": "CITY_NAME Yöresel Mutfak ve Lezzet Rehberi",
+    "intro": [
+      "İlçe ve kategori filtrelerini kullanarak gezeceğiniz yerlere yakın bir yemek durağı seçin.",
+      "Restoran seçerken günün yemeklerini ve yöresel tarifleri işletmeden öğrenin."
+    ],
+    "culture_kicker": "YEREL SOFRALAR",
+    "culture_title": "CITY_NAME Sofrasının Hikâyesi",
+    "culture": [
+      "Yemek kültürü yöreye ve mevsime göre farklılaşır. Geleneksel tarifler için doğrulanmış yerel rehberleri inceleyin.",
+      "Yerel pazarlar ve lokantalar yemek kültürünü tanımak için iyi bir başlangıçtır."
+    ],
+    "specialties": [
+      {
+        "name": "Günün yemekleri",
+        "category": "Rehber",
+        "description": "Lokantaların günlük menülerini inceleyin; yöresel yemekler her gün bulunmayabilir."
+      },
+      {
+        "name": "Yerel fırınlar",
+        "category": "Rehber",
+        "description": "Gezi molasında taze ürünleri sorabilirsiniz."
+      },
+      {
+        "name": "Mevsimlik ürünler",
+        "category": "Rehber",
+        "description": "Yerel üreticilerin mevsimlik ürünleri hakkında bilgi alın."
+      }
+    ],
+    "districts_title": "CITY_NAME İlçe İlçe Yeme-İçme Keşfi",
+    "districts_kicker": "İLÇE İLÇE · CITY_NAME",
+    "districts": [],
+    "tips_title": "Güzel Bir Yemek Molası İçin",
+    "tips": [
+      {
+        "title": "Sofranın havası",
+        "text": "Grubunuza ve gezi temponuza uygun bir mekân seçin."
+      },
+      {
+        "title": "Yöresel tat peşinde",
+        "text": "Günün menüsünü, malzemeleri ve alerjenleri işletmeden öğrenin."
+      },
+      {
+        "title": "Geziyle yemeği birleştirin",
+        "text": "Yola çıkmadan önce adresi ve ulaşım seçeneklerini karşılaştırın."
+      }
+    ],
+    "routes_title": "CITY_NAME Lezzet Rotaları",
+    "routes": [
+      {
+        "name": "Şehir merkezinde mola",
+        "text": "Yürüyüşünüzü rotanıza yakın bir yemek durağıyla birleştirin."
+      },
+      {
+        "name": "İlçe keşfi",
+        "text": "Yola çıkmadan önce ilçe filtresinden mevcut kayıtları inceleyin."
+      }
+    ],
+    "faqs_title": "CITY_NAME Yeme-İçme Hakkında Sık Sorulanlar",
+    "faqs": [
+      {
+        "question": "Yöresel yemekleri nerede bulabilirim?",
+        "answer": "Günün menüsünü ve yöresel tarifleri işletmeye sorun."
+      },
+      {
+        "question": "Restoranları nasıl filtrelerim?",
+        "answer": "İlçe veya lezzet kategorisini seçin. Türü belirtilmemiş işletmeler Diğer altında görünür."
+      },
+      {
+        "question": "İşletmemi ekleyebilir miyim?",
+        "answer": "Ücretsiz işletme kaydı oluşturabilir veya mevcut kaydı sahiplenebilirsiniz."
+      },
+      {
+        "question": "Fiyatlar ve menüler güncel mi?",
+        "answer": "Güncel fiyat ve menüyü doğrudan işletmeden teyit edin."
+      }
+    ],
+    "scene_title": "Üç yemek geleneği · temsili görseller",
+    "scene_intro": "Bu görseller yemek türlerini temsil eder; belirli bir işletmeye ait değildir.",
+    "scene_photos": [
+      {
+        "media_id": 9541,
+        "title": "Kahvaltı sofraları",
+        "description": "Temsili Türk kahvaltısı sofrası; bir işletmenin fotoğrafı değildir.",
+        "credit": "Pexels · Vedat Öncelik",
+        "url": "https://www.pexels.com/photo/traditional-turkish-foods-on-a-table-12167772/",
+        "alt": "Çay, simit, peynir ve kahvaltılıklardan oluşan geleneksel Türk kahvaltısı sofrası"
+      },
+      {
+        "media_id": 9542,
+        "title": "Pide ve fırın lezzetleri",
+        "description": "Temsili fırın lezzetleri; günün menüsünü işletmeden öğrenin.",
+        "credit": "Pexels · Bianca Jelezniac",
+        "url": "https://www.pexels.com/photo/close-up-photo-of-traditional-dish-8916493/",
+        "alt": "Masada pide ve yanında servis edilen yemeklerden oluşan fırın lezzetleri sunumu"
+      },
+      {
+        "media_id": 9543,
+        "title": "Balık sofraları",
+        "description": "Temsili balık yemeği; belirli bir işletme veya yöresel tarife ait değildir.",
+        "credit": "Pixabay · RitaE",
+        "url": "https://pixabay.com/photos/fish-sea-bream-potatoes-kitchen-3483465/",
+        "alt": "Limon ve garnitür eşliğinde servis edilen pişmiş balık tabağı"
+      }
+    ]
+  }
+}

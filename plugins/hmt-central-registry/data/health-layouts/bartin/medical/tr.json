@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "class": "hmt-medical-cover-v2",
+    "title": "Bartın Medikal Rehberi",
+    "description": "Solunum destek cihazlarından ortopedik ürünlere, evde bakım ekipmanlarından günlük sağlık ihtiyaçlarına: Bartın’da nelere dikkat etmeniz gerektiğini ve kayıtlı firmalara nasıl ulaşacağınızı keşfedin.",
+    "eyebrow": "BARTIN · SAĞLIK VE MEDİKAL",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Mevcut merkezî kapak"
+  },
+  "top": "Bartın’da öne çıkan medikal işletmeler",
+  "bottom": "{{shared:bottom}}",
+  "directory": {
+    "title": "Bartın’da medikal firma aramaya nereden başlamalı?",
+    "copy": [
+      "{{shared:directory_copy_0}}",
+      "{{shared:directory_copy_1}}"
+    ],
+    "list": "Bartın Medikal İşletmeleri"
+  },
+  "districts": {
+    "title": "4 ilçede medikal ihtiyaçlar için yol haritanız",
+    "description": "{{shared:districts_description}}",
+    "entries": {
+      "Merkez": {
+        "preview": "Merkezdeki güncel medikal işletme kayıtlarından başlayın.",
+        "text": "Bartın Merkez’deki güncel medikal işletme kayıtlarını inceleyin. Aradığınız cihazın modelini, servis koşullarını ve SGK desteğini satış noktasına danışarak doğrulayın.",
+        "destination": "Bartın Merkez, Bartın, Türkiye"
+      },
+      "Amasra": {
+        "preview": "Kıyı ilçesindeki seçenekleri ve ulaşımı planlayın.",
+        "text": "Amasra’da temel medikal ihtiyaçlar için ilçe merkezindeki kayıtlı seçenekleri kontrol edin; özel cihazlarda Bartın Merkez seçenekleriyle karşılaştırın.",
+        "destination": "Amasra Merkez, Bartın, Türkiye"
+      },
+      "Ulus": {
+        "preview": "İlçe merkezindeki kayıtları ve teslim seçeneklerini kontrol edin.",
+        "text": "Ulus’ta medikal ihtiyaçlarınızda ilçe merkezindeki kayıtlı seçenekleri inceleyin; aradığınız ürün bulunmazsa Bartın Merkez işletmeleriyle iletişime geçin.",
+        "destination": "Ulus Merkez, Bartın, Türkiye"
+      },
+      "Kurucaşile": {
+        "preview": "Ulaşım mesafesini göz önünde bulundurun.",
+        "text": "Kurucaşile’de medikal ihtiyaçlarınız için ilçe merkezindeki seçenekleri kontrol edin; özel ölçü veya cihaz gerektiren ürünlerde yol planınızı önceden yapın.",
+        "destination": "Kurucaşile Merkez, Bartın, Türkiye"
+      }
+    }
+  },
+  "guide": [
+    {
+      "class": "hmt-medical-chapters",
+      "id": "hmt-medical-quick-guide",
+      "html": "<header class=\"hmt-medical-chapters__intro\"><span class=\"hmt-medical-eyebrow\">MEDİKAL ÜRÜNLERİ TANIYIN</span><h2>İhtiyacınız olan ürünü doğru yerden arayın</h2><p>Medikal ürünler aynı başlık altında toplansa da kullanım amacı ve satış sonrası desteği birbirinden farklıdır. Bartın’daki işletmeleri incelemeden önce hangi hizmete ihtiyaç duyduğunuzu belirleyin.</p></header><div class=\"hmt-medical-scenes\" aria-label=\"Medikal ürün alanları\"><article class=\"hmt-medical-scene hmt-medical-scene--breath\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">01</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">SOLUNUM DESTEĞİ</span><h3>Solunum cihazlarında model ve uygulama desteği</h3><p>CPAP, BPAP ve oksijen destek sistemlerinde cihaz türü, maske uyumu ve bakım malzemeleri önemlidir. Yeni bir cihaza karar vermeden önce hekimin belirlediği ihtiyaçları, uyumlu aksesuarları ve teknik servis kapsamını yetkili satıcıyla görüşün.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Cihaz modeli, uygulama desteği, maske seçenekleri, bakım ve servis.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--mobility\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">02</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">ORTEZ VE HAREKET DESTEĞİ</span><h3>Ortopedik ürünlerde ölçü ve kişiye uygunluk</h3><p>Ortez, korse, yürümeye yardımcı ekipman veya tekerlekli sandalye ararken yalnızca ürün fotoğrafına bakmayın. Uygun ölçü, ayarlanabilirlik, taşıma kolaylığı ve ürünün kullanım amacına uyumu hakkında bilgi alın. Gerekiyorsa uzman değerlendirmesini esas alın.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Ölçü, deneme imkânı, uyumlu parçalar, teslim ve garanti koşulları.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--home\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">03</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">EVDE BAKIM</span><h3>Evde bakım ekipmanlarında kurulum ve erişilebilirlik</h3><p>Hasta yatağı, basınç azaltıcı yatak, banyo-tuvalet yardımcısı veya transfer ekipmanı seçerken evin ölçülerini, kapı geçişlerini ve bakım veren kişinin kullanımını düşünün. Büyük ürünlerin nakliyesi, kurulumu ve olası bakım hizmetini önceden netleştirin.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Evin ölçüleri, kurulum, kullanım eğitimi, teslimat ve servis.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--monitor\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">04</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">EVDE ÖLÇÜM</span><h3>Tansiyon ve kan şekeri takibinde doğru ekipman</h3><p>Tansiyon cihazı seçerken manşon ölçüsü ve cihazın kullanım kolaylığına; kan şekeri ölçüm cihazında ise uyumlu test çubuğu ve sarf malzemesine dikkat edin. Sonuçların yorumlanması ve takip sıklığı için sağlık profesyonelinin önerileri esas alınmalıdır.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Manşon boyu, test çubuğu uyumu, kalibrasyon ve sarf tedariki.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--nebulizer\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">05</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">NEBULİZATÖR VE AKSESUARLAR</span><h3>Nebulizatör alırken hazne ve maske uyumuna bakın</h3><p>Nebulizatörler, uygun biçimde reçetelenmiş ilaçların solunum yoluyla uygulanması için kullanılan cihazlardır. Cihaz ve aksesuar seçimi tedavi planına uygun olmalıdır. Maske veya ağızlık, temizleme yöntemi ve yedek parça bulunabilirliğini öğrenin.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Aksesuar uyumu, temizleme yönergesi, garanti ve yedek parça.</p></div></article><article class=\"hmt-medical-scene hmt-medical-scene--care\"><span class=\"hmt-medical-scene__symbol\" aria-hidden=\"true\">06</span><div class=\"hmt-medical-scene__content\"><span class=\"hmt-medical-scene__tag\">GÜNLÜK BAKIM VE SARF</span><h3>Bakım ve sarf malzemelerinde hijyen ve kullanım amacı</h3><p>Yara bakım ürünleri, medikal eldiven, koruyucu örtü ve benzeri sarf malzemelerinin birbirinden farklı kullanım amaçları vardır. Ambalaj bütünlüğünü, son kullanma tarihini ve üretici talimatlarını inceleyin; klinik bakım gerektiren durumlarda sağlık personeline danışın.</p><p class=\"hmt-medical-scene__hint\">Sorulacaklar: Ambalaj, kullanım amacı, ürün ölçüsü ve saklama koşulları.</p></div></article></div>"
+    },
+    "top",
+    {
+      "class": "hmt-medical-checklist",
+      "id": "hmt-medical-checklist",
+      "html": "{{shared:guide_2_html}}"
+    },
+    {
+      "class": "hmt-medical-portals",
+      "id": "hmt-medical-official",
+      "html": "{{shared:guide_3_html}}"
+    }
+  ],
+  "after": [
+    "bottom",
+    {
+      "class": "hmt-medical-related",
+      "id": "hmt-medical-related-guides",
+      "html": "<header class=\"hmt-medical-related__heading\"><span class=\"hmt-medical-eyebrow\">SAĞLIK REHBERLERİ</span><h2>İhtiyacınıza göre diğer sağlık rehberleri</h2><p>Medikal ürün arayışınızı tamamlayan Bartın sağlık başlıklarına hızlıca geçin.</p></header><nav class=\"hmt-medical-related__grid\" aria-label=\"İlgili Bartın sağlık rehberleri\"><a class=\"hmt-medical-related__item\" href=\"{{topic:health}}\"><strong>Sağlık</strong><span>Hastaneler, aile hekimliği, randevu ve kamu sağlık hizmetlerine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:pharmacies}}\"><strong>Eczaneler</strong><span>Eczane adreslerini inceleyin ve güncel nöbetçi bilgisi için resmî listeye geçin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:private_clinics}}\"><strong>Özel Klinikler</strong><span>Özel hastane ve kliniklerin iletişim bilgileriyle başvuru koşullarını keşfedin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:dentistry}}\"><strong>Diş Sağlığı</strong><span>Ağız ve diş muayenesi, tedavi süreçleri ve sağlık kuruluşları rehberine ulaşın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:psychology}}\"><strong>Psikoloji</strong><span>Psikolojik destek, görüşme türleri ve uzman seçimiyle ilgili rehberi inceleyin.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:opticians}}\"><strong>Optikler</strong><span>Gözlük camı, çerçeve ve optik işletmelerinin konum bilgilerini karşılaştırın.</span></a><a class=\"hmt-medical-related__item\" href=\"{{topic:hearing_aids}}\"><strong>İşitme Cihazları</strong><span>İşitme cihazı merkezleri, uygulama ve satış sonrası destek rehberini açın.</span></a></nav>"
+    },
+    {
+      "class": "hmt-medical-register",
+      "id": "hmt-medical-business-register",
+      "html": "<div class=\"hmt-medical-register__text\"><span class=\"hmt-medical-eyebrow\">BARTIN · İŞLETMELER İÇİN</span><h2>İşletmeniz rehberde yerini alsın</h2><p>Medikal işletmenizi ücretsiz ekleyin veya mevcut işletme kartınızı sahiplenmek için başvurun. Başvurular yönetici kontrolünden geçer.</p></div><div class=\"hmt-medical-register__actions\"><a class=\"hmt-medical-register__primary\" href=\"{{page:listeleme-ekle}}\">İşletmeni Ücretsiz Ekle</a><a href=\"{{page:listeleme-ekle}}\">Mevcut Kaydı Sahiplen</a></div>"
+    },
+    "more",
+    {
+      "class": "hmt-medical-faq",
+      "id": "hmt-medical-faq",
+      "html": "{{shared:after_4_html}}"
+    }
+  ],
+  "registration_url": "{{page:listeleme-ekle}}",
+  "neutral_listing_ids": []
+}

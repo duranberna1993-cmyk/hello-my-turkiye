@@ -1,0 +1,13 @@
+HMT Zonguldak v19 — TEST TEK KURULUM — 20.11.2026
+
+KAYNAK: v18 paketinin tamamı korunmuştur: 73 işletme araştırma kartı, ilçe düzeni, 21 konu yönlendirmesi ve mevcut Bilet.com / GetYourGuide bağlantıları.
+GÖRSEL DÜZELTMESİ: 21 adet 1440x760 WebP konu kapağı yeniden düzenlendi.
+12 konuya ayrı yapay zekâ ile oluşturulmuş gerçekçi sahne; kalan dokuzuna sahne varyasyonları atanmıştır. Bunlar gerçek işletme veya kesin turistik mekân fotoğrafları değildir. WebP dosyaları medya kütüphanesi yerine doğrudan eklentinin assets dizininden çağrılır; bu nedenle WordPress medya kütüphanesine elle yükleme gerektirmez.
+
+HEDEF: public_html/hmt-test/wp-content/plugins/hmt-central-core/
+ZIP, bu klasörde 'modules' dizini üzerine ayıklanır. CANLIYA yüklenmez.
+Yanlışlıkla WordPress > Yeni Eklenti sayfasından yüklemeyin.
+Kontrol: ?hmt_konu=restaurants , ...=sports, ...=about.
+Tarayıcı önbelleği varsa zorla yenileyin (Ctrl+F5).
+
+ÖNEMLİ: Bu paketin sunucuya yüklenmesi henüz yapılmadı. WordPress uçtan uca ve komisyon testi gerekli. İşletme iletişimleri kaynak kayıtlarından alınmıştır; tamamı aranarak doğrulanmamıştır.

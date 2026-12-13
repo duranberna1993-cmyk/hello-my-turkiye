@@ -1,0 +1,22 @@
+HMT ZONGULDAK v21 -- LOKAL/IZOLE TEST RAPORU
+
+- 73 benzersiz işletme adayı JSON kaydında mevcut; adres/konum ve telefon alanları dolu.
+- 21/21 ayrı konu anahtarı için 1440x760 WebP dosyası; 21 ayrı SHA-256 içerik özeti.
+- 22 bağlam (21 konu + il ana + EN kontrol) izole render testinden geçti.
+- Her bağlamda 3 dizin keşif kartı, 2 ortaklık bannerı ve 2 boş reklam alanı üretiliyor.
+- Bilet.com kodu B69AC2F93 ve GetYourGuide ID 5XYKUXC bağlantılarda korunuyor.
+- Zonguldak dışındaki illere ticari alan eklenmemesi kontrol edildi.
+- Eski ortaklık modülünün testte aynı bannerı ikinci kez basması engellendi.
+- 4 PHP dosyasında `php -l` sözdizimi testi başarılı.
+
+SINIRLAR:
+- ZIP gerçek hmt-test WordPress ortamına kurulmuş DEĞİLDİR.
+- Gerçek tarayıcı/mobil, performans, işletme bağlantıları ve satış/komisyon dönüşüm testi yapılmadı.
+- 73 kayıt alanlarının dolu olması, 73 telefonun aranarak teyit edildiği anlamına gelmez.
+- İşletmelerin gerçek fotoğrafları değil, açıkça temsili görseller kullanılır.
+- Editoryal keşif kartları ücretli sponsor ya da onaylı 'Hello My Seçkisi' değildir.
+- İki boş reklam alanına sponsor/gelir ilişkisi atanmamıştır.
+- Canlı sitenin dosyaları ve WordPress veritabanı değişmedi.
+
+KURULUM: Bu paket sadece hmt-test/wp-content/plugins/hmt-central-core/
+klasörüne entegre edilecek MODULES dizinini içerir. Canlıya yüklemeyin.

@@ -1,0 +1,61 @@
+{
+  "schema": "hmt-sports-shared-v1",
+  "tr": {
+    "seo_title": "CITY_NAME Spor Rehberi | Spor Tesisleri, Kurslar ve Kulüpler",
+    "seo_description": "CITY_NAME spor rehberi: spor tesisleri, kurslar, kulüpler ve doğa sporları.",
+    "schema_list_name": "CITY_NAME spor tesisleri, kurslar ve başvurular",
+    "schema_breadcrumb": "Spor",
+    "schema_sections": [
+      "Spor branşları",
+      "Spor kursları",
+      "Spor tesisleri",
+      "Spor kulüpleri",
+      "Maç fikstürü",
+      "Başvuru işlemleri"
+    ],
+    "hero_actions_aria": "Spor rehberi hızlı erişim",
+    "card_btn": "Bilgi al",
+    "branches_aria": "CITY_NAME spor branşları",
+    "courses_aria": "Ücretsiz spor okulları ve başvurular",
+    "facilities_aria": "CITY_NAME spor tesisleri",
+    "card_btn2": "Bilgi al",
+    "photo_info_aria": "Görsel kaynak bilgisi",
+    "university_aria": "Üniversite ve gençlik sporu",
+    "clubs_aria": "CITY_NAME spor kulüpleri",
+    "fixtures_aria": "Maç fikstürleri",
+    "outdoors_aria": "Su ve doğa sporları",
+    "applications_aria": "Hızlı başvurular",
+    "faq_aria": "Spor rehberi soruları",
+    "districts_aria": "CITY_NAME ilçelerinde spor",
+    "banner_button": "Bilgi Al"
+  },
+  "en": {
+    "seo_title": "CITY_NAME Sports Guide | Facilities, Courses and Clubs",
+    "seo_description": "CITY_NAME sports guide: sports facilities, courses, clubs, fixtures and outdoor activities.",
+    "schema_list_name": "CITY_NAME sports facilities, courses and applications",
+    "schema_breadcrumb": "Sports",
+    "schema_sections": [
+      "Sports disciplines",
+      "Sports courses",
+      "Sports facilities",
+      "Sports clubs",
+      "Fixtures",
+      "Applications"
+    ],
+    "hero_actions_aria": "Sports guide quick links",
+    "card_btn": "Learn more",
+    "branches_aria": "CITY_NAME sports",
+    "courses_aria": "Free sports schools and courses",
+    "facilities_aria": "CITY_NAME sports facilities",
+    "card_btn2": "Details",
+    "photo_info_aria": "Image source information",
+    "university_aria": "University and youth sports",
+    "clubs_aria": "CITY_NAME sports clubs",
+    "fixtures_aria": "Matches and fixtures",
+    "outdoors_aria": "Outdoor and water sports",
+    "applications_aria": "Quick applications",
+    "faq_aria": "Sports FAQ",
+    "districts_aria": "CITY_NAME districts",
+    "banner_button": "Learn More"
+  }
+}

@@ -1,0 +1,181 @@
+.hmt-registry-topic {
+    --hmt-topic-accent: #781e30;
+    --hmt-topic-paper: #faf5f6;
+    --hmt-topic-gap: clamp(1rem, 3vw, 2rem);
+    color: var(--hmt-topic-ink, #30242a);
+}
+
+.hmt-registry-topic[data-topic="beaches"] {
+    --hmt-topic-accent: #1f5968;
+    --hmt-topic-paper: #eff7f8;
+}
+
+.hmt-registry-topic[data-topic="history"] {
+    --hmt-topic-accent: #7b4b2a;
+    --hmt-topic-paper: #fbf5ed;
+}
+
+.hmt-registry-topic__banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: var(--hmt-topic-gap);
+    padding: clamp(2rem, 7vw, 5rem) var(--hmt-topic-gap);
+    color: #fff;
+    background: var(--hmt-topic-accent);
+    border-radius: 1rem;
+}
+
+.hmt-registry-topic__banner > p,
+.hmt-registry-topic__banner > h2 {
+    position: relative;
+    color: inherit;
+    margin: 0;
+}
+
+.hmt-registry-topic__cover,
+.hmt-registry-topic__banner:has(.hmt-registry-topic__cover)::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hmt-registry-topic__cover {
+    z-index: -2;
+    object-fit: cover;
+}
+
+.hmt-registry-topic__banner:has(.hmt-registry-topic__cover)::before {
+    content: "";
+    z-index: -1;
+    background: rgb(20 13 17 / 68%);
+}
+
+.hmt-registry-topic__sections {
+    display: grid;
+    gap: var(--hmt-topic-gap);
+    margin-bottom: var(--hmt-topic-gap);
+}
+
+.hmt-registry-topic__section {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--hmt-topic-gap);
+    align-items: center;
+    padding: var(--hmt-topic-gap);
+    border-inline-start: 3px solid var(--hmt-topic-accent);
+    border-radius: .7rem;
+    background: var(--hmt-topic-paper);
+    overflow-wrap: anywhere;
+}
+
+.hmt-registry-topic__section[data-hmt-ornament]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .16;
+    background: var(--hmt-topic-ornament) center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+.hmt-registry-topic__deck {
+    display: grid;
+    place-items: center;
+    padding: .75rem 1.5rem;
+}
+
+.hmt-registry-topic__deck > div {
+    grid-area: 1 / 1;
+    width: 100%;
+    rotate: calc(var(--hmt-topic-slot) * 3deg);
+    translate: calc(var(--hmt-topic-slot) * 5px);
+}
+
+.hmt-registry-topic__deck img,
+.hmt-registry-topic__transition img,
+.hmt-registry-topic__showcase img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: .6rem;
+}
+
+.hmt-registry-topic__transition {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: center;
+    gap: var(--hmt-topic-gap);
+    padding: var(--hmt-topic-gap);
+    border-radius: .7rem;
+    background: var(--hmt-topic-paper);
+}
+
+.hmt-registry-topic__showcase {
+    margin-block: var(--hmt-topic-gap);
+}
+
+.hmt-registry-topic__showcase ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hmt-registry-topic__showcase li {
+    padding: .75rem;
+    background: var(--hmt-topic-paper);
+    border-radius: .7rem;
+}
+
+.hmt-registry-topic__showcase span {
+    display: block;
+}
+
+.hmt-registry-topic__districts [data-hmt-district-buttons]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.hmt-registry-topic__districts button {
+    color: #fff;
+    background: var(--hmt-topic-accent);
+}
+
+.hmt-registry-topic__districts button[aria-pressed="true"] {
+    text-decoration: underline;
+}
+
+@media (min-width: 720px) {
+    .hmt-registry-topic__section:has(.hmt-registry-topic__deck) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .hmt-registry-topic__section:nth-of-type(even) .hmt-registry-topic__deck {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+.hmt-registry-topic :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--hmt-topic-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hmt-registry-topic__section[data-entered] {
+        animation: hmt-topic-enter 320ms ease-out both;
+    }
+
+    @keyframes hmt-topic-enter {
+        from { transform: translateY(6px); }
+        to { transform: translateY(0); }
+    }
+}

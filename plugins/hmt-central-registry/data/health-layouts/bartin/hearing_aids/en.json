@@ -1,0 +1,96 @@
+{
+  "bodyClass": "hmt-hear-premium",
+  "hero": {
+    "class": "hmt-hear-hero",
+    "src": "__HMT_KEEP_CURRENT_COVER__",
+    "alt": "Current central cover",
+    "html": "<span class=\"hmtip__eyebrow\">BARTIN · HEARING AIDS AND FITTING CENTRES</span><h2>Bartın Hearing Aid Centres</h2><p>When looking for a hearing aid, it is important to have hearing loss assessed by a specialist and to have the device adjusted to the individual. Review the location and contact details of registered centres in Bartın and ask directly about trial, programming, maintenance and follow-up services.</p><div class=\"hmt-hear-hero-stats\"><b>{{listing_count}}</b> business listings <span>·</span> <b>8</b> district filters</div><nav class=\"hmt-hear-hero-actions\" aria-label=\"Quick links for the hearing aid guide\"><a class=\"hmt-hear-btn\" href=\"#hmtfood-list\">Explore Businesses <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:iletisim}}\">List Your Business <span aria-hidden=\"true\">↗</span></a></nav>"
+  },
+  "guide": [
+    {
+      "id": "hmt-hear-find",
+      "class": "hmt-hear-discovery",
+      "html": "<div class=\"hmt-hear-discovery__intro\"><span class=\"hmt-hear-art hmt-hear-art--hearing\" aria-hidden=\"true\"></span><span class=\"hmt-hear-eyebrow\">START YOUR SEARCH FOR A HEARING CENTRE HERE</span><h2>How can you find the right hearing centre?</h2><p>Select your district to narrow down registered hearing aid centres. The cards provide address, phone and directions. The three centres listed are not an official inventory of every business in Bartın.</p><p><strong>Before choosing a device</strong> prepare any ENT examination and hearing test results you have. Suitability, initial fitting and follow-up services require specialist assessment; appearing in the list does not mean a particular product is in stock.</p><div class=\"hmt-hear-discovery__quick\"><a class=\"hmt-hear-btn\" href=\"#hmt-hear-public\">ENT and Hearing Test <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"#hmtfood-list\">Go to Business Cards <span aria-hidden=\"true\">↗</span></a></div></div><div class=\"hmt-hear-discovery__filter\"><span class=\"hmt-hear-art hmt-hear-art--sound\" aria-hidden=\"true\"></span><span class=\"hmt-hear-eyebrow\">DISTRICT FILTER</span><h3>Explore by district</h3><p>Select a district to list only centres registered in our guide.</p></div>"
+    },
+    {
+      "id": "hmt-hear-types",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_1_html}}"
+    },
+    "top",
+    {
+      "id": "hmt-hear-public",
+      "class": "hmt-hear-section",
+      "html": "<div class=\"hmt-hear-heading hmt-hear-heading--heart\"><span class=\"hmt-hear-heading__tag\">HEARING TEST AND ENT</span><h2>Where to begin a hearing assessment in Bartın?</h2><p>An ENT specialist performs the medical assessment; audiology and hearing aid fitting are carried out by their own qualified professionals. For pain, discharge or sudden hearing changes, contact a healthcare provider rather than only searching for a device.</p></div><div class=\"hmt-hear-portal-grid\"><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--hearing\" aria-hidden=\"true\"></span><h3>Bartın State Hospital · ENT</h3><p>Review the official information for the hospital's Ear, Nose and Throat department. Confirm current physicians and appointment availability separately.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://bartindh.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">ENT Department <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--clock\" aria-hidden=\"true\"></span><h3>MHRS · ENT appointment</h3><p>Find available appointments for ENT clinics at public healthcare institutions. This link does not reserve a private device trial.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://www.mhrs.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Go to MHRS <span aria-hidden=\"true\">↗</span></a></article><article class=\"hmt-hear-portal\"><span class=\"hmt-hear-art hmt-hear-art--shield\" aria-hidden=\"true\"></span><h3>Bartın Provincial Health Directorate</h3><p>Review healthcare facilities and official health services across the province. Do not assume every district has an independent hearing aid centre.</p><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"https://bartinism.saglik.gov.tr/\" target=\"_blank\" rel=\"noopener noreferrer\">Official Provincial Health Site <span aria-hidden=\"true\">↗</span></a></article></div><div class=\"hmt-hear-note\"><strong>Hearing test note:</strong> Test results and medical need are assessed by a specialist; a device centre does not replace a healthcare provider's diagnostic service.</div>"
+    },
+    {
+      "id": "hmt-hear-choice",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_4_html}}"
+    },
+    {
+      "id": "hmt-hear-sgk",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_5_html}}"
+    },
+    "list",
+    {
+      "id": "hmt-hear-care",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_7_html}}"
+    },
+    {
+      "id": "hmt-hear-official",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_8_html}}"
+    },
+    {
+      "id": "hmt-hear-emer",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_9_html}}"
+    },
+    {
+      "id": "hmt-hear-faq",
+      "class": "hmt-hear-section",
+      "html": "<div class=\"hmt-hear-heading hmt-hear-heading--help\"><span class=\"hmt-hear-heading__tag\">FREQUENTLY ASKED QUESTIONS</span><h2>The most common questions about hearing aid selection</h2><p>Short but informative answers to common questions about examinations, device types, insurance terms, warranty and daily use.</p></div><div class=\"hmt-hear-faq-grid\"><article><span>01</span><h3>Is an ENT examination required before a hearing aid?</h3><p>The type and medical causes of hearing loss require specialist assessment. For insurance processes, also learn the current report and prescription requirements.</p></article><article><span>02</span><h3>Is every hearing aid suitable for everyone?</h3><p>No. Hearing test results, ear anatomy, usage needs and individual fitting all affect device choice. A small or expensive model is not by itself a sign of suitability.</p></article><article><span>03</span><h3>How do behind-the-ear and in-the-ear devices differ?</h3><p>Placement, battery or charging option, adjustment and maintenance convenience can vary. Choose the appropriate type based on your hearing results.</p></article><article><span>04</span><h3>Is a follow-up needed after the first fitting?</h3><p>Follow-up and reprogramming may be needed depending on your daily sound experience. Learn delivery and trial terms in advance.</p></article><article><span>05</span><h3>Does insurance cover the full hearing aid cost?</h3><p>Support depends on a health report, prescription, contracted centre and current insurance conditions. Confirm the exact payment amount with the insurer and the centre.</p></article><article><span>06</span><h3>Can rechargeable devices have their batteries replaced?</h3><p>It depends on the model's battery design and service policy. Ask the seller about warranty, replacement time and cost.</p></article><article><span>07</span><h3>What should I do if the device gets wet or stops working?</h3><p>Follow the safety methods recommended by the manufacturer. Avoid unsuitable heating, chemicals or interventions and contact technical service.</p></article><article><span>08</span><h3>Does the list include every hearing centre in Bartın?</h3><p>No. The centres on this page are only current guide profiles. The district filter is not an official list of all licensed centres.</p></article></div>"
+    },
+    {
+      "id": "hmt-hear-related",
+      "class": "hmt-hear-section",
+      "html": "{{shared:guide_11_html}}"
+    }
+  ],
+  "after": [
+    {
+      "class": "hmt-hear-register",
+      "html": "<div><span class=\"hmt-hear-eyebrow\">BARTIN · FOR BUSINESSES</span><h2>Manage your hearing centre listing</h2><p>You can add your hearing aid fitting centre for free or apply to claim your existing business card. Enter contact and operating details accurately; applications may be subject to admin review.</p></div><nav><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:listeleme-ekle}}\">List Your Business Free <span aria-hidden=\"true\">↗</span></a><a class=\"hmt-hear-btn hmt-hear-btn--light\" href=\"{{page:sign-in-2}}\">Business Login <span aria-hidden=\"true\">↗</span></a></nav>"
+    },
+    "more"
+  ],
+  "filter": {
+    "class": "hmt-hear-filter",
+    "slot": ".hmt-hear-discovery__filter"
+  },
+  "list": {
+    "class": "hmt-hear-directory",
+    "title": "Registered Hearing Aid Centres in Bartın"
+  },
+  "top": {
+    "class": "hmt-hear-native-banner",
+    "labels": {
+      "h2": "Explore Bartın Hearing Aid Centres",
+      "p": "{{shared:top_labels_p}}"
+    }
+  },
+  "bottom": {
+    "class": "",
+    "labels": {}
+  },
+  "i18n": {
+    "lang": "en",
+    "basic_listing_label": "BASIC GUIDE LISTING",
+    "recommended_label": "HELLO MY RECOMMENDS",
+    "source_label": "MONTHLY MEMBERSHIP BENEFITS",
+    "target_label": "HELLO MY TÜRKİYE"
+  }
+}

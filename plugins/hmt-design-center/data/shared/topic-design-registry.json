@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "topics": {
+    "places": [
+      "compass",
+      "mountain",
+      "camera",
+      "map-pin",
+      "pine",
+      "route"
+    ],
+    "holiday_planner": [
+      "calendar",
+      "route",
+      "suitcase",
+      "clock",
+      "compass",
+      "map-pin"
+    ],
+    "events": [
+      "calendar",
+      "ticket",
+      "music",
+      "star",
+      "fireworks",
+      "stage"
+    ],
+    "restaurants": [
+      "plate",
+      "fork",
+      "chef",
+      "cup",
+      "bread",
+      "fish"
+    ],
+    "accommodation": [
+      "bed",
+      "key",
+      "house",
+      "moon",
+      "pine",
+      "tent"
+    ],
+    "beaches": [
+      "wave",
+      "shell",
+      "sun",
+      "leaf",
+      "lighthouse",
+      "boat"
+    ],
+    "transport": [
+      "car",
+      "road",
+      "traffic",
+      "taxi",
+      "bus",
+      "train",
+      "plane",
+      "ship"
+    ],
+    "history": [
+      "column",
+      "scroll",
+      "amphora",
+      "castle",
+      "hourglass",
+      "museum"
+    ],
+    "shopping": [
+      "bag",
+      "shop",
+      "gift",
+      "cart",
+      "gem",
+      "handshake"
+    ],
+    "education": [
+      "book",
+      "cap",
+      "pencil",
+      "lightbulb",
+      "ruler",
+      "school"
+    ],
+    "medical": [
+      "medical",
+      "heart",
+      "stethoscope",
+      "pill",
+      "handshake",
+      "leaf"
+    ],
+    "pharmacies": [
+      "medical",
+      "pill",
+      "mortar",
+      "heart",
+      "cross",
+      "leaf"
+    ],
+    "private_clinics": [
+      "medical",
+      "stethoscope",
+      "cross",
+      "heart",
+      "building",
+      "leaf"
+    ],
+    "dentistry": [
+      "tooth",
+      "smile",
+      "medical",
+      "heart",
+      "stethoscope",
+      "sparkle"
+    ],
+    "psychology": [
+      "brain",
+      "heart",
+      "leaf",
+      "flower",
+      "handshake",
+      "sparkle"
+    ],
+    "opticians": [
+      "glasses",
+      "eye",
+      "sun",
+      "sparkle",
+      "lightbulb",
+      "star"
+    ],
+    "hearing_aids": [
+      "ear",
+      "sound",
+      "waves",
+      "heart",
+      "medical",
+      "sparkle"
+    ],
+    "economy": [
+      "factory",
+      "chart",
+      "gear",
+      "handshake",
+      "building",
+      "truck"
+    ],
+    "municipality": [
+      "cityhall",
+      "building",
+      "construction",
+      "handshake",
+      "map-pin",
+      "route"
+    ],
+    "sports": [
+      "ball",
+      "trophy",
+      "running",
+      "mountain",
+      "star",
+      "sun"
+    ],
+    "about": [
+      "globe",
+      "people",
+      "heart",
+      "compass",
+      "book",
+      "star"
+    ],
+    "home": [
+      "compass",
+      "map-pin",
+      "sun",
+      "mountain",
+      "globe",
+      "route"
+    ],
+    "cities": [
+      "globe",
+      "map-pin",
+      "compass",
+      "route",
+      "building",
+      "star"
+    ]
+  },
+  "animation_cycle": [
+    "fan",
+    "deck",
+    "tilt",
+    "lift",
+    "zoom",
+    "slide-left",
+    "slide-right",
+    "float",
+    "flip",
+    "orbit",
+    "skew",
+    "rise",
+    "swing",
+    "parallax",
+    "glide"
+  ],
+  "nav_card_grouping": 1,
+  "section_card_grouping": 3,
+  "protected_pages": [
+    1200,
+    1202,
+    3,
+    2412,
+    2408,
+    2419,
+    2487,
+    2492
+  ],
+  "note": "Motor mevcut restoran/konaklama/plaj/gezi animasyonlarını değiştirmez. Ortak tema hazırdır."
+}

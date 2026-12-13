@@ -1,0 +1,257 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "about",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Hakkında",
+        "summary": "Batı Karadeniz’de bulunan Zonguldak sekiz ilçeden oluşur: Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu.",
+        "content": "Zonguldak’ın sekiz ilçesi vardır: Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu. İlçeler Hello My Türkiye il ana sayfasında butonlarla gösterilir; ayrı ilçe sayfası açılmaz.",
+        "sources": [
+          "https://zonguldak.gov.tr/yoneticilerimiz",
+          "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
+          "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=&m=ZONGULDAK",
+          "https://zonguldak.afad.gov.tr/kurumlar/zonguldak.afad/Genel/ZONGULDAK_IRAP.pdf",
+          "https://bakka.gov.tr/bolgemiz/bati-karadeniz/genel-bilgiler",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Şehri ilk defa ziyaret ediyorsanız",
+            "paragraphs": [
+              "Zonguldak’ı anlamaya merkezde kıyı ve madencilik mirasıyla başlayabilirsiniz. İlk gün müze ve çarşıyı bir arada gezmek, ilçeler için ayrı zaman bırakır. Filyos ile Karadeniz Ereğli’yi ziyaret etmek, aynı ilin kıyı boyunca ne kadar farklı deneyimler sunduğunu gösterir."
+            ]
+          },
+          {
+            "heading": "Gündelik hayat açısından",
+            "paragraphs": [
+              "Uzun süre kalacaksanız ya da taşınmayı düşünüyorsanız ev, iş veya okul arasında günlük yolculuğu değerlendirin. Mahalle ve ilçe seçiminde market, sağlık hizmeti ve toplu taşımaya erişim kadar akşam dönüş seçeneklerini de hesaba katın."
+            ]
+          },
+          {
+            "heading": "Zonguldak nerede?",
+            "paragraphs": [
+              "Batı Karadeniz kıyısındaki Zonguldak’a haritada bakarken limanı, kıyı boyunca uzanan ilçeleri ve iç kesime açılan vadileri birlikte görün. İl merkezini tek başlangıç noktası kabul etmek her rota için uygun olmayabilir. Ereğli’ye gidecek ziyaretçi ile Çaycuma üzerinden Filyos’a geçecek ziyaretçinin ulaşım planı farklıdır. İlk durağı, ardından kalacağınız yeri seçmek bu farkı hesaba katmanızı sağlar."
+            ],
+            "links": [
+              {
+                "label": "Zonguldak’a yol tarifi",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%2C+T%C3%BCrkiye"
+              }
+            ]
+          },
+          {
+            "heading": "Kıyı, vadiler ve iklim",
+            "paragraphs": [
+              "Zonguldak’ta kıyı ile yamaçları aynı yürüyüşte fark edersiniz. Şehir içindeki kısa mesafeler bile eğim nedeniyle haritada göründüğünden daha zahmetli olabilir. Kıyı ve mağara gezileri için meteoroloji tahminine bakın. Yağış ihtimali varsa açık hava ziyaretini günün uygun saatine alın, merkezdeki müze veya çarşıyı yedek plan olarak bırakın."
+            ],
+            "links": [
+              {
+                "label": "MGM iklim istatistikleri",
+                "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=&m=ZONGULDAK"
+              }
+            ]
+          },
+          {
+            "heading": "Sekiz ilçede farklı yaşam",
+            "paragraphs": [
+              "Zonguldak’ın sekiz ilçesi Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli ve Kozlu. Merkez liman ve madencilik tarihini, Karadeniz Ereğli kıyı gezisi ve müzeyi, Çaycuma Filyos hattını, Devrek ise el sanatlarını keşfetmek için iyi bir başlangıç sunar. İlçelerin erişim ve ziyaret bilgileri için şehir rehberindeki ilçe bölümünü kullanabilirsiniz."
+            ],
+            "links": [
+              {
+                "label": "İl ve ilçe verileri",
+                "url": "https://zonguldak.afad.gov.tr/kurumlar/zonguldak.afad/Genel/ZONGULDAK_IRAP.pdf"
+              }
+            ]
+          },
+          {
+            "heading": "Nüfus ve yerleşim",
+            "paragraphs": [
+              "TÜİK’in 31 Aralık 2025 tarihli ADNKS sonuçlarında Zonguldak ilinin nüfusu 585.203 kişidir. Bu sayı il genelini kapsar. Okul, iş veya konut araştırmasında ilçe düzeyindeki nüfusu ve gündelik ulaşım ağını ayrıca inceleyin. Bir bölgeyi değerlendirirken çarşıya, sağlık hizmetlerine veya istasyona yürüyüşün günlük düzeninize uyup uymadığına da bakın."
+            ],
+            "links": [
+              {
+                "label": "TÜİK nüfus sonuçları",
+                "url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899"
+              }
+            ]
+          },
+          {
+            "heading": "Madencilikten bugünkü ekonomiye",
+            "paragraphs": [
+              "Taş kömürü üretimi Zonguldak’ın kentleşmesini, limanını ve demiryolunu şekillendirdi. İl ekonomisini günümüzde anlamak için buna Ereğli’deki sanayiyi ve Filyos çevresindeki gelişmeleri eklemek gerekir. İş ya da yatırım için saha araştırmasına çıkıyorsanız adresleri, ilçe bağlantılarını ve resmî duyuruları ayrı ayrı inceleyin. Üretim tesisinin bulunduğu ilçe ile şirketin merkez adresi farklı olabilir."
+            ],
+            "links": [
+              {
+                "label": "Bölge ekonomisi",
+                "url": "https://bakka.gov.tr/bolgemiz/bati-karadeniz/genel-bilgiler"
+              }
+            ]
+          },
+          {
+            "heading": "Zonguldak’ı tanımak için ilk duraklar",
+            "paragraphs": [
+              "Yarım gününüz varsa merkezde Maden Müzesi ile kıyı yürüyüşünü birleştirin. İlçelere de vakit ayırabiliyorsanız Filyos’ta antik kenti ve kıyıyı, Ereğli’de müze ve mağaraları ayrı günlerde gezmek rahat bir plan olur. Dönüşünüzü trenle veya havayoluyla yapacaksanız son günün rotasını istasyon ya da havalimanına bağlantınız üzerinden kurun."
+            ],
+            "links": [
+              {
+                "label": "Resmî gezi noktaları",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "About Zonguldak: a Black Sea province shaped by mining",
+        "summary": "An introduction to Zonguldak for visitors, residents, students and people exploring local services, with district navigation kept on the province page.",
+        "content": "Zonguldak is a province on Türkiye’s western Black Sea coast. Its urban and industrial history is closely associated with coal mining, a heritage represented by the Zonguldak Mining Museum. The province offers coastal districts, museums, caves, natural landscapes and cultural attractions.\n\nThe eight districts are the central district, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli and Kozlu. In Hello My Türkiye, districts are navigation buttons within the Zonguldak province page, not separate WordPress district pages.\n\nThis guide is designed not only for tourists but also for families, students, residents, workers, entrepreneurs and people seeking public services. For current accommodation, health, education, transport or municipal information, use the relevant topic guide and verify time-sensitive details with the responsible institution.",
+        "sources": [
+          "https://zonguldak.gov.tr/yoneticilerimiz",
+          "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899",
+          "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=&m=ZONGULDAK",
+          "https://zonguldak.afad.gov.tr/kurumlar/zonguldak.afad/Genel/ZONGULDAK_IRAP.pdf",
+          "https://bakka.gov.tr/bolgemiz/bati-karadeniz/genel-bilgiler",
+          "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "For a first visit",
+            "paragraphs": [
+              "Start with the waterfront and mining heritage in central Zonguldak. Pair the museum and shopping streets on the first day to save time for the districts. Filyos and Karadeniz Ereğli give you a sense of how much the experience varies along one province’s coastline."
+            ]
+          },
+          {
+            "heading": "Everyday life in the province",
+            "paragraphs": [
+              "If you are staying longer or considering a move, look at the daily journey between home, work and school. Compare access to shops, healthcare and public transport, including evening return options, before choosing a district or neighbourhood."
+            ]
+          },
+          {
+            "heading": "Where is Zonguldak?",
+            "paragraphs": [
+              "On the western Black Sea coast, look for the harbour, the districts along the shore and the valleys leading inland. The city centre may not make sense as a base for every itinerary. A visitor heading to Ereğli needs a different plan from someone travelling through Çaycuma to Filyos. Choose the main stop first, then decide where to stay."
+            ],
+            "links": [
+              {
+                "label": "Directions to Zonguldak",
+                "url": "https://www.google.com/maps/dir/?api=1&destination=Zonguldak%2C+T%C3%BCrkiye"
+              }
+            ]
+          },
+          {
+            "heading": "Coast, valleys and climate",
+            "paragraphs": [
+              "The waterfront and steep slopes can be part of the same walk. Even short distances may be harder than they appear on a map because of the incline. Check the weather before visiting the coast or caves. If rain is likely, move the outdoor stop to a better part of the day and keep the museum or town centre as a backup."
+            ],
+            "links": [
+              {
+                "label": "Official climate statistics",
+                "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=&m=ZONGULDAK"
+              }
+            ]
+          },
+          {
+            "heading": "Life across eight districts",
+            "paragraphs": [
+              "The province comprises Merkez, Alaplı, Çaycuma, Devrek, Gökçebey, Karadeniz Ereğli, Kilimli and Kozlu. The central district is a starting point for the harbour and mining story, Karadeniz Ereğli for the waterfront and museum, Çaycuma for Filyos and Devrek for crafts. See the district section of the city guide for access and visitor information."
+            ],
+            "links": [
+              {
+                "label": "Provincial and district information",
+                "url": "https://zonguldak.afad.gov.tr/kurumlar/zonguldak.afad/Genel/ZONGULDAK_IRAP.pdf"
+              }
+            ]
+          },
+          {
+            "heading": "Population and settlement",
+            "paragraphs": [
+              "The Turkish Statistical Institute’s 31 December 2025 address-based results put the population of Zonguldak province at 585,203. The figure covers the entire province. When comparing schools, jobs or housing, look at district figures and daily transport separately. In a neighbourhood you are considering, check whether walking to shops, healthcare or the station fits your routine."
+            ],
+            "links": [
+              {
+                "label": "Official population results",
+                "url": "https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899"
+              }
+            ]
+          },
+          {
+            "heading": "From coal mining to today’s economy",
+            "paragraphs": [
+              "Hard-coal production shaped the growth of Zonguldak, its harbour and railway. To understand the economy today, also look at industry in Ereğli and development around Filyos. For a job or investment visit, check addresses, connections and official announcements individually. A production site may be in a different district from the company office."
+            ],
+            "links": [
+              {
+                "label": "Regional economy",
+                "url": "https://bakka.gov.tr/bolgemiz/bati-karadeniz/genel-bilgiler"
+              }
+            ]
+          },
+          {
+            "heading": "First stops to get to know Zonguldak",
+            "paragraphs": [
+              "For half a day, combine the Mining Museum and a waterfront walk in the city. With more time, set aside separate days for the ancient site and coast in Filyos and the museum and caves in Ereğli. If you are leaving by train or plane, plan the last day around your connection to the station or airport."
+            ],
+            "links": [
+              {
+                "label": "Official visitor sites",
+                "url": "https://zonguldak.ktb.gov.tr/TR-92909/gezilecek-yerler.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

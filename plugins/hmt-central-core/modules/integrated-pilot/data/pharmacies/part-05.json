@@ -1,0 +1,103 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "pharmacies",
+  "part": 5,
+  "cities": {
+    "siirt": {
+      "tr": null,
+      "en": null
+    },
+    "sinop": {
+      "tr": null,
+      "en": null
+    },
+    "sirnak": {
+      "tr": null,
+      "en": null
+    },
+    "sivas": {
+      "tr": null,
+      "en": null
+    },
+    "tekirdag": {
+      "tr": null,
+      "en": null
+    },
+    "tokat": {
+      "tr": null,
+      "en": null
+    },
+    "trabzon": {
+      "tr": null,
+      "en": null
+    },
+    "tunceli": {
+      "tr": null,
+      "en": null
+    },
+    "usak": {
+      "tr": null,
+      "en": null
+    },
+    "van": {
+      "tr": null,
+      "en": null
+    },
+    "yalova": {
+      "tr": null,
+      "en": null
+    },
+    "yozgat": {
+      "tr": null,
+      "en": null
+    },
+    "zonguldak": {
+      "tr": {
+        "title": "Zonguldak Eczaneler ve Nöbetçi Eczane Rehberi",
+        "summary": "Nöbetçi eczane bilgilerini resmî kanallardan kontrol edin.",
+        "content": "Zonguldak İl Sağlık Müdürlüğü internet sitesinde Nöbetçi Eczaneler bağlantısı bulunur. İlaç ihtiyacı olan ziyaretçiler nöbetçi eczaneyi aramadan veya yola çıkmadan önce resmî listeden tarih, ilçe, adres ve telefon bilgilerini kontrol etmelidir. Nöbet çizelgeleri değişebileceği için sabit bir eczane listesi güncel nöbet garantisi vermez. Kronik hastalığı bulunanlar, yaşlılar ve çocuklu aileler için erişilebilirlik, ulaşım ve mesai dışı hizmet bilgileri önemlidir. Acil sağlık durumlarında eczane rehberi acil yardım hizmetinin yerine geçmez.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Önce ilçe ve tarihi seçin",
+            "paragraphs": [
+              "Özellikle mesai dışında konakladığınız veya bulunduğunuz ilçeyi doğru seçin. Nöbet listesinde tarih ve adresi kontrol edin. Yola çıkmadan önce telefonla açık olduğunu teyit etmek, özellikle ilçeler arasında yolculuk yapmanız gerekiyorsa zaman kazandırır."
+            ]
+          },
+          {
+            "heading": "Eczaneye gitmeden hazırlık",
+            "paragraphs": [
+              "E-reçete bilgilerinizi ve kullandığınız ilaçların adını hazır bulundurun. Belirli bir ürün arıyorsanız stok durumunu telefonla sorun. Reçete ve kullanım bilgisi için eczacıya danışın, ulaşım ararken de güncel resmî nöbet kaydını kullanın."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Pharmacies and On-Duty Pharmacies in Zonguldak",
+        "summary": "Check official sources for current on-duty pharmacy information.",
+        "content": "The Zonguldak Provincial Health Directorate website includes a link for on-duty pharmacies. Before travelling, visitors should check the official listing for the applicable date, district, address and contact details. Duty rosters can change, so a static pharmacy directory cannot guarantee that a pharmacy is on duty. Accessibility, transport and out-of-hours information are particularly useful for families, older people and people managing long-term conditions. A pharmacy guide does not replace emergency medical services.",
+        "sources": [
+          "https://zonguldakism.saglik.gov.tr/"
+        ],
+        "editorial_status": "approved",
+        "sections": [
+          {
+            "heading": "Choose the district and date first",
+            "paragraphs": [
+              "Select the district where you are staying or currently located, especially outside regular hours. Check the listing date and address. Calling to confirm opening can save a trip when travel between districts is involved."
+            ]
+          },
+          {
+            "heading": "Before leaving for the pharmacy",
+            "paragraphs": [
+              "Have your e-prescription information and the names of your current medicines handy. If you need a particular product, call to ask about stock. Ask the pharmacist about prescription and use, and consult the current official rota for directions."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

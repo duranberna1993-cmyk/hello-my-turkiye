@@ -1,0 +1,75 @@
+{
+  "schema": "hmt-pool-shard-v1",
+  "topic": "about",
+  "part": 2,
+  "cities": {
+    "bitlis": {
+      "tr": null,
+      "en": null
+    },
+    "bolu": {
+      "tr": null,
+      "en": null
+    },
+    "burdur": {
+      "tr": null,
+      "en": null
+    },
+    "bursa": {
+      "tr": null,
+      "en": null
+    },
+    "canakkale": {
+      "tr": null,
+      "en": null
+    },
+    "cankiri": {
+      "tr": null,
+      "en": null
+    },
+    "corum": {
+      "tr": null,
+      "en": null
+    },
+    "denizli": {
+      "tr": null,
+      "en": null
+    },
+    "diyarbakir": {
+      "tr": null,
+      "en": null
+    },
+    "duzce": {
+      "tr": null,
+      "en": null
+    },
+    "edirne": {
+      "tr": null,
+      "en": null
+    },
+    "elazig": {
+      "tr": null,
+      "en": null
+    },
+    "erzincan": {
+      "tr": null,
+      "en": null
+    },
+    "erzurum": {
+      "tr": null,
+      "en": null
+    },
+    "eskisehir": {
+      "tr": null,
+      "en": null
+    },
+    "gaziantep": {
+      "tr": null,
+      "en": null
+    },
+    "giresun": {
+      "tr": null,
+      "en": null
+    }
+  }
+}

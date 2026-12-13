@@ -1,0 +1,30 @@
+01|Çift Dantel Bordürü
+02|Sarmaşık Köşeler
+03|Eski Kitap Tezhibi
+04|İnci Nokta Zinciri
+05|Kıvrımlı Ferforje
+06|Çiçekli Kemer
+07|İşlemeli Pencere
+08|Yarım Ay Danteli
+09|Narin Dal Çerçevesi
+10|Rokoko Yaprakları
+11|Pusula Rozeti
+12|Kafes Oyması
+13|Minik Yıldız Taçları
+14|Altın Hatıra Çizgisi
+15|Gül Kurusu Nakışı
+16|Kordonlu Köşe
+17|Antik Mozaik Şeridi
+18|İnce Dalga Örgüsü
+19|Çifte Çelenk
+20|Mühürlü Parşömen
+21|İpek İlmekleri
+22|Simetrik Saray Deseni
+23|Yapraklı Taç
+24|Mücevher Danteli
+25|Kıvrılan Yol İzi
+26|Anadolu Geometrisi
+27|Çiçek Taçyaprakları
+28|Gülbezek Madalyon
+29|İnce Zincir Nakışı
+30|Şehir Hatırası Çerçevesi

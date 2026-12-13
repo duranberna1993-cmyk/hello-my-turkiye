@@ -1,0 +1,367 @@
+{
+    "schema": "hmt-pool-shard-v1",
+    "topic": "beaches",
+    "part": 2,
+    "cities": {
+        "bitlis": {
+            "tr": null,
+            "en": null
+        },
+        "bolu": {
+            "tr": null,
+            "en": null
+        },
+        "burdur": {
+            "tr": null,
+            "en": null
+        },
+        "bursa": {
+            "tr": null,
+            "en": null
+        },
+        "canakkale": {
+            "tr": null,
+            "en": null
+        },
+        "cankiri": {
+            "tr": null,
+            "en": null
+        },
+        "corum": {
+            "tr": null,
+            "en": null
+        },
+        "denizli": {
+            "tr": null,
+            "en": null
+        },
+        "diyarbakir": {
+            "tr": null,
+            "en": null
+        },
+        "duzce": {
+            "tr": {
+                "title": "Düzce Deniz ve Plajlar",
+                "summary": "Akçakoca’nın yaklaşık 35 km uzanan Karadeniz kıyısında plajları, tarihi kale çevresini, sahil yürüyüşlerini ve 2026 Mavi Bayraklı durakları keşfedin.",
+                "content": "Akçakoca’nın yaklaşık 35 km uzanan Karadeniz kıyısında plajları, tarihi kale çevresini, sahil yürüyüşlerini ve 2026 Mavi Bayraklı durakları keşfedin.",
+                "editorial_status": "approved",
+                "sections": [
+                    {
+                        "id": "81-beaches-ceneviz-kalesi",
+                        "heading": "Ceneviz Kalesi Plajı",
+                        "paragraphs": [
+                            "Kalenin yanındaki kumlu kıyı, tarih ve deniz manzarasını bir araya getirir. 2026 Mavi Bayrak duyurusunda yer alır. Koruma alanındaki işaretli güzergâhları kullanın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cuhalli",
+                        "heading": "Çuhallı Plajı",
+                        "paragraphs": [
+                            "İlçe merkezindeki hareketli kumsal, sahil yürüyüşü ve yeme içme duraklarıyla bir günü birleştirmek isteyenlere uygundur."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-marti",
+                        "heading": "Martı Plajı",
+                        "paragraphs": [
+                            "2026 Mavi Bayrak ödüllü halk plajı. TÜRÇEV kaydında kumlu zemin, duş, soyunma alanı, erişilebilir WC ve rampa yer alıyor. Sezon ve işletme koşullarını doğrulayın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-kadinlar",
+                        "heading": "Kadınlar Plajı",
+                        "paragraphs": [
+                            "Kadınlara yönelik mahremiyet esaslı plaj. 2026 Mavi Bayrak duyurusunda yer alır; TÜRÇEV kum ve çakıl, duş ve soyunma kabinlerini bildiriyor. Giriş kurallarını önceden öğrenin."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-degirmenagzi",
+                        "heading": "Değirmenağzı Plajı",
+                        "paragraphs": [
+                            "MTA adıyla da anılan kıyı alanı, Akçakoca’nın merkez çevresindeki deniz duraklarından biridir. Yalnız açık ve işaretli yüzme kesimlerini kullanın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cinaralti",
+                        "heading": "Çınaraltı Plajı",
+                        "paragraphs": [
+                            "Eski rehberde Çınar Plajı olarak geçen kıyı, resmî turizm rehberinde Çınaraltı adıyla yer alır. Deniz koşullarına göre sahil gezisi planlayın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-edilli",
+                        "heading": "Edilli Ağzı Plajı",
+                        "paragraphs": [
+                            "Akçakoca’nın batı yönündeki kıyı duraklarından. İşaretli erişim ve sezonluk hizmetleri kontrol edin."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-kalkin",
+                        "heading": "Kalkın Plajı",
+                        "paragraphs": [
+                            "Batı kıyı rotasında yer alan plaj. Açık deniz koşulları ve sezonluk hizmetleri ziyaret günü değerlendirin."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-pasalar",
+                        "heading": "Paşalar Plajı",
+                        "paragraphs": [
+                            "Batı sahil hattında bir alternatif. Kıyıda dinlenme ile sahil rotasını birleştirebilirsiniz."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-akevler",
+                        "heading": "Akevler Plajı",
+                        "paragraphs": [
+                            "Resmî deniz turizmi rehberinde listelenen kıyı noktasıdır. Güncel yüzme statüsü ve tesisleri yerinde doğrulayın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-ayazli",
+                        "heading": "Ayazlı Plajı",
+                        "paragraphs": [
+                            "Ayazlı çevresindeki kıyı, ilçe merkezinin dışına uzanan sahil keşfine eklenebilir. Güncel erişimi kontrol edin."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-limoncuk",
+                        "heading": "Limoncuk Plajı",
+                        "paragraphs": [
+                            "Akçakoca’nın resmî kıyı rehberindeki duraklardan biridir. Tesis ve yüzme izni konusunda güncel bilgi alın."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-akkaya",
+                        "heading": "Akkaya Plajı",
+                        "paragraphs": [
+                            "Akkaya köyündeki mesire alanından orman içi yürüyüşle kıyıya ulaşılabildiği resmî rehberde belirtilir. Doğa ve deniz manzarasını birleştiren bir duraktır."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cayagzi",
+                        "heading": "Çayağzı Plajı",
+                        "paragraphs": [
+                            "Resmî turizm rehberindeki kıyı noktalarındandır. Yalnız izinli alanlarda suya girin; akarsu ağızlarından uzak durun."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-karaburun",
+                        "heading": "Karaburun Plajı",
+                        "paragraphs": [
+                            "Batı sahil rotasının duraklarından. Ziyaret öncesi yerel yüzme alanı ve erişim duyurularını kontrol edin."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-melenagzi",
+                        "heading": "Melenağzı Sahili",
+                        "paragraphs": [
+                            "Büyük Melen’in denizle buluştuğu kıyı, yalnız manzara ve kıyı kültürü için listelenmiştir. 15 Haziran 2026 tarihli yayımlanmış komisyon kararında denize giriş yasak alan olarak geçer. Burada yüzme önerilmez."
+                        ],
+                        "links": []
+                    }
+                ],
+                "sources": [
+                    "https://duzce.ktb.gov.tr/TR-236586/deniz-turizmi.html",
+                    "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1020",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2242",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+                    "https://duzce.ktb.gov.tr/TR-213303/akkaya-piknik-ve-mesire-alani.html",
+                    "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+                    "https://kamuistihdam.com.tr/duyuru/7324",
+                    "https://www.akcakoca.bel.tr/"
+                ]
+            },
+            "en": {
+                "title": "Düzce Beaches & Coastline",
+                "summary": "Explore beaches, the historic castle coast, shore walks and 2026 Blue Flag locations along Akçakoca’s roughly 35 km of Black Sea coastline.",
+                "content": "Explore beaches, the historic castle coast, shore walks and 2026 Blue Flag locations along Akçakoca’s roughly 35 km of Black Sea coastline.",
+                "editorial_status": "approved",
+                "sections": [
+                    {
+                        "id": "81-beaches-ceneviz-kalesi",
+                        "heading": "Ceneviz Castle Beach",
+                        "paragraphs": [
+                            "A sandy shore beside the castle combines coastal scenery and heritage. Listed in the 2026 Blue Flag announcement. Follow marked paths in the protected area."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cuhalli",
+                        "heading": "Çuhallı Beach",
+                        "paragraphs": [
+                            "A lively central beach for combining a shore walk with local dining."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-marti",
+                        "heading": "Martı Beach",
+                        "paragraphs": [
+                            "A public beach awarded Blue Flag in 2026. The TÜRÇEV profile lists sand, showers, changing areas, an accessible toilet and a ramp. Check seasonal arrangements."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-kadinlar",
+                        "heading": "Women’s Beach",
+                        "paragraphs": [
+                            "A women-only beach designed for privacy. Listed in the 2026 Blue Flag announcement; TÜRÇEV describes sand and pebbles, showers and changing rooms. Check admission rules."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-degirmenagzi",
+                        "heading": "Değirmenağzı Beach",
+                        "paragraphs": [
+                            "Also known as MTA, this coastal stop lies around Akçakoca town. Use only open, marked swimming sections."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cinaralti",
+                        "heading": "Çınaraltı Beach",
+                        "paragraphs": [
+                            "Called Çınar Beach in the earlier guide and Çınaraltı in the official tourism guide. Plan a shore visit according to conditions."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-edilli",
+                        "heading": "Edilli Ağzı Beach",
+                        "paragraphs": [
+                            "A coastal stop west of Akçakoca. Check marked access and seasonal services."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-kalkin",
+                        "heading": "Kalkın Beach",
+                        "paragraphs": [
+                            "A beach on the western coastal route. Check open-sea conditions and seasonal services on the day."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-pasalar",
+                        "heading": "Paşalar Beach",
+                        "paragraphs": [
+                            "An alternative on the western shore for a coastal outing and rest stop."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-akevler",
+                        "heading": "Akevler Beach",
+                        "paragraphs": [
+                            "A coastal location listed in the official tourism guide. Verify current swimming status and facilities."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-ayazli",
+                        "heading": "Ayazlı Beach",
+                        "paragraphs": [
+                            "The shore around Ayazlı can be part of an outing beyond the town centre. Check current access."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-limoncuk",
+                        "heading": "Limoncuk Beach",
+                        "paragraphs": [
+                            "A coastal stop in the official guide. Check current facilities and swimming permissions."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-akkaya",
+                        "heading": "Akkaya Beach",
+                        "paragraphs": [
+                            "The official guide describes a forest walk from Akkaya’s picnic area to the shore, combining woodland and sea scenery."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-cayagzi",
+                        "heading": "Çayağzı Beach",
+                        "paragraphs": [
+                            "Listed in the official coastal guide. Enter the water only where permitted and stay clear of river mouths."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-karaburun",
+                        "heading": "Karaburun Beach",
+                        "paragraphs": [
+                            "A stop on the western coastal route. Check local bathing-zone and access notices before visiting."
+                        ],
+                        "links": []
+                    },
+                    {
+                        "id": "81-beaches-melenagzi",
+                        "heading": "Melenağzı Coast",
+                        "paragraphs": [
+                            "Where the Büyük Melen meets the sea, listed for scenery and coastal culture only. The published commission decision dated 15 June 2026 identifies this as a no-swimming area. Do not swim here."
+                        ],
+                        "links": []
+                    }
+                ],
+                "sources": [
+                    "https://duzce.ktb.gov.tr/TR-236586/deniz-turizmi.html",
+                    "https://duzce.ktb.gov.tr/TR-456763/akcakocada-mavi-bayrakli-plaj-sayisi-uce-yukseldi.html",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=1020",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2242",
+                    "https://mavibayrak.org.tr/turkiye/plaj.aspx?plaj_refno=2243",
+                    "https://duzce.ktb.gov.tr/TR-213303/akkaya-piknik-ve-mesire-alani.html",
+                    "https://www.akcakoca.gov.tr/ilce-suda-bogulma-olaylarini-onleme-komisyonu-karari",
+                    "https://kamuistihdam.com.tr/duyuru/7324",
+                    "https://www.akcakoca.bel.tr/"
+                ]
+            }
+        },
+        "edirne": {
+            "tr": null,
+            "en": null
+        },
+        "elazig": {
+            "tr": null,
+            "en": null
+        },
+        "erzincan": {
+            "tr": null,
+            "en": null
+        },
+        "erzurum": {
+            "tr": null,
+            "en": null
+        },
+        "eskisehir": {
+            "tr": null,
+            "en": null
+        },
+        "gaziantep": {
+            "tr": null,
+            "en": null
+        },
+        "giresun": {
+            "tr": null,
+            "en": null
+        }
+    }
+}
