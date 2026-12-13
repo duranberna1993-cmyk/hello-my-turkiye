@@ -254,6 +254,9 @@ function hmt_dc_shop_shared_scope() {
     $root = (int) HMT_Registry::verified_page_id($city, $lang);
     $pair = function_exists('hmt_dc_topic_page_pair') ? hmt_dc_topic_page_pair($city, 'shopping') : array('tr' => 0, 'en' => 0);
     $topic_page = (int) ($pair[$lang] ?? 0);
+    $preview=hmt_dc_renderer_preview_args();
+    $signed=$preview && $preview['city']===$city && $preview['topic']==='shopping' && $preview['lang']===$lang;
+    if (!$topic_page && $signed && $lang==='en') $topic_page=hmt_dc_renderer_target('shopping',$city,$lang);
     if ($id !== $root && ($topic_page < 1 || $id !== $topic_page)) {
         return null;
     }
@@ -263,16 +266,32 @@ function hmt_dc_shop_shared_scope() {
     if (!$selected && !$legacy) {
         return null;
     }
-    $preview=hmt_dc_renderer_preview_args();
-    $signed=$preview && $preview['city']===$city && $preview['topic']==='shopping' && $preview['lang']===$lang;
     if (!$legacy) {
         if (isset($_GET['hmt_konu']) && $_GET['hmt_konu']!=='shopping') return null;
         if ($signed && ($_GET['hmt_konu']??'')!=='shopping') return null;
         if ($signed && $id!==hmt_dc_renderer_target('shopping',$city,$lang)) return null;
         if (!$signed && (!hmt_dc_shop_ready($city) || ($id===$root && $topic_page))) return null;
         $local=hmt_dc_shop_data($city,$lang,$profile[$lang]??$city,$profile['tr']??$city);
-        if (!$local || empty($local['hero']['title'])
-            || (function_exists('hmt_dc_standard_chapter_errors') && hmt_dc_standard_chapter_errors('shopping',$local['chapters']??array()))) return null;
+        if (!$local || empty($local['hero']['title']) || !function_exists('hmt_dc_standard_chapter_errors')) return null;
+        $chapters=$local['chapters']??[];
+        // A declared empty slot belongs in the signed gap notice, not the content list.
+        // Keep the original dataset intact for publication and media checks.
+        if ($signed && !empty($local['gaps'])) {
+            if (!is_array($chapters) || count($chapters)>hmt_dc_standard_chapter_bounds('shopping')['max']) return null;
+            $seen=[];
+            foreach ($chapters as $i=>$chapter) {
+                if (!is_array($chapter)) return null;
+                $key=sanitize_key($chapter['id']??'');
+                if (!$key || isset($seen[$key]) || empty(trim($chapter['title']??''))) return null;
+                $seen[$key]=true;
+                if (empty($chapter['items']) && empty($chapter['paragraphs'])
+                    && in_array($chapter['title'],$local['gaps'],true)) {
+                    $pending['#'.$chapter['id']]=true;
+                    unset($chapters[$i]);
+                }
+            }
+        }
+        if (!$chapters || hmt_dc_standard_chapter_errors('shopping',$chapters)) return null;
     }
     $page = get_post($id);
     if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish' || $page->post_password !== '') {
@@ -284,6 +303,7 @@ function hmt_dc_shop_shared_scope() {
         return null;
     }
     return array(
+        'pending' => $pending??[],
         'controlled' => !$legacy, 'preview'=>(bool)$signed,
         'city' => $city,
         'lang' => $lang,
@@ -454,6 +474,7 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
     if (!empty($intro['nav']) && is_array($intro['nav'])) {
         $opening .= '<nav aria-label="' . esc_attr($en ? 'Shopping guide sections' : 'Alışveriş rehberi bölümleri') . '">';
         foreach ($intro['nav'] as $nv) {
+            if (isset($scope['pending'][$nv['href']??''])) continue;
             if (!empty($nv['href']) && !empty($nv['label'])) {
                 $opening .= '<a href="' . esc_attr((string) $nv['href']) . '">' . esc_html((string) $nv['label']) . '</a>';
             }
@@ -471,6 +492,7 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
     $editorial = '<section id="hmt-shopping-editorial" class="hmtshop-guide hmtshop-editorial"' . (!empty($data['district_rows'])?' data-shop-collections':'') . ' aria-label="' . esc_attr($en ? 'Shopping and regional products' : 'Alışveriş ve yöresel ürünler') . '">';
     foreach ((array) $data['chapters'] as $idx => $ch) {
         if (!is_array($ch) || empty($ch['title'])) { continue; }
+        if (isset($scope['pending']['#'.($ch['id']??'')])) continue;
         $cid = !empty($ch['id']) ? (string) $ch['id'] : ('hmtshop-chapter-' . sprintf('%02d', $idx + 1));
         $media_id = (int) ($chapter_imgs[$cid] ?? ($ch['media_id'] ?? 0));
         $alt = (string) ($ch['alt'] ?? $ch['title']);

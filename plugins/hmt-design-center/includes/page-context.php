@@ -95,6 +95,12 @@ function hmt_dc_province_for_page_id($id) {
             if (is_array($owner) && !empty($owner[0])) { return (string) $owner[0]; }
         }
     }
+    // Only the exact signed shopping target can inherit ownership outside the root.
+    if (($_GET['hmt_konu']??'')==='shopping' && function_exists('hmt_dc_renderer_preview_args')) {
+        $args=hmt_dc_renderer_preview_args();
+        if ($args && $args['topic']==='shopping' && $args['lang']==='en'
+            && $id===hmt_dc_renderer_target('shopping',$args['city'],'en')) return $args['city'];
+    }
     return '';
 }
 

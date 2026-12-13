@@ -67,6 +67,23 @@ function hmt_dc_renderer_target($topic,$city,$lang) {
         && (!class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang))) return 0;
     if ($id || $topic!=='shopping' || !function_exists('hmt_dc_shop_import')
         || !class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang)) return $id;
+    // A translated physical page can still belong to an older translated parent.
+    // Never infer its owner from a slug or from the signed city alone.
+    if ($lang==='en' && current_user_can('manage_options') && (is_admin() || hmt_dc_renderer_preview_args())
+        && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
+        $tr=(int) hmt_dc_preview_page_id($topic,$city,'tr');
+        $en=$tr ? (int) pll_get_post($tr,'en') : 0;
+        $page=$en ? get_post($en) : null;
+        $parent=$page && $page->post_parent ? get_post($page->post_parent) : null;
+        if ($parent && $parent->post_type==='page' && $parent->post_status==='publish' && $parent->post_password===''
+            && pll_get_post_language($parent->ID,'slug')==='en'
+            && $page->post_type==='page' && $page->post_status==='publish' && $page->post_password===''
+            && pll_get_post_language($en,'slug')==='en' && (int)pll_get_post($en,'tr')===$tr
+            && hmt_dc_topic_from_slug($page->post_name)===$topic && $page->post_parent
+            && (int)pll_get_post($page->post_parent,'tr')===(int)HMT_Registry::verified_page_id($city,'tr')) {
+            return $en;
+        }
+    }
     return (int) HMT_Registry::verified_page_id($city,$lang);
 }
 function hmt_dc_renderer_preview_url($topic, $city, $lang = 'tr') {
