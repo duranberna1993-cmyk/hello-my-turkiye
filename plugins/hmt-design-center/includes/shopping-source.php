@@ -16,7 +16,7 @@ function hmt_dc_shop_inventory($html) {
             foreach ($xp->query('.//p',$node) as $p) $row['text'][] = trim($p->textContent);
             foreach ($xp->query('self::a|.//a',$node) as $a) {
                 $href=$a->getAttribute('href');
-                if (preg_match('~^(?:https://|/(?!/))~i',$href)) $row['links'][]=[$href,trim($a->textContent)];
+                if (preg_match('~^(?:https://|/(?!/))~i',$href)) $row['links'][]=[$href,$a->isSameNode($node) ? $title : trim($a->textContent)];
             }
             foreach ($xp->query('.//img|.//*[@style]',$node) as $img) {
                 $url=$img->getAttribute('src');
@@ -97,17 +97,89 @@ function hmt_dc_shop_import($city,$lang,$base,$map) {
     return $base;
 }
 
-function hmt_dc_shop_items($rows) {
+// Physical guides share the panel's Registry, ancestry and Polylang checks.
+// A signed preview or an old source post is never itself a public target.
+function hmt_dc_shop_guide_url($city,$lang,$topic) {
+    if (!function_exists('hmt_dc_preview_page_id') || !function_exists('pll_get_post_language')
+        || !in_array($lang,['tr','en'],true) || !$topic || $topic==='hospitals'
+        || !class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang)) return '';
+    $id=hmt_dc_preview_page_id($topic,$city,$lang);
+    $page=$id ? get_post($id) : null;
+    if (!$page || $page->post_type!=='page' || $page->post_status!=='publish' || $page->post_password!==''
+        || pll_get_post_language($id,'slug')!==$lang || hmt_dc_province_for_page_id($id)!==$city
+        || ($topic!=='home' && ($id===HMT_Registry::verified_page_id($city,$lang)
+            || hmt_dc_topic_from_slug($page->post_name)!==$topic || trim($page->post_content)===''))) return '';
+    return (string)get_permalink($id);
+}
+
+function hmt_dc_shop_item_url($href,$city,$lang) {
+    $parts=wp_parse_url($href);
+    if (!$parts || isset($parts['user']) || isset($parts['pass'])) return '';
+    $host=strtolower($parts['host']??'');
+    if ($host && !in_array($host,[wp_parse_url(home_url('/'),PHP_URL_HOST),'hellomyturkiye.com','www.hellomyturkiye.com','staging.hellomyturkiye.com'],true)) {
+        return ($parts['scheme']??'')==='https' ? $href : '';
+    }
+    $path=trim(preg_replace('~^/hmt-test(?:/|$)~','/', $parts['path']??''),'/');
+    parse_str($parts['query']??'', $query);
+    $topic=$query['hmt_konu']??'';
+    if (!is_string($topic)) return '';
+    if (!$topic && ($path==='' || $path==='en') && !$query) {
+        return hmt_dc_shop_home_url($lang);
+    }
+    if (!$topic) {
+        $slug=rawurldecode(basename($path));
+        if (isset($query['page_id']) && is_numeric($query['page_id'])) {
+            $slug=(string)get_post_field('post_name',(int)$query['page_id']);
+        }
+        $topic=$slug===$city ? 'home' : hmt_dc_topic_from_slug($slug);
+        if (!$topic && $path!=='' && !$query) {
+            // A district can have its own existing descendant outside the topic list.
+            $source=url_to_postid(home_url('/'.$path.'/'));
+            $id=$source ? (int)pll_get_post($source,$lang) : 0;
+            $page=$id ? get_post($id) : null;
+            if (!$page || $page->post_type!=='page' || $page->post_status!=='publish'
+                || $page->post_password!=='' || trim($page->post_content)===''
+                || pll_get_post_language($id,'slug')!==$lang || hmt_dc_province_for_page_id($id)!==$city
+                || hmt_dc_topic_from_slug($page->post_name)!=='') return '';
+            return (string)get_permalink($id);
+        }
+    }
+    $url=hmt_dc_shop_guide_url($city,$lang,$topic);
+    return $url && !empty($parts['fragment']) ? $url.'#'.$parts['fragment'] : $url;
+}
+
+function hmt_dc_shop_home_url($lang) {
+    $home=function_exists('pll_home_url') ? pll_home_url($lang) : '';
+    $path=wp_parse_url((string)$home,PHP_URL_PATH);
+    if (!$path) $path='/';
+    return home_url(preg_replace('~^/hmt-test(?:/|$)~','/',$path));
+}
+
+function hmt_dc_shop_items($rows,$city='',$lang='tr',$cards=false) {
     $out='';
     foreach ($rows as $row) {
-        $out.='<h4>'.esc_html($row['title']).'</h4>';
-        foreach ($row['text'] as $text) $out.='<p>'.esc_html($text).'</p>';
+        $title=trim($row['title']);
+        $text=array_unique(array_diff(array_map('trim',$row['text']),['',$title]));
+        $heading=esc_html($title);
+        $actions=[];
+        foreach ($row['links'] as [$href,$label]) {
+            $url=esc_url(hmt_dc_shop_item_url($href,$city,$lang));
+            if (!$url || isset($actions[$url])) continue;
+            // A wrapping anchor's textContent includes the entire original card.
+            $wrapper=$label===$title || (str_contains($label,$title) && $text && str_contains($label,reset($text)));
+            if (!$actions && ($wrapper || ($cards && $label===''))) {
+                $heading='<a href="'.$url.'">'.$heading.'</a>';
+                $actions[$url]='';
+            } elseif ($label!=='') {
+                $actions[$url]='<a href="'.$url.'">'.esc_html($label).'</a> ';
+            }
+        }
+        $out.='<article class="hmtshop-panel"><div class="hmtshop-copy"><h4>'.$heading.'</h4>';
+        foreach ($text as $p) $out.='<p>'.esc_html($p).'</p>';
         foreach ($row['attachments']??[] as [$id,$alt]) {
             if (HMT_IP_Motion_City::public_image_attachment($id)) $out.=wp_get_attachment_image($id,'medium',false,['alt'=>$alt,'loading'=>'lazy']);
         }
-        foreach ($row['links'] as [$href,$label]) {
-            if ($label!=='' && esc_url($href)) $out.='<a href="'.esc_url($href).'">'.esc_html($label).'</a> ';
-        }
+        $out.=implode('',$actions).'</div></article>';
     }
-    return $out;
+    return $out==='' ? '' : '<div class="hmtshop-panels">'.$out.'</div>';
 }

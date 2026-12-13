@@ -140,7 +140,7 @@ body.hmt-dc-shop-shared section.hmtshop-editorial {
   grid-template-rows:auto!important;
   grid-auto-flow:row!important;
   gap:clamp(14px,1.6vw,24px)!important;
-  align-items:stretch!important;justify-items:stretch!important;
+  align-items:start!important;justify-items:stretch!important;
   width:100%!important;max-width:none!important;min-width:0!important;
   padding:0!important;margin:18px 0 34px!important;
   float:none!important;clear:both!important;
@@ -150,12 +150,12 @@ body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmts
 body.hmt-dc-shop-shared section.hmtshop-editorial > article.hmtshop-chapter {
   display:flex!important;flex-direction:column!important;
   flex-wrap:nowrap!important;align-items:stretch!important;
-  justify-content:flex-start!important;align-self:stretch!important;
+  justify-content:flex-start!important;align-self:start!important;
   grid-column:auto!important;grid-row:auto!important;
   float:none!important;clear:none!important;position:relative!important;
   order:initial!important;transform:none!important;
   width:auto!important;max-width:none!important;min-width:0!important;
-  height:100%!important;min-height:0!important;
+  height:auto!important;min-height:0!important;
   gap:0!important;padding:0!important;margin:0!important;
   box-sizing:border-box!important;overflow:hidden!important;
   border:1px solid #E8C7C6!important;border-radius:16px!important;
@@ -902,3 +902,28 @@ body.hmt-dc-shop-shared .hmtshop-cta {
   max-width:1320px;margin:32px auto!important;text-align:center;
 }
 body.hmt-dc-shop-shared .hmtshop-cta > p { max-width:900px;margin:0 auto 18px!important; }
+
+/* Imported collections use the existing shopping panels and their motif cycle. */
+body.hmt-dc-shop-shared .hmtshop-panels {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:clamp(14px,1.6vw,24px);align-items:start;min-width:0;
+}
+body.hmt-dc-shop-shared .hmtshop-panels > article.hmtshop-panel {
+  display:block;min-width:0;margin:0;padding:18px 18px 42px;overflow-wrap:anywhere;
+  background-color:#fff8f4;border:1px solid #e8cac9;border-radius:18px;
+  box-shadow:0 8px 20px rgba(75,24,43,.09);
+}
+body.hmt-dc-shop-shared .hmtshop-panel h4 {margin:0 0 .65em;color:#632337;font:700 1.15rem/1.4 Tienne,Georgia,serif}
+body.hmt-dc-shop-shared .hmtshop-panel h4 a {color:#8d253d;text-decoration:underline!important;text-underline-offset:.2em}
+body.hmt-dc-shop-shared .hmtshop-panel img {display:block;max-width:100%;height:auto;border-radius:12px}
+body.hmt-dc-shop-shared .hmtshop-panel p {margin:0 0 .6em;line-height:1.6}
+body.hmt-dc-shop-shared .hmtshop-guide:has(> .hmtshop-panels) {margin-block:2rem}
+body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial[data-shop-collections] {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))!important;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter[data-shop-many] {
+  grid-column:1/-1!important;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter[data-shop-many] > figure {
+  aspect-ratio:auto!important;height:clamp(170px,24vw,320px)!important;
+}

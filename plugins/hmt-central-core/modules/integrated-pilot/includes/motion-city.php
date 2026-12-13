@@ -50,10 +50,11 @@ final class HMT_IP_Motion_City {
             . '<strong>HELLO MY<br>TÜRKİYE</strong></a>';
     }
 
-    private static function navigation($lang) {
+    private static function navigation($lang, $topic = '') {
         $en = $lang === 'en';
         $home = function_exists('pll_home_url') ? pll_home_url($lang) : home_url('/');
         $home = $home ?: home_url('/');
+        if ($topic==='shopping' && function_exists('hmt_dc_shop_home_url')) $home=hmt_dc_shop_home_url($lang);
         $hub = $en ? 1519 : 1738;
         $cities = get_post_status($hub) === 'publish' ? get_permalink($hub) : '';
         return array($home, $cities);
@@ -97,8 +98,8 @@ final class HMT_IP_Motion_City {
 
     public static function header($title, $city, $lang, $hero, $preview, $topic_context = array()) {
         $en = $lang === 'en';
-        list($home, $cities) = self::navigation($lang);
         $topic = $topic_context['key'] ?? '';
+        list($home, $cities) = self::navigation($lang,$topic);
         $root = $topic_context['root'] ?? 0;
         $city_url = $root ? get_permalink($root) : '';
         $index_links = $topic_context['index_navigation'] ?? array();
@@ -503,6 +504,8 @@ final class HMT_IP_Motion_City {
         $en = $lang === 'en';
         $topics = HMT_Central_Core::topics();
         if (!is_array($topics) || !$topics) { return; }
+        $physical = $current==='shopping' && function_exists('hmt_dc_shop_guide_url')
+            && function_exists('hmt_dc_shop_selected') && hmt_dc_shop_selected($city,$current,$lang);
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (HMT_Registry::province($city)[$lang] ?? ucfirst($city));
         echo '<section class="hmtmotion__compact-guide" id="hmtmotion-more-guides" aria-label="'
             . esc_attr($en ? 'Explore more topics' : 'Diğer konuları keşfet') . '">';
@@ -538,8 +541,9 @@ final class HMT_IP_Motion_City {
             } else {
                 $art = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $key) : '';
             }
-            if ($has_content) {
-                $url = add_query_arg('hmt_konu', $key, get_permalink($root));
+            $target = $physical ? hmt_dc_shop_guide_url($city,$lang,$key) : '';
+            if ($target || $has_content) {
+                $url = $target ?: add_query_arg('hmt_konu', $key, get_permalink($root));
                 echo '<a class="hmtmotion__discover-card' . ($active ? ' is-current' : '') . '" href="'
                     . esc_url($url) . '"' . ($active ? ' aria-current="page"' : '') . '>';
                 echo '<span class="hmtmotion__discover-thumb" aria-hidden="true"' . ($art ? ' style="background-image:url(' . esc_url($art) . ')"' : '') . '></span>';
@@ -743,7 +747,7 @@ final class HMT_IP_Motion_City {
         // Before production deployment, replace attribution-required assets with
         // properly licensed non-attribution images or provide compliant per-image
         // attribution without reintroducing a credits section.
-        list($home, $cities) = self::navigation($lang);
+        list($home, $cities) = self::navigation($lang,$topic);
         ?>
         <footer class="hmtmotion__footer">
             <div class="hmtmotion__footergrid">

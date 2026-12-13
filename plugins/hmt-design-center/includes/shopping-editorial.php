@@ -462,7 +462,7 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
         ? $central_imgs['shopping_chapters']
         : array();
 
-    $editorial = '<section id="hmt-shopping-editorial" class="hmtshop-guide hmtshop-editorial" aria-label="' . esc_attr($en ? 'Shopping and regional products' : 'Alışveriş ve yöresel ürünler') . '">';
+    $editorial = '<section id="hmt-shopping-editorial" class="hmtshop-guide hmtshop-editorial"' . (!empty($data['district_rows'])?' data-shop-collections':'') . ' aria-label="' . esc_attr($en ? 'Shopping and regional products' : 'Alışveriş ve yöresel ürünler') . '">';
     foreach ((array) $data['chapters'] as $idx => $ch) {
         if (!is_array($ch) || empty($ch['title'])) { continue; }
         $cid = !empty($ch['id']) ? (string) $ch['id'] : ('hmtshop-chapter-' . sprintf('%02d', $idx + 1));
@@ -475,11 +475,11 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
                 $img = wp_get_attachment_image($media_id, 'large', false, array('alt' => $alt, 'loading' => 'lazy', 'decoding' => 'async'));
             }
         }
-        if ($img === '') {
+        if (!$img && empty($scope['controlled'])) {
             $fig_attrs = ' class="hmtshop-figure--missing" data-hmt-missing-photo="1"';
             $img = '<img src="' . esc_url($neutral_svg) . '" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async">';
         }
-        $editorial .= '<article id="' . esc_attr($cid) . '" class="hmtshop-chapter">';
+        $editorial .= '<article id="' . esc_attr($cid) . '" class="hmtshop-chapter"' . (count($ch['items']??[])>1?' data-shop-many':'') . '>';
         $editorial .= '<div class="hmtshop-copy">';
         if (!empty($ch['kicker'])) { $editorial .= '<span class="hmtshop-kicker">' . esc_html((string) $ch['kicker']) . '</span>'; }
         $editorial .= '<h3>' . esc_html((string) $ch['title']) . '</h3>';
@@ -490,8 +490,8 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
             $missing=empty($ch['items']) ? ($en?'Local content pending':'Yerel içerik bekleniyor') : ($en?'Photo pending':'Fotoğraf bekleniyor');
             $editorial.='<p class="hmt-dc-renderer-note">'.esc_html($missing).'</p>';
         }
-        $editorial .= hmt_dc_shop_items($ch['items']??[]);
-        $editorial .= '</div><figure' . $fig_attrs . '>' . $img . '</figure></article>';
+        $editorial .= hmt_dc_shop_items($ch['items']??[],$city,$lang);
+        $editorial .= '</div>' . ($img ? '<figure' . $fig_attrs . '>' . $img . '</figure>' : '') . '</article>';
     }
     $editorial .= '</section>';
 
@@ -528,9 +528,11 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
 
     if (!empty($data['district_rows'])) {
         $cta_html.='<section class="hmtshop-guide"><h3>'.($en?'Shopping by district':'İlçelere göre alışveriş').'</h3>'
-            .hmt_dc_shop_items($data['district_rows']).'</section>';
+            .hmt_dc_shop_items($data['district_rows'],$city,$lang,true).'</section>';
+    }
+    if (!empty($data['related_rows'])) {
         $cta_html.='<section class="hmtshop-guide"><h3>'.($en?'Related guides':'İlgili rehberler').'</h3>'
-            .hmt_dc_shop_items($data['related_rows']).'</section>';
+            .hmt_dc_shop_items($data['related_rows'],$city,$lang,true).'</section>';
     }
     // Insert CTA right after </section> of #hmtip-topic-guide (before districts / more guides)
     $list_end_pat = '~(</section>\s*)(?=<section\b[^>]*class=["\'][^"\']*(?:hmtip__districts|hmtmotion-more-guides|hmtcb-topic-placement)[^"\']*["\'])~i';
@@ -572,7 +574,7 @@ add_action('wp_enqueue_scripts', function () {
         'hmt-dc-shopping-editorial',
         plugins_url('assets/shopping-editorial.css', dirname(__FILE__)),
         array(),
-        defined('HMT_DC_VERSION') ? HMT_DC_VERSION : '1.0.0'
+        (string) filemtime(dirname(__DIR__).'/assets/shopping-editorial.css')
     );
 }, 1200);
 
