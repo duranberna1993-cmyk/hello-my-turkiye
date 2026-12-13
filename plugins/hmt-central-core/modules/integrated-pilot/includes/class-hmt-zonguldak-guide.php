@@ -192,7 +192,9 @@ final class HMT_IP_Zonguldak_Guide {
                     <div class="hmtmotion__district-body">
                         <p><?php echo esc_html($card_desc); ?></p>
                         <div>
-                            <a class="hmtmotion__button" href="<?php echo esc_url('https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($destination)); ?>"><?php echo esc_html($en ? 'Get directions' : 'Yol Tarifi Al'); ?></a>
+                            <a class="hmtmotion__button" href="<?php echo esc_url($topic === 'shopping' && !empty($topic_overrides['shopping']['map_url'])
+                                ? $topic_overrides['shopping']['map_url']
+                                : 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($destination)); ?>"><?php echo esc_html($en ? 'Get directions' : 'Yol Tarifi Al'); ?></a>
                             <?php if ($official !== '') : ?><a class="hmtmotion__official" href="<?php echo esc_url($official); ?>"><?php echo esc_html($official_label); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
                         </div>
                         <?php if (isset($by_district[$name])) : ?>

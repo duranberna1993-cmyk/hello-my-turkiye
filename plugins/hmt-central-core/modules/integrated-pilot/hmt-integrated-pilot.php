@@ -596,6 +596,12 @@ final class HMT_Integrated_Pilot_020 {
 
         $en = $lang === 'en';
         $root = self::province_route_root($city, $lang);
+        // Physical translations can live below an older parent. Navigation still
+        // belongs to the verified province, not to that historical parent.
+        if (!$root && $key==='shopping' && $shared && function_exists('hmt_dc_shop_selected')
+            && hmt_dc_shop_selected($city,$key,$lang)) {
+            $root=HMT_Registry::verified_page_id($city,$lang);
+        }
         if (!$root && is_singular('page')) {
             foreach (get_post_ancestors(get_queried_object_id()) as $parent_id) {
                 if ((int) get_post_field('post_parent', $parent_id) === ($en ? 1519 : 1738)

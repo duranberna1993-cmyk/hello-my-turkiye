@@ -95,6 +95,18 @@ function hmt_dc_province_for_page_id($id) {
             if (is_array($owner) && !empty($owner[0])) { return (string) $owner[0]; }
         }
     }
+    // Ownership for an enabled physical EN page comes from the verified TR parent.
+    // The renderer separately enforces the exact reciprocal pair and source IDs.
+    if (function_exists('hmt_dc_renderer_mode') && function_exists('pll_get_post')
+        && function_exists('pll_get_post_language') && pll_get_post_language($id,'slug')==='en'
+        && hmt_dc_topic_from_slug(get_post_field('post_name',$id))==='shopping') {
+        $parent=(int)get_post_field('post_parent',$id);
+        $tr=$parent ? (int)pll_get_post($parent,'tr') : 0;
+        $city=$tr ? (HMT_Registry::province_for_page($tr)[0]??'') : '';
+        if ($city && $tr===HMT_Registry::verified_page_id($city,'tr')
+            && hmt_dc_renderer_mode($city,'shopping')==='shared'
+            && $id===hmt_dc_renderer_target('shopping',$city,'en')) return $city;
+    }
     // Only the exact signed shopping target can inherit ownership outside the root.
     if (($_GET['hmt_konu']??'')==='shopping' && function_exists('hmt_dc_renderer_preview_args')) {
         $args=hmt_dc_renderer_preview_args();
