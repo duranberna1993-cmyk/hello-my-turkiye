@@ -172,3 +172,19 @@ function hmt_dc_preview_page_id($topic, $city, $lang = 'tr') {
     $pair = hmt_dc_topic_page_pair($city, $topic);
     return (int) ($pair[$lang] ?? 0);
 }
+
+/** Exact reason why a preview link is unavailable; empty when the link is valid. */
+function hmt_dc_renderer_preview_reason($topic, $city, $lang = 'tr') {
+    $lang = $lang === 'en' ? 'en' : 'tr';
+    $topic = sanitize_key((string) $topic);
+    $city = sanitize_title((string) $city);
+    if ($topic === '' || $city === '') { return 'İl veya sayfa türü seçilmedi.'; }
+    if (!class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'verified_page_id')) { return 'Registry yüklü değil.'; }
+    $root = (int) HMT_Registry::verified_page_id($city, $lang);
+    if ($root < 1) { return 'İl kökü doğrulanamadı (yayında değil, yanlış üst sayfa veya Polylang dili uyuşmuyor).'; }
+    if ($topic === 'home' || (function_exists('hmt_dc_city_uses_integrated_topic') && hmt_dc_city_uses_integrated_topic($city))) { return ''; }
+    if (hmt_dc_topic_page_id($city, $topic, $lang) < 1) { return 'Bu il/konu/dil için yayınlanmış gerçek konu sayfası bulunamadı.'; }
+    $pair = hmt_dc_topic_page_pair($city, $topic);
+    if ((int) ($pair[$lang] ?? 0) < 1) { return 'TR/EN Polylang eşleşmesi doğrulanmadı.'; }
+    return '';
+}

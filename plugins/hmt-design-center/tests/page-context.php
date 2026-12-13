@@ -151,5 +151,8 @@ check('preview history en unverified', hmt_dc_preview_page_id('history', 'bolu',
 check('preview sports absent', hmt_dc_preview_page_id('sports', 'bolu', 'tr'), 0);
 check('preview integrated tr', hmt_dc_preview_page_id('places', 'zonguldak', 'tr'), 6984);
 check('preview integrated en', hmt_dc_preview_page_id('places', 'zonguldak', 'en'), 6985);
+check('reason empty for a verified target', hmt_dc_renderer_preview_reason('shopping', 'bolu', 'tr'), '');
+check('reason for an unverified EN pair', hmt_dc_renderer_preview_reason('history', 'bolu', 'en'), 'TR/EN Polylang eşleşmesi doğrulanmadı.');
+check('reason for a missing province root', hmt_dc_renderer_preview_reason('shopping', 'bayburt', 'tr'), 'İl kökü doğrulanamadı (yayında değil, yanlış üst sayfa veya Polylang dili uyuşmuyor).');
 
 exit($failures === 0 ? 0 : 1);

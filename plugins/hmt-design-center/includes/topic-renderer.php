@@ -83,18 +83,24 @@ function hmt_dc_renderer_content($content) {
     }
     list($topic, $city) = hmt_dc_current_page_context();
     if ($topic === '' || $city === '') { return $content; }
+    // Shopping has its own accepted central adapter; never render it twice.
+    if ($topic === 'shopping' && function_exists('hmt_dc_shop_shared_scope') && hmt_dc_shop_shared_scope()) { return $content; }
     $lang = function_exists('pll_get_post_language') ? (string) pll_get_post_language(get_queried_object_id(), 'slug') : 'tr';
     if (!in_array($lang, array('tr', 'en'), true) || !hmt_dc_renderer_active($city, $topic, $lang)) { return $content; }
     $shared = $topic === 'home'
         ? '[hmt_integrated_province province="' . esc_attr($city) . '" lang="' . esc_attr($lang) . '" layout="motion"]'
         : '[hmt_integrated_topic province="' . esc_attr($city) . '" topic="' . esc_attr($topic) . '" lang="' . esc_attr($lang) . '"]';
     $rendered = do_shortcode($shared);
-    if (!is_string($rendered) || trim($rendered) === '') { return $content; }
+    $note = hmt_dc_renderer_preview_args()
+        ? '<div class="hmt-dc-renderer-note" style="margin:0 0 18px;padding:12px 16px;border-left:5px solid #a3263a;background:#fff8f4;color:#512c3c;font:600 14px/1.6 system-ui,sans-serif">'
+            . 'Ortak renderer önizlemesi: bu il/konu/dil için doğrulanmış ortak içerik döndürmedi. Eski sayfa korunuyor; başka ilin verisi gösterilmedi.</div>'
+        : '';
+    if (!is_string($rendered) || trim($rendered) === '') { return $note . $content; }
     // A "content is being prepared" placeholder is not a successful shared render.
     foreach (array('Bu konunun içeriği hazırlanıyor.', 'Content is being prepared.',
         'Bu rehberin yerel bilgileri hazırlanıyor.', 'Doğrulanmış içerik hazırlanıyor.',
         'Verified editorial content is being prepared.') as $placeholder) {
-        if (strpos($rendered, $placeholder) !== false) { return $content; }
+        if (strpos($rendered, $placeholder) !== false) { return $note . $content; }
     }
     return $rendered;
 }

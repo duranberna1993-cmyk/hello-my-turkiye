@@ -54,7 +54,14 @@ $GLOBALS['purges'] = array();
 function hmt_dc_design_purge($topic, $city, $scope) { $GLOBALS['purges'][] = array($topic, $city, $scope); }
 function get_post_field($field, $id) { return $field === 'post_content' ? ($GLOBALS['post_content'] ?? '') : ''; }
 function has_shortcode($content, $tag) { return strpos((string) $content, '[' . $tag) !== false; }
-class HMT_Registry { public static function translation_id($city, $lang) { return !empty($GLOBALS['translation_ok']) ? 1 : 0; } }
+class HMT_Registry {
+    public static function translation_id($city, $lang) { return !empty($GLOBALS['translation_ok']) ? 1 : 0; }
+    public static function verified_page_id($city, $lang) {
+        if ($city !== 'bolu') { return 0; }
+        return $lang === 'en' ? 5180 : 211;
+    }
+    public static function province($slug) { return $slug === 'bolu' ? array('tr' => 'Bolu', 'shared_guide' => false) : null; }
+}
 function do_shortcode($shortcode) { $GLOBALS['last_shortcode'] = $shortcode; return $GLOBALS['shortcode_output']; }
 function nocache_headers() {}
 function do_action($hook, ...$args) {}
@@ -119,6 +126,10 @@ hmt_dc_renderer_save_mode('bolu', 'home', 'legacy');
 $GLOBALS['context'] = array('shopping', 'bolu');
 $GLOBALS['shortcode_output'] = '<section><p>Bu konunun içeriği hazırlanıyor.</p></section>';
 check('placeholder is not a successful render', hmt_dc_renderer_content('LEGACY'), 'LEGACY');
+$_GET = array('hmt_renderer_preview' => '1', 'hmt_renderer_city' => 'bolu', 'hmt_renderer_topic' => 'shopping', 'hmt_renderer_lang' => 'tr', '_wpnonce' => 'valid');
+$guarded = hmt_dc_renderer_content('LEGACY');
+check('preview explains a rejected renderer', strpos($guarded, 'Ortak renderer önizlemesi') !== false && strpos($guarded, 'LEGACY') !== false, true);
+$_GET = array();
 $GLOBALS['post_content'] = '[hmt_integrated_province layout="motion"]';
 $GLOBALS['shortcode_output'] = '<section class="hmtip--topic">SHARED</section>';
 check('integrated root is not rendered twice', hmt_dc_renderer_content('LEGACY'), 'LEGACY');
@@ -141,5 +152,6 @@ hmt_dc_renderer_save_mode('bolu', 'shopping', 'legacy');
 $_GET = array('hmt_renderer_preview' => '1', 'hmt_renderer_city' => 'bolu', 'hmt_renderer_topic' => 'shopping', 'hmt_renderer_lang' => 'de', '_wpnonce' => 'valid');
 check('invalid language rejected', hmt_dc_renderer_preview_args(), null);
 $_GET = array();
+
 
 exit($failures === 0 ? 0 : 1);

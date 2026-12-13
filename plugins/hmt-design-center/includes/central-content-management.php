@@ -1881,9 +1881,10 @@ function hmt_dc_design_preview_links($topic, $city, $scope) {
     $out = '';
     foreach (array('tr' => 'TR', 'en' => 'EN') as $lang => $label) {
         $url = hmt_dc_design_preview_url($topic, $city, $scope, $lang);
+        $reason = function_exists('hmt_dc_renderer_preview_reason') ? hmt_dc_renderer_preview_reason($topic, $city, $lang) : 'Önizleme hedefi doğrulanmadı.';
         $out .= $url
             ? '<a class="button" target="_blank" rel="noopener" href="' . esc_url($url) . '">Önizle ' . $label . '</a> '
-            : '<span class="hcm-muted">' . $label . ' önizleme hedefi doğrulanmadı.</span> ';
+            : '<span class="hcm-muted">' . esc_html($label . ': ' . $reason) . '</span> ';
     }
     return $out;
 }
@@ -2158,9 +2159,10 @@ function hmt_dc_cm_render_design($city, $topic) {
         echo '<p>';
         foreach (array('tr' => 'TR', 'en' => 'EN') as $preview_lang => $preview_label) {
             $renderer_preview = hmt_dc_renderer_preview_url($topic, $city, $preview_lang);
+            $reason = function_exists('hmt_dc_renderer_preview_reason') ? hmt_dc_renderer_preview_reason($topic, $city, $preview_lang) : 'Önizleme hedefi doğrulanmadı.';
             echo $renderer_preview
                 ? '<a class="button" target="_blank" rel="noopener" href="' . esc_url($renderer_preview) . '">Ortak renderer önizle ' . esc_html($preview_label) . '</a> '
-                : '<span class="hcm-muted">' . esc_html($preview_label) . ' önizleme hedefi doğrulanmadı.</span> ';
+                : '<span class="hcm-muted">' . esc_html($preview_label . ': ' . $reason) . '</span> ';
         }
         echo '</p>';
     }

@@ -145,10 +145,11 @@ function hmt_dc_reset_design_override($topic, $city) {
 
 function hmt_dc_shop_shared_scope() {
     if (!function_exists('hmt_dc_enabled') || !hmt_dc_enabled() || is_admin() || wp_doing_ajax()
-        || ($_GET['hmt_konu'] ?? null) !== 'shopping' || strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET'
+        || strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'GET'
         || !is_page() || !is_main_query() || is_preview() || is_feed() || is_embed()
         || !class_exists('HMT_Central_Core') || !class_exists('HMT_Registry')
-        || !function_exists('pll_get_post_language') || !function_exists('pll_get_post')) {
+        || !function_exists('pll_get_post_language') || !function_exists('pll_get_post')
+        || !function_exists('hmt_dc_current_page_context')) {
         return null;
     }
     $base = HMT_Central_Core::staging_base_path();
@@ -160,15 +161,28 @@ function hmt_dc_shop_shared_scope() {
     if (!in_array($lang, array('tr', 'en'), true) || !$id) {
         return null;
     }
-    $tr = $lang === 'tr' ? $id : (int) pll_get_post($id, 'tr');
-    $city = (string) get_post_field('post_name', $tr);
-    if (!hmt_dc_shop_owns_shared($city) || !preg_match('/^[a-z0-9-]+$/D', $city)) {
+    list($context_topic, $city) = hmt_dc_current_page_context();
+    if ($context_topic !== 'shopping' || $city === '' || !preg_match('/^[a-z0-9-]+$/D', $city)) {
+        return null;
+    }
+    if (!hmt_dc_shop_owns_shared($city)) {
         return null;
     }
     $profile = HMT_Registry::province($city);
-    if (!is_array($profile) || ($profile['shared_guide'] ?? false) !== true
-        || (int) HMT_Registry::verified_page_id($city, $lang) !== $id
-        || !HMT_Registry::translation_id($city, $lang)) {
+    if (!is_array($profile) || !HMT_Registry::translation_id($city, $lang)) {
+        return null;
+    }
+    // The page must be the verified root or the verified TR/EN topic page.
+    $root = (int) HMT_Registry::verified_page_id($city, $lang);
+    $pair = function_exists('hmt_dc_topic_page_pair') ? hmt_dc_topic_page_pair($city, 'shopping') : array('tr' => 0, 'en' => 0);
+    $topic_page = (int) ($pair[$lang] ?? 0);
+    if ($id !== $root && ($topic_page < 1 || $id !== $topic_page)) {
+        return null;
+    }
+    // Controlled activation: saved renderer choice or signed preview.
+    $selected = function_exists('hmt_dc_renderer_active') && hmt_dc_renderer_active($city, 'shopping', $lang);
+    $legacy = ($profile['shared_guide'] ?? false) === true && $id === $root;
+    if (!$selected && !$legacy) {
         return null;
     }
     $page = get_post($id);
