@@ -10,6 +10,7 @@ function hmtshop_route_language() {
         || !is_main_query() || is_preview() || is_feed() || is_embed()
         || !isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || $_GET['hmt_konu'] !== 'shopping'
         || !class_exists('HMT_Central_Core') || !function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return false;
+    if (function_exists('hmt_dc_shop_renderer') && hmt_dc_shop_renderer('zonguldak') !== 'legacy') return false;
     $id=is_page(6984)?6984:(is_page(6985)?6985:0);
     if (!$id) return false;
     $base=HMT_Central_Core::staging_base_path();

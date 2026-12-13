@@ -1,6 +1,30 @@
 <?php
-/** HMT 81-province shared shopping editorial adapter (excludes Zonguldak). */
+/** HMT 81-province shared shopping editorial adapter. */
 if (!defined('ABSPATH')) { exit; }
+
+/**
+ * Renderer ownership is data-driven, not city-coded:
+ * - a province override file (data/shopping/<city>.json) means "shared owns it";
+ * - otherwise legacy cities keep their existing renderer;
+ * - every other province uses the shared adapter.
+ * Creating or deleting the override file is therefore the preview/rollback switch.
+ */
+function hmt_dc_shop_override_file($city) {
+    return HMT_DC_DIR . 'data/shopping/' . sanitize_file_name(sanitize_title((string) $city)) . '.json';
+}
+function hmt_dc_shop_has_override($city) {
+    return is_readable(hmt_dc_shop_override_file($city));
+}
+function hmt_dc_shop_legacy_cities() {
+    $cities = (array) apply_filters('hmt_dc_shop_legacy_cities', array('zonguldak'));
+    return array_values(array_filter(array_map('sanitize_title', array_map('strval', $cities))));
+}
+function hmt_dc_shop_renderer($city) {
+    $city = sanitize_title((string) $city);
+    $mode = hmt_dc_shop_has_override($city) ? 'shared'
+        : (in_array($city, hmt_dc_shop_legacy_cities(), true) ? 'legacy' : 'shared');
+    return (string) apply_filters('hmt_dc_shop_renderer', $mode, $city);
+}
 
 function hmt_dc_shop_shared_scope() {
     if (!function_exists('hmt_dc_enabled') || !hmt_dc_enabled() || is_admin() || wp_doing_ajax()
@@ -21,7 +45,7 @@ function hmt_dc_shop_shared_scope() {
     }
     $tr = $lang === 'tr' ? $id : (int) pll_get_post($id, 'tr');
     $city = (string) get_post_field('post_name', $tr);
-    if ($city === 'zonguldak' || !preg_match('/^[a-z0-9-]+$/D', $city)) {
+    if (hmt_dc_shop_renderer($city) !== 'shared' || !preg_match('/^[a-z0-9-]+$/D', $city)) {
         return null;
     }
     $profile = HMT_Registry::province($city);
