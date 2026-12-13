@@ -271,7 +271,7 @@ function hmt_dc_shop_shared_scope() {
         if (!$signed && (!hmt_dc_shop_ready($city) || ($id===$root && $topic_page))) return null;
         $local=hmt_dc_shop_data($city,$lang,$profile[$lang]??$city,$profile['tr']??$city);
         if (!$local || empty($local['hero']['title'])
-            || hmt_dc_standard_chapter_errors('shopping',$local['chapters']??array())) return null;
+            || (function_exists('hmt_dc_standard_chapter_errors') && hmt_dc_standard_chapter_errors('shopping',$local['chapters']??array()))) return null;
     }
     $page = get_post($id);
     if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish' || $page->post_password !== '') {
