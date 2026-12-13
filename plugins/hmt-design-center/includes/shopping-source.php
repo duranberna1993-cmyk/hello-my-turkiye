@@ -34,7 +34,10 @@ function hmt_dc_shop_source($city,$lang,$map) {
     $tr=(int)($map['tr']['id']??0);
     $en=(int)($map['en']['id']??0);
     if (empty($map['media']) || empty($map['sections']) || !is_array($map['sections'])
-        || count($map['sections'])!==7 || !is_array($map['media']) || !isset($map['counts'],$map['related_start'])) return null;
+        || !is_array($map['media']) || !isset($map['counts'],$map['related_start'])
+        || !function_exists('hmt_dc_standard_chapter_bounds')) return null;
+    $bounds=hmt_dc_standard_chapter_bounds('shopping');
+    if (count($map['sections'])<$bounds['min'] || count($map['sections'])>$bounds['max']) return null;
     if (!$tr || !$en || $tr===$en || (int)pll_get_post($tr,'en')!==$en || (int)pll_get_post($en,'tr')!==$tr) return null;
     foreach (['tr'=>$tr,'en'=>$en] as $code=>$id) {
         $post=get_post($id);

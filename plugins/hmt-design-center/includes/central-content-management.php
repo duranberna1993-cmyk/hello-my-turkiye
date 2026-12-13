@@ -1225,6 +1225,7 @@ add_action('admin_menu', function () {
 add_action('admin_enqueue_scripts', function () {
     if (!isset($_GET['page']) || sanitize_key(wp_unslash($_GET['page'])) !== HMT_DC_CM_PAGE) { return; }
     wp_enqueue_media();
+    wp_enqueue_script('hmt-dc-topic-image-chooser', plugins_url('assets/topic-media.js', HMT_DC_DIR . 'hmt-design-center.php'), array('jquery'), HMT_DC_VERSION, true);
     wp_enqueue_style('hmt-cm-tienne', 'https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap', array(), null);
 });
 
@@ -1249,6 +1250,9 @@ function hmt_dc_cm_admin_page() {
         elseif ($action === 'publish_design') { $notice = hmt_dc_design_publish(); }
         elseif ($action === 'reset_design') { $notice = hmt_dc_design_reset(); }
         elseif ($action === 'restore_design') { $notice = hmt_dc_design_restore(); }
+        elseif ($action === 'save_section_images' && function_exists('hmt_dc_cm_save_section_images')) {
+            $notice = hmt_dc_cm_save_section_images();
+        }
         elseif ($action === 'save_renderer_mode' && function_exists('hmt_dc_renderer_save_mode')) {
             $notice = hmt_dc_renderer_save_mode(
                 wp_unslash($_POST['hmt_dc_renderer_city'] ?? ''),
@@ -2054,6 +2058,31 @@ function hmt_dc_design_restore() {
         ? 'Seçili işlem geri alındı. Bu geri alma da sürüm geçmişine kaydedildi; tekrar geri alınabilir.'
         : 'Seçili sürümün tasarımı yüklendi. Bu işlem de sürüm geçmişine kaydedildi; geri alınabilir.');
 }
+/** Save per-section image slots in the existing central topic media option. */
+function hmt_dc_cm_save_section_images() {
+    if (!current_user_can('manage_options')) { return array('type' => 'error', 'text' => 'Yetki yok.'); }
+    check_admin_referer('hmt_dc_cm_section_images', 'hmt_dc_cm_nonce');
+    $city = hmt_dc_design_strict_city(wp_unslash($_POST['hmt_dc_section_city'] ?? ''));
+    $topic = hmt_dc_design_strict_topic(wp_unslash($_POST['hmt_dc_section_topic'] ?? ''));
+    if ($city === '' || $topic === '') { return array('type' => 'error', 'text' => 'Geçersiz il veya sayfa türü.'); }
+    $raw = isset($_POST['hmt_dc_section_images'][$topic]) && is_array($_POST['hmt_dc_section_images'][$topic])
+        ? wp_unslash($_POST['hmt_dc_section_images'][$topic]) : array();
+    $saved = hmt_dc_saved_topic_images($city);
+    $saved['sections'] = is_array($saved['sections'] ?? null) ? $saved['sections'] : array();
+    foreach (hmt_dc_standard_sections($topic) as $id => $section) {
+        $value = isset($raw[$id]) ? (int) $raw[$id] : 0;
+        if ($value > 0 && !hmt_dc_media_is_usable($value)) {
+            return array('type' => 'error', 'text' => 'Geçersiz görsel: ' . $id . '. Hiçbir görsel ayarı değiştirilmedi.');
+        }
+        if ($value > 0) { $saved['sections'][$topic][$id] = $value; }
+        else { unset($saved['sections'][$topic][$id]); }
+    }
+    if (empty($saved['sections'][$topic])) { unset($saved['sections'][$topic]); }
+    update_option(hmt_dc_cover_option($city), $saved, false);
+    hmt_dc_purge_cover_city($city, array($topic));
+    return array('type' => 'success', 'text' => 'Bölüm görselleri kaydedildi. Görseli eksik bölümler tasarımını korur ve daha sonra tamamlanabilir.');
+}
+
 function hmt_dc_cm_render_design($city, $topic) {
     $requested = sanitize_key(wp_unslash($_GET['sub'] ?? $_GET['topic'] ?? ''));
     $topic = hmt_dc_design_strict_topic($topic);
@@ -2165,6 +2194,34 @@ function hmt_dc_cm_render_design($city, $topic) {
                 : '<span class="hcm-muted">' . esc_html($preview_label . ': ' . $reason) . '</span> ';
         }
         echo '</p>';
+    }
+
+    $standard_sections = function_exists('hmt_dc_standard_sections') ? hmt_dc_standard_sections($topic) : array();
+    echo '<h3>Bölüm görselleri · ' . esc_html($topic_label) . '</h3>';
+    if (!$standard_sections) {
+        echo '<p class="hcm-muted">Bu sayfa türü için sözleşme bölümü tanımlı değil.</p>';
+    } else {
+        $saved_sections = hmt_dc_saved_topic_images($city);
+        echo '<p class="hcm-muted">Her bölümün bağımsız görsel yuvası vardır. Görsel yoksa bölüm tasarımı korunur; daha sonra buradan eklenir.</p>';
+        echo '<form method="post">';
+        wp_nonce_field('hmt_dc_cm_section_images', 'hmt_dc_cm_nonce');
+        echo '<input type="hidden" name="hmt_dc_cm_action" value="save_section_images">'
+            . '<input type="hidden" name="hmt_dc_section_city" value="' . esc_attr($city) . '">'
+            . '<input type="hidden" name="hmt_dc_section_topic" value="' . esc_attr($topic) . '">';
+        echo '<table class="hmt-cm-table"><thead><tr><th>#</th><th>Bölüm</th><th>Görsel</th><th>Medya ID</th><th>İşlem</th></tr></thead><tbody>';
+        foreach ($standard_sections as $section_id => $standard_section) {
+            $value = (int) ($saved_sections['sections'][$topic][$section_id] ?? 0);
+            $preview = $value > 0 && hmt_dc_media_is_usable($value) ? wp_get_attachment_image_url($value, 'medium') : '';
+            echo '<tr data-hmt-dc-topic="' . esc_attr($topic . '__' . $section_id) . '">';
+            echo '<td>' . esc_html((string) ($standard_section['order'] + 1)) . '</td>';
+            echo '<td><strong>' . esc_html($standard_section['tr'] !== '' ? $standard_section['tr'] : $section_id) . '</strong><br><code>' . esc_html($section_id) . '</code></td>';
+            echo '<td><img class="hmt-dc-topic-preview" loading="lazy" src="' . esc_url($preview) . '" alt="" style="width:120px;height:68px;object-fit:cover;border-radius:7px;border:1px solid #ddd"></td>';
+            echo '<td><input class="hmt-dc-topic-input" type="number" name="hmt_dc_section_images[' . esc_attr($topic) . '][' . esc_attr($section_id) . ']" value="' . esc_attr($value) . '" readonly style="width:80px"><p class="description hmt-dc-topic-label">' . ($value > 0 ? 'WordPress medyası #' . (int) $value : 'Görsel bekliyor') . '</p></td>';
+            echo '<td><button type="button" class="button hmt-dc-choose-topic-media">Fotoğraf seç</button></td></tr>';
+        }
+        echo '</tbody></table>';
+        submit_button('Bölüm görsellerini kaydet');
+        echo '</form>';
     }
 
     $revs = hmt_dc_design_revisions();

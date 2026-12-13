@@ -818,6 +818,7 @@ add_shortcode('hmt_design_center_audit',function(){
 /** Zonguldak restoran editoryal katmanı; diğer 80 il ve tüm işletme verileri aynen kalır. */
 require_once HMT_DC_DIR . 'includes/restaurants-editorial.php';
 require_once HMT_DC_DIR . 'includes/accommodation-editorial.php';
+require_once HMT_DC_DIR . 'includes/page-standard.php';
 require_once HMT_DC_DIR . 'includes/shopping-editorial.php';
 require_once HMT_DC_DIR . 'includes/page-context.php';
 require_once HMT_DC_DIR . 'includes/topic-renderer.php';

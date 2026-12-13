@@ -147,14 +147,16 @@ require_once __DIR__.'/shopping-source.php';
 
 function hmt_dc_shop_ready($city) {
     $profile=HMT_Registry::province($city);
+    if (!function_exists('hmt_dc_standard_chapter_errors')) return false;
     foreach (['tr','en'] as $lang) {
         $data=hmt_dc_shop_data($city,$lang,$profile[$lang]??$city,$profile['tr']??$city);
-        if (!$data || !empty($data['gaps']) || count($data['chapters']??[])!==7
-            || empty($data['hero']['title']) || empty($data['cover_id']) || !wp_attachment_is_image($data['cover_id'])) return false;
-        $images=get_option('hmt_dc_topic_images_'.$city,[]);
-        foreach ($data['chapters'] as $ch) {
-            if (empty($ch['title']) || (empty($ch['paragraphs']) && empty($ch['items']))
-                || !wp_attachment_is_image((int)($images['shopping_chapters'][$ch['id']]??$ch['media_id']??0))) return false;
+        if (!$data || empty($data['hero']['title']) || empty($data['cover_id']) || !wp_attachment_is_image($data['cover_id'])) return false;
+        // Section count and titles are province data; the contract sets the bounds.
+        if (hmt_dc_standard_chapter_errors('shopping',$data['chapters']??array())) return false;
+        foreach ((array)($data['chapters']??array()) as $ch) {
+            $slot=hmt_dc_section_slot($city,'shopping',(string)($ch['id']??''));
+            $media=$slot['id'] ?: (int)($ch['media_id']??0);
+            if ($media>0 && !wp_attachment_is_image($media)) return false;
         }
     }
     return true;
@@ -187,7 +189,9 @@ function hmt_dc_shop_render_selected($content,$scope) {
     if (str_contains($content,'class="hmtshop-chapter"')) return $content;
     $rendered=do_shortcode('[hmt_integrated_topic province="'.esc_attr($city).'" topic="shopping" lang="'.esc_attr($lang).'"]');
     $next=hmt_dc_shop_rewrite($rendered,true);
-    if (!is_string($next) || substr_count($next,'class="hmtshop-chapter"')!==7
+    $chapters=is_string($next) ? substr_count($next,'class="hmtshop-chapter"') : 0;
+    $bounds=function_exists('hmt_dc_standard_chapter_bounds') ? hmt_dc_standard_chapter_bounds('shopping') : array('min'=>1,'max'=>20);
+    if (!is_string($next) || $chapters<$bounds['min'] || $chapters>$bounds['max']
         || substr_count($next,'hmt-shop-native-hero')!==1 || substr_count($next,'id="hmtfood-list"')!==1
         || substr_count($next,'hmtmotion__footer"')!==1 || !str_contains($next,'id="hmtmotion-more-guides"')) {
         return ($scope['preview']?'<p class="hmt-dc-renderer-note">Ortak şablon eksik / Incomplete shared layout</p>':'').$content;
@@ -266,7 +270,8 @@ function hmt_dc_shop_shared_scope() {
         if ($signed && $id!==hmt_dc_renderer_target('shopping',$city,$lang)) return null;
         if (!$signed && (!hmt_dc_shop_ready($city) || ($id===$root && $topic_page))) return null;
         $local=hmt_dc_shop_data($city,$lang,$profile[$lang]??$city,$profile['tr']??$city);
-        if (!$local || count($local['chapters']??[])!==7 || empty($local['hero']['title'])) return null;
+        if (!$local || empty($local['hero']['title'])
+            || hmt_dc_standard_chapter_errors('shopping',$local['chapters']??array())) return null;
     }
     $page = get_post($id);
     if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish' || $page->post_password !== '') {
@@ -596,3 +601,18 @@ add_filter('rank_math/opengraph/facebook/og_image', function ($v) { return hmt_d
 add_filter('rank_math/opengraph/twitter/title', function ($v) { return hmt_dc_shop_seo('title', $v); }, 10000);
 add_filter('rank_math/opengraph/twitter/description', function ($v) { return hmt_dc_shop_seo('description', $v); }, 10000);
 add_filter('rank_math/opengraph/twitter/image', function ($v) { return hmt_dc_shop_seo('image', $v); }, 10000);
+
+/** Content state is reported separately from the design standard. */
+add_filter('hmt_dc_content_state',function($state,$topic,$city,$lang){
+    if ($topic!=='shopping' || !function_exists('hmt_dc_shop_data') || !class_exists('HMT_Registry')) return $state;
+    $profile=HMT_Registry::province($city);
+    if (!is_array($profile)) return 'missing';
+    $data=hmt_dc_shop_data($city,$lang,$profile[$lang]??$city,$profile['tr']??$city);
+    if (!$data) return 'missing';
+    return empty($data['gaps']) ? 'verified' : 'partial';
+},10,4);
+/** Shopping keeps its source-readiness gate; the mechanism itself is generic. */
+add_filter('hmt_dc_standard_can_activate',function($can,$topic,$city){
+    if ($topic!=='shopping' || !function_exists('hmt_dc_shop_ready')) return $can;
+    return hmt_dc_shop_ready($city);
+},10,3);

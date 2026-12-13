@@ -32,9 +32,9 @@ function hmt_dc_renderer_save_mode($city, $topic, $mode) {
     if (!in_array($mode, array('legacy', 'shared'), true)) { return array('type' => 'error', 'text' => 'Geçersiz renderer seçimi. Hiçbir kayıt yapılmadı.'); }
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return array('type' => 'error', 'text' => 'Geçersiz il veya sayfa türü. Hiçbir kayıt yapılmadı.'); }
-    if ($mode==='shared' && $topic==='shopping' && function_exists('hmt_dc_shop_ready')
-        && empty(HMT_Registry::province($city)['shared_guide']) && !hmt_dc_shop_ready($city)) {
-        return ['type'=>'error','text'=>'İki dilde yedi bölüm ve yerel medya doğrulanmadan yalnız imzalı önizleme kullanılabilir.'];
+    if ($mode==='shared' && function_exists('hmt_dc_standard_can_activate')
+        && !hmt_dc_standard_can_activate($topic,$city)) {
+        return ['type'=>'error','text'=>'Bu sayfa türü için doğrulanmış kaynak verisi hazır değil. Yalnız imzalı önizleme kullanılabilir.'];
     }
     $modes = hmt_dc_renderer_modes();
     if ($mode === 'shared') { $modes[$key] = 'shared'; } else { unset($modes[$key]); }
