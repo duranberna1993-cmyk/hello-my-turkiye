@@ -28,6 +28,7 @@ require_once __DIR__ . '/includes/class-hmt-registry-design.php';
 require_once __DIR__ . '/includes/class-hmt-bartin-editorial.php';
 
 require_once __DIR__ . '/includes/class-hmt-health-first-content.php';
+require_once __DIR__ . '/includes/class-hmt-page-contract.php';
 
 HMT_Registry_Topic_View::register(__FILE__);
 HMT_Registry_Guide_Navigation::register(__FILE__);

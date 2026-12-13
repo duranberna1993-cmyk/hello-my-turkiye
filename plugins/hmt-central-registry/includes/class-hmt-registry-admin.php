@@ -38,6 +38,14 @@ final class HMT_Registry_Admin {
             <table class="widefat striped">
                 <tbody>
                     <tr><th scope="row">İl sayfası</th><td><?php echo esc_html((string) HMT_Registry::page_id($province, $lang)); ?></td></tr>
+                    <?php $contract = class_exists('HMT_Page_Contract') ? HMT_Page_Contract::get($topic) : null;
+                    $contract_errors = $contract ? HMT_Page_Contract::validate($topic) : array(); ?>
+                    <tr><th scope="row">Sayfa sözleşmesi</th><td>
+                        <?php if ($contract) : ?>
+                            <?php echo esc_html((string) count(HMT_Page_Contract::sections($topic)) . ' bölüm · '); ?>
+                            <?php echo $contract_errors ? esc_html('FAIL: ' . implode('; ', $contract_errors)) : 'PASS'; ?>
+                        <?php else : ?>Bu konu için sözleşme tanımlı değil.<?php endif; ?>
+                    </td></tr>
                     <tr><th scope="row">Medya</th><td>
                         <?php if ($card_url) : ?><a href="<?php echo esc_url($card_url); ?>">Çözümlenen kart medyası</a><?php else : ?>Merkezî kart medyası yok.<?php endif; ?>
                         <?php if (!empty($media['path'])) : ?><code><?php echo esc_html($media['path']); ?></code><?php endif; ?>
