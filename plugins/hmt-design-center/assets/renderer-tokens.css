@@ -8,11 +8,7 @@
 /* Health family: Sağlık main page (hospitals stay inside it). */
 body.hmt-dc-tokens:is(.hmt-health-premium,:where(body):has(:where([data-hmt-guide-first="health"]))) {
   --hh-red: var(--hmt-dc-accent);
-  --hh-burgundy: var(--hmt-dc-accent-hover);
   --hh-ink: var(--hmt-dc-ink);
-  --hh-text: var(--hmt-dc-ink);
-  --hh-cream: var(--hmt-dc-paper);
-  --hh-cream2: var(--hmt-dc-intro);
   --hh-stroke: rgba(var(--hmt-dc-rgb), .28);
   --hh-shadow: var(--hmt-dc-shadow);
 }
@@ -22,8 +18,6 @@ body.hmt-dc-tokens:is(.hmt-zng-medical-v2,:where(body):has(:where([data-hmt-guid
   --hm-bordo: var(--hmt-dc-accent);
   --hm-dark: var(--hmt-dc-accent-hover);
   --hm-ink: var(--hmt-dc-ink);
-  --hm-cream: var(--hmt-dc-paper);
-  --hm-soft: var(--hmt-dc-intro);
   --hm-border: rgba(var(--hmt-dc-rgb), .28);
   --hm-shadow: var(--hmt-dc-shadow);
 }
@@ -31,54 +25,36 @@ body.hmt-dc-tokens:is(.hmt-zng-medical-v2,:where(body):has(:where([data-hmt-guid
 /* Health family: Eczaneler */
 body.hmt-dc-tokens:is(.hmt-pharm-premium,:where(body):has(:where([data-hmt-guide-first="pharmacies"]))) {
   --ph-red: var(--hmt-dc-accent);
-  --ph-deep: var(--hmt-dc-accent-hover);
-  --ph-cream: var(--hmt-dc-paper);
-  --ph-ink: var(--hmt-dc-ink);
   --ph-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Health family: Özel Klinikler */
 body.hmt-dc-tokens:is(.hmt-clinic-premium,:where(body):has(:where([data-hmt-guide-first="private_clinics"]))) {
   --clinic-red: var(--hmt-dc-accent);
-  --clinic-deep: var(--hmt-dc-accent-hover);
-  --clinic-cream: var(--hmt-dc-paper);
-  --clinic-ink: var(--hmt-dc-ink);
   --clinic-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Health family: Diş Sağlığı */
 body.hmt-dc-tokens:is(.hmt-dental-premium,:where(body):has(:where([data-hmt-guide-first="dentistry"]))) {
   --dental-red: var(--hmt-dc-accent);
-  --dental-deep: var(--hmt-dc-accent-hover);
-  --dental-cream: var(--hmt-dc-paper);
-  --dental-ink: var(--hmt-dc-ink);
   --dental-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Health family: Psikoloji */
 body.hmt-dc-tokens:is(.hmt-psy-premium,:where(body):has(:where([data-hmt-guide-first="psychology"]))) {
   --psy-red: var(--hmt-dc-accent);
-  --psy-deep: var(--hmt-dc-accent-hover);
-  --psy-cream: var(--hmt-dc-paper);
-  --psy-ink: var(--hmt-dc-ink);
   --psy-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Health family: Optikler */
 body.hmt-dc-tokens:is(.hmt-opt-premium,:where(body):has(:where([data-hmt-guide-first="opticians"]))) {
   --opt-red: var(--hmt-dc-accent);
-  --opt-deep: var(--hmt-dc-accent-hover);
-  --opt-cream: var(--hmt-dc-paper);
-  --opt-ink: var(--hmt-dc-ink);
   --opt-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Health family: İşitme Cihazları */
 body.hmt-dc-tokens:is(.hmt-hear-premium,:where(body):has(:where([data-hmt-guide-first="hearing_aids"]))) {
   --hear-red: var(--hmt-dc-accent);
-  --hear-deep: var(--hmt-dc-accent-hover);
-  --hear-cream: var(--hmt-dc-paper);
-  --hear-ink: var(--hmt-dc-ink);
   --hear-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
@@ -102,7 +78,6 @@ body.hmt-dc-tokens .hmt-registry-topic {
 body.hmt-dc-tokens .hmt-zk-history {
   --zk-wine: var(--hmt-dc-accent);
   --zk-ink: var(--hmt-dc-ink);
-  --zk-paper: var(--hmt-dc-paper);
 }
 
 /* Economy & OSB */
@@ -112,32 +87,25 @@ body.hmt-dc-tokens.hmt-econ-premium .hmtip--topic {
   --econ-cream: var(--hmt-dc-paper);
   --econ-text: var(--hmt-dc-ink);
   --econ-line: rgba(var(--hmt-dc-rgb), .28);
-  --econ-shadow: var(--hmt-dc-shadow);
 }
 
 /* Municipality & Projects */
 body.hmt-dc-tokens.hmtmun-live .hmtip--topic {
   --hmtmun-red: var(--hmt-dc-accent);
-  --hmtmun-cream: var(--hmt-dc-paper);
   --hmtmun-ink: var(--hmt-dc-ink);
   --hmtmun-shadow: var(--hmt-dc-shadow);
 }
 
 /* Sports */
 body.hmt-dc-tokens.hmts-live .hmtip--topic {
-  --hmts-red: var(--hmt-dc-accent);
-  --hmts-cream: var(--hmt-dc-paper);
   --hmts-ink: var(--hmt-dc-ink);
   --hmts-shadow: var(--hmt-dc-shadow);
 }
 
 /* About */
 body.hmt-dc-tokens .hmt-about-v2 {
-  --ha-bordo: var(--hmt-dc-accent);
   --ha-deep: var(--hmt-dc-accent-hover);
-  --ha-cream: var(--hmt-dc-paper);
   --ha-text: var(--hmt-dc-ink);
-  --ha-line: rgba(var(--hmt-dc-rgb), .28);
 }
 
 /* Events & Experiences sections. */
@@ -146,14 +114,10 @@ body.hmt-dc-tokens #hmt-events-five-sections {
   --hmt-es-ink: var(--hmt-dc-ink);
 }
 body.hmt-dc-tokens #hmt-events-next-five {
-  --hmt-e2-burgundy: var(--hmt-dc-accent);
   --hmt-e2-ink: var(--hmt-dc-ink);
-  --hmt-e2-paper: var(--hmt-dc-paper);
 }
 body.hmt-dc-tokens #hmt-events-last-two {
-  --wine: var(--hmt-dc-accent);
   --ink: var(--hmt-dc-ink);
-  --paper: var(--hmt-dc-paper);
 }
 
 /* Education editorial. */
@@ -161,12 +125,9 @@ body.hmt-dc-tokens .hmtedu2 {
   --hm-b: var(--hmt-dc-accent);
   --hm-b2: var(--hmt-dc-accent-hover);
   --hm-ink: var(--hmt-dc-ink);
-  --hm-cream: var(--hmt-dc-paper);
-  --hm-blush: var(--hmt-dc-intro);
 }
 body.hmt-dc-tokens .hmted {
   --edu-wine: var(--hmt-dc-accent);
-  --edu-paper: var(--hmt-dc-paper);
 }
 
 /* Accommodation editorial. */
@@ -174,8 +135,6 @@ body.hmt-dc-tokens:has(.hmt-dc-stay-hero) .hmtip--topic:has(.hmt-dc-stay-hero) {
   --stay-wine: var(--hmt-dc-accent);
   --stay-wine-deep: var(--hmt-dc-accent-hover);
   --stay-ink: var(--hmt-dc-ink);
-  --stay-paper: var(--hmt-dc-paper);
-  --stay-cream: var(--hmt-dc-intro);
   --stay-stroke: rgba(var(--hmt-dc-rgb), .28);
 }
 
@@ -189,12 +148,8 @@ body.hmt-dc-tokens .hmt-dc-beaches {
 
 /* Shopping renderer. */
 body.hmt-dc-tokens:has(.hmt-shop-page) {
-  --hmt-shop-accent: var(--hmt-dc-accent);
   --hmt-shop-pale: var(--hmt-dc-paper);
   --hmt-shop-border: rgba(var(--hmt-dc-rgb), .28);
-  --hmt-shop-cream: var(--hmt-dc-paper);
-  --hmt-shop-ink: var(--hmt-dc-ink);
-  --hmt-shop-wine: var(--hmt-dc-accent);
 }
 
 /* Restaurant editorial. */

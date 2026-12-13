@@ -30,14 +30,28 @@ check('bridge file readable', is_string($css) && trim($css) !== '');
 $css = preg_replace('!/\*.*?\*/!s', '', (string) $css);
 
 // Collect every other source file so a mapped property must already exist.
+// Only the plugin families that own the mapped renderers are scanned.
 $sources = '';
-$dir = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/plugins', FilesystemIterator::SKIP_DOTS));
-foreach ($dir as $file) {
-    if (!$file->isFile()) { continue; }
-    $path = $file->getPathname();
-    if ($path === $bridge_path) { continue; }
-    if (!preg_match('/\.(css|php)$/', $path)) { continue; }
-    $sources .= file_get_contents($path) . "\n";
+$families = array(
+    'hmt-design-center', 'hmt-central-registry', 'hmt-central-core',
+    'hmt-health-zonguldak', 'hmt-medical-zonguldak', 'hmt-pharmacies-zonguldak',
+    'hmt-private-clinics-zonguldak', 'hmt-dentistry-zonguldak', 'hmt-psychology-zonguldak',
+    'hmt-opticians-zonguldak', 'hmt-hearing-aids-zonguldak', 'hmt-zonguldak-tarih-veri',
+    'hmt-economy-zonguldak', 'hmt-municipality-zonguldak', 'hmt-sports-zonguldak',
+    'hmt-about-editorial', 'hmt-events-editorial-only', 'hmt-zonguldak-egitim',
+    'hmt-zonguldak-egitim-editorial', 'hmt-shopping-native-bridge',
+);
+foreach ($families as $family) {
+    $path = $root . '/plugins/' . $family;
+    if (!is_dir($path)) { continue; }
+    $dir = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS));
+    foreach ($dir as $file) {
+        if (!$file->isFile()) { continue; }
+        $source_path = $file->getPathname();
+        if ($source_path === $bridge_path) { continue; }
+        if (!preg_match('/\.(css|php|js)$/', $source_path)) { continue; }
+        $sources .= file_get_contents($source_path) . "\n";
+    }
 }
 
 preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $blocks, PREG_SET_ORDER);
@@ -55,7 +69,7 @@ foreach ($blocks as $block) {
         if (!$dm) { continue; }
         $name = $dm[1];
         $value = $dm[2];
-        check('property exists elsewhere: ' . $name, (bool) preg_match('/' . preg_quote($name, '/') . '(?![a-z0-9-])/', $sources));
+        check('property consumed by a renderer: ' . $name, (bool) preg_match('/var\(\s*' . preg_quote($name, '/') . '\s*[,)]/', $sources), 'declared but never read with var()');
         preg_match_all('/var\(--hmt-dc-([a-z0-9-]+)/', $value, $tm);
         foreach ($tm[1] as $token) {
             check('token allowed: ' . $token, in_array($token, $allowed_tokens, true));
