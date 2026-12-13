@@ -44,8 +44,8 @@ final class HMT_Registry_Admin {
                         <?php if ($contract) : ?>
                             <?php echo esc_html((string) count(HMT_Page_Contract::sections($topic)) . ' bölüm · '); ?>
                             <?php echo $contract_errors ? esc_html('FAIL: ' . implode('; ', $contract_errors)) : 'PASS'; ?>
-                            <?php if ($topic === 'shopping' && function_exists('hmt_dc_shop_renderer')) : ?>
-                                <?php echo esc_html(' · renderer ' . hmt_dc_shop_renderer($province) . ' · override ' . (hmt_dc_shop_has_override($province) ? 'var' : 'yok')); ?>
+                            <?php if (function_exists('hmt_dc_effective_design')) : $design = hmt_dc_effective_design($topic, $province); ?>
+                                <?php echo esc_html(' · tasarım ' . $design['source'] . ' · override ' . ($design['has_override'] ? 'var' : 'yok')); ?>
                             <?php endif; ?>
                         <?php else : ?>Bu konu için sözleşme tanımlı değil.<?php endif; ?>
                     </td></tr>

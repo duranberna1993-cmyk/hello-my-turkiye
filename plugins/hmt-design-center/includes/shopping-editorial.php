@@ -3,27 +3,50 @@
 if (!defined('ABSPATH')) { exit; }
 
 /**
- * Renderer ownership is data-driven, not city-coded:
- * - a province override file (data/shopping/<city>.json) means "shared owns it";
- * - otherwise legacy cities keep their existing renderer;
- * - every other province uses the shared adapter.
- * Creating or deleting the override file is therefore the preview/rollback switch.
+ * Renderer ownership is explicit, never inferred from content files.
+ * Legacy renderers stay in place until an equivalence proof exists.
  */
-function hmt_dc_shop_override_file($city) {
-    return HMT_DC_DIR . 'data/shopping/' . sanitize_file_name(sanitize_title((string) $city)) . '.json';
-}
-function hmt_dc_shop_has_override($city) {
-    return is_readable(hmt_dc_shop_override_file($city));
-}
 function hmt_dc_shop_legacy_cities() {
     $cities = (array) apply_filters('hmt_dc_shop_legacy_cities', array('zonguldak'));
     return array_values(array_filter(array_map('sanitize_title', array_map('strval', $cities))));
 }
-function hmt_dc_shop_renderer($city) {
+function hmt_dc_shop_shared_preview($city) {
+    return (bool) apply_filters('hmt_dc_shop_shared_preview', false, sanitize_title((string) $city));
+}
+function hmt_dc_shop_owns_shared($city) {
     $city = sanitize_title((string) $city);
-    $mode = hmt_dc_shop_has_override($city) ? 'shared'
-        : (in_array($city, hmt_dc_shop_legacy_cities(), true) ? 'legacy' : 'shared');
-    return (string) apply_filters('hmt_dc_shop_renderer', $mode, $city);
+    return !in_array($city, hmt_dc_shop_legacy_cities(), true) || hmt_dc_shop_shared_preview($city);
+}
+
+/**
+ * Design profiles are separate from renderer ownership and content data.
+ * The global profile applies to every province; a province override replaces
+ * only the keys it defines. Reset deletes the design override, never city data.
+ */
+function hmt_dc_page_design_profiles() {
+    $profiles = get_option('hmt_dc_page_design_profiles', array());
+    return is_array($profiles) ? $profiles : array();
+}
+function hmt_dc_effective_design($topic, $city) {
+    $topic = sanitize_key((string) $topic);
+    $city = sanitize_title((string) $city);
+    $profiles = hmt_dc_page_design_profiles();
+    $global = isset($profiles[$topic]['global']) && is_array($profiles[$topic]['global']) ? $profiles[$topic]['global'] : array();
+    $province = isset($profiles[$topic]['provinces'][$city]) && is_array($profiles[$topic]['provinces'][$city]) ? $profiles[$topic]['provinces'][$city] : array();
+    return array(
+        'profile' => array_replace_recursive($global, $province),
+        'source' => $province ? 'province' : 'global',
+        'has_override' => $province !== array(),
+    );
+}
+function hmt_dc_reset_design_override($topic, $city) {
+    $topic = sanitize_key((string) $topic);
+    $city = sanitize_title((string) $city);
+    $profiles = hmt_dc_page_design_profiles();
+    if (!isset($profiles[$topic]['provinces'][$city])) { return false; }
+    unset($profiles[$topic]['provinces'][$city]);
+    update_option('hmt_dc_page_design_profiles', $profiles, false);
+    return true;
 }
 
 function hmt_dc_shop_shared_scope() {
@@ -45,7 +68,7 @@ function hmt_dc_shop_shared_scope() {
     }
     $tr = $lang === 'tr' ? $id : (int) pll_get_post($id, 'tr');
     $city = (string) get_post_field('post_name', $tr);
-    if (hmt_dc_shop_renderer($city) !== 'shared' || !preg_match('/^[a-z0-9-]+$/D', $city)) {
+    if (!hmt_dc_shop_owns_shared($city) || !preg_match('/^[a-z0-9-]+$/D', $city)) {
         return null;
     }
     $profile = HMT_Registry::province($city);
