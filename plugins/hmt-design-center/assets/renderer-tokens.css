@@ -97,3 +97,74 @@ body.hmt-dc-tokens .hmt-registry-topic {
   --hmt-topic-paper: var(--hmt-dc-paper);
   --hmt-topic-ink: var(--hmt-dc-ink);
 }
+
+/* History & Culture editorial. */
+body.hmt-dc-tokens .hmt-zk-history {
+  --zk-wine: var(--hmt-dc-accent);
+  --zk-ink: var(--hmt-dc-ink);
+  --zk-paper: var(--hmt-dc-paper);
+}
+
+/* Economy & OSB */
+body.hmt-dc-tokens.hmt-econ-premium .hmtip--topic {
+  --econ-bordo: var(--hmt-dc-accent);
+  --econ-bordo-deep: var(--hmt-dc-accent-hover);
+  --econ-cream: var(--hmt-dc-paper);
+  --econ-text: var(--hmt-dc-ink);
+  --econ-line: rgba(var(--hmt-dc-rgb), .28);
+  --econ-shadow: var(--hmt-dc-shadow);
+}
+
+/* Municipality & Projects */
+body.hmt-dc-tokens.hmtmun-live .hmtip--topic {
+  --hmtmun-red: var(--hmt-dc-accent);
+  --hmtmun-cream: var(--hmt-dc-paper);
+  --hmtmun-ink: var(--hmt-dc-ink);
+  --hmtmun-shadow: var(--hmt-dc-shadow);
+}
+
+/* Sports */
+body.hmt-dc-tokens.hmts-live .hmtip--topic {
+  --hmts-red: var(--hmt-dc-accent);
+  --hmts-cream: var(--hmt-dc-paper);
+  --hmts-ink: var(--hmt-dc-ink);
+  --hmts-shadow: var(--hmt-dc-shadow);
+}
+
+/* About */
+body.hmt-dc-tokens .hmt-about-v2 {
+  --ha-bordo: var(--hmt-dc-accent);
+  --ha-deep: var(--hmt-dc-accent-hover);
+  --ha-cream: var(--hmt-dc-paper);
+  --ha-text: var(--hmt-dc-ink);
+  --ha-line: rgba(var(--hmt-dc-rgb), .28);
+}
+
+/* Events & Experiences sections. */
+body.hmt-dc-tokens #hmt-events-five-sections {
+  --hmt-es-bordo: var(--hmt-dc-accent);
+  --hmt-es-ink: var(--hmt-dc-ink);
+}
+body.hmt-dc-tokens #hmt-events-next-five {
+  --hmt-e2-burgundy: var(--hmt-dc-accent);
+  --hmt-e2-ink: var(--hmt-dc-ink);
+  --hmt-e2-paper: var(--hmt-dc-paper);
+}
+body.hmt-dc-tokens #hmt-events-last-two {
+  --wine: var(--hmt-dc-accent);
+  --ink: var(--hmt-dc-ink);
+  --paper: var(--hmt-dc-paper);
+}
+
+/* Education editorial. */
+body.hmt-dc-tokens .hmtedu2 {
+  --hm-b: var(--hmt-dc-accent);
+  --hm-b2: var(--hmt-dc-accent-hover);
+  --hm-ink: var(--hmt-dc-ink);
+  --hm-cream: var(--hmt-dc-paper);
+  --hm-blush: var(--hmt-dc-intro);
+}
+body.hmt-dc-tokens .hmted {
+  --edu-wine: var(--hmt-dc-accent);
+  --edu-paper: var(--hmt-dc-paper);
+}
