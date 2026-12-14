@@ -299,6 +299,7 @@ final class HMT_Central_Banner_Pilot {
         $category = trim((string)$category);
         if ($category === '') return $fallback;
         $map = array(
+            'Alışveriş'=>'Shopping', 'alışveriş'=>'Shopping',
             'İşitme Cihazları'=>'Hearing Aids',
             'İşitme cihazları'=>'Hearing Aids',
             'İşitme'=>'Hearing Aids',
@@ -1014,6 +1015,9 @@ final class HMT_Central_Banner_Pilot {
         return array('','');
     }
     private static function current_city() {
+        if (function_exists('hmt_dc_shop_shared_scope') && !empty(($s=hmt_dc_shop_shared_scope())['controlled'])) {
+            return [$s['city'],$s['lang']];
+        }
         $city=self::registry_city();
         if ($city[0]!=='') return $city;
         // Compatibility fallback only when the registry is not loaded. It keeps
@@ -1062,15 +1066,37 @@ final class HMT_Central_Banner_Pilot {
     }
     /** True on a verified city home in English; topics are excluded. */
     private static function en_home_scope() {
-        if (array_key_exists('hmt_konu', $_GET)) return false;
+        if (self::route_topic()!=='') return false;
         $city=self::current_city();
         return $city[0]!=='' && $city[1]==='en';
     }
-    private static function route_topic() {
-        return isset($_GET['hmt_konu']) ? sanitize_key(wp_unslash($_GET['hmt_konu'])) : '';
+    private static function route_topic($content=null) {
+        $raw=$_GET['hmt_konu'] ?? '';
+        $topic=is_string($raw) ? sanitize_key(wp_unslash($raw)) : '';
+        if (isset($_GET['hmt_konu']) && $topic!=='shopping') return $topic;
+        if (!function_exists('hmt_dc_shop_shared_scope')) return $topic;
+        $scope=hmt_dc_shop_shared_scope();
+        if (!empty($scope['controlled'])) {
+            // At 25 keep a complete home as fallback. At 50 the renderer replaces
+            // that buffer only on success. At 1100 inspect the actual result.
+            if ($content!==null && !self::shopping_output($content)) return '';
+            return 'shopping';
+        }
+        if ($topic==='shopping' && !$scope) {
+            [$city]=self::registry_city();
+            if ($city!=='' && function_exists('hmt_dc_city_uses_integrated_topic')
+                && !hmt_dc_city_uses_integrated_topic($city)) return '';
+        }
+        return $topic;
     }
-    private static function city_home_scope() {
-        return self::route_topic()==='' && self::current_city()[0]!=='';
+    private static function shopping_output($content) {
+        return substr_count($content,'class="hmtshop-chapter"')===7
+            && strpos($content,'id="hmtfood-list"')!==false
+            && strpos($content,'hmt-shop-native-hero')!==false;
+    }
+    private static function city_home_scope($content=null) {
+        if (self::route_topic($content)!=='') return false;
+        return class_exists('HMT_Registry') ? self::registry_city()[0]!=='' : self::current_city()[0]!=='';
     }
     private static function city_topic_scope() {
         $topic=self::route_topic();
@@ -1091,8 +1117,8 @@ final class HMT_Central_Banner_Pilot {
     }
     public static function inject_zonguldak($content) {
         if (!self::test_site() || is_admin() || !is_main_query() || !in_the_loop() || !get_option(self::PREFIX.'enabled',false)) return $content;
-        if (!self::city_home_scope()) return $content;
         if (!is_string($content)) return $content;
+        if (!self::city_home_scope($content)) return $content;
         list($city,$lang)=self::current_city();
         if ($city==='') return $content;
         // The local business selection is not an HMT recommendation list.
@@ -1564,7 +1590,7 @@ final class HMT_Central_Banner_Pilot {
         }
         list($city,$lang)=self::current_city();
         if ($city==='') return $content;
-        $topic=self::route_topic();
+        $topic=self::route_topic($content);
         if (!self::supports_topic($city, $topic) || !is_string($content)) return $content;
         // Idempotency: never produce duplicate central banners when content is filtered twice.
         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
