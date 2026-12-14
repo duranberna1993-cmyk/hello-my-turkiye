@@ -29,7 +29,7 @@ function hmt_dc_shop_inventory($html) {
     return $result;
 }
 
-function hmt_dc_shop_source($city,$lang,$map) {
+function hmt_dc_shop_source($city,$lang,$map,&$error=null) {
     if (!is_array($map) || ($map['province']??'')!==$city || !in_array($lang,['tr','en'],true)) return null;
     $tr=(int)($map['tr']['id']??0);
     $en=(int)($map['en']['id']??0);
@@ -44,8 +44,11 @@ function hmt_dc_shop_source($city,$lang,$map) {
         $root=HMT_Registry::verified_page_id($city,$code);
         if (!$root || !HMT_Registry::translation_id($city,$code) || !$post || $post->post_status!=='publish'
             || $post->post_type!=='page' || $post->post_password!=='' || pll_get_post_language($id,'slug')!==$code
-            || hmt_dc_topic_from_slug($post->post_name)!=='shopping'
-            || !hash_equals($map[$code]['sha256']??'',hash('sha256',$post->post_content))) return null;
+            || hmt_dc_topic_from_slug($post->post_name)!=='shopping') return null;
+        if (!hash_equals($map[$code]['sha256']??'',hash('sha256',$post->post_content))) {
+            $error=strtoupper($code).' kaynak sayfa SHA-256 değeri değişmiş.';
+            return null;
+        }
         // A historical translated parent may supply data only. Never use it as a route.
         if (!$post->post_parent) return null;
         $parent=get_post($post->post_parent);
@@ -67,9 +70,10 @@ function hmt_dc_shop_source($city,$lang,$map) {
 }
 
 // Build only explicitly mapped sections. Missing sections remain gaps in signed previews.
-function hmt_dc_shop_import($city,$lang,$base,$map) {
-    $rows=hmt_dc_shop_source($city,$lang,$map);
+function hmt_dc_shop_import($city,$lang,$base,$map,&$error=null) {
+    $rows=hmt_dc_shop_source($city,$lang,$map,$error);
     if (!$rows) return null;
+    $base['source_page']=(int)$map[$lang]['id'];
     $base['province']=$city;
     $base['language']=$lang;
     $base['cover_id']=$map['media'][0];

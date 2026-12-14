@@ -43,9 +43,9 @@ function hmt_dc_pair_district_rows($tr_rows, $en_rows) {
             // Only an unambiguous alias family: duplicates or conflicting rows
             // are discarded together, never collapsed to the first survivor.
             $candidates = array();
-            foreach ((array) $en_rows as $index => $row) {
-                if (!is_array($row)) { continue; }
-                if (in_array(hmt_dc_district_key($row['title'] ?? ''), $aliases[$key] ?? array(), true)) {
+            foreach ((array) $en_rows as $index => $candidate) {
+                if (!is_array($candidate)) { continue; }
+                if (in_array(hmt_dc_district_key($candidate['title'] ?? ''), $aliases[$key] ?? array(), true)) {
                     $candidates[] = (int) $index;
                 }
             }

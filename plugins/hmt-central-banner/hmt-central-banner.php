@@ -1090,7 +1090,12 @@ final class HMT_Central_Banner_Pilot {
         return $topic;
     }
     private static function shopping_output($content) {
-        return substr_count($content,'class="hmtshop-chapter"')===7
+        $scope=hmt_dc_shop_shared_scope();
+        if (empty($scope['controlled'])) return false;
+        $data=hmt_dc_shop_data($scope['city'],$scope['lang'],$scope['name'],$scope['tr']);
+        $count=substr_count($content,'class="hmtshop-chapter"');
+        $expected=count($data['chapters']??[])-count($scope['pending']??[]);
+        return ($count>0 || !empty($scope['empty_guide'])) && $count===$expected
             && strpos($content,'id="hmtfood-list"')!==false
             && strpos($content,'hmt-shop-native-hero')!==false;
     }

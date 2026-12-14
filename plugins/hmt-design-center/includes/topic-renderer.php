@@ -9,6 +9,75 @@
  */
 if (!defined('ABSPATH')) { exit; }
 
+// Only the shopping contract participates. Missing option preserves the installed state.
+function hmt_dc_shop_master() {
+    return get_option('hmt_dc_shopping_master','off')==='shared'
+        && class_exists('HMT_Central_Core') && HMT_Central_Core::staging_base_path()!==null;
+}
+function hmt_dc_shop_save_master($value) {
+    if (!current_user_can('manage_options') || !is_admin() || !class_exists('HMT_Central_Core')
+        || HMT_Central_Core::staging_base_path()===null || (string)get_option('blog_public')!=='0'
+        || !in_array($value,['shared','off'],true)) return ['type'=>'error','text'=>'Alışveriş seçimi doğrulanamadı.'];
+    check_admin_referer('hmt_dc_shop_master','hmt_dc_shop_nonce');
+    if (get_option('hmt_dc_shopping_master','off')!==$value) {
+        // Resolve the old EN links while the shared mode is still active.
+        $urls=[];
+        if ($value==='off') $urls=hmt_dc_shop_master_urls();
+        if (!update_option('hmt_dc_shopping_master',$value,false)) return ['type'=>'error','text'=>'Değişiklik kaydedilemedi.'];
+        foreach ($urls ?: hmt_dc_shop_master_urls() as $url) do_action('litespeed_purge_url',$url);
+    }
+    return ['type'=>'success','text'=>$value==='shared'?'Türkiye geneli Alışveriş etkin.':'Önceki il seçimleri geri alındı.'];
+}
+
+function hmt_dc_shop_master_urls() {
+    $urls=[];
+    foreach (array_keys(HMT_Registry::catalog()['provinces']??[]) as $city) {
+        foreach (['tr','en'] as $lang) {
+            if (!HMT_Registry::translation_id($city,$lang)) continue;
+            $id=hmt_dc_renderer_target('shopping',$city,$lang);
+            if (!$id || !($url=get_permalink($id))) continue;
+            if ($id===HMT_Registry::verified_page_id($city,$lang)) {
+                if (!hmt_dc_city_uses_integrated_topic($city)) continue;
+                $url=add_query_arg('hmt_konu','shopping',$url);
+            }
+            $urls[]=$url;
+        }
+    }
+    return $urls;
+}
+
+// A missing child must never turn a city home into a shopping page.
+function hmt_dc_shop_pair($city) {
+    if (!function_exists('pll_get_post') || !function_exists('pll_get_post_language')) return [];
+    if (!HMT_Registry::translation_id($city,'tr') || !HMT_Registry::translation_id($city,'en')) return [];
+    $integrated=hmt_dc_city_uses_integrated_topic($city);
+    $pair=[];
+    foreach (['tr','en'] as $lang) {
+        $root=(int)HMT_Registry::verified_page_id($city,$lang);
+        $id=(int)hmt_dc_renderer_target('shopping',$city,$lang);
+        if (!$id || !$root || ($root===$id)!==$integrated) return [];
+        $post=get_post($id);
+        if (!$post || $post->post_type!=='page' || $post->post_status!=='publish' || $post->post_password!==''
+            || pll_get_post_language($id,'slug')!==$lang) return [];
+        if ($integrated) {
+            if (!has_shortcode($post->post_content,'hmt_integrated_province')
+                || preg_match_all('/\[hmt_integrated_province\b([^\]]*)\]/',$post->post_content,$tags)!==1) return [];
+            $attrs=shortcode_parse_atts($tags[1][0]);
+            if (($attrs['province']??'')!==$city || ($attrs['lang']??'')!==$lang) return [];
+        } elseif (hmt_dc_topic_from_slug($post->post_name)!=='shopping') return [];
+        $pair[$lang]=$id;
+    }
+    return (int)pll_get_post($pair['tr'],'en')===$pair['en'] && (int)pll_get_post($pair['en'],'tr')===$pair['tr'] ? $pair : [];
+}
+
+// Suppress only this obsolete layout callback in the verified main loop.
+add_filter('pre_do_shortcode_tag',static function($result,$tag){
+    if ($result!==false || $tag!=='hmt_alt_sayfa' || !hmt_dc_shop_master()
+        || !doing_filter('the_content') || !in_the_loop() || get_the_ID()!==get_queried_object_id()) return $result;
+    $s=hmt_dc_shop_shared_scope();
+    return !empty($s['controlled']) && empty($s['integrated']) ? '' : $result;
+},10,2);
+
 function hmt_dc_renderer_modes() {
     $raw = get_option('hmt_dc_topic_renderer_modes', array());
     return is_array($raw) ? $raw : array();
@@ -21,6 +90,7 @@ function hmt_dc_renderer_key($city, $topic) {
 function hmt_dc_renderer_mode($city, $topic) {
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return 'legacy'; }
+    if ($topic==='shopping' && hmt_dc_shop_master()) return 'shared';
     $modes = hmt_dc_renderer_modes();
     return ($modes[$key] ?? '') === 'shared' ? 'shared' : 'legacy';
 }
@@ -32,8 +102,12 @@ function hmt_dc_renderer_save_mode($city, $topic, $mode) {
     if (!in_array($mode, array('legacy', 'shared'), true)) { return array('type' => 'error', 'text' => 'Geçersiz renderer seçimi. Hiçbir kayıt yapılmadı.'); }
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return array('type' => 'error', 'text' => 'Geçersiz il veya sayfa türü. Hiçbir kayıt yapılmadı.'); }
+    if ($topic==='shopping' && hmt_dc_shop_master()) return ['type'=>'error','text'=>'Türkiye geneli Alışveriş etkin. İl seçimleri korunuyor.'];
     if ($mode==='shared' && function_exists('hmt_dc_standard_can_activate')
         && !hmt_dc_standard_can_activate($topic,$city)) {
+        if ($topic==='shopping' && function_exists('hmt_dc_shop_ready') && !hmt_dc_shop_ready($city,$reason)) {
+            return ['type'=>'error','text'=>'Alışveriş yayını engellendi. '.$reason];
+        }
         return ['type'=>'error','text'=>'Bu sayfa türü için doğrulanmış kaynak verisi hazır değil. Yalnız imzalı önizleme kullanılabilir.'];
     }
     $modes = hmt_dc_renderer_modes();
@@ -69,7 +143,8 @@ function hmt_dc_renderer_target($topic,$city,$lang) {
         || !class_exists('HMT_Registry') || !HMT_Registry::translation_id($city,$lang)) return $id;
     // A translated physical page can still belong to an older translated parent.
     // Never infer its owner from a slug or from the signed city alone.
-    if ($lang==='en' && current_user_can('manage_options') && (is_admin() || hmt_dc_renderer_preview_args())
+    if ($lang==='en' && !hmt_dc_topic_page_id($city,$topic,'en',$ambiguous) && !$ambiguous && (hmt_dc_renderer_mode($city,$topic)==='shared'
+        || (current_user_can('manage_options') && (is_admin() || hmt_dc_renderer_preview_args())))
         && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
         $tr=(int) hmt_dc_preview_page_id($topic,$city,'tr');
         $en=$tr ? (int) pll_get_post($tr,'en') : 0;
@@ -112,10 +187,28 @@ function hmt_dc_renderer_content($content) {
     list($topic, $city) = hmt_dc_current_page_context();
     if ($topic === 'shopping' && function_exists('hmt_dc_shop_shared_scope')) {
         $scope = hmt_dc_shop_shared_scope();
+        if (!$scope && hmt_dc_shop_master() && hmt_dc_enabled() && !is_admin() && $city && hmt_dc_shop_owns_shared($city)
+            && class_exists('HMT_Registry') && function_exists('pll_get_post_language')) {
+            $id=get_queried_object_id();
+            $lang=pll_get_post_language($id,'slug');
+            $root=HMT_Registry::verified_page_id($city,(string)$lang);
+            if ($id===$root && !hmt_dc_city_uses_integrated_topic($city)) return $content;
+            if ($id!==$root || ($_GET['hmt_konu']??'')==='shopping') {
+                return hmt_dc_shop_unavailable('İl, dil, sayfa çifti veya yerel kaynak doğrulanamadı.');
+            }
+        }
         if (!$scope || empty($scope['controlled'])) {
+            $id=get_queried_object_id();
+            $lang=function_exists('pll_get_post_language') ? pll_get_post_language($id,'slug') : '';
             $preview=hmt_dc_renderer_preview_args();
-            if (!$scope && $preview && $preview['city']===$city && $preview['topic']===$topic
-                && $preview['lang']===pll_get_post_language(get_queried_object_id(),'slug')) {
+            $signed=$preview && $preview['city']===$city && $preview['topic']===$topic && $preview['lang']===$lang;
+            if (!$scope && $city && in_array($lang,['tr','en'],true) && !hmt_dc_city_uses_integrated_topic($city)
+                && $id!==HMT_Registry::verified_page_id($city,$lang)
+                && (hmt_dc_renderer_mode($city,$topic)==='shared' || ($signed && $id===hmt_dc_renderer_target($topic,$city,$lang)))) {
+                hmt_dc_shop_ready($city,$reason);
+                return hmt_dc_shop_unavailable($reason ?: 'Sayfa, dil veya adres doğrulanamadı.');
+            }
+            if (!$scope && $signed) {
                 return '<p class="hmt-dc-renderer-note">'.esc_html($preview['lang']==='en'
                     ? 'No verified local shopping data. Original page retained.'
                     : 'Doğrulanmış yerel alışveriş verisi eksik. Mevcut sayfa korundu.').'</p>'.$content;
@@ -187,5 +280,6 @@ add_filter('hmt_registry_navigation_enabled', function ($enabled, $city, $lang, 
     if ($enabled || !function_exists('hmt_dc_current_page_context')) { return $enabled; }
     list($topic, $ctxCity) = hmt_dc_current_page_context();
     if ($ctxCity !== $city || $topic === '') { return $enabled; }
+    if ($topic==='shopping' && hmt_dc_shop_master()) return hmt_dc_shop_selected($city,$topic,$lang);
     return hmt_dc_renderer_active($city, $topic, $lang);
 }, 10, 4);
