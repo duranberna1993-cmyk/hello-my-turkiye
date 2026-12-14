@@ -68,3 +68,57 @@ Kullanıcı 33 isim yazmış; Eskişehir iki kez geçiyor. Bu [kullanıcının �
 6. **Kabulü doğru adlandır.** 160 doğrulanmış TR/EN kök, tek şablon, korunan mevcut veri, doğru 15 kart ve vitrin, mobil/masaüstü görünüm, gerekli motif/medyanın erişimi ve panelde il/dil ayrımı ayrı sonuçlar. Düzce, Bartın, Bolu, Bursa, Nevşehir, Antalya/İzmir ve Zonguldak koruma kontrolü karşılaştırma örnekleri olsun. Kaynağı olan ama alınamayan veriler düzelmeden “geçiş bitti” deme. Kaynağı gerçekten olmayan içerikleri ayrı teslim listesine yaz. Önce küçük ve geri alınabilir tek bir kod adayı, hash/baz, değişen dosyalar, kanıt, testler ve geri alma yöntemi. Canlıya dağıtım, otomatik yayın, noindex değişikliği ve toplu veri yazımı yok.
 
 **Tek cümlelik teşhis:** Toplu düğme çalıştı; eksik olan, eski gerçek içeriğin ve doğru konu/işletme bağlantılarının ortak şablona eksiksiz aktarılması ve bunun gerçek ziyaretçi görünümünde doğrulanmasıdır.
+
+
+## 5. OpenCode için uygulama haritası: il ağacı, blok sırası ve tek kaynak
+
+Bu bölüm uygulanacak mevcut bileşenleri seçer. Sınıf veya dosya isminde “Zonguldak” ya da “Shopping” geçmesi tek başına o ilin/verinin kullanılacağı anlamına gelmez. Burada yalnız genel çağrıyı ve mevcut görünümü yeniden kullan; eski il verisini kopyalama. Aşağıdaki sıranın yerleşim otoritesi **kurulu Düzce referansı ve ortak ana sayfa katmanı**; eski hmt-sistem/snippet ve home.json içindeki eski ifadeler ayrı bir şablon üretmez.
+
+### İl ağacı: menü ile WordPress fiziksel hiyerarşisi aynı olmak zorunda değil
+
+- **Şehirler TR / Cities EN**: mevcut bağımsız dizinler (#1738/#1519). Menü ve dizin korunur; 15 il rehberi bu iki dizine eklenmez.
+  - **Her ilde bir kanonik TR il ana sayfası + onun mevcut kanonik EN eşi:** Registry + WordPress + karşılıklı Polylang ile doğrula. Örneğin Düzce yalnız tasarım örneği, Bursa yalnız kanıt örneği. EN yolunu Türkçe slug çevirisinden tahmin etme. Yeni kök açma, çalışan URL’leri taşımaya veya page parent değiştirmeye çalışma. Zonguldak’ın çifti bu yayılımın dışında.
+    - **15 ana rehber**, aşağıdaki sıra ve anahtarlarla; bunlar il ana sayfasından açılan ziyaretçi navigasyonudur:
+      1. Gezilecek Yerler — `places`
+      2. Tatil Planlayıcı — `holiday_planner`
+      3. Etkinlik & Deneyimler — `events`
+      4. Restoranlar — `restaurants`
+      5. Konaklama — `accommodation`
+      6. Deniz & Plajlar — `beaches`
+      7. Ulaşım — `transport`
+      8. Tarih & Kültür — `history`
+      9. Alışveriş — `shopping`
+      10. Eğitim — `education`
+      11. Sağlık & Yaşam — `health`
+      12. Ekonomi & OSB — `economy`
+      13. Belediyecilik & Projeler — `municipality`
+      14. Spor — `sports`
+      15. Hakkında — `about`
+    - **Alt rehberler varsa kendi konusu altında kalır.** Örneğin Sağlık & Yaşam içindeki eczane, özel klinik, diş, psikoloji, optik, işitme, medikal ve diğer mevcut sağlık bağlantıları, mevcut sağlık ağacından gelir. Hastaneler’in mevcut rotasını/konumunu koru; 16. ana kart ekleme. Bu görev 23 sayfa türünü yeniden yazmak değildir.
+    - **İlçeleri Keşfet** ayrı açılır bileşendir; 15 kartın parçası değildir. Açılır kart açmak için yeni WordPress alt sayfası gerekmez. İlçenin doğrulanmış sayfası zaten varsa mevcut mühürlü yolu kullan; yoksa gerçek yol tarifi ve resmî kaynak dışında sahte bağlantı üretme.
+
+### Yukarıdan aşağıya görünüm ve bileşen seçimi
+
+`plugins/` altındaki yollar aşağıda kısaltılmıştır. **“Kullan” = yeni PHP/HTML/CSS kopyası yapma, mevcut çağrıyı kullan veya yalnız ortak ana sayfaya doğru biçimde bağla.**
+
+| Sıra | Görünecek alan | Kullanılacak kesin kaynak ve karar |
+|---|---|---|
+| 1 | Ortak üst menü, logo, TR/EN | `hmt-central-core/modules/integrated-pilot/includes/motion-city.php` → `HMT_IP_Motion_City::header()`. Mevcut menü ve doğru eş sayfa. Genel WordPress/ulusal ana sayfa veya Alışveriş menüsünü bunun üstüne tekrar basma. |
+| 2 | Şehrin kapak fotoğrafı, slogan, tek H1, giriş metni ve düğmeler | Aynı Motion City kapağı, `hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php` → `hmth_config()` ve `hmth_hero()`. Görsel/Metin alanları ile doğrulanmış aynı il+dil profili. Hafif bordo %18 yalnız kapak **yazı kutusunda**, fotoğrafın tamamına değil. “Şehri keşfet” hedefi `#hmtip-profile`; “İşletme Girişi” mevcut dil bazlı giriş çözümünden (`hmth_login_url()`). Bu düğme aşağıdaki “Mevcut kaydını sahiplen” ile aynı iş değildir. |
+| 3 | Şehri tanıyın, en az 7 fotoğraf+başlık+açıklama alanı, şehrin videosu | `hmt-zonguldak-home-refine/includes/profile-preview.php` → `hmth_profile_shared()`, `hmth_shared_story_specs()`, `hmth_shared_profile_video()`. Veri: `includes/home-fields.php` → `hmth_local_profile()` ve mevcut `home` Metinler/Görseller ayarları; ardından doğrulanmış yerel Registry verisi, sonra doğrulanmış eski aynı il+dil kaydı. Görsel ve metin aynı bölüm kimliğine bağlanmalı. Sabit konu adları yok, üst sınır yok, panel boş alanı düzenleyebilir; dolu başlık/metin/fotoğraf sayısı ziyaretçide ayrıca ölçülür. Video doğrulanmış ve o ile ait değilse sahte video gösterme. |
+| 4 | İlk üçlü işletme vitrini, girişte değil profil/video sonrasında | `hmt-central-banner/hmt-central-banner.php` → `HMT_Central_Banner::render($city, 'home', 'middle', $lang)` veya mevcut `inject_home_zones()` tarafından **zaten üretilen aynı** bölümü kullan. Ana sayfada kullanıcıya “üst” dediğimiz vitrin, kodda **middle**; `top` Alışveriş veya ulusal sayfa konumuyla karıştırılmayacak. Yerleşim çıpası `hmtip-home-showcase`; ortak görünümde eski fotoğraf galerisi yerinin yerine gelir. Tek çağrı sahibi seç: hem elle render hem eski otomatik enjeksiyon birlikte olmaz. |
+| 5 | İlçeleri Keşfet: mevcut açılır düğmeler | `hmt-central-core/modules/integrated-pilot/includes/class-hmt-zonguldak-guide.php` → `HMT_IP_Zonguldak_Guide::districts($lang, $verifiedServices, $city, $province)` ve `#hmtip-district-guide`. **Düzce ana sayfasında görünen ortak açılır ilçe kartı** bu; Alışveriş kategori filtreleri, eski şehir butonları veya Zonguldak’ın sabit ilçeleri değil. Kaynak: aynı ilin `homepage.district_details` alanı, aynı ilin doğrulanmış `districts` verisi ve Tasarım Merkezi ilçe açıklamaları. Kısmi listeyi gerçek toplam ilçe sayısı diye yazma. Her kart doğru adı ve kendi doğrulanmış yol tarifi/resmî kaynağını kullanır. TR/EN iki metin ayrıdır; panel notu başka ile geçmez. |
+| 6 | Hafta sonu rotaları | Aynı rehber sınıfının `routes()` bölümü, `#hmtip-routes`, veri `homepage.routes` ve Tasarım Merkezi’nin ilgili alanları. Düzce örneğindeki gibi üç kompakt kart masaüstünde yan yana, mobilde alt alta; gerçek yerel rota yoksa uydurma. “Düzce’a / Düzce’da” değil, örneğin “Hafta sonunu Düzce’ye ayırın” ve “Düzce’de işletmeniz mi var?”; Türkçe ekler mevcut yardımcılarla ele alınır. |
+| 7 | İşletme kayıt daveti; ardından mevcut seyahat teklifleri | **İşletme daveti tasarım referansı Bartın Restoranlar, yeniden kullanılan mevcut bileşen** `hmt-design-center/includes/shopping-editorial.php` → `hmt_dc_shop_invitation($cityName, $lang, $invite)`, görünüm `restaurant-ornaments.css`. Home’dan verilen metin il ana sayfasına özgü (otel, restoran, tur ve yerel hizmet); Restoranlar/Alışveriş metnini kopyalama. İki düğme: “İşletmeni ücretsiz ekle” → mevcut Directorist ekleme sayfası; “Mevcut kaydını sahiplen” → mevcut sahiplenme sayfası. EN hedefinin karşılıklı Polylang bağını ve dilini doğrula: mevcut fonksiyon doğrulanmış EN bulunmazsa TR hedefi bırakabiliyor, bunu “EN geçti” diye yazma; yeni URL uydurma. Mevcut Bilet.com/GetYourGuide alanı `HMT_IP_Motion_City::editorial_and_ad_slots()` / `city_affiliate_offers()`; yayın kodları ve ilişki etiketleri değişmez. Bu alan üçüncü işletme vitrini değildir. |
+| 8 | Varsa yerel SSS | `hmth_faq()` ve Tasarım Merkezi/Registry’deki aynı il+dil soru-cevapları. Dolu ve doğrulanmış olanı kullan; sabit şehir bilgisi kopyalama. |
+| 9 | İkinci üçlü işletme vitrini | Aynı Merkezî Banner modülü, `HMT_Central_Banner::render($city, 'home', 'bottom', $lang)` veya onun mevcut enjeksiyonundan gelen bölüm. Ortak ana sayfa katmanı bu vitrini **15 rehberden önceye** alır; düşük seviyedeki banner yerleştirme yardımcısının varsayılan sırası bunu geçersiz kılmasın. Her iki vitrinde veri kaynağı merkezî `il + home + middle/bottom` slot grubu ve o ile doğrulanmış Directorist kaydı. Boyut, kart adedi, sponsor uygunluğu ve tarihleri korunur. Gerçek atama yoksa yer tutucu açıkça belirtilir. |
+| 10 | “Keşfetmeye Devam Et” ve 15 bordo, motifli rehber kartı | `hmt-central-registry/includes/class-hmt-guide-navigation.php` → `HMT_Registry_Guide_Navigation`, ana sayfa yuvası `#hmtip-topics`, çıktı `.hmt-guide15`. **Sıra, motif ve kısa açıklama** `hmt-central-registry/data/guide-navigation.json` → `main`; **dil başlığı** dosyadaki etiket veya Registry konu kataloğu; **hedef** doğrulanmış fiziksel aynı il+dil sayfası (mevcut sayfa eşlemesi ve karşılıklı Polylang) veya doğrulanmış mevcut dinamik konu rotası. Eski 21 kart, elle 15 HTML kart, boş `href="#"`, şehir köküne sessiz dönüş veya sahte EN URL yok. Dinamik/ fiziksel hedefi URL biçiminden değil, ziyaretçiye gelen konu ve dil çıktısından doğrula. Hazır değilse mevcut erişilebilir “Rehber hazırlanıyor” kartı ve ayrı eksik listesi. |
+| 11 | Son ortak footer | `motion-city.php` → `HMT_IP_Motion_City::footer()` + mevcut `hmt-footer-bridge/hmt-footer-bridge.php` kapsamı. Bir kez: dil seçimi, Yasal Bilgiler, Hızlı Erişim (Hakkımızda/İletişim dahil), Türkiye’de ara, İşletmeler İçin ve “81 İL. SINIRSIZ KEŞİF.” Adana örneğindeki kısa varyantı kopyalama; TR/EN linkleri baştan doğrula. |
+
+### Tasarım ve veri için kesin yetki dağılımı
+
+- **Yerleşim ve görünüm:** mevcut `hmth_home_transform()`, `.hmth-common-home`, `hmth-home-preview.css` ve bileşenlerin mevcut sürümlü motifleri. HMT Tasarım Merkezi’nde `home` ortak tasarım ayarı; il başına CSS, şehir sayfa ID’siyle stil, eski inline CSS veya ikinci footer yok. `hmt-central-registry/data/contracts/home.json` sözleşmesini bu gerçek davranışla uyumlu tut. Örneğin davetin ikinci düğmesi için eski “giriş” ifadesi doğru değil; giriş kapakta, davette sahiplenme var.
+- **Düzenleme:** Tasarım Merkezi `central-content-management.php` → mevcut **Tasarımlar/Görseller/Metinler/SEO** yüzeyi, `home-fields.php` kayıt ve doğrulama. Ortak görünüm başka, şehrin metni ve medyası başka. İl/dil bazlı kayıtlı değerler korunur. Geri dönüş verisi olarak eski kaynaklar salt okunur; yeni şehir başına panel veya eklenti açılmaz.
+- **Kabul:** İki vitrini DOM’da `middle + bottom` ve **3+3 yuva** olarak say; gerçek işletme ile yer tutucuyu ayrı say. Bir H1, bir dil menüsü, bir ilçe bölümü, 15 ayrı rehber kartı, bir işletme daveti ve bir footer bekle. Eksik bağlantı/yanlış şehir, 403/404 varlığı ve boş içerik ayrı sonuç. Düzce’nin gerçek ziyaretçi düzeniyle karşılaştır ancak Düzce’ye özel ID/HTML kuralı yazma. Mevcut başarılı konu sayfaları ve Zonguldak değişmemeli.
+
+Uygulama önceliği: Önce bu sahiplik haritasına karşı kurulu çıktıyı ölç; aynı bölümü iki farklı yerden üreten durumları ve doğrulanmamış veri yollarını ayır. Sonra yalnız eksik bağlantıları ortak girişte onar. “Benzer görünüyor” gerekçesiyle eski bileşene geri dönme.
