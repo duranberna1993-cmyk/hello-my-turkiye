@@ -91,6 +91,7 @@ function hmt_dc_renderer_mode($city, $topic) {
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return 'legacy'; }
     if ($topic==='shopping' && hmt_dc_shop_master()) return 'shared';
+    if ($topic==='home' && function_exists('hmth_bulk_home_selected') && hmth_bulk_home_selected($city)) return 'shared';
     $modes = hmt_dc_renderer_modes();
     return ($modes[$key] ?? '') === 'shared' ? 'shared' : 'legacy';
 }
@@ -103,6 +104,9 @@ function hmt_dc_renderer_save_mode($city, $topic, $mode) {
     $key = hmt_dc_renderer_key($city, $topic);
     if ($key === '') { return array('type' => 'error', 'text' => 'Geçersiz il veya sayfa türü. Hiçbir kayıt yapılmadı.'); }
     if ($topic==='shopping' && hmt_dc_shop_master()) return ['type'=>'error','text'=>'Türkiye geneli Alışveriş etkin. İl seçimleri korunuyor.'];
+    if ($topic==='home' && function_exists('hmth_bulk_home_selected') && hmth_bulk_home_selected($city)) {
+        return ['type'=>'error','text'=>'Toplu il ana sayfası seçimi etkin. Önceki il seçimi değiştirilmedi.'];
+    }
     if ($mode==='shared' && function_exists('hmt_dc_standard_can_activate')
         && !hmt_dc_standard_can_activate($topic,$city)) {
         if ($topic==='shopping' && function_exists('hmt_dc_shop_ready') && !hmt_dc_shop_ready($city,$reason)) {
@@ -269,6 +273,9 @@ add_filter('hmt_integrated_renderer_selected', function ($selected, $city = '', 
     if ($city === '' || !class_exists('HMT_Registry') || !method_exists('HMT_Registry', 'translation_id')
         || HMT_Registry::translation_id($city, $lang) < 1) { return $selected; }
     list($ctxTopic, $ctxCity) = hmt_dc_current_page_context();
+    if ($topic==='home' && !array_key_exists('hmt_konu',$_GET)
+        && function_exists('hmth_bulk_home_selected') && hmth_bulk_home_selected($city)
+        && (int)HMT_Registry::verified_page_id($city,$lang)===(int)get_queried_object_id()) return true;
     if ($ctxCity !== '' && $ctxCity !== $city) { return $selected; }
     if ($topic === '') { $topic = $ctxTopic; }
     if ($topic === '') { return $selected; }

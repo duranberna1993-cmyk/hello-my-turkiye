@@ -118,16 +118,16 @@ body.hmth-home-live .hmtip--motion .hmth-cta-actions .hmth-cta-login:hover{backg
 @media(prefers-reduced-motion:reduce){body.hmth-home-live .hmtip--motion .hmth-story,body.hmth-home-live .hmtip--motion .hmth-story-photo img{transition:none!important}body.hmth-home-live .hmtip--motion .hmth-story:hover,body.hmth-home-live .hmtip--motion .hmth-story:hover img{transform:none!important}}
 
 /* Home routes only. The district accordion retains its existing layout. */
-body.hmth-home-live #hmtip-routes > .hmtmotion__district-grid {
+body.hmth-home-live.hmth-common-home #hmtip-routes > .hmtmotion__district-grid {
   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;
 }
-body.hmth-home-live #hmtip-routes .hmtmotion__story {
+body.hmth-home-live.hmth-common-home #hmtip-routes .hmtmotion__story {
   display:flex!important;flex-direction:column;grid-column:auto!important;
   min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:20px!important;
 }
-body.hmth-home-live #hmtip-routes .hmtmotion__story h3 {font-size:clamp(18px,1.5vw,22px)!important;line-height:1.35!important}
-body.hmth-home-live #hmtip-routes .hmtmotion__story p {font-size:15px!important;line-height:1.6!important}
-body.hmth-home-live #hmtip-routes .hmtmotion__story p:last-child {margin-top:auto!important}
+body.hmth-home-live.hmth-common-home #hmtip-routes .hmtmotion__story h3 {font-size:clamp(18px,1.5vw,22px)!important;line-height:1.35!important}
+body.hmth-home-live.hmth-common-home #hmtip-routes .hmtmotion__story p {font-size:15px!important;line-height:1.6!important}
+body.hmth-home-live.hmth-common-home #hmtip-routes .hmtmotion__story p:last-child {margin-top:auto!important}
 @media(max-width:850px){
-  body.hmth-home-live #hmtip-routes > .hmtmotion__district-grid {grid-template-columns:minmax(0,1fr)!important}
+  body.hmth-home-live.hmth-common-home #hmtip-routes > .hmtmotion__district-grid {grid-template-columns:minmax(0,1fr)!important}
 }

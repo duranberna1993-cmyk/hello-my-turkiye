@@ -79,7 +79,7 @@ function hmth_config($scope = null) {
         $img = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
     }
     $fields = $hp['local_fields'] ?? [];
-    $img = hmth_local_image($fields,'cover') ?: $img;
+    $img = hmth_local_image($fields,'cover') ?: ($img ?: ($hp['legacy_home_cover'] ?? ''));
     $seo = is_callable(['HMT_Registry_Topic_SEO','values']) ? HMT_Registry_Topic_SEO::values($city,'home',$lang) : [];
     $city_upper = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'upper') ? HMT_Registry::upper($city_name, $lang) : mb_strtoupper($city_name, 'UTF-8');
     $slogan = (string) ($hp['slogan'][$lang] ?? ($en ? ('DISCOVER ' . $city_upper) : ($city_upper . ' REHBERİ')));
@@ -93,7 +93,7 @@ function hmth_config($scope = null) {
         'image' => $img,
         'alt' => (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt') && HMT_Registry::card_alt($city, 'home', $lang) !== '') ? HMT_Registry::card_alt($city, 'home', $lang) : ($city_name . ($en ? ' cityscape' : ' şehir görünümü')),
         'slogan' => $slogan,
-        'hero_desc' => $fields['hero'] ?? $hero_desc,
+        'hero_desc' => $fields['hero'] ?? (($hp['legacy_home_hero'] ?? '') ?: $hero_desc),
         'social' => hmth_local_image($fields,'social_image'),
     );
 }
@@ -114,7 +114,12 @@ function hmth_login_url($lang) {
     return is_string($url) && strpos($url, trailingslashit(home_url('/'))) === 0 ? $url : '';
 }
 add_action('wp_enqueue_scripts', function(){
-    if (!hmth_target()) return;
+    $scope = hmth_scope();
+    if (!$scope) return;
+    if (!empty($scope['is_zonguldak'])) {
+        wp_enqueue_style('hmth-zonguldak-home', plugin_dir_url(__FILE__).'assets/hmth-home-preview.css', array(), '1.2.2');
+        return;
+    }
     wp_enqueue_style('hmt-integrated-pilot');
     wp_enqueue_style('hmt-motion-city');
     wp_enqueue_style('hmt-guide-navigation-tienne','https://fonts.googleapis.com/css2?family=Tienne:wght@400;700&display=swap',[],null);
@@ -258,15 +263,31 @@ function hmth_home_transform($html) {
         }
     }
     if ($needs) $html = str_replace($needs['text'],'',$html);
-    $fields = $scope['province']['homepage']['local_fields'] ?? [];
-    $name = $c['name'];
-    if (function_exists('hmt_dc_shop_invitation')) {
-        $invite = [
-            'title'=>$fields['invite_title'] ?? ($en ? "Do you run a business in $name?" : hmt_tr_locative($name).' işletmeniz mi var?'),
-            'text'=>$fields['invite_body'] ?? ($en ? "List your hotel, restaurant, tour company or local service so visitors planning a trip to $name can find you."
-                : "Otelinizi, restoranınızı, tur firmanızı veya yerel hizmetinizi rehbere ekleyin. $name gezisini planlayan ziyaretçiler sizi de bulsun."),
-        ];
-        $html=str_replace($cta['text'],hmt_dc_shop_invitation($name,$lang,$invite),$html);
+    if ($is_zng) {
+        $cta_text=$cta['text'];
+        if ($is_zng) {
+            $cta_text=str_replace('Otelinizi, restoranınızı, tur firmanızı veya yerel hizmetinizi Hello My Türkiye rehberine ekleyin. Zonguldak gezisini planlayan ziyaretçiler sizi de bulsun.', 'Otel, restoran, tur veya yerel hizmet işletmenizi Hello My Türkiye rehberine ekleyin; Zonguldak’ı keşfeden ziyaretçiler size kolayca ulaşsın.', $cta_text);
+        }
+        $cta_kicker=$en ? 'HELLO MY TÜRKİYE · FOR BUSINESSES' : 'HELLO MY TÜRKİYE · İŞLETMELER İÇİN';
+        $cta_label=$en ? 'Add your business for free' : 'İşletmeni Ücretsiz Ekle';
+        $cta_text=preg_replace('~(<div\s+class="hmtmotion__businessbanner"[^>]*>\s*<div>)~i','$1<span class="hmth-cta-kicker">'.esc_html($cta_kicker).'</span>',$cta_text,1);
+        $cta_text=preg_replace('~(<a\s+[^>]*class="hmtmotion__button"[^>]*>)[\s\S]*?(</a>)~i','$1'.esc_html($cta_label).' <span aria-hidden="true">→</span>$2',$cta_text,1);
+        $login=hmth_login_url($lang);
+        if ($login && preg_match('~(<a\s+[^>]*class="hmtmotion__button"[^>]*>[\s\S]*?</a>)~i',$cta_text,$ca)) {
+            $cta_text=str_replace($ca[1],'<div class="hmth-cta-actions">'.$ca[1].'<a class="hmtmotion__button hmth-cta-login" href="'.esc_url($login).'">'.esc_html($en ? 'Business Login' : 'İşletme Girişi').'</a></div>',$cta_text);
+        }
+        $html=str_replace($cta['text'],$cta_text,$html);
+    } else {
+        $fields = $scope['province']['homepage']['local_fields'] ?? [];
+        $name = $c['name'];
+        if (function_exists('hmt_dc_shop_invitation')) {
+            $invite = [
+                'title'=>$fields['invite_title'] ?? ($en ? "Do you run a business in $name?" : hmt_tr_locative($name).' işletmeniz mi var?'),
+                'text'=>$fields['invite_body'] ?? ($en ? "List your hotel, restaurant, tour company or local service so visitors planning a trip to $name can find you."
+                    : "Otelinizi, restoranınızı, tur firmanızı veya yerel hizmetinizi rehbere ekleyin. $name gezisini planlayan ziyaretçiler sizi de bulsun."),
+            ];
+            $html=str_replace($cta['text'],hmt_dc_shop_invitation($name,$lang,$invite),$html);
+        }
     }
     $hero_html=hmth_hero($hero['text'],$c,$lang);
     if ($hero_html===false) return $original;
@@ -288,14 +309,43 @@ function hmth_home_transform($html) {
     $at=$footerMatch[0][1];
     $faq_html = hmth_faq($lang, $scope);
     $bottom_html = $bottom ? $bottom['text'] : '';
-    $html=substr($html,0,$at)."\n".$faq_html."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
-    $design=function_exists('hmt_dc_effective_design') ? hmt_dc_effective_design('home',$city)['profile'] : [];
-    $color=sanitize_hex_color($design['accent'] ?? '') ?: '#A3263A';
-    $opacity=min(100,absint(hmth_local_fields('_shared','design')['shade'] ?? 18));
-    $css='<style id="hmt-home-text-shade">body.hmth-home-live .hmtip--motion .hmtmotion__covertext{background:color-mix(in srgb,'.$color.' '.$opacity.'%,transparent)!important;border-radius:14px!important;padding:clamp(14px,2vw,28px)!important;box-sizing:border-box}</style>';
-    $html=str_replace('</head>',$css.'</head>',$html);
+    if ($is_zng) {
+        $presentation=(array)($scope['province']['homepage']['presentation']??array());
+        $ordered=!empty($presentation['lower_banner_before_topics'])
+            ? $bottom_html."\n".$topics["text"]
+            : $topics["text"]."\n".$bottom_html;
+
+        $html=substr($html,0,$at)."\n".$faq_html."\n".$ordered."\n".substr($html,$at);
+
+        if(!empty($presentation['hero_text_shade'])){
+            $css='<style id="hmt-home-text-shade">
+            body.hmth-home-live .hmtip--motion
+            .hmtmotion__covertext{isolation:isolate}
+            body.hmth-home-live .hmtip--motion
+            .hmtmotion__covertext::before{
+              content:""!important;
+              display:block!important;
+              position:absolute;
+              inset:-12px -14px;
+              z-index:-1;
+              pointer-events:none;
+              border-radius:14px;
+              background:linear-gradient(90deg,
+                rgba(66,13,26,.58),
+                rgba(66,13,26,.40))!important;
+            }</style>';
+            $html=str_replace('</head>',$css.'</head>',$html);
+        }
+    } else {
+        $html=substr($html,0,$at)."\n".$faq_html."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
+        $design=function_exists('hmt_dc_effective_design') ? hmt_dc_effective_design('home',$city)['profile'] : [];
+        $color=sanitize_hex_color($design['accent'] ?? '') ?: '#A3263A';
+        $opacity=min(100,absint(hmth_local_fields('_shared','design')['shade'] ?? 18));
+        $css='<style id="hmt-home-text-shade">body.hmth-home-live .hmtip--motion .hmtmotion__covertext{background:color-mix(in srgb,'.$color.' '.$opacity.'%,transparent)!important;border-radius:14px!important;padding:clamp(14px,2vw,28px)!important;box-sizing:border-box}</style>';
+        $html=str_replace('</head>',$css.'</head>',$html);
+    }
     $html=str_replace('href="#hmtip-services"','href="#hmtip-home-showcase"',$html);
-    $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmth-home-live"',$html,1,$count);
+    $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmth-home-live'.($is_zng ? '' : ' hmth-common-home').'"',$html,1,$count);
     if (!$count) return $original;
     return hmth_home_head($html,$c,$lang);
 }

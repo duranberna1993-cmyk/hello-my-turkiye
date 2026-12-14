@@ -1262,6 +1262,9 @@ function hmt_dc_cm_admin_page() {
         elseif ($action === 'save_section_images' && function_exists('hmt_dc_cm_save_section_images')) {
             $notice = hmt_dc_cm_save_section_images();
         }
+        elseif ($action==='save_bulk_home' && $topic==='home' && function_exists('hmth_bulk_home_save')) {
+            $notice=hmth_bulk_home_save(wp_unslash($_POST['hmth_bulk_home']??''));
+        }
         elseif ($action==='save_shop_master' && $topic==='shopping') {
             $notice=hmt_dc_shop_save_master(wp_unslash($_POST['hmt_dc_shopping_master']??''));
         }
@@ -2300,7 +2303,9 @@ function hmt_dc_cm_render_design($city, $topic) {
         wp_nonce_field('hmt_dc_shop_master','hmt_dc_shop_nonce');
         echo '<input type="hidden" name="hmt_dc_cm_action" value="save_shop_master"><button class="button button-primary" name="hmt_dc_shopping_master" value="'.($active?'off':'shared').'">'.($active?'Ortak Alışveriş’i kapat ve önceki seçimlere dön':'Ortak Alışveriş’i Türkiye genelinde aç').'</button></form>';
     }
-    if ($topic!=='shopping' || !$active) {
+    if ($topic==='home' && function_exists('hmth_bulk_home_panel')) hmth_bulk_home_panel();
+    $bulk_home_active = $topic==='home' && function_exists('hmth_bulk_home_selected') && hmth_bulk_home_selected($city);
+    if (!$bulk_home_active && ($topic!=='shopping' || !$active)) {
     echo '<h3>Ortak renderer geçişi</h3>';
     echo '<p class="hcm-muted">Varsayılan mevcut renderer’dır. Ortak renderer yalnız bu il ve sayfa türü için açılır; eski içerik veritabanında silinmez ve aynı seçimle geri alınır. Önizleme yöneticiye özeldir ve kayıtlı modu değiştirmez.</p>';
     $renderer_mode = function_exists('hmt_dc_renderer_mode') ? hmt_dc_renderer_mode($city, $topic) : 'legacy';

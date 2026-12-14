@@ -260,7 +260,9 @@ final class HMT_Registry_Guide_Navigation {
         if ($shared_home && $main15 && function_exists('hmt_dc_topic_page_pair')) {
             foreach ($config['main'] as $key=>$_card) {
                 if (!empty($urls[$key])) continue;
-                $child = hmt_dc_topic_page_pair($province,$key)[$lang] ?? 0;
+                $child = function_exists('hmth_existing_home_topic_link')
+                    ? hmth_existing_home_topic_link($province,$key,$lang)
+                    : (hmt_dc_topic_page_pair($province,$key)[$lang] ?? 0);
                 if ($child && ($url=get_permalink($child))) $urls[$key]=$url;
             }
         }

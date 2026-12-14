@@ -10,16 +10,7 @@
   "sections": [
     {"id":"hero","tr":"Hero: şehir adı, şehre özgü slogan ve açıklama; Şehri keşfet, İşletme Girişi; 1 kapak","en":"Hero: city name, city slogan and description; Explore the city, Business login; 1 cover","state":"required","image_min":1,"image_max":1,"image_ratio":"16:9","card_count":0,"text_length":"kısa slogan + açıklama","data_source":"province manifest + topic JSON"},
     {"id":"city_intro","tr":"Şehri tanıyın: 3 paragraf, şehir ve nüfus bilgileri kaynaklı","en":"Get to know the city: 3 paragraphs, sourced city and population information","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"3 paragraf","data_source":"province manifest"},
-    {"id":"editorial_topics","tr":"Sekiz editoryal konu","en":"Eight editorial topics","state":"required","image_min":8,"image_max":8,"image_ratio":"4:3","card_count":8,"text_length":"toplam 15 paragraf","data_source":"province manifest + topic JSON","items":[
-      {"tr":"Coğrafya ve doğa","en":"Geography and nature","paragraphs":2,"images":1},
-      {"tr":"Tarih","en":"History","paragraphs":2,"images":1},
-      {"tr":"Kültür ve gelenekler","en":"Culture and traditions","paragraphs":2,"images":1},
-      {"tr":"Gastronomi","en":"Gastronomy","paragraphs":3,"images":1},
-      {"tr":"Ekonomi ve üretim","en":"Economy and production","paragraphs":2,"images":1},
-      {"tr":"Şehirde yaşam","en":"City life","paragraphs":2,"images":1},
-      {"tr":"İklim ve mevsimler","en":"Climate and seasons","paragraphs":1,"images":1},
-      {"tr":"Mimari ve yerleşimler","en":"Architecture and settlements","paragraphs":1,"images":1}
-    ]},
+    {"id":"editorial_topics","tr":"En az yedi anlatım alanı: fotoğraf, başlık ve açıklama; üst sınır yok","en":"At least seven editable story slots: photo, title and description; no maximum","state":"required","image_min":7,"image_max":0,"image_ratio":"4:3","card_count":0,"text_length":"ile ait doğrulanmış anlatım","data_source":"province manifest + Design Center","count_min":7},
     {"id":"video","tr":"Şehri izleyerek keşfedin: resmî tanıtım videosu ve bağlantı","en":"Explore by watching: official promotional video and link","state":"conditional","image_min":0,"image_max":0,"image_ratio":"","card_count":1,"text_length":"","data_source":"province manifest"},
     {"id":"banner_top","tr":"Üst üçlü işletme vitrini; 6 toplam vitrin slotunun ilk 3'ü","en":"Top business showcase; first 3 of 6 total slots","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":3,"text_length":"","data_source":"HMT Central Banner + Directorist"},
     {"id":"districts","tr":"İlçeleri Keşfet: mevcut dinamik ilçe butonları, yol tarifi/resmî bağlantı","en":"Explore districts: existing dynamic district buttons, directions/official link","state":"required","image_min":0,"image_max":0,"image_ratio":"","card_count":0,"text_length":"","data_source":"province manifest"},

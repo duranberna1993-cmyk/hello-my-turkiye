@@ -240,7 +240,11 @@ final class HMT_IP_Zonguldak_Guide {
         }
         ?>
         <section id="hmtip-routes" class="hmtmotion__routes" aria-labelledby="hmt-routes-title">
+            <?php if ($city === 'zonguldak') { ?>
+            <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Make a weekend of it' : sprintf('Hafta sonunu %s’a ayırın', $city_name)); ?></h2>
+            <?php } else { ?>
             <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Weekend itineraries in '.$city_name : sprintf('Hafta sonunu %s ayırın', $destination_name)); ?></h2>
+            <?php } ?>
             <div class="hmtmotion__district-grid">
                 <?php foreach ($routes as list($title, $title_en, $tr, $english, $destination)) : ?>
                     <article class="hmtip__profilecard hmtmotion__story">

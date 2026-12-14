@@ -64,7 +64,8 @@ function hmth_shared_story_specs($prov, $lang) {
         if (!empty($prov['profile'][$lang][$spec[0]])) $order[] = $key;
     }
     foreach (array_keys($local) as $field) {
-        if (preg_match('/^story_(extra-[0-9]+)_title$/D',$field,$m)) $order[]=$m[1];
+        // Keep the same slot ID if the editor adds a photo before writing the copy.
+        if (preg_match('/^story_(extra-[0-9]+)_(?:title|body|image)$/D',$field,$m)) $order[]=$m[1];
     }
     $ordered = $positions = [];
     foreach (array_unique($order) as $key) {
@@ -267,6 +268,10 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
     $hp = (array) ($prov['homepage'] ?? array());
     $prof = (array) ($prov['profile'][$lang] ?? array());
     $lead = (string) ($hp['facts']['districts']['text'][$lang] ?? '');
+    if ($lead === '' && $districts && !empty($hp['legacy_district_subset'])) {
+        $lead = $en ? 'Districts covered in this guide: ' : 'Bu rehberde yer alan ilçeler: ';
+        $lead .= implode(', ',$districts).'.';
+    }
     if ($lead === '' && $districts) {
         $lead_districts = $en
             ? array_map(static function ($d) { return $d === 'Merkez' ? 'Central district' : $d; }, $districts)
@@ -286,6 +291,9 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         $body = trim((string) ($hp['local_fields']['story_'.$style_key.'_body'] ?? $prof[$pkey] ?? ''));
         if ($body === '' || $heading === '') { continue; }
         $img_url = hmth_local_image($hp['local_fields'] ?? [],'story_'.$style_key.'_image') ?: hmth_story_photo_override_url($city, $style_key);
+        if ($img_url === '' && !empty($hp['legacy_story_images'][$style_key])) {
+            $img_url = $hp['legacy_story_images'][$style_key];
+        }
         if ($img_url !== '') {
             // Merkezî seçim: eski fotoğrafın kaynak/lisans açıklaması taşınmaz;
             // alt metin karta ve dile özgü nötr metinle üretilir.

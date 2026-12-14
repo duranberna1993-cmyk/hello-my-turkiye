@@ -109,6 +109,10 @@ final class HMT_Integrated_Pilot_020 {
         $bridge = self::bridge();
         return $bridge && method_exists($bridge, 'province') ? $bridge->province($slug) : null;
     }
+    public static function bulk_home_has_source($city) {
+        return $city !== 'zonguldak' && class_exists('HMT_IP_Motion_City')
+            && self::staging_seo() && self::province($city) && (bool)self::topics();
+    }
     private static function normalize_meta($value, $rows, $field) {
         $value = (string) $value;
         if (ctype_digit($value) && isset($rows[(int) $value][$field])) {
