@@ -1077,8 +1077,7 @@ final class HMT_Central_Banner_Pilot {
         if (!function_exists('hmt_dc_shop_shared_scope')) return $topic;
         $scope=hmt_dc_shop_shared_scope();
         if (!empty($scope['controlled'])) {
-            // At 25 keep a complete home as fallback. At 50 the renderer replaces
-            // that buffer only on success. At 1100 inspect the actual result.
+            // A selected renderer is not evidence of a completed shopping page.
             if ($content!==null && !self::shopping_output($content)) return '';
             return 'shopping';
         }
@@ -1123,6 +1122,18 @@ final class HMT_Central_Banner_Pilot {
     public static function inject_zonguldak($content) {
         if (!self::test_site() || is_admin() || !is_main_query() || !in_the_loop() || !get_option(self::PREFIX.'enabled',false)) return $content;
         if (!is_string($content)) return $content;
+        // At 50 the integrated shopping renderer reuses this directory markup.
+        // Defer the home fallback until the final topic check at 1100.
+        if (self::integrated_shopping_buffer($content)) return $content;
+        return self::inject_home_zones($content);
+    }
+    private static function integrated_shopping_buffer($content) {
+        if (($_GET['hmt_konu'] ?? '') !== 'shopping' || strpos($content,'id="hmtfood-list"')===false
+            || !function_exists('hmt_dc_shop_shared_scope')) return false;
+        $scope=hmt_dc_shop_shared_scope();
+        return !empty($scope['controlled']) && !empty($scope['integrated']);
+    }
+    private static function inject_home_zones($content) {
         if (!self::city_home_scope($content)) return $content;
         list($city,$lang)=self::current_city();
         if ($city==='') return $content;
@@ -1596,6 +1607,7 @@ final class HMT_Central_Banner_Pilot {
         list($city,$lang)=self::current_city();
         if ($city==='') return $content;
         $topic=self::route_topic($content);
+        if ($topic==='' && self::integrated_shopping_buffer($content)) return self::inject_home_zones($content);
         if (!self::supports_topic($city, $topic) || !is_string($content)) return $content;
         // Idempotency: never produce duplicate central banners when content is filtered twice.
         if (strpos($content,'data-hmtcb-topic="'.esc_attr($topic).'"')!==false) return $content;
