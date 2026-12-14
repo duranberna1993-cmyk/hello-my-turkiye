@@ -72,11 +72,16 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
     if ($tab === 'design') return ['shade'=>['Kapak metin kutusu opaklığı (%)','percent',18]];
     $images = $tab === 'images';
     $fields = $images ? ['cover'=>['Kapak','image']] : [
+        'hero_title'=>['Kapak başlığı','text',$prov[$lang] ?? ''],
         'heading'=>['Tanıtım başlığı','text',$hp['heading'][$lang] ?? ''],
         'slogan'=>['Slogan','text',$hp['slogan'][$lang] ?? ''],
         'hero'=>['Kapak tanıtımı','text',$hp['legacy_home_hero'] ?? ''],
         'intro'=>['Tanıtım açıklaması','text',$hp['intro'][$lang] ?? ''],
+        'intro_detail'=>['Tanıtım · Ek açıklama','text',$hp['facts']['population']['text'][$lang] ?? ''],
     ];
+    if (!$images) {
+        $fields['story_default_kicker'] = ['Genel anlatım üst başlığı','text',$lang==='en' ? 'City guide' : 'Şehir rehberi'];
+    }
     $specs = hmth_panel_story_specs($prov,$lang,$saved);
     // A blank editor row never becomes a visitor card until it is saved.
     $n = 1;
@@ -85,6 +90,10 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
     $index = 0;
     foreach ($specs as $id=>[$body,$label,$heading]) {
         $index++;
+        $kicker = $label;
+        if ($kicker===($lang==='en' ? 'City guide' : 'Şehir rehberi')) {
+            $kicker = $saved['story_default_kicker'] ?? $kicker;
+        }
         $label = $index.'. '.($heading ?: $label);
         $prefix = 'story_'.$id.'_';
         if ($images) {
@@ -92,6 +101,7 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
             $fields[$prefix.'order'] = [$label.' · Sıra','order',$index];
             continue;
         }
+        $fields[$prefix.'kicker'] = [$label.' · Üst başlık','text',$kicker];
         $fields[$prefix.'title'] = [$label.' · Başlık','text',$heading];
         $fields[$prefix.'body'] = [$label.' · Anlatım','text',$prov['profile'][$lang][$body] ?? ''];
         $fields[$prefix.'official'] = [$label.' · Resmî internet sitesi','url',$saved[$prefix.'official'] ?? ''];
@@ -102,7 +112,11 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
         $url = in_array($k,['url','source_url'],true);
         $fields['video_'.$k] = [$label,$url?'url':'text',$url?($hp['video'][$k] ?? ''):($hp['video'][$k][$lang] ?? '')];
     }
+    $fields['districts_title'] = ['İlçeler · Başlık','text'];
+    $fields['districts_sub'] = ['İlçeler · Alt açıklama','text'];
     foreach ($hp['district_details'] ?? [] as $district) {
+        $fields['district_title_'.md5($district['name'])] = [$district['name'].' · Kart başlığı','text',
+            $lang==='en' ? ($district['name_en'] ?? $district['name']) : $district['name']];
         $fields['district_'.md5($district['name'])] = [$district['name'].' · İlçe açıklaması','text',$district[$lang] ?? ''];
     }
     foreach (['routes'=>['title'=>'Rota','body'=>'Özet','destination'=>'İlk durak'], 'faqs'=>['q'=>'Soru','a'=>'Cevap']] as $g=>$labels) {
@@ -116,6 +130,17 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
             foreach ($labels as $k=>$label) $fields[$g.'_'.$i.'_'.$k] = [$label.' '.($i+1),'text',$base[$k] ?? $r[$k][$lang] ?? ''];
         }
     }
+    foreach ([
+        'routes_heading'=>'Gezi rotaları · Bölüm başlığı',
+        'travel_heading'=>'Yolculuğunu planla · Bölüm başlığı',
+        'faq_kicker'=>'Sık sorulan sorular · Üst başlık',
+        'faq_title'=>'Sık sorulan sorular · Başlık',
+        'faq_sub'=>'Sık sorulan sorular · Alt açıklama',
+        'guides_kicker'=>'Rehberler · Üst başlık',
+        'guides_title'=>'Rehberler · Başlık',
+        'guides_intro'=>'Rehberler · Açıklama',
+        'guides_ribbon'=>'Rehberler · Şerit başlığı',
+    ] as $key=>$label) $fields[$key]=[$label,'text'];
     $fields['invite_title'] = ['İşletme daveti başlığı','text'];
     $fields['invite_body'] = ['İşletme daveti açıklaması','text'];
     return $fields;
@@ -171,6 +196,7 @@ function hmth_panel_form($city,$tab) {
     echo '<form method="post" class="hmt-cm-card"><h2>İl ana sayfası · '.esc_html($prov[$lang]).' · '.strtoupper($lang).'</h2>';
     foreach (['tr','en'] as $l) echo '<a class="button" href="'.esc_url(add_query_arg('home_lang',$l)).'">'.strtoupper($l).'</a> ';
     if ($tab==='texts') {
+        echo '<p>Genel anlatım üst başlığı, “Şehir rehberi” veya “City guide” yazan kartları değiştirir. Tek bir kart için kendi Üst başlık alanını kullanın. Alanı boş bırakırsanız mevcut varsayılan metin görünür.</p>';
         $profile = hmth_profile_shared($city,$lang,hmth_local_profile($prov,$city,$lang));
         $stories = substr_count($profile,'id="hmth-story-');
         $photos = substr_count($profile,'class="hmth-story-photo"');

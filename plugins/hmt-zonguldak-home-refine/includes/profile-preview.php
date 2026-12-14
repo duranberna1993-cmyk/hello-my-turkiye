@@ -70,7 +70,7 @@ function hmth_shared_story_specs($prov, $lang, $minimum = 0) {
         if (!in_array('extra-'.$i,$order,true)) $order[]='extra-'.$i;
     }
     foreach (array_keys($local) as $field) {
-        if (preg_match('/^story_(extra-[0-9]+)_(?:title|body|image|official|order)$/D',$field,$m)) $order[]=$m[1];
+        if (preg_match('/^story_(extra-[0-9]+)_(?:title|body|image|official|order|kicker)$/D',$field,$m)) $order[]=$m[1];
     }
     $ordered = $positions = [];
     foreach (array_unique($order) as $key) {
@@ -337,7 +337,13 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         }
         $visual_style = array('culture' => 'food', 'climate' => 'wave', 'architecture' => 'mining')[$style_key] ?? $style_key;
         $empty = $heading === '' && $body === '' && $img_url === '' && $official === '';
-        $card = array('key' => $style_key, 'kicker' => $empty ? '' : $kicker, 'heading' => $heading,
+        // Display text must not change image ownership, alt text or grouping.
+        $caption = $kicker;
+        if ($kicker === ($en ? 'City guide' : 'Şehir rehberi')) {
+            $caption = $hp['local_fields']['story_default_kicker'] ?? $kicker;
+        }
+        $caption = $hp['local_fields']['story_'.$style_key.'_kicker'] ?? ($empty ? '' : $caption);
+        $card = array('key' => $style_key, 'kicker' => $caption, 'heading' => $heading,
             'paragraphs' => $paragraphs, 'image' => $img_url, 'alt' => $img_alt, 'style' => $visual_style,
             'official' => $official, 'empty' => $empty);
         if ($is_fixed) { $fixed_cards[] = $card; }
@@ -376,7 +382,7 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         $plain_html .= '</div>';
     }
     $extra_intro = '';
-    $population = (string) ($hp['facts']['population']['text'][$lang] ?? '');
+    $population = (string) ($hp['local_fields']['intro_detail'] ?? $hp['facts']['population']['text'][$lang] ?? '');
     if ($population !== '' && $population !== $lead) {
         $extra_intro = '<p class="hmtmotion__lead">' . esc_html($population) . '</p>';
     }

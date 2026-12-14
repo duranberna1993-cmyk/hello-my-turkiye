@@ -244,7 +244,8 @@ final class HMT_Registry_Guide_Navigation {
             $available = array();
             foreach ($config['main'] as $key => $_card) { $available[$key] = $has_verified($key); }
             $urls = self::resolve_card_urls($config['main'], $urls, $physical_urls, $available, $base);
-            $new = self::render($id, $province, $lang, $topic, $config['main'], $urls, $catalogue);
+            $new = self::render($id, $province, $lang, $topic, $config['main'], $urls, $catalogue,
+                $shared_home ? ($home['province']['homepage']['local_fields'] ?? []) : []);
             return substr_replace($html, $new, $start, $end - $start);
         }
         $legacy21 = count($urls) === 21 && count(array_diff_key($catalogue, $urls)) === 0;
@@ -403,7 +404,7 @@ final class HMT_Registry_Guide_Navigation {
     }
 
     private static function render(string $id, string $province, string $lang, string $topic,
-        array $cards, array $urls, array $catalogue): string {
+        array $cards, array $urls, array $catalogue, array $fields = []): string {
         $city = HMT_Registry::province($province)[$lang];
         $en = $lang === 'en';
         $city_upper = method_exists('HMT_Registry', 'upper') ? HMT_Registry::upper($city, $lang) : strtoupper($city);
@@ -417,14 +418,19 @@ final class HMT_Registry_Guide_Navigation {
             $intro = 'Karadeniz’in kıyısından kentin yaşamına uzanan <strong>15 ana konu</strong> — merak ettiğin rehberi seç.';
         }
 
+        // Only the verified home supplies section copy. The menu stays canonical.
+        $title = $fields['guides_title'] ?? $title;
+        $nav_label = $ribbon;
+        $ribbon = $fields['guides_ribbon'] ?? $ribbon;
+        if (isset($fields['guides_intro'])) $intro = esc_html($fields['guides_intro']);
         $html = '<section id="' . $id . '" class="hmt-guide15" lang="' . esc_attr($lang)
             . '" data-hmt-guide-navigation aria-labelledby="' . $id . '-title">'
             . '<header class="hmt-guide15__hero"><div class="hmt-guide15__crown" aria-hidden="true">✦ <span>✧</span> ✦</div>'
-            . '<span class="hmt-guide15__eyebrow">' . esc_html($en ? 'KEEP EXPLORING' : 'KEŞFETMEYE DEVAM ET') . '</span>'
+            . '<span class="hmt-guide15__eyebrow">' . esc_html($fields['guides_kicker'] ?? ($en ? 'KEEP EXPLORING' : 'KEŞFETMEYE DEVAM ET')) . '</span>'
             . '<h2 id="' . $id . '-title">' . esc_html($title) . '</h2><p>' . $intro . '</p>'
             . '<div class="hmt-guide15__divider" aria-hidden="true">◆</div></header>'
             . '<p class="hmt-guide15__ribbon"><span aria-hidden="true">✧</span> ' . esc_html($ribbon) . ' <span aria-hidden="true">✧</span></p>'
-            . '<nav class="hmt-guide15__grid" aria-label="' . esc_attr($ribbon) . '">';
+            . '<nav class="hmt-guide15__grid" aria-label="' . esc_attr($nav_label) . '">';
         foreach ($cards as $key => $card) {
             $label = $card['label'][$lang] ?? $catalogue[$key][$lang];
             $class = $key === 'health' ? 'hmt-guide15__card hmt-guide15__card--health' : 'hmt-guide15__card';

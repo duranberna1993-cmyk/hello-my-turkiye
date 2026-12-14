@@ -98,6 +98,7 @@ function hmth_config($scope = null) {
         'image' => $img,
         'alt' => (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt') && HMT_Registry::card_alt($city, 'home', $lang) !== '') ? HMT_Registry::card_alt($city, 'home', $lang) : ($city_name . ($en ? ' cityscape' : ' şehir görünümü')),
         'slogan' => $slogan,
+        'hero_title' => $fields['hero_title'] ?? $city_name,
         'hero_desc' => $fields['hero'] ?? $hp['legacy_home_hero'] ?? '',
         'social' => hmth_local_image($fields,'social_image'),
     );
@@ -180,6 +181,12 @@ function hmth_faq($lang, $scope = null) {
     $kicker = $en ? ($city_upper . ' GUIDE · YOUR QUESTIONS') : ($city_upper . ' REHBERİ · MERAK EDİLENLER');
     $heading = $en ? ('Frequently Asked Questions About ' . $city_name) : ($city_name . ' Hakkında Sık Sorulan Sorular');
     $sub = $en ? ('Practical answers for your first visit to ' . $city_name . '.') : 'Şehre ilk kez gelenlerin en sık merak ettiği bilgileri bir arada bulabilirsiniz.';
+    if (!empty($scope['is_shared'])) {
+        $fields=$scope['province']['homepage']['local_fields'] ?? [];
+        $kicker=$fields['faq_kicker'] ?? $kicker;
+        $heading=$fields['faq_title'] ?? $heading;
+        $sub=$fields['faq_sub'] ?? $sub;
+    }
     $out='<section id="hmth-home-faq" class="hmth-home-faq" aria-labelledby="hmth-faq-heading"><div class="hmth-home-heading"><span class="hmth-home-kicker">'
         .esc_html($kicker).'</span><h2 id="hmth-faq-heading">'.esc_html($heading)
         .'</h2><p>'.esc_html($sub).'</p></div><div class="hmth-faq-grid">';
@@ -200,13 +207,14 @@ function hmth_hero($hero, $config, $lang) {
         if (!$images) $hero = preg_replace_callback('~<header\b[^>]*>~i',static fn($m)=>$m[0].$img,$hero,1);
     }
     $city_name = $config['name'];
+    $hero_title = $config['hero_title'] ?? $city_name;
     $slogan = $config['slogan'];
     $description = $config['hero_desc'];
     $hero = preg_replace_callback(
         '~<span class="hmtip__eyebrow">[^<]*</span>\s*<h[12][^>]*>'.preg_quote($city_name,'~').'</h[12]>\s*<p>[^<]*</p>\s*(<a class="hmtmotion__button" href="#hmtip-profile">[^<]*</a>)~u',
-        static function($match) use ($en, $city_name, $slogan, $description, $login) {
+        static function($match) use ($en, $hero_title, $slogan, $description, $login) {
             return '<span class="hmtip__eyebrow hmt-hero-slogan">'.esc_html($slogan)
-                .'</span><h1 class="hmth-hero-title">'.esc_html($city_name).'</h1><p>'.esc_html($description).'</p><div class="hmt-hero-actions">'.$match[1]
+                .'</span><h1 class="hmth-hero-title">'.esc_html($hero_title).'</h1><p>'.esc_html($description).'</p><div class="hmt-hero-actions">'.$match[1]
                 .($login ? '<a class="hmt-hero-login" href="'.esc_url($login).'">'.esc_html($en ? 'Business Login' : 'İşletme Girişi').'</a>' : '').'</div>';
         },
         $hero, 1, $count

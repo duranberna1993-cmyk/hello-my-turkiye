@@ -139,6 +139,7 @@ final class HMT_IP_Zonguldak_Guide {
     public static function districts($lang, $services, $city = 'zonguldak', $prov = array(), $topic = '') {
         $en = $lang === 'en';
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (string) ($prov[$lang] ?? ucfirst($city));
+        $home_fields = $topic === '' && $city !== 'zonguldak' ? ($prov['homepage']['local_fields'] ?? []) : [];
         $topic = sanitize_key((string) $topic);
         if (in_array($topic, array('holiday_planner', 'hospital', 'hospitals'), true)) {
             $topic = '';
@@ -155,7 +156,7 @@ final class HMT_IP_Zonguldak_Guide {
             foreach ((array) ($prov['homepage']['district_details'] ?? array()) as $d) {
                 if (!is_array($d) || empty($d['name'])) { continue; }
                 $label = $en ? ($d['name_en'] ?? $d['name']) : $d['name'];
-                $rows[] = array($label, $d['destination'] ?? ($d['name'] . ', ' . $city_name), $d['official'] ?? '', $d['tr'] ?? '', $d['en'] ?? '', (array) ($d['topics'] ?? array()));
+                $rows[] = array($label, $d['destination'] ?? ($d['name'] . ', ' . $city_name), $d['official'] ?? '', $d['tr'] ?? '', $d['en'] ?? '', (array) ($d['topics'] ?? array()), $home_fields['district_title_'.md5($d['name'])] ?? $label);
             }
             // A province may have only its district names. Show the real names
             // and directions; never invent a description or an official link.
@@ -179,10 +180,11 @@ final class HMT_IP_Zonguldak_Guide {
             <?php if ($topic === 'about' && !empty($prov['homepage']['about_districts_merged'])) : ?>
                 <span id="hmta-ilceler" aria-hidden="true"></span>
             <?php endif; ?>
-            <h2 class="hmtip__sectiontitle" id="hmt-district-title"><?php echo esc_html($section_title); ?></h2>
-            <p><?php echo esc_html($section_sub); ?></p>
+            <h2 class="hmtip__sectiontitle" id="hmt-district-title"><?php echo esc_html($home_fields['districts_title'] ?? $section_title); ?></h2>
+            <p><?php echo esc_html($home_fields['districts_sub'] ?? $section_sub); ?></p>
             <div class="hmtmotion__district-grid">
-            <?php foreach ($rows as list($name, $destination, $official, $tr, $english, $topic_overrides)) :
+            <?php foreach ($rows as $row) :
+                list($name, $destination, $official, $tr, $english, $topic_overrides) = $row;
                 $card_desc = '';
                 if ($topic !== '' && !empty($topic_overrides[$topic][$en ? 'en' : 'tr'])) {
                     $card_desc = (string) $topic_overrides[$topic][$en ? 'en' : 'tr'];
@@ -196,7 +198,7 @@ final class HMT_IP_Zonguldak_Guide {
                     : ($en ? 'Official website' : 'Resmî Web Sitesi');
             ?>
                 <details class="hmtmotion__district-card">
-                    <summary><h3><?php echo esc_html($name); ?></h3><span aria-hidden="true"></span></summary>
+                    <summary><h3><?php echo esc_html($row[6] ?? $name); ?></h3><span aria-hidden="true"></span></summary>
                     <div class="hmtmotion__district-body">
                         <p><?php echo esc_html($card_desc); ?></p>
                         <div>
@@ -252,7 +254,7 @@ final class HMT_IP_Zonguldak_Guide {
             <?php if ($city === 'zonguldak') { ?>
             <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Make a weekend of it' : sprintf('Hafta sonunu %s’a ayırın', $city_name)); ?></h2>
             <?php } else { ?>
-            <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Weekend itineraries in '.$city_name : sprintf('Hafta sonunu %s ayırın', $destination_name)); ?></h2>
+            <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($prov['homepage']['local_fields']['routes_heading'] ?? ($en ? 'Weekend itineraries in '.$city_name : sprintf('Hafta sonunu %s ayırın', $destination_name))); ?></h2>
             <?php } ?>
             <div class="hmtmotion__district-grid">
                 <?php foreach ($routes as list($title, $title_en, $tr, $english, $destination)) : ?>

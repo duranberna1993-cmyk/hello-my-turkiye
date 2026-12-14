@@ -470,7 +470,11 @@ final class HMT_IP_Motion_City {
             }
             echo '</div>';
         }
-        echo '<h3 class="hmtmotion__banner-title">' . esc_html($en ? 'Plan your next experience' : 'Yolculuğunu planla') . '</h3>';
+        $travel_heading = $en ? 'Plan your next experience' : 'Yolculuğunu planla';
+        if ($province_home && $is_shared && function_exists('hmth_local_fields')) {
+            $travel_heading = hmth_local_fields($city,$lang)['travel_heading'] ?? $travel_heading;
+        }
+        echo '<h3 class="hmtmotion__banner-title">' . esc_html($travel_heading) . '</h3>';
         echo '<div class="hmtmotion__affiliate-banners">';
         $offers = self::city_affiliate_offers($city, $en ? 'en' : 'tr');
         foreach ($offers as $offer) {

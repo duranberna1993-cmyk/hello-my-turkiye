@@ -22,6 +22,7 @@ function home_url($s){return 'https://example.invalid'.$s;}
 function trailingslashit($s){return rtrim($s,'/').'/';}
 function get_page_by_path(){return null;}
 class HMT_Registry {
+    static function capability(){return true;}
     static function province($city){return $GLOBALS['scope']['province'];}
     static function verified_page_id(){return 0;}
     static function upper($s){return strtoupper($s);}
@@ -29,13 +30,13 @@ class HMT_Registry {
 }
 require dirname(__DIR__,3).'/plugins/hmt-zonguldak-home-refine/hmt-zonguldak-home-refine.php';
 function verify($ok,$label){if(!$ok)throw new RuntimeException($label);}
-function save_home($tab,$patch,$hidden=[]){
-    $saved=hmth_local_fields('sample','tr');
-    $keys=hmth_panel_fields('sample','tr',$tab,HMT_Registry::province('sample'),$saved);
+function save_home($tab,$patch,$hidden=[],$lang='tr'){
+    $saved=hmth_local_fields('sample',$lang);
+    $keys=hmth_panel_fields('sample',$lang,$tab,HMT_Registry::province('sample'),$saved);
     verify(!array_diff_key($patch,$keys),'unknown panel field');
     $_POST=['city'=>'sample','hmth_hide'=>$hidden];
     foreach($keys as $k=>$row) $_POST['hmth'][$k]=(string)($patch[$k]??$saved[$k]??'');
-    verify(hmth_panel_save('sample','tr',$tab)['type']==='success','save '.$tab);
+    verify(hmth_panel_save('sample',$lang,$tab)['type']==='success','save '.$tab);
 }
 function page_html($lang,$cta=true){
     $GLOBALS['scope']['lang']=$lang;
@@ -45,6 +46,7 @@ function page_html($lang,$cta=true){
     return $html;
 }
 $scope=['city'=>'sample','lang'=>'tr','root_id'=>11,'is_shared'=>true,'is_zonguldak'=>false,'province'=>['tr'=>'Sample','en'=>'Sample','homepage'=>[]]];
+if(defined('HMT_HOME_FIXTURE_ONLY')) return;
 $empty=page_html('tr');
 verify(!str_contains($empty,'<img') && !str_contains($empty,'Şehri tanıyın'),'empty');
 page_html('tr',false);
