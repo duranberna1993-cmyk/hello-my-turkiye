@@ -83,7 +83,9 @@ function hmth_config($scope = null) {
     if ($img === '' && function_exists('get_the_post_thumbnail_url') && !empty($scope['root_id'])) {
         $featured = (string) get_the_post_thumbnail_url((int) $scope['root_id'], 'full');
     }
-    $img = hmth_local_image($fields,'cover') ?: ($img ?: ($featured ?: ($hp['legacy_home_cover'] ?? '')));
+    // Central cover first, then this province's verified old cover, and only
+    // then the WordPress featured image as a last resort.
+    $img = hmth_local_image($fields,'cover') ?: ($img ?: (($hp['legacy_home_cover'] ?? '') ?: $featured));
     $seo = is_callable(['HMT_Registry_Topic_SEO','values']) ? HMT_Registry_Topic_SEO::values($city,'home',$lang) : [];
     $city_upper = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'upper') ? HMT_Registry::upper($city_name, $lang) : mb_strtoupper($city_name, 'UTF-8');
     $slogan = (string) ($hp['slogan'][$lang] ?? ($en ? ('DISCOVER ' . $city_upper) : ($city_upper . ' REHBERİ')));

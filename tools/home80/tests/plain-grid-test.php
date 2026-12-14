@@ -29,6 +29,11 @@ check(substr_count($html,'class="hmth-story-photo"')===5,'five stories with a re
 check(substr_count($html,'class="hmth-plain-card')===2,'two photo-less stories move to the plain grid');
 check(preg_match('~<div class="hmth-plain-grid">.*hmth-story-culture.*hmth-story-climate.*</div>~s',$html)===1,'plain grid contains the photo-less cards');
 check(strpos($html,'hmth-plain-card"><figure')===false && strpos($html,'hmth-plain-card hmth-plain-card--')!==false,'no empty image box in a plain card');
+check(substr_count($html,'data-priority="1"')===7,'first seven slots are marked as the priority standard');
+$prov['homepage']['local_fields']=['story_city_order'=>0];
+$sorted=hmth_profile_shared('ornek','tr',$prov);
+check(strpos($sorted,'hmth-story-city')!==false && strpos($sorted,'hmth-story-city')<strpos($sorted,'hmth-story-wave'),'panel order moves a photo story to the front');
+unset($prov['homepage']['local_fields']);
 $prov['homepage']['intro']['tr']='Kültür metni.';
 $dedup=hmth_profile_shared('ornek','tr',$prov);
 check(substr_count($dedup,'class="hmth-plain-card')===1,'copy already used in the intro is not repeated as a card');

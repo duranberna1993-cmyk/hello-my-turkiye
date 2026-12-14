@@ -788,7 +788,8 @@ function hmt_dc_cm_records($city, $topic, $provider) {
             // kimlikleri; Zonguldak onaylı fotoğrafları ve shared illerin gerçek
             // varsayılanları renderer ile aynı kaynaktan (hmth_story_photo_slots) okunur.
             foreach ((array) hmth_story_photo_slots($city, 'tr') as $slot) {
-                if (!is_array($slot) || ($slot['id'] ?? '') === '' || ($slot['default_url'] ?? '') === '') { continue; }
+                // No default photo is allowed: the slot must stay selectable so one can be added.
+                if (!is_array($slot) || ($slot['id'] ?? '') === '') { continue; }
                 $key = hmt_dc_cm_editorial_key(hmt_dc_cm_ctx_gallery($city, (string) $slot['id']));
                 if ($key === '' || isset($seen[$key])) { continue; }
                 $seen[$key] = 1;

@@ -136,7 +136,8 @@ function hmth_story_photo_slots($city, $lang = 'tr') {
     $city = sanitize_key((string) $city);
     if ($city === '') { return array(); }
     $prov = $city !== 'zonguldak' && class_exists('HMT_Registry') ? HMT_Registry::province($city) : null;
-    if ($city !== 'zonguldak' && (!is_array($prov) || empty($prov['shared_guide']))) { return array(); }
+    $selected = function_exists('hmth_bulk_home_selected') && hmth_bulk_home_selected($city);
+    if ($city !== 'zonguldak' && (!is_array($prov) || (empty($prov['shared_guide']) && !$selected))) { return array(); }
     $prof_tr = is_array($prov) ? (array) ($prov['profile']['tr'] ?? array()) : array();
     $prof_en = is_array($prov) ? (array) ($prov['profile']['en'] ?? array()) : array();
     $body_keys = array('wave' => 'geography', 'mining' => 'history', 'food' => 'gastronomy', 'factory' => 'economy', 'city' => 'life');
@@ -148,7 +149,7 @@ function hmth_story_photo_slots($city, $lang = 'tr') {
             if (trim((string) ($prof[$spec[0]] ?? '')) === '') { continue; }
             $default = hmth_story_default_photo_url($city, $key);
             if ($default === '') { $default = hmth_story_photo_override_url($city, $key); }
-            if ($default === '') { continue; }
+            // A missing default is not a reason to hide the slot: the panel can add one.
             $slots[] = array('id' => 'hmth-story-' . $key, 'label' => $spec[1], 'default_url' => $default);
         }
         return $slots;
@@ -160,7 +161,6 @@ function hmth_story_photo_slots($city, $lang = 'tr') {
             if (trim((string) ($prof[$body_keys[$key]] ?? '')) === '') { continue; }
         }
         $default = hmth_story_default_photo_url($city, $key);
-        if ($default === '') { continue; }
         $slots[] = array('id' => 'hmth-story-' . $key, 'label' => (string) ($labels[$key] ?? $key), 'default_url' => $default);
     }
     return $slots;
@@ -261,6 +261,15 @@ function hmth_profile_en($profile) {
 }
 
 /**
+ * The first seven slots in the panel order are the priority photo stories.
+ * Ordering is the selection mechanism; no extra data or city rule is added.
+ */
+function hmth_priority_story_keys($prov, $lang, $limit = 7) {
+    $keys = array_keys(hmth_shared_story_specs($prov, $lang));
+    return array_slice($keys, 0, max(1, (int) $limit));
+}
+
+/**
  * Shared_guide 5-story illustrated profile renderer using province registry data & city media.
  */
 function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
@@ -290,6 +299,7 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         return strtolower(preg_replace('/\s+/u', ' ', trim($text)));
     };
     $cards_spec = hmth_shared_story_specs($prov, $lang);
+    $priority = array_flip(hmth_priority_story_keys($prov, $lang));
     $explicit_media = isset($hp['story_media']) && is_array($hp['story_media']);
     $seen_text = array();
     foreach (array($lead, (string) ($hp['intro'][$lang] ?? '')) as $seed) {
@@ -335,7 +345,7 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
     }
     $photo_html = '';
     foreach ($photo_cards as $card) {
-        $photo_html .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($card['style']) . '" id="hmth-story-' . esc_attr($card['key']) . '">'
+        $photo_html .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($card['style']) . (isset($priority[$card['key']]) ? ' hmth-story--priority' : '') . '" id="hmth-story-' . esc_attr($card['key']) . '"' . (isset($priority[$card['key']]) ? ' data-priority="1"' : '') . '>'
             . '<figure class="hmth-story-photo"><img src="' . esc_url($card['image']) . '" alt="' . esc_attr($card['alt']) . '" loading="lazy" decoding="async"><span class="hmth-story-photo-decor" aria-hidden="true"></span></figure>'
             . '<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($card['kicker']) . '</span>'
             . '<h3>' . esc_html($card['heading']) . '</h3>' . $card['paragraphs'] . '</div></article>';
@@ -345,7 +355,7 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
         $plain_html = '<div class="hmth-plain-grid">';
         foreach ($plain_cards as $card) {
             // No empty image box: a later panel photo moves this card to the photo list.
-            $plain_html .= '<article class="hmth-plain-card hmth-plain-card--' . esc_attr($card['style']) . '" id="hmth-story-' . esc_attr($card['key']) . '">'
+            $plain_html .= '<article class="hmth-plain-card hmth-plain-card--' . esc_attr($card['style']) . (isset($priority[$card['key']]) ? ' hmth-plain-card--priority' : '') . '" id="hmth-story-' . esc_attr($card['key']) . '"' . (isset($priority[$card['key']]) ? ' data-priority="1"' : '') . '>'
                 . '<span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($card['kicker']) . '</span>'
                 . '<h3>' . esc_html($card['heading']) . '</h3>' . $card['paragraphs'] . '</article>';
         }

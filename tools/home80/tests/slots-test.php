@@ -10,6 +10,11 @@ function esc_url($v) { return esc_attr($v); }
 function hmt_dc_cm_is_valid_media($id) { return $id===42; }
 function wp_get_attachment_image_url($id, $size) { return 'https://example.invalid/'.$id.'.webp'; }
 function get_option($name,$default) { return $name==='hmt_dc_text_overrides' ? ($GLOBALS['overrides'] ?? []) : $default; }
+class HMT_Registry {
+    public static function province($city) { return $GLOBALS['sharedProv'] ?? null; }
+    public static function card_url($city, $topic) { return ''; }
+    public static function catalog() { return ['provinces' => []]; }
+}
 function check($ok,$label) {
     if (!$ok) { fwrite(STDERR,"FAIL $label\n"); exit(1); }
     echo "OK $label\n";
@@ -32,10 +37,16 @@ foreach (['tr','en'] as $lang) {
         $photos=array_keys(array_filter($images,fn($v,$k)=>preg_match('/^story_.*_image$/D',$k),ARRAY_FILTER_USE_BOTH));
         check(count($titles)===$expected && count($photos)===$expected, "$lang $actual stories / $expected editable slots");
         check(array_map(fn($title)=>substr($title,0,-6).'_image',$titles)===$photos, "$lang paired photo and text IDs");
+        $fields_ok=true;
+        foreach($titles as $titleKey){ $b=substr($titleKey,0,-6); $fields_ok=$fields_ok && isset($texts[$b.'_order'],$images[$b.'_order']); }
+        check($fields_ok, "$lang title, body, photo and order are editable");
         $html=hmth_profile_shared('ornek',$lang,hmth_local_profile($prov,'ornek',$lang));
         check(substr_count($html,'id="hmth-story-')===$actual, "$lang no empty visitor cards");
     }
 }
+$GLOBALS['sharedProv']=['tr'=>'Örnek','en'=>'Example','shared_guide'=>true,'profile'=>['tr'=>['geography'=>'Coğrafya metni.'],'en'=>[]],'homepage'=>['story_media'=>[]]];
+$slots=hmth_story_photo_slots('ornek','tr');
+check(count($slots)>=1 && ($slots[0]['default_url']??'x')==='', 'photo-less story keeps an editable slot');
 $GLOBALS['overrides']=['ornek'=>['home'=>['fields'=>['tr'=>['story_extra-7_image'=>42]]]]];
 $loaded=hmth_local_profile($prov,'ornek','tr');
 check(isset(hmth_shared_story_specs($loaded,'tr')['extra-7']), 'photo-first slot retained');

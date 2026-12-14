@@ -86,6 +86,7 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
         $prefix = 'story_'.$id.'_';
         if ($images) {
             $fields[$prefix.'image'] = [$heading ?: $label,'image'];
+            $fields[$prefix.'order'] = [$label.' · Sıra','order',array_search($id,array_keys($specs),true)+1];
             continue;
         }
         $fields[$prefix.'title'] = [$label.' · Başlık','text',$heading];
@@ -177,6 +178,7 @@ function hmth_panel_form($city,$tab) {
     }
     if (in_array($tab,['texts','images'],true)) {
         echo '<p>En az 7 anlatım alanı düzenlenebilir. Boş başlık veya anlatım ziyaretçiye gösterilmez. Hazır bölümler yediyi geçtiğinde yeni alan açılmaya devam eder.</p>';
+        echo '<p>İlk 7 sıra fotoğraflı tanıtım standardıdır. Bir anlatımı öne almak için sıra numarasını küçültün; fotoğrafı olmayan alan da listede kalır ve sonradan fotoğraf eklenebilir.</p>';
     }
     if ($tab==='design') echo '<p>Opaklık tüm ortak il ana sayfalarında iki dilde kullanılır.</p>';
     else echo '<p>Bu alanlar yalnız seçilen il ve dil için geçerlidir. Boş bırakılan değer kaynağa döner. Yeni satır kayıttan sonra açılır.</p>';
