@@ -711,10 +711,6 @@ function hmt_dc_shop_rewrite($html,$fragment=false) {
         $editorial .= '</div>'.$figure.'</article>';
     }
     $editorial .= '</section>';
-    if (!empty($data['related_rows'])) {
-        $reading .= '<section class="hmtshop-guide hmtshop-reading"><h3>'.($en?'Related guides':'İlgili rehberler').'</h3>'
-            .hmt_dc_shop_items($data['related_rows'],$city,$lang,true).'</section>';
-    }
     $cta_html = $reading.hmt_dc_shop_invitation($scope['name'], $lang, $data['invite'] ?? []);
 
     // Insert opening + (optional top banner) + editorial right before #hmtip-topic-guide

@@ -960,10 +960,14 @@ body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmts
   }
   body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter > figure {
     order:1!important;flex:0 0 40%!important;width:40%!important;
-    height:auto!important;align-self:center!important;
+    height:auto!important;align-self:flex-start!important;
+    margin-top:clamp(17px,1.8vw,26px)!important;
   }
   body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter > .hmtshop-copy {
-    flex:1 1 0%!important;width:auto!important;align-self:center!important;
+    flex:1 1 0%!important;width:auto!important;align-self:flex-start!important;
+  }
+  body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter > .hmtshop-copy > h3:first-child {
+    margin-top:0!important;
   }
 }
 body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter > figure.hmtshop-figure--missing {
