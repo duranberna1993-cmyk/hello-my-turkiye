@@ -501,7 +501,11 @@ final class HMT_Integrated_Pilot_020 {
         $city = get_post_field('post_name', $tr ?: $root);
         if (!$city || !self::province($city) || !self::province_route_root($city, $lang)) { return null; }
         $content = (string) get_post_field('post_content', $root);
-        if (!has_shortcode($content, 'hmt_integrated_province')) { return null; }
+        // A verified shared home renders through this same root even when the
+        // stored page keeps its old HTML instead of the shortcode.
+        $shared_home = function_exists('hmt_dc_renderer_active') && hmt_dc_renderer_active($city, 'home', $lang)
+            && (int) HMT_Registry::verified_page_id($city, $lang) === (int) $root;
+        if (!has_shortcode($content, 'hmt_integrated_province') && !$shared_home) { return null; }
         if ($require_content) {
             $bridge = self::bridge();
             $data = $bridge ? self::topic_data($bridge, $city, $key, $lang, false) : null;
@@ -916,7 +920,7 @@ final class HMT_Integrated_Pilot_020 {
             }
             echo '</div>';
         }
-        $has_shared_districts = $shared && !empty($hp['district_details']);
+        $has_shared_districts = $shared && (!empty($hp['district_details']) || !empty($shared['districts']));
         if ($districts && !$zonguldak_guide && !$has_shared_districts) {
             echo '<h3>' . esc_html($lang === 'en' ? 'Districts' : 'İlçeler') . '</h3><div class="hmtip__districts">';
             foreach (array_slice($districts, 0, 32) as $district) {
@@ -946,7 +950,7 @@ final class HMT_Integrated_Pilot_020 {
         if ($motion) {
             HMT_IP_Motion_City::gallery($intro, $city, $lang, $zonguldak_photos, self::page_link($city, 'places', $lang, $draft_view));
         }
-        if ($zonguldak_guide || $has_shared_districts) {
+        if ($zonguldak_guide || $has_shared_districts || ($shared && !empty($shared['districts']))) {
             HMT_IP_Zonguldak_Guide::districts($lang, $district_services, $city, $shared);
         }
         if ($zonguldak_guide || ($shared && !empty($hp['routes']))) {

@@ -508,7 +508,9 @@ final class HMT_Central_Banner_Pilot {
                 }
             }
         }
-        $prior = self::TOPIC_BUSINESSES[$topic] ?? array_merge(self::DEFAULTS['middle'], self::DEFAULTS['bottom']);
+        $prior = $province === 'zonguldak'
+            ? (self::TOPIC_BUSINESSES[$topic] ?? array_merge(self::DEFAULTS['middle'], self::DEFAULTS['bottom']))
+            : array();
         $loc_terms = get_terms(array('taxonomy'=>'at_biz_dir-location','slug'=>$province,'lang'=>'tr','hide_empty'=>false,'number'=>1));
         $ids = array();
         if (is_array($loc_terms) && !empty($loc_terms[0])) {
@@ -1044,6 +1046,8 @@ final class HMT_Central_Banner_Pilot {
     private static function turkish_suffix($name,$case='ablative') {
         $name=trim((string)$name);
         if ($name==='') return '';
+        $central=array('ablative'=>'dan','locative'=>'da','dative'=>'a','accusative'=>'i','genitive'=>'in');
+        if (function_exists('hmt_tr_locative') && isset($central[$case])) return hmt_tr_locative($name,$central[$case]);
         $lower=function_exists('mb_strtolower')?mb_strtolower($name,'UTF-8'):strtolower($name);
         preg_match_all('/[aeıioöuü]/u',$lower,$found);
         $lastVowel=$found[0]?end($found[0]):'a';
@@ -1776,6 +1780,11 @@ final class HMT_Central_Banner_Pilot {
             echo '</select></label>';
         }
         echo ' <button type="submit" class="button">Grubu Aç / Ara</button></form><p>'.esc_html(sprintf('%d işletme (arama başına en çok 100 sonuç). Kayıtlı atamalar filtre dışında da korunur. İşletme değişirse eski ödeme onayı ve tarihleri devralınmaz. Ücretli ve aylık tanıtım için gerçek ödeme/anlaşma onayı ve iki geçerli tarih gerekir.',count($list))).'</p>';
+        if ($province !== 'turkiye' && class_exists('HMT_Registry_Directory') && method_exists('HMT_Registry_Directory','location_status')) {
+            $local = HMT_Registry_Directory::location_status($province);
+            echo '<p><strong>Yerel Directorist ataması:</strong> '.(int)$local['count'].' yayımlanmış işletme.'
+                .($local['reason'] !== '' ? ' '.esc_html($local['reason']) : '').'</p>';
+        }
         if (!$editable) echo '<div class="notice notice-warning"><p>Bu kapsam salt okunur hazırlık görünümüdür. Tatil Planlayıcı ve henüz etkin olmayan şehirler değiştirilmez.</p></div>';
         echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="hmtcb_pilot_save"><input type="hidden" name="province" value="'.esc_attr($province).'"><input type="hidden" name="topic" value="'.esc_attr($topic).'">';
         wp_nonce_field('hmtcb_pilot_save');

@@ -125,6 +125,26 @@ final class HMT_Registry_Directory {
         );
     }
 
+    /** Read-only local assignment audit for the banner panel. */
+    public static function location_status(string $province): array {
+        if (!HMT_Registry::province($province)) {
+            return array('ok'=>false, 'count'=>0, 'reason'=>'İl Registry’de bulunamadı.');
+        }
+        $scope = self::location_scope($province);
+        if (!$scope) {
+            return array('ok'=>false, 'count'=>0, 'reason'=>'İl için tek bir TR konum kökü doğrulanamadı; vitrin yer tutucu gösterir.');
+        }
+        $query = new WP_Query(array(
+            'post_type' => self::POST_TYPE, 'post_status' => 'publish',
+            'posts_per_page' => 1, 'fields' => 'ids', 'lang' => '',
+            'suppress_filters' => true, 'has_password' => false,
+            'tax_query' => array('relation'=>'AND', self::exclusive_location_query($province)),
+        ));
+        $count = (int) $query->found_posts;
+        return array('ok'=>true, 'count'=>$count,
+            'reason'=>$count ? '' : 'Bu ilde yayımlanmış Directorist işletmesi yok.');
+    }
+
     /** Reject listings whose location assignments include another province. */
     public static function listing_belongs_to(string $province, int $listing_id): bool {
         if (!HMT_Registry::province($province) || get_post_type($listing_id) !== self::POST_TYPE

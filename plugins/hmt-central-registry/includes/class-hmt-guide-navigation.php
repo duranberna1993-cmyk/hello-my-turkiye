@@ -89,10 +89,24 @@ final class HMT_Registry_Guide_Navigation {
                     && HMT_Central_Core::staging_base_path() !== null;
                 $allow_main15 = $staging && HMT_Registry::translation_id($province, $lang) > 0;
                 $physical_urls = [];
-                if ($physical && $allow_main15 && count($config['main']) === 15 && isset($config['main']['shopping'])) {
-                    // Resolve during the main query. Query-string extraction cannot validate physical URLs.
-                    foreach ($config['main'] as $key => $_card) {
-                        $physical_urls[$key] = $key === 'shopping' ? $base : hmt_dc_shop_guide_url($province, $lang, $key);
+                if ($allow_main15 && count($config['main']) === 15 && isset($config['main']['shopping'])) {
+                    if ($physical) {
+                        // Resolve during the main query. Query-string extraction cannot validate physical URLs.
+                        foreach ($config['main'] as $key => $_card) {
+                            $physical_urls[$key] = $key === 'shopping' ? $base : hmt_dc_shop_guide_url($province, $lang, $key);
+                        }
+                    } elseif ($topic === '') {
+                        // The same verified topic pair also serves a shared province home.
+                        foreach ($config['main'] as $key => $_card) {
+                            $id = function_exists('hmth_existing_home_topic_link')
+                                ? hmth_existing_home_topic_link($province, $key, $lang)
+                                : 0;
+                            if (!$id && function_exists('hmt_dc_topic_page_pair')) {
+                                $pair = hmt_dc_topic_page_pair($province, $key);
+                                $id = (int) ($pair[$lang] ?? 0);
+                            }
+                            if ($id && ($url = get_permalink($id))) { $physical_urls[$key] = $url; }
+                        }
                     }
                 }
                 ob_start(static function ($html, $phase) use ($province, $topic, $lang, $base, $staging, $allow_main15, $physical_urls) {
@@ -214,6 +228,25 @@ final class HMT_Registry_Guide_Navigation {
             && $topic !== 'hospitals'
             && count($config['main']) === 15 && isset($config['main']['health']);
         $urls = self::legacy_links($old, $base, $catalogue + ($accept15 ? array('health'=>array()) : array()));
+        $has_verified = static function (string $t) use ($province, $lang): bool {
+            $rec = $t === 'health' && class_exists('HMT_IP_Health_Guide')
+                ? HMT_IP_Health_Guide::data($province, $t, $lang)
+                : apply_filters('hmt_bridge_content', null, $province, $t, $lang);
+            return class_exists('HMT_Integrated_Pilot_020')
+                && HMT_Integrated_Pilot_020::matches_requested_scope($rec, $province, $t, $lang)
+                && HMT_Integrated_Pilot_020::is_publicly_verified($rec)
+                && !empty($rec['content']);
+        };
+        if ($province !== 'zonguldak' && $shared_home && $accept15) {
+            // A shared home always renders the approved 15-card block. Every card
+            // gets a verified target or an explicit pending state; a partial old
+            // menu is not allowed to win just because it had few links.
+            $available = array();
+            foreach ($config['main'] as $key => $_card) { $available[$key] = $has_verified($key); }
+            $urls = self::resolve_card_urls($config['main'], $urls, $physical_urls, $available, $base);
+            $new = self::render($id, $province, $lang, $topic, $config['main'], $urls, $catalogue);
+            return substr_replace($html, $new, $start, $end - $start);
+        }
         $legacy21 = count($urls) === 21 && count(array_diff_key($catalogue, $urls)) === 0;
         $main15 = $accept15 && (
             ($province === 'zonguldak' && count($urls) === 15
@@ -234,15 +267,6 @@ final class HMT_Registry_Guide_Navigation {
             $urls['health'] = add_query_arg('hmt_konu', 'health', $urls['places']);
             $urls[$config['health_resource']] = add_query_arg('hmt_konu', $config['health_resource'], $urls['places']);
         } else {
-            $has_verified = static function (string $t) use ($province, $lang): bool {
-                $rec = $t === 'health' && class_exists('HMT_IP_Health_Guide')
-                    ? HMT_IP_Health_Guide::data($province, $t, $lang)
-                    : apply_filters('hmt_bridge_content', null, $province, $t, $lang);
-                return class_exists('HMT_Integrated_Pilot_020')
-                    && HMT_Integrated_Pilot_020::matches_requested_scope($rec, $province, $t, $lang)
-                    && HMT_Integrated_Pilot_020::is_publicly_verified($rec)
-                    && !empty($rec['content']);
-            };
             if ($main15 && $has_verified('health')) {
                 $urls['health'] = add_query_arg('hmt_konu', 'health', $base);
             } else {
@@ -257,7 +281,7 @@ final class HMT_Registry_Guide_Navigation {
             }
         }
 
-        if ($shared_home && $main15 && function_exists('hmt_dc_topic_page_pair')) {
+        if ($main15 && function_exists('hmt_dc_topic_page_pair')) {
             foreach ($config['main'] as $key=>$_card) {
                 if (!empty($urls[$key])) continue;
                 $child = function_exists('hmth_existing_home_topic_link')
@@ -323,6 +347,25 @@ final class HMT_Registry_Guide_Navigation {
                 return array();
             }
             $urls[$key] = $href;
+        }
+        return $urls;
+    }
+
+    /**
+     * One URL per card, in priority order: the page's own existing link,
+     * a verified physical topic page, then a verified in-root topic route.
+     * A card without a verified target stays empty and renders as pending.
+     */
+    public static function resolve_card_urls(array $cards, array $legacy, array $physical, array $available, string $base): array {
+        $urls = array();
+        foreach ($cards as $key => $_card) {
+            if (!empty($legacy[$key]) && is_string($legacy[$key])) { $urls[$key] = $legacy[$key]; continue; }
+            if (!empty($physical[$key]) && is_string($physical[$key])) { $urls[$key] = $physical[$key]; continue; }
+            if (!empty($available[$key]) && $base !== '') {
+                $urls[$key] = function_exists('add_query_arg')
+                    ? add_query_arg('hmt_konu', $key, $base)
+                    : $base . (strpos($base, '?') === false ? '?' : '&') . 'hmt_konu=' . rawurlencode($key);
+            }
         }
         return $urls;
     }

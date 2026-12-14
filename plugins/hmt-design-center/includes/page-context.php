@@ -127,7 +127,9 @@ function hmt_dc_city_uses_integrated_topic($city) {
 
 /**
  * Real topic page for a province when topics are separate pages.
- * Registry root descendants only; the result is cached per request.
+ * The verified province root is the first source; a reciprocal Polylang
+ * translation of that root's topic is accepted when an English page lives
+ * under a historical parent. Ambiguity is always reported, never guessed.
  */
 function hmt_dc_topic_page_id($city, $topic, $lang = 'tr', &$ambiguous=null) {
     static $cache = array();
@@ -157,6 +159,22 @@ function hmt_dc_topic_page_id($city, $topic, $lang = 'tr', &$ambiguous=null) {
                     // Never select the first of several competing descendants.
                     $cache[$key][$resolved] = isset($cache[$key][$resolved]) ? 0 : $id;
                 }
+            }
+        }
+        // EN pages are often kept under an older EN parent. They are trusted
+        // only through the exact, reciprocal translation of this province's
+        // verified TR topic, never by a numbered slug or a title guess.
+        if ($lang === 'en' && $city !== 'zonguldak' && function_exists('pll_get_post') && function_exists('pll_get_post_language')) {
+            foreach (array_keys(hmt_dc_topic_slug_aliases()) as $resolved) {
+                if (isset($cache[$key][$resolved])) continue;
+                $tr_id = hmt_dc_topic_page_id($city, $resolved, 'tr');
+                if ($tr_id < 1) continue;
+                $en_id = (int) pll_get_post($tr_id, 'en');
+                $en_post = $en_id ? get_post($en_id) : null;
+                if (!$en_post || $en_post->post_type !== 'page' || $en_post->post_status !== 'publish'
+                    || $en_post->post_password !== '' || pll_get_post_language($en_id, 'slug') !== 'en'
+                    || (int) pll_get_post($en_id, 'tr') !== $tr_id) continue;
+                $cache[$key][$resolved] = $en_id;
             }
         }
     }

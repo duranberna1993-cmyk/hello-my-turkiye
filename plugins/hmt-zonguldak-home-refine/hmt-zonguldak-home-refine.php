@@ -241,7 +241,6 @@ function hmth_home_transform($html) {
     if ($editorial !== false) {
         $html=str_replace($profile['text'],$editorial,$html);
     }
-    if (!$middle && $gallery) $html=str_replace($gallery['text'],'',$html);
     if ($middle) {
         $middle_html=$middle['text'];
         $middle_html=preg_replace('~<section\b~','<section id="hmtip-home-showcase"', $middle_html,1);
@@ -347,7 +346,35 @@ function hmth_home_transform($html) {
     $html=str_replace('href="#hmtip-services"','href="#hmtip-home-showcase"',$html);
     $html=preg_replace('~<body\b([^>]*?)class=["\']([^"\']*)["\']~i','<body$1class="$2 hmth-home-live'.($is_zng ? '' : ' hmth-common-home').'"',$html,1,$count);
     if (!$count) return $original;
+    if (!$is_zng) $html=hmth_strip_extra_footers($html);
     return hmth_home_head($html,$c,$lang);
+}
+
+/** Remove any theme footer left after the one shared motion footer. */
+function hmth_strip_extra_footers($html) {
+    if (!preg_match('~<footer\b[^>]*hmtmotion__footer~i', $html)) return $html;
+    $offset = 0; $kept = false;
+    while (preg_match('~<footer\b[^>]*>~i', $html, $m, PREG_OFFSET_CAPTURE, $offset)) {
+        $open = $m[0][0];
+        $start = $m[0][1];
+        if (!$kept && stripos($open, 'hmtmotion__footer') !== false) {
+            $kept = true;
+            $offset = $start + strlen($open);
+            continue;
+        }
+        if (!$kept) { $offset = $start + strlen($open); continue; }
+        $tail = substr($html, $start);
+        if (!preg_match_all('~</?footer\b[^>]*>~i', $tail, $tokens, PREG_OFFSET_CAPTURE)) break;
+        $depth = 0; $end = null;
+        foreach ($tokens[0] as $token) {
+            $depth += stripos($token[0], '</footer') === 0 ? -1 : 1;
+            if ($depth === 0) { $end = $start + $token[1] + strlen($token[0]); break; }
+        }
+        if ($end === null) break;
+        $html = substr($html, 0, $start) . substr($html, $end);
+        $offset = $start;
+    }
+    return $html;
 }
 
 /** Retire the known TR fallback once its markup is present in the response. */

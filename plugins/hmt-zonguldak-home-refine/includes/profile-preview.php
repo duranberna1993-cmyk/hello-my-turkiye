@@ -143,8 +143,9 @@ function hmth_story_photo_slots($city, $lang = 'tr') {
     $labels = hmth_story_photo_labels($lang);
     $slots = array();
     if (is_array($prov) && isset($prov['homepage']['story_media']) && is_array($prov['homepage']['story_media'])) {
+        $prof = $lang === 'en' ? $prof_en : $prof_tr;
         foreach (hmth_shared_story_specs($prov, $lang) as $key => $spec) {
-            if (trim((string) ($prof_tr[$spec[0]] ?? '')) === '' || trim((string) ($prof_en[$spec[0]] ?? '')) === '') { continue; }
+            if (trim((string) ($prof[$spec[0]] ?? '')) === '') { continue; }
             $default = hmth_story_default_photo_url($city, $key);
             if ($default === '') { $default = hmth_story_photo_override_url($city, $key); }
             if ($default === '') { continue; }
@@ -155,7 +156,8 @@ function hmth_story_photo_slots($city, $lang = 'tr') {
     foreach (hmth_story_photo_ids() as $key) {
         if ($city !== 'zonguldak') {
             // hmth_profile_shared yalnız profil gövdesi dolu kartı basar; panel aynısını listeler.
-            if (trim((string) ($prof_tr[$body_keys[$key]] ?? '')) === '' || trim((string) ($prof_en[$body_keys[$key]] ?? '')) === '') { continue; }
+            $prof = $lang === 'en' ? $prof_en : $prof_tr;
+            if (trim((string) ($prof[$body_keys[$key]] ?? '')) === '') { continue; }
         }
         $default = hmth_story_default_photo_url($city, $key);
         if ($default === '') { continue; }

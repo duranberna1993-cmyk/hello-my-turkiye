@@ -38,7 +38,8 @@ final class HMT_IP_Zonguldak_Guide {
     public static function banner($lang, $links, $city = 'zonguldak', $prov = array()) {
         $en = $lang === 'en';
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (string) ($prov[$lang] ?? ucfirst($city));
-        $loc_suffix = $city === 'zonguldak' ? 'Zonguldak’ta' : ($city_name . '’da');
+        $loc_suffix = $city === 'zonguldak' ? 'Zonguldak’ta'
+            : (function_exists('hmt_tr_locative') ? hmt_tr_locative($city_name, 'da') : $city_name . '’da');
         ?>
         <div class="hmtmotion__businessbanner">
             <div>
@@ -138,7 +139,6 @@ final class HMT_IP_Zonguldak_Guide {
     public static function districts($lang, $services, $city = 'zonguldak', $prov = array(), $topic = '') {
         $en = $lang === 'en';
         $city_name = $city === 'zonguldak' ? 'Zonguldak' : (string) ($prov[$lang] ?? ucfirst($city));
-        if ($city === 'bartin' && $city_name === 'Bartin') { $city_name = 'Bartın'; }
         $topic = sanitize_key((string) $topic);
         if (in_array($topic, array('holiday_planner', 'hospital', 'hospitals'), true)) {
             $topic = '';
@@ -156,6 +156,14 @@ final class HMT_IP_Zonguldak_Guide {
                 if (!is_array($d) || empty($d['name'])) { continue; }
                 $label = $en ? ($d['name_en'] ?? $d['name']) : $d['name'];
                 $rows[] = array($label, $d['destination'] ?? ($d['name'] . ', ' . $city_name), $d['official'] ?? '', $d['tr'] ?? '', $d['en'] ?? '', (array) ($d['topics'] ?? array()));
+            }
+            // A province may have only its district names. Show the real names
+            // and directions; never invent a description or an official link.
+            if (!$rows) {
+                foreach ((array) ($prov['districts'] ?? array()) as $name) {
+                    if (!is_string($name) || trim($name) === '') { continue; }
+                    $rows[] = array($name, $name . ', ' . $city_name, '', '', '', array());
+                }
             }
         }
         if (!$rows) { return; }
@@ -235,8 +243,9 @@ final class HMT_IP_Zonguldak_Guide {
         }
         if (!$routes) { return; }
         if (!$en) {
-            $vowel = preg_match('/[eiöü][^aıoueiöü]*$/iu',$city_name) ? 'e' : 'a';
-            $destination_name = $city_name.'’'.(preg_match('/[aıoueiöü]$/iu',$city_name) ? 'y' : '').$vowel;
+            $destination_name = function_exists('hmt_tr_locative')
+                ? hmt_tr_locative($city_name, 'a')
+                : $city_name . '’' . (preg_match('/[eiöü][^aıoueiöü]*$/iu', $city_name) ? 'ye' : 'ya');
         }
         ?>
         <section id="hmtip-routes" class="hmtmotion__routes" aria-labelledby="hmt-routes-title">

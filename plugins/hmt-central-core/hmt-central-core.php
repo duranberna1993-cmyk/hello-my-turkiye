@@ -15,6 +15,7 @@ define('HMT_CENTRAL_CORE_DIR', plugin_dir_path(__FILE__));
 
 require_once HMT_CENTRAL_CORE_DIR . 'core/class-hmt-central-core.php';
 require_once HMT_CENTRAL_CORE_DIR . 'core/class-hmt-core-bridge-adapter.php';
+require_once HMT_CENTRAL_CORE_DIR . 'includes/hmt-tr-text.php';
 
 HMT_Central_Core::boot();
 
@@ -92,43 +93,6 @@ if (!function_exists('hmt_g15_lang')) { function hmt_g15_lang($root=0) {
     if (function_exists('pll_current_language')) { $l=pll_current_language('slug'); if (in_array($l,array('tr','en'),true)) return $l; }
     return 'tr';
 } }
-
-/**
- * Turkish proper-noun locative/ablative/genitive suffix helper.
- * Handles vowel harmony and consonant assimilation (fıstıkçı şahap) for all 81 provinces.
- */
-if (!function_exists('hmt_tr_locative')) {
-    function hmt_tr_locative(string $name, string $case = 'da'): string {
-        $name = trim($name);
-        if ($name === '') { return ''; }
-        $lower = function_exists('mb_strtolower') ? mb_strtolower($name, 'UTF-8') : strtolower($name);
-        $chars = preg_split('//u', $lower, -1, PREG_SPLIT_NO_EMPTY);
-        if (!$chars) { return $name . '’da'; }
-        $last_char = end($chars);
-        $hard_consonants = array('f','s','t','k','ç','ş','h','p');
-        $hard = in_array($last_char, $hard_consonants, true);
-        $back_vowels = array('a','ı','o','u');
-        $front_vowels = array('e','i','ö','ü');
-        $last_vowel = 'a';
-        for ($i = count($chars) - 1; $i >= 0; $i--) {
-            if (in_array($chars[$i], $back_vowels, true) || in_array($chars[$i], $front_vowels, true)) {
-                $last_vowel = $chars[$i];
-                break;
-            }
-        }
-        $front = in_array($last_vowel, $front_vowels, true);
-        if ($case === 'dan') {
-            return $name . '’' . ($hard ? 't' : 'd') . ($front ? 'en' : 'an');
-        }
-        if ($case === 'in') {
-            $ends_vowel = in_array($last_char, array_merge($back_vowels, $front_vowels), true);
-            $buf = $ends_vowel ? 'n' : '';
-            $v_map = array('a'=>'ı','ı'=>'ı','e'=>'i','i'=>'i','o'=>'u','u'=>'u','ö'=>'ü','ü'=>'ü');
-            return $name . '’' . $buf . ($v_map[$last_vowel] ?? 'ı') . 'n';
-        }
-        return $name . '’' . ($hard ? 't' : 'd') . ($front ? 'e' : 'a');
-    }
-}
 
 /**
  * Unified scope resolver for BOTH Zonguldak (#6984/#6985) and any verified shared_guide province.
