@@ -1,5 +1,7 @@
 # Hello My Türkiye — OpenCode teknik devir raporu
 
+**OpenCode için güncel başlangıç kaynağı (20:59 sonrası): [handoff/hmt-home80-staging-20261214 · 6af68f6](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/6af68f63666b1e4b08fa0cde2cd6a0c03a18192a).** Son birleşik staging paketindeki 12 il ana sayfası dosyası SHA-256 manifesti ve kurulum çıktısıyla, ardından GitHub dosya kimlikleriyle doğrulandı; 3532af5’e göre 11 dosya farklı, biri aynı. Bu yalnız il ana sayfası çalışmalarının kaynak tabanıdır, bütün staging’in birebir kopyası değildir. Staging’in 80 il seçimi WordPress ayarıdır; bu commit onu değiştirmez. Başlanmış OpenCode çalışmalarını silme, karşılaştırıp bu kaynak üzerine taşı.
+
 Durum: **14 Aralık 2026, 20:30 Türkiye saati. Yalnız staging.** Bu rapor bir kurulum paketi değildir. Canlıda işlem ve sayfa silme yapılmadı. Kredi tasarrufu: mevcut kanıtı kullan, geçmişte geçen testleri sebepsiz tekrarlama; önce ölç, sonra tek merkezi düzeltme hazırla.
 
 ## 1. İstenen sonuç
