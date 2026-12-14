@@ -74,3 +74,12 @@ $bilingual=<<<'HTML'
 HTML;
 check(count(hmth_extract_existing_home($bilingual,'Bolu','en')['stories']??[])===1,'same-language card read');
 check(hmth_extract_existing_home($bilingual,'Bartın','tr')===[],'wrong city identity rejected');
+
+// 6. A background image declared in embedded CSS is still this card's photo.
+$cssCard=<<<'HTML'
+<div><section class="hero"><h1>Bolu</h1><p>Giriş.</p></section>
+<style>.kart-foto{background-image:url('/wp-content/uploads/kart.jpg')}</style>
+<article class="place-card"><div class="kart-foto"></div><h3>CSS Kart</h3><p>Bu kartın açıklaması yeterince uzundur.</p></article></div>
+HTML;
+$cssData=hmth_extract_existing_home($cssCard,'Bolu','tr');
+check((array_values($cssData['stories'])[0][2]??'')==='https://staging.hellomyturkiye.com/wp-content/uploads/kart.jpg','embedded CSS background stays with its card');

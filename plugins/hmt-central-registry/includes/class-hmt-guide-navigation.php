@@ -206,7 +206,7 @@ final class HMT_Registry_Guide_Navigation {
             $root = HMT_Registry::verified_page_id($province, $lang);
             $root_url = $root ? get_permalink($root) : '';
             if ($root_url) {
-                foreach (self::legacy_links($old, $root_url, $config['main']) as $key => $href) {
+                foreach (self::legacy_links($old, $root_url, $config['main'], $province, $lang) as $key => $href) {
                     if ($physical_urls[$key] === '' && $href === add_query_arg('hmt_konu', $key, $root_url)) {
                         $physical_urls[$key] = $href;
                     }
@@ -227,7 +227,7 @@ final class HMT_Registry_Guide_Navigation {
         $accept15 = $allow_main15 && ($province === 'zonguldak' || $is_shared)
             && $topic !== 'hospitals'
             && count($config['main']) === 15 && isset($config['main']['health']);
-        $urls = self::legacy_links($old, $base, $catalogue + ($accept15 ? array('health'=>array()) : array()));
+        $urls = self::legacy_links($old, $base, $catalogue + ($accept15 ? array('health'=>array()) : array()), $province, $lang);
         $has_verified = static function (string $t) use ($province, $lang): bool {
             $rec = $t === 'health' && class_exists('HMT_IP_Health_Guide')
                 ? HMT_IP_Health_Guide::data($province, $t, $lang)
@@ -325,28 +325,60 @@ final class HMT_Registry_Guide_Navigation {
         return null;
     }
 
-    private static function legacy_links(string $html, string $base, array $catalogue): array {
+    private static function legacy_links(string $html, string $base, array $catalogue,
+        string $province = '', string $lang = ''): array {
         $expected = wp_parse_url($base);
         $tags = new WP_HTML_Tag_Processor($html);
         $urls = array();
+        $same_origin = static function (array $url) use ($expected): bool {
+            return ($url['scheme'] ?? '') === ($expected['scheme'] ?? '')
+                && ($url['host'] ?? '') === ($expected['host'] ?? '')
+                && ($url['port'] ?? null) === ($expected['port'] ?? null)
+                && rtrim($url['path'] ?? '', '/') === rtrim($expected['path'] ?? '', '/');
+        };
         while ($tags->next_tag('A')) {
             $href = $tags->get_attribute('href');
             $url = is_string($href) ? wp_parse_url($href) : false;
-            if (!$url || !isset($url['query'])) {
+            if (!$url) {
                 continue;
             }
-            parse_str($url['query'], $query);
-            $key = $query['hmt_konu'] ?? null;
-            if (!is_string($key) || !isset($catalogue[$key])) {
+            if (isset($url['query'])) {
+                parse_str($url['query'], $query);
+                $key = $query['hmt_konu'] ?? null;
+                if (!is_string($key) || !isset($catalogue[$key])) {
+                    continue;
+                }
+                if (isset($urls[$key]) || !$same_origin($url)) {
+                    return array();
+                }
+                $urls[$key] = $href;
                 continue;
             }
-            if (isset($urls[$key]) || ($url['scheme'] ?? '') !== ($expected['scheme'] ?? '')
-                || ($url['host'] ?? '') !== ($expected['host'] ?? '')
-                || ($url['port'] ?? null) !== ($expected['port'] ?? null)
-                || rtrim($url['path'] ?? '', '/') !== rtrim($expected['path'] ?? '', '/')) {
-                return array();
+            // A real physical topic link in the old menu is evidence too, but only
+            // under this province's own verified root and the same language.
+            $root_path = rtrim((string) ($expected['path'] ?? ''), '/');
+            $path = rtrim((string) ($url['path'] ?? ''), '/');
+            $same_host = ($url['scheme'] ?? '') === ($expected['scheme'] ?? '')
+                && ($url['host'] ?? '') === ($expected['host'] ?? '')
+                && ($url['port'] ?? null) === ($expected['port'] ?? null);
+            $under_root = $root_path !== '' && ($path === $root_path || strpos($path . '/', $root_path . '/') === 0);
+            if ($province === '' || $lang === '' || !$same_host || !$under_root
+                || !function_exists('url_to_postid') || !function_exists('pll_get_post_language')
+                || !function_exists('get_post_ancestors')) {
+                continue;
             }
-            $urls[$key] = $href;
+            $id = (int) url_to_postid($href);
+            if ($id < 1 || pll_get_post_language($id, 'slug') !== $lang) {
+                continue;
+            }
+            $root = class_exists('HMT_Registry') ? (int) HMT_Registry::verified_page_id($province, $lang) : 0;
+            if ($root < 1 || !in_array($root, array_map('intval', get_post_ancestors($id)), true)) {
+                continue;
+            }
+            $topic = hmt_dc_topic_from_slug((string) get_post_field('post_name', $id));
+            if ($topic !== '' && isset($catalogue[$topic]) && !isset($urls[$topic])) {
+                $urls[$topic] = $href;
+            }
         }
         return $urls;
     }

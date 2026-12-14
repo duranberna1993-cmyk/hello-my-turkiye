@@ -410,6 +410,28 @@ function hmth_existing_image_for_city($url, $city, $prov = []) {
     }
     return $url;
 }
+/** Background image declared in an embedded style rule for this card's own class. */
+function hmth_existing_css_image($x, $doc, $node, $city_name, $prov = []) {
+    if (!$node instanceof DOMElement) return '';
+    $subjects = array($node);
+    foreach ($x->query('.//*[@class]', $node) as $child) $subjects[] = $child;
+    foreach ($x->query('//style') as $style) {
+        if (!preg_match_all('~([^{}]+)\{([^{}]*)\}~s', $style->textContent, $blocks, PREG_SET_ORDER)) continue;
+        foreach ($blocks as $block) {
+            foreach ($subjects as $subject) {
+                $classes = array_filter(preg_split('/\s+/', trim($subject->getAttribute('class'))));
+                foreach ($classes as $class) {
+                    if (!preg_match('~\.' . preg_quote($class, '~') . '(?![\w-])~', $block[1])) continue;
+                    $image = $doc->createElement('span');
+                    $image->setAttribute('style', $block[2]);
+                    $url = hmth_existing_image($image);
+                    if ($url !== '') return hmth_existing_image_for_city($url, $city_name, $prov);
+                }
+            }
+        }
+    }
+    return '';
+}
 function hmth_existing_text($value,$max=12000) {
     $value=html_entity_decode((string)$value,ENT_QUOTES | ENT_HTML5,'UTF-8');
     $value=preg_replace('/[ \t\r\f\v]+/u',' ',wp_strip_all_tags($value));
@@ -451,6 +473,7 @@ function hmth_existing_card($x, $node, $lang, $city_name, $prov = []) {
             if ($image !== '') break;
         }
     }
+    if ($image === '') $image = hmth_existing_css_image($x, $node->ownerDocument, $node, $city_name, $prov);
     $image = hmth_existing_image_for_city($image, $city_name, $prov);
     return [$title, $body, $image];
 }
@@ -601,6 +624,7 @@ function hmth_extract_existing_home($html,$city_name,$lang,$prov=[]) {
         $image='';
         if($image=hmth_existing_image($node)){}
         else foreach($x->query('.//img | .//*[@style or @background]', $node) as $candidate){ if($image=hmth_existing_image($candidate)) break; }
+        if($image==='') $image=hmth_existing_css_image($x,$doc,$node,$city_name,$prov);
         $out['stories']['legacy-'.sanitize_key($m[1])]=[$title,$body,hmth_existing_image_for_city($image,$city_name,$prov)];
     }
     // Static cards in any existing city home; photo and copy stay on the same card.
@@ -712,6 +736,17 @@ function hmth_existing_home_topic_link($city,$topic,$lang) {
     if (!function_exists('hmt_dc_topic_page_pair')) return 0;
     $pair=hmt_dc_topic_page_pair($city,$topic);
     $id=(int)($pair[$lang]??0);
+    // A single unambiguous EN page under this EN root is a real target even
+    // when the TR pair is missing. Several numbered pages are never guessed.
+    if (!$id && $lang==='en' && function_exists('hmt_dc_topic_page_id') && function_exists('get_post_ancestors')) {
+        $ambiguous=null;
+        $en=hmt_dc_topic_page_id($city,$topic,'en',$ambiguous);
+        $root=(int)HMT_Registry::verified_page_id($city,'en');
+        $post=$en?get_post($en):null;
+        if ($en && !$ambiguous && $root && $post && $post->post_type==='page' && $post->post_status==='publish'
+            && $post->post_password==='' && pll_get_post_language($en,'slug')==='en'
+            && in_array($root,array_map('intval',get_post_ancestors($en)),true)) $id=$en;
+    }
     if ($id || $lang!=='en' || !hmth_bulk_home_selected($city) || empty($pair['tr'])
         || !function_exists('get_post_ancestors')) return $id;
     // Duplicate English slugs are never guessed: use the reciprocal translation

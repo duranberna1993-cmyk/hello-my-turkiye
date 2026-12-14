@@ -79,7 +79,11 @@ function hmth_config($scope = null) {
         $img = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
     }
     $fields = $hp['local_fields'] ?? [];
-    $img = hmth_local_image($fields,'cover') ?: ($img ?: ($hp['legacy_home_cover'] ?? ''));
+    $featured = '';
+    if ($img === '' && function_exists('get_the_post_thumbnail_url') && !empty($scope['root_id'])) {
+        $featured = (string) get_the_post_thumbnail_url((int) $scope['root_id'], 'full');
+    }
+    $img = hmth_local_image($fields,'cover') ?: ($img ?: ($featured ?: ($hp['legacy_home_cover'] ?? '')));
     $seo = is_callable(['HMT_Registry_Topic_SEO','values']) ? HMT_Registry_Topic_SEO::values($city,'home',$lang) : [];
     $city_upper = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'upper') ? HMT_Registry::upper($city_name, $lang) : mb_strtoupper($city_name, 'UTF-8');
     $slogan = (string) ($hp['slogan'][$lang] ?? ($en ? ('DISCOVER ' . $city_upper) : ($city_upper . ' REHBERİ')));
@@ -238,6 +242,15 @@ function hmth_home_transform($html) {
     } else {
         $editorial = hmth_profile_shared($city, $lang, (array)$scope['province'], $profile['text']);
     }
+    $film='';
+    if (!$is_zng && is_string($editorial)) {
+        // The video is its own section after the invitation, not part of the intro.
+        $filmNode=hmth_find($editorial,'article','id=["\']hmth-profile-film["\']');
+        if ($filmNode) {
+            $film=$filmNode['text'];
+            $editorial=substr($editorial,0,$filmNode['start']).substr($editorial,$filmNode['end']);
+        }
+    }
     if ($editorial !== false) {
         $html=str_replace($profile['text'],$editorial,$html);
     }
@@ -336,7 +349,7 @@ function hmth_home_transform($html) {
             $html=str_replace('</head>',$css.'</head>',$html);
         }
     } else {
-        $html=substr($html,0,$at)."\n".$faq_html."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
+        $html=substr($html,0,$at)."\n".$faq_html."\n".$film."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
         $design=function_exists('hmt_dc_effective_design') ? hmt_dc_effective_design('home',$city)['profile'] : [];
         $color=sanitize_hex_color($design['accent'] ?? '') ?: '#A3263A';
         $opacity=min(100,absint(hmth_local_fields('_shared','design')['shade'] ?? 18));

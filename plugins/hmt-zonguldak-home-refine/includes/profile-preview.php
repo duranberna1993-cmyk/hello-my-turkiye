@@ -285,14 +285,27 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
     if ($lead === '') {
         $lead = (string) ($hp['intro'][$lang] ?? '');
     }
+    $norm = static function ($text) {
+        $text = function_exists('remove_accents') ? remove_accents((string) $text) : (string) $text;
+        return strtolower(preg_replace('/\s+/u', ' ', trim($text)));
+    };
     $cards_spec = hmth_shared_story_specs($prov, $lang);
     $explicit_media = isset($hp['story_media']) && is_array($hp['story_media']);
-    $stories = '';
+    $seen_text = array();
+    foreach (array($lead, (string) ($hp['intro'][$lang] ?? '')) as $seed) {
+        if (trim((string) $seed) !== '') { $seen_text[$norm($seed)] = true; }
+    }
+    $photo_cards = array();
+    $plain_cards = array();
     foreach ($cards_spec as $style_key => $spec) {
         list($pkey, $kicker, $heading, $media_topic) = $spec;
         $body = trim((string) ($hp['local_fields']['story_'.$style_key.'_body'] ?? $prof[$pkey] ?? ''));
         if ($body === '' || $heading === '') { continue; }
-        $img_url = hmth_local_image($hp['local_fields'] ?? [],'story_'.$style_key.'_image') ?: hmth_story_photo_override_url($city, $style_key);
+        $body_key = $norm($body);
+        // The same copy never appears in the intro, the photo list and the plain grid.
+        if (isset($seen_text[$body_key])) { continue; }
+        $seen_text[$body_key] = true;
+        $img_url = hmth_local_image($hp['local_fields'] ?? array(),'story_'.$style_key.'_image') ?: hmth_story_photo_override_url($city, $style_key);
         if ($img_url === '' && !empty($hp['legacy_story_images'][$style_key])) {
             $img_url = $hp['legacy_story_images'][$style_key];
         }
@@ -310,32 +323,46 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
                 : '';
             if ($img_alt === '') { $img_alt = $city_name . ' — ' . $kicker; }
         }
-        $img_tag = $img_url !== ''
-            ? '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($img_alt) . '" loading="lazy" decoding="async">'
-            : '';
         $paragraphs = '';
         foreach (preg_split('/\R\s*\R/u', $body) ?: array($body) as $para) {
             $para = trim($para);
             if ($para !== '') { $paragraphs .= '<p>' . esc_html($para) . '</p>'; }
         }
-        $text_only = $img_url === '';
         $visual_style = array('culture' => 'food', 'climate' => 'wave', 'architecture' => 'mining')[$style_key] ?? $style_key;
-        $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($visual_style) . '" id="hmth-story-' . esc_attr($style_key) . '"' . ($text_only ? ' style="display:block;min-width:0"' : '') . '>'
-            . ($text_only ? '' : '<figure class="hmth-story-photo">' . $img_tag . '<span class="hmth-story-photo-decor" aria-hidden="true"></span></figure>')
-            . '<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($kicker) . '</span>'
-            . '<h3>' . esc_html($heading) . '</h3>' . $paragraphs . '</div></article>';
+        $card = array('key' => $style_key, 'kicker' => $kicker, 'heading' => $heading,
+            'paragraphs' => $paragraphs, 'image' => $img_url, 'alt' => $img_alt, 'style' => $visual_style);
+        if ($img_url !== '') { $photo_cards[] = $card; } else { $plain_cards[] = $card; }
+    }
+    $photo_html = '';
+    foreach ($photo_cards as $card) {
+        $photo_html .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($card['style']) . '" id="hmth-story-' . esc_attr($card['key']) . '">'
+            . '<figure class="hmth-story-photo"><img src="' . esc_url($card['image']) . '" alt="' . esc_attr($card['alt']) . '" loading="lazy" decoding="async"><span class="hmth-story-photo-decor" aria-hidden="true"></span></figure>'
+            . '<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($card['kicker']) . '</span>'
+            . '<h3>' . esc_html($card['heading']) . '</h3>' . $card['paragraphs'] . '</div></article>';
+    }
+    $plain_html = '';
+    if ($plain_cards) {
+        $plain_html = '<div class="hmth-plain-grid">';
+        foreach ($plain_cards as $card) {
+            // No empty image box: a later panel photo moves this card to the photo list.
+            $plain_html .= '<article class="hmth-plain-card hmth-plain-card--' . esc_attr($card['style']) . '" id="hmth-story-' . esc_attr($card['key']) . '">'
+                . '<span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($card['kicker']) . '</span>'
+                . '<h3>' . esc_html($card['heading']) . '</h3>' . $card['paragraphs'] . '</article>';
+        }
+        $plain_html .= '</div>';
     }
     // An incomplete profile still belongs to the shared home.
-    if (!$stories && !$lead) $lead = $en ? 'City information is being prepared.' : 'Şehir bilgileri hazırlanıyor.';
+    if ($photo_html === '' && $plain_html === '' && $lead === '') $lead = $en ? 'City information is being prepared.' : 'Şehir bilgileri hazırlanıyor.';
     $section_title = $en ? ('Get to know ' . $city_name) : ('Şehri tanıyın');
     $extra_intro = '';
-    foreach ([$hp['intro'][$lang] ?? '', $hp['facts']['population']['text'][$lang] ?? ''] as $paragraph) {
-        if (is_string($paragraph) && trim($paragraph) !== '' && $paragraph !== $lead) {
-            $extra_intro .= '<p class="hmtmotion__lead">' . esc_html($paragraph) . '</p>';
-        }
+    $population = (string) ($hp['facts']['population']['text'][$lang] ?? '');
+    if ($population !== '' && $population !== $lead) {
+        $extra_intro = '<p class="hmtmotion__lead">' . esc_html($population) . '</p>';
     }
+    $stories_html = $photo_html !== '' ? '<div class="hmth-stories">' . $photo_html . '</div>' : '';
     return '<section id="hmtip-profile" class="hmtip__profile hmth-home-profile" aria-labelledby="hmth-profile-title">'
         . '<div class="hmth-profile-intro"><span class="hmth-profile-decor" aria-hidden="true"></span>'
         . '<h2 id="hmth-profile-title" class="hmtip__sectiontitle hmth-profile-title">' . esc_html($section_title) . '</h2>'
-        . '<p class="hmtmotion__lead">' . esc_html($lead) . '</p>' . $extra_intro . '</div><div class="hmth-stories">' . $stories . '</div>' . hmth_shared_profile_video($hp, $lang) . '</section>';
+        . ($lead !== '' ? '<p class="hmtmotion__lead">' . esc_html($lead) . '</p>' : '') . $extra_intro . '</div>'
+        . $stories_html . $plain_html . hmth_shared_profile_video($hp, $lang) . '</section>';
 }
