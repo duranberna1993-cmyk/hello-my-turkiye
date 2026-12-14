@@ -35,7 +35,7 @@ foreach (['tr','en'] as $lang) {
         $images=hmth_panel_fields('ornek',$lang,'images',$prov,$saved);
         $titles=array_keys(array_filter($texts,fn($v,$k)=>preg_match('/^story_.*_title$/D',$k),ARRAY_FILTER_USE_BOTH));
         $photos=array_keys(array_filter($images,fn($v,$k)=>preg_match('/^story_.*_image$/D',$k),ARRAY_FILTER_USE_BOTH));
-        check(count($titles)===$expected && count($photos)===$expected, "$lang $actual stories / $expected editable slots");
+        check(count($titles)===$expected+1 && count($photos)===$expected+1, "$lang $actual stories / $expected editable slots plus add row");
         check(array_map(fn($title)=>substr($title,0,-6).'_image',$titles)===$photos, "$lang paired photo and text IDs");
         $fields_ok=true;
         foreach($titles as $titleKey){ $b=substr($titleKey,0,-6); $fields_ok=$fields_ok && isset($texts[$b.'_order'],$images[$b.'_order']); }

@@ -18,8 +18,8 @@ class HMT_Registry {
     public static function card_alt($city,$topic,$lang){ return 'Alt '.$topic; }
     public static function province($city){ return null; }
 }
-require '/workspace/plugins/hmt-zonguldak-home-refine/includes/profile-preview.php';
-require '/workspace/plugins/hmt-zonguldak-home-refine/includes/home-fields.php';
+require dirname(__DIR__,3).'/plugins/hmt-zonguldak-home-refine/includes/profile-preview.php';
+require dirname(__DIR__,3).'/plugins/hmt-zonguldak-home-refine/includes/home-fields.php';
 
 // Empty province: seven real areas still exist, with no invented copy.
 $empty=['tr'=>'Boş','en'=>'Empty','homepage'=>[]];
@@ -32,9 +32,9 @@ $emptyPanelProv=$empty;
 $emptyTexts=hmth_panel_fields('bos','tr','texts',$emptyPanelProv,[]);
 $emptyImages=hmth_panel_fields('bos','tr','images',$emptyPanelProv,[]);
 foreach(['title','body','official','order'] as $field){
-    check(count(array_filter(array_keys($emptyTexts),fn($k)=>preg_match('~^story_.*_'.$field.'$~',$k)))===7,"panel has seven $field fields");
+    check(count(array_filter(array_keys($emptyTexts),fn($k)=>preg_match('~^story_.*_'.$field.'$~',$k)))===8,"panel has seven $field fields and an add row");
 }
-check(count(array_filter(array_keys($emptyImages),fn($k)=>preg_match('~^story_.*_image$~',$k)))===7,'panel has seven image fields');
+check(count(array_filter(array_keys($emptyImages),fn($k)=>preg_match('~^story_.*_image$~',$k)))===8,'panel has seven image fields and an add row');
 
 // Full province: eight entries, the first seven are fixed, the eighth is a plain card.
 $prov=['tr'=>'Örnek','en'=>'Example','districts'=>['Birinci','İkinci'],'profile'=>['tr'=>[
@@ -64,5 +64,22 @@ check(substr_count($dedup,'Kültür metni.')===1,'copy already used in the intro
 check(strpos($dedup,'hmth-story-culture')!==false,'duplicate still keeps its fixed identity');
 
 // The alternating photo layout is gone from the shared stylesheet.
-$css=file_get_contents('/workspace/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css');
+$css=file_get_contents(dirname(__DIR__,3).'/plugins/hmt-zonguldak-home-refine/assets/hmth-home-preview.css');
 check(strpos($css,'.hmth-story:nth-child(even) .hmth-story-photo{order')===false,'no alternating photo side rule');
+
+// A partial photo row must never be filled by a text-only card.
+foreach (['tr','en'] as $lang) {
+    $sample = $empty;
+    for ($i=1; $i<=17; $i++) {
+        $sample['homepage']['local_fields']["story_extra-{$i}_title"] = "Title $i";
+        if ($i%2) $sample['homepage']['legacy_story_images']["extra-$i"] = "https://images.example/$i.jpg";
+    }
+    $mixed = hmth_profile_shared('sample',$lang,$sample);
+    check(substr_count($mixed,'data-fixed="1"')===7,"$lang seven fixed slots");
+    preg_match_all('~data-story-group="(photo|text)">(.*?</article>)</div>~s',$mixed,$groups);
+    check($groups[1]===['photo','text'],"$lang separate grids in order");
+    foreach ([[9,11,13,15,17],[8,10,12,14,16]] as $index=>$expected) {
+        preg_match_all('~id="hmth-story-extra-(\d+)"~',$groups[2][$index],$ids);
+        check(array_map('intval',$ids[1])===$expected && substr_count($groups[2][$index],'<img')===($index ? 0 : 5),"$lang stable group $index");
+    }
+}

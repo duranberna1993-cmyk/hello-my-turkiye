@@ -89,7 +89,6 @@ function hmth_config($scope = null) {
     $seo = is_callable(['HMT_Registry_Topic_SEO','values']) ? HMT_Registry_Topic_SEO::values($city,'home',$lang) : [];
     $city_upper = class_exists('HMT_Registry') && method_exists('HMT_Registry', 'upper') ? HMT_Registry::upper($city_name, $lang) : mb_strtoupper($city_name, 'UTF-8');
     $slogan = (string) ($hp['slogan'][$lang] ?? ($en ? ('DISCOVER ' . $city_upper) : ($city_upper . ' REHBERİ')));
-    $hero_desc = (string) ($hp['intro'][$lang] ?? $seo_desc);
     return array(
         'city' => $city,
         'name' => $city_name,
@@ -99,7 +98,7 @@ function hmth_config($scope = null) {
         'image' => $img,
         'alt' => (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt') && HMT_Registry::card_alt($city, 'home', $lang) !== '') ? HMT_Registry::card_alt($city, 'home', $lang) : ($city_name . ($en ? ' cityscape' : ' şehir görünümü')),
         'slogan' => $slogan,
-        'hero_desc' => $fields['hero'] ?? (($hp['legacy_home_hero'] ?? '') ?: $hero_desc),
+        'hero_desc' => $fields['hero'] ?? $hp['legacy_home_hero'] ?? '',
         'social' => hmth_local_image($fields,'social_image'),
     );
 }
@@ -222,7 +221,8 @@ function hmth_home_transform($html) {
     $is_zng = $scope['is_zonguldak'];
     $en = $lang === 'en';
     if (!is_string($html) || strpos($html,'hmtip--motion')===false || strpos($html,'</head>')===false) return $html;
-    if (strpos($html,'id="hmth-home-faq"')!==false) return $html;
+    if ($is_zng && strpos($html,'id="hmth-home-faq"')!==false) return $html;
+    if (!$is_zng && strpos($html,'class="hmtip__profile hmth-home-profile"')!==false) return $html;
     $original=$html;
     $gallery=hmth_find($html,'section','id=["\']hmtip-photos["\']');
     $middle=hmth_find($html,'section',hmth_css_class('hmtcb-zone--middle'));
@@ -236,13 +236,17 @@ function hmth_home_transform($html) {
     if ($is_zng) {
         if (!$gallery || !$middle || !$bottom || (!$en && (!$commercial || !$needs)) || !$hero || !$cta || !$footer || !$profile) return $original;
     } else {
-        if (!$hero || !$cta || !$footer || !$profile) return $original;
+        if (!$profile) return $original;
+        // Keep the shared profile even if another plugin changes an unrelated
+        // shell anchor. Leave the rest of that response intact in this case.
+        $editorial = hmth_profile_shared($city, $lang, (array)$scope['province'], $profile['text']);
+        $original = substr_replace($html,$editorial,$profile['start'],$profile['end']-$profile['start']);
+        $original = preg_replace('~<body\b([^>]*?)class=(["\x27])~i','$0hmth-home-live hmth-common-home ', $original,1);
+        if (!$hero || !$cta || !$footer || strpos($html,'id="hmth-home-faq"')!==false) return $original;
     }
     $c=hmth_config($scope);
     if ($is_zng) {
         $editorial = $en ? hmth_profile_en($profile['text']) : hmth_profile_html();
-    } else {
-        $editorial = hmth_profile_shared($city, $lang, (array)$scope['province'], $profile['text']);
     }
     $film='';
     if (!$is_zng && is_string($editorial)) {
@@ -351,7 +355,7 @@ function hmth_home_transform($html) {
             $html=str_replace('</head>',$css.'</head>',$html);
         }
     } else {
-        $html=substr($html,0,$at)."\n".$faq_html."\n".$film."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
+        $html=substr($html,0,$at)."\n".$film."\n".$faq_html."\n".$bottom_html."\n".$topics['text']."\n".substr($html,$at);
         $design=function_exists('hmt_dc_effective_design') ? hmt_dc_effective_design('home',$city)['profile'] : [];
         $color=sanitize_hex_color($design['accent'] ?? '') ?: '#A3263A';
         $opacity=min(100,absint(hmth_local_fields('_shared','design')['shade'] ?? 18));

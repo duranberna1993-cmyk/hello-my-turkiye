@@ -14,7 +14,7 @@ function hmth_local_profile($prov, $city, $lang) {
     $prov = hmth_existing_home_profile($prov,$city,$lang);
     $values = hmth_local_fields($city, $lang);
     $hp = &$prov['homepage'];
-    foreach (['intro','slogan'] as $key) {
+    foreach (['intro','slogan','heading'] as $key) {
         if (isset($values[$key])) $hp[$key][$lang] = $values[$key];
     }
     foreach (['title','description','source_label'] as $key) {
@@ -74,21 +74,28 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
     $fields = $images ? ['cover'=>['Kapak','image']] : [
         'heading'=>['Tanıtım başlığı','text',$hp['heading'][$lang] ?? ''],
         'slogan'=>['Slogan','text',$hp['slogan'][$lang] ?? ''],
-        'hero'=>['Kapak tanıtımı','text',($hp['legacy_home_hero'] ?? '') ?: ($hp['intro'][$lang] ?? '')],
-        'intro'=>['Şehri tanıyın','text',$hp['intro'][$lang] ?? ''],
+        'hero'=>['Kapak tanıtımı','text',$hp['legacy_home_hero'] ?? ''],
+        'intro'=>['Tanıtım açıklaması','text',$hp['intro'][$lang] ?? ''],
     ];
     $specs = hmth_panel_story_specs($prov,$lang,$saved);
+    // A blank editor row never becomes a visitor card until it is saved.
+    $n = 1;
+    while (isset($specs['extra-'.$n])) $n++;
+    $specs['extra-'.$n] = ['', 'Yeni anlatım', '', ''];
+    $index = 0;
     foreach ($specs as $id=>[$body,$label,$heading]) {
+        $index++;
+        $label = $index.'. '.($heading ?: $label);
         $prefix = 'story_'.$id.'_';
         if ($images) {
-            $fields[$prefix.'image'] = [$heading ?: $label,'image'];
-            $fields[$prefix.'order'] = [$label.' · Sıra','order',array_search($id,array_keys($specs),true)+1];
+            $fields[$prefix.'image'] = [$label,'image'];
+            $fields[$prefix.'order'] = [$label.' · Sıra','order',$index];
             continue;
         }
         $fields[$prefix.'title'] = [$label.' · Başlık','text',$heading];
         $fields[$prefix.'body'] = [$label.' · Anlatım','text',$prov['profile'][$lang][$body] ?? ''];
         $fields[$prefix.'official'] = [$label.' · Resmî internet sitesi','url',$saved[$prefix.'official'] ?? ''];
-        $fields[$prefix.'order'] = [$label.' · Sıra','order',array_search($id,array_keys($specs),true)+1];
+        $fields[$prefix.'order'] = [$label.' · Sıra','order',$index];
     }
     if ($images) return $fields;
     foreach (['title'=>'Video başlığı','description'=>'Video açıklaması','url'=>'Video (MP4/WebM)','source_url'=>'Kaynak adresi','source_label'=>'Kaynak etiketi'] as $k=>$label) {
@@ -131,6 +138,10 @@ function hmth_panel_save($city,$lang,$tab) {
     foreach (hmth_panel_fields($city,$lang,$tab,$prov,$old) as $key=>[$label,$type]) {
         if (!is_string($posted[$key] ?? null)) return $error;
         $value = trim($posted[$key]);
+        if ($type==='image' && strpos($key,'story_')===0) {
+            // Suppress an inherited image without deleting the original attachment.
+            if (!empty($_POST['hmth_hide'][$key])) { $next[$key]='hidden'; continue; }
+        }
         if ($value==='' || ($type==='image' && $value==='0')) { unset($next[$key]); continue; }
         if ($type==='image' && (!ctype_digit($value) || !hmt_dc_cm_is_valid_media((int)$value))) return $error;
         if ($type==='url' && (!wp_http_validate_url($value) || wp_parse_url($value,PHP_URL_SCHEME)!=='https'
@@ -166,7 +177,7 @@ function hmth_panel_form($city,$tab) {
         echo '<p>Anlatım sayısı '.(int)$stories.' · Fotoğraflı anlatım '.(int)$photos.' · En az 7 için eksik '.max(0,7-$photos).'</p>';
     }
     if (in_array($tab,['texts','images'],true)) {
-        echo '<p>En az 7 anlatım alanı düzenlenebilir. Boş başlık veya anlatım ziyaretçiye gösterilmez. Hazır bölümler yediyi geçtiğinde yeni alan açılmaya devam eder.</p>';
+        echo '<p>İlk yedi alan boşken de görünür. Sonraki kartlar önce fotoğraflı, ardından fotoğrafsız olarak ayrı sıralanır. Yeni anlatımı kaydettiğinizde bir sonraki satır açılır.</p>';
         echo '<p>İlk 7 sıra fotoğraflı tanıtım standardıdır. Bir anlatımı öne almak için sıra numarasını küçültün; fotoğrafı olmayan alan da listede kalır ve sonradan fotoğraf eklenebilir.</p>';
     }
     if ($tab==='design') echo '<p>Opaklık tüm ortak il ana sayfalarında iki dilde kullanılır.</p>';
@@ -179,10 +190,15 @@ function hmth_panel_form($city,$tab) {
         echo '<tr><th>'.esc_html($label).'</th><td>';
         $name='hmth['.esc_attr($key).']';
         if ($type==='image') {
+            $hidden = $value==='hidden';
+            if ($hidden) $value='';
             $url=hmth_local_image($saved,$key);
             if (!$url && $key==='cover') $url=$view_home['legacy_home_cover'] ?? '';
-            if (!$url && preg_match('/^story_(legacy-[a-z0-9_-]+)_image$/D',$key,$m)) $url=$view_home['legacy_story_images'][$m[1]] ?? '';
+            if (!$hidden && !$url && preg_match('/^story_(legacy-[a-z0-9_-]+)_image$/D',$key,$m)) $url=$view_home['legacy_story_images'][$m[1]] ?? '';
             echo '<img class="hmt-cm-thumb" alt="" '.($url?'src="'.esc_url($url).'"':'').'><input readonly class="hmt-cm-media-id" name="'.$name.'" value="'.esc_attr($value).'"><button type="button" class="button hmt-cm-pick">Medya seç</button> <button type="button" class="button hmt-cm-default">Varsayılan</button>';
+            if (strpos($key,'story_')===0) {
+                echo ' <label><input type="checkbox" name="hmth_hide['.esc_attr($key).']" value="1" '.checked($hidden,true,false).'> Kaynak fotoğrafını kullanma</label>';
+            }
         } else {
             echo '<textarea class="widefat" name="'.$name.'" placeholder="'.esc_attr($field[2] ?? '').'">'.esc_textarea($value).'</textarea>';
         }
@@ -191,6 +207,9 @@ function hmth_panel_form($city,$tab) {
     echo '</table>';
     submit_button($tab==='design' ? 'Ortak opaklığı kaydet' : 'Seçili dil için kaydet');
     echo '</form>';
+    if ($tab==='images') {
+        echo '<script>jQuery(function($){$(".hmt-cm-pick,.hmt-cm-default").on("click",function(){$(this).closest("tr").find("input[name^=hmth_hide]").prop("checked",false);});});</script>';
+    }
     if ($tab==='seo') hmt_dc_cm_admin_script();
 }
 
@@ -529,13 +548,17 @@ function hmth_extract_existing_home($html,$city_name,$lang,$prov=[]) {
         }
     }
     $intro=[];
-    foreach($x->query('.//p',$hero) as $para){
-        if($x->query('ancestor::a | ancestor::button',$para)->length) continue;
-        if($t=hmth_existing_text($para->textContent)) $intro[]=$t;
+    foreach ($x->query('.//p',$hero) as $para) {
+        if ($x->query('ancestor::a | ancestor::button',$para)->length) continue;
+        $text=hmth_existing_text($para->textContent);
+        if ($text!=='' && $text!==$out['hero']) $intro[]=$text;
     }
     foreach($x->query('//*['.$has('ht-info-text').' or '.$has('info-text').' or '.$has('intro-text').' or '.$has('lead').' or '.$has('aciklama').']') as $node) {
         if($x->query('ancestor::section['.$has('ht-block').'] | ancestor::nav | ancestor::footer',$node)->length) continue;
-        if($t=hmth_existing_text($node->textContent)) $intro[]=$t;
+        $t=hmth_existing_text($node->textContent);
+        if (!$t || $t===$out['hero']) continue;
+        if (empty($out['heading'])) $out['heading']=$pick('./preceding-sibling::*[1][self::h2 or self::h3]', $node);
+        $intro[]=$t;
     }
     $out['intro']=implode("\n\n",array_unique(array_filter($intro)));
     // Districts: known province names from the Registry when available, otherwise a real card marker.
@@ -658,7 +681,7 @@ function hmth_existing_home_sources($post) {
 /** First real value wins; stories are deduplicated by their visible title. */
 function hmth_merge_existing_home($data, $found) {
     if (!is_array($found) || !$found) return $data;
-    foreach (array('hero','slogan','cover','intro') as $key) {
+    foreach (array('hero','slogan','cover','intro','heading') as $key) {
         if (empty($data[$key]) && !empty($found[$key])) $data[$key] = $found[$key];
     }
     foreach ((array)($found['districts'] ?? []) as $key => $row) {
@@ -698,6 +721,7 @@ function hmth_existing_home_profile($prov,$city,$lang) {
     if (!$data) return $prov;
     $hp=&$prov['homepage'];
     // Central and panel values win field by field; legacy only fills a real gap.
+    if (empty($hp['heading'][$lang]) && !empty($data['heading'])) $hp['heading'][$lang]=$data['heading'];
     if (empty($hp['intro'][$lang]) && $data['intro']) $hp['intro'][$lang]=$data['intro'];
     if (empty($hp['slogan'][$lang]) && $data['slogan']) $hp['slogan'][$lang]=$data['slogan'];
     if (empty($hp['legacy_home_hero'])) $hp['legacy_home_hero']=$data['hero'];
