@@ -61,13 +61,8 @@ function hmth_local_profile($prov, $city, $lang) {
 // These empty slots are editable in the panel, never published as invented content.
 function hmth_panel_story_specs($prov, $lang, $saved) {
     $prov['homepage']['local_fields'] = $saved;
-    $specs = hmth_shared_story_specs($prov,$lang);
-    $slots = max(7, count($specs)+1);
-    for ($n=1; count($specs)<$slots; $n++) {
-        $id = 'extra-'.$n;
-        if (!isset($specs[$id])) $specs[$id] = [$id, 'Yeni anlatım bölümü', '', ''];
-    }
-    return $specs;
+    // Seven fixed identities exist even when the province has no content.
+    return hmth_story_specs_padded($prov, $lang, 7);
 }
 
 function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
@@ -77,6 +72,7 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
     if ($tab === 'design') return ['shade'=>['Kapak metin kutusu opaklığı (%)','percent',18]];
     $images = $tab === 'images';
     $fields = $images ? ['cover'=>['Kapak','image']] : [
+        'heading'=>['Tanıtım başlığı','text',$hp['heading'][$lang] ?? ''],
         'slogan'=>['Slogan','text',$hp['slogan'][$lang] ?? ''],
         'hero'=>['Kapak tanıtımı','text',($hp['legacy_home_hero'] ?? '') ?: ($hp['intro'][$lang] ?? '')],
         'intro'=>['Şehri tanıyın','text',$hp['intro'][$lang] ?? ''],
@@ -91,6 +87,7 @@ function hmth_panel_fields($city,$lang,$tab,$prov,$saved) {
         }
         $fields[$prefix.'title'] = [$label.' · Başlık','text',$heading];
         $fields[$prefix.'body'] = [$label.' · Anlatım','text',$prov['profile'][$lang][$body] ?? ''];
+        $fields[$prefix.'official'] = [$label.' · Resmî internet sitesi','url',$saved[$prefix.'official'] ?? ''];
         $fields[$prefix.'order'] = [$label.' · Sıra','order',array_search($id,array_keys($specs),true)+1];
     }
     if ($images) return $fields;
@@ -140,14 +137,6 @@ function hmth_panel_save($city,$lang,$tab) {
             || ($key==='video_url' && !preg_match('/\.(mp4|webm)$/i',wp_parse_url($value,PHP_URL_PATH))))) return $error;
         if (in_array($type,['percent','order'],true) && (!ctype_digit($value) || ($type==='percent' && (int)$value>100))) return $error;
         $next[$key] = $type==='url' ? esc_url_raw($value) : sanitize_textarea_field($value);
-    }
-    if ($tab==='texts') {
-        foreach ($next as $key=>$value) {
-            if (preg_match('/^(story_extra-\d+_)(body|title)$/D',$key,$m)
-                && (!isset($next[$m[1].'body']) || !isset($next[$m[1].'title']))) {
-                return ['type'=>'error','text'=>'Yeni bölüm için başlık ve anlatım birlikte gereklidir.'];
-            }
-        }
     }
     if ($next !== $old) {
         $store[$owner]['home']['fields'][$slot]=$next;

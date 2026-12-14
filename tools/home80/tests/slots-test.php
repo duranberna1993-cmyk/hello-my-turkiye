@@ -24,7 +24,7 @@ require $dir.'/profile-preview.php';
 require $dir.'/home-fields.php';
 $prov = ['tr'=>'Örnek','en'=>'Example','homepage'=>[]];
 foreach (['tr','en'] as $lang) {
-    foreach ([0=>7,5=>7,7=>8,12=>13] as $actual=>$expected) {
+    foreach ([0=>7,5=>7,7=>7,12=>12] as $actual=>$expected) {
         $saved=[];
         for ($i=1;$i<=$actual;$i++) {
             $saved["story_extra-{$i}_title"] = "Title $i";
@@ -41,7 +41,8 @@ foreach (['tr','en'] as $lang) {
         foreach($titles as $titleKey){ $b=substr($titleKey,0,-6); $fields_ok=$fields_ok && isset($texts[$b.'_order'],$images[$b.'_order']); }
         check($fields_ok, "$lang title, body, photo and order are editable");
         $html=hmth_profile_shared('ornek',$lang,hmth_local_profile($prov,'ornek',$lang));
-        check(substr_count($html,'id="hmth-story-')===$actual, "$lang no empty visitor cards");
+        check(substr_count($html,'id="hmth-story-')===max(7,$actual), "$lang all stories kept");
+        check(substr_count($html,'data-fixed="1"')===7, "$lang seven fixed visitor areas");
     }
 }
 $GLOBALS['sharedProv']=['tr'=>'Örnek','en'=>'Example','shared_guide'=>true,'profile'=>['tr'=>['geography'=>'Coğrafya metni.'],'en'=>[]],'homepage'=>['story_media'=>[]]];
@@ -50,7 +51,7 @@ check(count($slots)>=1 && ($slots[0]['default_url']??'x')==='', 'photo-less stor
 $GLOBALS['overrides']=['ornek'=>['home'=>['fields'=>['tr'=>['story_extra-7_image'=>42]]]]];
 $loaded=hmth_local_profile($prov,'ornek','tr');
 check(isset(hmth_shared_story_specs($loaded,'tr')['extra-7']), 'photo-first slot retained');
-check(strpos(hmth_profile_shared('ornek','tr',$loaded),'42.webp')===false,'photo-only drafts are not public');
+check(strpos(hmth_profile_shared('ornek','tr',$loaded),'42.webp')!==false,'photo-only fixed area keeps its photo');
 check(!hmth_shared_story_specs(hmth_local_profile($prov,'ornek','en'),'en'), 'language isolation');
 check(!hmth_shared_story_specs(hmth_local_profile($prov,'baska','tr'),'tr'), 'province isolation');
 function wp_parse_url($url,$part=-1){return parse_url($url,$part);}
@@ -94,4 +95,7 @@ check(hmth_extract_existing_home($older,'Bursa','tr')===[],'alternate layout CSS
 $partial=$prov;
 $partial['districts']=['Birinci'];
 $partial['homepage']['legacy_district_subset']=true;
-check(strpos(hmth_profile_shared('ornek','tr',$partial),'Bu rehberde yer alan ilçeler: Birinci.')!==false,'partial district list is not counted as whole province');
+$partial['homepage']['intro']['tr']='Özgün giriş.';
+$partialHtml=hmth_profile_shared('ornek','tr',$partial);
+check(strpos($partialHtml,'Bu rehberde yer alan ilçeler')===false,'no generated district list in the intro');
+check(strpos($partialHtml,'Özgün giriş.')!==false,'city own intro used with partial district data');
