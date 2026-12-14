@@ -704,20 +704,18 @@ function hmt_dc_cm_records($city, $topic, $provider) {
                 }
             }
         } else {
-            // Gerçek hmt_dc_shop_data zinciri: {city}.json → shared.json fallback.
-            $file = HMT_DC_DIR . 'data/shopping/' . sanitize_file_name($city) . '.json';
-            $binding=HMT_DC_DIR.'data/shopping/'.sanitize_file_name($city).'.source.json';
-            $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-            if (is_readable($binding) && function_exists('hmt_dc_shop_data')) {
-                $profile=HMT_Registry::province($city);
-                $d=hmt_dc_shop_data($city,'tr',$profile['tr']??$city,$profile['tr']??$city);
-            } elseif (!is_array($d) || empty($d['chapters'])) {
-                $file = HMT_DC_DIR . 'data/shopping/shared.json';
-                $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            $profile = HMT_Registry::province($city);
+            foreach (['tr','en'] as $lang) {
+                $data = hmt_dc_shop_data($city,$lang,$profile[$lang] ?? $city,$profile['tr'] ?? $city);
+                if (!$data || hmt_dc_shop_pending($data) === null) continue;
+                foreach (hmt_dc_shop_photo_slots($data) as $key=>$ch) {
+                    if ($ch['title'] === '') $ch['title'] = 'Görsel alanı · '.$key;
+                    if (!isset($chapters[$key]) || !empty($chapters[$key]['reserved'])) $chapters[$key] = $ch;
+                }
+                // Keep every named media control, including pending chapters beyond the visible minimum.
+                $chapters += array_column($data['chapters'] ?? [], null, 'id');
             }
-            foreach ((array) ((is_array($d) ? ($d['chapters'] ?? array()) : array())) as $ch) {
-                if (is_array($ch) && !empty($ch['title'])) { $chapters[] = $ch; }
-            }
+            $chapters = array_values($chapters);
         }
         foreach ($chapters as $i => $ch) {
             $key = !empty($ch['id']) ? (string) $ch['id'] : 'hmtshop-chapter-' . sprintf('%02d', $i + 1);
@@ -1244,6 +1242,9 @@ function hmt_dc_cm_admin_page() {
     $cities = hmt_dc_cm_cities();
     $city = isset($_GET['city']) ? hmt_dc_cm_strict_city(wp_unslash($_GET['city'])) : 'zonguldak';
     if ($city === '') { $city = 'zonguldak'; }
+    if ($tab === 'texts' && $topic === 'shopping' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_shop_text') {
+        $notice = hmt_dc_cm_shop_text_save($city);
+    }
     if ($tab === 'seo' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_seo') {
         $notice = hmt_dc_cm_seo_save($city, $topic);
     }
@@ -1333,6 +1334,8 @@ function hmt_dc_cm_admin_page() {
 
     if ($tab === 'images') {
         hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo);
+    } elseif ($topic === 'shopping' && $tab === 'texts') {
+        hmt_dc_cm_shop_text_form($city);
     } else {
         hmt_dc_cm_render_planned_tab($tab, $city, $topic);
     }
@@ -1387,6 +1390,9 @@ function hmt_dc_cm_render_row($slot, $city = '') {
     } else {
         $state = $id > 0 ? (hmt_dc_cm_is_valid_media($id) ? 'WordPress medyası #' . $id : 'Geçersiz medya #' . $id . ' · varsayılan gösteriliyor') : 'Varsayılan';
         $badge = $id > 0 ? 'ok' : '';
+    }
+    if (($slot['provider'] ?? '') === 'shopping_chapters' && !$id && str_ends_with($slot['default_url'], '/hmt-neutral-card.svg')) {
+        $state = 'Fotoğraf bekleniyor';
     }
     echo '<tr class="hmt-cm-row" data-default-url="' . esc_url($slot['default_url']) . '">';
     echo '<td><strong>' . esc_html($slot['label']) . '</strong><br><span class="hcm-muted">' . esc_html($slot['sub']) . '</span><br><code class="hcm-muted">' . esc_html((string) $slot['key']) . '</code>';
@@ -1508,6 +1514,110 @@ function hmt_dc_cm_render_seo($city, $topic) {
     echo '</form>';
 }
 
+
+// Use the existing city/topic/field/language option. Empty edits restore source data.
+function hmt_dc_cm_shop_fields($city, $saved) {
+    $profile = HMT_Registry::province($city);
+    $fields = [];
+    foreach (['tr','en'] as $lang) {
+        $data = hmt_dc_shop_read($city, $lang, $profile[$lang] ?? $city, $profile['tr'] ?? $city);
+        if (!$data || hmt_dc_shop_pending($data) === null) return [];
+        foreach (['hero_title'=>'Kapak başlığı','hero_summary'=>'Kapak özeti','intro_lead'=>'Giriş',
+                  'invite_title'=>'Davet başlığı','invite_text'=>'Davet açıklaması'] as $key=>$label) {
+            [$group,$field] = explode('_',$key);
+            $fields[$key]['label'] = $label;
+            $fields[$key][$lang] = $data[$group][$field] ?? '';
+        }
+        foreach (['chapters'=>'Görselli konu','text_sections'=>'Fotoğrafsız anlatım'] as $group=>$label) {
+            $rows = array_column($data[$group] ?? [], null, 'id');
+            if ($group === 'chapters') $rows += hmt_dc_shop_photo_slots($data);
+            foreach ($saved[$group][$lang] ?? [] as $id=>$edit) $rows[$id] ??= [];
+            foreach ($rows as $id=>$row) {
+                $key = $group.':'.$id;
+                $fields[$key]['label'] = $label.' · '.$id;
+                $fields[$key][$lang] = ['title'=>$row['title'] ?? '', 'body'=>implode("\n",$row['paragraphs'] ?? [])];
+                $fields[$key]['items'][$lang] = !empty($row['items']);
+            }
+        }
+    }
+    foreach (['chapters'=>'Yeni görselli konu','text_sections'=>'Yeni fotoğrafsız anlatım'] as $group=>$label) {
+        $prefix = $group === 'chapters' ? 'hmtshop-slot-' : 'hmtshop-text-';
+        $i = 1;
+        do { $key = $group.':'.$prefix.sprintf('%02d',$i++); } while (isset($fields[$key]));
+        $fields[$key] = ['label'=>$label];
+    }
+    return $fields;
+}
+
+function hmt_dc_cm_shop_text_save($city) {
+    $error = ['type'=>'error','text'=>'Kaydedilemedi. İl, kaynak ve bölüm başlıkları ile açıklamalarını kontrol edin.'];
+    if (!current_user_can('manage_options') || hmt_dc_cm_selected_tab() !== 'texts' ||
+        !$city || hmt_dc_cm_strict_city($city) !== $city || ($_POST['city'] ?? '') !== $city) return $error;
+    $store = get_option('hmt_dc_text_overrides', []);
+    $old = $store[$city]['shopping'] ?? [];
+    if (!is_array($store) || !is_array($old)) return $error;
+    check_admin_referer('hmt_shop_text|'.$city.'|'.hash('sha256',serialize($old)), 'hmt_dc_cm_nonce');
+    $fields = hmt_dc_cm_shop_fields($city,$old);
+    $posted = wp_unslash($_POST['shop'] ?? []);
+    if (!$fields || !is_array($posted)) return $error;
+    $next = $old;
+    foreach ($fields as $key=>$field) {
+        foreach (['tr','en'] as $lang) {
+            $raw = $posted[$key][$lang] ?? null;
+            if (!str_contains($key, ':')) {
+                if (!is_string($raw)) return $error;
+                $value = sanitize_text_field($raw);
+                if ($value === '') unset($next[$key][$lang]);
+                else $next[$key][$lang] = $value;
+                continue;
+            }
+            [$group,$id] = explode(':',$key,2);
+            if (!is_string($raw['title'] ?? null) || !is_string($raw['body'] ?? null)) return $error;
+            $edit = array_filter(['title'=>sanitize_text_field($raw['title']), 'body'=>sanitize_textarea_field($raw['body'])]);
+            unset($next[$group][$lang][$id]);
+            if (!$edit) continue;
+            $effective = $edit + ($field[$lang] ?? []);
+            if (empty($effective['title']) || (empty($effective['body']) && empty($field['items'][$lang]))) return $error;
+            $next[$group][$lang][$id] = $edit;
+        }
+    }
+    if ($next !== $old) {
+        $store[$city]['shopping'] = $next;
+        if (!update_option('hmt_dc_text_overrides',$store,false)) return $error;
+        hmt_dc_cm_purge($city,'shopping');
+    }
+    return ['type'=>'success','text'=>'Alışveriş metinleri güncel.'];
+}
+
+function hmt_dc_cm_shop_text_form($city) {
+    $saved = get_option('hmt_dc_text_overrides', [])[$city]['shopping'] ?? [];
+    $fields = hmt_dc_cm_shop_fields($city,$saved);
+    if (!$fields) { echo '<p>İl ve dil kaynağı doğrulanamadı.</p>'; return; }
+    echo '<form class="hmt-cm-card" method="post"><h2>Alışveriş metinleri</h2><p>Boş bırakılan alanlar kaynağa döner. Yeni konu için başlık ve açıklama girin. Kaydettikten sonra yeni bir satır açılır. Fotoğrafları Görseller sekmesinden seçin.</p>';
+    wp_nonce_field('hmt_shop_text|'.$city.'|'.hash('sha256',serialize($saved)), 'hmt_dc_cm_nonce');
+    echo '<input type="hidden" name="hmt_dc_cm_action" value="save_shop_text"><input type="hidden" name="city" value="'.esc_attr($city).'">';
+    echo '<table class="hmt-cm-table"><thead><tr><th>Alan</th><th>TR</th><th>EN</th></tr></thead><tbody>';
+    foreach ($fields as $key=>$field) {
+        echo '<tr><th>'.esc_html($field['label']).'</th>';
+        foreach (['tr','en'] as $lang) {
+            $input = 'shop['.$key.']['.$lang.']';
+            echo '<td>';
+            if (!str_contains($key, ':')) {
+                echo '<textarea class="widefat" name="'.esc_attr($input).'" placeholder="'.esc_attr($field[$lang]).'">'.esc_textarea($saved[$key][$lang] ?? '').'</textarea>';
+            } else {
+                [$group,$id] = explode(':',$key,2);
+                foreach (['title'=>'Başlık','body'=>'Açıklama'] as $part=>$label) {
+                    echo '<label>'.$label.'<textarea class="widefat" name="'.esc_attr($input.'['.$part.']').'" placeholder="'.esc_attr($field[$lang][$part] ?? '').'">'.esc_textarea($saved[$group][$lang][$id][$part] ?? '').'</textarea></label>';
+                }
+            }
+            echo '</td>';
+        }
+        echo '</tr>';
+    }
+    echo '</tbody></table>';
+    submit_button('Alışveriş metinlerini kaydet');
+    echo '</form>';
+}
 
 function hmt_dc_cm_render_planned_tab($tab, $city, $topic) {
     $is_text = $tab === 'texts';

@@ -8,6 +8,9 @@
 if (!defined('ABSPATH')) { exit; }
 
 function hmt_footer_bridge_shared_lang(): string {
+    if (function_exists('hmt_dc_shop_shared_scope') && ($shop = hmt_dc_shop_shared_scope())) {
+        return $shop['lang'];
+    }
     if (function_exists('hmt_g15_target_scope')) {
         $scope = hmt_g15_target_scope(array(), null, false);
         if ($scope) return $scope['lang'];
