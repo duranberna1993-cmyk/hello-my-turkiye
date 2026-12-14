@@ -205,6 +205,11 @@ final class HMT_Registry_Guide_Navigation {
         // Keep the existing renderer, order, SVGs, CSS and fail-closed checks.
         $prov_data = HMT_Registry::province($province);
         $is_shared = HMT_Registry::capability($province, 'navigation');
+        // A manually selected home may have physical child pages only.
+        $home = $topic === '' && $allow_main15 && function_exists('hmth_scope') ? hmth_scope() : null;
+        $shared_home = !empty($home['is_shared']) && $home['city']===$province && $home['lang']===$lang
+            && get_permalink($home['root_id'])===$base;
+        $is_shared = $is_shared || $shared_home;
         $accept15 = $allow_main15 && ($province === 'zonguldak' || $is_shared)
             && $topic !== 'hospitals'
             && count($config['main']) === 15 && isset($config['main']['health']);
@@ -252,6 +257,13 @@ final class HMT_Registry_Guide_Navigation {
             }
         }
 
+        if ($shared_home && $main15 && function_exists('hmt_dc_topic_page_pair')) {
+            foreach ($config['main'] as $key=>$_card) {
+                if (!empty($urls[$key])) continue;
+                $child = hmt_dc_topic_page_pair($province,$key)[$lang] ?? 0;
+                if ($child && ($url=get_permalink($child))) $urls[$key]=$url;
+            }
+        }
         $extra = '';
         if ($topic === 'health' && $lang === 'en' && !self::has_id($outside, 'hmt-health-related')) {
             $extra = self::health_links($config, $catalogue, $urls);

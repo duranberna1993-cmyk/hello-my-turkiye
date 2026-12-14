@@ -116,3 +116,18 @@ body.hmth-home-live .hmtip--motion .hmth-cta-actions .hmth-cta-login:hover{backg
 @media(max-width:1000px){body.hmth-home-live .hmtip--motion .hmth-story{grid-template-columns:minmax(200px,33%) minmax(0,1fr)!important}body.hmth-home-live .hmtip--motion .hmth-story-copy{padding:17px 18px!important}}
 @media(max-width:720px){body.hmth-home-live .hmtip--motion .hmth-story{grid-template-columns:minmax(0,1fr)!important}body.hmth-home-live .hmtip--motion .hmth-story-photo{height:225px;min-height:225px!important}body.hmth-home-live .hmtip--motion .hmth-home-profile{width:calc(100% - 18px)!important;margin:14px auto 0!important}body.hmth-home-live .hmtip--motion .hmth-profile-intro{padding:17px 16px!important}body.hmth-home-live .hmtip--motion .hmth-story-copy{padding:17px 17px 19px!important}body.hmth-home-live .hmtip--motion .hmtmotion__covertext{padding:0!important}body.hmth-home-live .hmtip--motion .hmth-cta-actions{justify-content:flex-start!important}}
 @media(prefers-reduced-motion:reduce){body.hmth-home-live .hmtip--motion .hmth-story,body.hmth-home-live .hmtip--motion .hmth-story-photo img{transition:none!important}body.hmth-home-live .hmtip--motion .hmth-story:hover,body.hmth-home-live .hmtip--motion .hmth-story:hover img{transform:none!important}}
+
+/* Home routes only. The district accordion retains its existing layout. */
+body.hmth-home-live #hmtip-routes > .hmtmotion__district-grid {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;
+}
+body.hmth-home-live #hmtip-routes .hmtmotion__story {
+  display:flex!important;flex-direction:column;grid-column:auto!important;
+  min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:20px!important;
+}
+body.hmth-home-live #hmtip-routes .hmtmotion__story h3 {font-size:clamp(18px,1.5vw,22px)!important;line-height:1.35!important}
+body.hmth-home-live #hmtip-routes .hmtmotion__story p {font-size:15px!important;line-height:1.6!important}
+body.hmth-home-live #hmtip-routes .hmtmotion__story p:last-child {margin-top:auto!important}
+@media(max-width:850px){
+  body.hmth-home-live #hmtip-routes > .hmtmotion__district-grid {grid-template-columns:minmax(0,1fr)!important}
+}

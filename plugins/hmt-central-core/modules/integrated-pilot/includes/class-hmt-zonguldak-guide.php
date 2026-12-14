@@ -229,14 +229,18 @@ final class HMT_IP_Zonguldak_Guide {
         } else {
             $routes = array();
             foreach ((array) ($prov['homepage']['routes'] ?? array()) as $r) {
-                if (!is_array($r) || empty($r['title_tr'])) { continue; }
-                $routes[] = array($r['title_tr'], $r['title_en'] ?? $r['title_tr'], $r['tr'] ?? '', $r['en'] ?? '', $r['destination'] ?? $city_name);
+                if (!is_array($r) || empty($r['title_'.$lang])) { continue; }
+                $routes[] = array($r['title_tr'] ?? '', $r['title_en'] ?? '', $r['tr'] ?? '', $r['en'] ?? '', $r['destination'] ?? $city_name);
             }
         }
         if (!$routes) { return; }
+        if (!$en) {
+            $vowel = preg_match('/[eiöü][^aıoueiöü]*$/iu',$city_name) ? 'e' : 'a';
+            $destination_name = $city_name.'’'.(preg_match('/[aıoueiöü]$/iu',$city_name) ? 'y' : '').$vowel;
+        }
         ?>
         <section id="hmtip-routes" class="hmtmotion__routes" aria-labelledby="hmt-routes-title">
-            <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Make a weekend of it' : sprintf('Hafta sonunu %s’a ayırın', $city_name)); ?></h2>
+            <h2 class="hmtip__sectiontitle" id="hmt-routes-title"><?php echo esc_html($en ? 'Weekend itineraries in '.$city_name : sprintf('Hafta sonunu %s ayırın', $destination_name)); ?></h2>
             <div class="hmtmotion__district-grid">
                 <?php foreach ($routes as list($title, $title_en, $tr, $english, $destination)) : ?>
                     <article class="hmtip__profilecard hmtmotion__story">

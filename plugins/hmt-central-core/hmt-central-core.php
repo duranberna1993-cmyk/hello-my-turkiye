@@ -173,7 +173,9 @@ if (!function_exists('hmt_g15_target_scope')) {
 
         $is_zonguldak = ($city === 'zonguldak' && $id === (int) hmt_g15_root_ids()[$root_lang]);
         $prov = class_exists('HMT_Registry') ? HMT_Registry::province($city) : null;
-        $is_shared = !$is_zonguldak && is_array($prov) && HMT_Registry::capability($city, 'renderer')
+        $home_selected = !$require_topic && !array_key_exists('hmt_konu', $_GET)
+            && function_exists('hmt_dc_renderer_active') && hmt_dc_renderer_active($city,'home',$root_lang);
+        $is_shared = !$is_zonguldak && is_array($prov) && (HMT_Registry::capability($city, 'renderer') || $home_selected)
             && class_exists('HMT_Registry') && HMT_Registry::verified_page_id($city, $root_lang) === $id
             && HMT_Registry::translation_id($city, $root_lang) > 0;
 

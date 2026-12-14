@@ -798,6 +798,9 @@ final class HMT_Integrated_Pilot_020 {
         $zonguldak_guide = $motion && $city === 'zonguldak';
         $zonguldak_photos = $zonguldak_guide;
         $shared = $motion && !$is_preview ? self::shared_province($city, $lang, 'home') : array();
+        if ($shared && function_exists('hmth_local_profile') && !array_key_exists('hmt_konu',$_GET)) {
+            $shared = hmth_local_profile($shared,$city,$lang);
+        }
         if ($motion) {
             wp_enqueue_style('hmt-motion-city');
             wp_enqueue_script('hmt-motion-city');
@@ -1038,7 +1041,7 @@ final class HMT_Integrated_Pilot_020 {
         // bağlantı listesi (hmtip__extras) yoktur; Directorist kayıtları ve konu
         // sayfalarındaki işletme bölümleri aynen kalır. Eski şehir sistemlerinin
         // mevcut çıktısı değişmez.
-        $approved_home_layout = $city === 'zonguldak'
+        $approved_home_layout = !empty($shared) || $city === 'zonguldak'
             || (class_exists('HMT_Registry') && HMT_Registry::capability($city, 'renderer'));
         if (!$approved_home_layout && is_array($businesses) && $businesses) {
             echo '<section class="hmtip__extras"><h3>' . esc_html($lang === 'en' ? 'Local businesses' : 'Yerel işletmeler') . '</h3><ul>';

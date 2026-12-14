@@ -217,6 +217,8 @@ function hmt_dc_renderer_content($content) {
         }
         return hmt_dc_shop_render_selected($content,$scope);
     }
+    // Home was rendered before the banner hook. Never replace its two zones at 50.
+    if ($topic === 'home' && function_exists('hmth_shared_main_request') && hmth_shared_main_request()) return $content;
     // The integrated renderer already owns its root page; never render it twice.
     if (function_exists('has_shortcode') && function_exists('get_post_field')
         && has_shortcode((string) get_post_field('post_content', get_queried_object_id()), 'hmt_integrated_province')) {

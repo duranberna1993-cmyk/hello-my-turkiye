@@ -1245,6 +1245,10 @@ function hmt_dc_cm_admin_page() {
     if ($tab === 'texts' && $topic === 'shopping' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_shop_text') {
         $notice = hmt_dc_cm_shop_text_save($city);
     }
+    $home_fields = $topic === 'home' && function_exists('hmth_panel_form') && function_exists('hmth_shared_story_specs');
+    if ($home_fields && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_home_fields') {
+        $notice = hmth_panel_save($city, ($_GET['home_lang'] ?? '')==='en' ? 'en' : 'tr', $tab);
+    }
     if ($tab === 'seo' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_seo') {
         $notice = hmt_dc_cm_seo_save($city, $topic);
     }
@@ -1286,7 +1290,7 @@ function hmt_dc_cm_admin_page() {
     $tabs = array('images' => 'Görseller', 'texts' => 'Metinler', 'seo' => 'SEO', 'design' => 'Tasarım');
     echo '<nav class="hmt-cm-tabs">';
     foreach ($tabs as $key => $label) {
-        echo '<a class="hmt-cm-tab' . ($tab === $key ? ' is-active' : '') . '" href="' . esc_url(hmt_dc_cm_admin_url(array('city' => $city, 'topic' => $main, 'sub' => $sub, 'tab' => $key))) . '">' . esc_html($label) . '</a>';
+        echo '<a class="hmt-cm-tab' . ($tab === $key ? ' is-active' : '') . '" href="' . esc_url(hmt_dc_cm_admin_url(array('city' => $city, 'topic' => $main, 'sub' => $sub, 'tab' => $key) + ($home_fields && ($_GET['home_lang'] ?? '')==='en' ? ['home_lang'=>'en'] : []))) . '">' . esc_html($label) . '</a>';
     }
     echo '</nav>';
 
@@ -1318,6 +1322,7 @@ function hmt_dc_cm_admin_page() {
         echo '</select></label>';
     }
     echo '<noscript><button class="button">Aç</button></noscript></form>';
+    if ($home_fields) hmth_panel_form($city,$tab);
     if ($tab === 'seo') {
         echo '</div>';
         hmt_dc_cm_render_seo($city, $topic);
@@ -1336,7 +1341,7 @@ function hmt_dc_cm_admin_page() {
         hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo);
     } elseif ($topic === 'shopping' && $tab === 'texts') {
         hmt_dc_cm_shop_text_form($city);
-    } else {
+    } elseif (!$home_fields) {
         hmt_dc_cm_render_planned_tab($tab, $city, $topic);
     }
     echo '</div>';

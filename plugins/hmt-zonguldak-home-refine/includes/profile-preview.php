@@ -46,7 +46,7 @@ function hmth_shared_story_specs($prov, $lang) {
     $hp = (array) ($prov['homepage'] ?? array());
     $story_headings = (array) ($hp['story_headings'][$lang] ?? array());
     $cards_spec = array(
-        'wave' => array('geography', $en ? 'Geography and nature' : 'Coğrafya ve doğa', $story_headings['geography'] ?? ($en ? ($city_name . ' landscape and nature') : ($city_name . ' doğası ve kıyıları')), 'places'),
+        'wave' => array('geography', $en ? 'Geography and nature' : 'Coğrafya ve doğa', $story_headings['geography'] ?? ($en ? ($city_name . ' landscape and nature') : ($city_name . ' doğası')), 'places'),
         'mining' => array('history', $en ? 'History' : 'Tarih', $story_headings['history'] ?? ($en ? ($city_name . ' historical heritage') : ($city_name . ' tarihî mirası')), 'history'),
         'food' => array('gastronomy', $en ? 'Gastronomy' : 'Gastronomi', $story_headings['gastronomy'] ?? ($en ? ($city_name . ' local cuisine') : ($city_name . ' yöresel mutfağı')), 'restaurants'),
         'factory' => array('economy', $en ? 'Economy and industry' : 'Ekonomi ve üretim', $story_headings['economy'] ?? ($en ? ($city_name . ' economy and crafts') : ($city_name . ' ekonomisi ve üretimi')), 'economy'),
@@ -58,12 +58,24 @@ function hmth_shared_story_specs($prov, $lang) {
         'architecture' => array('architecture', $en ? 'Architecture and settlements' : 'Mimari ve yerleşimler', $story_headings['architecture'] ?? ($en ? 'The built heritage' : 'Kent dokusu ve mimari miras'), ''),
     );
     $all = $cards_spec + $extra;
-    if (!isset($hp['story_sections']) || !is_array($hp['story_sections'])) { return $cards_spec; }
-    $ordered = array();
-    foreach ($hp['story_sections'] as $key) {
-        if (is_string($key) && isset($all[$key])) { $ordered[$key] = $all[$key]; }
+    $local = $hp['local_fields'] ?? [];
+    $order = (array) ($hp['story_sections'] ?? []);
+    foreach ($all as $key=>$spec) {
+        if (!empty($prov['profile'][$lang][$spec[0]])) $order[] = $key;
     }
-    return $ordered ?: $cards_spec;
+    foreach (array_keys($local) as $field) {
+        if (preg_match('/^story_(extra-[0-9]+)_title$/D',$field,$m)) $order[]=$m[1];
+    }
+    $ordered = $positions = [];
+    foreach (array_unique($order) as $key) {
+        if (!is_string($key) || $key==='' || sanitize_key($key)!==$key) continue;
+        $spec = $all[$key] ?? [$key, $en?'City guide':'Şehir rehberi', $story_headings[$key] ?? '', ''];
+        $spec[2] = $local['story_'.$key.'_title'] ?? $spec[2];
+        $positions[$key] = (int)($local['story_'.$key.'_order'] ?? (count($ordered)+1));
+        $ordered[$key] = $spec;
+    }
+    uksort($ordered, static fn($x,$y)=>$positions[$x]<=>$positions[$y]);
+    return $ordered;
 }
 
 /** Explicit media catalogue: a missing photo is not a licence to repeat the cover. */
@@ -87,12 +99,14 @@ function hmth_shared_profile_video($hp, $lang) {
     $title = trim((string) ($v['title'][$lang] ?? ''));
     $description = trim((string) ($v['description'][$lang] ?? ''));
     $source = trim((string) ($v['source_label'][$lang] ?? ''));
+    $link = $v['source_url'] ?? $url;
+    if (!is_string($link) || wp_parse_url($link,PHP_URL_SCHEME)!=='https') return '';
     if ($title === '' || $source === '' || esc_url($url) === '') { return ''; }
     return '<article class="hmtip__profilecard hmtmotion__story" id="hmth-profile-film" style="display:block;min-width:0;max-width:100%;margin-top:1.5rem">'
         . '<div class="hmth-story-copy" style="width:100%;min-width:0"><h3>' . esc_html($title) . '</h3>'
         . ($description !== '' ? '<p>' . esc_html($description) . '</p>' : '')
         . '<video controls playsinline preload="none" aria-label="' . esc_attr($title) . '" style="display:block;width:100%;max-width:100%;aspect-ratio:16/9;background:#211719"><source src="' . esc_url($url) . '" type="video/' . $ext . '"></video>'
-        . '<p><a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($source) . '</a></p></div></article>';
+        . '<p><a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">' . esc_html($source) . '</a></p></div></article>';
 }
 
 /** Renderer'ın override'sız kullandığı gerçek varsayılan fotoğraf. */
@@ -264,15 +278,14 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
     if ($lead === '') {
         $lead = (string) ($hp['intro'][$lang] ?? '');
     }
-    $cover = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, 'home') : '';
     $cards_spec = hmth_shared_story_specs($prov, $lang);
     $explicit_media = isset($hp['story_media']) && is_array($hp['story_media']);
     $stories = '';
     foreach ($cards_spec as $style_key => $spec) {
         list($pkey, $kicker, $heading, $media_topic) = $spec;
-        $body = trim((string) ($prof[$pkey] ?? ''));
-        if ($body === '') { continue; }
-        $img_url = hmth_story_photo_override_url($city, $style_key);
+        $body = trim((string) ($hp['local_fields']['story_'.$style_key.'_body'] ?? $prof[$pkey] ?? ''));
+        if ($body === '' || $heading === '') { continue; }
+        $img_url = hmth_local_image($hp['local_fields'] ?? [],'story_'.$style_key.'_image') ?: hmth_story_photo_override_url($city, $style_key);
         if ($img_url !== '') {
             // Merkezî seçim: eski fotoğrafın kaynak/lisans açıklaması taşınmaz;
             // alt metin karta ve dile özgü nötr metinle üretilir.
@@ -281,11 +294,7 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
             $img_url = hmth_shared_story_media_url($prov, $style_key);
             $img_alt = (string) ($hp['story_media'][$style_key]['alt'][$lang] ?? ($city_name . ' — ' . $kicker));
         } else {
-            $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
-            if ($img_url === '') { $img_url = $cover; }
-            if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
-                $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
-            }
+            $img_url = $media_topic && class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
             $img_alt = (class_exists('HMT_Registry') && method_exists('HMT_Registry', 'card_alt'))
                 ? HMT_Registry::card_alt($city, $media_topic, $lang)
                 : '';
@@ -299,42 +308,20 @@ function hmth_profile_shared($city, $lang, $prov, $raw_profile = '') {
             $para = trim($para);
             if ($para !== '') { $paragraphs .= '<p>' . esc_html($para) . '</p>'; }
         }
-        $text_only = $explicit_media && $img_url === '';
+        $text_only = $img_url === '';
         $visual_style = array('culture' => 'food', 'climate' => 'wave', 'architecture' => 'mining')[$style_key] ?? $style_key;
         $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($visual_style) . '" id="hmth-story-' . esc_attr($style_key) . '"' . ($text_only ? ' style="display:block;min-width:0"' : '') . '>'
             . ($text_only ? '' : '<figure class="hmth-story-photo">' . $img_tag . '<span class="hmth-story-photo-decor" aria-hidden="true"></span></figure>')
             . '<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($kicker) . '</span>'
             . '<h3>' . esc_html($heading) . '</h3>' . $paragraphs . '</div></article>';
     }
-    if ($stories === '' && $raw_profile !== '') {
-        $fallback_keys = array('wave','mining','food','factory','city');
-        $fallback_topics = array('places','history','restaurants','economy','transport');
-        if (preg_match_all('~<article\b[^>]*>\s*<span class="hmtmotion__story-label">(.*?)</span>([\s\S]*?)</article>~u', $raw_profile, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $idx => $m) {
-                $style_key = $fallback_keys[$idx % 5];
-                $media_topic = $fallback_topics[$idx % 5];
-                $kicker = trim(wp_strip_all_tags($m[1]));
-                // Sıra numarasına dayalı fallback kimliklerine merkezî seçim
-                // UYGULANMAZ; yalnız gerçek defaults korunur.
-                $img_url = class_exists('HMT_Registry') ? HMT_Registry::card_url($city, $media_topic) : '';
-                if ($img_url === '') { $img_url = $cover; }
-                if ($img_url === '' && class_exists('HMT_IP_Motion_City')) {
-                    $img_url = HMT_IP_Motion_City::topic_hero_url($city, 'home', $lang);
-                }
-                $img_tag = $img_url !== '' ? '<img src="' . esc_url($img_url) . '" alt="' . esc_attr($city_name . ' — ' . $kicker) . '" loading="lazy" decoding="async">' : '';
-                $stories .= '<article class="hmtip__profilecard hmtmotion__story hmth-story hmth-story--' . esc_attr($style_key) . '" id="hmth-story-' . esc_attr($style_key) . '">'
-                    . '<figure class="hmth-story-photo">' . $img_tag . '<span class="hmth-story-photo-decor" aria-hidden="true"></span></figure>'
-                    . '<div class="hmth-story-copy"><span class="hmtmotion__story-label hmth-story-kicker">' . esc_html($kicker) . '</span>'
-                    . $m[2] . '</div></article>';
-            }
-        }
-    }
-    if ($stories === '') { return false; }
+    // An incomplete profile still belongs to the shared home.
+    if (!$stories && !$lead) $lead = $en ? 'City information is being prepared.' : 'Şehir bilgileri hazırlanıyor.';
     $section_title = $en ? ('Get to know ' . $city_name) : ('Şehri tanıyın');
     $extra_intro = '';
-    if ($explicit_media) {
-        foreach (array($hp['intro'][$lang] ?? '', $hp['facts']['population']['text'][$lang] ?? '') as $paragraph) {
-            if (is_string($paragraph) && trim($paragraph) !== '' && $paragraph !== $lead) { $extra_intro .= '<p class="hmtmotion__lead">' . esc_html($paragraph) . '</p>'; }
+    foreach ([$hp['intro'][$lang] ?? '', $hp['facts']['population']['text'][$lang] ?? ''] as $paragraph) {
+        if (is_string($paragraph) && trim($paragraph) !== '' && $paragraph !== $lead) {
+            $extra_intro .= '<p class="hmtmotion__lead">' . esc_html($paragraph) . '</p>';
         }
     }
     return '<section id="hmtip-profile" class="hmtip__profile hmth-home-profile" aria-labelledby="hmth-profile-title">'
