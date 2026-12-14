@@ -6,12 +6,12 @@
   "counts": {"cards":12,"products":10,"districts":9},
   "related_start": 8,
   "sections": {
-    "hmtshop-carsi":{"tr":"Çarşılar, caddeler ve alışveriş merkezleri","en":"Bazaars, streets and shopping centres","photo":1660,"rows":{"cards":[0,1,2,3,4]}},
+    "hmtshop-carsi":{"tr":"Çarşılar, caddeler ve alışveriş merkezleri","en":"Bazaars, streets and shopping centres","rows":{"cards":[0,1,2,3,4]}},
     "hmtshop-zanaat":{"tr":"El sanatları","en":"Handicrafts","photo":1669,"rows":{"products":[8]}},
     "hmtshop-pazar":{"tr":"Semt pazarları","en":"Neighbourhood markets","rows":{"cards":[5]}},
     "hmtshop-tekne":{"tr":"Yerel zanaat ve atölyeler","en":"Local workshops"},
     "hmtshop-kitap":{"tr":"Kitabevleri ve kırtasiye","en":"Bookshops and stationery"},
-    "hmtshop-yoresel":{"tr":"Yöresel ürünler ve satış noktaları","en":"Regional products and shops","photo":1661,"rows":{"cards":[6,7],"products":[0,1,2,3,4,5,6,7,9]}},
+    "hmtshop-yoresel":{"tr":"Yöresel ürünler ve satış noktaları","en":"Regional products and shops","rows":{"cards":[6,7],"products":[0,1,2,3,4,5,6,7,9]}},
     "hmtshop-ipucu":{"tr":"Güvenli alışveriş ve ulaşım","en":"Safe shopping and transport"}
   }
 }
