@@ -125,24 +125,46 @@ final class HMT_Registry_Directory {
         );
     }
 
-    /** Read-only local assignment audit for the banner panel. */
+    /** Read-only local assignment audit for the banner panel and CLI. */
     public static function location_status(string $province): array {
+        $out = array('ok'=>false, 'count'=>0, 'foreign'=>0,
+            'status'=>array('publish'=>0,'draft'=>0,'pending'=>0,'private'=>0,'other'=>0), 'reason'=>'');
         if (!HMT_Registry::province($province)) {
-            return array('ok'=>false, 'count'=>0, 'reason'=>'İl Registry’de bulunamadı.');
+            $out['reason'] = 'İl Registry’de bulunamadı.';
+            return $out;
         }
         $scope = self::location_scope($province);
         if (!$scope) {
-            return array('ok'=>false, 'count'=>0, 'reason'=>'İl için tek bir TR konum kökü doğrulanamadı; vitrin yer tutucu gösterir.');
+            $out['reason'] = 'İl için tek bir TR konum kökü doğrulanamadı; vitrin yer tutucu gösterir.';
+            return $out;
         }
-        $query = new WP_Query(array(
-            'post_type' => self::POST_TYPE, 'post_status' => 'publish',
-            'posts_per_page' => 1, 'fields' => 'ids', 'lang' => '',
+        $ids = get_posts(array(
+            'post_type' => self::POST_TYPE,
+            'post_status' => array('publish','draft','pending','private','future'),
+            'posts_per_page' => 500, 'fields' => 'ids', 'lang' => '',
             'suppress_filters' => true, 'has_password' => false,
             'tax_query' => array('relation'=>'AND', self::exclusive_location_query($province)),
         ));
-        $count = (int) $query->found_posts;
-        return array('ok'=>true, 'count'=>$count,
-            'reason'=>$count ? '' : 'Bu ilde yayımlanmış Directorist işletmesi yok.');
+        global $wpdb;
+        foreach ((array) $ids as $id) {
+            $post = get_post((int) $id);
+            if (!$post) continue;
+            $status = isset($out['status'][$post->post_status]) ? $post->post_status : 'other';
+            $out['status'][$status]++;
+            $assigned = $wpdb->get_col($wpdb->prepare("SELECT r.term_taxonomy_id FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id=r.term_taxonomy_id WHERE r.object_id=%d AND tt.taxonomy=%s", (int) $id, self::LOCATION));
+            if (is_array($assigned) && array_diff(array_map('intval', $assigned), $scope['allowed'])) $out['foreign']++;
+        }
+        $out['ok'] = true;
+        $out['count'] = $out['status']['publish'];
+        if ($out['count'] === 0) {
+            $waiting = $out['status']['draft'] + $out['status']['pending'] + $out['status']['private'];
+            $out['reason'] = $waiting > 0
+                ? 'Yayımlanmış işletme yok; taslak/onay bekleyen kayıt var.'
+                : 'Bu ilde Directorist kaydı yok.';
+        } elseif ($out['foreign'] > 0) {
+            $out['reason'] = $out['foreign'] . ' yayımlanmış kayıt başka il konumuyla da eşleşmiş; vitrinde kullanılmaz.';
+        }
+        return $out;
     }
 
     /** Reject listings whose location assignments include another province. */

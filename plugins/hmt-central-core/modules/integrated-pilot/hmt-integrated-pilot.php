@@ -486,6 +486,10 @@ final class HMT_Integrated_Pilot_020 {
         return $enabled;
     }
 
+    /**
+     * One gate for a ?hmt_konu route lives in includes/hmt-route-policy.php so
+     * the renderer and its offline fixture use the same rule.
+     */
     private static function resolve_topic_route($require_content) {
         if (!isset($_GET['hmt_konu']) || !is_string($_GET['hmt_konu']) || is_preview() || !is_singular('page')) { return null; }
         static $routes = array();
@@ -505,12 +509,13 @@ final class HMT_Integrated_Pilot_020 {
         // stored page keeps its old HTML instead of the shortcode.
         $shared_home = function_exists('hmt_dc_renderer_active') && hmt_dc_renderer_active($city, 'home', $lang)
             && (int) HMT_Registry::verified_page_id($city, $lang) === (int) $root;
-        if (!has_shortcode($content, 'hmt_integrated_province') && !$shared_home) { return null; }
+        $data = null;
         if ($require_content) {
             $bridge = self::bridge();
             $data = $bridge ? self::topic_data($bridge, $city, $key, $lang, false) : null;
-            if (!is_array($data) || empty($data['content'])) { return null; }
         }
+        if (!hmt_topic_route_usable(true, $shared_home, has_shortcode($content, 'hmt_integrated_province'),
+            $key, $topics, (bool) $require_content, $data)) { return null; }
         $route = array('root'=>$root, 'city'=>$city, 'topic'=>$key, 'lang'=>$lang,
             'title'=>self::topic_name($topics, $key, $lang) . ' · ' . self::province_label(self::province($city), $city));
         $routes[$require_content] = $route;

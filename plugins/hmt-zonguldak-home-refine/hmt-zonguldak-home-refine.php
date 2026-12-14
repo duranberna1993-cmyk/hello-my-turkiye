@@ -371,8 +371,14 @@ function hmth_strip_extra_footers($html) {
             if ($depth === 0) { $end = $start + $token[1] + strlen($token[0]); break; }
         }
         if ($end === null) break;
-        $html = substr($html, 0, $start) . substr($html, $end);
-        $offset = $start;
+        // Never drop scripts or styles that the theme printed inside its footer.
+        $block = substr($html, $start, $end - $start);
+        $keep = '';
+        if (preg_match_all('~<(script|style)\b[^>]*>.*?</\1>~is', $block, $assets)) {
+            $keep = implode("\n", $assets[0]);
+        }
+        $html = substr($html, 0, $start) . $keep . substr($html, $end);
+        $offset = $start + strlen($keep);
     }
     return $html;
 }

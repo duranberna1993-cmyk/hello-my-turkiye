@@ -16,6 +16,7 @@ define('HMT_CENTRAL_CORE_DIR', plugin_dir_path(__FILE__));
 require_once HMT_CENTRAL_CORE_DIR . 'core/class-hmt-central-core.php';
 require_once HMT_CENTRAL_CORE_DIR . 'core/class-hmt-core-bridge-adapter.php';
 require_once HMT_CENTRAL_CORE_DIR . 'includes/hmt-tr-text.php';
+require_once HMT_CENTRAL_CORE_DIR . 'includes/hmt-route-policy.php';
 
 HMT_Central_Core::boot();
 

@@ -25,3 +25,10 @@ $none='<main>x</main><footer class="site-footer">TEK</footer>';
 check(hmth_strip_extra_footers($none)===$none,'without a shared footer nothing is deleted');
 $nested='<main>x</main><footer class="hmtmotion__footer">YENİ</footer><footer class="site-footer"><footer class="inner">İÇ</footer>ESKİ</footer>';
 check(substr_count(strtolower(hmth_strip_extra_footers($nested)),'<footer')===1,'nested theme footer removed as one block');
+$scripts='<main>x</main><footer class="hmtmotion__footer">YENİ</footer>'
+ .'<footer class="site-footer"><script>var footerInline=1;</script><style>.footer-only{color:red}</style>ESKİ</footer>'
+ .'<script>var afterWpFooter=1;</script>';
+$outScripts=hmth_strip_extra_footers($scripts);
+check(strpos($outScripts,'var footerInline=1;')!==false && strpos($outScripts,'.footer-only')!==false,'footer scripts and styles preserved');
+check(strpos($outScripts,'var afterWpFooter=1;')!==false,'scripts after wp_footer untouched');
+check(strpos($outScripts,'ESKİ')===false,'only the old footer markup removed');
