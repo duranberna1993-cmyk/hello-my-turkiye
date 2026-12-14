@@ -182,11 +182,14 @@ function hmt_dc_shop_items($rows,$city='',$lang='tr',$cards=false) {
             }
         }
         $out.='<article class="hmtshop-panel"><div class="hmtshop-copy"><h4>'.$heading.'</h4>';
+        if (!$cards) $out.='<div class="hmtshop-panel-text">';
         foreach ($text as $p) $out.='<p>'.esc_html($p).'</p>';
+        if (!$cards) $out.='</div><div class="hmtshop-panel-media">';
         foreach ($row['attachments']??[] as [$id,$alt]) {
             if (HMT_IP_Motion_City::public_image_attachment($id)) $out.=wp_get_attachment_image($id,'medium',false,['alt'=>$alt,'loading'=>'lazy']);
         }
-        $out.=implode('',$actions).'</div></article>';
+        if (!$cards) $out.='</div><div class="hmtshop-panel-links">';
+        $out.=implode('',$actions).($cards?'':'</div>').'</div></article>';
     }
     return $out==='' ? '' : '<div class="hmtshop-panels">'.$out.'</div>';
 }

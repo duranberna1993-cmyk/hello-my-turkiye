@@ -33,7 +33,20 @@ final class HMT_Registry_Guide_Navigation {
             $page_id = get_queried_object_id();
             $province = '';
             $lang = '';
-            if ($page_id > 0) {
+            // The Design Center has already verified the physical pair, including historical EN parents.
+            $physical = null;
+            if ($page_id > 0 && function_exists('hmt_dc_shop_shared_scope')
+                && function_exists('hmt_dc_shop_guide_url') && function_exists('hmt_dc_topic_from_slug')
+                && hmt_dc_topic_from_slug(get_post_field('post_name', $page_id)) === 'shopping') {
+                $shop = hmt_dc_shop_shared_scope();
+                if (!empty($shop['controlled']) && empty($shop['integrated']) && $shop['id'] === $page_id
+                    && apply_filters('hmt_registry_navigation_enabled', false, $shop['city'], $shop['lang'], $page_id)) {
+                    $physical = $shop;
+                    $province = $shop['city'];
+                    $lang = $shop['lang'];
+                }
+            }
+            if (!$physical && $page_id > 0) {
                 $owner = HMT_Registry::province_for_page($page_id);
                 if (empty($owner[0]) && function_exists('get_post_ancestors')) {
                     foreach (get_post_ancestors($page_id) as $ancestor) {
@@ -55,7 +68,7 @@ final class HMT_Registry_Guide_Navigation {
             if ($province === '' || $lang === '') {
                 return;
             }
-            $topic = $_GET['hmt_konu'] ?? '';
+            $topic = $physical ? 'shopping' : ($_GET['hmt_konu'] ?? '');
             $config = self::config();
             if (!is_string($topic) || ($topic !== '' && !isset($config['main'][$topic])
                 && !in_array($topic, $config['health_children'], true) && $topic !== $config['health_resource'])) {
@@ -75,11 +88,18 @@ final class HMT_Registry_Guide_Navigation {
                     && method_exists('HMT_Central_Core', 'staging_base_path')
                     && HMT_Central_Core::staging_base_path() !== null;
                 $allow_main15 = $staging && HMT_Registry::translation_id($province, $lang) > 0;
-                ob_start(static function ($html, $phase) use ($province, $topic, $lang, $base, $staging, $allow_main15) {
+                $physical_urls = [];
+                if ($physical && $allow_main15 && count($config['main']) === 15 && isset($config['main']['shopping'])) {
+                    // Resolve during the main query. Query-string extraction cannot validate physical URLs.
+                    foreach ($config['main'] as $key => $_card) {
+                        $physical_urls[$key] = $key === 'shopping' ? $base : hmt_dc_shop_guide_url($province, $lang, $key);
+                    }
+                }
+                ob_start(static function ($html, $phase) use ($province, $topic, $lang, $base, $staging, $allow_main15, $physical_urls) {
                     if (!($phase & PHP_OUTPUT_HANDLER_FINAL) || http_response_code() >= 300) {
                         return $html;
                     }
-                    $html = self::replace($html, $province, $lang, $topic, $base, $allow_main15);
+                    $html = self::replace($html, $province, $lang, $topic, $base, $allow_main15, $physical_urls);
                     return ($staging && $province === 'zonguldak') ? self::repair_missing_links($html, $lang, $topic, $base) : $html;
                 });
             }
@@ -141,7 +161,7 @@ final class HMT_Registry_Guide_Navigation {
         <?php
     }
 
-    public static function replace(string $html, string $province, string $lang, string $topic, string $base, bool $allow_main15 = false): string {
+    public static function replace(string $html, string $province, string $lang, string $topic, string $base, bool $allow_main15 = false, array $physical_urls = []): string {
         if (!HMT_Registry::province($province) || !in_array($lang, array('tr','en'), true)
             || strpos($html, 'data-hmt-guide-navigation') !== false) {
             return $html;
@@ -163,6 +183,24 @@ final class HMT_Registry_Guide_Navigation {
 
         $config = self::config();
         $catalogue = HMT_Registry::catalog()['topics'];
+        if ($physical_urls && $topic === 'shopping' && $allow_main15
+            && count($config['main']) === 15 && array_keys($physical_urls) === array_keys($config['main'])
+            && ($physical_urls['shopping'] ?? '') === $base && $base !== ''
+            && substr_count($old, 'class="hmtmotion__discover-card-mark"') === 15
+            && substr_count($outside, 'hmt-shop-native-hero') >= 1 && self::has_id($outside, 'hmtfood-list')) {
+            // Retain already verified Core query links only on this language's own root.
+            $root = HMT_Registry::verified_page_id($province, $lang);
+            $root_url = $root ? get_permalink($root) : '';
+            if ($root_url) {
+                foreach (self::legacy_links($old, $root_url, $config['main']) as $key => $href) {
+                    if ($physical_urls[$key] === '' && $href === add_query_arg('hmt_konu', $key, $root_url)) {
+                        $physical_urls[$key] = $href;
+                    }
+                }
+            }
+            $new = self::render($id, $province, $lang, $topic, $config['main'], $physical_urls, $catalogue);
+            return substr_replace($html, $new, $start, $end - $start);
+        }
         // Recovery: the staging Core now supplies 15 main links, not the old 21.
         // Keep the existing renderer, order, SVGs, CSS and fail-closed checks.
         $prov_data = HMT_Registry::province($province);

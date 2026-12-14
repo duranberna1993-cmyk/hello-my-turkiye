@@ -927,3 +927,34 @@ body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmts
 body.hmt-dc-shop-shared #hmt-shopping-editorial.hmtshop-editorial > article.hmtshop-chapter[data-shop-many] > figure {
   aspect-ratio:auto!important;height:clamp(170px,24vw,320px)!important;
 }
+
+/* Imported editorial cards share four tracks only within their own row. */
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panels {
+  align-items:stretch;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panel > .hmtshop-copy {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;
+  min-width:0;height:100%;align-items:start;
+}
+@supports (grid-template-rows:subgrid) {
+  body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panels > article.hmtshop-panel,
+  body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panel > .hmtshop-copy {
+    display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 4;
+    grid-template-rows:subgrid;row-gap:0;height:auto;
+  }
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panel-media img {
+  width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-panel-links:not(:empty) {
+  display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding-top:.75rem;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-copy > h3 {
+  text-align:start;overflow-wrap:anywhere!important;min-width:0;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-copy > h3::before {
+  grid-area:1 / 1;
+}
+body.hmt-dc-shop-shared #hmt-shopping-editorial .hmtshop-copy > h3::after {
+  grid-row:2;
+}
