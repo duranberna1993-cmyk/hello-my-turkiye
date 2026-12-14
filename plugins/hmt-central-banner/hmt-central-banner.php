@@ -1109,7 +1109,7 @@ final class HMT_Central_Banner_Pilot {
             $data=hmt_dc_shop_data($scope['city'],$scope['lang'],$scope['name'],$scope['tr']);
             $expected=count($data['chapters']??[])-count($scope['pending']??[]);
         }
-        return $count>0 && $count===$expected
+        return ($count>0 || !empty($scope['empty_guide'])) && $count===$expected
             && strpos($content,'id="hmtfood-list"')!==false
             && strpos($content,'hmt-shop-native-hero')!==false;
     }

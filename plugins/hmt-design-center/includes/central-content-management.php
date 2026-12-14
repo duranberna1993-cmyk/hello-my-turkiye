@@ -1257,6 +1257,9 @@ function hmt_dc_cm_admin_page() {
         elseif ($action === 'save_section_images' && function_exists('hmt_dc_cm_save_section_images')) {
             $notice = hmt_dc_cm_save_section_images();
         }
+        elseif ($action==='save_shop_master' && $topic==='shopping') {
+            $notice=hmt_dc_shop_save_master(wp_unslash($_POST['hmt_dc_shopping_master']??''));
+        }
         elseif ($action === 'save_renderer_mode' && function_exists('hmt_dc_renderer_save_mode')) {
             $notice = hmt_dc_renderer_save_mode(
                 wp_unslash($_POST['hmt_dc_renderer_city'] ?? ''),
@@ -2176,6 +2179,13 @@ function hmt_dc_cm_render_design($city, $topic) {
     }
     echo '</tbody></table>';
 
+    if ($topic==='shopping') {
+        $active=hmt_dc_shop_master();
+        echo '<h3>Türkiye geneli Alışveriş</h3><p>Doğrulanmış TR/EN sayfalarında ortak tasarımı kullanır. Kapatıldığında önceki il seçimleri geçerli olur.</p><form method="post">';
+        wp_nonce_field('hmt_dc_shop_master','hmt_dc_shop_nonce');
+        echo '<input type="hidden" name="hmt_dc_cm_action" value="save_shop_master"><button class="button button-primary" name="hmt_dc_shopping_master" value="'.($active?'off':'shared').'">'.($active?'Ortak Alışveriş’i kapat ve önceki seçimlere dön':'Ortak Alışveriş’i Türkiye genelinde aç').'</button></form>';
+    }
+    if ($topic!=='shopping' || !$active) {
     echo '<h3>Ortak renderer geçişi</h3>';
     echo '<p class="hcm-muted">Varsayılan mevcut renderer’dır. Ortak renderer yalnız bu il ve sayfa türü için açılır; eski içerik veritabanında silinmez ve aynı seçimle geri alınır. Önizleme yöneticiye özeldir ve kayıtlı modu değiştirmez.</p>';
     $renderer_mode = function_exists('hmt_dc_renderer_mode') ? hmt_dc_renderer_mode($city, $topic) : 'legacy';
@@ -2188,6 +2198,7 @@ function hmt_dc_cm_render_design($city, $topic) {
         . '<select name="hmt_dc_renderer_mode"><option value="legacy">Eski renderer (varsayılan)</option>'
         . '<option value="shared"' . selected($renderer_mode, 'shared', false) . '>Ortak renderer</option></select> '
         . '<button class="button">Renderer seçimini kaydet</button></form>';
+    }
     if (function_exists('hmt_dc_renderer_preview_url')) {
         echo '<p>';
         foreach (array('tr' => 'TR', 'en' => 'EN') as $preview_lang => $preview_label) {
