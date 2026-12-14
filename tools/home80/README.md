@@ -16,6 +16,7 @@ php tools/home80/tests/page-context-test.php
 php tools/home80/tests/route-policy-test.php
 php tools/home80/tests/turkish-suffix-test.php
 php tools/home80/tests/footer-test.php
+php tools/home80/tests/installer-rollback-test.php .
 ```
 
 The fixtures load the real plugin functions with minimal WordPress stand-ins.
