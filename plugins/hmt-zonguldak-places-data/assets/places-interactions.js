@@ -15,7 +15,7 @@ var storageKey=city?'hmt-gezi-secimleri-'+city+'-v1':'hmt-zonguldak-gezi-secimle
 if(city && cityName)text.route=en?'My '+cityName+' trip list:\n':cityName+' gezi listem:\n';
 var cards=Array.prototype.slice.call(root.querySelectorAll('.hmtplaces42__card'));
 var byId=Object.create(null);
-cards.forEach(function(c){byId[c.dataset.placeId]={id:c.dataset.placeId,name:c.dataset.placeName,district:c.dataset.placeDistrict,map:c.dataset.placeMap};});
+cards.forEach(function(c){if(!c.querySelector('.hmtplaces42__add'))return;byId[c.dataset.placeId]={id:c.dataset.placeId,name:c.dataset.placeName,district:c.dataset.placeDistrict,map:c.dataset.placeMap};});
 function get(){try{var a=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(a)?a.filter(function(id){return !!byId[id];}).slice(0,city?cards.length:42):[];}catch(e){return [];}}
 function save(ids){try{localStorage.setItem(storageKey,JSON.stringify(ids));}catch(e){} }
 var selected=get();
@@ -24,7 +24,7 @@ function rerender(){
  panel.hidden=selected.length===0;
  title.textContent=text.selected+selected.length+text.places;items.textContent='';
  selected.forEach(function(id){var tag=document.createElement('span');tag.textContent=byId[id].name;items.appendChild(tag);});
- cards.forEach(function(c){var active=selected.indexOf(c.dataset.placeId)!==-1;var btn=c.querySelector('.hmtplaces42__add');btn.setAttribute('aria-pressed',String(active));btn.innerHTML=active?text.remove:'<span aria-hidden="true">+</span> '+text.add;btn.classList.toggle('is-selected',active);});
+ cards.forEach(function(c){var active=selected.indexOf(c.dataset.placeId)!==-1;var btn=c.querySelector('.hmtplaces42__add');if(!btn)return;btn.setAttribute('aria-pressed',String(active));btn.innerHTML=active?text.remove:'<span aria-hidden="true">+</span> '+text.add;btn.classList.toggle('is-selected',active);});
 }
 function selectionText(){return text.route+selected.map(function(id,i){var p=byId[id];return (i+1)+'. '+p.name+' ('+p.district+')\n'+p.map;}).join('\n\n');}
 async function copy(value){

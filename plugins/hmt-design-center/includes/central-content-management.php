@@ -261,7 +261,8 @@ function hmt_dc_cm_places_payload($city) {
     }
     $file = WP_PLUGIN_DIR . '/hmt-central-core/modules/integrated-pilot/data/places/' . sanitize_file_name((string) $city) . '.json';
     $d = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-    return is_array($d) ? $d : array();
+    $d=is_array($d)?$d:array();
+    return function_exists('hmt_pcm_payload') ? hmt_pcm_payload($city,$d) : $d;
 }
 
 function hmt_dc_cm_places_base_cover($city) {
@@ -1250,6 +1251,9 @@ function hmt_dc_cm_admin_page() {
     if ($tab === 'texts' && $topic === 'places' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_places_card_text') {
         $notice = hmt_dc_cm_places_text_save($city);
     }
+    if ($tab === 'texts' && $topic === 'places' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_places_full_card' && function_exists('hmt_pcm_save')) {
+        $notice=hmt_pcm_save($city);
+    }
     $home_fields = $topic === 'home' && function_exists('hmth_panel_form') && function_exists('hmth_shared_story_specs');
     if ($home_fields && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_home_fields') {
         $notice = hmth_panel_save($city, ($_GET['home_lang'] ?? '')==='en' ? 'en' : 'tr', $tab);
@@ -1691,6 +1695,7 @@ function hmt_dc_cm_places_text_save($city) {
 }
 
 function hmt_dc_cm_places_text_form($city) {
+    if (function_exists('hmt_pcm_enabled') && hmt_pcm_enabled($city)) { hmt_pcm_panel($city); return; }
     if (!function_exists('hmt_places_card_text')) { echo '<p>Gezilecek Yerler veri köprüsü etkin değil.</p>'; return; }
     $records = hmt_dc_cm_places_text_records($city);
     if (!$records) { echo '<p>Bu il için düzenlenebilir, sabit kimlikli gezi kayıtları bulunamadı.</p>'; return; }

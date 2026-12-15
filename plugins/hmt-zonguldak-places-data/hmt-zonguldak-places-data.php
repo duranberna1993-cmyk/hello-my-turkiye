@@ -416,6 +416,8 @@ function hmt_places_data_bridge_cards($scope = null) {
         if (!$records) return '';
         $city_name = (string) ($scope['province'][$lang] ?? ucfirst($city));
     }
+    $pcm = !$is_zng && hmt_pcm_enabled($city);
+    if ($pcm) $records = hmt_pcm_records($city, $lang, $records);
     $total = count($records);
     $all_local = !$is_zng;
     if ($all_local) { foreach ($records as $r) { if (!hmt_places_shared_image($city, $r, $lang)) { $all_local = false; break; } } }
@@ -425,6 +427,7 @@ function hmt_places_data_bridge_cards($scope = null) {
     $shared_img = '';
     $t = hmt_places_common_texts($lang);
     $cats = $t['categories'] ?? ($en ? [ 'museum'=>'Museum', 'cave'=>'Cave', 'history'=>'History', 'coast'=>'Coast', 'nature'=>'Nature', 'culture'=>'Culture' ] : [ 'museum'=>'Müze', 'cave'=>'Mağara', 'history'=>'Tarih', 'coast'=>'Sahil', 'nature'=>'Doğa', 'culture'=>'Kültür' ]);
+    if ($pcm) foreach (hmt_pcm_categories() as $k=>$labels) $cats[$k]=$labels[$en?1:0];
     $cats_fallback = $t['category_fallback'] ?? ($en ? 'Discovery' : 'Keşif');
     $list_aria = isset($t['list_aria']) ? str_replace('CITY_NAME', $city_name, (string) $t['list_aria']) : ($en ? ('Places to visit in ' . $city_name) : ($city_name . ' gezilecek yerler'));
     $count_title = isset($t['count_title']) ? sprintf((string) $t['count_title'], $total) : ($en ? ($total . ' places to visit') : ('Gezilecek ' . $total . ' yer'));
@@ -463,6 +466,8 @@ function hmt_places_data_bridge_cards($scope = null) {
         $local_image = hmt_places_shared_image($city, $r, $lang);
         $image = $local_image ?: ($is_zng ? ($base . rawurlencode($id) . '.webp') : $shared_img);
         $map='https://www.google.com/maps/search/?api=1&query='.rawurlencode($name.', '.$district.', '.$city_name.', Türkiye');
+        $buttons = $pcm ? ($r['_pcm_buttons'] ?? array()) : array('official'=>true,'map'=>true,'add'=>true,'share'=>true,'extra'=>true);
+        if ($pcm && !empty($r['_pcm_map']) && hmt_pcm_url($r['_pcm_map'])) $map=$r['_pcm_map'];
         // Keep the source place name in directions; edited headings affect display only.
         $name = hmt_places_card_text($city, $id, $lang, 'name', $name);
         $description = hmt_places_card_text($city, $id, $lang, 'description', $description);
@@ -494,18 +499,23 @@ function hmt_places_data_bridge_cards($scope = null) {
           <?php if ($approx_km > 0): ?>
           <div class="hmtplaces42__distance" aria-label="<?php echo esc_attr($en?'Approximate distance from central Zonguldak':'Zonguldak merkezden yaklaşık uzaklık'); ?>"><span aria-hidden="true">📍</span> <?php echo esc_html($en?'Approximately ':'Zonguldak Merkez’den yaklaşık '); ?><strong><?php echo (int)$approx_km; ?> km</strong></div>
           <?php endif; ?>
-          <?php if (filter_var($museum_link, FILTER_VALIDATE_URL) && wp_parse_url($museum_link, PHP_URL_SCHEME) === 'https'): ?>
+          <?php if (!empty($buttons['official']) && ($pcm ? (bool)hmt_pcm_url($museum_link) : (filter_var($museum_link, FILTER_VALIDATE_URL) && wp_parse_url($museum_link, PHP_URL_SCHEME) === 'https'))): ?>
           <a class="hmtplaces42__official" href="<?php echo esc_url($museum_link); ?>" target="_blank" rel="noopener noreferrer"><?php
             if ($museum_status === 'yes') { echo esc_html($t['museum_pass_label'] ?? ($en ? 'Museum Pass / Official information' : 'MüzeKart / Resmî Bilgi')); }
             elseif ($museum_status === 'free') { echo esc_html($t['museum_free_label'] ?? ($en ? 'Free admission / Official information' : 'Ücretsiz Giriş / Resmî Bilgi')); }
             else { echo esc_html($t['museum_info_label'] ?? ($en ? 'Official info / Source' : 'Resmî Bilgi / Kaynak')); }
           ?> ↗</a>
           <?php endif; ?>
+          <?php if ($pcm && !empty($buttons['extra'])) foreach ((array)($r['_pcm_links']??array()) as $link):
+              if (empty($link[$lang]) || !hmt_pcm_url($link['url']??null)) continue; ?>
+          <a class="hmtplaces42__official" href="<?php echo esc_url($link['url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($link[$lang]); ?> ↗</a>
+          <?php endforeach; ?>
+          <?php if (!empty($buttons['map']) || !empty($buttons['add']) || !empty($buttons['share'])): ?>
           <div class="hmtplaces42__actions">
-            <a class="hmtplaces42__map" href="<?php echo esc_url($map); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_directions_aria'] ?? ($en?'Search location on the map':'Konumu haritada ara')); ?>"><?php echo esc_html($t['action_directions'] ?? ($en?'Directions':'Yol Tarifi')); ?> <span aria-hidden="true">↗</span></a>
-            <button type="button" class="hmtplaces42__add" aria-pressed="false"><span aria-hidden="true">+</span> <?php echo esc_html($t['action_add'] ?? ($en?'Add to trip':'Gezi Planına Ekle')); ?></button>
-            <a class="hmtplaces42__share" href="<?php echo esc_url('https://wa.me/?text='.rawurlencode($name.' — '.$district.', '.$city_name."\n".$map)); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_share_aria'] ?? ($en?'Share location on WhatsApp':'Konumu WhatsApp ile paylaş')); ?>" title="<?php echo esc_attr($t['action_share_title'] ?? ($en?'Share via WhatsApp':'WhatsApp ile paylaş')); ?>"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.3M8.7 13.3l6.6 4.3"/></svg><span><?php echo esc_html($t['action_share'] ?? ($en?'Share':'Paylaş')); ?></span></a>
-          </div>
+            <?php if (!empty($buttons['map'])): ?><a class="hmtplaces42__map" href="<?php echo esc_url($map); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_directions_aria'] ?? ($en?'Search location on the map':'Konumu haritada ara')); ?>"><?php echo esc_html($t['action_directions'] ?? ($en?'Directions':'Yol Tarifi')); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
+            <?php if (!empty($buttons['add'])): ?><button type="button" class="hmtplaces42__add" aria-pressed="false"><span aria-hidden="true">+</span> <?php echo esc_html($t['action_add'] ?? ($en?'Add to trip':'Gezi Planına Ekle')); ?></button><?php endif; ?>
+            <?php if (!empty($buttons['share'])): ?><a class="hmtplaces42__share" href="<?php echo esc_url('https://wa.me/?text='.rawurlencode($name.' — '.$district.', '.$city_name."\n".$map)); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($t['action_share_aria'] ?? ($en?'Share location on WhatsApp':'Konumu WhatsApp ile paylaş')); ?>" title="<?php echo esc_attr($t['action_share_title'] ?? ($en?'Share via WhatsApp':'WhatsApp ile paylaş')); ?>"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.3M8.7 13.3l6.6 4.3"/></svg><span><?php echo esc_html($t['action_share'] ?? ($en?'Share':'Paylaş')); ?></span></a><?php endif; ?>
+          </div><?php endif; ?>
         </div>
       </article>
       <?php endforeach; ?>
@@ -647,7 +657,7 @@ add_filter('the_content','hmt_places_data_bridge_attach',19);
 
 function hmt_places_data_bridge_interactions() {
     if (!hmt_places_scope() && !hmt_places_physical_scope()) return;
-    wp_enqueue_script('hmt-places-interactions', plugin_dir_url(__FILE__) . 'assets/places-interactions.js', [], '1.6.0', true);
+    wp_enqueue_script('hmt-places-interactions', plugin_dir_url(__FILE__) . 'assets/places-interactions.js', [], '1.6.1', true);
 }
 add_action('wp_enqueue_scripts', 'hmt_places_data_bridge_interactions', 38);
 
@@ -659,6 +669,7 @@ function hmt_places_shared_seo_values() {
     $en = $lang === 'en';
     $city_name = (string) ($scope['province'][$lang] ?? ucfirst($city));
     $records = hmt_places_shared_records($city, $lang);
+    if (hmt_pcm_enabled($city)) $records = hmt_pcm_records($city,$lang,$records);
     $total = count($records);
     $title = $en
         ? ($city_name . ' Places to Visit' . ($total > 0 ? ' (' . $total . ' Spots)' : '') . ' | Hello My Türkiye')
@@ -789,6 +800,7 @@ function hmt_places_media_admin_page() {
     $records = $city === 'zonguldak'
         ? (json_decode((string) @file_get_contents(plugin_dir_path(__FILE__) . 'places.json'), true)['records'] ?? array())
         : hmt_places_shared_records($city, 'tr');
+    if (hmt_pcm_enabled($city)) $records=hmt_pcm_records($city,'tr',$records,true);
     $city_ov = $overrides[$city] ?? array();
     echo '<div class="wrap"><h1>Gezilecek Yerler — Merkezî Görsel Yönetimi</h1><p>Seçilen WordPress Medya görselleri TR ve EN sayfalarında ortak kullanılır; boş bırakılanlar varsayılan onaylı görseli korur.</p>';
     echo '<form method="get"><input type="hidden" name="page" value="hmt-places-media"><select name="city" onchange="this.form.submit()">';
@@ -852,3 +864,5 @@ add_action('wp_head', static function() {
     </style>
     <?php
 }, 1200);
+
+require_once __DIR__ . '/includes/places-card-management.php';
