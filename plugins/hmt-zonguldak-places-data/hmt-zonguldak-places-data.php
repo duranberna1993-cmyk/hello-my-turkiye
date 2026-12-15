@@ -259,6 +259,18 @@ function hmt_places_common_texts($lang) {
     if (!is_array($decoded) || empty($decoded[$lang]) || !is_array($decoded[$lang])) { return $cache[$lang] = array(); }
     return $cache[$lang] = $decoded[$lang];
 }
+
+/** Existing Design Center text store; overrides are isolated by city, POI and language. */
+function hmt_places_card_text($city, $id, $lang, $field, $default) {
+    if (!is_string($city) || !preg_match('/^[a-z0-9-]+$/D', $city)
+        || !is_string($id) || !preg_match('/^[a-zA-Z0-9-]+$/D', $id)
+        || !in_array($lang, array('tr', 'en'), true)
+        || !in_array($field, array('name', 'description'), true)) return $default;
+    $store = get_option('hmt_dc_text_overrides', array());
+    $value = $store[$city]['places']['cards'][$id][$lang][$field] ?? '';
+    return is_string($value) && trim($value) !== '' ? $value : $default;
+}
+
 function hmt_places_data_bridge_cards($scope = null) {
     $scope = $scope ?: hmt_places_scope();
     $city = $scope ? $scope['city'] : 'zonguldak';
@@ -281,8 +293,9 @@ function hmt_places_data_bridge_cards($scope = null) {
     $all_local = !$is_zng;
     if ($all_local) { foreach ($records as $r) { if (!hmt_places_shared_image($city, $r, $lang)) { $all_local = false; break; } } }
     $base = plugin_dir_url(__FILE__) . 'assets/';
-    $placeholder_policy = !$is_zng && (hmt_places_shared_data($city)['editorial']['missing_image_policy'] ?? '') === 'placeholder';
-    $shared_img = !$is_zng && !$placeholder_policy ? hmt_places_city_fallback_image($city, $scope['province'] ?? null) : '';
+    // Missing POI photos must not be replaced by an unrelated city cover.
+    $placeholder_policy = !$is_zng;
+    $shared_img = '';
     $t = hmt_places_common_texts($lang);
     $cats = $t['categories'] ?? ($en ? [ 'museum'=>'Museum', 'cave'=>'Cave', 'history'=>'History', 'coast'=>'Coast', 'nature'=>'Nature', 'culture'=>'Culture' ] : [ 'museum'=>'Müze', 'cave'=>'Mağara', 'history'=>'Tarih', 'coast'=>'Sahil', 'nature'=>'Doğa', 'culture'=>'Kültür' ]);
     $cats_fallback = $t['category_fallback'] ?? ($en ? 'Discovery' : 'Keşif');
@@ -323,6 +336,9 @@ function hmt_places_data_bridge_cards($scope = null) {
         $local_image = hmt_places_shared_image($city, $r, $lang);
         $image = $local_image ?: ($is_zng ? ($base . rawurlencode($id) . '.webp') : $shared_img);
         $map='https://www.google.com/maps/search/?api=1&query='.rawurlencode($name.', '.$district.', '.$city_name.', Türkiye');
+        // Keep the source place name in directions; edited headings affect display only.
+        $name = hmt_places_card_text($city, $id, $lang, 'name', $name);
+        $description = hmt_places_card_text($city, $id, $lang, 'description', $description);
       ?>
       <article class="hmtplaces42__card" data-place-id="<?php echo esc_attr($id); ?>" data-place-name="<?php echo esc_attr($name); ?>" data-place-district="<?php echo esc_attr($district); ?>" data-place-map="<?php echo esc_url($map); ?>" id="hmt-place-<?php echo esc_attr($id); ?>" style="--place-row:<?php echo (int)floor($i/3); ?>">
         <div class="hmtplaces42__picture">
@@ -367,7 +383,7 @@ function hmt_places_data_bridge_cards($scope = null) {
       </article>
       <?php endforeach; ?>
       </div>
-      <p class="hmtplaces42__foot"><?php echo esc_html($is_zng ? ($en?'Images are illustrative. Distances are approximate regional estimates from central Zonguldak, not navigation measurements. Confirm routes and opening conditions before visiting.':'Görseller temsilidir. Kilometreler Zonguldak şehir merkezinden bölgesel olarak tahmin edilmiş, yuvarlanmış değerlerdir; navigasyon ölçümü değildir. Dağ, orman ve şelale yollarında araçla gidilebilen son noktadan yürüyüş gerekebilir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($all_local ? ($t['foot_local'] ?? ($en?'Photos supplied for this guide. Confirm routes and opening conditions before visiting.':'Rehber için sağlanan fotoğraflar. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.')) : ($t['foot_mixed'] ?? ($placeholder_policy ? ($en?'Some places are awaiting a dedicated photo. Confirm routes and opening conditions before visiting.':'Bazı noktaların kendi fotoğrafı henüz eklenmedi. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($en?'Images without a specific photo are illustrative. Confirm routes and opening conditions before visiting.':'Özel fotoğrafı olmayan görseller temsilidir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.'))))); ?></p>
+      <p class="hmtplaces42__foot"><?php echo esc_html($is_zng ? ($en?'Images are illustrative. Distances are approximate regional estimates from central Zonguldak, not navigation measurements. Confirm routes and opening conditions before visiting.':'Görseller temsilidir. Kilometreler Zonguldak şehir merkezinden bölgesel olarak tahmin edilmiş, yuvarlanmış değerlerdir; navigasyon ölçümü değildir. Dağ, orman ve şelale yollarında araçla gidilebilen son noktadan yürüyüş gerekebilir. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.') : ($all_local ? ($t['foot_local'] ?? ($en?'Photos supplied for this guide. Confirm routes and opening conditions before visiting.':'Rehber için sağlanan fotoğraflar. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.')) : ($en?'Some places are awaiting a dedicated photo. Confirm routes and opening conditions before visiting.':'Bazı noktaların kendi fotoğrafı henüz eklenmedi. Yol tarifini ve ziyaret koşullarını gitmeden kontrol edin.'))); ?></p>
     </section>
     <?php return ob_get_clean();
 }

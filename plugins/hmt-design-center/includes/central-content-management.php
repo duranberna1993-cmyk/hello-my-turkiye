@@ -305,7 +305,8 @@ function hmt_dc_cm_places_record_base_url($city, $record) {
         $u = hmt_dc_cm_pool_media_url($city, 'places', $file);
         if (is_string($u) && $u !== '') { return $u; }
     }
-    return function_exists('hmt_places_city_fallback_image') ? (string) hmt_places_city_fallback_image($city) : '';
+    // Match the public POI card: an absent dedicated image is an editable empty slot.
+    return '';
 }
 
 /**
@@ -1246,6 +1247,9 @@ function hmt_dc_cm_admin_page() {
     if ($tab === 'texts' && $topic === 'shopping' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_shop_text') {
         $notice = hmt_dc_cm_shop_text_save($city);
     }
+    if ($tab === 'texts' && $topic === 'places' && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_places_card_text') {
+        $notice = hmt_dc_cm_places_text_save($city);
+    }
     $home_fields = $topic === 'home' && function_exists('hmth_panel_form') && function_exists('hmth_shared_story_specs');
     if ($home_fields && ($_POST['hmt_dc_cm_action'] ?? '') === 'save_home_fields') {
         $notice = hmth_panel_save($city, ($_GET['home_lang'] ?? '')==='en' ? 'en' : 'tr', $tab);
@@ -1345,6 +1349,8 @@ function hmt_dc_cm_admin_page() {
         hmt_dc_cm_render_images_tab($city, $main, $topic, $has_undo);
     } elseif ($topic === 'shopping' && $tab === 'texts') {
         hmt_dc_cm_shop_text_form($city);
+    } elseif ($topic === 'places' && $tab === 'texts') {
+        hmt_dc_cm_places_text_form($city);
     } elseif (!$home_fields) {
         hmt_dc_cm_render_planned_tab($tab, $city, $topic);
     }
@@ -1626,6 +1632,89 @@ function hmt_dc_cm_shop_text_form($city) {
     echo '</tbody></table>';
     submit_button('Alışveriş metinlerini kaydet');
     echo '</form>';
+}
+
+
+/** Only stable IDs from the current city's POI source are editable. */
+function hmt_dc_cm_places_text_records($city) {
+    $data = hmt_dc_cm_places_payload($city);
+    if (!is_array($data) || ($data['province'] ?? $city) !== $city) return array();
+    $records = array();
+    $ambiguous = array();
+    foreach ((array) ($data['records'] ?? array()) as $r) {
+        if (!is_array($r) || hmt_dc_cm_is_business_record($r)) continue;
+        $id = $r['id'] ?? '';
+        if (!is_string($id) || !preg_match('/^[a-zA-Z0-9-]+$/D', $id)) continue;
+        if (isset($records[$id]) || isset($ambiguous[$id])) {
+            unset($records[$id]); $ambiguous[$id] = true; continue;
+        }
+        $records[$id] = $r;
+    }
+    return $records;
+}
+
+function hmt_dc_cm_places_text_save($city) {
+    $error = array('type'=>'error', 'text'=>'Gezilecek Yerler metni kaydedilemedi. İl, kayıt ve dil doğrulamasını kontrol edin.');
+    if (!current_user_can('manage_options') || hmt_dc_cm_selected_tab() !== 'texts'
+        || hmt_dc_cm_strict_city($city) !== $city
+        || !function_exists('hmt_places_card_text')) return $error;
+    $posted_city = wp_unslash($_POST['city'] ?? '');
+    $id = wp_unslash($_POST['place_id'] ?? '');
+    $lang = wp_unslash($_POST['place_lang'] ?? '');
+    if ($posted_city !== $city || !is_string($id) || !in_array($lang, array('tr','en'), true)) return $error;
+    $records = hmt_dc_cm_places_text_records($city);
+    if (!isset($records[$id])) return $error;
+    $store = get_option('hmt_dc_text_overrides', array());
+    if (!is_array($store)) return $error;
+    $old = $store[$city]['places']['cards'][$id][$lang] ?? array();
+    if (!is_array($old)) return $error;
+    check_admin_referer('hmt_places_text|'.$city.'|'.$id.'|'.$lang.'|'.hash('sha256',serialize($old)), 'hmt_dc_cm_nonce');
+    $raw_name = wp_unslash($_POST['place_name'] ?? null);
+    $raw_desc = wp_unslash($_POST['place_description'] ?? null);
+    if (!is_string($raw_name) || !is_string($raw_desc)) return $error;
+    $next = array_filter(array('name'=>sanitize_text_field($raw_name), 'description'=>sanitize_textarea_field($raw_desc)), static function($v) { return $v !== ''; });
+    if ($next !== $old) {
+        if ($next) $store[$city]['places']['cards'][$id][$lang] = $next;
+        else unset($store[$city]['places']['cards'][$id][$lang]);
+        if (!update_option('hmt_dc_text_overrides', $store, false)) return $error;
+        hmt_dc_cm_purge($city, 'places');
+        if (function_exists('hmt_dc_topic_page_pair')) {
+            $pair = hmt_dc_topic_page_pair($city, 'places');
+            foreach (array('tr','en') as $l) {
+                $pid = absint($pair[$l] ?? 0);
+                $url = $pid ? get_permalink($pid) : '';
+                if (is_string($url) && $url !== '') do_action('litespeed_purge_url', $url);
+            }
+        }
+    }
+    return array('type'=>'success', 'text'=>'Gezilecek Yerler kart metni kaydedildi.');
+}
+
+function hmt_dc_cm_places_text_form($city) {
+    if (!function_exists('hmt_places_card_text')) { echo '<p>Gezilecek Yerler veri köprüsü etkin değil.</p>'; return; }
+    $records = hmt_dc_cm_places_text_records($city);
+    if (!$records) { echo '<p>Bu il için düzenlenebilir, sabit kimlikli gezi kayıtları bulunamadı.</p>'; return; }
+    $lang = ($_GET['places_lang'] ?? '') === 'en' ? 'en' : 'tr';
+    $store = get_option('hmt_dc_text_overrides', array());
+    echo '<div class="hmt-cm-card"><h2>Gezilecek Yerler · Kart metinleri</h2>';
+    echo '<p>İl ve dil bazında düzenlenir. Boş alan kaynağa döner. Her kart ayrı kaydedilir; yol tarifi kaynak konumu kullanmaya devam eder.</p>';
+    foreach (array('tr'=>'Türkçe', 'en'=>'English') as $l=>$label) {
+        echo '<a class="button'.($l === $lang ? ' button-primary' : '').'" href="'.esc_url(add_query_arg('places_lang',$l)).'">'.esc_html($label).'</a> ';
+    }
+    foreach ($records as $id=>$r) {
+        $old = $store[$city]['places']['cards'][$id][$lang] ?? array();
+        if (!is_array($old)) continue;
+        echo '<details style="margin:12px 0"><summary>'.esc_html((string)($r['name'] ?? $id)).' · '.esc_html($id).'</summary><form method="post">';
+        wp_nonce_field('hmt_places_text|'.$city.'|'.$id.'|'.$lang.'|'.hash('sha256',serialize($old)), 'hmt_dc_cm_nonce');
+        foreach (array('hmt_dc_cm_action'=>'save_places_card_text','city'=>$city,'place_id'=>$id,'place_lang'=>$lang) as $key=>$value) {
+            echo '<input type="hidden" name="'.esc_attr($key).'" value="'.esc_attr($value).'">';
+        }
+        echo '<p><label>Başlık<input class="widefat" name="place_name" placeholder="'.esc_attr((string)($r['name'] ?? '')).'" value="'.esc_attr($old['name'] ?? '').'"></label></p>';
+        echo '<p><label>Açıklama<textarea class="widefat" rows="5" name="place_description" placeholder="'.esc_attr((string)($r['description_'.$lang] ?? '')).'">'.esc_textarea($old['description'] ?? '').'</textarea></label></p>';
+        submit_button('Kart metnini kaydet', 'primary', 'submit', false);
+        echo '</form></details>';
+    }
+    echo '</div>';
 }
 
 function hmt_dc_cm_render_planned_tab($tab, $city, $topic) {
