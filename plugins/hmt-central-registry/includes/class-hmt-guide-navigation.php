@@ -69,6 +69,21 @@ final class HMT_Registry_Guide_Navigation {
                 return;
             }
             $topic = $physical ? 'shopping' : ($_GET['hmt_konu'] ?? '');
+            // Physical places pages use the verified province topic navigation.
+            $places_root = 0;
+            if (!$physical && $topic === ''
+                && function_exists('hmt_dc_topic_page_id')
+                && function_exists('hmt_dc_renderer_mode')
+                && hmt_dc_renderer_mode($province, 'places') === 'shared'
+                && (int) hmt_dc_topic_page_id($province, 'places', $lang) === (int) $page_id
+                && pll_get_post_language($page_id, 'slug') === $lang) {
+                $root = (int) HMT_Registry::verified_page_id($province, $lang);
+                if ($root && in_array($root, array_map('intval', get_post_ancestors($page_id)), true)) {
+                    $places_root = $root;
+                    $topic = 'places';
+                }
+            }
+
             $config = self::config();
             if (!is_string($topic) || ($topic !== '' && !isset($config['main'][$topic])
                 && !in_array($topic, $config['health_children'], true) && $topic !== $config['health_resource'])) {
@@ -82,7 +97,7 @@ final class HMT_Registry_Guide_Navigation {
 
             // Inspect the final response after topic and banner renderers have finished.
             // Keep every byte outside the recognised navigation section unchanged.
-            $base = get_permalink($page_id);
+            $base = get_permalink($places_root ?: $page_id);
             if ($base) {
                 $staging = class_exists('HMT_Central_Core')
                     && method_exists('HMT_Central_Core', 'staging_base_path')
