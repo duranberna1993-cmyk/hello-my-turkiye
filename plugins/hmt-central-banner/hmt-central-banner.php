@@ -1017,6 +1017,9 @@ final class HMT_Central_Banner_Pilot {
         return array('','');
     }
     private static function current_city() {
+        if (function_exists('hmt_places_physical_scope') && ($places=hmt_places_physical_scope())) {
+            return array($places['city'], $places['lang']);
+        }
         if (function_exists('hmt_dc_shop_shared_scope') && !empty(($s=hmt_dc_shop_shared_scope())['controlled'])) {
             return [$s['city'],$s['lang']];
         }
@@ -1075,6 +1078,9 @@ final class HMT_Central_Banner_Pilot {
         return $city[0]!=='' && $city[1]==='en';
     }
     private static function route_topic($content=null) {
+        if (function_exists('hmt_places_physical_scope') && hmt_places_physical_scope()) {
+            return $content === null || strpos($content,'hmt-places-editorial-ready') !== false ? 'places' : '';
+        }
         $raw=$_GET['hmt_konu'] ?? '';
         $topic=is_string($raw) ? sanitize_key(wp_unslash($raw)) : '';
         if (isset($_GET['hmt_konu']) && $topic!=='shopping') return $topic;
@@ -1636,11 +1642,20 @@ final class HMT_Central_Banner_Pilot {
         $content=self::swap_legacy_section($content,'hmtfood__secondary-showcase',$bottom,$hasBottom);
         // Other topic templates do not have legacy ad sections. Add the same two
         // central groups immediately after the topic cover and before the footer.
+        $physical_places = $topic === 'places' && function_exists('hmt_places_physical_scope') && hmt_places_physical_scope();
+        if (!$hasTop && $physical_places) {
+            $at = strpos($content, '<section class="hmtplaces42"');
+            if ($at !== false) { $content = substr_replace($content, $top, $at, 0); $hasTop=true; }
+        }
         if (!$hasTop) {
             $start=strpos($content,'hmtmotion__cover');
             $close=$start!==false?strpos($content,'</header>',$start):false;
             if ($close!==false) $content=substr_replace($content, '</header>'.$top,$close,strlen('</header>'));
             else $content=$top.$content;
+        }
+        if (!$hasBottom && $physical_places) {
+            $at = strpos($content, '<section class="hmtmotion__compact-guide"');
+            if ($at !== false) { $content = substr_replace($content, $bottom, $at, 0); $hasBottom=true; }
         }
         if (!$hasBottom) $content=self::before_topic_footer($content,$bottom);
         return $content;

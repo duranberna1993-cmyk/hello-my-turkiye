@@ -8,6 +8,7 @@
 if (!defined('ABSPATH')) exit;
 function hmt_zonguldak_visual_scope() {
     if (is_admin() || !is_page()) return false;
+    if (function_exists('hmt_places_physical_scope') && hmt_places_physical_scope()) return true;
     if (function_exists('hmt_g15_target_scope') && hmt_g15_target_scope(array('history','beaches','education','events','places')) !== null) {
         return true;
     }

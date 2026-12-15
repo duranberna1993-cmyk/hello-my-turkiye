@@ -17,6 +17,133 @@ function hmt_places_scope() {
     return null;
 }
 
+/** Existing published physical places pages, resolved via Registry and Design Center. */
+function hmt_places_physical_scope() {
+    if (!class_exists('HMT_Central_Core') || HMT_Central_Core::staging_base_path() === null
+        || !class_exists('HMT_Registry') || is_admin() || !is_singular('page')
+        || is_preview() || is_feed() || is_embed() || array_key_exists('hmt_konu', $_GET)
+        || !function_exists('hmt_dc_province_for_page_id') || !function_exists('hmt_dc_topic_page_id')
+        || !function_exists('hmt_dc_renderer_mode') || !function_exists('pll_get_post_language')) return null;
+    $id = (int) get_queried_object_id();
+    $page = get_post($id);
+    if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish' || $page->post_password !== '') return null;
+    $city = hmt_dc_province_for_page_id($id);
+    $lang = pll_get_post_language($id, 'slug');
+    if (!$city || $city === 'zonguldak' || !in_array($lang, array('tr','en'), true)
+        || hmt_dc_renderer_mode($city, 'places') !== 'shared'
+        || (int) hmt_dc_topic_page_id($city, 'places', $lang) !== $id) return null;
+    $root = (int) HMT_Registry::verified_page_id($city, $lang);
+    $province = HMT_Registry::province($city);
+    if (!$root || !HMT_Registry::translation_id($city, $lang)
+        || empty($province['shared_guide']) || !in_array($root, array_map('intval', get_post_ancestors($id)), true)
+        || !hmt_places_shared_records($city, $lang)) return null;
+    return array('city'=>$city, 'lang'=>$lang, 'root_id'=>$root, 'page_id'=>$id, 'topic'=>'places',
+        'province'=>$province, 'is_zonguldak'=>false, 'is_shared'=>true);
+}
+
+add_filter('astra_the_title_enabled', static function($enabled) {
+    return hmt_places_physical_scope() ? false : $enabled;
+}, PHP_INT_MAX);
+add_filter('body_class', static function($classes) {
+    if (hmt_places_physical_scope()) $classes[] = 'hmt-places-page-decor';
+    return $classes;
+}, 20);
+add_filter('hmt_integrated_language_url', static function($resolved,$url,$city,$topic,$lang) {
+    if ($resolved === false || $topic !== 'places') return $resolved;
+    $scope = hmt_places_physical_scope() ?: hmt_places_scope();
+    if (!$scope || !empty($scope['is_zonguldak']) || $scope['city'] !== $city
+        || hmt_dc_renderer_mode($city,'places') !== 'shared' || !in_array($lang,array('tr','en'),true)) return $resolved;
+    $id = (int) hmt_dc_topic_page_id($city,'places',$lang);
+    $root = (int) HMT_Registry::verified_page_id($city,$lang);
+    if (!$id || !$root || !in_array($root,array_map('intval',get_post_ancestors($id)),true)) return $resolved;
+    return get_permalink($id) ?: $resolved;
+}, 30, 5);
+
+/** Reuse approved places decoration and introduction CSS on verified physical pages.
+ * No dependency on activation of the older Zonguldak presentation plugins. */
+add_action('wp_head', static function() {
+    if (!hmt_places_physical_scope()) return;
+    echo '<style id="hmt-places-ornament-v2">';
+    echo <<<'HMT_PLACES_R2_ORNAMENT'
+
+/* Strictly limited to the already-existing intro wrapper. */
+.hmtip--topic .hmt-places-intro-design{isolation:isolate!important}
+.hmtip--topic .hmt-places-intro-design .hmt-mandala-line-art{display:none!important}
+.hmtip--topic .hmt-places-intro-design .hmt-places-intro-design__eyebrow,
+.hmtip--topic .hmt-places-intro-design > h2,
+.hmtip--topic .hmt-places-intro-design > .hmt-places-intro-design__lead,
+.hmtip--topic .hmt-places-intro-design > .hmt-places-intro-design__grid {position:relative;z-index:2}
+/* Stronger 5px decorative corner strokes, inspired by the existing red guide rule. */
+.hmtip--topic .hmt-places-intro-design .hmt-decor-corner{position:absolute!important;z-index:1;display:block!important;width:114px;height:114px;pointer-events:none;opacity:.62;border:0!important;box-shadow:none!important;background:none!important}
+.hmtip--topic .hmt-places-intro-design .hmt-decor-corner--tr{right:22px;top:22px;border-top:5px solid #a3263a!important;border-right:5px solid #a3263a!important;border-radius:0 17px 0 0}
+.hmtip--topic .hmt-places-intro-design .hmt-decor-corner--bl{left:23px;bottom:22px;border-bottom:5px solid #a3263a!important;border-left:5px solid #a3263a!important;border-radius:0 0 0 17px}
+/* Two explanatory panels: more substance without changing any colors or content. */
+.hmtip--topic .hmt-places-intro-design__detail{overflow:hidden!important;border-left:5px solid #a3263a!important;background-image:repeating-linear-gradient(135deg,rgba(153,51,60,.035) 0px,rgba(153,51,60,.035) 1px,transparent 1px,transparent 15px)!important}
+.hmtip--topic .hmt-places-intro-design__detail::after{content:"";position:absolute;inset:auto 15px 15px auto;width:40px;height:40px;border-right:3px solid rgba(146,38,58,.28);border-bottom:3px solid rgba(146,38,58,.28);border-radius:0 0 8px 0;pointer-events:none}
+.hmtip--topic .hmt-places-intro-design__detail .hmt-places-label{display:flex;align-items:center;gap:10px;position:relative;margin-bottom:15px;padding-bottom:13px;color:#92263a;font-size:12px;font-weight:700;line-height:1.35;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid rgba(146,38,58,.25)}
+.hmtip--topic .hmt-places-intro-design__detail .hmt-places-label svg{flex:none;width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.hmtip--topic .hmt-places-intro-design__detail[data-hmt-decorated="1"]::before{display:none!important}
+@media(max-width:760px){.hmtip--topic .hmt-places-intro-design .hmt-decor-corner{width:60px;height:60px;opacity:.36}.hmtip--topic .hmt-places-intro-design .hmt-decor-corner--tr{top:14px;right:14px}.hmtip--topic .hmt-places-intro-design .hmt-decor-corner--bl{bottom:14px;left:14px}.hmtip--topic .hmt-places-intro-design__detail .hmt-places-label{font-size:11px}}
+
+/* ZONGULDAK PLACES ONLY — unify the same burgundy-corner editorial language. */
+.hmt-places-page-decor .hmtip--topic .hmt-places-two-notes > .hmtmotion__topic-section,
+.hmt-places-page-decor .hmtip--topic .hmtmotion__topic-section:not(.hmt-places-intro-design){
+  position:relative;overflow:hidden;border-left:5px solid #a3263a!important;
+  background-image:repeating-linear-gradient(135deg,rgba(153,51,60,.035) 0,rgba(153,51,60,.035) 1px,transparent 1px,transparent 15px)!important;
+}
+.hmt-places-page-decor .hmtip--topic .hmtmotion__topic-section:not(.hmt-places-intro-design)::after{
+  content:"";position:absolute;right:15px;bottom:15px;width:40px;height:40px;
+  border-right:3px solid rgba(146,38,58,.28);border-bottom:3px solid rgba(146,38,58,.28);
+  border-radius:0 0 8px 0;pointer-events:none;
+}
+.hmt-places-page-decor .hmtip--topic .hmtmotion__topic-section > h3{
+  padding-bottom:12px;border-bottom:2px solid rgba(146,38,58,.24);
+}
+/* Both central showcases remain whole, same business data, same banner styles. */
+.hmt-places-page-decor .hmtcb-zone{position:relative;box-shadow:inset 5px 0 #a3263a!important;
+  background-image:repeating-linear-gradient(135deg,rgba(153,51,60,.022) 0,rgba(153,51,60,.022) 1px,transparent 1px,transparent 22px)!important;
+}
+.hmt-places-page-decor .hmtcb-zone .hmtcb-zone-head{position:relative;padding-left:max(12px,1.2vw);border-left:3px solid rgba(163,38,58,.38)}
+.hmt-places-page-decor .hmtcb-zone .hmtcb-card{box-shadow:inset 4px 0 rgba(163,38,58,.62),0 3px 16px rgba(23,23,23,.045)!important}
+/* 42 illustrated travel cards: preserve existing hover transforms and photography. */
+.hmt-places-page-decor .hmtplaces42__card .hmtplaces42__body{
+  box-shadow:inset 4px 0 rgba(163,38,58,.65);
+  background-image:repeating-linear-gradient(135deg,rgba(153,51,60,.026) 0,rgba(153,51,60,.026) 1px,transparent 1px,transparent 19px);
+}
+.hmt-places-page-decor .hmtplaces42__intro,
+.hmt-places-page-decor .hmtplaces42__selection{position:relative;border-left:5px solid #a3263a!important;
+  background-image:repeating-linear-gradient(135deg,rgba(153,51,60,.028) 0,rgba(153,51,60,.028) 1px,transparent 1px,transparent 20px)!important}
+/* Keep existing 21 links, districts and footer; add just the same unobtrusive accent. */
+.hmt-places-page-decor .hmtip--topic :is(.hmtmotion__footer,.hmtip__districts,.hmtip__topics,.hmtmotion__districts){
+  box-shadow:inset 5px 0 rgba(163,38,58,.58);
+}
+@media(max-width:700px){
+ .hmt-places-page-decor .hmtcb-zone,.hmt-places-page-decor .hmtplaces42__intro,.hmt-places-page-decor .hmtplaces42__selection{box-shadow:inset 4px 0 rgba(163,38,58,.75)!important}
+}
+
+HMT_PLACES_R2_ORNAMENT;
+    echo '</style>';
+    echo '<style id="hmt-places-two-notes-style">'
+       . '.hmtip--topic .hmt-places-two-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-block:22px}'
+       . '.hmtip--topic .hmt-places-two-notes>.hmtmotion__topic-section{min-width:0;margin:0;height:100%;box-sizing:border-box}'
+       . '@media(max-width:700px){.hmtip--topic .hmt-places-two-notes{grid-template-columns:minmax(0,1fr);gap:16px}}'
+       . '.hmtip--topic .hmt-places-intro-design{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:27px 0 32px;padding:clamp(24px,4vw,56px);border:1px solid #d2c5b7;border-radius:18px;background:#e5dcd2;color:#28252a;box-shadow:0 18px 45px rgba(28,25,29,.10)}'
+       . '.hmtip--topic .hmt-places-intro-design::before{content:"";position:absolute;top:0;left:0;bottom:0;width:5px;background:#a91d30}'
+       . '.hmtip--topic .hmt-places-intro-design::after{content:attr(data-hmt-city);position:absolute;right:30px;top:25px;color:#78685e;opacity:.08;font-weight:900;letter-spacing:.2em;font-size:clamp(36px,6vw,75px);line-height:1;pointer-events:none}'
+       . '.hmtip--topic .hmt-places-intro-design__eyebrow{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#852034!important;font-size:11px!important;letter-spacing:.18em;font-weight:900!important;text-transform:uppercase}'
+       . '.hmtip--topic .hmt-places-intro-design__eyebrow::before{content:"";width:26px;height:2px;flex:0 0 26px;background:#9c2535}'
+       . '.hmtip--topic .hmt-places-intro-design>h2{position:relative;font-family:inherit;font-size:clamp(29px,3.3vw,43px)!important;line-height:1.16!important;color:#252127!important;margin:0 0 22px!important;max-width:700px;font-weight:850!important;letter-spacing:-.035em}'
+       . '.hmtip--topic .hmt-places-intro-design__lead{position:relative;box-sizing:border-box;max-width:940px!important;font-size:clamp(17px,1.5vw,19px)!important;line-height:1.85!important;color:#393038!important;margin:0 0 30px!important;padding:0 0 0 22px!important;border-left:3px solid #a3263a;font-weight:450!important;text-wrap:pretty}'
+       . '.hmtip--topic .hmt-places-intro-design__grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;border-top:1px solid #cbbdae;padding-top:24px}'
+       . '.hmtip--topic .hmt-places-intro-design__detail{position:relative;box-sizing:border-box;min-width:0;margin:0!important;padding:25px 26px 28px!important;border:1px solid #d7ccc2;border-radius:12px;background:#f8f5f0;color:#383138!important;font-size:clamp(15px,1.22vw,17px)!important;line-height:1.85!important;box-shadow:0 7px 18px rgba(34,28,24,.045);font-weight:450!important;text-wrap:pretty}'
+       . '.hmtip--topic .hmt-places-intro-design__detail::before{content:attr(data-hmt-label);display:flex;align-items:center;min-height:22px;font-size:11px!important;font-weight:850!important;line-height:1.4;letter-spacing:.13em;color:#92263a;margin:0 0 14px;text-transform:uppercase}'
+       . '@media(max-width:760px){.hmtip--topic .hmt-places-intro-design{padding:27px 22px 28px;border-radius:13px;margin:20px 0 24px}.hmtip--topic .hmt-places-intro-design::after{display:none}.hmtip--topic .hmt-places-intro-design__grid{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:18px}.hmtip--topic .hmt-places-intro-design__detail{padding:20px 19px!important;font-size:16px!important}.hmtip--topic .hmt-places-intro-design__lead{font-size:17px!important;line-height:1.8!important;padding-left:16px!important;margin-bottom:24px!important}}'
+       . '.hmtip--topic .hmt-places-intro-design>h2{font-family:"Tienne",Georgia,serif!important}'
+       . '.hmtip--topic .hmt-places-intro-design__lead,.hmtip--topic .hmt-places-intro-design__detail,.hmtip--topic .hmt-places-intro-design__eyebrow{font-family:"Tienne",Georgia,serif!important}'
+       . '.hmtip--topic .hmt-places-intro-design__detail::before{font-family:"Tienne",Georgia,serif!important}'
+       . '</style>';
+}, 112);
+
 function hmt_places_media_overrides() {
     if (!function_exists('get_option')) return array();
     $raw = get_option('hmt_places_media_overrides', array());
@@ -452,7 +579,7 @@ function hmt_places_shared_layout($city, $lang, $province) {
 }
 
 function hmt_places_data_bridge_styles() {
-    if (!hmt_places_scope()) return;
+    if (!hmt_places_scope() && !hmt_places_physical_scope()) return;
     $css = '.hmtplaces42__distance{margin:0 0 14px;color:#633e48;background:#faf3f1;padding:10px 11px;border-radius:7px;font-size:12px;line-height:1.45;flex:0 0 auto}.hmtplaces42__distance strong{color:#a9192a}.hmtplaces42__official{font-size:12px;line-height:1.4;color:#9b1f2b!important;font-weight:800;margin:0 0 13px;display:inline-block;flex:0 0 auto}.hmtplaces42__official:hover{text-decoration:underline!important}.hmtplaces42__more{margin:0 0 14px;border:1px solid #eadcd6;border-radius:8px;background:#faf6f2;padding:8px 11px;flex:0 0 auto}.hmtplaces42__more summary{cursor:pointer;font-size:12px;font-weight:750;color:#762637;list-style:none}.hmtplaces42__more summary::-webkit-details-marker{display:none}.hmtplaces42__more summary::after{content:" +";font-weight:800}.hmtplaces42__more[open] summary::after{content:" −"}.hmtplaces42__more-body{margin-top:9px;padding-top:9px;border-top:1px solid #eadcd6}.hmtplaces42__more-body p{font-size:12.5px!important;line-height:1.65!important;color:#54494c!important;margin:0 0 9px!important;flex:0 0 auto!important}.hmtplaces42__more-body p:last-child{margin-bottom:0!important}.hmtplaces42{margin:35px auto 42px;max-width:1240px;padding:28px 22px;background:#f8f3ee;border:1px solid #e7d5cd;border-radius:20px;box-sizing:border-box;clear:both}.hmtplaces42 *{box-sizing:border-box}.hmtplaces42__intro{margin:0 0 24px}.hmtplaces42__kicker{color:#b21e2b;font-size:12px;font-weight:850;letter-spacing:.14em}.hmtplaces42__intro h2{font:700 clamp(27px,3vw,38px)/1.2 Georgia,serif;color:#3b242e;margin:9px 0}.hmtplaces42__intro p{max-width:840px;color:#5f5456;line-height:1.7;margin:0}.hmtplaces42__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}.hmtplaces42__card{background:#fff;border:1px solid #eadcd6;border-radius:15px;overflow:hidden;box-shadow:0 5px 16px rgba(42,22,26,.055);display:flex;flex-direction:column;height:100%;min-width:0;transition:transform .2s ease,box-shadow .2s ease}.hmtplaces42__picture{aspect-ratio:3/2;width:100%;flex:0 0 auto;overflow:hidden;position:relative;background:#ddd0c7}.hmtplaces42__picture img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.hmtplaces42__placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#633e48;font-size:13px;font-weight:700;background:linear-gradient(135deg,#ebe2d8,#dfd1c5)}.hmtplaces42__note{position:absolute;left:10px;bottom:10px;background:rgba(43,32,37,.75);color:white;padding:4px 8px;border-radius:4px;font-size:10px}.hmtplaces42__body{padding:18px;display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.hmtplaces42__meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:750;color:#ac1d2b}.hmtplaces42__body h3{color:#352029!important;font-size:20px!important;line-height:1.3!important;margin:12px 0 8px!important}.hmtplaces42__body p{font-size:13.5px!important;line-height:1.72!important;color:#5e5659!important;margin:0 0 18px!important;flex:1 1 auto}.hmtplaces42__map{align-self:start;background:#a9192a;color:white!important;text-decoration:none!important;padding:10px 16px;border-radius:7px;font-weight:800;font-size:13px}.hmtplaces42__map:hover{background:#861320}.hmtplaces42__map:focus-visible{outline:3px solid #651d29;outline-offset:3px}.hmtplaces42__foot{font-size:12px;color:#736669;margin:22px 0 0;line-height:1.6}@media(max-width:1099px){.hmtplaces42__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.hmtplaces42{padding:20px 13px;margin:25px 0;border-radius:12px}.hmtplaces42__grid{grid-template-columns:1fr;gap:16px}}@media(prefers-reduced-motion:reduce){.hmtplaces42__card{transition:none!important;transform:none!important}}';
     wp_register_style('hmt-places-data-bridge', false, [], '1.6.0');
     wp_enqueue_style('hmt-places-data-bridge');
@@ -519,7 +646,7 @@ function hmt_places_data_bridge_attach($html) {
 add_filter('the_content','hmt_places_data_bridge_attach',19);
 
 function hmt_places_data_bridge_interactions() {
-    if (!hmt_places_scope()) return;
+    if (!hmt_places_scope() && !hmt_places_physical_scope()) return;
     wp_enqueue_script('hmt-places-interactions', plugin_dir_url(__FILE__) . 'assets/places-interactions.js', [], '1.6.0', true);
 }
 add_action('wp_enqueue_scripts', 'hmt_places_data_bridge_interactions', 38);
