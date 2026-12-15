@@ -811,3 +811,44 @@ function hmt_places_media_admin_page() {
     submit_button('Görselleri Kaydet');
     echo '</form><script>jQuery(function($){$(document).on("click",".hmt-pm-pick",function(e){e.preventDefault();var row=$(this).closest("tr"),inp=row.find(".hmt-pm-id");var frame=wp.media({title:"Görsel Seç",multiple:false,library:{type:"image"}});frame.on("select",function(){var a=frame.state().get("selection").first().toJSON();inp.val(a.id);});frame.open();}).on("click",".hmt-pm-clear",function(){$(this).closest("tr").find(".hmt-pm-id").val(0);});});</script></div>';
 }
+
+/** Shared places typography and footer appearance. */
+add_action('wp_head', static function() {
+    $scope = hmt_places_physical_scope() ?: hmt_places_scope();
+    if (!$scope || empty($scope['is_shared'])) return;
+    ?>
+    <style id="hmt-places-r2c-footer">
+
+    body .hmtip.hmt-places-topic a,
+    body .hmtip.hmt-places-topic a:hover,
+    body .hmtip.hmt-places-topic a:focus,
+    body .hmtip.hmt-places-topic a:visited,
+    body .hmtip.hmt-places-topic a *,
+    body .hmtip.hmt-places-topic u,
+    body .hmtip.hmt-places-topic ins {
+        text-decoration: none !important;
+    }
+
+    body .hmtip.hmt-places-topic
+    .hmtmotion__footer .hmtmotion__search label {
+        color: #FFFFFF !important;
+    }
+
+    body .hmtip.hmt-places-topic
+    .hmtmotion__footer .hmtmotion__button--outline {
+        background: #A3263A !important;
+        border-color: #A3263A !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+    }
+
+    body .hmtip.hmt-places-topic
+    .hmtmotion__footer .hmtmotion__button--outline:hover {
+        background: #842032 !important;
+        border-color: #842032 !important;
+        color: #FFFFFF !important;
+    }
+
+    </style>
+    <?php
+}, 1200);
