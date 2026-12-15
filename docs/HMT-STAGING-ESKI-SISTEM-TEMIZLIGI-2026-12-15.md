@@ -63,3 +63,19 @@ ID 26–29, önceki envantere göre zaten kapalıydı; bu 14 yeni işleme dahil 
 Sorun çıkarsa son değişen grubu kendi önceki durumu/JSON kaydıyla hedefli geri al; WPCode 1951 için önceki durumu yalnız geri dönüş gerekiyorsa yönetim arayüzünde doğrula. Temizlik öncesi tüm veritabanını otomatik geri yükleme; arada yapılan başka işleri ezebilir. Canlıya uygulama yok.
 
 Bu GitHub dosyası dokümantasyondur. SQL dökümü, yedekler, snippet kaynakları ve erişim bilgileri GitHub’a yüklenmedi. [Önceki il ana sayfası devri](HMT-OPENCODE-DEVIR-2026-12-14.md) ve [il ana sayfası kaynak commit’i 6af68f6](https://github.com/duranberna1993-cmyk/hello-my-turkiye/commit/6af68f63666b1e4b08fa0cde2cd6a0c03a18192a) bu temizlik ve motor geçişinden ayrı kayıtlardır.
+
+
+## 7. Mükerrer sayfa kontrolü — durduğumuz yer (15 Aralık, 03:40 TSİ)
+
+- **Aday listesi çıkarıldı.** Önceki sorgu tam eşleşen 318 grubun yalnız sayısını veriyordu. Yeniden yapılan salt okunur staging sorgusu bunların ID ve adres parçalarını listeledi: İngilizce sayfa ağacının altında 58 ilde **318 grup, 2.105 farklı kayıt**. Her grupta bir doğru kayıt korunursa aradaki **1.787 kayıt** fazlalık adayıdır; silme listesi değildir. 25 grupta numarasız adres yok. Zonguldak’ın eczane, medikal, optik ve restoran grupları aday dökümünde bulundu; genel temizlik denemesine dahil edilmedi.
+- **Üç Spor grubunda gerçek çeviri bağlantısı doğrulandı.** Her grupta 6 EN kayıt vardı. İl ana sayfalarının TR/EN eşleri ve Spor sayfalarının karşılıklı Polylang bağları sorgulandı. Aşağıdaki üç EN kayıt, hem karşılıklı çeviri eşi hem de gerçek ziyaretçi görünümünde Spor kartının tek hedefi. Üç hedef de HTTP 200 döndü.
+
+| İl | TR Spor ID | Korunacak EN ID ve adres parçası | Diğer beş aday ID (işlem yapılmadı) |
+|---|---:|---|---|
+| Bilecik | 5127 | **7982** · `bilecik-spor-6` | 5129, 5310, 5928, 6805, 7413 |
+| Burdur | 5223 | **8080** · `burdur-spor-6` | 5224, 5372, 6026, 6910, 7565 |
+| Çanakkale | 5269 | **8119** · `canakkale-spor-6` | 5272, 5409, 6095, 6950, 7634 |
+
+- 15 adayda yayımlanmış WordPress menü nesnesi referansı ve aktif alt sayfa bulunmadı. Bu, başka bir sayfa metninden, özel menü bağlantısından veya başka bir kanaldan gelen bağlantının bulunmadığını ispatlamaz.
+- HTTP kontrolü üç Spor kartını doğru buldu. Üç hedefin HTML’inde `rel="canonical"` etiketi bulunmadığından birleşik test `UYUM HAYIR` yazdı. **Kart hedefi 3/3 doğru; canonical ayrı bir ölçüm.** Etiketin neden bulunmadığı veya eski URL’lere gelen diğer bağlantılar henüz doğrulanmadı.
+- **Burada duruldu.** Sayfa silinmedi veya çöpe taşınmadı; yönlendirme, WordPress ya da şablon değişikliği yapılmadı. Devam edilirse ilk açık adım bu 15 adayın diğer iç bağlantı ve adres referanslarının kontrolü; henüz uygulanacak temizlik listesi yok.
