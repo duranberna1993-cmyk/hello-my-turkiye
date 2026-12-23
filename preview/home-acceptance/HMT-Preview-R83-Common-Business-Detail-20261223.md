@@ -1,0 +1,6 @@
+# R83 – Ortak işletme detayları
+- İl/konu gerçek Directorist kategori/konum hiyerarşisi + doğrulanmış Registry TR/EN kökleri ve listing_belongs_to ile belirlenir. Zonguldak slug'ından il çıkarmak veya yalnız 3 diğer konuya izin vermek kaldırıldı. ZNG eski kart ID'leri veri kimliği olarak korunur.
+- Gelişmiş profil yetkisi, ücretsiz/ücretli durum ve gerçek işletmeler değiştirilmedi. Basic yönlendirme ortak doğrulanmış navigasyon ve sağlık alt rehberi hazır olma koşulu üzerinden yapılır; ayrı Hastaneler rehberi üretilmez.
+- R83_TEST_OK | IL_KONU=1620 | DIL=3240 | YANLIS_IL_VE_HAZIR_OLMAYAN_REHBER_RED_OK (mock logic, actual 81 registry + 20 topic definitions). PHP lint. Gerçek Zonguldak ve Düzce restoran işletme profili kontrolüne kullanıcı "tamam çalışıyor" dedi.
+- Kurulu bridge SHA 886c022e181669096689a6dd51b83f383ab5a57a96dd7c482859434f34e0e71b; enhanced-detail-template.php SHA 972c2589f75c8532b785c7264f26113a7bdb97bbebfb10bd84d25b1e386b694d. Backup HMT-R83-COMMON-BUSINESS.XtpCsLGS. Installer commit aad0457b70c1ab16c746c4f25146bc371908c9ed SHA 5ecc8e7786f8dd2edbf9ab57be6fb9905f9a63da2850fc2f14c489cce9486357.
+- Preview only. Next R84 targeted host dependency scan; AI assistant deferred until remaining real dependencies verified. Full live launch acceptance not performed.
