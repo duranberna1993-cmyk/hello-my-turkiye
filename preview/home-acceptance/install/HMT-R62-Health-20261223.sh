@@ -1,4 +1,5 @@
 #!/bin/bash
+# Baseline installer only. Do not rerun after R62_KURULUM_OK.
 (
 set -eu
 umask 077
@@ -57,8 +58,8 @@ NEW);
 $out[$f]=$s;
 $f=$base.'includes/class-hmt-health-first-content.php';
 $s=$out[$f];
-$a=strpos($s,'    /** Only the health-family');$b=strpos($s,'    /** Centrally owned shared-city texts');$c=strpos($s,'    private static function load_layout(');$d=strpos($s,'    private static function same_layout_shape(');
-if($a===false||$b===false||$c===false||$d===false)throw new RuntimeException('CONTENT SINIR');
+$a=strpos($s,'    /** Only the health-family');$startShared=strpos($s,'    /** Centrally owned shared-city texts');$c=strpos($s,'    private static function load_layout(');$d=strpos($s,'    private static function same_layout_shape(');
+if($a===false||$startShared===false||$c===false||$d===false)throw new RuntimeException('CONTENT SINIR');
 $s=substr($s,0,$a).<<<'METHODS'
     private const TOPICS = ['health','medical','pharmacies','private_clinics','psychology','opticians','hearing_aids','dentistry'];
     private const CSS = ['health'=>'health','medical'=>'medical','pharmacies'=>'pharmacies','private_clinics'=>'clinics','psychology'=>'psychology','opticians'=>'opticians','hearing_aids'=>'hearing','dentistry'=>'dentistry'];
@@ -197,7 +198,7 @@ $s=substr($s,0,$a).<<<'METHODS'
     }
 
 METHODS
-.substr($s,$b,$c-$b).substr($s,$d);
+.substr($s,$startShared,$c-$startShared).substr($s,$d);
 once($s,<<<'OLD'
             'district_title' => 'Zonguldak’ın 8 İlçesinde Sağlık Hizmetleri',
 OLD,<<<'NEW'
