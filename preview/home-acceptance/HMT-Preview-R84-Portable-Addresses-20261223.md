@@ -1,0 +1,8 @@
+# R84 – Ortak adres ve dil geçişi
+- Preview only, staging/live unchanged. 113 active HMT/MU source files ~2.1 MB targeted host-reference scan. Historical normalization/negative validation/SEO noindex controls retained intentionally; inactive staging output/seed/legacy mapping report registration removed.
+- Core motion header/cities/languages use verified current WP page roles + reciprocal Polylang IDs, no fixed province/root IDs. Home partner block no longer reads unused historical sample candidate file; preserves existing affiliate links and unsold ad placeholders. Shopping recognizes prior preview/staging URLs solely as migration aliases and rewrites them to current verified site.
+- Registry 291 image_url and 21 topic_url values converted to same path/query relative to own site; no image IDs, original files, texts or editorial choices changed.
+- R84_TEST_OK | DIL_HOST=332 | SABIT_KIMLIK_YOK (81 provinces + national home/cities, 2 languages, 2 sample hosts). PHP lint & source hashes confirmed.
+- Kurulu motion-city SHA 789788dd86acf5f44b5809e00168210bd553a057db3b31423f14627f7e0be9b0; shopping-source 1bdc4c88efcc35b0c1c560df9ccc9e0caecc0e8badf1d7a46ecb5f0a4a002473; registry main 27a3fa68502d937d04a3135f6f04f944c6780b27265c419c758ae7a904c67af3; registry JSON c42629b5beec3c37680696af0688f3325c854e444af826d7955a1f028d2edb53.
+- Backup HMT-R84-PORTABLE-ADDRESSES.GhW9O7mz. Installer commit 7393115d570ccca1491b56fef4e0fba359d06205 SHA 25cb40750ad9b2eccfc1ce49f9ccadaaf157a1a6c197e8765fc97bae12f42249.
+- No claim of full live compatibility: live acceptance / real site-wide SEO and old physical URL mapping still pending. R85 user-requested AI assistant inventory, no API secrets or external calls.
