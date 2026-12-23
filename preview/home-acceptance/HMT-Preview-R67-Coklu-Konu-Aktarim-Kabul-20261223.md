@@ -1,0 +1,28 @@
+# R67 – 14 ana konu tek aktarım ekranı
+
+R66 ortak aktarım sınıfı genişletildi; ayrı eklenti/panel yok. Ziyaretçi ve Tasarım Merkezi mevcut veri okuyucuları aynı şehir/konu seçeneğini önce okur, özgün dosyalar fallback olarak korunur. JSON hmt-multi-city-v1 datasets: topic, province, payload. 14 etkin ana konu, özgün tek il dosyası, iki dilli dosya çifti, planlayıcı/ulaşım profili ve Gezilecek Yerler kayıt listesi. Kıyı/iç il ayrımı gerçek Registry kataloğundan. Mevcut il/konu dosyası veya onaylı metin havuzu otomatik değiştirilmez. Yeni paket doğrulama, onay, 6 grup/işlem, eski hash kontrolü, autoload kapalı veri seçenekleri, geri alma; şehirde doğrulanmamış medya kimliği fotoğraf bekliyor olarak bırakılır.
+
+**Gerçek kullanıcı WordPress testi**: 13 ayrı ana konu Zonguldak veri paketi için her biri mevcut 1, yeni 0, değişiklik 0, geçersiz 0, fotoğraf bekliyor 0. Yazılacak yeni kayıt yok. R66 Gezilecek Yerler 8/8 testi ayrı kabul edilmişti. 17 PHP dosyası lint, 13 gerçek paket offline test, bellek ortamında yeni etkinlik veri uygulama/geri alma geçti. Gerçek yeni içerik aktarımı henüz denenmedi. Sağlık + 7 alt konu sonraki bağdaştırıcı; Hastaneler bağımsız sayfası iptal (R64).
+
+Kurulum commit 257ea72a8dff9d108663c53c64148cdc05720145. Preview yedeği `$HOME/HMT-R67-MULTITOPIC.NwSe2I15`. Staging ve canlıya dokunulmadı; Preview noindex/parola korunuyor.
+
+## Manifest
+```
+wp-content/plugins/hmt-central-registry/includes/class-hmt-registry-transfer.php|b9567303ed5623eee6dd315521250cf162354ffc3acda6f2613155f7f8082a15|5df80d1ead05a0a70dfdc49f9f17f7bee354a9031c0b4f528e7c2557dd702241
+wp-content/plugins/hmt-design-center/includes/about-editorial.php|d660ecc2e227365ab0264c2725626495366ce8360f53b8ab821386ac01b2bf2a|8c7d16b3fab513d23869745d0a0f5ad5d309c001e9443c5729e75f72d3f0ca48
+wp-content/plugins/hmt-design-center/includes/sports-editorial.php|c82ab7b21992cc77a9b257dc7e7cfbdc1b27e3137464a6be5e51c5330b9f5c05|541f5740413b4d13c1f1f890252e8f2818becffefb37c8ec12e759417c7aabce
+wp-content/plugins/hmt-design-center/includes/municipality-editorial.php|fcc6fdb1e72efc44eba2d1a33eb389a2f36b2651ec87835aa767ccabed88ad96|cd416af952e2013fa6077c2ef67df9131c7be0949a16364861c6f2511a60c60f
+wp-content/plugins/hmt-design-center/includes/economy-editorial.php|832bf656f91fc6b7db955a4bb9e55f2f3720a49487fd0254a4793e9d5ca31434|ca1c993508cac34189e8e7ab6b8f759ab005e11e0f6d9d1078641d2d67547d16
+wp-content/plugins/hmt-design-center/includes/education-editorial.php|522f99cf88da42aa714500bc65d4f04f170e2d641c470d67a6de1e7b46b44ea2|572871445f27004c9a7e72e4e9e17c030949a8b4d0a16541f8db81c3c82d9ab8
+wp-content/plugins/hmt-design-center/includes/events-editorial.php|d061a30462e1078b67a46b50f75076de63a85390d88e2e320b71a12d1b708455|4a63fe4ddb63f0b62590abb48f3733957e92971ef900bba214f5db057b968e31
+wp-content/plugins/hmt-design-center/includes/beaches-editorial.php|3149f486d96d3582d60a032e0cd8a08238ff9b5ee1d98cfda2a10a839ea12f24|aa4e2fcaaec7ada168a0547a850de1d00ab1b9928c5f2dec84941f239a38d8fe
+wp-content/plugins/hmt-design-center/includes/restaurants-editorial.php|ca47c7fd9a1493231295d7d2c7190ed59621c44b3e6eef9f1f5cd0aae6bb6e28|51414f1ddc9a8d7c52c4d3abf0b78044419a42c1fc61370456ba3bf5f42d8996
+wp-content/plugins/hmt-design-center/includes/accommodation-editorial.php|6e9691175ee0447a797982d28ee9e4f6e287ce53ce9cc097c6fa4a17dcca86b3|e05ff791c4bed615a39c6393e88bc43a94a64128440e80c83e2b3dbaf35a93b7
+wp-content/plugins/hmt-design-center/includes/shopping-editorial.php|19f6f85f5b2ff08a0aa1155daf0ddd53f6e41e3c1f9bab147b0c23248db49baa|0fbfc48275d52b1381add4057eb058be1e6e5835d1b653aad9ed612a06494cef
+wp-content/plugins/hmt-zonguldak-tarih-veri/hmt-zonguldak-tarih-veri.php|11e9b5b06285954a7d36b8ccdb0b95662a548849fa29de279c753f2d1d783cfb|db633811433ef4ce515d0cd3fcccb21421c84247a3633abd19f3b360e6f61239
+wp-content/plugins/hmt-design-center/includes/history-media.php|280ad44f343cbc29e5a510bfaedcdaa654fc745bb8f996d9f29f31b088e24b82|b9e26d6a041d6c7c846f8295c854f9a06287c84d6e5e21e00026f4744dd3e80a
+wp-content/plugins/hmt-zonguldak-ulasim-rehberi/hmt-zonguldak-ulasim-rehberi.php|4129fbc26d211c9a3b86fcf0c020be47d633dcbc32906f59490d2fa906369568|ec7c375a2155b75561404d8502a4f1c5ba1240bbdb8000caa06c9daf7a802f28
+wp-content/plugins/hmt-zonguldak-holiday-bridge/hmt-zonguldak-holiday-bridge.php|81e5e7db67720504b63f9bb08cdf18e9a11ba8db0b50018cfa8d48fc3f34f15f|2754fd5b0f56b0558b867794c2c8610d34ea201d09fb6b427c9e5f794db8a75b
+wp-content/plugins/hmt-central-core/modules/integrated-pilot/hmt-integrated-pilot.php|0ba66a51f55d34f57b5548f3301e45f8c16c53187cb208d0eed0fa6f0674bbb9|ced7102feb6ff7745f4e25d010b1594df7e78416291843be83c958882599e54f
+wp-content/plugins/hmt-design-center/includes/central-content-management.php|880c576aea09a6435243bd75df74635e687be2c0ffefdc3d631c93f7cedd3b48|2b66ed1609ed0cf576d5bbb3507c729e4fb54005a44a403c32b32be32237a511
+```
