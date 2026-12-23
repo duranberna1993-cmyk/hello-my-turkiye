@@ -1,0 +1,8 @@
+# R81 — 81 il ortak yönlendirme kapsamı
+- Preview kurulum, staging ve canlı değiştirilmedi. Kurulum kimlik kontrolü Preview'a özel; kurulu kapsam fonksiyonları şehir/host özel değil.
+- Etkin 94 PHP kaynakta eski hmt_g15 çağıranları incelendi. hmt_g15 scope artık yalnız doğrulanmış ortak il/dil/konu ve gerçek TR/EN sayfa çifti. Hedef dışında varsayılan Zonguldak yönlendirmesi yok. Root URL yalnız doğrulanmış gerçek WordPress sayfasından.
+- Etkinlikler kapak işareti ortak. Zonguldak statik pilot sebebiyle editör alanı gizleme kaldırıldı. Önceki Staging-only En Images register hook ve eski Zonguldak preview dekorasyonu kaldırıldı; eski audit verileri korunuyor. 
+- 324/324 mock route testi, 81 il × 2 dil × 2 farklı host. Kapsam dışı red. 4 PHP lint başarılı. Gerçek Zonguldak TR/EN ve Bartın etkinlik görünümünü kullanıcı kontrol edip "aynı" dedi.
+- Fixed installer commit 542a809b9e9c5549acb6b1a6ed4b66dc4e082afc; SHA cf3e0a0e6a831cad96442dc6d5ece758d000505c9f817a7acaaeefd5d7210357. İlk aday testi örnek değişken çakışması nedeniyle durdu, kaynak yazmadı; düzeltilen test geçti. Backup HMT-R81-COMMON-SCOPE.waXWdetj.
+- Kurulu SHA: Central Core 22a4c0ddc570caea5edcd22ac7c16dfea3ff012f4ecdef69412636ee8ada750f; motion-city daaa5064a119aa562446d9ce1b50e4e35a4c4a04716c329a9c4d2c4bb7384526; home-fields 3bb263f6571d7e2731341a9dd850324fc578fda2933a9dec22dd900b3baa7c7e; registry main 2675d46cfa7c1bd6512f9ea4885b3264a5c499fc7ef22465a7784d28057987a9.
+- Kalan: işletme detay kapsamı ve EN kategori isimleri, eski medya/SEO/alt sayfa bağımlılıkları için hedefli son denetim, AI asistan (kullanıcı önce bağımlılıklar bitsin dedi). Canlı kabulü henüz yapılmadı.
