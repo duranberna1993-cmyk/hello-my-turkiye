@@ -15,9 +15,9 @@
   },
   "counts": {
     "preview_http_verified": {
-      "n": 13,
-      "imps": 749,
-      "clicks": 42
+      "n": 23,
+      "imps": 2092,
+      "clicks": 46
     },
     "no_matching_existing_business": {
       "n": 248,
@@ -25,9 +25,9 @@
       "clicks": 38
     },
     "local_topic_source_exists_verify_view": {
-      "n": 52,
-      "imps": 2354,
-      "clicks": 26
+      "n": 42,
+      "imps": 1011,
+      "clicks": 22
     },
     "published_city_pair_verified": {
       "n": 119,
@@ -67,8 +67,8 @@
       "clicks": 0,
       "impressions": 649,
       "target_path": "/sehirler/duzce/?hmt_konu=beaches",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/duzce/duzce-deniz-plajlar/",
       "position": 10.7
     },
@@ -325,8 +325,8 @@
       "clicks": 0,
       "impressions": 158,
       "target_path": "/sehirler/bolu/?hmt_konu=transport",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/bolu/bolu-gezi-tatil/bolu-ulasim/",
       "position": 12.09
     },
@@ -365,8 +365,8 @@
       "clicks": 0,
       "impressions": 141,
       "target_path": "/sehirler/bolu/?hmt_konu=economy",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/bolu/bolu-sehir-ve-yerel-yasam/bolu-ekonomi-osb/",
       "position": 14.94
     },
@@ -395,8 +395,8 @@
       "clicks": 1,
       "impressions": 134,
       "target_path": "/sehirler/bolu/?hmt_konu=about",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/bolu/bolu-sehir-ve-yerel-yasam/bolu-hakkinda/",
       "position": 31.39
     },
@@ -491,8 +491,8 @@
       "clicks": 1,
       "impressions": 114,
       "target_path": "/en/cities/bolu/?hmt_konu=history",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/en/cities/bolu-travel-guide/bolu-history-culture/",
       "position": 8.29
     },
@@ -641,8 +641,8 @@
       "clicks": 0,
       "impressions": 89,
       "target_path": "/sehirler/bolu/?hmt_konu=transport",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/bolu/bolu-ulasim/",
       "position": 26.87
     },
@@ -1925,8 +1925,8 @@
       "clicks": 1,
       "impressions": 22,
       "target_path": "/sehirler/duzce/?hmt_konu=beaches",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/duzce-deniz-plajlar/",
       "position": 19.27
     },
@@ -2271,8 +2271,8 @@
       "clicks": 1,
       "impressions": 17,
       "target_path": "/sehirler/bolu/?hmt_konu=economy",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/sehirler/bolu/bolu-ekonomi-osb/",
       "position": 17.53
     },
@@ -2973,8 +2973,8 @@
       "clicks": 0,
       "impressions": 10,
       "target_path": "/sehirler/bolu/?hmt_konu=economy",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/bolu-ekonomi-osb/",
       "position": 6.8
     },
@@ -3179,8 +3179,8 @@
       "clicks": 0,
       "impressions": 9,
       "target_path": "/sehirler/duzce/?hmt_konu=beaches",
-      "status": "local_topic_source_exists_verify_view",
-      "reason": "Bilingual source file(s) present; confirm actual rendered content and canonical before 301.",
+      "status": "preview_http_verified",
+      "reason": "R92 actual HTTP 200, correct locale, topic guide rendered, canonical equals target.",
       "old_url": "https://hellomyturkiye.com/duzce/duzce-deniz-plajlar/",
       "position": 9.33
     },
