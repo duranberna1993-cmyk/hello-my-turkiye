@@ -1,0 +1,689 @@
+{
+  "schema": "hmt-minimal-url-migration-plan-v1",
+  "date": "2026-12-23",
+  "status": "draft_no_live_changes",
+  "policy": "Only existing Preview equivalents. No restore of old content. Relative current-site paths; validate on final host before applying one-hop 301. No unrelated redirect. No new redirects yet.",
+  "source": "HMT-Google-Trafik-84-URL-R1.md (20 December 2026)",
+  "counts": {
+    "keep_current": 3,
+    "preview_verified_equivalent": 7,
+    "no_matching_existing_business": 25,
+    "verify_before_redirect": 40,
+    "no_redirect": 8
+  },
+  "clicks": {
+    "keep_current": 25,
+    "preview_verified_equivalent": 17,
+    "no_matching_existing_business": 37,
+    "verify_before_redirect": 51,
+    "no_redirect": 8
+  },
+  "entries": [
+    {
+      "old_path": "/",
+      "clicks": 23,
+      "old_classification": "AYNI_ISLEV_TEST",
+      "status": "keep_current",
+      "target_path": "/",
+      "evidence": "R90 current target HTTP 200 and verified same page purpose."
+    },
+    {
+      "old_path": "/mekanlar/gumusova-belediyesi-sosyal-tesisleri-cafe-restoran/",
+      "clicks": 7,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "preview_verified_equivalent",
+      "target_path": "/directory/hmt-duzce-restaurants-923/",
+      "source_id": 923,
+      "target_id": 10909,
+      "evidence": "Identical business name and legacy source ID; HTTP 200 and matching canonical checked."
+    },
+    {
+      "old_path": "/mekanlar/usta-doner-cilimli/",
+      "clicks": 4,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/akya-balik/",
+      "clicks": 4,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/en/cities/bolu-travel-guide/bolu-shopping-in/",
+      "clicks": 4,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/bolu/?hmt_konu=shopping",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/beykoy-pide-salonu/",
+      "clicks": 3,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/tadim-lokantasi/",
+      "clicks": 3,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-restoranlar/",
+      "clicks": 3,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=restaurants",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce/",
+      "clicks": 3,
+      "old_classification": "301_ADAYI",
+      "status": "preview_verified_equivalent",
+      "target_path": "/sehirler/duzce/",
+      "evidence": "R90 current target HTTP 200 and verified same page purpose."
+    },
+    {
+      "old_path": "/en/",
+      "clicks": 2,
+      "old_classification": "AYNI_ISLEV_TEST",
+      "status": "preview_verified_equivalent",
+      "target_path": "/en/homepage/",
+      "evidence": "R90 current target HTTP 200 and verified same page purpose."
+    },
+    {
+      "old_path": "/mekanlar/kahvalti-evi-duzce-belediye-tesisleri/",
+      "clicks": 2,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/teona-trattoria-restaurant/",
+      "clicks": 2,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-alisveris/",
+      "clicks": 2,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=shopping",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/karaguzel-lokantasi/",
+      "clicks": 2,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "preview_verified_equivalent",
+      "target_path": "/directory/hmt-duzce-restaurants-843/",
+      "source_id": 843,
+      "target_id": 10931,
+      "evidence": "Identical business name and legacy source ID; HTTP 200 and matching canonical checked."
+    },
+    {
+      "old_path": "/istanbul/",
+      "clicks": 2,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/istanbul/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-konaklama/",
+      "clicks": 2,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=accommodation",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-psikoloji/",
+      "clicks": 2,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=psychology",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-otelleri/",
+      "clicks": 2,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=accommodation",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-oteller/",
+      "clicks": 2,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=accommodation",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/surum-fastfood/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/doner-xl-akcakoca/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-saglik/duzce-optikler/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=opticians",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-saglik/duzce-medikal/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=medical",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/the-box/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/konaklama/sumbullu-konak-pansiyon/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "preview_verified_equivalent",
+      "target_path": "/directory/hmt-duzce-stay-1096/",
+      "source_id": 1096,
+      "target_id": 10753,
+      "evidence": "Identical business name and legacy source ID; HTTP 200 and matching canonical checked."
+    },
+    {
+      "old_path": "/sehirler/tekirdag/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/tekirdag/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/emret-pide-akcakoca/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/bolu/bolu-sehir-ve-yerel-yasam/bolu-hakkinda/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/bolu/?hmt_konu=about",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/en/cities/bolu-travel-guide/bolu-history-culture/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/bolu/?hmt_konu=history",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-hakkinda/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=about",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/sakli-bahce/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/bolu/bolu-saglik/bolu-dis-sagligi/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/bolu/?hmt_konu=dentistry",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/en/cities/aydin/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/aydin/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/en/cities/bolu-travel-guide/bolu-trip-vacation/bolu-transportation/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/bolu/?hmt_konu=transport",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-saglik/duzce-eczaneleri/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=pharmacies",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/karadeniz-pide-kebap-salonu/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/en/cities/bolu-travel-guide/bolu-trip-vacation/places-to-visit-in-bolu/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/bolu/?hmt_konu=places",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/gumusova-tatli-sarayi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/beykoy-merkez-lokantasi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/",
+      "clicks": 1,
+      "old_classification": "AYNI_ISLEV_TEST",
+      "status": "keep_current",
+      "target_path": "/sehirler/",
+      "evidence": "R90 current target HTTP 200 and verified same page purpose."
+    },
+    {
+      "old_path": "/sehirler/edirne/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/edirne/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/en/cities/bolu-travel-guide/bolu-health-guide/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/bolu/?hmt_konu=health",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/konaklama/otel-duzce-surur/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/hakkimizda/",
+      "clicks": 1,
+      "old_classification": "AYNI_ISLEV_TEST",
+      "status": "verify_before_redirect",
+      "target_path": "/hakkimizda/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/hello-my-turkiye/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/sehirler/duzce/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "keep_current",
+      "target_path": "/sehirler/duzce/",
+      "evidence": "R90 current target HTTP 200 and verified same page purpose."
+    },
+    {
+      "old_path": "/sehirler/burdur/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/burdur/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-deniz-plajlar/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=beaches",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-isitme-cihazlari/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=hearing_aids",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-sehir-ve-yerel-yasam/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/sehirler/bolu/boluda-spor/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/bolu/?hmt_konu=sports",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/konaklama/yeni-cinar-otel/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "preview_verified_equivalent",
+      "target_path": "/directory/hmt-duzce-stay-1099/",
+      "source_id": 1099,
+      "target_id": 10759,
+      "evidence": "Identical business name and legacy source ID; HTTP 200 and matching canonical checked."
+    },
+    {
+      "old_path": "/mekanlar/cafe-de-yoresel/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/sehirler/bolu/bolu-ekonomi-osb/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/bolu/?hmt_konu=economy",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-biletler/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/sehirler/bolu/bolu-sehir-ve-yerel-yasam/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/mekanlar/seyir-tepesi-yunusefendi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/mekanlar/tarihi-duzce-koftecisi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/konaklama/",
+      "clicks": 1,
+      "old_classification": "AYNI_ISLEV_TEST",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/duzce-egitim/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=education",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/cikolata-evim/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/konaklama/duzce-han-otel/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/konaklama/academia-pansiyon/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "preview_verified_equivalent",
+      "target_path": "/directory/hmt-duzce-stay-1044/",
+      "source_id": 1044,
+      "target_id": 10675,
+      "evidence": "Identical business name and legacy source ID; HTTP 200 and matching canonical checked."
+    },
+    {
+      "old_path": "/duzce-tarih-kultur/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=history",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/en/cities/duzce/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/en/cities/duzce/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/sehirler/duzce/duzce-tatil-planlayici/",
+      "clicks": 1,
+      "old_classification": "ADRESI_KORU",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=holiday_planner",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/duzce-gece-donercisi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/duzce-saglik/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=health",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/duzce-pide-lahmacun-salonu/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/bursa/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/bursa/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/category/duzce/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/mardin/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/mardin/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/osmanli-mancarli-pide-evi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/duzce-restoranlar/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=restaurants",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/mekanlar/otlu-bahce-cafeterya/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    },
+    {
+      "old_path": "/duzce-etkinlikler/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=events",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-belediye/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=municipality",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/?page_id=2067",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/sakarya/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/tekirdag/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/tekirdag/",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-doga-ve-kamp/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/duzce-tatil-planlayici/",
+      "clicks": 1,
+      "old_classification": "301_ADAYI",
+      "status": "verify_before_redirect",
+      "target_path": "/sehirler/duzce/?hmt_konu=holiday_planner",
+      "evidence": "Candidate derived from prior city/topic mapping; verify real current content, canonical and locale before use."
+    },
+    {
+      "old_path": "/duzce-biletler/",
+      "clicks": 1,
+      "old_classification": "ELLE_KONTROL",
+      "status": "no_redirect",
+      "target_path": null
+    },
+    {
+      "old_path": "/mekanlar/hakiki-pide-lahmacun-lokantasi/",
+      "clicks": 1,
+      "old_classification": "ISLETME_ESLESTIR",
+      "status": "no_matching_existing_business",
+      "target_path": null,
+      "evidence": "No exact normalized name or legacy source ID match in 707 published Preview businesses; do not restore."
+    }
+  ]
+}
